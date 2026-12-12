@@ -41,12 +41,18 @@
   let moduleData = null;
   let termData = null; // Per-segment term matches and issues
   /**
-   * Register §C267, [USER]'s ruling of 2026-11-29 (option A): the term QA issues are NOT SHOWN (the
-   * module's "hugtakavandamál" chip, the "Hugtakavandamál" filter and the per-segment list) until the
+   * Register §C267, [USER]'s ruling of 2026-11-29 (option A): the term QA issues are NOT SHOWN until the
    * QA population is defined. Measured first on the served chemistry text: 1.12 issues per segment,
    * 44.7% of segments flagged, and at least a third of the missing and tie flags on correct text. In a
    * study of editing effort a flag on correct text can prompt an edit the comparison then counts.
-   * The issues are still computed (GET /terms); only their display is off. One switch.
+   *
+   * One switch for all five displays of them: the module's "hugtakavandamál" chip, the "Hugtakavandamál"
+   * filter, the per-segment list, the head editor's "Hugtakafrávik" list (showReviewSummary) and the
+   * "Hugtakaviðvörun" message after a save (the last two: [USER], 2026-12-12). Only the display is off: the
+   * server still computes the issues for GET /terms, GET /terminology-report and a save's termWarnings.
+   *
+   * ⚠️ Before switching them back on: the "Hugtakafrávik" list has no limit on its terms and stands above
+   * the segment rows, which it pushed several screens down. It needs a limit or another place first.
    */
   const TERM_ISSUES_SHOWN = false;
   let repetitionData = {}; // segmentId → { suggestion: {is_text, book, chapter, module_id} }
@@ -1647,7 +1653,7 @@
     const panel = document.getElementById('review-summary-panel');
     if (!panel) return;
     panel.style.display = isHeadEditor ? 'block' : 'none';
-    if (isHeadEditor) loadTerminologyReport();
+    if (isHeadEditor && TERM_ISSUES_SHOWN) loadTerminologyReport(); // §C267
   }
 
   /** Most ids to list per violation before collapsing the rest into a count. */
@@ -3521,8 +3527,14 @@
       const saveResult = await saveRetry.attempt(retryKey, saveUrl, saveOptions);
 
       // Live terminology QA (non-blocking): warn if the edit contradicts an
-      // approved term. Advisory only — the save already succeeded.
-      if (saveResult && Array.isArray(saveResult.termWarnings) && saveResult.termWarnings.length) {
+      // approved term. Advisory only — the save already succeeded. Not shown while
+      // TERM_ISSUES_SHOWN is off (§C267).
+      if (
+        TERM_ISSUES_SHOWN &&
+        saveResult &&
+        Array.isArray(saveResult.termWarnings) &&
+        saveResult.termWarnings.length
+      ) {
         // ⚠️ THE SERVER'S OWN `message`, NOT A RECONSTRUCTION — whole-branch
         // review, 2026-08-11. This used to rebuild the text from `english` and
         // `expected` and append a hardcoded "fannst ekki í þýðingunni", which is

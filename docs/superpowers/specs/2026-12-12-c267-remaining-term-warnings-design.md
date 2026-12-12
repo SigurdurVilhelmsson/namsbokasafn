@@ -1,7 +1,8 @@
 # Hide the last two displays of the term warnings (§C267)
 
-> **DRAFT, for [USER]'s approval.** Nothing is built yet. Once approved this is the design record (evidence, never
-> status). Status lives in the register (`docs/plans/2026-07-21-post-item17-followup-campaign.md`, §C267).
+> 🧊 **APPROVED by [USER] 2026-12-12** ("I approve the §C267 design; build it test-first, don't push."). Frozen from
+> that date: this is the design record (evidence, never status). Status lives in the register
+> (`docs/plans/2026-07-21-post-item17-followup-campaign.md`, §C267).
 
 ## 1. Intent
 
