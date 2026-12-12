@@ -4,7 +4,8 @@ On 2026-12-12 [USER] ruled on 103 cases on a private page, "Display cases to rul
 whose release version showed a fault that the live page does not have. The rule behind it is [USER]'s of 10
 December: "a case the live page lacks is fixed or accepted in writing before the sync, and one live already shows
 holds nothing back". 99 cases were ruled fix, 4 accept. Later that day [USER] ruled on the 57 faults that looking at the
-pictures had turned up: five to fix, and the other 52 accepted as they are (§4).
+pictures had turned up: five to fix, and the other 52 accepted as they are. [USER] then also accepted what the look at
+those five had found (§4).
 
 The fixes are on the branch `fix/chem-display-rulings-2026-12-12`, cut from `c89d2f6ee`. This folder holds the
 rulings and the checks. Status and what is still open: the campaign register's 2026-12-12 ⏭ entry for the display
@@ -123,18 +124,20 @@ on the enlarged pictures.
   `first-edition` (it is the main delivery of Chemistry 2e), is cropped as published. But it is the drawing from before
   OpenStax's contrast revision: its lines are rgb 128,129,132, as live's are, and the published picture's are 88,87,92.
   Against the blue ground that is a contrast of about 3 to 1 instead of more than 5 to 1. The text is not affected. The
-  selected tree normally wins over the main delivery ([USER], 2026-09-04), so this figure is an exception to that ruling.
+  selected tree normally wins over the main delivery ([USER], 2026-09-04), so this figure is an exception to that ruling,
+  which [USER] accepted (below).
 - **The other 52 are accepted as they are:** 30 minor and 22 trivial, 45 from before this branch and 7 from its own words
   or placements. `faults.tsv` names each one.
 - **A second look** (`five-second-look.tsv`): two other agents looked at the five new pictures, and a third re-checked
   each report. Four of the faults were gone. In `10_07_XRyDiff2` the two labels still stood close, so the right one was
   moved another 4 pt, and a fresh agent judged the final picture: clearly two labels, with the gap live has (36 px
   against 35, at 1200 px wide).
-- **Five trivial points that the ruling does not cover,** because nobody had reported them before. Live does not have
+- **Five trivial points that the ruling on the 57 did not cover,** because nobody had reported them before. Live does not have
   them. *Sýnisblanda* in `11_04_LabDistill` stands a little below the end of its pointer. The two process names in
   `21_01_BindEnergy` are set smaller than the axis numbers. In `10_07_XRyDiff2` the pointer to *Geislasafnari* meets the
   label's start instead of its middle (from the move), the one to *Kristallað efni* starts right of the second word, and
   the frame of the green square lies on the picture's edge.
+- **The ruling on those and on 4.3's lines,** [USER], 2026-12-12: "Yes, I accept the five trivial points in 11.4, 21.1 and Figure 10.66 as they are, and the paler lines in the 4.3 chart as an exception to my 4 September ruling. Record both in the register on PR #990 and update the dashboard to match. Leave the merge to me."
 
 The outcome column is Claude's; "live has it" and the severity are the re-checkers'. For "there before", Claude compared
 the picture of `c89d2f6ee` with the new one where the fault touches a label this branch changed, and for the five; the
