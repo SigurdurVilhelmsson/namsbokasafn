@@ -57,6 +57,14 @@
   // second save of such a segment is sent: if the first then failed, its retry would land after the second and put
   // the older text back. Kept when the unit is left or loaded again, because the save goes on.
   const edSegmentsInFlight = new Set();
+  // §C218 (D16): the text of each segment's last save whose outcome the page does not know: on its way, or failed and
+  // so perhaps in the retry queue, from where it can still land. Until it lands or is refused, the server holds that
+  // text or the one before it, so a row counts as saved only when its text equals both (edTrackText). Emptied when a
+  // unit opens.
+  let edUnsettledTexts = {};
+  // §C218 (D16): by the retry queue's key, the pending changes the last save under it was taken from. A replay is
+  // recorded on the rows only while they are still the same ones (edOnReplayed).
+  const edSentFrom = new Map();
   var ED_AUTOSAVE_MS = 60000;
 
   const ED_API_BASE = '/api/localization-editor';
@@ -159,17 +167,11 @@
 
     var segments = edSegmentsPayload(saveableKeys);
     var sentFrom = edPendingChanges;
-    edMarkInFlight(segments);
+    var moduleId = edCurrentModuleId;
+    var retryKey = 'loc-auto:' + edCurrentBook + '/' + edCurrentChapter + '/' + moduleId;
+    edMarkSent(retryKey, segments);
 
-    var saveUrl =
-      ED_API_BASE +
-      '/' +
-      edCurrentBook +
-      '/' +
-      edCurrentChapter +
-      '/' +
-      edCurrentModuleId +
-      '/save-all';
+    var saveUrl = edUnitUrl() + '/save-all';
     // I15-R5: mark machine autosaves so the server skips the version snapshot
     // (explicit saves and approvals still snapshot).
     var saveBody = { segments: segments, autosave: true };
@@ -182,35 +184,25 @@
     };
 
     try {
-      var result = await saveRetry.attempt(
-        'loc-auto:' + edCurrentBook + '/' + edCurrentChapter + '/' + edCurrentModuleId,
-        saveUrl,
-        saveOptions
-      );
+      var result = await saveRetry.attempt(retryKey, saveUrl, saveOptions);
+      if (edIsOpenUnit(saveUrl)) edLearnFileTime(result.lastModified);
       if (edPendingChanges !== sentFrom) return; // the unit was left or loaded again (edSaveSingleSegment)
-
-      if (result.lastModified != null) edLastModified = result.lastModified;
 
       // Blocked segments (excluded from the batch above) stay pending, so they keep counting as unsaved and manual
       // "Vista allt" can still explain them.
-      segments.forEach(function (item) {
-        edRecordLanded(item);
-        edRecordSavedCategory(item, result.pending);
-      });
+      edRecordLanded(segments, result.pending);
       if (Object.keys(edPendingChanges).length === 0) {
         edClearDraft();
       } else {
         edSaveDraft();
       }
-
-      edModuleData.localizedCount = edModuleData.segments.filter(function (s) {
-        return s.hasLocalized;
-      }).length;
-      edLastServerSaveTime = Date.now();
-      edRenderStats();
-      edUpdateProgress();
-      edUpdateSaveStatusBar();
+      edShowLanded();
     } catch (err) {
+      if (err.status === 409 && edPendingChanges !== sentFrom) {
+        edTellLateConflict(saveUrl, moduleId, err);
+        return;
+      }
+      if (err.status) edForgetRefused(segments);
       if (err.status === 409) {
         // Conflict — stop autosave and prompt user to reload (matches manual save behavior)
         if (edAutoSaveTimer) {
@@ -231,7 +223,7 @@
         edUpdateSaveStatusBar();
       }
     } finally {
-      edClearInFlight(segments);
+      edRelease(segments);
       edSaveInFlight = false;
     }
   }
@@ -529,6 +521,7 @@
       edCurrentModuleId = moduleId;
       edPendingChanges = {};
       edSelectedCategories = {};
+      edUnsettledTexts = {};
 
       edModuleData = await fetchJson(
         ED_API_BASE + '/' + edCurrentBook + '/' + edCurrentChapter + '/' + moduleId,
@@ -872,7 +865,8 @@
       '" ' +
       'id="ta-' +
       edCssId(seg.segmentId) +
-      '">' +
+      // The parser drops one line break right after the tag: this one, so that the text keeps its own.
+      '">\n' +
       escapeHtml(currentContent) +
       '</textarea>' +
       '<span class="save-indicator" id="ind-' +
@@ -927,12 +921,21 @@
     return seg.hasLocalized ? seg.localized : seg.faithful;
   }
 
-  /** Record `newContent` as the segment's text: an unsaved change, or none when it is the saved text. Marks the row. */
-  function edTrackText(seg, newContent) {
+  /**
+   * Record `newContent` as the segment's text, and mark the row: no unsaved change when it is the saved text and no save
+   * whose outcome is unknown carries another one (edUnsettledTexts), otherwise one.
+   * @param {boolean} [categoryUnsaved] - the category is to be sent, whatever the text is
+   */
+  function edTrackText(seg, newContent, categoryUnsaved) {
     var segmentId = seg.segmentId;
     var ta = document.getElementById('ta-' + edCssId(segmentId));
+    var sent = edUnsettledTexts[segmentId];
 
-    if (newContent !== edSavedText(seg)) {
+    if (
+      newContent !== edSavedText(seg) ||
+      (sent !== undefined && newContent !== sent) ||
+      categoryUnsaved
+    ) {
       edPendingChanges[segmentId] = {
         content: newContent,
         category: edShownCategory(segmentId),
@@ -948,12 +951,13 @@
     }
 
     var ind = document.getElementById('ind-' + edCssId(segmentId));
-    if (ind)
-      ind.textContent = edPendingChanges[segmentId]
-        ? 'Breytt'
-        : seg.hasLocalized
-          ? 'Vista\u00F0'
-          : '';
+    if (ind) ind.textContent = edIndicatorText(seg);
+  }
+
+  /** What a row's indicator says when no save of it is on its way. */
+  function edIndicatorText(seg) {
+    if (edPendingChanges[seg.segmentId]) return 'Breytt';
+    return seg.hasLocalized ? 'Vista\u00F0' : '';
   }
 
   function edOnSegmentBlur(_segmentId) {
@@ -1075,51 +1079,155 @@
     });
   }
 
-  /** @param {Array<{segmentId: string}>} items - what a save carries */
-  function edMarkInFlight(items) {
+  /** The open unit's address: every save of it is sent to one below this. */
+  function edUnitUrl() {
+    return ED_API_BASE + '/' + edCurrentBook + '/' + edCurrentChapter + '/' + edCurrentModuleId;
+  }
+
+  /** @param {string} saveUrl - where a save was sent, perhaps before another unit was opened */
+  function edIsOpenUnit(saveUrl) {
+    return edModuleData !== null && saveUrl.indexOf(edUnitUrl() + '/') === 0;
+  }
+
+  /**
+   * A save of the open unit landed and gave its file this time, so the next save must carry it: with the one before, it
+   * would be refused as another person's change. Answers can come out of order, so the time only moves forward.
+   * @param {number|null|undefined} lastModified - none when the save was held for review: the file is as it was
+   */
+  function edLearnFileTime(lastModified) {
+    if (lastModified == null) return;
+    if (edLastModified === null || lastModified > edLastModified) edLastModified = lastModified;
+  }
+
+  /**
+   * A save that carries `items` is being sent.
+   * @param {string} retryKey - its key in the retry queue, should it fail
+   * @param {Array<{segmentId: string, content: string}>} items
+   */
+  function edMarkSent(retryKey, items) {
+    edSentFrom.set(retryKey, edPendingChanges);
     items.forEach(function (item) {
       edSegmentsInFlight.add(item.segmentId);
+      edUnsettledTexts[item.segmentId] = item.content;
     });
   }
 
-  /** The save that carried `items` has been answered, or has failed. */
-  function edClearInFlight(items) {
+  /** The save that carried `items` has been answered, or has failed: their next save may be sent. */
+  function edRelease(items) {
     items.forEach(function (item) {
       edSegmentsInFlight.delete(item.segmentId);
+      // A press held back meanwhile left the row saying that it is being saved.
+      var ind = document.getElementById('ind-' + edCssId(item.segmentId));
+      var seg = edFindSegment(item.segmentId);
+      if (!ind || !seg || !ind.classList.contains('saving')) return;
+      ind.textContent = edIndicatorText(seg);
+      ind.className = 'save-indicator';
+    });
+  }
+
+  /** The server refused the save that carried `items`: those texts will not land. */
+  function edForgetRefused(items) {
+    items.forEach(function (item) {
+      if (edUnsettledTexts[item.segmentId] === item.content) {
+        delete edUnsettledTexts[item.segmentId];
+      }
+    });
+  }
+
+  /** The open unit's segment with this id, if it has one. */
+  function edFindSegment(segmentId) {
+    if (!edModuleData) return undefined;
+    return edModuleData.segments.find(function (s) {
+      return s.segmentId === segmentId;
     });
   }
 
   /**
-   * A save of one segment landed: what it carried is now the saved text. Text typed since it was sent was not in it, so
-   * that segment stays an unsaved change, which the status line counts, the draft holds and the next save sends.
-   * @param {{segmentId: string, content: string}} item - as it was sent
+   * A save of the open unit landed: what it carried is now what the server holds. Text typed since it was sent was not
+   * in it, so that segment stays an unsaved change, which the status line counts, the draft holds and the next save
+   * sends.
+   * @param {Array<{segmentId: string, content: string, category?: string}>} items - as they were sent
+   * @param {boolean} held - the review tier is on: the edits wait for a head editor. Their category is not saved yet,
+   *   so the rows show none; and a held edit takes a new category without a new text, so one picked since is unsaved.
    */
-  function edRecordLanded(item) {
-    var segmentId = item.segmentId;
-    var seg = edModuleData.segments.find(function (s) {
-      return s.segmentId === segmentId;
+  function edRecordLanded(items, held) {
+    items.forEach(function (item) {
+      var segmentId = item.segmentId;
+      var seg = edFindSegment(segmentId);
+      if (!seg) {
+        delete edPendingChanges[segmentId];
+        return;
+      }
+      // A row the filter hides has no box: its text is the pending change, or with none the text saved before this save.
+      var ta = document.getElementById('ta-' + edCssId(segmentId));
+      var pending = edPendingChanges[segmentId];
+      var textNow = ta ? ta.value : pending ? pending.content : edSavedText(seg);
+      var categoryChanged = edShownCategory(segmentId) !== (item.category || '');
+      seg.localized = item.content;
+      seg.hasLocalized = true;
+      if (edUnsettledTexts[segmentId] === item.content) delete edUnsettledTexts[segmentId];
+      edTrackText(seg, textNow, held && categoryChanged);
+      var ind = document.getElementById('ind-' + edCssId(segmentId));
+      if (ind) ind.className = 'save-indicator' + (edPendingChanges[segmentId] ? '' : ' saved');
+      if (!held) edRecordSavedCategory(item);
     });
-    if (!seg) {
-      delete edPendingChanges[segmentId];
-      return;
-    }
-    // A row the filter hides has no box: its text is the pending change, or with none the text saved before this save.
-    var ta = document.getElementById('ta-' + edCssId(segmentId));
-    var pending = edPendingChanges[segmentId];
-    var textNow = ta ? ta.value : pending ? pending.content : edSavedText(seg);
-    seg.localized = item.content;
-    seg.hasLocalized = true;
-    edTrackText(seg, textNow);
-    var ind = document.getElementById('ind-' + edCssId(segmentId));
-    if (ind) ind.className = 'save-indicator' + (edPendingChanges[segmentId] ? '' : ' saved');
+  }
+
+  /** After a save landed: the counts, the progress bar and the status line. */
+  function edShowLanded() {
+    edModuleData.localizedCount = edModuleData.segments.filter(function (s) {
+      return s.hasLocalized;
+    }).length;
+    edLastServerSaveTime = Date.now();
+    edRenderStats();
+    edUpdateProgress();
+    edUpdateSaveStatusBar();
+  }
+
+  /**
+   * The retry queue sent a failed save of Pass 2 again, and it landed. The save itself was answered as failed, so this
+   * is where the page learns of it. When the unit has been opened again since it was sent, or another page sent it,
+   * the rows are not the ones it was taken from, and only its file time is of use.
+   * @param {{key: string, url: string, body: string}} item - as it was queued
+   * @param {{lastModified?: number, pending?: boolean}|null} result - null when the answer was not readable
+   */
+  function edOnReplayed(item, result) {
+    if (!edIsOpenUnit(item.url)) return;
+    edLearnFileTime(result && result.lastModified);
+    if (edSentFrom.get(item.key) !== edPendingChanges) return;
+    var sent = JSON.parse(item.body);
+    edRecordLanded(sent.segments || [sent], !!(result && result.pending));
+    edSaveDraft();
+    edShowLanded();
+    // "Vista allt" said it had failed.
+    var globalInd = document.getElementById('global-save-indicator');
+    if (globalInd.textContent === UI.save.errorIndicator) globalInd.textContent = '';
+  }
+  ['loc:', 'loc-all:', 'loc-auto:'].forEach(function (prefix) {
+    saveRetry.setKeyPolicy(prefix, { onReplayed: edOnReplayed });
+  });
+
+  /**
+   * A save was refused as a conflict after its unit was left or loaded again. The question a conflict asks is about the
+   * open unit, so it is not asked: a message names the unit that was left. A unit loaded again shows the newest text
+   * already, so then there is nothing to say.
+   */
+  function edTellLateConflict(saveUrl, moduleId, err) {
+    if (!edIsOpenUnit(saveUrl)) saveRetry.showToast(moduleId + ': ' + err.message, 'error', true);
   }
 
   async function edSaveSingleSegment(segmentId) {
-    // Not sent while another save carries this segment. The text stays an unsaved change, for the next press or save.
-    if (edSegmentsInFlight.has(segmentId)) return;
     var ta = document.getElementById('ta-' + edCssId(segmentId));
     var ind = document.getElementById('ind-' + edCssId(segmentId));
     if (!ta) return;
+
+    // Not sent while another save carries this segment. The text stays an unsaved change, for the next press or save,
+    // and the row says that the segment is being saved until that save is answered (edRelease).
+    if (edSegmentsInFlight.has(segmentId)) {
+      ind.textContent = UI.save.saving;
+      ind.className = 'save-indicator saving';
+      return;
+    }
 
     var content = ta.value;
 
@@ -1149,15 +1257,7 @@
     ind.textContent = UI.save.saving;
     ind.className = 'save-indicator saving';
 
-    var saveUrl =
-      ED_API_BASE +
-      '/' +
-      edCurrentBook +
-      '/' +
-      edCurrentChapter +
-      '/' +
-      edCurrentModuleId +
-      '/save';
+    var saveUrl = edUnitUrl() + '/save';
     var category = edShownCategory(segmentId);
     var saveBody = { segmentId: segmentId, content: content };
     if (category) saveBody.category = category;
@@ -1170,33 +1270,29 @@
     };
 
     var sentFrom = edPendingChanges;
-    edMarkInFlight([saveBody]);
+    var moduleId = edCurrentModuleId;
+    var retryKey =
+      'loc:' + edCurrentBook + '/' + edCurrentChapter + '/' + moduleId + ':' + segmentId;
+    edMarkSent(retryKey, [saveBody]);
     try {
-      var result = await saveRetry.attempt(
-        'loc:' + edCurrentBook + '/' + edCurrentChapter + '/' + edCurrentModuleId + ':' + segmentId,
-        saveUrl,
-        saveOptions
-      );
+      var result = await saveRetry.attempt(retryKey, saveUrl, saveOptions);
+
+      // Update conflict tracking with new mtime
+      if (edIsOpenUnit(saveUrl)) edLearnFileTime(result.lastModified);
 
       // The unit was left, or is being loaded again, since the save was sent (both empty the pending changes): its
       // rows and its draft are no longer the ones this save was taken from.
       if (edPendingChanges !== sentFrom) return;
 
-      // Update conflict tracking with new mtime
-      if (result.lastModified != null) edLastModified = result.lastModified;
-
-      edRecordLanded(saveBody);
+      edRecordLanded([saveBody], result.pending);
       edSaveDraft(); // update draft (or clear if empty)
-      edRecordSavedCategory(saveBody, result.pending);
-
-      edModuleData.localizedCount = edModuleData.segments.filter(function (s) {
-        return s.hasLocalized;
-      }).length;
-      edLastServerSaveTime = Date.now();
-      edRenderStats();
-      edUpdateProgress();
-      edUpdateSaveStatusBar();
+      edShowLanded();
     } catch (err) {
+      if (err.status === 409 && edPendingChanges !== sentFrom) {
+        edTellLateConflict(saveUrl, moduleId, err);
+        return;
+      }
+      if (err.status) edForgetRefused([saveBody]);
       if (err.status === 409) {
         ind.textContent = UI.save.conflict;
         ind.className = 'save-indicator error';
@@ -1216,7 +1312,7 @@
         alert(UI.common.errorSaving + err.message);
       }
     } finally {
-      edClearInFlight([saveBody]);
+      edRelease([saveBody]);
     }
   }
 
@@ -1258,17 +1354,11 @@
 
     var segments = edSegmentsPayload(keys);
     var sentFrom = edPendingChanges;
-    edMarkInFlight(segments);
+    var moduleId = edCurrentModuleId;
+    var retryKey = 'loc-all:' + edCurrentBook + '/' + edCurrentChapter + '/' + moduleId;
+    edMarkSent(retryKey, segments);
 
-    var saveUrl =
-      ED_API_BASE +
-      '/' +
-      edCurrentBook +
-      '/' +
-      edCurrentChapter +
-      '/' +
-      edCurrentModuleId +
-      '/save-all';
+    var saveUrl = edUnitUrl() + '/save-all';
     var saveBody = { segments: segments };
     if (edLastModified != null) saveBody.lastModified = edLastModified;
     var saveOptions = {
@@ -1279,30 +1369,18 @@
     };
 
     try {
-      var result = await saveRetry.attempt(
-        'loc-all:' + edCurrentBook + '/' + edCurrentChapter + '/' + edCurrentModuleId,
-        saveUrl,
-        saveOptions
-      );
+      var result = await saveRetry.attempt(retryKey, saveUrl, saveOptions);
 
+      // Update conflict tracking with new mtime
+      if (edIsOpenUnit(saveUrl)) edLearnFileTime(result.lastModified);
       if (edPendingChanges !== sentFrom) {
         globalInd.textContent = ''; // the unit was left or loaded again (edSaveSingleSegment)
         return;
       }
 
-      // Update conflict tracking with new mtime
-      if (result.lastModified != null) edLastModified = result.lastModified;
-
-      segments.forEach(function (item) {
-        edRecordLanded(item);
-        if (!result.pending) edRecordSavedCategory(item, false);
-      });
+      edRecordLanded(segments, result.pending);
       if (Object.keys(edPendingChanges).length === 0) edClearDraft();
       else edSaveDraft();
-
-      edModuleData.localizedCount = edModuleData.segments.filter(function (s) {
-        return s.hasLocalized;
-      }).length;
 
       if (result.pending) {
         globalInd.textContent = 'Sent í yfirlestur (' + result.submittedSegments + ')';
@@ -1314,17 +1392,21 @@
         globalInd.textContent = '';
       }, 3000);
 
-      edLastServerSaveTime = Date.now();
       edRenderSegments();
-      edRenderStats();
-      edUpdateProgress();
-      edUpdateSaveStatusBar();
+      edShowLanded();
       edLoadReviewState();
 
       // Reset autosave timer to avoid redundant save right after manual save
       if (edAutoSaveTimer) clearInterval(edAutoSaveTimer);
       edAutoSaveTimer = setInterval(edAutoSave, ED_AUTOSAVE_MS);
     } catch (err) {
+      var left = edPendingChanges !== sentFrom;
+      if (err.status === 409 && left) {
+        globalInd.textContent = '';
+        edTellLateConflict(saveUrl, moduleId, err);
+        return;
+      }
+      if (err.status) edForgetRefused(segments);
       if (err.status === 409) {
         if (edAutoSaveTimer) {
           clearInterval(edAutoSaveTimer);
@@ -1342,13 +1424,13 @@
         }
         return;
       }
-      globalInd.textContent = UI.save.errorIndicator;
+      globalInd.textContent = left ? '' : UI.save.errorIndicator;
       globalInd.className = 'save-indicator error';
       if (!saveRetry.isRetryable(err)) {
         alert(UI.common.errorSaving + err.message);
       }
     } finally {
-      edClearInFlight(segments);
+      edRelease(segments);
       edSaveInFlight = false;
       saveAllBtn.disabled = false;
       saveAllBtn.classList.remove('btn-loading');
@@ -1713,15 +1795,14 @@
 
   /**
    * §C210: after a save, record the category it carried as saved and redraw the row's badge. A choice made since it was
-   * sent stays for the next save. A held edit (review enforced) is not saved yet: its category shows on approval.
+   * sent stays for the next save.
    * @param {{segmentId: string, category?: string}} item - as it was sent
-   * @param {boolean} held
    */
-  function edRecordSavedCategory(item, held) {
+  function edRecordSavedCategory(item) {
     var segmentId = item.segmentId;
     var category = item.category || '';
     if (edSelectedCategories[segmentId] === category) delete edSelectedCategories[segmentId];
-    if (held || !category) return;
+    if (!category) return;
     edSegmentCategories[segmentId] = category;
     var row = document.getElementById('row-' + edCssId(segmentId));
     var ind = document.getElementById('ind-' + edCssId(segmentId));
