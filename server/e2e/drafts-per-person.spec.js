@@ -75,6 +75,12 @@ const figureBlock = (page) =>
   page.locator(
     `[data-figure-card="${FIGURE}"] [data-block-input][data-block-key="${FIGURE_BLOCK}"]`
   );
+/** Open the figure fold: every unit opens with it closed, except where restored text opened it. */
+const openFigures = async (page) => {
+  const line = page.locator('#figure-review-section > summary');
+  await expect(line).toBeVisible({ timeout: 10000 });
+  if (!(await line.evaluate((el) => el.parentElement.open))) await line.click();
+};
 /** The figure text a test types: its sentinel, so it can be told from every other run's. */
 const figureText = (sentinel) => `Fjöldi ${sentinel}`;
 
@@ -237,6 +243,7 @@ async function leaveDrafts(page, picked, sentinel) {
     await row.locator('textarea').fill(picked.editedContent, { timeout: 1000 });
   }).toPass({ timeout: 10000 });
   await row.locator('textarea').dispatchEvent('input');
+  await openFigures(page);
   await figureBlock(page).fill(figureText(sentinel), { timeout: 10000 });
   await expect.poll(() => draftKeysHolding(page, sentinel), { timeout: 15000 }).toHaveLength(1);
   await expect.poll(() => figDraftKeysHolding(page, sentinel), { timeout: 15000 }).toHaveLength(1);
@@ -452,6 +459,7 @@ test.describe('§C218: unsaved text stays with the person who typed it', () => {
     // A types into a figure block and leaves it unsaved; the figure draft timer stores it.
     await signIn(page, PERSON_A);
     await openUnit(page, 'goto');
+    await openFigures(page);
     await figureBlock(page).fill(figureText(sentinel), { timeout: 10000 });
     await expect
       .poll(() => figDraftKeysHolding(page, sentinel), { timeout: 15000 })
@@ -465,6 +473,7 @@ test.describe('§C218: unsaved text stays with the person who typed it', () => {
     const figuresB = figuresLoaded(page);
     await openUnit(page, 'reload');
     await figuresB;
+    await openFigures(page);
     await expect(figureBlock(page)).toBeVisible({ timeout: 10000 });
     expect(await inFigureInputs(page, sentinel)).toBe(false);
     const figValueA = await stored(page, figKeyA);
@@ -525,6 +534,7 @@ test.describe('§C218: unsaved text stays with the person who typed it', () => {
     await expect(page.locator('#segments-body tr').first()).toBeVisible({ timeout: 10000 });
     await background;
     await figures;
+    await openFigures(page);
     await expect(figureBlock(page)).toBeVisible({ timeout: 10000 });
     // Nothing of A's was asked, restored or shown, before the reload or after it...
     expect(asked.slice(beforeOpen).filter((m) => !m.startsWith('beforeunload:'))).toEqual([]);

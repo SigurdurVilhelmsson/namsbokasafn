@@ -1071,6 +1071,12 @@
    */
   let figuresModuleId = null;
 
+  /**
+   * The unit (openUnit's key) the fold's open or closed state belongs to. Every unit opens folded; a reload of the same
+   * unit, after a save or a refusal, leaves the fold as the editor had it. leaveModule clears it.
+   */
+  let figureFoldUnit = null;
+
   /** What is in the figure inputs right now, keyed the way the payload is. */
   function captureLiveFigureEdits() {
     const live = {};
@@ -1138,6 +1144,9 @@
     const requestedModule = currentModuleId; // capture at call time
     // Read the inputs BEFORE the clear below destroys them.
     const live = preserve && figuresModuleId === moduleId ? captureLiveFigureEdits() : {};
+    const section = document.getElementById('figure-review-section');
+    if (section && figureFoldUnit !== openUnit()) section.open = false;
+    figureFoldUnit = openUnit();
     // Clear FIRST: a module with no reviewable figures must show none, and a
     // re-load must not stack a second copy of every card.
     figuresModuleId = null;
@@ -1150,7 +1159,12 @@
       const data = await res.json();
       if (currentModuleId !== requestedModule) return; // stale after parse
       const figures = data.figures || [];
-      renderFigureCards(figures);
+      // The server names the roles its figure saves refuse (lib/heldBookWrites.js rolesRefused), so this page keeps no
+      // list of its own. For them there is nothing to type in, so nothing to carry, restore or draft either:
+      // figuresModuleId stays null, and a draft stored earlier is left as it is.
+      const readOnly = (data.readOnlyFor || []).includes(getEffectiveRole());
+      renderFigureCards(figures, { readOnly });
+      if (readOnly) return;
       figuresModuleId = moduleId;
       applyFigureEdits(figureDrafts.unsavedFigureEdits(figures, live, justSaved));
       if (!preserve) figRestoreDraft(figures);
@@ -1241,22 +1255,36 @@
       // Through the same decision the rebuild uses: a draft older than the
       // server's own value must not resurrect text an editor already saved
       // elsewhere, and a figure that has since gone must not come back.
-      applyFigureEdits(figureDrafts.unsavedFigureEdits(figures, draft.figures || {}, null));
+      const edits = figureDrafts.unsavedFigureEdits(figures, draft.figures || {}, null);
+      applyFigureEdits(edits);
+      // The marker on the block is the only notice (see above), so the fold must not cover it.
+      if (Object.keys(edits).length) document.getElementById('figure-review-section').open = true;
       tabGuard.clearDraftsByPrefix(prefix);
     } catch {
       tabGuard.clearDraftsByPrefix(prefix);
     }
   }
 
-  function renderFigureCards(figures) {
+  /**
+   * @param {object[]} figures
+   * @param {{readOnly?: boolean}} [options] readOnly: for a reader whose figure saves the server refuses
+   */
+  function renderFigureCards(figures, { readOnly = false } = {}) {
     const container = figureCardsContainer();
     const section = document.getElementById('figure-review-section');
     if (!container || !section) return;
     container.replaceChildren();
     // A figure with no sidecar is not returned at all (there are ~1,500
     // untranslated OpenStax figures), so an empty list is the ordinary case.
-    section.style.display = figures.length ? 'block' : 'none';
-    for (const fig of figures) container.appendChild(renderFigureCard(fig));
+    // ⚠️ `visibility`, not `display`: the line keeps its space, so the rows below never move when it appears.
+    section.style.visibility = figures.length ? 'visible' : 'hidden';
+    const heading = document.getElementById('figure-review-heading');
+    if (heading && figures.length) {
+      const words = readOnly ? 'Þýddar myndir' : 'Myndatexti til yfirlestrar';
+      heading.textContent = `${words} (${figures.length})`;
+    }
+    const renderCard = readOnly ? renderFigureCardReadOnly : renderFigureCard;
+    for (const fig of figures) container.appendChild(renderCard(fig));
   }
 
   function figureWarning(text) {
@@ -1424,19 +1452,7 @@
     header.append(name, badge);
     card.appendChild(header);
 
-    // The picture the text belongs to. Rendered ONLY when the server offered a
-    // URL: a figure whose image has not been composed yet gets no element at
-    // all, rather than a broken-image icon on a card that is otherwise fine.
-    if (fig.imageUrl) {
-      const img = document.createElement('img');
-      img.className = 'figure-card-image';
-      img.setAttribute('data-figure-image', '');
-      img.alt = `Þýdd mynd: ${basename}`;
-      img.loading = 'lazy';
-      // Through the DOM, never innerHTML — the rule this whole card follows.
-      img.src = fig.imageUrl;
-      card.appendChild(img);
-    }
+    appendFigureImage(card, fig);
 
     // Only ever non-null once a review row exists (a flag or an approval note).
     if (fig.note) {
@@ -1500,6 +1516,59 @@
 
     actions.append(noteInput, approve, flag);
     card.appendChild(actions);
+    return card;
+  }
+
+  /**
+   * The picture the text belongs to. Rendered ONLY when the server offered a
+   * URL: a figure whose image has not been composed yet gets no element at
+   * all, rather than a broken-image icon on a card that is otherwise fine.
+   */
+  function appendFigureImage(card, fig) {
+    if (!fig.imageUrl) return;
+    const img = document.createElement('img');
+    img.className = 'figure-card-image';
+    img.setAttribute('data-figure-image', '');
+    img.alt = `Þýdd mynd: ${fig.basename}`;
+    img.loading = 'lazy';
+    // Through the DOM, never innerHTML — the rule this whole card follows.
+    img.src = fig.imageUrl;
+    card.appendChild(img);
+  }
+
+  /**
+   * A figure for reading: its name, its picture and its labels, English beside Icelandic. No field, button, review
+   * state, note or warning: those belong to a review this reader cannot do (the server refuses it).
+   */
+  function renderFigureCardReadOnly(fig) {
+    const card = document.createElement('section');
+    card.className = 'figure-card';
+    card.setAttribute('data-figure-card', fig.basename);
+
+    const header = document.createElement('header');
+    header.className = 'figure-card-header';
+    const name = document.createElement('code');
+    name.textContent = fig.basename;
+    header.appendChild(name);
+    card.appendChild(header);
+    appendFigureImage(card, fig);
+
+    const list = document.createElement('ul');
+    list.className = 'figure-blocks';
+    list.setAttribute('data-figure-blocks', '');
+    for (const [key, text] of Object.entries(fig.blocks || {})) {
+      const li = document.createElement('li');
+      li.className = 'figure-block';
+      const label = document.createElement('code');
+      label.className = 'figure-block-key';
+      label.textContent = key.replaceAll('|', ' '); // '|' is a line break in the picture
+      const is = document.createElement('span');
+      is.className = 'figure-block-text';
+      is.textContent = text == null ? '' : String(text);
+      li.append(label, is);
+      list.appendChild(li);
+    }
+    card.appendChild(list);
     return card;
   }
 
@@ -4248,6 +4317,7 @@
     document.getElementById('editor-container').style.display = 'none';
     document.getElementById('module-selector').style.display = 'block';
     document.getElementById('save-status-bar').style.display = 'none';
+    figureFoldUnit = null; // opened again, the unit starts with its figures folded
     moduleData = null;
     termData = null;
     repetitionData = {};

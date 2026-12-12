@@ -33,6 +33,20 @@ const pipelineHold = (book) => own(PIPELINE_HOLDS, book);
 /** @returns {string|null} why non-admins may not save figure corrections for this book */
 const figureReviewClosed = (book) => own(FIGURE_REVIEW_CLOSED, book);
 
+/** Whether `holdFor(book)` refuses this role: the one rule the guard applies and `rolesRefused` reports. */
+const refuses = (holdFor, book, role) => Boolean(holdFor(book)) && role !== ROLES.ADMIN;
+
+/**
+ * The roles the guard below refuses for this book, [] when there is no hold. A page that shows something as read-only
+ * asks this (GET .../figures, `readOnlyFor`) instead of keeping its own list of books or roles.
+ *
+ * @param {(book: string) => string|null} holdFor
+ * @param {string} book
+ * @returns {string[]}
+ */
+const rolesRefused = (holdFor, book) =>
+  Object.values(ROLES).filter((role) => refuses(holdFor, book, role));
+
 /**
  * Express middleware: answer 423 {held: true} to a non-admin when `holdFor(book)` names a hold.
  * Place it after the route's auth middleware, so req.user is set. `label` marks the returned
@@ -44,9 +58,9 @@ const figureReviewClosed = (book) => own(FIGURE_REVIEW_CLOSED, book);
  */
 function refuseHeldForNonAdmins(holdFor, bookFrom, label) {
   const guard = (req, res, next) => {
-    const reason = holdFor(bookFrom(req));
-    if (reason && req.user?.role !== ROLES.ADMIN) {
-      return res.status(423).json({ error: reason, held: true });
+    const book = bookFrom(req);
+    if (refuses(holdFor, book, req.user?.role)) {
+      return res.status(423).json({ error: holdFor(book), held: true });
     }
     return next();
   };
@@ -58,5 +72,6 @@ module.exports = {
   HELD_FOR_PIPELINE: Object.freeze(Object.keys(PIPELINE_HOLDS)),
   pipelineHold,
   figureReviewClosed,
+  rolesRefused,
   refuseHeldForNonAdmins,
 };
