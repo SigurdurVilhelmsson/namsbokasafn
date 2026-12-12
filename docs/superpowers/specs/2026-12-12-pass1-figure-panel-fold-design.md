@@ -127,3 +127,20 @@ interface review, not here.
 Approval, build and review on the local branch `fix/pass1-figure-panel-fold`; a push and a PR on [USER]'s word, beside
 the §C267 fix; both merged; the calibration passing on `main` with both in; [USER]'s deploy, by 19 December; then the
 stopwatch re-run at that commit, and the freeze PR. Effort: 1 to 1.5 days.
+
+## 10. As built: what the review of the code added (2026-12-12)
+
+Four additions, none of them a new choice:
+
+- **The panel follows the role preview while a unit is open**, both ways. As first built it changed only when the unit
+  was opened again, against §2.
+- **Text typed into a figure field outlives every rebuild of the panel.** It is stored before the cards are cleared, and
+  restored when the fields come back. As first built, a save under a preview dropped the newest text. The same change
+  ends an older loss: text typed less than five seconds before the unit loaded again.
+- **An answer asked for under the role no longer previewed is not drawn.**
+- **`readOnlyFor` names what the figure-review hold refuses, and not every refusal** (§4 says the page and the server
+  cannot disagree). A book closed to editing altogether is refused before that hold, so its list is empty and its fields
+  show, as before this change. Only the test fixture is such a book with figure text today.
+
+Seen and left as it was: with the fold open, a full reload of the unit puts a reader of the first rows several thousand
+pixels away, because the cards are cleared and drawn again. Before the fold it happened to everyone.

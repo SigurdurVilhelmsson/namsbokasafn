@@ -1077,6 +1077,9 @@
    */
   let figureFoldUnit = null;
 
+  /** The role the figures on screen, or on their way, are drawn for: an admin can preview another with a unit open. */
+  let figuresRole = null;
+
   /** What is in the figure inputs right now, keyed the way the payload is. */
   function captureLiveFigureEdits() {
     const live = {};
@@ -1134,16 +1137,21 @@
    *        capturing would file the previous module's text under this one's id.
    * @param {{basename: string, blockKey: string}|null} [opts.justSaved]
    *
-   * A localStorage draft is restored on the NOT-preserve path, i.e. exactly the
-   * module-load one. It cannot live in `loadModule`: the inputs a draft writes
-   * into are created by `renderFigureCards`, which runs here and is not awaited
-   * there. `preserve` therefore selects between the two reasons a rebuild
-   * happens — a fresh module (restore) and a refresh after a save (carry over).
+   * What is typed is stored as a draft first, so it outlives this rebuild however
+   * it ends: fields again, no fields (the read-only list) or no answer. The draft
+   * is restored whenever there were no fields on screen to carry text from: a
+   * fresh module, or fields that come back after the read-only list. It cannot
+   * live in `loadModule`: the inputs a draft writes into are created by
+   * `renderFigureCards`, which runs here and is not awaited there.
    */
   async function loadFigures(moduleId, { preserve = false, justSaved = null } = {}) {
     const requestedModule = currentModuleId; // capture at call time
+    const role = getEffectiveRole();
+    figuresRole = role;
     // Read the inputs BEFORE the clear below destroys them.
-    const live = preserve && figuresModuleId === moduleId ? captureLiveFigureEdits() : {};
+    const carry = preserve && figuresModuleId === moduleId;
+    const live = carry ? captureLiveFigureEdits() : {};
+    figSaveDraft(justSaved);
     const section = document.getElementById('figure-review-section');
     if (section && figureFoldUnit !== openUnit()) section.open = false;
     figureFoldUnit = openUnit();
@@ -1158,16 +1166,17 @@
       if (!res.ok || currentModuleId !== requestedModule) return; // stale
       const data = await res.json();
       if (currentModuleId !== requestedModule) return; // stale after parse
+      if (figuresRole !== role) return; // the role preview changed meanwhile: a newer request draws them
       const figures = data.figures || [];
       // The server names the roles its figure saves refuse (lib/heldBookWrites.js rolesRefused), so this page keeps no
       // list of its own. For them there is nothing to type in, so nothing to carry, restore or draft either:
       // figuresModuleId stays null, and a draft stored earlier is left as it is.
-      const readOnly = (data.readOnlyFor || []).includes(getEffectiveRole());
+      const readOnly = (data.readOnlyFor || []).includes(role);
       renderFigureCards(figures, { readOnly });
       if (readOnly) return;
       figuresModuleId = moduleId;
       applyFigureEdits(figureDrafts.unsavedFigureEdits(figures, live, justSaved));
-      if (!preserve) figRestoreDraft(figures);
+      if (!carry) figRestoreDraft(figures);
       figSaveDraft();
     } catch {
       // Advisory surface: a figure-review outage must never block segment work.
@@ -1179,7 +1188,12 @@
   // FIGURE DRAFTS (localStorage) — survive a reload, a crash, a closed tab
   // ================================================================
 
-  function figSaveDraft() {
+  /**
+   * Store what is typed into the figure fields and not saved; drop the stored draft when that is nothing.
+   * @param {{basename: string, blockKey?: string, note?: boolean}|null} [justSaved] what the server has just taken:
+   *        still on screen, and no longer unsaved
+   */
+  function figSaveDraft(justSaved = null) {
     // Guarded by figuresModuleId, not currentModuleId: see its docstring.
     if (!currentModuleId || figuresModuleId !== currentModuleId) return;
     const key = figureDrafts.figDraftKey(
@@ -1199,14 +1213,17 @@
         const card = row.closest('[data-figure-card]');
         if (!input || !card) continue;
         const basename = card.getAttribute('data-figure-card');
+        const blockKey = input.getAttribute('data-block-key');
+        if (justSaved?.basename === basename && justSaved.blockKey === blockKey) continue;
         unsaved[basename] = unsaved[basename] || { blocks: {} };
-        unsaved[basename].blocks[input.getAttribute('data-block-key')] = input.value;
+        unsaved[basename].blocks[blockKey] = input.value;
       }
       for (const noteInput of container.querySelectorAll('[data-figure-note-input]')) {
         if (!noteInput.value) continue;
         const card = noteInput.closest('[data-figure-card]');
         if (!card) continue;
         const basename = card.getAttribute('data-figure-card');
+        if (justSaved?.basename === basename && justSaved.note) continue;
         unsaved[basename] = unsaved[basename] || { blocks: {} };
         unsaved[basename].note = noteInput.value;
       }
@@ -1225,7 +1242,7 @@
 
   function figStartDraftTimer() {
     if (figDraftTimer) clearInterval(figDraftTimer);
-    figDraftTimer = setInterval(figSaveDraft, 5000);
+    figDraftTimer = setInterval(() => figSaveDraft(), 5000);
   }
 
   /**
@@ -4982,6 +4999,10 @@
     if (currentModuleId) {
       showPipelinePanel();
       showApplyPanel();
+    }
+    // layout.js also sends this event when nothing changed, and an open unit's figures are then left alone.
+    if (openUnit() && getEffectiveRole() !== figuresRole) {
+      loadFigures(currentModuleId, { preserve: true });
     }
   });
 

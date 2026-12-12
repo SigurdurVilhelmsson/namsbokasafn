@@ -70,9 +70,15 @@ test('chemistry, head editor: pictures and labels for reading, and nothing to pr
   page,
 }) => {
   await loginAs(page, 'head-editor');
-  await openUnit(page, CHEM);
   const figures = await listFigures(page, CHEM);
   expect(figures.length).toBeGreaterThan(0);
+  // A review note on the first figure: chemistry has none stored, and it is for the reviewers, not this reader.
+  await page.route(`**${apiOf(CHEM)}/figures`, async (route) => {
+    const answer = await (await route.fetch()).json();
+    answer.figures[0].note = 'zz athugasemd';
+    await route.fulfill({ json: answer });
+  });
+  await openUnit(page, CHEM);
 
   await expect(line(page)).toHaveText(`Þýddar myndir (${figures.length})`);
   await line(page).click();
@@ -95,6 +101,7 @@ test('chemistry, head editor: pictures and labels for reading, and nothing to pr
   const review =
     'input, textarea, button, [data-figure-state], [data-block-warning], .figure-warning';
   await expect(fold(page).locator(review)).toHaveCount(0);
+  await expect(fold(page)).not.toContainText('zz athugasemd');
 });
 
 test('chemistry, admin: the same unit has its fields, buttons, state and warnings', async ({
@@ -274,3 +281,135 @@ test('the fold stays open through a save and a reload of the unit, and closes wh
   await expect(line(page)).toBeVisible();
   expect(await isOpen(page)).toBe(false);
 });
+
+const previewAs = (page, role) => page.locator('#role-preview-select').selectOption(role);
+
+test('the figures follow the role preview while a unit is open, and text typed comes back with the fields', async ({
+  page,
+}) => {
+  await loginAs(page, 'admin');
+  await openUnit(page, CHEM);
+  await line(page).click();
+  const field = page.locator('[data-block-input]').first();
+  await field.fill('zz óvistað');
+
+  await previewAs(page, 'head-editor');
+  await expect(line(page)).toContainText('Þýddar myndir (');
+  await expect(fold(page).locator('input, textarea, button')).toHaveCount(0);
+  await expect(fold(page)).not.toContainText('zz óvistað');
+
+  await previewAs(page, '');
+  await expect(line(page)).toContainText('Myndatexti til yfirlestrar (');
+  await expect(field).toHaveValue('zz óvistað');
+  await expect(field).toBeVisible();
+  await expect(fold(page).locator('[data-block-unsaved]')).toHaveCount(1);
+});
+
+test('an answer for the role no longer previewed is not drawn, and no change asks for nothing', async ({
+  page,
+}) => {
+  await loginAs(page, 'admin');
+  /** @type {() => void} */
+  let release = () => {};
+  const held = new Promise((resolve) => {
+    release = () => resolve(undefined);
+  });
+  let asked = 0;
+  await page.route(`**${apiOf(CHEM)}/figures`, async (route) => {
+    asked += 1;
+    if (asked === 1) await held;
+    await route.continue();
+  });
+  await page.goto(`/editor?book=${CHEM.book}&chapter=${CHEM.chapter}&module=${CHEM.module}`);
+  await expect(firstRow(page)).toBeVisible({ timeout: 15000 });
+  await expect.poll(() => asked).toBe(1);
+
+  await previewAs(page, 'head-editor');
+  await expect(line(page)).toContainText('Þýddar myndir (');
+  const late = page.waitForResponse((r) => r.url().endsWith(`${apiOf(CHEM)}/figures`));
+  release();
+  await late;
+  // layout.js sends this event on every sign-in check, changed or not.
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent('roleVisibilityChanged')));
+  await page.waitForTimeout(500);
+  await expect(line(page)).toContainText('Þýddar myndir (');
+  expect(asked).toBe(2);
+});
+
+test('figure text typed just before the unit is loaded again is kept', async ({ page }) => {
+  await loginAs(page, 'admin');
+  await openUnit(page, FIXTURE);
+  await line(page).click();
+  // A segment save whose answer carries no `unit`: the page loads the whole unit again.
+  await page.route(`**${apiOf(FIXTURE)}/edit`, (route) =>
+    route.fulfill({
+      json: { success: true, editId: 1, updated: false, termWarnings: [], qaFindings: [] },
+    })
+  );
+  const row = firstRow(page);
+  await row.getByRole('button', { name: 'Breyta', exact: true }).click();
+  const box = row.locator('textarea');
+  await box.fill(`${await box.inputValue()} zz`);
+
+  // Last, so that the draft timer (every 5 s) has had no turn when the page loads the unit again.
+  const field = page.locator('[data-block-input]').first();
+  await field.fill('zz óvistað');
+  const answered = page.waitForResponse((r) => r.url().endsWith(`${apiOf(FIXTURE)}/figures`));
+  await row.getByRole('button', { name: 'Vista', exact: true }).click();
+  await answered;
+  await expect(field).toHaveValue('zz óvistað');
+});
+
+/** This tab's stored figure draft for the open unit, or null. */
+const storedDraft = (page, unit) =>
+  page.evaluate((u) => {
+    const w = /** @type {any} */ (window);
+    const key = w.figureDrafts.figDraftKey(
+      w.userStorage.userId(),
+      u.book,
+      u.chapter,
+      u.module,
+      w.tabGuard.tabId
+    );
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw).figures : null;
+  }, unit);
+
+for (const sent of /** @type {const} */ (['a label', 'a note'])) {
+  test(`figures that do not come back after ${sent} is sent: the rest of the typing is stored, and what was sent is not`, async ({
+    page,
+  }) => {
+    await loginAs(page, 'admin');
+    await openUnit(page, FIXTURE);
+    await line(page).click();
+    const cards = page.locator('[data-figure-card]');
+    const [first, second] = [cards.nth(0), cards.nth(1)];
+    const name = (card) => card.getAttribute('data-figure-card');
+    const [firstName, secondName] = [await name(first), await name(second)];
+    const kept = second.locator('[data-block-input]').first();
+    const keptKey = await kept.getAttribute('data-block-key');
+    await kept.fill('zz óvistað');
+    await second.locator('[data-figure-note-input]').fill('zz ósend');
+
+    await page.route(`**${apiOf(FIXTURE)}/figures/**`, (route) =>
+      route.request().method() === 'POST' ? route.fulfill({ json: { ok: true } }) : route.continue()
+    );
+    await page.route(`**${apiOf(FIXTURE)}/figures`, (route) =>
+      route.fulfill({ status: 500, json: { error: 'stub' } })
+    );
+    if (sent === 'a label') {
+      await first.locator('[data-block-input]').first().fill('zz send');
+      await first.locator('[data-block-save]').first().click();
+    } else {
+      await first.locator('[data-figure-note-input]').fill('zz send');
+      await first.locator('[data-figure-approve]').click();
+    }
+    await expect(cards).toHaveCount(0);
+
+    const draft = await storedDraft(page, FIXTURE);
+    expect(draft).toEqual({
+      [String(secondName)]: { blocks: { [String(keptKey)]: 'zz óvistað' }, note: 'zz ósend' },
+    });
+    expect(Object.keys(draft)).not.toContain(firstName);
+  });
+}

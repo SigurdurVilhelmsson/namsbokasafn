@@ -532,7 +532,7 @@ describe('GET /figures', () => {
 
   // The page draws the panel read-only for these roles (spec 2026-12-12 pass1-figure-panel-fold §4), so for each role
   // the answer must match what the two save routes' own guard does.
-  it('says which roles the save routes refuse, role by role', async () => {
+  it('says which roles the figure-review hold on the save routes refuses, role by role', async () => {
     const { ROLES } = require('../constants');
     const { body } = await invoke(getFiguresH, req());
     for (const layer of [postBlockLayer, postStateLayer]) {
@@ -550,7 +550,7 @@ describe('GET /figures', () => {
     }
   });
 
-  it('refuses no role on a book whose figure review is open', async () => {
+  it('names no role on a book whose figure review is open', async () => {
     const other = 'liffraedi-2e'; // registered by migration 049, not in FIGURE_REVIEW_CLOSED
     const out = await invoke(getFiguresH, req({ params: { book: other } }));
     expect(out.status).toBe(200);

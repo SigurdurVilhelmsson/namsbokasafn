@@ -1055,7 +1055,8 @@ router.get(
           })
         );
       }
-      // The roles the two save routes below refuse: the page shows the panel to them for reading only.
+      // The roles the figure-review hold on the two save routes below refuses: the page shows them the panel for
+      // reading only. Not every refusal: a book closed to editing altogether is refused before that hold.
       res.json({ figures, readOnlyFor: rolesRefused(figureReviewClosed, book) });
     } catch (err) {
       log.error({ err }, 'Error listing figures for review');
