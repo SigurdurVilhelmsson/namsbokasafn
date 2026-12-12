@@ -230,16 +230,19 @@ describe('figure-text-config (§C140 ㊵)', () => {
     // CNX_Chem_04_03_moleratio2_img, CNX_Chem_10_07_XRyDiff2 and CNX_Chem_21_01_BindEnergy, artworkEdits
     // CNX_Chem_21_01_BindEnergy, and artworkPins CNX_Chem_04_03_moleratio2_img. The other two of the five,
     // CNX_Chem_11_04_LabDistill and CNX_Chem_18_02_DownsCell, needed only a line break in their label file.
-    // The five were recomposed by name and COMPOSER_VERSION stays '6'. To undo it: remove those entries,
-    // pin 'ff90c8f7d0ef336c', 'cfff0d7ac05b416b' and '2ca6c33969bdeb98' again, take the line breaks out of
-    // the label files, and recompose the five by name.
+    // The five were recomposed by name and COMPOSER_VERSION stays '6'. To undo it: remove those entries;
+    // pin 'ff90c8f7d0ef336c', 'cfff0d7ac05b416b' and '2ca6c33969bdeb98' again; take the line breaks out of
+    // the three label files that have one, and set each file's renderHash with computeRenderHash, since a
+    // redraw only copies that hash; commit that, name the commit in RULING_COMMITS
+    // (tools/lib/figure-sidecar-rulings.js) and run tools/figure-sidecar-rulings.js --write; recompose the
+    // five by name; and re-render chapters 4, 10, 11, 18 and 21.
     6: {
       heldBlockValues: '17769c441323814e',
       artworkEdits: 'b9b4742c27b1f66f',
       anchorExclusions: 'f1a929f8f6199a57',
       sourceAlignedBoxes: '2ca51092578564eb',
       maskSupersample: '0a692c3f118ad2e5',
-      labelPlacements: '208c28e1e10fe72c',
+      labelPlacements: 'c94b7fe55f37ab2c',
       artworkPins: 'cc970e4b6dc42e23',
     },
   };

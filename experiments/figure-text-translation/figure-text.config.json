@@ -720,9 +720,9 @@
       },
       "Collimator to|focus beam": {
         "align": "left",
-        "at": [[80, 62.8], [80, 52.0]],
+        "at": [[84, 62.8], [84, 52.0]],
         "words": [2, 3],
-        "reason": "[USER] 2026-12-12, one of the five open faults ruled fix: moved 16 pt right, still under its pointer, to leave a clear gap after the label before it at full size."
+        "reason": "[USER] 2026-12-12, one of the five open faults ruled fix: moved 20 pt right, still under its pointer, to leave a clear gap after the label before it at full size."
       }
     },
     "CNX_Chem_04_03_moleratio2_img": {
