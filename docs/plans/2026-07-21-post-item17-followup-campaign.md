@@ -140,7 +140,7 @@
   - A save refused after its unit was left is reported with the server's sentence, which does not say that the text was not saved.
 - **#990's five picture fixes are pushed** (head `814a265bd`). The test of it merged with `main` is running and has no result yet. Its merge is [USER]'s.
 - **Next:** Claude's: that test, then the first interface design for approval. [USER]'s: the guard's approach, and the open points above.
-- **Dashboard:** s06, s09, s32, s33, gate rows G1.5 and G1.6, the skerfur card and the dates take the rulings. Built on tasks v309, tracks v173, gate v61 and deadlines v12.
+- **Dashboard:** s06, s09, s32, s33, o28, gate rows G1.5 and G1.6, the skerfur card and the dates take the rulings. Built on tasks v309, tracks v173, gate v61 and deadlines v12.
 - **This entry is on `docs/register-2026-12-12-pass1-merged`**, with the entry below, not pushed. If you read it on `main`, its PR has merged.
 
 ### ⏭ 2026-12-12 (the two Pass 1 fixes are on `main`: #991 and #992 merged on [USER]'s word, then #993, the register; the B1 calibration passes there; #990 waits for five more picture fixes and a test of the three together; nothing deployed) — RECORDS THREE MERGES AND A CALIBRATION RUN; ANNOTATES B1'S ORDER, §C267 AND THE PASS 2 GUARD IN THE TWO ENTRIES BELOW
