@@ -8,9 +8,13 @@ const { loginAs } = require('./helpers/auth');
  * until the QA population is defined. Measured first on the served chemistry text: 1.12 issues per
  * segment, 44.7% of segments flagged, and at least a third of the missing and tie flags on correct text.
  *
- * READ-ONLY. GET /terms is stubbed with two matches and two issues, so every absence below is paired with
- * a control showing the issue data reached the page (the "hugtök" chip counts the stubbed matches). The
- * real route is asked separately: the issues are still computed, only their display is off.
+ * Two more displays showed the same warnings and were not in that change: the head editor's "Hugtakafrávik"
+ * list above the rows, and the "Hugtakaviðvörun" message after a save. [USER] ruled them hidden too on
+ * 2026-12-12 (docs/superpowers/specs/2026-12-12-c267-remaining-term-warnings-design.md).
+ *
+ * READ-ONLY: every save here is stubbed. GET /terms is stubbed with two matches and two issues, so every absence
+ * in the first test is paired with a control showing the issue data reached the page (the "hugtök" chip counts the
+ * stubbed matches). The real routes are asked separately: the issues are still computed, only their display is off.
  */
 const BOOK = '__e2e-fixture__';
 const CHAPTER = '1';
@@ -93,4 +97,137 @@ test('the issues are still computed: GET /terms carries them', async ({ page }) 
   const entries = Object.values(termMatches);
   expect(entries.length).toBeGreaterThan(0);
   for (const e of entries) expect(Array.isArray(e.issues)).toBe(true);
+});
+
+const EDITOR_URL = `/editor?book=${BOOK}&chapter=${CHAPTER}&module=${MODULE}`;
+
+/** Stub the module's term report with one warning, and count the page's requests for it. */
+async function stubReport(page) {
+  const asked = [];
+  await page.route(`**${MODULE_URL}/terminology-report`, (route) => {
+    asked.push(route.request().url());
+    return route.fulfill({
+      json: {
+        moduleId: MODULE,
+        violations: [
+          {
+            headwordId: 1,
+            english: 'zzterm-one',
+            expected: 'próforð',
+            count: 1,
+            segments: [`${MODULE}:para:zz-1`],
+          },
+        ],
+        checkedSegments: 1,
+      },
+    });
+  });
+  return asked;
+}
+
+/** Open the unit and wait for its GET /terms, which the page sends after the point where it asked for the report. */
+async function openUnit(page) {
+  const terms = page.waitForResponse((r) => r.url().endsWith(`${MODULE_URL}/terms`));
+  await page.goto(EDITOR_URL);
+  await expect(page.locator('#segments-body tr').first()).toBeVisible({ timeout: 15000 });
+  await terms;
+}
+
+for (const role of ['head-editor', 'admin']) {
+  test(`${role}: the "Hugtakafrávik" list is neither asked for nor drawn when a unit opens`, async ({
+    page,
+  }) => {
+    await loginAs(page, role);
+    const asked = await stubReport(page);
+    await openUnit(page);
+
+    // Control: the box the list stood in is shown, with its other button.
+    await expect(page.locator('#review-summary-panel')).toBeVisible();
+    await expect(page.locator('#btn-repetition-report')).toBeVisible();
+
+    expect(asked).toEqual([]);
+    await expect(page.locator('#review-summary-terms')).toBeEmpty();
+  });
+}
+
+test('after a save: no list, no "Hugtakaviðvörun", and the number message still shows', async ({
+  page,
+}) => {
+  await loginAs(page, 'head-editor');
+  const asked = await stubReport(page);
+  const { stats, otherPendingSegments } = await (await page.request.get(MODULE_URL)).json();
+  await page.route(`**${MODULE_URL}/edit`, (route) =>
+    route.fulfill({
+      json: {
+        success: true,
+        editId: 1,
+        updated: false,
+        // As the route answers: the saved row, which the page draws in place instead of loading the unit again.
+        unit: {
+          book: BOOK,
+          chapter: Number(CHAPTER),
+          moduleId: MODULE,
+          segmentIds: [route.request().postDataJSON().segmentId],
+          edits: {},
+          acceptances: {},
+          suggestions: {},
+          stats,
+          otherPendingSegments,
+        },
+        termWarnings: [
+          {
+            type: 'missing',
+            english: 'zzterm-one',
+            expected: 'próforð',
+            message: '„zzterm-one“ → „próforð“ fannst ekki',
+          },
+        ],
+        qaFindings: [{ type: 'number', message: 'zz-tala: 12 vantar' }],
+      },
+    })
+  );
+  const unitLoads = [];
+  page.on('request', (r) => {
+    if (r.url().endsWith(MODULE_URL)) unitLoads.push(r.url());
+  });
+  await openUnit(page);
+
+  const row = page.locator('#segments-body tr').first();
+  await row.getByRole('button', { name: 'Breyta', exact: true }).click();
+  const box = row.locator('textarea');
+  await box.fill(`${await box.inputValue()} zz`);
+
+  // The page refreshes its panels a moment after a save: GET /terms again, then the review summary in the same turn.
+  const refreshed = page.waitForResponse((r) => r.url().endsWith(`${MODULE_URL}/terms`));
+  // Every message as it is put on the page: a toast leaves again on its own.
+  await page.evaluate(() => {
+    window.__toasts = [];
+    new MutationObserver((records) => {
+      for (const rec of records)
+        for (const node of rec.addedNodes)
+          if (node.nodeType === 1 && /\btoast\b/.test(node.className))
+            window.__toasts.push(node.textContent);
+    }).observe(document.body, { childList: true, subtree: true });
+  });
+  await row.getByRole('button', { name: 'Vista', exact: true }).click();
+
+  // Control: the other message of the same save is shown. It comes after the term message's place in the code.
+  await expect
+    .poll(() => page.evaluate(() => window.__toasts.join('|')))
+    .toContain('zz-tala: 12 vantar');
+  expect(await page.evaluate(() => window.__toasts.join('|'))).not.toContain('zzterm-one');
+
+  await refreshed; // control: the refresh happened, and not as part of loading the unit again
+  expect(unitLoads).toHaveLength(1);
+  expect(asked).toEqual([]);
+  await expect(page.locator('#review-summary-terms')).toBeEmpty();
+});
+
+test('the report is still computed: its route answers with its list', async ({ page }) => {
+  await loginAs(page, 'head-editor');
+  const res = await page.request.get(`${MODULE_URL}/terminology-report`);
+  expect(res.ok()).toBe(true);
+  const body = await res.json();
+  expect(Array.isArray(body.violations)).toBe(true);
+  expect(body.checkedSegments).toBeGreaterThan(0);
 });
