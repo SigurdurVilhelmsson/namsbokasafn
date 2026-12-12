@@ -18,7 +18,7 @@ cases. The drawing tool's side: figure register ㉓ (`experiments/figure-text-tr
 | §3 `render-check/` | the pages changed as predicted |
 | §4 `eye-check/` | all 153 redrawn pictures compared with live and with OpenStax, every reported fault re-checked |
 | §5 `website-checks/` | five runs of the website's checks, their one failure, its cause, and the fixed pages |
-| §6 `prod-check/` | two count-only checks [USER] can run on production before the merge |
+| §6 `prod-check/` | two count-only checks for [USER] to run on production before the merge |
 
 Nothing was bought: 0 ISK. Claude Code agents did the two passes of §4 and its second look; no other check called a model.
 
@@ -181,16 +181,41 @@ run on these pages: they read efni's `main`.
 
 ## 6. `prod-check/`: before the merge
 
-`figures-155.cmd` counts the rows production's figure review tables hold for the 155 figures this branch redraws or
-retires. Run it from the repo's root on production. It prints counts, the database's file name and nothing else: no
-row, text or name of a person. A `these_155` above 0 means that somebody has reviewed or edited one of these figures
-in the editor, and that should be looked at before the merge.
+Two commands for [USER], to run on production shortly before the merge. They work from any folder, write nothing and
+fetch nothing, and print counts and file names only: no row, text or name of a person.
 
-A 0 counts only if `db_file` is production's `sessions.db` and `registered_books` is above 0.
+**`figures-155.cmd`** counts the rows that production's two figure review tables hold for the 155 figures this branch
+redraws or retires. The list matches the branch's pictures and label files one for one.
 
-It matches a figure by the start of its name, so it can count one too many but not miss one. Tested on a
-throwaway copy of the database planted for the 2026-12-11 check: 0 and 0 before, and after planting two reviews
-and two block edits, one of them for a figure not on the list, 2 and 1.
+- Expected: `names` 155, and `these_155` 0 in both tables. Above 0 means that somebody has reviewed or edited one of these
+  figures in the editor, and that has to be looked at before the merge.
+- The zeros count only if `db_file` is production's `sessions.db` **and** `figure_review` has an `all` of at least 1.
+  Production held one such row when [USER] counted them on 2026-12-12, for another check; the one label file marked
+  `flagged` on `main` is that of `CNX_Chem_03_02_argon_img-9025`, which this branch does not touch.
+- ⚠️ `registered_books` proves nothing: a new, empty database reports the same 6.
+- It matches a figure by the start of its name, so it can count one too many but not miss one.
 
-`figure-text-git.cmd` is the second check: it counts the uncommitted files and the unpushed commits under
-`books/efnafraedi-2e/figure-text/` there. Both must be 0. It writes nothing and fetches nothing.
+**`figure-text-git.cmd`** counts uncommitted files and unpushed commits in the five places under `books/efnafraedi-2e/`
+that this branch changes: `figure-text`, `figure-label-status.json`, `media`, `03-translated/mt-preview` and
+`05-publication/mt-preview`.
+
+- Expected: five lines, with every `uncommitted` and `unpushed` 0.
+- The zeros count only beside a `tracked` above 0. At `main`'s `6ed93f88d` the five are 447, 1, 706, 297 and 2504.
+- An `uncommitted` above 0 in `figure-text`, `03-translated` or `05-publication` is probably work from the editor that the
+  next content backup commits. The backup does not commit `media` or `figure-label-status.json`.
+
+**Corrected on 2026-12-12.** The first version of the second command read a path relative to the current folder. Run from
+`server/`, it printed 0 and 0 beside a warning, without having looked at any file. It also covered `figure-text` only.
+
+**Tested** in a throwaway clone at `c89d2f6ee` with a database built by the server's own migrations:
+
+| State | Result |
+|---|---|
+| new database, no rows | `these_155` 0 and 0, `all` 0 and 0, `registered_books` 6 |
+| one review of a figure not on the list | `these_155` 0 and 0, `all` 1 and 0 |
+| then one review and one block edit of figures on it | `these_155` 1 and 1, `all` 2 and 1 |
+| no database, or no repo at that path | an error and no counts |
+| clean clone, run from `server/` | five lines with the `tracked` counts above, and zeros |
+| one label file changed; then committed, with a new page beside it | `uncommitted` 1; then `unpushed` 1 and, for the page, `uncommitted` 1 |
+| no repo at that path, second command | `fatal:`, `tracked` 0 and a blank `unpushed` |
+| the first version of the second command, from `server/`, with those changes in place | 0 and 0 |

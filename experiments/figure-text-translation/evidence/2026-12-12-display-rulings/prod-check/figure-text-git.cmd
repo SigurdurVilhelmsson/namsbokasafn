@@ -1,1 +1,1 @@
-echo "uncommitted: $(git status --porcelain -- books/efnafraedi-2e/figure-text/ | wc -l)"; echo "unpushed: $(git log --oneline origin/main..HEAD -- books/efnafraedi-2e/figure-text/ | wc -l)"
+for p in figure-text figure-label-status.json media 03-translated/mt-preview 05-publication/mt-preview; do g="git -C $HOME/repos/namsbokasafn-efni"; d=books/efnafraedi-2e/$p; echo "$p: tracked $($g ls-files -- $d | wc -l), uncommitted $($g status --porcelain -- $d | wc -l), unpushed $($g rev-list --count origin/main..HEAD -- $d)"; done
