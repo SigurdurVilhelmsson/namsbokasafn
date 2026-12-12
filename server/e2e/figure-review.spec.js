@@ -170,8 +170,11 @@ function sidecarIsPristine(basename) {
   return fs.readFileSync(sidecarFile(basename), 'utf-8') === PRISTINE[basename];
 }
 
-/** Open __e2e-fixture__ chapter 1, module `moduleId`, and wait for its segments. */
-async function openFixtureModule(page, moduleId) {
+/**
+ * Open __e2e-fixture__ chapter 1, module `moduleId`, wait for its segments, and open the figure fold (a unit opens with
+ * it closed, figure-panel-fold.spec.js). `figures: false` for a unit that has none: its line never shows.
+ */
+async function openFixtureModule(page, moduleId, { figures = true } = {}) {
   await page.goto('/editor');
   await page.waitForLoadState('networkidle');
   await page.locator('#book-select').selectOption('__e2e-fixture__');
@@ -185,6 +188,7 @@ async function openFixtureModule(page, moduleId) {
   await chapterSelect.selectOption('1');
   await page.locator(`.module-card[title^="${moduleId}"]`).click();
   await expect(page.locator('.segment-row').first()).toBeVisible({ timeout: 10000 });
+  if (figures) await page.locator('#figure-review-section > summary').click();
 }
 
 const card = (page, basename) => page.locator(`[data-figure-card="${basename}"]`);
@@ -589,7 +593,7 @@ test.describe('Figure review card', () => {
     // m68663's one figure has no sidecar, so it is not reviewable. This also
     // pins that the card container is CLEARED between modules — stale cards
     // would otherwise offer to approve a figure the open module does not have.
-    await openFixtureModule(page, 'm68663');
+    await openFixtureModule(page, 'm68663', { figures: false });
     await expect(page.locator('[data-figure-card]')).toHaveCount(0);
   });
 });

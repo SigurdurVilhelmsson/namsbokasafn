@@ -166,16 +166,19 @@ describe('opening a unit asks who is signed in now, before anything opens (order
   it('the segment draft restore is unconditional, as before §C218', () => {
     expect(load.match(/[^\n]*restoreDraft\(\);/g)).toEqual(['      restoreDraft();']);
   });
-  it('loadFigures has no restoreFigureDraft option, and restores on every non-preserve load', () => {
+  it('loadFigures has no restoreFigureDraft option, and restores unless it carries typed text over from the screen', () => {
     const figures = code(between('async function loadFigures(', 'function figSaveDraft('));
     expect([
       src.includes('restoreFigureDraft'),
       load.match(/loadFigures\([^)]*\)/g),
+      // Only a `preserve` load of the unit on screen carries, so every other load still restores.
+      figures.match(/[^\n]*\bcarry =[^\n]*/g),
       figures.match(/[^\n]*figRestoreDraft\(figures\);/g),
     ]).toEqual([
       false,
       ['loadFigures(moduleId)'],
-      ['      if (!preserve) figRestoreDraft(figures);'],
+      ['    const carry = preserve && figuresModuleId === moduleId;'],
+      ['      if (!carry) figRestoreDraft(figures);'],
     ]);
   });
   it('signedInChanged: someone else or nobody is a change; the same person or no answer is not', () => {

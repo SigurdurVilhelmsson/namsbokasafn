@@ -271,13 +271,14 @@
         margin-bottom: var(--spacing-lg);
       }
 
-      .figure-review h3 {
-        font-size: 0.6875rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
+      .figure-review > summary {
+        cursor: pointer;
         color: var(--text-muted);
-        margin: 0 0 var(--spacing-sm);
+        font-size: var(--text-sm);
+      }
+
+      .figure-review[open] > summary {
+        margin-bottom: var(--spacing-sm);
       }
 
       .figure-card {
@@ -378,7 +379,8 @@
         overflow-wrap: anywhere;
       }
 
-      .figure-block-input {
+      .figure-block-input,
+      .figure-block-text {
         flex: 1 1 16rem;
         min-width: 10rem;
       }
@@ -2227,10 +2229,16 @@
           contract change. Cards keep the payload's own order, which IS
           document order (listModuleFigures walks the structure tree).
         -->
-          <div class="figure-review" id="figure-review-section" style="display: none">
-            <h3>Myndatexti til yfirlestrar</h3>
+          <!--
+          One line until it is opened (design 2026-12-12). It is hidden with `visibility`, never `display`, so its
+          space is kept free from the start: a line that arrived with the figures would push the rows down under the
+          pointer, and turn a click on "Breyta" into one on "Staðfesta upphafstexta". The heading's text comes from
+          renderFigureCards; the one here only gives the hidden line its height.
+        -->
+          <details class="figure-review" id="figure-review-section" style="visibility: hidden">
+            <summary id="figure-review-heading">Þýddar myndir</summary>
             <div id="figure-cards"></div>
-          </div>
+          </details>
 
           <!--
           The unit review bar (G1.21 + s25, spec §10), drawn by renderReviewBar() in segment-editor.js: the

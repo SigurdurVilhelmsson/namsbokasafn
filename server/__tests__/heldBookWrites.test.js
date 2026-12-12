@@ -23,8 +23,10 @@ const {
   pipelineHold,
   figureReviewClosed,
   refuseHeldForNonAdmins,
+  rolesRefused,
   HELD_FOR_PIPELINE,
 } = require('../lib/heldBookWrites');
+const { ROLES } = require('../constants');
 
 const CHEM = 'efnafraedi-2e';
 
@@ -75,6 +77,31 @@ describe('held-book write guard: the middleware', () => {
   it('keeps figure review closed for chemistry (R-22)', () => {
     expect(figureReviewClosed(CHEM)).toBeTruthy();
   });
+});
+
+// What the figure panel shows as read-only (spec 2026-12-12 pass1-figure-panel-fold §4): the page asks which roles
+// the guard refuses, so the two cannot disagree.
+describe('held-book write guard: which roles it refuses', () => {
+  it('names every role but admin on a held book', () => {
+    expect(rolesRefused(figureReviewClosed, CHEM).sort()).toEqual([
+      'editor',
+      'head-editor',
+      'viewer',
+    ]);
+  });
+
+  it('names none on a book that is not held', () => {
+    expect(rolesRefused(figureReviewClosed, 'liffraedi-2e')).toEqual([]);
+  });
+
+  for (const role of Object.values(ROLES)) {
+    it(`agrees with the guard for ${role}`, () => {
+      const figures = refuseHeldForNonAdmins(figureReviewClosed, () => CHEM, 'figure-review');
+      expect(rolesRefused(figureReviewClosed, CHEM).includes(role)).toBe(
+        !call(figures, { role }).passed
+      );
+    });
+  }
 });
 
 /** The route-level middleware of one route, so a test can see what guards it. */
