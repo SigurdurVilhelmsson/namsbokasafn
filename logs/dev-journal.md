@@ -1439,3 +1439,33 @@ d81b908d7 docs(register): §C34 — PR #367 reviewed; three new items, notes on 
 **Why:** —
 
 ---
+
+## 2026-12-12 20:25 - Finishing the Pass 2 save guard (§C218, D16): fixed and committed locally, last checks running
+
+**Branch:** fix/c218-pass2-save-in-flight (worktree namsbokasafn-efni-skerfur)
+**Modified:**
+ M server/public/js/localization-editor.js (a test mutation, not work: checks are running on it)
+
+**Recent commits:**
+5f3426214 fix(editor): Pass 2 knows which of its own saves may still land
+427f498b4 fix(editor): Pass 2 sends one save of a segment at a time
+d45cda564 Merge pull request #981 from SigurdurVilhelmsson/docs/remove-claude-ai-links
+
+**If the checks were cut off:** that file may still hold a deliberate fault. Put it back from the commit:
+`git show 5f3426214:server/public/js/localization-editor.js > server/public/js/localization-editor.js`
+
+**Left on the guard:** the mutation rounds and the independent review, then `npm test`, lint, format check and the full E2E suite. It merges after the B1 freeze PR.
+
+**Built, local, not pushed:**
+- fix/c267-remaining-term-warnings (5b0ebc8aa)
+- fix/pass1-figure-panel-fold (5617c613d)
+- docs/register-2026-12-12-pass1-fixes (1d97dd9fa)
+
+**Waiting for [USER]:**
+1. Push those three branches and open a pull request for each, merging none?
+2. Does #990 merge before the stopwatch re-run, or after the freeze PR?
+3. The interface review's cards.
+
+**Why:** the two Pass 1 fixes have to be live before the B1 freeze; the Pass 2 guard waits behind it (the wide rule, 2026-12-12).
+
+---
