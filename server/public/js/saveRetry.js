@@ -20,8 +20,7 @@
       : root.userStorage && root.userStorage.scopedNamespace;
 
   // G1.1 (spec §5.18 row 5; plan decision 27): the queue is shared, so a segment save or an MT accept is marked
-  // replayed on WHICHEVER page replays it, the Pass 2 editor's included. Pass 2's own keys get no policy here; its own
-  // page gives them one hook, onReplayed (§C218, D16).
+  // replayed on WHICHEVER page replays it, the Pass 2 editor's included. Pass 2's own keys get no policy.
   const DEFAULT_KEY_POLICIES = Object.freeze([
     Object.freeze({ prefix: 'seg:', markReplayed: true }),
     Object.freeze({ prefix: 'acc:', markReplayed: true }),
@@ -96,8 +95,8 @@
     const keyPolicies = [];
 
     // ----------------------------------------------------------------
-    // KEY POLICIES (G1.1, spec §5.18). Opt-in per key prefix, so a key
-    // whose page registers none behaves exactly as before.
+    // KEY POLICIES (G1.1, spec §5.18). Opt-in per key prefix, so a page
+    // that registers none (the Pass 2 editor) behaves exactly as before.
     // onReplayed (PR1 review C5): a replay that succeeds runs outside the
     // caller's promise, so the caller's success path never sees its answer;
     // the hook hands it to the key's owner. A key with no hook never reads
