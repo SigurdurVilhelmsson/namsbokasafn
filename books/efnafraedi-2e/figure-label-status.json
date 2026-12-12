@@ -1209,10 +1209,10 @@
     },
     "CNX_Chem_04_03_moleratio2_img": {
       "Stoichiometric |factor": {
-        "value": "Hlutfallaþáttur",
+        "value": "Hlutfalla‐\nþáttur",
         "reviewStatus": "provisional",
         "origin": "recommendation-accepted",
-        "commit": "2f6df4595f1bec16b196817af715bb5f2423ebca",
+        "commit": "dedd0dc82d9ea99cf4c9baea06a318ef89f8770b",
         "bought": "Efnajöfnustuðull"
       }
     },
@@ -2612,6 +2612,13 @@
       }
     },
     "CNX_Chem_11_04_LabDistill": {
+      "Receiving|flask": {
+        "value": "Söfnunar‐\nkolba",
+        "reviewStatus": "provisional",
+        "origin": "recommendation-accepted",
+        "commit": "dedd0dc82d9ea99cf4c9baea06a318ef89f8770b",
+        "bought": "Söfnunarkolba"
+      },
       "Still|receiver": {
         "value": "Móttöku‐\nstykki",
         "reviewStatus": "provisional",
@@ -3591,6 +3598,13 @@
         "origin": "recommendation-accepted",
         "commit": "2f6df4595f1bec16b196817af715bb5f2423ebca",
         "bought": "Járnskermur"
+      },
+      "Voltage|source": {
+        "value": "Spennu‐\ngjafi",
+        "reviewStatus": "provisional",
+        "origin": "recommendation-accepted",
+        "commit": "dedd0dc82d9ea99cf4c9baea06a318ef89f8770b",
+        "bought": "Spennugjafi"
       },
       "Cathode (–)": {
         "value": "Katóða (–)",
