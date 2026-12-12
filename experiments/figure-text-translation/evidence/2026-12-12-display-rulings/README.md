@@ -127,10 +127,14 @@ on the enlarged pictures.
 - **The other 52 are accepted as they are:** 30 minor and 22 trivial, 45 from before this branch and 7 from its own words
   or placements. `faults.tsv` names each one.
 - **A second look** (`five-second-look.tsv`): two other agents looked at the five new pictures, and a third re-checked
-  each report. The five faults are gone. Two trivial faults in the same pictures had not been reported before, so the
-  ruling does not cover them: *Sýnisblanda* in `11_04_LabDistill` stands a little below the end of its pointer, and the
-  two process names in `21_01_BindEnergy` are set smaller than the axis numbers. One report, that the gap in `10_07_XRyDiff2` was still small,
-  led to the last 4 pt of its move, which Claude looked at and the agents did not.
+  each report. Four of the faults were gone. In `10_07_XRyDiff2` the two labels still stood close, so the right one was
+  moved another 4 pt, and a fresh agent judged the final picture: clearly two labels, with the gap live has (36 px
+  against 35, at 1200 px wide).
+- **Five trivial points that the ruling does not cover,** because nobody had reported them before. Live does not have
+  them. *Sýnisblanda* in `11_04_LabDistill` stands a little below the end of its pointer. The two process names in
+  `21_01_BindEnergy` are set smaller than the axis numbers. In `10_07_XRyDiff2` the pointer to *Geislasafnari* meets the
+  label's start instead of its middle (from the move), the one to *Kristallað efni* starts right of the second word, and
+  the frame of the green square lies on the picture's edge.
 
 The outcome column is Claude's; "live has it" and the severity are the re-checkers'. For "there before", Claude compared
 the picture of `c89d2f6ee` with the new one where the fault touches a label this branch changed, and for the five; the

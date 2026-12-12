@@ -6,7 +6,10 @@ figure	label	kind	confirmed	live has it	severity	outcome
 11_04_LabDistill	Sýnisblanda	misplaced	yes	no	trivial	new here, there before this branch, not ruled on
 21_01_BindEnergy	Kjarnaklofnun	overlap	yes	no	minor	accepted (fault 95)
 21_01_BindEnergy	Kjarnasamruni, Kjarnaklofnun	too-small	yes	no	trivial	new here, there before this branch, not ruled on
-10_07_XRyDiff2	Röntgengeislagjafi, að beina geisla	misplaced	yes	no	minor	fixed after the look: the gap is 4 pt wider
+10_07_XRyDiff2	Röntgengeislagjafi, að beina geisla	misplaced	yes	no	minor	fixed after the look: the gap is 4 pt wider, judged again by a fresh agent
 10_07_XRyDiff2	the lower rays on the green surface	drawing-damaged	yes	yes	trivial	live has it too
 10_07_XRyDiff2	Röntgengeisli	other	no	no		not confirmed
 04_03_moleratio2_img	the lines of the boxes and arrows	other	yes	yes	trivial	live has it too; from the change of source file
+10_07_XRyDiff2	Geislasafnari til að beina geisla	misplaced	one look	no	trivial	new here, from the move of the label, not ruled on
+10_07_XRyDiff2	Kristallað efni	misplaced	one look	no	trivial	new here, not ruled on
+10_07_XRyDiff2	the frame of the green square	other	one look	no	trivial	new here, not ruled on
