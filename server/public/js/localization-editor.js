@@ -52,7 +52,11 @@
   let edDraftTimer = null;
   var edLastServerSaveTime = null;
   var edAutoSaveTimer = null;
-  var edSaveInFlight = false;
+  var edSaveInFlight = false; // a bulk save ("Vista allt" or the autosave): one at a time
+  // §C218 (D16): the segments whose save has been sent and not yet answered, by its own button or in a bulk save. No
+  // second save of such a segment is sent: if the first then failed, its retry would land after the second and put
+  // the older text back. Kept when the unit is left or loaded again, because the save goes on.
+  const edSegmentsInFlight = new Set();
   var ED_AUTOSAVE_MS = 60000;
 
   const ED_API_BASE = '/api/localization-editor';
@@ -123,7 +127,7 @@
   async function edAutoSave() {
     if (edSaveInFlight) return;
     if (!edModuleData) return; // P5: guard against null after navigating away
-    var keys = Object.keys(edPendingChanges);
+    var keys = edSendableKeys();
     if (keys.length === 0) return;
 
     // SR-OOS-2 FIX2: autosave used to post every pending change UNVALIDATED,
@@ -154,6 +158,8 @@
     }
 
     var segments = edSegmentsPayload(saveableKeys);
+    var sentFrom = edPendingChanges;
+    edMarkInFlight(segments);
 
     var saveUrl =
       ED_API_BASE +
@@ -181,37 +187,16 @@
         saveUrl,
         saveOptions
       );
+      if (edPendingChanges !== sentFrom) return; // the unit was left or loaded again (edSaveSingleSegment)
 
       if (result.lastModified != null) edLastModified = result.lastModified;
 
-      // Update local state for all saved segments
-      for (var i = 0; i < saveableKeys.length; i++) {
-        var segmentId = saveableKeys[i];
-        var seg = edModuleData.segments.find(function (s) {
-          return s.segmentId === segmentId;
-        });
-        if (seg) {
-          seg.localized = edPendingChanges[segmentId].content;
-          seg.hasLocalized = true;
-        }
-        // Update per-segment indicator
-        var ind = document.getElementById('ind-' + edCssId(segmentId));
-        if (ind) {
-          ind.textContent = UI.save.saved;
-          ind.className = 'save-indicator saved';
-        }
-        var ta = document.getElementById('ta-' + edCssId(segmentId));
-        if (ta) ta.classList.remove('modified');
-        var row = document.getElementById('row-' + edCssId(segmentId));
-        if (row) row.className = 'segment-row saved';
-        edRecordSavedCategory(segmentId, result.pending ? '' : edShownCategory(segmentId));
-      }
-      // Only drop the entries that actually saved — blocked ones (excluded
-      // from the batch above) stay pending so they keep counting as unsaved
-      // and manual "Vista allt" can still explain them.
-      for (var j = 0; j < saveableKeys.length; j++) {
-        delete edPendingChanges[saveableKeys[j]];
-      }
+      // Blocked segments (excluded from the batch above) stay pending, so they keep counting as unsaved and manual
+      // "Vista allt" can still explain them.
+      segments.forEach(function (item) {
+        edRecordLanded(item);
+        edRecordSavedCategory(item, result.pending);
+      });
       if (Object.keys(edPendingChanges).length === 0) {
         edClearDraft();
       } else {
@@ -246,6 +231,7 @@
         edUpdateSaveStatusBar();
       }
     } finally {
+      edClearInFlight(segments);
       edSaveInFlight = false;
     }
   }
@@ -929,20 +915,34 @@
     });
     if (!seg) return;
 
-    var currentSaved = seg.hasLocalized ? seg.localized : seg.faithful;
-    var newContent = ta.value;
+    edTrackText(seg, ta.value);
 
-    if (newContent !== currentSaved) {
+    edRenderStats();
+    edUpdateProgress();
+    edUpdateSaveStatusBar();
+  }
+
+  /** The text the server holds for a segment, as far as the page knows; the faithful one before any localized save. */
+  function edSavedText(seg) {
+    return seg.hasLocalized ? seg.localized : seg.faithful;
+  }
+
+  /** Record `newContent` as the segment's text: an unsaved change, or none when it is the saved text. Marks the row. */
+  function edTrackText(seg, newContent) {
+    var segmentId = seg.segmentId;
+    var ta = document.getElementById('ta-' + edCssId(segmentId));
+
+    if (newContent !== edSavedText(seg)) {
       edPendingChanges[segmentId] = {
         content: newContent,
         category: edShownCategory(segmentId),
       };
-      ta.classList.add('modified');
+      if (ta) ta.classList.add('modified');
       var row = document.getElementById('row-' + edCssId(segmentId));
       if (row) row.className = 'segment-row modified';
     } else {
       delete edPendingChanges[segmentId];
-      ta.classList.remove('modified');
+      if (ta) ta.classList.remove('modified');
       var row = document.getElementById('row-' + edCssId(segmentId));
       if (row) row.className = seg.hasLocalized ? 'segment-row saved' : 'segment-row';
     }
@@ -954,10 +954,6 @@
         : seg.hasLocalized
           ? 'Vista\u00F0'
           : '';
-
-    edRenderStats();
-    edUpdateProgress();
-    edUpdateSaveStatusBar();
   }
 
   function edOnSegmentBlur(_segmentId) {
@@ -1072,7 +1068,55 @@
     };
   }
 
+  /** The unsaved segments a bulk save may send now: those no save is carrying (edSegmentsInFlight). */
+  function edSendableKeys() {
+    return Object.keys(edPendingChanges).filter(function (segmentId) {
+      return !edSegmentsInFlight.has(segmentId);
+    });
+  }
+
+  /** @param {Array<{segmentId: string}>} items - what a save carries */
+  function edMarkInFlight(items) {
+    items.forEach(function (item) {
+      edSegmentsInFlight.add(item.segmentId);
+    });
+  }
+
+  /** The save that carried `items` has been answered, or has failed. */
+  function edClearInFlight(items) {
+    items.forEach(function (item) {
+      edSegmentsInFlight.delete(item.segmentId);
+    });
+  }
+
+  /**
+   * A save of one segment landed: what it carried is now the saved text. Text typed since it was sent was not in it, so
+   * that segment stays an unsaved change, which the status line counts, the draft holds and the next save sends.
+   * @param {{segmentId: string, content: string}} item - as it was sent
+   */
+  function edRecordLanded(item) {
+    var segmentId = item.segmentId;
+    var seg = edModuleData.segments.find(function (s) {
+      return s.segmentId === segmentId;
+    });
+    if (!seg) {
+      delete edPendingChanges[segmentId];
+      return;
+    }
+    // A row the filter hides has no box: its text is the pending change, or with none the text saved before this save.
+    var ta = document.getElementById('ta-' + edCssId(segmentId));
+    var pending = edPendingChanges[segmentId];
+    var textNow = ta ? ta.value : pending ? pending.content : edSavedText(seg);
+    seg.localized = item.content;
+    seg.hasLocalized = true;
+    edTrackText(seg, textNow);
+    var ind = document.getElementById('ind-' + edCssId(segmentId));
+    if (ind) ind.className = 'save-indicator' + (edPendingChanges[segmentId] ? '' : ' saved');
+  }
+
   async function edSaveSingleSegment(segmentId) {
+    // Not sent while another save carries this segment. The text stays an unsaved change, for the next press or save.
+    if (edSegmentsInFlight.has(segmentId)) return;
     var ta = document.getElementById('ta-' + edCssId(segmentId));
     var ind = document.getElementById('ind-' + edCssId(segmentId));
     if (!ta) return;
@@ -1125,6 +1169,8 @@
       body: JSON.stringify(saveBody),
     };
 
+    var sentFrom = edPendingChanges;
+    edMarkInFlight([saveBody]);
     try {
       var result = await saveRetry.attempt(
         'loc:' + edCurrentBook + '/' + edCurrentChapter + '/' + edCurrentModuleId + ':' + segmentId,
@@ -1132,29 +1178,16 @@
         saveOptions
       );
 
+      // The unit was left, or is being loaded again, since the save was sent (both empty the pending changes): its
+      // rows and its draft are no longer the ones this save was taken from.
+      if (edPendingChanges !== sentFrom) return;
+
       // Update conflict tracking with new mtime
       if (result.lastModified != null) edLastModified = result.lastModified;
 
-      // Update local state
-      var seg = edModuleData.segments.find(function (s) {
-        return s.segmentId === segmentId;
-      });
-      if (seg) {
-        seg.localized = content;
-        seg.hasLocalized = true;
-      }
-
-      delete edPendingChanges[segmentId];
+      edRecordLanded(saveBody);
       edSaveDraft(); // update draft (or clear if empty)
-      ta.classList.remove('modified');
-      // A held edit (review enforced) is not saved yet: its category shows on approval.
-      edRecordSavedCategory(segmentId, result.pending ? '' : category);
-
-      var row = document.getElementById('row-' + edCssId(segmentId));
-      if (row) row.className = 'segment-row saved';
-
-      ind.textContent = UI.save.saved;
-      ind.className = 'save-indicator saved';
+      edRecordSavedCategory(saveBody, result.pending);
 
       edModuleData.localizedCount = edModuleData.segments.filter(function (s) {
         return s.hasLocalized;
@@ -1182,14 +1215,17 @@
       if (!saveRetry.isRetryable(err)) {
         alert(UI.common.errorSaving + err.message);
       }
+    } finally {
+      edClearInFlight([saveBody]);
     }
   }
 
   async function edSaveAllSegments() {
     if (edSaveInFlight) return;
-    var keys = Object.keys(edPendingChanges);
+    var keys = edSendableKeys();
     if (keys.length === 0) {
-      alert(UI.alert.noUnsavedChanges);
+      // Every unsaved segment is being saved already: nothing to send, and "no unsaved changes" would be wrong.
+      if (Object.keys(edPendingChanges).length === 0) alert(UI.alert.noUnsavedChanges);
       return;
     }
 
@@ -1221,6 +1257,8 @@
     globalInd.className = 'save-indicator saving';
 
     var segments = edSegmentsPayload(keys);
+    var sentFrom = edPendingChanges;
+    edMarkInFlight(segments);
 
     var saveUrl =
       ED_API_BASE +
@@ -1247,27 +1285,20 @@
         saveOptions
       );
 
+      if (edPendingChanges !== sentFrom) {
+        globalInd.textContent = ''; // the unit was left or loaded again (edSaveSingleSegment)
+        return;
+      }
+
       // Update conflict tracking with new mtime
       if (result.lastModified != null) edLastModified = result.lastModified;
 
-      // Update local state for all saved segments
-      for (var i = 0; i < keys.length; i++) {
-        var segmentId = keys[i];
-        var seg = edModuleData.segments.find(function (s) {
-          return s.segmentId === segmentId;
-        });
-        if (seg) {
-          seg.localized = edPendingChanges[segmentId].content;
-          seg.hasLocalized = true;
-        }
-        if (!result.pending) {
-          var savedCat = edShownCategory(segmentId);
-          delete edSelectedCategories[segmentId];
-          if (savedCat) edSegmentCategories[segmentId] = savedCat;
-        }
-      }
-      edPendingChanges = {};
-      edClearDraft();
+      segments.forEach(function (item) {
+        edRecordLanded(item);
+        if (!result.pending) edRecordSavedCategory(item, false);
+      });
+      if (Object.keys(edPendingChanges).length === 0) edClearDraft();
+      else edSaveDraft();
 
       edModuleData.localizedCount = edModuleData.segments.filter(function (s) {
         return s.hasLocalized;
@@ -1317,6 +1348,7 @@
         alert(UI.common.errorSaving + err.message);
       }
     } finally {
+      edClearInFlight(segments);
       edSaveInFlight = false;
       saveAllBtn.disabled = false;
       saveAllBtn.classList.remove('btn-loading');
@@ -1679,10 +1711,17 @@
     }
   }
 
-  /** §C210: after a save, record the category as saved and redraw the row's badge. */
-  function edRecordSavedCategory(segmentId, category) {
-    delete edSelectedCategories[segmentId];
-    if (!category) return;
+  /**
+   * §C210: after a save, record the category it carried as saved and redraw the row's badge. A choice made since it was
+   * sent stays for the next save. A held edit (review enforced) is not saved yet: its category shows on approval.
+   * @param {{segmentId: string, category?: string}} item - as it was sent
+   * @param {boolean} held
+   */
+  function edRecordSavedCategory(item, held) {
+    var segmentId = item.segmentId;
+    var category = item.category || '';
+    if (edSelectedCategories[segmentId] === category) delete edSelectedCategories[segmentId];
+    if (held || !category) return;
     edSegmentCategories[segmentId] = category;
     var row = document.getElementById('row-' + edCssId(segmentId));
     var ind = document.getElementById('ind-' + edCssId(segmentId));
