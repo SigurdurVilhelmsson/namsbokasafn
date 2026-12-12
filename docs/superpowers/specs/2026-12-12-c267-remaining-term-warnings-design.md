@@ -83,6 +83,19 @@ Measured on a local server with the committed glossary, as head editor, at 1440 
 
 What is left above the rows is mostly the figure-text panel. It is a separate fix and not part of this one.
 
+> ✏️ **CORRECTED 2026-12-12, after the approval: the table above is too low, before and after.** It was measured while
+> the figure panel's pictures, which load only when scrolled near, were still missing. Measured again the same day,
+> with the built change and after scrolling to the first row, so that every picture was in place (same local server,
+> head editor, 1440 × 900):
+>
+> | Unit | Now | After | After, without the figure panel |
+> |---|---|---|---|
+> | ch03 m68700 | 12,755 px | 7,290 px | 927 px |
+> | ch01 m68664 | 8,583 px | 4,675 px | 994 px |
+> | ch05 m68724 | 9,295 px | 3,910 px | 994 px |
+>
+> The decision does not turn on these numbers: the list goes because its warnings are hidden (§1).
+
 ## 7. Getting it live
 
 This changes the segment editor, one of B1's two instrumented pages. So the order is: approval, build and review on
