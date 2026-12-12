@@ -93,6 +93,56 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-12 ([USER] sets the start of the editors' review, the first week of January 2027, and moves the last editor change from 19 December to 22 December as the target and 28 December as the absolute limit; the other pages' changes, the Pass 2 save guard and the remaining editor items now merge before the B1 freeze, with Pass 1 always first; the interface review is answered, all 34 cards) — RECORDS THREE RULINGS AND 34 ANSWERS; SUPERSEDES THE 19 DECEMBER DATE (2026-12-08) AND THE ORDER, NOT THE SCOPE, OF THE WIDE RULE (2026-12-12); ANNOTATES B1'S ORDER AND NEXT, §C305 AND THE 2026-12-11 WINDOW; CORRECTS THE SIZE OF THE GUARD'S SECOND REVIEW
+
+- **Ruled, [USER], 2026-12-12, in two messages:**
+  1. "I've finished answering. Also, after a meeting with my coworkers, we've set the start date of the review for the first week of January, leaving December for design, coding and testing of the interface."
+  2. "Yes: 22 December is the target and 28 December the absolute limit for the last editor change, and the other pages' changes (IR-21 to IR-30, the Pass 2 guard and the remaining editor items) merge before the freeze, with Pass 1 always first. Record that in the register and the dashboard."
+- **What this replaces:**
+  - *The date.* "The last editor change is 19 December 2026" (the ⏭ 2026-12-08 entry on §C305's three questions).
+  - *The order of the wide rule.* The same day [USER] had ruled that the Pass 2 guard and the remaining editor items merge after the freeze PR. They now merge before it. The remaining editor items are the 2026-12-11 entry's items 2 to 4: IA-8, IA-10 on the other pages, and IA-11.
+- **What stays:** the wide rule's scope. Until the freeze PR merges, a change under `server/public`, `server/routes`, `server/views`, `server/services`, `server/lib` or `tools/` counts against the freeze. So the calibration that counts, and the stopwatch re-run, come after the last of them.
+- **B1's order from here.** Steps 2 to 6 are Claude's working-back, as put to [USER] with the question; the dates and the order in step 1 are ruled.
+  1. The changes merge, Pass 1 first, then the other pages. The last one by 22 December, at the latest 28 December.
+  2. The calibration passes on `main` at that code, [USER] deploys it, and the stopwatch re-run is done at that deployed commit.
+  3. The freeze PR, the tag, the OSF registration and its record.
+  4. The consent text is listed, and a second deploy carries it. Until the protocol is frozen, a test refuses any consent text. The privacy lawyer's reply (G1.4), which [USER] expects 17 to 19 December, has to be in before this step.
+  5. The editors answer on consent.
+  6. [USER] assigns the chapters.
+- **Claude's reading, not ruled:**
+  - The two dates cover every change that counts by the wide rule, not only the segment editor and the book glossary.
+  - What is not merged by 28 December does not go in before the freeze. A change to another page can still merge after the freeze PR. One to the two instrumented pages is bound by §C305's rule: from the first unit on, bug fixes and dated interventions only.
+- **Merging earlier is not approval to build.** Each interface card still needs its design approved, and the Pass 2 guard needs [USER]'s choice of approach (below).
+- **Still [USER]'s, because the rulings do not name them:**
+  - #990's condition, "as long as it's ready for the 19 December deploy": does it move with the date?
+  - A deploy before the last editor change. The old order had one by 19 December; nothing replaces that date. Until a deploy, production stays behind `main`, and a content-backup run there with content to push is refused.
+  - §C288's fix, and the four status colours (o28): whether they are done at all, and if so whether they go in before the freeze.
+- **The start in January** is the case the development plan describes in its §7 (the paragraph under the calendar) and §9, risk 1. What it costs and what the plan answers with are there.
+- **The interface review is answered.** Every card has an answer on the private page (read 2026-12-12; the last was saved at 21:24:36Z). Copy, with its sha256: `answers-2026-12-12.json` in `~/.cache/namsbokasafn-audit/2026-12-12-interface-review/`. The page's third choice still reads "After the freeze"; for IR-21 to IR-30 the ruling above governs.
+  - **"Design it now", one short design that [USER] approves before anything is built:**
+    - faults in the Pass 1 page: IR-01 (the rows move just after opening), IR-02 (the cursor in long texts), IR-03 (the green button confirms the old text), IR-04 (Ctrl+Shift+Enter confirms another row), IR-05 (the box opens below the window), IR-06 (Escape in the term box);
+    - changes to the work in Pass 1: IR-07 (long rows cut at nine lines), IR-08 (the box shows three to four lines), IR-09 (publishing buttons the server refuses), IR-10 (Orðasafn bókar's search), IR-11 (a returned row starts from the old text), IR-12 (no key opens a row), IR-13 (equations and pictures not shown in their rows), IR-14 (nothing stays in view in a long unit), IR-15 (the page forgets where you were), IR-16 ("Beita víðar"), IR-17 (Ctrl+Z after a format button), IR-18 (notices over the English; the change view), IR-19 (reviewing takes many steps).
+  - **The other pages, now before the freeze:** IR-21 (Heim's to-do list), IR-22 (Úthlutanir saves on one key press), IR-23 (nothing leads to the editor guide or the research decision), IR-24 (nothing shows where you stopped), IR-25 (the reviewer cannot see what is ready), IR-26 (the chapter box repeats chapters), IR-27 (menu entries that are not the editor's), IR-28 (one section, five names), IR-29 (sections cannot be opened by keyboard; faint text), IR-30 (the preview shows no pictures).
+  - **"After the study":** IR-31 (a reading view), IR-32 (each figure beside its caption), IR-33 (term warnings as a quiet mark), IR-34 (one set of words and colours for a row's states).
+  - **"Leave it":** IR-20 (rows with nothing to translate each need a confirmation).
+  - **Two rulings in the notes:**
+    - IR-16: "Editor cannot apply a text in chapters assigned to others, but if they "apply", the text shows up as suggestion for later edits, referencing where it has already been applied."
+    - IR-19: "Yes, a reviewer may correct a small slip in someone else's text (obvious typos etc)."
+- **The Pass 2 save guard: a design instead of a third round of fixes.**
+  - *Corrected size.* The second review of `5f3426214` (three reviewers, each finding checked by a second reader) confirmed 25 findings, about 17 of them distinct. The entry below names the two that matter most.
+  - Most come from one cause: a failed save is kept as a copy and sent again, whatever has been saved since.
+  - A proposed design with three approaches is on the same local branch (`84bace4bc`, `docs/superpowers/specs/2026-12-12-pass2-one-save-at-a-time-design.md`), not pushed. Claude recommends A: the page sends one save at a time, and a retry sends the text as it is then. Its three questions are [USER]'s.
+  - *Pass 1 does not have this fault*, by a reading of its code and its existing tests: each save names the text it started from, and the server refuses one that no longer fits.
+- **Found by that review on `main`, in the Pass 2 page, older than the guard, not fixed:**
+  - After a save conflict the page reloads the unit and can lose unsaved text: when the filter is anything but "Allar", or when the person types or leaves, or the load fails, during the reload.
+  - A version restore that is answered after another unit was opened empties that unit's unsaved text.
+  - With the review tier on, a category picked after the save is never sent, and the page says everything is saved.
+  - A save refused after its unit was left is reported with the server's sentence, which does not say that the text was not saved.
+- **#990's five picture fixes are pushed** (head `814a265bd`). The test of it merged with `main` is running and has no result yet. Its merge is [USER]'s.
+- **Next:** Claude's: that test, then the first interface design for approval. [USER]'s: the guard's approach, and the open points above.
+- **Dashboard:** s06, s09, s32, s33, gate rows G1.5 and G1.6, the skerfur card and the dates take the rulings. Built on tasks v309, tracks v173, gate v61 and deadlines v12.
+- **This entry is on `docs/register-2026-12-12-pass1-merged`**, with the entry below, not pushed. If you read it on `main`, its PR has merged.
+
 ### ⏭ 2026-12-12 (the two Pass 1 fixes are on `main`: #991 and #992 merged on [USER]'s word, then #993, the register; the B1 calibration passes there; #990 waits for five more picture fixes and a test of the three together; nothing deployed) — RECORDS THREE MERGES AND A CALIBRATION RUN; ANNOTATES B1'S ORDER, §C267 AND THE PASS 2 GUARD IN THE TWO ENTRIES BELOW
 
 - **Asked, [USER], 2026-12-12:** "Merge #991, #992 and #993 with merge commits once their checks are green, then check that the B1 calibration passes on main and record the merges in the register and dashboard. Leave #990 until its five picture fixes are pushed and you've tested the three together."
@@ -111,8 +161,8 @@
 - **B1's order, where it stands:** of step 1, #991 and #992 are done and #990 is left. Steps 2 to 5 follow (the entry below).
 - **#990 is not merged.** Its session reports that the five picture fixes [USER] ordered are being finished and not yet pushed. When they are, Claude tests #990's new head merged with `main`. The merge itself is [USER]'s.
 - **Nothing is deployed.** Until [USER]'s deploy, production is behind `main`, so a content-backup run there with content to push is refused.
-- **The Pass 2 save guard is not finished.** A second review of `5f3426214` found more to fix. The two that matter most: an older save's retry can still land after a newer save sent the same way, while the newer one waits for its answer; and in a unit that had no localized file yet, a retry's answer can hide that a colleague has saved since, so that their text is overwritten without a question. It stays on its local branch and merges after the freeze PR, as ruled.
-- **Next, [USER]'s:** #990's merge once it is tested, then the deploy, by 19 December; and the choices on the interface review's page, the six faults first, if they are to go live in the same deploy.
+- **The Pass 2 save guard is not finished.** A second review of `5f3426214` found more to fix. The two that matter most: an older save's retry can still land after a newer save sent the same way, while the newer one waits for its answer; and in a unit that had no localized file yet, a retry's answer can hide that a colleague has saved since, so that their text is overwritten without a question. It stays on its local branch and merges after the freeze PR, as ruled. ✏️ *2026-12-12, later: it merges before the freeze, by [USER]'s new ruling, and its approach is now a design for [USER] to choose (the ⏭ 2026-12-12 entry on the January start), which also has the review's full size.*
+- **Next, [USER]'s:** #990's merge once it is tested, then the deploy, by 19 December; and the choices on the interface review's page, the six faults first, if they are to go live in the same deploy. ✏️ *2026-12-12, later: the choices are made, and the last editor change is 22 December, at the latest 28 December, not 19 (the ⏭ 2026-12-12 entry on the January start).*
 - **Dashboard:** s09, s32, s33, o05, the skerfur card, gate rows G1.5 and G1.6 and the 19 December date take the merges and the calibration. Built on tasks v307, tracks v171, gate v60 and deadlines v11.
 - **This entry is on `docs/register-2026-12-12-pass1-merged`**, a local branch cut from `main` at `6ed93f88d`, not pushed. If you read it on `main`, its PR has merged.
 
@@ -125,7 +175,7 @@
 - **[USER]'s rulings, 2026-12-12:**
   - §C267: "Option A, including the "Hugtakaviðvörun" save message, and it goes live before the freeze. … I'll hold the stopwatch re-run until then."
   - The figure panel: "Option C for the figure panel: fold it to one line, read-only while figure review is closed", to be fixed "before the freeze, in the same deploy"; then the design, with the headings "Þýddar myndir (13)" and "Myndatexti til yfirlestrar (13)".
-  - #990, the fixes for the display cases: "#990 merges before my stopwatch re-run, as long as it's ready for the 19 December deploy". It changes `tools/`, so by the wide rule (the entry below) it counts against the freeze. Claude's reading of the condition: if it is not ready in time, the deploy does not wait for it, and it merges after the freeze PR.
+  - #990, the fixes for the display cases: "#990 merges before my stopwatch re-run, as long as it's ready for the 19 December deploy". It changes `tools/`, so by the wide rule (the entry below) it counts against the freeze. Claude's reading of the condition: if it is not ready in time, the deploy does not wait for it, and it merges after the freeze PR. ✏️ *2026-12-12, later: the 19 December date has moved. Whether this condition moves with it is [USER]'s to say (the ⏭ 2026-12-12 entry on the January start).*
 - **Built test-first, on two branches from `main`; pushed and opened on [USER]'s word** ("push fix/c267-remaining-term-warnings, fix/pass1-figure-panel-fold and docs/register-2026-12-12-pass1-fixes (with the journal entry) and open a pull request for each. Don't merge any."):
   - #991, `fix/c267-remaining-term-warnings` (`5b0ebc8aa`): the switch that hides three displays now hides all five. Only the display: the server still computes the warnings. Design: `docs/superpowers/specs/2026-12-12-c267-remaining-term-warnings-design.md`, on that branch.
   - #992, `fix/pass1-figure-panel-fold` (`5617c613d`): the figures fold to one line. Whoever the server refuses sees pictures and labels to read; an admin has the same panel as before, inside the fold. The rows no longer move when the figures arrive. Design: `docs/superpowers/specs/2026-12-12-pass1-figure-panel-fold-design.md`, on that branch.
@@ -135,10 +185,10 @@
 - **B1's order, as these rulings leave it:**
   1. #991, #992 and #990 merge, each on [USER]'s word and in any order. What #990 needs before its merge is in its own description; it goes in with a merge commit. ✏️ *2026-12-12, later: #991 and #992 have merged; #990 has not (the entry above).*
   2. The calibration passes on `main` with all of them in. ✏️ *2026-12-12, later: it passes with #991 and #992 in. If #990 merges, it is due again at that commit.*
-  3. [USER] deploys that code, by 19 December.
+  3. [USER] deploys that code, by 19 December. ✏️ *2026-12-12, later: the 19 December date no longer holds, and more changes merge before the freeze: the newer entry has B1's order (the ⏭ 2026-12-12 entry on the January start).*
   4. The stopwatch re-run, at that deployed commit.
   5. The freeze PR.
-- **The interface review is done and its answers are [USER]'s.** It has 34 suggestions, `IR-01` to `IR-34`, on a private page where [USER] picks one choice for each; nothing in it is ruled or built. Off-repo: `~/.cache/namsbokasafn-audit/2026-12-12-interface-review/`.
+- **The interface review is done and its answers are [USER]'s.** It has 34 suggestions, `IR-01` to `IR-34`, on a private page where [USER] picks one choice for each; nothing in it is ruled or built. Off-repo: `~/.cache/namsbokasafn-audit/2026-12-12-interface-review/`. ✏️ *2026-12-12, later: all 34 are answered (the ⏭ 2026-12-12 entry on the January start); still nothing is built.*
   - **Six are faults in the Pass 1 page that can damage text or the study's records,** and Claude proposes them for the same deploy. All six are on `main` today and older than both fixes:
     - IR-01: two lines above the rows arrive late and push them one button's height, so a click aimed at "Breyta" in about the first second can confirm the row;
     - IR-02: in a long text the cursor stands in another word than the one shown, because the box and its coloured copy break lines differently (28 of 76 boxes in m68664, 121 of 305 in m68700, 65 of 202 in m68724);
@@ -146,7 +196,7 @@
     - IR-04: Ctrl+Shift+Enter can confirm a row other than the one the cursor is in, and one a filter hides;
     - IR-05: the edit box often opens below the window;
     - IR-06: Escape in the term box offers to discard the open row's text.
-  - The rest are: changes that would alter the work the study measures (before the freeze or after the study), faults on other pages (after the freeze PR, by the wide rule), and larger ideas.
+  - The rest are: changes that would alter the work the study measures (before the freeze or after the study), faults on other pages (after the freeze PR, by the wide rule), and larger ideas. ✏️ *2026-12-12, later: the faults on other pages, IR-21 to IR-30, merge before the freeze (the ⏭ 2026-12-12 entry on the January start).*
 - **Next, [USER]'s:**
   - the merges of #991, #992 and #990, then the deploy;
   - the choices on the review page, the six faults first.
@@ -175,9 +225,9 @@
     ✏️ *2026-12-12, later: the first three are done. #979 merged as `d6bb7ae3a` and #981 after it as `d45cda564`; [USER] deployed `d45cda564`; and the calibration passed on `main` there (Tests run 48984879650, the e2e job's "Run the B1 calibration" step). The re-run and the freeze PR are left, and [USER]'s request under Next bears on when the re-run is done.* ✏️ *2026-12-12, later: ruled. [USER] holds the re-run until two Pass 1 fixes are live, and places #990 before it too (the ⏭ 2026-12-12 entry above gives the order), so it is not done at `d45cda564`.*
 - **Next:**
   - **[USER]'s, with Claude:** the stopwatch re-run, then the freeze PR. Not at `be93bf893`: the ✏️ under B1 above gives the order.
-  - **Claude's, ruled:** the Pass 2 page's "save in flight" guard. It belongs in that page's own script: `saveRetry.js` is also loaded by the segment editor, so a change there would move the code B1 freezes. ✏️ *2026-12-12, later: ordered by [USER] on a local branch from `main`, not pushed. It merges after the freeze PR (ruled, the next line).* ✏️ *2026-12-12, later: built test-first on the local branch `fix/c218-pass2-save-in-flight` (`427f498b4`), not pushed and not finished. Its review found two faults to fix first: on a unit that already has a localized file, the newer text meets a false "changed by another user" conflict after the older save's retry lands; and text put back to the saved version while a save is on its way can be overwritten by that save's retry.* ✏️ *2026-12-12, later: both are fixed on the same local branch (`5f3426214`), not pushed; its last checks are not finished.* ✏️ *2026-12-12, later: a second review found more to fix (the ⏭ 2026-12-12 entry for #991's merge).*
+  - **Claude's, ruled:** the Pass 2 page's "save in flight" guard. It belongs in that page's own script: `saveRetry.js` is also loaded by the segment editor, so a change there would move the code B1 freezes. ✏️ *2026-12-12, later: ordered by [USER] on a local branch from `main`, not pushed. It merges after the freeze PR (ruled, the next line).* ✏️ *2026-12-12, later: built test-first on the local branch `fix/c218-pass2-save-in-flight` (`427f498b4`), not pushed and not finished. Its review found two faults to fix first: on a unit that already has a localized file, the newer text meets a false "changed by another user" conflict after the older save's retry lands; and text put back to the saved version while a save is on its way can be overwritten by that save's retry.* ✏️ *2026-12-12, later: both are fixed on the same local branch (`5f3426214`), not pushed; its last checks are not finished.* ✏️ *2026-12-12, later: a second review found more to fix (the ⏭ 2026-12-12 entry for #991's merge).* ✏️ *2026-12-12, later: ruled again: it merges before the freeze (the ⏭ 2026-12-12 entry on the January start).*
   - **[USER]'s to rule: which later changes count against the freeze.** The 2026-12-11 entry says its items 2 to 4 can land without moving the freeze code, apart from a file the segment editor loads. The `e266188a6` entry's check is wider, and by it those items and the guard all count. Whether a change to another page moves what B1 freezes has not been established. Claude's proposal, the cautious reading: all of them merge after the freeze PR.
-    ✏️ *2026-12-12, later, ruled by [USER]: "I rule the wide rule for what counts against the B1 freeze: the Pass 2 save guard and the remaining editor items merge after the freeze PR." The wide rule is the `e266188a6` entry's check: until the freeze PR merges, a change under `server/public`, `server/routes`, `server/views`, `server/services`, `server/lib` or `tools/` counts. #979 is the one such change [USER] has placed before the re-run. The remaining editor items are the 2026-12-11 entry's items 2 to 4. Two consequences, not in the ruling's words: the four status colours (shared CSS under `server/public`) and §C288's fix (a server route), should [USER] order them, wait too.* ✏️ *2026-12-12, later: [USER] has placed three more before the re-run: the two Pass 1 fixes, #991 and #992, and #990 (the ⏭ 2026-12-12 entry above).*
+    ✏️ *2026-12-12, later, ruled by [USER]: "I rule the wide rule for what counts against the B1 freeze: the Pass 2 save guard and the remaining editor items merge after the freeze PR." The wide rule is the `e266188a6` entry's check: until the freeze PR merges, a change under `server/public`, `server/routes`, `server/views`, `server/services`, `server/lib` or `tools/` counts. #979 is the one such change [USER] has placed before the re-run. The remaining editor items are the 2026-12-11 entry's items 2 to 4. Two consequences, not in the ruling's words: the four status colours (shared CSS under `server/public`) and §C288's fix (a server route), should [USER] order them, wait too.* ✏️ *2026-12-12, later: [USER] has placed three more before the re-run: the two Pass 1 fixes, #991 and #992, and #990 (the ⏭ 2026-12-12 entry above).* ✏️ *2026-12-12, later, ruled by [USER]: the order changes, the scope does not. The guard, the remaining editor items and IR-21 to IR-30 merge before the freeze, with Pass 1 always first. The colours and §C288's fix are not named (the ⏭ 2026-12-12 entry on the January start).*
   - **[USER]'s, still open:** the questions the entry for #986's build lists, §C288's fix among them.
   - **New, asked by [USER] on 2026-12-12: fix some interface problems in the editor before editors are onboarded.** The first is the long terminology list shown above the first rows of the Pass 1 editor; [USER] also asked for a review of the editorial interface against good practice in translation tools. Nothing is built: Claude writes up the cause and the options, and [USER] chooses.
     - The segment editor is one of B1's two instrumented pages, so such a fix counts against the freeze. Whether fixes land before the re-run and the freeze PR (the last editor change was set for 19 December) or after them is [USER]'s to rule. Claude's advice is to hold the stopwatch re-run until that is ruled, so that it is not done twice. ✏️ *2026-12-12, later: ruled. Both fixes [USER] chose go live before the freeze, and the re-run waits for them; the review is done and its answers are open (the ⏭ 2026-12-12 entry above).*
@@ -250,7 +300,7 @@
   3. IA-10 on the other pages: `#book-select` on Úthlutanir and Framvinda, and Orðasafn's two queue filters.
   4. IA-11, "Skoða sem".
 
-  Items 2 to 4 sit outside B1's two instrumented pages, so they can land after 19 December without moving the freeze code. The exception is a change to a file the segment editor loads, such as IA-11's `layout.js` or the shared status colours: that does move it. ✏️ *2026-12-12: the `e266188a6` entry's check is wider than this, and [USER] ruled that the wider one governs: items 2 to 4 merge after the freeze PR (the ⏭ 2026-12-12 deploy entry).*
+  Items 2 to 4 sit outside B1's two instrumented pages, so they can land after 19 December without moving the freeze code. The exception is a change to a file the segment editor loads, such as IA-11's `layout.js` or the shared status colours: that does move it. ✏️ *2026-12-12: the `e266188a6` entry's check is wider than this, and [USER] ruled that the wider one governs: items 2 to 4 merge after the freeze PR (the ⏭ 2026-12-12 deploy entry).* ✏️ *2026-12-12, later, ruled by [USER]: they merge before the freeze, after Pass 1's changes (the ⏭ 2026-12-12 entry on the January start).*
 - **Left out on purpose, as put to [USER]:**
   - §C218's three-choice Back dialog, which needs a protocol ruling first;
   - s13, which writes chemistry files while applies are held;
@@ -1173,13 +1223,14 @@
 - **Ruled, [USER], 2026-12-08,** answering the questions §C305 and B1's NEXT carried:
   1. **The B1 freeze PR (freeze step 5) waits** for §C305's restructuring of the segment editor and the book glossary.
   2. **[USER] re-runs the stopwatch check** (freeze step 2, design §8.6) on the restructured editor. The 2026-12-02 pass at production's `74535b3cc` stays recorded; it measured the editor before the restructuring.
-  3. **The last editor change is 19 December 2026.**
+  3. **The last editor change is 19 December 2026.** ✏️ *2026-12-12, superseded by [USER]: 22 December is the target and 28 December the absolute limit (the ⏭ 2026-12-12 entry on the January start).*
 - **B1's order from here:**
   1. §C305's restructuring of the two instrumented pages lands by 19 December, the last editor change before the freeze.
   2. The scripted calibration (`server/e2e/b1-calibration.spec.js`) passes on `main` at that code (freeze step 1).
   3. [USER]'s stopwatch re-run on that code passes, and its result is recorded in the register (freeze step 2).
   4. The freeze PR (step 5), then the tag, the OSF registration and the registration record (steps 6–8).
      ✏️ *2026-12-12: before that PR, bring the protocol's P2 (`docs/research/b1-measurement-protocol.md`) to the study-freeze manifest then in force (tag, merge commit, sha256); it still names the 2026-11-25 cut, which later re-cuts supersede, and the tag it quotes must exist first.*
+     ✏️ *2026-12-12, later: the order now in force, with more changes before the freeze, is in the ⏭ 2026-12-12 entry on the January start.*
 
   The ruling does not reopen freeze steps 3 and 4 (the log exemption, 2026-11-30; P15's values, 2026-12-02).
 - **Still open, [USER]'s:** which of §C305's candidate slices go into the restructuring, and their order against the other editor items in the same window (§C301, the open parts of IA-6, IA-8, IA-10 and IA-11, and §C218's drafts keyed by user).
@@ -2912,6 +2963,9 @@
   ✏️ *2026-12-12, later: #979's merge, the deploy (`d45cda564`) and the calibration on `main` there are done. B1's NEXT is
   [USER]'s stopwatch re-run, then the freeze PR. When the re-run is done waits on whether the editor's interface fixes
   [USER] asked for that day land before the freeze (the ⏭ 2026-12-12 deploy entry).*
+  ✏️ *2026-12-12, later, ruled by [USER]: the interface changes, the Pass 2 guard and the remaining editor items merge
+  before the freeze, Pass 1 first, the last by 22 December and at the latest 28 December. Then the calibration on
+  `main`, a deploy, the stopwatch re-run at that commit, and the freeze PR (the ⏭ 2026-12-12 entry on the January start).*
 
 ### ⏭ 2026-12-02 (freeze step 2: [USER]'s stopwatch check passes at T = 120 s; freeze steps 1 and 4 recorded; three deploys recorded, #866–#875 now live; the runbook's fixes from the run, in [PR #876](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/876), which carries this entry) — ADVANCES THE B1 FREEZE: STEPS 1 TO 4 ARE DONE, THE FREEZE PR IS NEXT; CORRECTS "NOT DEPLOYED" FOR #867–#875; IT DOES NOT CHANGE THE OTHER ENTRIES' NEXT
 
@@ -3140,7 +3194,7 @@
 - **✅ Ruled by [USER], 2026-12-08 (the ⏭ entry of that date):**
   - the B1 freeze PR waits for the restructuring of the segment editor and the book glossary;
   - [USER] re-runs the stopwatch check on the restructured editor;
-  - the last editor change is **19 December 2026**.
+  - the last editor change is **19 December 2026**. ✏️ *2026-12-12, superseded by [USER]: 22 December, at the latest 28 December (the ⏭ 2026-12-12 entry on the January start).*
 
   The two questions and the estimate above are kept as they were asked. Which slices go in, and in what order, is still [USER]'s.
 - **✅ Slices chosen by [USER], 2026-12-08 (the ⏭ entry of that date):**
