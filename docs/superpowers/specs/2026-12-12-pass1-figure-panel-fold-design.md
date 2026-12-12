@@ -1,7 +1,9 @@
 # Fold the figure-text panel in the Pass 1 editor to one line (R-22)
 
-> **DRAFT, for [USER]'s approval.** Nothing is built yet. Once approved this is the design record (evidence, never
-> status). Status lives in the register (`docs/plans/2026-07-21-post-item17-followup-campaign.md`).
+> 🧊 **APPROVED by [USER] 2026-12-12** ("I approve the figure-panel fold design, with the headings "Þýddar myndir (13)"
+> and "Myndatexti til yfirlestrar (13)". Build it test-first on fix/pass1-figure-panel-fold; don't push."). Frozen from
+> that date: this is the design record (evidence, never status). Status lives in the register
+> (`docs/plans/2026-07-21-post-item17-followup-campaign.md`).
 
 ## 1. Intent
 
