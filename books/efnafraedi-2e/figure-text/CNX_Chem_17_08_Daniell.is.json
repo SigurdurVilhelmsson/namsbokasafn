@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_17_08_Daniell",
- "renderHash": "a3e58123c1ad891b",
- "composedHash": "a3e58123c1ad891b",
+ "renderHash": "f97d00214282f591",
+ "composedHash": "f97d00214282f591",
  "composedVersion": "6",
  "composerVersion": "6",
  "blocks": {
   "Zn anode": "Zn-anóða",
-  "Porous|plug": "Gropin tappi",
+  "Porous|plug": "Gropinn tappi",
   "Flow of anions": "Flæði anjóna",
   "flow of e–": "Flæði e–",
   "Flow of cations": "Flæði katjóna",

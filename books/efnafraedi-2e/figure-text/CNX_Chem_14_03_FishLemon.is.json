@@ -1,16 +1,16 @@
 {
  "version": 1,
  "basename": "CNX_Chem_14_03_FishLemon",
- "renderHash": "c22a1c78fb65a514",
- "composedHash": "c22a1c78fb65a514",
+ "renderHash": "f1d9665bd07e41b3",
+ "composedHash": "f1d9665bd07e41b3",
  "composedVersion": "6",
- "composerVersion": "1",
+ "composerVersion": "6",
  "blocks": {
   "CH3COOH": "CH3COOH",
   "CH3COO–": "CH3COO–",
   "Acetic acid": "Ediksýra",
   "Acetate ion": "Asetatjón",
-  "Putrescine": "Pútresín",
+  "Putrescine": "Pútreskín",
   "Putrescinium ion": "Pútreskínjón"
  }
 }

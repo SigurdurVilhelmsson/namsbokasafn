@@ -1,0 +1,61 @@
+# The lines of the five e2e job logs that name the failure and the totals. Job, step and time columns removed.
+
+== run 48988885945, main at 6e3112d7d
+✘  139 [chromium] › e2e/pagination.spec.ts:341:2 › Paged reading mode › the page count does not change while a page is read (1.2m)
+✘  140 [chromium] › e2e/pagination.spec.ts:341:2 › Paged reading mode › the page count does not change while a page is read (retry #1) (1.2m)
+✘  141 [chromium] › e2e/pagination.spec.ts:341:2 › Paged reading mode › the page count does not change while a page is read (retry #2) (1.2m)
+1) [chromium] › e2e/pagination.spec.ts:341:2 › Paged reading mode › the page count does not change while a page is read
++   "Hluti 1 af 5 · Síða 8 af 13 -> Hluti 1 af 5 · Síða 8 af 14",
++   "Hluti 1 af 5 · Síða 8 af 13 -> Hluti 1 af 5 · Síða 8 af 14",
++   "Hluti 1 af 5 · Síða 8 af 13 -> Hluti 1 af 5 · Síða 8 af 14",
+1 failed
+21 skipped
+469 passed (26.9m)
+
+== run 48988891888, #470 at eb1913a9b
+✘  139 [chromium] › e2e/pagination.spec.ts:341:2 › Paged reading mode › the page count does not change while a page is read (1.2m)
+✘  140 [chromium] › e2e/pagination.spec.ts:341:2 › Paged reading mode › the page count does not change while a page is read (retry #1) (1.2m)
+✘  141 [chromium] › e2e/pagination.spec.ts:341:2 › Paged reading mode › the page count does not change while a page is read (retry #2) (1.3m)
+1) [chromium] › e2e/pagination.spec.ts:341:2 › Paged reading mode › the page count does not change while a page is read
++   "Hluti 1 af 5 · Síða 8 af 13 -> Hluti 1 af 5 · Síða 8 af 14",
++   "Hluti 1 af 5 · Síða 8 af 13 -> Hluti 1 af 5 · Síða 8 af 14",
++   "Hluti 1 af 5 · Síða 8 af 13 -> Hluti 1 af 5 · Síða 8 af 14",
+1 failed
+21 skipped
+483 passed (32.6m)
+
+== run 48988895121, #471 at f713710a9
+✘  142 [chromium] › e2e/pagination.spec.ts:341:2 › Paged reading mode › the page count does not change while a page is read (1.2m)
+✘  143 [chromium] › e2e/pagination.spec.ts:341:2 › Paged reading mode › the page count does not change while a page is read (retry #1) (1.2m)
+✘  144 [chromium] › e2e/pagination.spec.ts:341:2 › Paged reading mode › the page count does not change while a page is read (retry #2) (1.2m)
+1) [chromium] › e2e/pagination.spec.ts:341:2 › Paged reading mode › the page count does not change while a page is read
++   "Hluti 1 af 5 · Síða 8 af 13 -> Hluti 1 af 5 · Síða 8 af 14",
++   "Hluti 1 af 5 · Síða 8 af 13 -> Hluti 1 af 5 · Síða 8 af 14",
++   "Hluti 1 af 5 · Síða 8 af 13 -> Hluti 1 af 5 · Síða 8 af 14",
+1 failed
+21 skipped
+496 passed (28.7m)
+
+== run 48988898337, #472 at 7c22e3204
+✘  149 [chromium] › e2e/pagination.spec.ts:341:2 › Paged reading mode › the page count does not change while a page is read (1.2m)
+✘  150 [chromium] › e2e/pagination.spec.ts:341:2 › Paged reading mode › the page count does not change while a page is read (retry #1) (1.2m)
+✘  151 [chromium] › e2e/pagination.spec.ts:341:2 › Paged reading mode › the page count does not change while a page is read (retry #2) (1.2m)
+1) [chromium] › e2e/pagination.spec.ts:341:2 › Paged reading mode › the page count does not change while a page is read
++   "Hluti 1 af 5 · Síða 8 af 13 -> Hluti 1 af 5 · Síða 8 af 14",
++   "Hluti 1 af 5 · Síða 8 af 13 -> Hluti 1 af 5 · Síða 8 af 14",
++   "Hluti 1 af 5 · Síða 8 af 13 -> Hluti 1 af 5 · Síða 8 af 14",
+1 failed
+21 skipped
+503 passed (31.1m)
+
+== run 48989179152, #468 at 00c7264a0
+✘  139 [chromium] › e2e/pagination.spec.ts:341:2 › Paged reading mode › the page count does not change while a page is read (1.2m)
+✘  140 [chromium] › e2e/pagination.spec.ts:341:2 › Paged reading mode › the page count does not change while a page is read (retry #1) (1.2m)
+✘  141 [chromium] › e2e/pagination.spec.ts:341:2 › Paged reading mode › the page count does not change while a page is read (retry #2) (1.2m)
+1) [chromium] › e2e/pagination.spec.ts:341:2 › Paged reading mode › the page count does not change while a page is read
++   "Hluti 1 af 5 · Síða 8 af 13 -> Hluti 1 af 5 · Síða 8 af 14",
++   "Hluti 1 af 5 · Síða 8 af 13 -> Hluti 1 af 5 · Síða 8 af 14",
++   "Hluti 1 af 5 · Síða 8 af 13 -> Hluti 1 af 5 · Síða 8 af 14",
+1 failed
+21 skipped
+469 passed (25.9m)

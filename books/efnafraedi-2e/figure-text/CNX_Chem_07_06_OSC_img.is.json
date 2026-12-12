@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_07_06_OSC_img",
- "renderHash": "ccc0f6d7c5412634",
- "composedHash": "ccc0f6d7c5412634",
+ "renderHash": "d01e7fbd39902f0c",
+ "composedHash": "d01e7fbd39902f0c",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Bond moments": "Tengiskautun",
-  "Overall dipole moment": "Heildarskautun"
+  "Bond moments": "Tengisvægi",
+  "Overall dipole moment": "Heildartvískautsvægi"
  },
  "mtAlternatives": {
   "Bond moments": {

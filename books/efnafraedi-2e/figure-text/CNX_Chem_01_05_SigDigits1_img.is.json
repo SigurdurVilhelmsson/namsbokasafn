@@ -1,12 +1,12 @@
 {
  "version": 1,
  "basename": "CNX_Chem_01_05_SigDigits1_img",
- "renderHash": "539b1169d44c66a1",
- "composedHash": "539b1169d44c66a1",
+ "renderHash": "bdffe056da854f1b",
+ "composedHash": "bdffe056da854f1b",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "First nonzero figure on the left": "Fyrsta markverða talan frá vinstri",
+  "First nonzero figure on the left": "Fyrsti tölustafur frá vinstri sem er ekki núll",
   "Four significant figures": "Fjórir markverðir stafir",
   "Three significant figures: note that|the zero is to the right of the decimal point|and therefore a significant figure": "Þrír markverðir stafir: athugið að núllið er hægra megin við kommu og er því markverður stafur"
  },

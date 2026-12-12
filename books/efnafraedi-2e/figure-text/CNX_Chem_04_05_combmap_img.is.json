@@ -1,8 +1,8 @@
 {
  "version": 1,
  "basename": "CNX_Chem_04_05_combmap_img",
- "renderHash": "0322f1565f60abba",
- "composedHash": "0322f1565f60abba",
+ "renderHash": "475b3e3b3660f001",
+ "composedHash": "475b3e3b3660f001",
  "composedVersion": "6",
  "composerVersion": "6",
  "blocks": {
@@ -18,6 +18,6 @@
   "C to H|mole ratio": "Mólhlutfall C á móti H",
   "Empirical|formula": "Reynslu‐\nformúla",
   "Molar|mass": "Mól‐\nmassi",
-  "Stoichiometric|factor": "Hlutfalls‐\nstuðull"
+  "Stoichiometric|factor": "Hlutfalla‐\nþáttur"
  }
 }

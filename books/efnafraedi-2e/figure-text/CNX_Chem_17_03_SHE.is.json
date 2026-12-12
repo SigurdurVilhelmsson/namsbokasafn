@@ -1,15 +1,15 @@
 {
  "version": 1,
  "basename": "CNX_Chem_17_03_SHE",
- "renderHash": "7a88be05b4d63e90",
- "composedHash": "7a88be05b4d63e90",
+ "renderHash": "614f9404a05f875c",
+ "composedHash": "614f9404a05f875c",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "H2(g) at 1 atm": "H2(g) við 1 loftþrýsting",
+  "H2(g) at 1 atm": "H2(g) við 1 atm",
   "Pt electrode": "Pt-rafskaut",
   "Pt wire": "Pt-vír",
-  "Pt electrode atoms": "Pt-rafskautsfrumeindir"
+  "Pt electrode atoms": "Atóm Pt-rafskauts"
  },
  "mtAlternatives": {
   "H2(g) at 1 atm": {

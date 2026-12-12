@@ -255,10 +255,10 @@ SOFTWARE.
 <text x="140.155" y="18.083" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve">(</text>
 <text x="143.152" y="18.083" font-family="FigIS" font-weight="400" font-style="italic" font-size="9.000" fill="#231f20" xml:space="preserve">g</text>
 <text x="148.156" y="18.083" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve">)</text>
-<text x="260.080" y="84.584" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">Varmabreyting</text>
+<text x="260.080" y="84.584" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">Vermibreyting</text>
 <text x="260.080" y="95.582" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">útvermins efnahvarfs</text>
 <text x="260.080" y="106.580" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">í 1 eða 2 skrefum</text>
-<text x="291.580" y="24.581" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">Varmi</text>
+<text x="291.580" y="24.581" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">Vermi</text>
 <text x="291.580" y="35.579" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">hvarfefna</text>
 <text x="112.381" y="172.577" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve">CO</text>
 <text x="125.887" y="174.583" font-family="FigIS" font-weight="400" font-size="7.000" fill="#231f20" xml:space="preserve">2</text>
@@ -287,7 +287,7 @@ SOFTWARE.
 <text x="118.804" y="114.917" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve"> –282,5 kJ</text>
 <text x="10.726" y="118.302" font-family="FigIS" font-weight="700" font-style="italic" font-size="9.000" fill="#231f20" xml:space="preserve" transform="rotate(-90.0000 10.726 118.302)" style="font-kerning:none">H</text>
 <text x="10.726" y="111.803" font-family="FigIS" font-weight="700" font-size="9.000" fill="#231f20" xml:space="preserve" transform="rotate(-90.0000 10.726 111.803)" style="font-kerning:none"> eykst</text>
-<text x="291.583" y="165.249" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">Varmi</text>
+<text x="291.583" y="165.249" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">Vermi</text>
 <text x="291.583" y="176.247" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">myndefna</text>
 </g>
 </svg>

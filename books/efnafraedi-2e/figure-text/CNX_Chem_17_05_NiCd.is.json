@@ -1,22 +1,22 @@
 {
  "version": 1,
  "basename": "CNX_Chem_17_05_NiCd",
- "renderHash": "efbd170d9b86dc59",
- "composedHash": "efbd170d9b86dc59",
+ "renderHash": "c9655e1e8a65a207",
+ "composedHash": "c9655e1e8a65a207",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Positive electrode collector": "Jákvæður rafskautssafnari",
   "Negative|electrode": "Neikvætt rafskaut",
   "Positive|electrode": "Jákvætt rafskaut",
   "Separator": "Skilja",
   "Negative electrode collector": "Neikvæður rafskautssafnari",
-  "“Jelly-roll”": "„Hlauprúlla“",
+  "“Jelly-roll”": "„Rúlluterta“",
   "Safety valve": "Öryggisventill",
   "Insulation ring": "Einangrunarhringur",
   "Case": "Hylki",
-  "Metal top cover (+)": "Efri málmlok (+)",
-  "Metal bottom cover (−)": "Neðri málmlok (−)"
+  "Metal top cover (+)": "Efra málmlok (+)",
+  "Metal bottom cover (−)": "Neðra málmlok (−)"
  },
  "mtAlternatives": {
   "Separator": {

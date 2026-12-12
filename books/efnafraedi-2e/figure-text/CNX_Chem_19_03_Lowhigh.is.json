@@ -1,12 +1,12 @@
 {
  "version": 1,
  "basename": "CNX_Chem_19_03_Lowhigh",
- "renderHash": "7ace6f0d5e96f39d",
- "composedHash": "7ace6f0d5e96f39d",
+ "renderHash": "1d2a115bb3e21711",
+ "composedHash": "1d2a115bb3e21711",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "High spin,|small Δoct": "Hárspuni, lítið Δoct",
+  "High spin,|small Δoct": "Háspuni, lítið Δoct",
   "Fe2+ no ligands": "Fe2+ engir bindlar",
   "Low spin,|large Δoct": "Lágspuni, stórt Δoct"
  },

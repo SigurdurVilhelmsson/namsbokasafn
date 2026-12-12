@@ -1,18 +1,18 @@
 {
  "version": 1,
  "basename": "CNX_Chem_03_03_empform",
- "renderHash": "935f2723ec8d5eae",
- "composedHash": "935f2723ec8d5eae",
+ "renderHash": "e59c872bb14b17bc",
+ "composedHash": "e59c872bb14b17bc",
  "composedVersion": "6",
- "composerVersion": "1",
+ "composerVersion": "6",
  "blocks": {
   "Moles of|A atoms": "Mól af A atómum",
-  "Divide by|molar mass": "Deilið með mólmassa",
+  "Divide by|molar mass": "Deila með mólmassa",
   "Mass of|A atoms": "Massi A atóma",
   "Moles of|X atoms": "Mól af X atómum",
   "Mass of|X atoms": "Massi X atóma",
   "A to X|mole ratio": "Mólhlutfall A á móti X",
-  "Divide by|lowest number|of moles": "Deilið með lægsta mólfjölda",
+  "Divide by|lowest number|of moles": "Deila með lægsta mólfjölda",
   "Empirical|formula": "Reynsluformúla",
   "Convert ratio to|lowest whole|numbers": "Breyta hlutfalli í lægstu heilu tölur"
  }

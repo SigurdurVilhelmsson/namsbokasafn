@@ -1,16 +1,16 @@
 {
  "version": 1,
  "basename": "CNX_Chem_17_06_Rust",
- "renderHash": "e2e7e59a1e9f5b85",
- "composedHash": "e2e7e59a1e9f5b85",
+ "renderHash": "1bc63e6008d690f9",
+ "composedHash": "1bc63e6008d690f9",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Cathodic site": "Bakskautssvæði",
+  "Cathodic site": "Katóðusvæði",
   "Water": "Vatn",
   "Paint layer": "Málningarlag",
   "iron": "Járn",
-  "Anodic site": "Fórnarskautssvæði"
+  "Anodic site": "Anóðusvæði"
  },
  "mtAlternatives": {
   "iron": {

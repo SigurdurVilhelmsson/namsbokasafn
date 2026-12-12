@@ -149,6 +149,7 @@ import sys
 from pathlib import Path
 
 import anchorexclusions     # §C140 '6' R-20; stdlib only, no _deps (its docstring)
+import labelplacements      # figure register ㉓; stdlib only, no _deps (its docstring)
 import sourceboxes          # §C140 '6' R-5c2; stdlib only, no _deps (its docstring)
 import figconfig            # §C140 '6' G7: the ONE parse of the policy config; stdlib only, no _deps
 import heldvalues           # §C140 ㊾ D5(a); stdlib only, no _deps (its docstring; test_heldvalues HV7)
@@ -189,13 +190,15 @@ REQUIRED_INPUTS = ('runs.json', 'meta.json', 'blocks.json', 'artwork.pdf', 'artw
 #                    verify checks it against blocks.json before it is copied, like `held` (§C140 '6', G8)
 #   sourceAligned    labels laid out in a box with the source's alignment by sourceAlignedBoxes (R-5c2) -
 #                    {key, block}; verify checks it against the entry and blocks.json before it is copied
+#   placed           labels drawn line for line where labelPlacements says (figure register ㉓) - {key, block, lines, sizePt};
+#                    verify checks it against blocks.json before it is copied, like `anchorExcluded`
 # 🔴 NONE OF THEM IS A VERDICT, SO NONE IS CHECKED HERE. A figure with a note is drawn and every
 # label is in it; `verify` stays the only thing that refuses. `held` is no exception: verify checks
 # it against blocks.json (assertion 2) before it is copied, and `heldErrors` - which IS a verdict -
 # is never a note. A report written by an older composer lacks the lists, and that reads as EMPTY
 # lists - never a refusal, while nothing is configured for the figure (see verify).
 COMPOSE_NOTES = ('unformatted', 'overflow', 'localized', 'containerErrors', 'held', 'relaid', 'belowSource',
-                 'anchorExcluded', 'sourceAligned')
+                 'anchorExcluded', 'sourceAligned', 'placed')
 
 # Written by this run, and only by this run. Removed before the child starts so their
 # presence afterwards MEANS "this run produced them" rather than "a file with this name is
@@ -206,7 +209,7 @@ COMPOSE_NOTES = ('unformatted', 'overflow', 'localized', 'containerErrors', 'hel
 # `anchor-exclusions.json` (§C140 '6' R-20) and `source-boxes.json` (R-5c2) are the same kind of hand-off,
 # written the same way.
 DERIVED_OUTPUTS = ('compose.json', 'compose-report.json', 'translated.svg', 'held-values.json',
-                   'anchor-exclusions.json', 'source-boxes.json')
+                   'anchor-exclusions.json', 'source-boxes.json', 'label-placements.json')
 
 COMPOSE_TIMEOUT_S = 900         # an unattended driver must not wedge on one figure
 
@@ -401,7 +404,29 @@ def load_source_boxes(config_path, basename, config):
         raise ComposeError(f'{config_path}: {exc}') from exc
 
 
-def run_compose(out_dir, translations, held_path, anchor_path=None, source_path=None):
+def load_label_placements(blocks, config_path, basename, config):
+    """figure register ㉓: the labelPlacements pre-flight, load_anchor_exclusions' shape. -> {blockKey: entry}: this
+    figure's entry, {} when it has none. Raises ComposeError, before anything is spawned or written, naming
+    every key that matches no block or that only a send:false block carries."""
+    try:
+        table = labelplacements.for_figure(labelplacements.load_table(config), basename)
+    except labelplacements.LabelPlacementError as exc:
+        raise ComposeError(f'{config_path}: {exc}') from exc
+    declared = {b['key'] for b in blocks}
+    sendable = {b['key'] for b in blocks if b.get('send')}
+    where = f'{labelplacements.TABLE}.{basename}'
+    bad = sorted(set(table) - sendable)
+    if bad:
+        raise ComposeError(
+            'figure-compose.py refuses the labelPlacements for this figure, before composing anything: '
+            + '; '.join(f'{where}[{k!r}] ' + (
+                'is a send:false block in blocks.json - such a label is never laid out' if k in declared else
+                'matches no block in blocks.json - renamed or re-extracted, so the entry would never act')
+                for k in bad), keys=bad)
+    return table
+
+
+def run_compose(out_dir, translations, held_path, anchor_path=None, source_path=None, placements_path=None):
     """Spawn compose.py with this figure's own FIGTEXT_OUT. -> the CompletedProcess.
 
     `cwd=HERE` and absolute paths for the same reason figure-prepare.py uses them: the
@@ -416,6 +441,7 @@ def run_compose(out_dir, translations, held_path, anchor_path=None, source_path=
     A4). The parameter is optional only so a unit caller (test_figure_compose F11) keeps its shape.
     `--source-boxes` (§C140 '6' R-5c2) is passed whenever `source_path` is given, and compose() always gives
     it - a null reason included, which draws byte for byte as with no flag (test_sourceboxes E2).
+    `--label-placements` (figure register ㉓) likewise: `{}` draws byte for byte as with no flag (test_labelplacements E2).
 
     The child's stdout and stderr are passed through rather than swallowed: the block
     report and the ENGLISH KEPT warning are what a human reads, and a driver log that
@@ -428,6 +454,8 @@ def run_compose(out_dir, translations, held_path, anchor_path=None, source_path=
         argv += ['--anchor-exclusions', str(anchor_path)]
     if source_path is not None:
         argv += ['--source-boxes', str(source_path)]
+    if placements_path is not None:
+        argv += ['--label-placements', str(placements_path)]
     result = subprocess.run(
         argv + ['--svg'],
         capture_output=True, text=True, env=env, cwd=str(HERE),
@@ -471,7 +499,7 @@ def read_report(out_dir, child):
     return report
 
 
-def verify(report, blocks, translations, held=None, anchor=None, source_boxes=None):
+def verify(report, blocks, translations, held=None, anchor=None, source_boxes=None, placements=None):
     """The three assertions (blocks; the held contract; money), plus explicit breaks (1a, R-5a), the
     anchorExclusions contract and the sourceAlignedBoxes contract.
     Raises ComposeError naming the offending keys.
@@ -593,6 +621,32 @@ def verify(report, blocks, translations, held=None, anchor=None, source_boxes=No
             f'compose-report.json names source-aligned label(s) blocks.json does not carry: {unknown}',
             keys=unknown)
 
+    # THE labelPlacements CONTRACT (figure register ㉓), the anchorExclusions contract's shape plus a refusal list: a
+    # configured label that was not drawn where its entry says refuses the figure, never ships laid out otherwise.
+    if placements or report.get('placed') or report.get('placementErrors'):
+        for name in ('placed', 'placementErrors'):
+            entries = report.get(name)
+            if not isinstance(entries, list) or not all(
+                    isinstance(e, dict) and isinstance(e.get('key'), str) for e in entries):
+                raise ComposeError(
+                    f'compose-report.json has no `{name}` list of {{key, ...}} entries, while labelPlacements are '
+                    f'configured for this figure or the report names placed labels - compose.py and this wrapper '
+                    f'have drifted')
+        if report['placementErrors']:
+            listed = '; '.join(f"{e['key']!r} block {e.get('block')}: {e.get('reason')} ({e.get('detail')})"
+                               for e in report['placementErrors'])
+            raise ComposeError(f"{len(report['placementErrors'])} labelPlacements entr(ies) were NOT drawn: {listed}",
+                               keys=sorted({e['key'] for e in report['placementErrors']}))
+        drawn_placed = collections.Counter(e['key'] for e in report['placed'])
+        configured_placed = collections.Counter({k: declared[k] for k in placements or {} if declared[k]})
+        if drawn_placed != configured_placed:
+            delta = (drawn_placed - configured_placed) + (configured_placed - drawn_placed)
+            raise ComposeError(
+                f'compose.py placed {sum(drawn_placed.values())} label(s) where blocks.json carries '
+                f'{sum(configured_placed.values())} block(s) under the configured labelPlacements key(s) - it '
+                f'ignored --label-placements, dropped a twin, or placed a key nobody configured. multiset delta '
+                f'{sorted(delta.items())}', keys=sorted(delta))
+
     # 3. MONEY. A held label is subtracted from the send:false keys expected in `missing` - but only
     # once a held label drawn over a send:true block has been refused, in its own words.
     kept_english = collections.Counter(report['missing'])
@@ -674,7 +728,7 @@ def compose(out_dir, translations, config_path=heldvalues.CONFIG_PATH):
 
     blocks.json is read ONCE, right after validate_inputs: the pre-flights need it before the spawn,
     and verify checks the report against the same list after it. The policy config is parsed ONCE too
-    (load_config), and all three per-figure tables are read from that one object."""
+    (load_config), and all four per-figure tables are read from that one object."""
     tr = validate_inputs(out_dir, translations)
     blocks = json.loads((out_dir / 'blocks.json').read_text(encoding='utf-8'))
     # The stale outputs go BEFORE the heldBlockValues pre-flight (a skeptic's finding, 2026-10-03):
@@ -689,6 +743,7 @@ def compose(out_dir, translations, config_path=heldvalues.CONFIG_PATH):
     held = load_held(blocks, tr, config_path, basename, config)
     anchor = load_anchor_exclusions(blocks, config_path, basename, config)
     source_boxes = load_source_boxes(config_path, basename, config)
+    placements = load_label_placements(blocks, config_path, basename, config)
     held_path = out_dir / 'held-values.json'
     heldvalues.write_file(held_path, basename, config_path, held)
     anchor_path = out_dir / 'anchor-exclusions.json'
@@ -696,9 +751,12 @@ def compose(out_dir, translations, config_path=heldvalues.CONFIG_PATH):
     source_path = out_dir / 'source-boxes.json'
     sourceboxes.write_file(source_path, basename, config_path, source_boxes)
 
-    child = run_compose(out_dir, translations, held_path, anchor_path, source_path)
+    placements_path = out_dir / 'label-placements.json'
+    labelplacements.write_file(placements_path, basename, config_path, placements)
+
+    child = run_compose(out_dir, translations, held_path, anchor_path, source_path, placements_path)
     report = read_report(out_dir, child)
-    verify(report, blocks, tr, held, anchor, source_boxes)
+    verify(report, blocks, tr, held, anchor, source_boxes, placements)
 
     svg = out_dir / 'translated.svg'
     if not svg.is_file() or svg.stat().st_size == 0:

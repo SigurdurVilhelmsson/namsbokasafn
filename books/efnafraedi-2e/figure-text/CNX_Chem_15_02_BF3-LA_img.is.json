@@ -1,14 +1,14 @@
 {
  "version": 1,
  "basename": "CNX_Chem_15_02_BF3-LA_img",
- "renderHash": "fe5ea9195b0de8d8",
- "composedHash": "fe5ea9195b0de8d8",
+ "renderHash": "f7a280a818baafe2",
+ "composedHash": "f7a280a818baafe2",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Acid-base|adduct": "Sýru-basa aðdukt",
-  "Lewis|base": "Lewis-basi",
-  "Lewis|acid": "Lewis-sýra"
+  "Acid-base|adduct": "Sýru-basa afleiða",
+  "Lewis|base": "Lewis-\nbasi",
+  "Lewis|acid": "Lewis-\nsýra"
  },
  "mtAlternatives": {
   "Acid-base|adduct": {

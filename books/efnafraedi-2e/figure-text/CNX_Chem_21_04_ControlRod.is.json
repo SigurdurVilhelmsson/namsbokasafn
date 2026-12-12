@@ -1,15 +1,15 @@
 {
  "version": 1,
  "basename": "CNX_Chem_21_04_ControlRod",
- "renderHash": "703c08f8bafa00ed",
- "composedHash": "703c08f8bafa00ed",
+ "renderHash": "8203df66c1d5bb6a",
+ "composedHash": "8203df66c1d5bb6a",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Control rods": "Stjórnstangir",
   "Steel pressure vessel": "Þrýstihylki úr stáli",
-  "Fuel rods": "Kjarnorkueldsneytisstaflar",
-  "Grid": "Tafla"
+  "Fuel rods": "Eldsneytisstangir",
+  "Grid": "Grind"
  },
  "mtAlternatives": {
   "Control rods": {

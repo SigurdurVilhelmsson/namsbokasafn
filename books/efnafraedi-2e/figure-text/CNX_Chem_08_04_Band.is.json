@@ -1,14 +1,14 @@
 {
  "version": 1,
  "basename": "CNX_Chem_08_04_Band",
- "renderHash": "977fd96c4b7607fd",
- "composedHash": "977fd96c4b7607fd",
+ "renderHash": "b46b72054d6d1294",
+ "composedHash": "b46b72054d6d1294",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Band gap": "Orkubil",
   "Conduction": "Leiðni",
-  "Valence": "Gilgildisborði",
+  "Valence": "Gildisborði",
   "Insulator": "Einangrari",
   "Semiconductor": "Hálfleiðari",
   "Conductor": "Leiðari"

@@ -1,15 +1,15 @@
 {
  "version": 1,
  "basename": "CNX_Chem_05_03_HessCO2",
- "renderHash": "7b756e6cec89bccd",
- "composedHash": "7b756e6cec89bccd",
+ "renderHash": "0b6cd6ca432d376d",
+ "composedHash": "0b6cd6ca432d376d",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Enthalpy change|of exothermic reaction|in 1 or 2 steps": "Varmabreyting útvermins efnahvarfs í 1 eða 2 skrefum",
-  "Enthalpy of|reactants": "Varmi hvarfefna",
+  "Enthalpy change|of exothermic reaction|in 1 or 2 steps": "Vermibreyting útvermins efnahvarfs í 1 eða 2 skrefum",
+  "Enthalpy of|reactants": "Vermi hvarfefna",
   "H increasing": "H eykst",
-  "Enthalpy of|products": "Varmi myndefna"
+  "Enthalpy of|products": "Vermi myndefna"
  },
  "mtAlternatives": {
   "Enthalpy change|of exothermic reaction|in 1 or 2 steps": {

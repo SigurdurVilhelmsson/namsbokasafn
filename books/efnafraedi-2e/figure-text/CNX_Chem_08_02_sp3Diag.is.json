@@ -1,14 +1,14 @@
 {
  "version": 1,
  "basename": "CNX_Chem_08_02_sp3Diag",
- "renderHash": "bcfa41937161e675",
- "composedHash": "bcfa41937161e675",
+ "renderHash": "a610ed8b9c9259a8",
+ "composedHash": "a610ed8b9c9259a8",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Orbitals in an isolated C atom": "Svigrúm í einangruðu C-atómi",
   "Orbitals in the sp3 hybridized C atom in CH4": "Svigrúm í sp3-blönduðu C-atómi í CH4",
-  "Hybridization": "Blending"
+  "Hybridization": "Svigrúmablöndun"
  },
  "mtAlternatives": {
   "Orbitals in the sp3 hybridized C atom in CH4": {

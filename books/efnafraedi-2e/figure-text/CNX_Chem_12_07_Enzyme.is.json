@@ -1,18 +1,18 @@
 {
  "version": 1,
  "basename": "CNX_Chem_12_07_Enzyme",
- "renderHash": "bc41c467d1a28d69",
- "composedHash": "bc41c467d1a28d69",
+ "renderHash": "263bae7ca25e27b1",
+ "composedHash": "263bae7ca25e27b1",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Substrates": "Hvarfefni",
   "Enzyme": "Ensím",
   "(a) Lock-and-key model": "(a) Skráar- og lykilslíkan",
   "(b) Induced fit model": "(b) Líkan um framkallaða aðlögun",
   "Substrate|complex|formed": "Hvarfefnaflóki myndaður",
-  "Active|site|changes|to fit": "Hvarfseta breytist til að passa",
-  "Active|site is|proper |shape": "Hvarfseta er í réttu formi"
+  "Active|site|changes|to fit": "Hvarfstöð breytist til að passa",
+  "Active|site is|proper |shape": "Hvarfstöð hefur rétta lögun"
  },
  "mtAlternatives": {
   "Substrates": {

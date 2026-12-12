@@ -1,14 +1,14 @@
 {
  "version": 1,
  "basename": "CNX_Chem_08_02_CO2Diag",
- "renderHash": "3e4101661e01fde2",
- "composedHash": "3e4101661e01fde2",
+ "renderHash": "c7397708e5389052",
+ "composedHash": "c7397708e5389052",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Orbitals in an isolated C atom": "Svigrúm í einangruðu C atómi",
   "Orbitals in the sp hybridized C in CO2": "Svigrúm í sp-blönduðu C í CO2",
-  "Hybridization": "Blending"
+  "Hybridization": "Svigrúmablöndun"
  },
  "mtAlternatives": {
   "Orbitals in an isolated C atom": {

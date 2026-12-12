@@ -1,12 +1,12 @@
 {
  "version": 1,
  "basename": "CNX_Chem_10_07_CaF2Strctr",
- "renderHash": "57a2679c2ad9c548",
- "composedHash": "57a2679c2ad9c548",
+ "renderHash": "e4d03333956c5c69",
+ "composedHash": "e4d03333956c5c69",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "CaF2 face-centered unit cell": "CaF2 flatarmálmiðjuð einingarfruma"
+  "CaF2 face-centered unit cell": "CaF2 hliðlæg grindareining"
  },
  "mtJoined": {
   "status": "single-label",

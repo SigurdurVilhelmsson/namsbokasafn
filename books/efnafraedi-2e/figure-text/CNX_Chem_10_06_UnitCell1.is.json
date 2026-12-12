@@ -1,12 +1,12 @@
 {
  "version": 1,
  "basename": "CNX_Chem_10_06_UnitCell1",
- "renderHash": "738c039689edae99",
- "composedHash": "738c039689edae99",
+ "renderHash": "0af20c9736cdd625",
+ "composedHash": "0af20c9736cdd625",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Unit cell": "Einingarfruma",
+  "Unit cell": "Grindareining",
   "Lattice points": "Grindarpunktar"
  },
  "mtAlternatives": {

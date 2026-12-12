@@ -1,16 +1,16 @@
 {
  "version": 1,
  "basename": "CNX_Chem_10_07_XRyDiff2",
- "renderHash": "be78b1efe8f19fcc",
- "composedHash": "be78b1efe8f19fcc",
+ "renderHash": "eae9f13121a7294a",
+ "composedHash": "eae9f13121a7294a",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Imaging surface": "Myndflötur",
   "Crystalline|material": "Kristallað efni",
   "Collimator to|focus beam": "Geislasafnari til að beina geisla",
-  "X-ray diffraction": "Röntgengreining",
-  "X-ray diffraction pattern": "Röntgengreiningarmynstur",
+  "X-ray diffraction": "Röntgenbeygja",
+  "X-ray diffraction pattern": "Röntgenbeygjumynstur",
   "X-ray beam": "Röntgengeisli",
   "Diffracted x-rays": "Beygðir röntgengeislar",
   "X-ray source": "Röntgengeislagjafi"

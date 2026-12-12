@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_11_04_phasediag",
- "renderHash": "604a13743f27b0cd",
- "composedHash": "604a13743f27b0cd",
+ "renderHash": "bc4e04dba9b6cc31",
+ "composedHash": "bc4e04dba9b6cc31",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Pressure": "Þrýstingur",
-  "1 atm": "1 loftþrýstingur",
+  "1 atm": "1 atm",
   "Boiling|point|of solution": "Suðumark lausnar",
   "Boiling|point of|pure solvent": "Suðumark hreins leysis",
   "Gas": "Gas",

@@ -79,6 +79,11 @@ export const COMPOSER_PIXEL_TABLES = [
   // §C140 B3: redraws a figure's generated soft-mask images at `factor` px/pt, at prepare time
   // (experiments/figure-text-translation/masksupersample.py), so it changes the composed pixels too.
   'maskSupersample',
+  // figure register ㉓: draws a named label line for line where the entry says (labelplacements.py), at compose time.
+  'labelPlacements',
+  // Names the one file a figure's artwork is taken from (sources.py). Its first entries came with
+  // their figures' first sidecars; on 2026-12-12 two figures that had one were pinned, so a change must show.
+  'artworkPins',
 ];
 
 /** JSON with every object's keys sorted, recursively: the same tables in any key order hash the same. */

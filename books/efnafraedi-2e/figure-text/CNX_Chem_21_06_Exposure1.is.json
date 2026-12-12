@@ -1,19 +1,19 @@
 {
  "version": 1,
  "basename": "CNX_Chem_21_06_Exposure1",
- "renderHash": "70757769a8d7c40e",
- "composedHash": "70757769a8d7c40e",
+ "renderHash": "b3a81d2e0df68492",
+ "composedHash": "b3a81d2e0df68492",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "AREA|83769S|14601ARE07/20/2002": "SVÆÐI 83769S 14601ARE07/20/2002",
   "83769DPT": "83769DPT",
   "Rate of radioactive decay": "Hraði geislavirkrar hrörnunar",
-  "measured in bequerels or curies": "mældur í bekerelum eða kúrím",
-  "Absorbed dose measured in grays or rads": "Geislaálag mælt í greium eða rödum",
+  "measured in bequerels or curies": "mældur í bekerelum eða curie",
+  "Absorbed dose measured in grays or rads": "Gleyptur skammtur mældur í gray eða rad",
   "Film badge or dosimeter": "Filmuskammtamælir eða skammtamælir",
-  "measures tissue damage": "mælir vefjaskemmdir",
-  "exposure in rems or sieverts": "útsetning í remum eða sívertum"
+  "measures tissue damage": "mælir vefjaskemmdaálag",
+  "exposure in rems or sieverts": "í rem eða sívert"
  },
  "mtAlternatives": {
   "AREA|83769S|14601ARE07/20/2002": {

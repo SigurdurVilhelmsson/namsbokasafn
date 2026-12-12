@@ -1,10 +1,10 @@
 {
  "version": 1,
  "basename": "CNX_Chem_14_03_strong",
- "renderHash": "bb237d4d5e2694ac",
- "composedHash": "bb237d4d5e2694ac",
+ "renderHash": "1bb2fac98b56ad8c",
+ "composedHash": "1bb2fac98b56ad8c",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "6 Strong Acids": "6 sterkar sýrur",
   "6 Strong Bases": "6 sterkir basar",
@@ -16,7 +16,7 @@
   "hydrochloric acid": "saltsýra",
   "hydrobromic acid": "vetnisbrómíðsýra",
   "hydroiodic acid": "vetnisjoðíðsýra",
-  "nitric acid": "salpéturssýra",
+  "nitric acid": "saltpéturssýra",
   "sulfuric acid": "brennisteinssýra",
   "LiOH": "LiOH",
   "NaOH": "NaOH",

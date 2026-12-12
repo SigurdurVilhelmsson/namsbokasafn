@@ -43,6 +43,13 @@ export const RULING_COMMITS = Object.freeze({
   '4e52722f06675b7e5531dac3815413a85a0001fb': 'recommendation-accepted',
   // Argon and copper aligned with potassium's ruling, on [USER]'s answer to the argon flag.
   b82685ccaf5e76b0fa60f296fc28ae9335caa002: 'carried',
+  // [USER] 2026-12-12, the display-case rulings: every recommended wording accepted, and the line breaks
+  // the placement rulings need.
+  '2f6df4595f1bec16b196817af715bb5f2423ebca': 'recommendation-accepted',
+  // The same rulings: a line break in the fuel cell's membrane label (its word is unchanged).
+  bf542d78c29d39ce79d2b87f46eecfbecfc0ed5a: 'recommendation-accepted',
+  // [USER] 2026-12-12, the five open faults ruled fix: a line break in three labels (no word is changed).
+  dedd0dc82d9ea99cf4c9baea06a318ef89f8770b: 'recommendation-accepted',
 });
 
 /**

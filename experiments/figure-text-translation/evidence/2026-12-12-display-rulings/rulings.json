@@ -1,0 +1,2874 @@
+{
+ "what": "[USER]'s answers on the page \"Display cases to rule on\", read 2026-12-12 16:45Z. Each case as the page showed it. \"by\" says whether the answer was given on the case itself or on its group (\"accept the recommendations in this group\").",
+ "cases": [
+  {
+   "id": "so2cl2",
+   "group": "asked",
+   "title": "A graph with its axes swapped",
+   "where": "Chapter 12, answers",
+   "figs": [
+    "12_04_Exercise02_img"
+   ],
+   "ruling": "fix",
+   "by": "case",
+   "note": "",
+   "why": "You wrote on 8 October: “labels don’t match source. June is correct, except for missing ln on Y-axis label”. The release runs time from −2,303 to −3,182, which are the logarithms. Live is the June copy. I would show OpenStax’s own picture, as for the two you retired on 11 December: it is right in full, with “time” in English.",
+   "how": "show OpenStax’s own picture, which is a retire ruling.",
+   "labels": []
+  },
+  {
+   "id": "exposure2",
+   "group": "asked",
+   "title": "Radiation doses: names no longer under their bars",
+   "where": "Figure 21.37",
+   "figs": [
+    "21_06_Exposure2"
+   ],
+   "ruling": "fix",
+   "by": "case",
+   "note": "",
+   "why": "You asked for this on 8 October. “Frá líkamanum” belongs to the 40 bar and stands under the 100 bar, so the 40 bar looks unnamed. Live has English labels, each under its own bar.",
+   "how": "work on the drawing tool, then draw the picture again.",
+   "labels": []
+  },
+  {
+   "id": "oshapes",
+   "group": "asked",
+   "title": "Orbital shapes: a different set of labels",
+   "where": "Figure 6.21",
+   "figs": [
+    "06_03_Oshapes"
+   ],
+   "ruling": "fix",
+   "by": "case",
+   "note": "",
+   "why": "You asked for the labels to match the source. The release draws an older version, with p₋₁, d₋₂ and f₋₃ and without the f orbital names. Live matches the source. There are no words in this picture, so OpenStax’s own image can be used as it is.",
+   "how": "show OpenStax’s own picture, which is a retire ruling.",
+   "labels": []
+  },
+  {
+   "id": "energyaxis",
+   "group": "asked",
+   "title": "Energy diagrams: the axis name is off centre, five pictures",
+   "where": "Chapter 12, exercises, Section 12.7",
+   "figs": [
+    "12_07_Exercise4a_img",
+    "12_07_Exercise4b_img",
+    "12_07_Exercise5a_img",
+    "12_07_Exercise5b_img",
+    "12_07_Rxndiagramex_img"
+   ],
+   "ruling": "fix",
+   "by": "case",
+   "note": "",
+   "why": "You asked for “Framvinda efnahvarfs” to be centred under the axis. It still starts too far left in all five. Live centres it.",
+   "how": "work on the drawing tool, then draw the picture again.",
+   "labels": []
+  },
+  {
+   "id": "legends",
+   "group": "asked",
+   "title": "Legends in the four periodic tables",
+   "where": "Figures 1.22, 2.26, 18.2, 19.2",
+   "figs": [
+    "01_03_PeriodicPU",
+    "02_05_PerTable1",
+    "18_01_PeriodicPU3",
+    "19_01_PeriodicEConfig"
+   ],
+   "ruling": "fix",
+   "by": "case",
+   "note": "",
+   "why": "You asked twice in October for “Fast efni, Vökvi, Gas” to be left-aligned. The release still has them uneven in all four tables. Live lines them up in three.",
+   "how": "work on the drawing tool, then draw the picture again.",
+   "labels": []
+  },
+  {
+   "id": "sandwich",
+   "group": "asked",
+   "title": "Sandwich example",
+   "where": "Figure 4.13",
+   "figs": [
+    "04_04_sandwich"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "You asked on 13 September for “Við fáum:”. The release still has “Fylgir með:”.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Provided with:",
+     "live": "Til staðar:",
+     "rel": "Fylgir með:",
+     "to": "Við fáum:"
+    }
+   ]
+  },
+  {
+   "id": "cylrebar",
+   "group": "asked",
+   "title": "Rebar in a cylinder",
+   "where": "Section 1.5",
+   "figs": [
+    "01_04_CylRebar"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "You asked for the text to be left-aligned. Two of the three entries are still indented. Live lines them up.",
+   "how": "work on the drawing tool, then draw the picture again.",
+   "labels": []
+  },
+  {
+   "id": "kdata",
+   "group": "asked",
+   "title": "Units in a table header",
+   "where": "Figure 12.2",
+   "figs": [
+    "12_01_KDataH2O2"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "You reported this one. The −1 is printed on top of the L in the last column, and the third column has lost part of its bold type. Live has other faults here: it drops both minus signs.",
+   "how": "work on the drawing tool, then draw the picture again.",
+   "labels": []
+  },
+  {
+   "id": "spin",
+   "group": "asked",
+   "title": "Plus and minus under the electron spin",
+   "where": "Figure 6.23",
+   "figs": [
+    "06_03_spin"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "You reported on 8 October that the sign and the fraction overlap, and passed the picture in the second round that day. The overlap is still there, and the two signs are what the picture is about. Live has a stray bar through the ½, but its signs can be read.",
+   "how": "work on the drawing tool, then draw the picture again.",
+   "labels": []
+  },
+  {
+   "id": "smallasked",
+   "group": "asked",
+   "title": "Two small ones you reported",
+   "where": "Figures 8.29, 10.44",
+   "figs": [
+    "08_04_ssigma",
+    "10_05_Carbon"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The asterisk stands well away from σₛ, where live has no asterisk at all. The bracket above the graphite is drawn through “atóma”; live has it in the gap before the word.",
+   "how": "work on the drawing tool, then draw the picture again.",
+   "labels": []
+  },
+  {
+   "id": "arrows",
+   "group": "asked",
+   "title": "Radiation spectrum: double printing and arrow labels, two pictures",
+   "where": "Figures 21.31, 6.3",
+   "figs": [
+    "21_06_IonRadSpec",
+    "06_01_emspectrum"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "In the first picture the English “Visible light” shows behind “Sýnilegt ljós”, and “Rafstrengur” runs into “AM útvarp”. In both, the “Vaxandi …” labels are not lined up with their arrows, as you asked. Live is in English and clean.",
+   "how": "work on the drawing tool, then draw the picture again.",
+   "labels": []
+  },
+  {
+   "id": "answer-shapes",
+   "group": "place",
+   "title": "Shape names under seven answers",
+   "where": "Chapter 18, answers",
+   "figs": [
+    "18_08_Exercise8a_img",
+    "18_08_Exercise8c_img",
+    "18_08_Exercise8d_img",
+    "18_11_Exercise4d_img",
+    "18_08_Exercise8b_img",
+    "18_11_Exercise4a_img",
+    "18_11_Exercise4c_img"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "Three names are cut to half a word, and two of them are not words at all. “Róla” is a swing, where the book uses “vegasalt”. The last three use names you replaced in October.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Tetrahedral",
+     "live": "Ferflötungslaga",
+     "rel": "Fjórflettu-",
+     "to": "Ferflötungslaga"
+    },
+    {
+     "en": "Tetrahedral",
+     "live": "Ferflötungslaga",
+     "rel": "Fjórfletnings-",
+     "to": "Ferflötungslaga"
+    },
+    {
+     "en": "Seesaw",
+     "live": "English",
+     "rel": "Róla",
+     "to": "Vegasalt"
+    },
+    {
+     "en": "Octahedral",
+     "live": "English",
+     "rel": "Áttflötungs-",
+     "to": "Áttflötungslaga"
+    },
+    {
+     "en": "Trigonal bipyramid / bipyramidal",
+     "live": "English",
+     "rel": "Þríhyrndur tvípíramídi",
+     "to": "Þríhyrnd tvípýramída",
+     "why": "Your October wording in the shape tables of 7.6. The text says þríhyrndur tvípýramídi."
+    },
+    {
+     "en": "Square pyramidal",
+     "live": "English",
+     "rel": "Ferkantaður pýramídi",
+     "to": "Ferningspýramída",
+     "why": "As in the shape table of 7.6. The text in 18.11 says ferningspýramídi."
+    }
+   ]
+  },
+  {
+   "id": "ohbonds",
+   "group": "place",
+   "title": "Tengi a and Tengi b",
+   "where": "Section 14.3",
+   "figs": [
+    "14_03_OHbonds_img"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The bonds are called “Skuldabréf”, which is the financial kind, and the second label has left its arrow. Live has both right.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Bond a   Bond b",
+     "live": "Tengi a | Tengi b",
+     "rel": "Skuldabréf a   Skuldabréf b",
+     "to": "Tengi a   Tengi b"
+    }
+   ]
+  },
+  {
+   "id": "crystdfcts",
+   "group": "place",
+   "title": "Crystal defects",
+   "where": "Figure 10.46",
+   "figs": [
+    "10_05_CrystDfcts"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Millirýmisóhreinindi” is cut off at the right edge. “Lausastaða” is not your word for a vacancy.",
+   "how": "change the words, and possibly work on the drawing tool for the placement.",
+   "labels": [
+    {
+     "en": "Vacancy",
+     "live": "Eyða",
+     "rel": "Lausastaða",
+     "to": "Eyða"
+    },
+    {
+     "en": "Interstitial impurity",
+     "live": "Millirýmisóhreinindi",
+     "rel": "Millirýmisóhr… (cut off)",
+     "to": "The whole word, inside the picture"
+    }
+   ]
+  },
+  {
+   "id": "caprise",
+   "group": "place",
+   "title": "Capillary rise",
+   "where": "Figure 10.20",
+   "figs": [
+    "10_02_CapRise"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Háræðaaðdráttur” is cut off at the left edge. Live shows the whole word, though its drawing is poorer.",
+   "how": "change the words, and possibly work on the drawing tool for the placement.",
+   "labels": [
+    {
+     "en": "Capillary attraction",
+     "live": "Háræðaaðdráttur",
+     "rel": "…ræðaaðdráttur (cut off)",
+     "to": "The whole word, inside the picture"
+    }
+   ]
+  },
+  {
+   "id": "fuelcell17",
+   "group": "place",
+   "title": "Hydrogen fuel cell",
+   "where": "Figure 17.14",
+   "figs": [
+    "17_05_FuelCell"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Lofttegundir” is cut off at the right edge, and “Uframeldsneyti” is missing its m. The electrode words are not the ones you ruled. “Eldsneyti inn” is cut off on both sides today and would be fixed with the rest.",
+   "how": "change the words, and possibly work on the drawing tool for the placement.",
+   "labels": [
+    {
+     "en": "Cathode",
+     "live": "Katóða",
+     "rel": "Bakskaut",
+     "to": "Katóða"
+    },
+    {
+     "en": "Anode",
+     "live": "Anóða",
+     "rel": "Forskaut",
+     "to": "Anóða"
+    },
+    {
+     "en": "Excess fuel",
+     "live": "Umfram eldsneyti",
+     "rel": "Uframeldsneyti",
+     "to": "Umframeldsneyti"
+    },
+    {
+     "en": "Unused gases out",
+     "live": "Ónotuð gös út",
+     "rel": "Ónotaðar lofttegund… (cut off)",
+     "to": "Ónotuð gös út"
+    },
+    {
+     "en": "Electrolyte",
+     "live": "Raflausn",
+     "rel": "Rafvaki",
+     "to": "Rafkleyfi"
+    }
+   ]
+  },
+  {
+   "id": "goldfoil",
+   "group": "place",
+   "title": "Gold foil close-up",
+   "where": "Figure 2.10",
+   "figs": [
+    "02_02_GoldFoil3"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Gullþynna” is drawn on the foil itself and its pointer ends in empty space. “Beygja frá” is the word for diffraction; the caption says “sveigja af leið”.",
+   "how": "change the words, and possibly work on the drawing tool for the placement.",
+   "labels": [
+    {
+     "en": "A very small number of α particles are significantly deflected / A few α particles are slightly deflected / Most α particles are not deflected",
+     "live": "Örfáar α-agnir sveigja verulega af leið / Nokkrar α-agnir sveigja lítillega af leið / Flestar α-agnir sveigja ekki af leið",
+     "rel": "Afar fáar α-agnir beygja verulega frá / Nokkrar α-agnir beygja lítillega frá / Flestar α-agnir beygja ekki frá",
+     "to": "Örfáar α-eindir sveigja verulega af leið / Nokkrar α-eindir sveigja lítillega af leið / Flestar α-eindir sveigja ekki af leið"
+    }
+   ]
+  },
+  {
+   "id": "rutherford",
+   "group": "place",
+   "title": "Rutherford’s experiment",
+   "where": "Figure 2.9",
+   "figs": [
+    "02_02_Rutherford"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "A pointer line runs through “verulega frá”, and one label says the particles twice (“agnir α-ögnum”). The text calls them α-eindir throughout.",
+   "how": "change the words, and possibly work on the drawing tool for the placement.",
+   "labels": [
+    {
+     "en": "Luminescent screen to detect scattered α particles",
+     "live": "Lýsandi skjár til að greina dreifðar α-agnir",
+     "rel": "Ljómandi skjár til að greina dreifðar agnir α-ögnum",
+     "to": "Ljómandi skjár til að greina dreifðar α-eindir"
+    },
+    {
+     "en": "A very small number of α particles are significantly deflected / A few α particles are slightly deflected",
+     "live": "Örfáar α-agnir sveigja verulega af leið / Nokkrar α-agnir sveigja lítillega af leið",
+     "rel": "Mjög fáar α-agnir sveigja verulega frá / Nokkrar α-agnir sveigja örlítið frá",
+     "to": "Örfáar α-eindir sveigja verulega af leið / Nokkrar α-eindir sveigja örlítið af leið"
+    }
+   ]
+  },
+  {
+   "id": "atm",
+   "group": "place",
+   "title": "“atm” translated as air pressure",
+   "where": "Figures 11.23, 17.5, Chapter 10, answers",
+   "figs": [
+    "10_04_Ex06answer_img",
+    "11_04_phasediag",
+    "17_03_SHE"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The unit atm has become “loftþrýstingur”. In the chapter 10 answer the long label also covers the axis and the curve.",
+   "how": "change the words, and possibly work on the drawing tool for the placement.",
+   "labels": [
+    {
+     "en": "H2(g) at 1 atm",
+     "live": "H2(g) at 1 atm",
+     "rel": "H2(g) við 1 loftþrýsting",
+     "to": "H2(g) við 1 atm"
+    },
+    {
+     "en": "Pt electrode atoms",
+     "live": "Pt‐rafskaut atóm",
+     "rel": "Pt-rafskautsfrumeindir",
+     "to": "Atóm Pt-rafskauts"
+    },
+    {
+     "en": "1 atm",
+     "live": "1 atm",
+     "rel": "1 loftþrýstingur",
+     "to": "1 atm"
+    },
+    {
+     "en": "65 atm",
+     "live": "English",
+     "rel": "65 loftþrýstingseiningar",
+     "to": "65 atm"
+    }
+   ]
+  },
+  {
+   "id": "nicd",
+   "group": "place",
+   "title": "Nickel-cadmium battery",
+   "where": "Figure 17.11",
+   "figs": [
+    "17_05_NiCd"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Hlauprúlla” is drawn across the cutaway, and it is not a word. The caption says rúlluterta. Lok is neuter: efra, neðra.",
+   "how": "change the words, and possibly work on the drawing tool for the placement.",
+   "labels": [
+    {
+     "en": "Metal top cover (+)",
+     "live": "Málmlok að ofan (+)",
+     "rel": "Efri málmlok (+)",
+     "to": "Efra málmlok (+)"
+    },
+    {
+     "en": "Metal bottom cover (−)",
+     "live": "Málmlok að neðan (−)",
+     "rel": "Neðri málmlok (−)",
+     "to": "Neðra málmlok (−)"
+    },
+    {
+     "en": "“Jelly-roll”",
+     "live": "English",
+     "rel": "„Hlauprúlla“",
+     "to": "„Rúlluterta“"
+    }
+   ]
+  },
+  {
+   "id": "ex03steps",
+   "group": "place",
+   "title": "Steps in a boiling-point problem",
+   "where": "Section 11.4",
+   "figs": [
+    "11_04_EX03Steps_img"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Suðumarksbreyting” is wider than its box, so both ends sit on the border. Live fits the words on three lines inside it.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Change in boiling point",
+     "live": "Breyting á suðumarki",
+     "rel": "Suðumarksbreyting",
+     "to": "Breyting á suðumarki"
+    }
+   ]
+  },
+  {
+   "id": "peptide",
+   "group": "place",
+   "title": "Amino group",
+   "where": "Figure 20.20",
+   "figs": [
+    "20_04_peptide"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Amínóhópur” runs across the dashed box and ends beside the N, so it reads as part of the structure. Live sets it on two lines outside the box, half in English.",
+   "how": "change the words and draw the picture again.",
+   "labels": []
+  },
+  {
+   "id": "watervapor2",
+   "group": "place",
+   "title": "Vapour pressure graph",
+   "where": "Figure 9.22",
+   "figs": [
+    "09_03_WaterVapor2"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The axis has lost its unit, torr, so the numbers 0–800 mean nothing. “Gufuþrýstingur við (100 °C)” also starts on top of its arrow. Live is in English and has the unit.",
+   "how": "change the words, and possibly work on the drawing tool for the placement.",
+   "labels": [
+    {
+     "en": "Vapor pressure (torr)",
+     "live": "English",
+     "rel": "Gufuþrýstingur",
+     "to": "Gufunarþrýstingur (torr)"
+    },
+    {
+     "en": "Vapor pressure at (100 °C)",
+     "live": "English",
+     "rel": "Gufuþrýstingur við (100 °C)",
+     "to": "Gufunarþrýstingur við (100 °C)"
+    },
+    {
+     "en": "Temperature (°C)",
+     "live": "English",
+     "rel": "Hiti (°C)",
+     "to": "Hitastig (°C)"
+    }
+   ]
+  },
+  {
+   "id": "massspec",
+   "group": "place",
+   "title": "Mass spectrometer",
+   "where": "Figure 2.15",
+   "figs": [
+    "02_03_MassSpec"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The glass tube has turned almost black, and the pointers for the heater and the magnetic field disappear into it. OpenStax and live have a light tube.",
+   "how": "work on the drawing tool, then draw the picture again.",
+   "labels": []
+  },
+  {
+   "id": "hlevels",
+   "group": "place",
+   "title": "Hydrogen energy levels",
+   "where": "Figure 6.14",
+   "figs": [
+    "06_02_Hlevels"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "Half of the picture is empty white space, so the drawing is smaller. The release does restore the powers of ten that live has lost.",
+   "how": "work on the drawing tool, then draw the picture again.",
+   "labels": []
+  },
+  {
+   "id": "scimethod",
+   "group": "place",
+   "title": "Scientific method",
+   "where": "Figure 1.4",
+   "figs": [
+    "01_01_SciMethod"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "Only “styðja” is red; “ekki” is black on the next line. The red word alone says the opposite of what is meant. Live is worse in other ways: its labels are printed over each other.",
+   "how": "change the words, and possibly work on the drawing tool for the placement.",
+   "labels": []
+  },
+  {
+   "id": "tight",
+   "group": "place",
+   "title": "Small placement slips, four pictures",
+   "where": "Figures 13.9, 6.31, 10.6, Section 1.5",
+   "figs": [
+    "01_05_SigDigits2_img",
+    "13_03_factory",
+    "06_05_Radiigraph",
+    "10_01_DispForces"
+   ],
+   "ruling": "accept",
+   "by": "group",
+   "note": "",
+   "why": "One label starts away from its pointer, one touches the pipes on both sides, one runs over its circle, and one has the top of its Ó shaved. All can be read, and nothing is wrong in them.",
+   "how": "work on the drawing tool, then draw the picture again.",
+   "labels": []
+  },
+  {
+   "id": "seams",
+   "group": "place",
+   "title": "Faint lines and soft edges in the artwork, seven pictures",
+   "where": "Figures 7.28, 9.21, 18.32, 6.25, 8.5, 12.13, Chapter 10, exercises",
+   "figs": [
+    "07_06_Dipolfield",
+    "09_03_WaterVapor",
+    "18_07_Nitrogen",
+    "10_02_Testtubeoi_img",
+    "06_04_Econfig",
+    "08_01_pi",
+    "12_05_COandO2"
+   ],
+   "ruling": "accept",
+   "by": "group",
+   "note": "",
+   "why": "Pale box outlines round molecules, fine seams in water and wood, a missing thin outline, slightly flattened spheres, and one orbital drawing that is softer than on live. They show when you enlarge the picture, hardly at reading size. Removing them is work on the drawing tool.",
+   "how": "work on the drawing tool, then draw the picture again.",
+   "labels": []
+  },
+  {
+   "id": "polyols",
+   "group": "wrong",
+   "title": "The release names another compound",
+   "where": "Section 20.2",
+   "figs": [
+    "20_02_polyols_img"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Þíól” is a compound with sulfur (–SH). The drawing shows two OH groups, which is a díól.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "1,2-ethanediol",
+     "live": "English",
+     "rel": "1,2-etanþíól",
+     "to": "1,2-etandíól"
+    },
+    {
+     "en": "1,2,3-propanetriol",
+     "live": "English",
+     "rel": "1,2,3-própanþríól",
+     "to": "1,2,3-própantríól"
+    }
+   ]
+  },
+  {
+   "id": "bindenergy",
+   "group": "wrong",
+   "title": "Binding energy has become glue",
+   "where": "Figure 21.3",
+   "figs": [
+    "21_01_BindEnergy"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Bindiefni” is a binder or glue. The caption says bindiorka.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Binding energy per nucleon (MeV)",
+     "live": "Bindiorka á kjarnaögn (MeV)",
+     "rel": "Bindiefni á hverja kjarneind (MeV)",
+     "to": "Bindiorka á hverja kjarneind (MeV)"
+    }
+   ]
+  },
+  {
+   "id": "hessco2",
+   "group": "wrong",
+   "title": "Heat in place of enthalpy",
+   "where": "Figure 5.24",
+   "figs": [
+    "05_03_HessCO2"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The diagram shows enthalpy, and the caption says vermi. The labels say varmi.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Enthalpy change of exothermic reaction in 1 or 2 steps",
+     "live": "Vermibreyting útvermins hvarfs í 1 eða 2 skrefum",
+     "rel": "Varmabreyting útvermins efnahvarfs í 1 eða 2 skrefum",
+     "to": "Vermibreyting útvermins efnahvarfs í 1 eða 2 skrefum"
+    },
+    {
+     "en": "Enthalpy of reactants",
+     "live": "Vermi hvarfefna",
+     "rel": "Varmi hvarfefna",
+     "to": "Vermi hvarfefna"
+    },
+    {
+     "en": "Enthalpy of products",
+     "live": "Vermi myndefna",
+     "rel": "Varmi myndefna",
+     "to": "Vermi myndefna"
+    }
+   ]
+  },
+  {
+   "id": "fuelcell1",
+   "group": "wrong",
+   "title": "Fuel cell in chapter 1",
+   "where": "Figure 1.16",
+   "figs": [
+    "01_01_FuelCell"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Rófskiptihimna” is not a word. It should be the proton exchange membrane.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Proton exchange membrane",
+     "live": "Róteindaskiptahimna",
+     "rel": "Rófskiptihimna",
+     "to": "Róteindaskiptihimna"
+    },
+    {
+     "en": "Cathode",
+     "live": "Katóða",
+     "rel": "Bakskaut",
+     "to": "Katóða"
+    },
+    {
+     "en": "Anode",
+     "live": "Anóða",
+     "rel": "Forskaut",
+     "to": "Anóða"
+    }
+   ]
+  },
+  {
+   "id": "structures19",
+   "group": "wrong",
+   "title": "Square antiprism",
+   "where": "Figure 19.18",
+   "figs": [
+    "19_02_structures"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Andstæðingur” is an opponent.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Square antiprism",
+     "live": "Ferningsandstrýta",
+     "rel": "Ferhyrndur andstæðingur",
+     "to": "Ferningslaga andstrendingur"
+    }
+   ]
+  },
+  {
+   "id": "spin19",
+   "group": "wrong",
+   "title": "Magnetism and spin in chapter 19",
+   "where": "Figure 19.35, Chapter 19, answers",
+   "figs": [
+    "19_03_FECN6FEH2O_img",
+    "19_03_Lowhigh"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Þvermósegulmagnað” and “hliðsegulmagnað” are not words, and “hárspuni” reads as hair-spin.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Low spin, diamagnetic, P<Δoct",
+     "live": "Lágur spuni, segulóvirkt, P<Δoct",
+     "rel": "Lágspuni, þvermósegulmagnað, P<Δoct",
+     "to": "Lágspuni, mótseglandi, P<Δoct"
+    },
+    {
+     "en": "High spin, paramagnetic, P>Δoct",
+     "live": "Hár spuni, segulvirkt, P>Δoct",
+     "rel": "Háspuni, hliðsegulmagnað, P>Δoct",
+     "to": "Háspuni, meðseglandi, P>Δoct"
+    },
+    {
+     "en": "High spin, small Δoct",
+     "live": "Hár spuni, lítið Δoct",
+     "rel": "Hárspuni, lítið Δoct",
+     "to": "Háspuni, lítið Δoct"
+    }
+   ]
+  },
+  {
+   "id": "hybrid",
+   "group": "wrong",
+   "title": "Hybridized orbitals, six pictures",
+   "where": "Figures 8.13, 8.16, 8.9, 8.22, 8.24, Chapter 8, answers",
+   "figs": [
+    "08_02_BH3Diag",
+    "08_02_CO2Diag",
+    "08_02_sp3Diag",
+    "08_02_spDiag",
+    "08_03_sp3config",
+    "08_03_spC"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Blending” is the English word, and you rejected it in October. “Sviðrúm” and “blendnuðu” are misspelled. Live says “Bléndun”, also wrong, so going back to live is no help.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Orbitals in an isolated B atom",
+     "live": "Svigrúm í einangruðu B-atómi",
+     "rel": "Sviðrúm í einangruðu B-atómi",
+     "to": "Svigrúm í einangruðu B-atómi"
+    },
+    {
+     "en": "Orbitals in the sp2 hybridized B atom in BH3",
+     "live": "Svigrúm í sp2-blönduðu B-atómi í BH3",
+     "rel": "Sviðrúm í sp2-blendnuðu B-atómi í BH3",
+     "to": "Svigrúm í sp2-blönduðu B-atómi í BH3"
+    },
+    {
+     "en": "Orbitals in the sp hybridized Be in BeCl2",
+     "live": "Svigrúm í sp-blönduðu Be í BeCl2",
+     "rel": "Svigrúm í sp-blendnu Be í BeCl2",
+     "to": "Svigrúm í sp-blönduðu Be í BeCl2"
+    },
+    {
+     "en": "Orbitals in the sp2 hybridized C atom in C2H4",
+     "live": "Svigrúm í sp2-blönduðu C-atómi í C2H4",
+     "rel": "Svigrúm í sp2-blendnuðu C-atómi í C2H4",
+     "to": "Svigrúm í sp2-blönduðu C-atómi í C2H4"
+    },
+    {
+     "en": "Hybridization",
+     "live": "Bléndun",
+     "rel": "Blending",
+     "to": "Svigrúmablöndun"
+    },
+    {
+     "en": "Unhybridized",
+     "live": "Óbléndað",
+     "rel": "Óblendnað / Óblendin",
+     "to": "Óblandað"
+    },
+    {
+     "en": "Unhybridized p orbital",
+     "live": "Óbléndað p-svigrúm",
+     "rel": "Óblendingað p-svigrúm",
+     "to": "Óblandað p-svigrúm"
+    }
+   ]
+  },
+  {
+   "id": "lattices",
+   "group": "wrong",
+   "title": "Unit cells and lattices, eight pictures",
+   "where": "Figures 10.50, 10.47, 10.52, 10.51, 10.54, 10.55, 10.63, 10.60",
+   "figs": [
+    "10_06_SimpleCub3",
+    "10_06_UnitCell1",
+    "10_06_BdyCntrdCb",
+    "10_06_CubUntCll",
+    "10_06_CbcCltPckd",
+    "10_06_ClstPckng2",
+    "10_07_CaF2Strctr",
+    "10_07_CsClStrctr"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The release uses the word for a living cell (fruma, sella) and calls the simple cubic cell body-centred. Live already has your terms.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Simple cubic lattice cell",
+     "live": "Einföld teningslaga grindareining",
+     "rel": "Einföld rúmsentreruð einingarfruma",
+     "to": "Einföld teningslaga grindareining"
+    },
+    {
+     "en": "Body-centered cubic structure",
+     "live": "Miðlæg teningslaga bygging",
+     "rel": "Miðjusett rúmsgrind",
+     "to": "Miðlæg teningslaga bygging"
+    },
+    {
+     "en": "CaF2 face-centered unit cell",
+     "live": "CaF2 hliðlæg grindareining",
+     "rel": "CaF2 flatarmálmiðjuð einingarfruma",
+     "to": "CaF2 hliðlæg grindareining"
+    },
+    {
+     "en": "Unit cell",
+     "live": "Grindareining",
+     "rel": "Einingarfruma",
+     "to": "Grindareining"
+    },
+    {
+     "en": "Cubic unit cells",
+     "live": "Teningslaga grindareiningar",
+     "rel": "Kúbískar einingarsellur",
+     "to": "Teningslaga grindareiningar"
+    },
+    {
+     "en": "Simple cubic",
+     "live": "Einföld teningslaga",
+     "rel": "Einföld kúbísk",
+     "to": "Einföld teningslaga"
+    },
+    {
+     "en": "Body-centered cubic",
+     "live": "Miðlæg teningslaga",
+     "rel": "Miðjusett kúbísk",
+     "to": "Miðlæg teningslaga"
+    },
+    {
+     "en": "Face-centered cubic",
+     "live": "Hliðlæg teningslaga",
+     "rel": "Flötasett kúbísk",
+     "to": "Hliðlæg teningslaga"
+    },
+    {
+     "en": "Cubic closest packed structure",
+     "live": "Teningslaga þéttpökkuð bygging",
+     "rel": "Kúbísk þéttpökkuð bygging",
+     "to": "Teningslaga þéttpökkuð bygging"
+    },
+    {
+     "en": "Hexagonal closest packed",
+     "live": "Sexhyrnd þéttpökkun",
+     "rel": "Sexstrend þéttpökkuð",
+     "to": "Sexhyrnd þéttpökkun"
+    },
+    {
+     "en": "Cubic closest packed",
+     "live": "Teningslaga þéttpökkun",
+     "rel": "Kúbísk þéttpökkuð",
+     "to": "Teningslaga þéttpökkun"
+    },
+    {
+     "en": "Simple cubic structure",
+     "live": "Einföld teningslaga bygging",
+     "rel": "Einföld teningsgrind",
+     "to": "Einföld teningslaga bygging"
+    }
+   ]
+  },
+  {
+   "id": "kmtphases",
+   "group": "wrong",
+   "title": "“AGS” for intermolecular forces",
+   "where": "Figure 10.2",
+   "figs": [
+    "10_01_KMTPhases1"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "AGS is the Icelandic short form of the International Monetary Fund.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Increasing IMF",
+     "live": "Vaxandi millisameindakraftar",
+     "rel": "Aukning AGS",
+     "to": "Vaxandi millisameindakraftar"
+    }
+   ]
+  },
+  {
+   "id": "supcrit",
+   "group": "wrong",
+   "title": "Supercritical CO₂",
+   "where": "Figure 10.37",
+   "figs": [
+    "10_04_SupCritCof"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Yfirgagnrýnt” means over-criticised. The caption says yfirmarks-koltvísýringur.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Supercritical CO2 / Supercritical CO2 + caffeine",
+     "live": "Yfirmarkað CO2 / Yfirmarkað CO2 + koffín",
+     "rel": "Yfirgagnrýnt CO2 / Yfirgagnrýnt CO2 + koffín",
+     "to": "Yfirmarks-CO2 / Yfirmarks-CO2 + koffín"
+    },
+    {
+     "en": "Absorption vessel",
+     "live": "Ísogsílát",
+     "rel": "Ídælingarílát",
+     "to": "Gleypniílát"
+    }
+   ]
+  },
+  {
+   "id": "xrydiff",
+   "group": "wrong",
+   "title": "X-ray diffraction",
+   "where": "Figure 10.66",
+   "figs": [
+    "10_07_XRyDiff2"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Röntgengreining” is an X-ray diagnosis. Your word for diffraction is beygja.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "X-ray diffraction / X-ray diffraction pattern",
+     "live": "Röntgenbeyging / Röntgenbeygingarmynstur",
+     "rel": "Röntgengreining / Röntgengreiningarmynstur",
+     "to": "Röntgenbeygja / Röntgenbeygjumynstur"
+    }
+   ]
+  },
+  {
+   "id": "electrnin",
+   "group": "wrong",
+   "title": "Electron source",
+   "where": "Figure 6.18",
+   "figs": [
+    "06_03_Electrnin"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The label reads “Rafeind uppruni”, the origin of an electron. It should name the device.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Electron source (drawn as two labels, Electron + source, twice)",
+     "live": "Rafeindagjafi",
+     "rel": "Rafeind / uppruni",
+     "to": "Rafeindagjafi (Rafeinda- / gjafi on the two lines)"
+    }
+   ]
+  },
+  {
+   "id": "catrecodig",
+   "group": "wrong",
+   "title": "Reaction axis",
+   "where": "Figure 12.19",
+   "figs": [
+    "12_07_CatReCoDig"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Stig efnahvarfs” is reaction order in this chapter, so “Hvarfstig” reads as that. The other pictures with this axis say Framvinda efnahvarfs.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Extent of reaction",
+     "live": "Framvinda hvarfs",
+     "rel": "Hvarfstig",
+     "to": "Framvinda efnahvarfs"
+    }
+   ]
+  },
+  {
+   "id": "catconvert",
+   "group": "wrong",
+   "title": "Catalytic converter",
+   "where": "Figure 12.24",
+   "figs": [
+    "12_07_CatConvert"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Þrívegis” and “tvívegis” mean three times and twice, and the word for reduction is missing.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Three-way reduction catalyst",
+     "live": "English",
+     "rel": "Þrívegis hvati",
+     "to": "Þrívirkur afoxunarhvati"
+    },
+    {
+     "en": "Two-way oxidation catalyst",
+     "live": "English",
+     "rel": "Tvívegis oxunarhvati",
+     "to": "Tvívirkur oxunarhvati"
+    }
+   ]
+  },
+  {
+   "id": "enzyme",
+   "group": "wrong",
+   "title": "Active site",
+   "where": "Figure 12.25",
+   "figs": [
+    "12_07_Enzyme"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The chapter and the caption say hvarfstöð. “Hvarfseta” is used nowhere else.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Active site changes to fit / Active site is proper shape",
+     "live": "Virkt set breytist til að passa / Virkt setið er rétt lögun",
+     "rel": "Hvarfseta breytist til að passa / Hvarfseta er í réttu formi",
+     "to": "Hvarfstöð breytist til að passa / Hvarfstöð hefur rétta lögun"
+    }
+   ]
+  },
+  {
+   "id": "downscell",
+   "group": "wrong",
+   "title": "Downs cell",
+   "where": "Figure 18.10",
+   "figs": [
+    "18_02_DownsCell"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Katþóða” is a misspelling, and “skermur” is a shade rather than a mesh.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Cathode (–)",
+     "live": "Katóða (–)",
+     "rel": "Katþóða (–)",
+     "to": "Katóða (–)"
+    },
+    {
+     "en": "Iron screen",
+     "live": "Járnsía",
+     "rel": "Járnskermur",
+     "to": "Járnnet"
+    }
+   ]
+  },
+  {
+   "id": "controlrod",
+   "group": "wrong",
+   "title": "Reactor core",
+   "where": "Figure 21.20",
+   "figs": [
+    "21_04_ControlRod"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Staflar” are stacks and “Tafla” is a board. The picture shows rods and the grid that holds them.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Fuel rods",
+     "live": "Eldsneytisstangir",
+     "rel": "Kjarnorkueldsneytisstaflar",
+     "to": "Eldsneytisstangir"
+    },
+    {
+     "en": "Grid",
+     "live": "Grind",
+     "rel": "Tafla",
+     "to": "Grind"
+    }
+   ]
+  },
+  {
+   "id": "carbondate",
+   "group": "wrong",
+   "title": "Carbon-14 dating",
+   "where": "Figure 21.11",
+   "figs": [
+    "21_03_CarbonDate"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Leifar” are remains. Here it means a tiny amount, beside 1% and 99%.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Trace",
+     "live": "Snefill",
+     "rel": "Leifar",
+     "to": "Snefilmagn"
+    }
+   ]
+  },
+  {
+   "id": "exposure",
+   "group": "wrong",
+   "title": "Units of radiation",
+   "where": "Figure 21.36",
+   "figs": [
+    "21_06_Exposure1"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Geislaálag” is exposure, the wrong one of the three quantities shown here. Two unit names are wrong, and one sentence breaks in the middle. Live is in English.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "measured in bequerels or curies",
+     "live": "English",
+     "rel": "mældur í bekerelum eða kúrím",
+     "to": "mældur í bekerelum eða curie"
+    },
+    {
+     "en": "measures tissue damage / exposure in rems or sieverts",
+     "live": "English",
+     "rel": "mælir vefjaskemmdir / útsetning í remum eða sívertum",
+     "to": "mælir vefjaskemmdaálag / í rem eða sívert"
+    },
+    {
+     "en": "Absorbed dose measured in grays or rads",
+     "live": "English",
+     "rel": "Geislaálag mælt í greium eða rödum",
+     "to": "Gleyptur skammtur mældur í gray eða rad"
+    }
+   ]
+  },
+  {
+   "id": "plugs",
+   "group": "wrong",
+   "title": "Porous plug, two pictures",
+   "where": "Figures 17.3, 17.8",
+   "figs": [
+    "17_02_Galvanicel",
+    "17_08_Daniell"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "Tappi is masculine: gropinn tappi. You passed the second picture in October; it has the same slip.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Porous plug",
+     "live": "Gljúpur tappi",
+     "rel": "Gropin tappa",
+     "to": "Gropinn tappi"
+    },
+    {
+     "en": "Porous plug",
+     "live": "Gljúpur tappi",
+     "rel": "Gropin tappi",
+     "to": "Gropinn tappi"
+    }
+   ]
+  },
+  {
+   "id": "drycell",
+   "group": "wrong",
+   "title": "Dry cell",
+   "where": "Figure 17.9",
+   "figs": [
+    "17_05_DryCell"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Glöggur” means clear or perceptive. The separator is porous: gropin skilja, as you asked on the alkaline battery. The other words here differ from the text.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Porous separator",
+     "live": "Gljúpur skiljari",
+     "rel": "Glöggur skiljari",
+     "to": "Gropin skilja"
+    },
+    {
+     "en": "Paste of MnO2, NH4Cl, ZnCl2, water (cathode)",
+     "live": "Mauk úr MnO2, NH4Cl, ZnCl2, vatni (katóða)",
+     "rel": "Deig úr MnO2, NH4Cl, ZnCl2, vatni (bakskaut)",
+     "to": "Mauk úr MnO2, NH4Cl, ZnCl2, vatni (katóða)"
+    },
+    {
+     "en": "Carbon rod (electrode)",
+     "live": "Kolefnisstöng (rafskaut)",
+     "rel": "Kolefnisstafur (rafskaut)",
+     "to": "Kolefnisstöng (rafskaut)"
+    },
+    {
+     "en": "zinc can (electrode)",
+     "live": "sinkdós (rafskaut)",
+     "rel": "Sinkhylki (rafskaut)",
+     "to": "Sinkdós (rafskaut)"
+    }
+   ]
+  },
+  {
+   "id": "rust",
+   "group": "wrong",
+   "title": "Rust and cathodic protection",
+   "where": "Figures 17.16, 17.17",
+   "figs": [
+    "17_06_Rust",
+    "17_06_Protect"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Fórnarskautssvæði” marks plain rust as a sacrificial anode. The other electrode words are not the ones you ruled.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Object to be protected (cathode)",
+     "live": "Varinn hlutur (katóða)",
+     "rel": "Hlutur sem á að verja (bakskaut)",
+     "to": "Hlutur sem á að verja (katóða)"
+    },
+    {
+     "en": "Sacrificial anode",
+     "live": "Fórnar‐anóða",
+     "rel": "Fórnarskaut",
+     "to": "Fórnaranóða"
+    },
+    {
+     "en": "Anodic site",
+     "live": "Anóðustaður",
+     "rel": "Fórnarskautssvæði",
+     "to": "Anóðusvæði"
+    },
+    {
+     "en": "Cathodic site",
+     "live": "Katóðustaður",
+     "rel": "Bakskautssvæði",
+     "to": "Katóðusvæði"
+    }
+   ]
+  },
+  {
+   "id": "realgas",
+   "group": "wrong",
+   "title": "Ideal and real gas",
+   "where": "Figure 9.36",
+   "figs": [
+    "09_06_RealGas2"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Tilvalið” means a perfect choice. The caption says kjörgas.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Ideal",
+     "live": "Kjörgas",
+     "rel": "Tilvalið",
+     "to": "Kjörgas"
+    },
+    {
+     "en": "Real",
+     "live": "Raungas",
+     "rel": "Raunverulegt",
+     "to": "Raungas"
+    }
+   ]
+  },
+  {
+   "id": "sigdigits",
+   "group": "wrong",
+   "title": "Significant figures, three pictures",
+   "where": "Section 1.5",
+   "figs": [
+    "01_05_SigDigits5_img",
+    "01_05_SigDigits4_img",
+    "01_05_SigDigits1_img"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The zeros are called Prisoner, Laggard and Leader (“Fangi”, “Eftirbátur”, “Leiðtogi”). The text says innilokað, aftast, fremst.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "First nonzero figure on the left",
+     "live": "Fyrsti tölustafur frá vinstri sem er ekki núll",
+     "rel": "Fyrsta markverða talan frá vinstri",
+     "to": "Fyrsti tölustafur frá vinstri sem er ekki núll"
+    },
+    {
+     "en": "Ten thousandths place Thousandths place: least precise",
+     "live": "Tugþúsundustuhlutar Þúsundustuhlutar: minnst nákvæmt",
+     "rel": "Tíþúsundshlutastaða Þúsundshlutastaða: minnst nákvæmt",
+     "to": "Tíuþúsundustu hlutar Þúsundustu hlutar: minnst nákvæmt"
+    },
+    {
+     "en": "Round to ones",
+     "live": "Námundað að heilum",
+     "rel": "Námunda að einum",
+     "to": "Námunda að einingum"
+    },
+    {
+     "en": "Captive",
+     "live": "Innilukt",
+     "rel": "Fangi",
+     "to": "Innilokað"
+    },
+    {
+     "en": "Trailing",
+     "live": "Aftari",
+     "rel": "Eftirbátur",
+     "to": "Aftast"
+    },
+    {
+     "en": "Leading",
+     "live": "Fremri",
+     "rel": "Leiðtogi",
+     "to": "Fremst"
+    },
+    {
+     "en": "Round to thousandths",
+     "live": "Námundað að þúsundustuhlutum",
+     "rel": "Námunda að þúsundustu",
+     "to": "Námunda að þúsundustu hlutum"
+    }
+   ]
+  },
+  {
+   "id": "volume",
+   "group": "wrong",
+   "title": "Size of a dime",
+   "where": "Figure 1.25",
+   "figs": [
+    "01_04_Volume"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Tíkall” is the 10-króna coin, which is much wider than 1.8 cm. The caption says tíu senta peningur.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "1.8 cm Dime",
+     "live": "1,8 cm Smámynt",
+     "rel": "1,8 cm tíkall",
+     "to": "1,8 cm tíu senta peningur"
+    }
+   ]
+  },
+  {
+   "id": "osc",
+   "group": "wrong",
+   "title": "Bond moments",
+   "where": "Section 7.6",
+   "figs": [
+    "07_06_OSC_img"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Skautun” is polarity. The quantity here is a moment, and the text says tengisvægi and heildartvískautsvægi.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Bond moments",
+     "live": "Tengisvægi",
+     "rel": "Tengiskautun",
+     "to": "Tengisvægi"
+    },
+    {
+     "en": "Overall dipole moment",
+     "live": "Heildartvískautsvægi",
+     "rel": "Heildarskautun",
+     "to": "Heildartvískautsvægi"
+    }
+   ]
+  },
+  {
+   "id": "band",
+   "group": "wrong",
+   "title": "Valence band",
+   "where": "Figure 8.39",
+   "figs": [
+    "08_04_Band"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Gilgildisborði” is not a word. It is drawn three times.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Valence",
+     "live": "English",
+     "rel": "Gilgildisborði",
+     "to": "Gildisborði"
+    }
+   ]
+  },
+  {
+   "id": "summit",
+   "group": "wrong",
+   "title": "Foot of the mountain",
+   "where": "Figure 5.20",
+   "figs": [
+    "05_03_Summit"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Grunnbúðir” is a base camp. The label marks the foot of the mountain.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Base",
+     "live": "Grunnur",
+     "rel": "Grunnbúðir",
+     "to": "Rætur"
+    }
+   ]
+  },
+  {
+   "id": "icepack",
+   "group": "wrong",
+   "title": "Text printed on the cold pack",
+   "where": "Figure 5.7",
+   "figs": [
+    "05_01_OxyacTorch"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "You ruled on 4 October that the printing on this pack stays in English. The twin picture follows that; this one was missed.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "SINGLE USE ONLY",
+     "live": "English",
+     "rel": "AÐEINS TIL EINNOTA",
+     "to": "SINGLE USE ONLY"
+    },
+    {
+     "en": "INSTANT",
+     "live": "English",
+     "rel": "STRAX",
+     "to": "INSTANT"
+    }
+   ]
+  },
+  {
+   "id": "pyridinium",
+   "group": "wrong",
+   "title": "Trigonal planar",
+   "where": "Chapter 20, answers",
+   "figs": [
+    "20_04_pyridinium_img"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Planar” has dropped out.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "pyridine, trigonal planar, sp2 / pyridinium ion, trigonal planar, sp2",
+     "live": "pýridín, þríhyrnd flöt, sp2 / pýridínjón, þríhyrnd flöt, sp2",
+     "rel": "pýridín, þríhyrningslaga, sp2 / pýridínjón, þríhyrningslaga, sp2",
+     "to": "pýridín, þríhyrningslaga flatt, sp2 / pýridíníumjón, þríhyrningslaga flöt, sp2"
+    }
+   ]
+  },
+  {
+   "id": "dependence",
+   "group": "wrong",
+   "title": "Dependence of y on x",
+   "where": "Appendix B",
+   "figs": [
+    "00_BB_Dependence_img"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Fylgni” is correlation. The text beside the graph says hvernig y er háð x.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Dependence of y on x",
+     "live": "English",
+     "rel": "Fylgni y við x",
+     "to": "Hvernig y er háð x"
+    }
+   ]
+  },
+  {
+   "id": "adducts",
+   "group": "wrong",
+   "title": "Acid-base adduct, four pictures",
+   "where": "Section 15.2",
+   "figs": [
+    "15_02_NH3-LBase_img",
+    "15_02_NonmetalOx_img",
+    "15_02_BF3-LA_img",
+    "15_02_Displace_img"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Viðbótarefni” is an additive, and the two other pictures say “aðdukt”. You ruled afleiða in October, and the text has it. In the third picture, “Lewis-basi” and “Lewis-sýra” are also printed into each other.",
+   "how": "change the words, and possibly work on the drawing tool for the placement.",
+   "labels": [
+    {
+     "en": "Acid-base adduct",
+     "live": "English",
+     "rel": "Sýru-basa viðbótarefni",
+     "to": "Sýru-basa afleiða"
+    },
+    {
+     "en": "Acid-base adduct (two pictures)",
+     "live": "Sýru-basa samtengi",
+     "rel": "Sýru-basa aðdukt",
+     "to": "Sýru-basa afleiða"
+    },
+    {
+     "en": "New adduct",
+     "live": "Nýtt samtengi",
+     "rel": "Nýtt aðdukt",
+     "to": "Ný afleiða"
+    }
+   ]
+  },
+  {
+   "id": "labdistill",
+   "group": "wrong",
+   "title": "Distillation setup",
+   "where": "Figure 11.19",
+   "figs": [
+    "11_04_LabDistill"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Ílat” is a misspelling of ílát, and the part is the adapter that receives the distillate.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Still receiver",
+     "live": "Eimsvalaker",
+     "rel": "Eimingarílat",
+     "to": "Móttökustykki"
+    }
+   ]
+  },
+  {
+   "id": "morse",
+   "group": "wrong",
+   "title": "Bond length curve",
+   "where": "Figure 8.2",
+   "figs": [
+    "08_01_Morse-3a8e"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Tengslengd” is not a word. The caption says tengilengd.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Sufficiently far apart to have no interaction",
+     "live": "Nógu langt í sundur til að engin víxlverkun sé",
+     "rel": "Nógu langt í sundur til að hafa engin víxlhrif",
+     "to": "Nógu langt í sundur til að engin víxlverkun sé"
+    },
+    {
+     "en": "(H—H bond length)",
+     "live": "(H—H tengislengd)",
+     "rel": "(H–H tengslengd)",
+     "to": "(H–H tengilengd)"
+    }
+   ]
+  },
+  {
+   "id": "heatcurve",
+   "group": "wrong",
+   "title": "Heating curve",
+   "where": "Figure 10.30",
+   "figs": [
+    "10_03_HeatCurve"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Hiti” mixes up heat and temperature, the two things this curve keeps apart.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Amount of heat added",
+     "live": "English",
+     "rel": "Magn viðbætts hita",
+     "to": "Viðbætt varmamagn"
+    }
+   ]
+  },
+  {
+   "id": "tables",
+   "group": "words",
+   "title": "Element names in the four periodic tables",
+   "where": "Figures 2.26, 1.22, 18.2, 19.2",
+   "figs": [
+    "02_05_PerTable1",
+    "01_03_PeriodicPU",
+    "18_01_PeriodicPU3",
+    "19_01_PeriodicEConfig"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "25 names differ from the official list you adopted on 20 November. In the tables of 1.3 and 2.5, live has 16 of those right, such as yttríum, seaborgíum and evrópíum, and 7 spelled the same way as the release. In the other two tables live is in English. “Málmungur” is not your word for metalloid either; live has hálfmálmur. The four tables do not even agree with each other. The running text has some of the same names; that stays for the editors.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "lithium",
+     "live": "litíum",
+     "rel": "litíum",
+     "to": "liþíum"
+    },
+    {
+     "en": "yttrium",
+     "live": "yttríum",
+     "rel": "ýttríum",
+     "to": "yttríum"
+    },
+    {
+     "en": "zirconium",
+     "live": "sirkoníum",
+     "rel": "sirkon",
+     "to": "sirkoníum"
+    },
+    {
+     "en": "tungsten",
+     "live": "volfram",
+     "rel": "volfram",
+     "to": "wolfram"
+    },
+    {
+     "en": "seaborgium",
+     "live": "seaborgíum",
+     "rel": "sæborgíum",
+     "to": "seaborgíum"
+    },
+    {
+     "en": "bohrium",
+     "live": "bóríum",
+     "rel": "bóríum",
+     "to": "bohríum"
+    },
+    {
+     "en": "ruthenium",
+     "live": "rúþeníum",
+     "rel": "rúþen",
+     "to": "rúþeníum"
+    },
+    {
+     "en": "germanium",
+     "live": "germaníum",
+     "rel": "german / germaníum",
+     "to": "germaníum"
+    },
+    {
+     "en": "polonium",
+     "live": "póloníum",
+     "rel": "pólon",
+     "to": "póloníum"
+    },
+    {
+     "en": "astatine",
+     "live": "astat",
+     "rel": "astat",
+     "to": "astatín"
+    },
+    {
+     "en": "lanthanum",
+     "live": "lantan",
+     "rel": "lantan",
+     "to": "lanþan"
+    },
+    {
+     "en": "actinium",
+     "live": "aktíníum",
+     "rel": "aktiníum / aktín",
+     "to": "aktíníum"
+    },
+    {
+     "en": "praseodymium",
+     "live": "praseódýmíum",
+     "rel": "praseódým",
+     "to": "praseódýmíum"
+    },
+    {
+     "en": "protactinium",
+     "live": "protaktíníum",
+     "rel": "prótaktiníum / prótaktín",
+     "to": "prótaktíníum"
+    },
+    {
+     "en": "neodymium",
+     "live": "neódýmíum",
+     "rel": "neódým",
+     "to": "neódýmíum"
+    },
+    {
+     "en": "promethium",
+     "live": "prómetíum",
+     "rel": "prómetíum",
+     "to": "prómeþíum"
+    },
+    {
+     "en": "plutonium",
+     "live": "plútoníum",
+     "rel": "plúton",
+     "to": "plútóníum"
+    },
+    {
+     "en": "europium",
+     "live": "evrópíum",
+     "rel": "evropíum",
+     "to": "evrópíum"
+    },
+    {
+     "en": "americium",
+     "live": "ameríkíum",
+     "rel": "amerikíum / ameríkíum",
+     "to": "ameríkíum"
+    },
+    {
+     "en": "gadolinium",
+     "live": "gadólíníum",
+     "rel": "gadólíníum / gadólín",
+     "to": "gadólíníum"
+    },
+    {
+     "en": "curium",
+     "live": "kúríum",
+     "rel": "kúríum / kúrín",
+     "to": "curíum"
+    },
+    {
+     "en": "thulium",
+     "live": "túlíum",
+     "rel": "þúlíum",
+     "to": "túlíum"
+    },
+    {
+     "en": "ytterbium",
+     "live": "ytterbíum",
+     "rel": "ýtterbíum",
+     "to": "ytterbíum"
+    },
+    {
+     "en": "tennessine",
+     "live": "tennessín",
+     "rel": "tenessín",
+     "to": "tennessín"
+    },
+    {
+     "en": "antimony",
+     "live": "antímon",
+     "rel": "antimon",
+     "to": "antímon"
+    },
+    {
+     "en": "metalloid",
+     "live": "hálfmálmur",
+     "rel": "málmungur",
+     "to": "hálfmálmur"
+    }
+   ]
+  },
+  {
+   "id": "stoich",
+   "group": "words",
+   "title": "Stoichiometric factor, eight pictures",
+   "where": "Figure 4.11, Section 4.3, Section 4.5",
+   "figs": [
+    "04_03_flowchart",
+    "04_03_map2_img",
+    "04_03_map3_img",
+    "04_03_moleratio1_img",
+    "04_03_moleratio2_img",
+    "04_05_map7_img",
+    "04_05_map8_img",
+    "04_05_combmap_img"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "You ruled hlutfallaþáttur and the text uses it. Seven pictures say “efnajöfnustuðull”, and one of them also says þéttleiki for density. The eighth says “hlutfallsstuðull”, which you asked for in October before the ruling; I would bring it into line as well.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Stoichiometric factor",
+     "live": "Hlutfallaþáttur",
+     "rel": "Efnajöfnustuðull",
+     "to": "Hlutfallaþáttur"
+    },
+    {
+     "en": "Density",
+     "live": "Eðlismassi",
+     "rel": "Þéttleiki",
+     "to": "Eðlismassi"
+    },
+    {
+     "en": "Stoichiometric factor (combustion map)",
+     "live": "Hlutfallaþáttur",
+     "rel": "Hlutfallsstuðull",
+     "to": "Hlutfallaþáttur"
+    }
+   ]
+  },
+  {
+   "id": "dalton",
+   "group": "words",
+   "title": "Products of the change, three pictures",
+   "where": "Section 2.1, Chapter 2, exercises",
+   "figs": [
+    "02_01_Dalton6_img",
+    "02_01_Dalton8_img",
+    "02_01_Dalton10_img"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "Your word for products is myndefni, and the answers below these pictures use it.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Products of the change",
+     "live": "Myndefni",
+     "rel": "Afurðir breytingarinnar",
+     "to": "Myndefni breytingarinnar"
+    }
+   ]
+  },
+  {
+   "id": "multprop",
+   "group": "words",
+   "title": "Copper atom",
+   "where": "Figure 2.5",
+   "figs": [
+    "02_01_MultProp"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Frumeind” is a word you set aside. The label next to it says Klóratóm.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Copper atom",
+     "live": "Koparatóm",
+     "rel": "Koparfrumeind",
+     "to": "Koparatóm"
+    }
+   ]
+  },
+  {
+   "id": "solute",
+   "group": "words",
+   "title": "Solute, two pictures",
+   "where": "Figures 11.4, 11.16",
+   "figs": [
+    "11_01_solusolv",
+    "11_03_solubility"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "You ruled leyst efni. “Uppleysingur” and “uppleyst efni” are the words you set aside.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Solute / Expanded solute",
+     "live": "Leysið efni / Útþanið leysið efni (the ruled term, but live misspells leyst as leysið)",
+     "rel": "Uppleysingur / Þaninn uppleysingur",
+     "to": "Leyst efni / Þanið leyst efni"
+    },
+    {
+     "en": "Solubility (g solute per 100 g H2O)",
+     "live": "Leysni (g leyst efni á 100 g H2O)",
+     "rel": "Leysni (g af uppleystu efni í 100 g af H2O)",
+     "to": "Leysni (g af leystu efni í 100 g af H2O)"
+    }
+   ]
+  },
+  {
+   "id": "osmotic",
+   "group": "words",
+   "title": "Osmotic pressure, two pictures",
+   "where": "Figure 11.24, Section 11.4",
+   "figs": [
+    "11_04_osmosis",
+    "11_04_Ex08Steps_img"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "You ruled flæðiþrýstingur. The release has two other words for it.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Osmotic pressure",
+     "live": "Flæðiþrýstingur",
+     "rel": "Osmótískur þrýstingur",
+     "to": "Flæðiþrýstingur"
+    },
+    {
+     "en": "Osmotic pressure",
+     "live": "Flæðiþrýstingur",
+     "rel": "Osmósuþrýstingur",
+     "to": "Flæðiþrýstingur"
+    }
+   ]
+  },
+  {
+   "id": "spontaneous",
+   "group": "words",
+   "title": "Spontaneous",
+   "where": "Figure 16.4",
+   "figs": [
+    "16_02_Gas"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "You ruled sjálfgengt and ósjálfgengt, and live has them.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Spontaneous / Nonspontaneous",
+     "live": "Sjálfgengt / Ósjálfgengt",
+     "rel": "Sjálfkrafa / Ekki sjálfkrafa",
+     "to": "Sjálfgengt / Ósjálfgengt"
+    }
+   ]
+  },
+  {
+   "id": "econtable",
+   "group": "words",
+   "title": "Subshell",
+   "where": "Figure 6.27",
+   "figs": [
+    "06_04_Econtable"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "You ruled undirhvolf.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Subshell",
+     "live": "Undirhvolf",
+     "rel": "Undirsvið",
+     "to": "Undirhvolf"
+    }
+   ]
+  },
+  {
+   "id": "valence",
+   "group": "words",
+   "title": "Abbreviated configuration",
+   "where": "Figure 6.28",
+   "figs": [
+    "06_04_Valence"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The chapter calls this stytting, never skammstöfun.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Abbreviation [Ne]3s1",
+     "live": "Stytting [Ne]3s1",
+     "rel": "Skammstöfun [Ne]3s1",
+     "to": "Stytting [Ne]3s1"
+    }
+   ]
+  },
+  {
+   "id": "critmass",
+   "group": "words",
+   "title": "Critical mass",
+   "where": "Figure 21.17",
+   "figs": [
+    "21_04_CritMass"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "You ruled markmassi, and the caption uses it.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Sub-critical mass",
+     "live": "Undirmarkmassi",
+     "rel": "Undirkrítískur massi",
+     "to": "Undirmarksmassi"
+    },
+    {
+     "en": "Critical mass",
+     "live": "Markmassi",
+     "rel": "Krítískur massi",
+     "to": "Markmassi"
+    }
+   ]
+  },
+  {
+   "id": "virkniastand",
+   "group": "words",
+   "title": "Transition state",
+   "where": "Figure 12.17",
+   "figs": [
+    "12_06_BimoElRe"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "You asked for virkniástand on the sister picture. The text itself still mixes hvarfástand and umbreytingarástand.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Transition state",
+     "live": "Virkniástand",
+     "rel": "Umbreytingarástand",
+     "to": "Virkniástand"
+    }
+   ]
+  },
+  {
+   "id": "geoisomers",
+   "group": "words",
+   "title": "Cis and trans isomers",
+   "where": "Figure 20.10",
+   "figs": [
+    "20_01_geoIsomers_img"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "You ruled hverfa. The paragraph beside the picture says cis-hverfa and trans-hverfa.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "cis isomer / trans isomer",
+     "live": "English",
+     "rel": "cis-ísómera / trans-ísómera",
+     "to": "cis-hverfa / trans-hverfa"
+    }
+   ]
+  },
+  {
+   "id": "typessol",
+   "group": "words",
+   "title": "Amorphous",
+   "where": "Figure 10.38",
+   "figs": [
+    "10_05_TypesSol"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "You ruled myndlaust, and the caption uses it.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Amorphous",
+     "live": "English",
+     "rel": "Formlaust",
+     "to": "Myndlaust"
+    }
+   ]
+  },
+  {
+   "id": "appendixe",
+   "group": "words",
+   "title": "Temperature and vapour pressure in appendix E, three graphs",
+   "where": "Appendix E",
+   "figs": [
+    "00_EE_Density_img",
+    "00_EE_Vapor_img",
+    "00_EE_WaterpKw_img"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "You ruled hitastig and gufunarþrýstingur. Live has these graphs in English.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Temperature (°C)",
+     "live": "English",
+     "rel": "Hiti (°C)",
+     "to": "Hitastig (°C)"
+    },
+    {
+     "en": "Vapor pressure (torr) / Vapor Pressure as a Function of Temperature",
+     "live": "English",
+     "rel": "Gufuþrýstingur (torr) / Gufuþrýstingur sem fall af hita",
+     "to": "Gufunarþrýstingur (torr) / Gufunarþrýstingur sem fall af hitastigi"
+    },
+    {
+     "en": "Temperature (°C) / Water pKw as a Function of Temperature",
+     "live": "English",
+     "rel": "Hiti (°C) / pKw vatns sem fall af hita",
+     "to": "Hitastig (°C) / pKw vatns sem fall af hitastigi"
+    }
+   ]
+  },
+  {
+   "id": "tempscales",
+   "group": "words",
+   "title": "Celsius",
+   "where": "Figure 1.28",
+   "figs": [
+    "01_06_TempScales"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The book writes Celsíus, and so does this caption.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Celsius   100 Celsius degrees",
+     "live": "Celsíus | 100 Celsíus gráður",
+     "rel": "Selsíus   100 selsíusgráður",
+     "to": "Celsíus   100 Celsíusgráður"
+    }
+   ]
+  },
+  {
+   "id": "corresp",
+   "group": "words",
+   "title": "Table of acids and bases",
+   "where": "Figure 14.8",
+   "figs": [
+    "14_03_corresp"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "Edikssýra is a misspelling. The other two differ from the text. You passed this picture in October after the changes you asked for.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "acetic acid",
+     "live": "ediksýra",
+     "rel": "edikssýra",
+     "to": "ediksýra"
+    },
+    {
+     "en": "hydronium ion",
+     "live": "hýdróníumjón",
+     "rel": "oxóníumjón",
+     "to": "hýdróníumjón"
+    },
+    {
+     "en": "dihydrogen phosphate ion",
+     "live": "tvívetnisfosfatjón",
+     "rel": "dívetnisfosfatjón",
+     "to": "tvívetnisfosfatjón"
+    }
+   ]
+  },
+  {
+   "id": "strengths",
+   "group": "words",
+   "title": "Conjugate base",
+   "where": "Figure 14.7",
+   "figs": [
+    "14_03_strengths"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The book’s word is samoka. “Samsvarandi” only means corresponding.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Relative conjugate base strength",
+     "live": "Hlutfallslegur styrkur samoka basa",
+     "rel": "Hlutfallslegur styrkur samsvarandi basa",
+     "to": "Hlutfallslegur styrkur samoka basa"
+    }
+   ]
+  },
+  {
+   "id": "buffer",
+   "group": "words",
+   "title": "Buffer solution",
+   "where": "Figure 14.15",
+   "figs": [
+    "14_06_bufferchrt"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The text and the caption say stuðpúðalausn.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Buffer solution after addition of strong base   Buffer solution after addition of strong acid   Buffer solution equimolar in acid and base",
+     "live": "Stuðpúðalausn eftir viðbót sterks basa | Stuðpúðalausn eftir viðbót sterkrar sýru | Stuðpúðalausn jafnmólalt í sýru og basa",
+     "rel": "Jafnalausn eftir viðbót á sterkum basa   Jafnalausn eftir viðbót á sterkri sýru   Jafnalausn með jafnmólstyrk sýru og basa",
+     "to": "Stuðpúðalausn eftir viðbót sterks basa   Stuðpúðalausn eftir viðbót sterkrar sýru   Stuðpúðalausn með jöfnum mólstyrk sýru og basa"
+    }
+   ]
+  },
+  {
+   "id": "titration",
+   "group": "words",
+   "title": "Phenolphthalein",
+   "where": "Figure 14.20",
+   "figs": [
+    "14_07_titration2"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The text writes fenólftaleín.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Phenolphthalein pH range",
+     "live": "English",
+     "rel": "Sýrustigssvið fenólftalíns",
+     "to": "Sýrustigssvið fenólftaleíns"
+    }
+   ]
+  },
+  {
+   "id": "fishlemon",
+   "group": "words",
+   "title": "Putrescine",
+   "where": "Figure 4.8",
+   "figs": [
+    "14_03_FishLemon"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The ion in the same equation is spelled pútreskínjón.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Putrescine",
+     "live": "Pútreskín",
+     "rel": "Pútresín",
+     "to": "Pútreskín"
+    }
+   ]
+  },
+  {
+   "id": "sample",
+   "group": "words",
+   "title": "Sample, two pictures",
+   "where": "Figures 4.18, 8.27",
+   "figs": [
+    "04_05_combustion",
+    "08_04_Gouy"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The text says sýni everywhere.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Sample",
+     "live": "Sýni",
+     "rel": "Sýnishorn",
+     "to": "Sýni"
+    }
+   ]
+  },
+  {
+   "id": "density",
+   "group": "words",
+   "title": "Reaction mixture",
+   "where": "Figure 5.12",
+   "figs": [
+    "05_02_Calorim"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The caption says hvarfblanda.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Reaction mixture",
+     "live": "Hvarfblanda",
+     "rel": "Efnahvarfsblanda",
+     "to": "Hvarfblanda"
+    }
+   ]
+  },
+  {
+   "id": "graphene",
+   "group": "words",
+   "title": "Graphene layers",
+   "where": "Figure 10.45",
+   "figs": [
+    "10_05_Graphene"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The caption says grafenlög and stöfluð lög.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Graphene sheet / Stacked sheets",
+     "live": "Grafenlag / Staflað lög (right word, wrong agreement)",
+     "rel": "Grafenþynna / Staflaðar þynnur",
+     "to": "Grafenlag / Stöfluð lög"
+    }
+   ]
+  },
+  {
+   "id": "geckos",
+   "group": "words",
+   "title": "Gecko foot",
+   "where": "Figure 10.8",
+   "figs": [
+    "10_01_Geckos"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The caption explains hár (setae) and spatulae; the labels use two other words.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Spatulae",
+     "live": "Spaðar (spatulae)",
+     "rel": "Spatúlur",
+     "to": "Spaðar (spatulae)"
+    },
+    {
+     "en": "Setae",
+     "live": "Hár (setae)",
+     "rel": "Burst",
+     "to": "Hár (setae)"
+    }
+   ]
+  },
+  {
+   "id": "detergent",
+   "group": "words",
+   "title": "Detergent",
+   "where": "Figure 11.32",
+   "figs": [
+    "11_05_detrg"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The caption and the text say þvottaefni.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "sodium lauryl sulfate (detergent)",
+     "live": "natríumlárýlsúlfat (þvottaefni)",
+     "rel": "natríumlárýlsúlfat (hreinsiefni)",
+     "to": "natríumlárýlsúlfat (þvottaefni)"
+    }
+   ]
+  },
+  {
+   "id": "helium",
+   "group": "words",
+   "title": "Helium",
+   "where": "Figure 11.8",
+   "figs": [
+    "11_03_gasdissolv"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "Chapter 11 writes helíum, as does the official list.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "helium",
+     "live": "helíum",
+     "rel": "helín",
+     "to": "helíum"
+    }
+   ]
+  },
+  {
+   "id": "chemweb",
+   "group": "words",
+   "title": "Fields of science",
+   "where": "Figure 1.3",
+   "figs": [
+    "01_01_ChemWeb"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The text says efnisfræði, and the prefix nanó- is spelled two ways in one label.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Materials Science",
+     "live": "Efnisfræði",
+     "rel": "Efnisvísindi",
+     "to": "Efnisfræði"
+    },
+    {
+     "en": "Nanoscience Nanotechnology",
+     "live": "Nanóvísindi og nanótækni",
+     "rel": "Nanovísindi og nanótækni",
+     "to": "Nanóvísindi og nanótækni"
+    }
+   ]
+  },
+  {
+   "id": "states",
+   "group": "words",
+   "title": "States of matter",
+   "where": "Figure 1.6",
+   "figs": [
+    "01_02_StatesMatt"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The text says taka á sig lögun.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Takes shape of container Forms horizontal surface Has fixed volume",
+     "live": "Tekur á sig lögun ílátsins Myndar láréttan flöt Hefur fast rúmmál",
+     "rel": "Tekur sér lögun íláts Myndar lárétt yfirborð Hefur fast rúmmál",
+     "to": "Tekur á sig lögun íláts Myndar lárétt yfirborð Hefur fast rúmmál"
+    }
+   ]
+  },
+  {
+   "id": "archer",
+   "group": "words",
+   "title": "Archers",
+   "where": "Chapter 1, exercises",
+   "figs": [
+    "01_05_Archer2_img"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The exercise and its answer say bogmaður.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Archer W   Archer X   Archer Y   Archer Z",
+     "live": "Bogmaður W | Bogmaður X | Bogmaður Y | Bogmaður Z",
+     "rel": "Bogamaður W   Bogamaður X   Bogamaður Y   Bogamaður Z",
+     "to": "Bogmaður W   Bogmaður X   Bogmaður Y   Bogmaður Z"
+    }
+   ]
+  },
+  {
+   "id": "neuron",
+   "group": "words",
+   "title": "Neuron",
+   "where": "Figure 3.10",
+   "figs": [
+    "03_01_exocytosis-88f6"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The text and the caption say taugafruma.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Neuron",
+     "live": "Taugafruma",
+     "rel": "Taugungur",
+     "to": "Taugafruma"
+    }
+   ]
+  },
+  {
+   "id": "divide",
+   "group": "words",
+   "title": "“Deilið” beside “Deila”, three pictures",
+   "where": "Figure 3.11, Section 3.1",
+   "figs": [
+    "03_02_sacch_img-3278",
+    "03_03_empform",
+    "03_01_glycinemass_img"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "You asked for Deila on the sister picture. In the glycine table one genitive is missing.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Subtotal (g/mol compound)",
+     "live": "Hlutsumma (g/mól efnasambands)",
+     "rel": "Samtals (g/mól efnasamband)",
+     "to": "Samtals (g/mól efnasambands)"
+    },
+    {
+     "en": "Divide by molar mass (g/mol)",
+     "live": "Deila með mólmassa (g/mól)",
+     "rel": "Deilið með mólmassa (g/mól)",
+     "to": "Deila með mólmassa (g/mól)"
+    },
+    {
+     "en": "Divide by molar mass   Divide by lowest number of moles",
+     "live": "Deila með mólmassi | Deila með lægsta tala móla",
+     "rel": "Deilið með mólmassa   Deilið með lægsta mólfjölda",
+     "to": "Deila með mólmassa   Deila með lægsta mólfjölda"
+    }
+   ]
+  },
+  {
+   "id": "nh3",
+   "group": "words",
+   "title": "Lone pair",
+   "where": "Figure 7.18",
+   "figs": [
+    "07_06_NH3"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "“Eindapar” is not a word the book uses. The text of chapter 7 says óbundið rafeindapar, as live does.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Lone pair",
+     "live": "Óbundið rafeindapar",
+     "rel": "Eindapar",
+     "to": "Óbundið rafeindapar"
+    }
+   ]
+  },
+  {
+   "id": "bombs",
+   "group": "words",
+   "title": "Element names in the bomb picture",
+   "where": "Figure 21.18",
+   "figs": [
+    "21_04_FissnBomb"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The text says úran, and pólóníum has one accent too many. Plútóníum is the spelling on the official list. Live is in English.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "uranium 235",
+     "live": "English",
+     "rel": "Úraníum 235",
+     "to": "Úran-235"
+    },
+    {
+     "en": "plutonium 239",
+     "live": "English",
+     "rel": "Plútoníum 239",
+     "to": "Plútóníum-239"
+    },
+    {
+     "en": "beryllium - polonium initiator",
+     "live": "English",
+     "rel": "Beryllíum-pólóníum kveikir",
+     "to": "Beryllíum-póloníum-kveikir"
+    }
+   ]
+  },
+  {
+   "id": "fissionyield",
+   "group": "words",
+   "title": "Fission yield",
+   "where": "Figure 21.15",
+   "figs": [
+    "21_04_Fission2"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "The caption says klofnunarmyndefni, and the book’s word for yield is heimtur. “Klofningsafrakstur” appears nowhere in the text. Live is in English.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Fission yield (%)",
+     "live": "English",
+     "rel": "Klofningsafrakstur (%)",
+     "to": "Klofnunarheimtur (%)"
+    }
+   ]
+  },
+  {
+   "id": "radon",
+   "group": "words",
+   "title": "Alpha particle in the radon picture",
+   "where": "Figure 21.34",
+   "figs": [
+    "21_06_RadonExpos"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "You ruled alfaeind on 10 October, after you had corrected this picture. Live is in English.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Alpha particle",
+     "live": "English",
+     "rel": "Alfa-ögn",
+     "to": "Alfaeind"
+    }
+   ]
+  },
+  {
+   "id": "passed",
+   "group": "words",
+   "title": "Seven pictures you passed in October",
+   "where": "Figures 14.6, 9.30, 6.2, 21.29, 10.62, 10.61, 9.12",
+   "figs": [
+    "14_03_strong",
+    "09_04_GasDiff",
+    "06_01_Frequency",
+    "21_05_SmokeAlarm",
+    "10_06_ZnSStrctr",
+    "10_07_NaClStrctr",
+    "09_02_Charles2"
+   ],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "You marked these fine in October. I list them because live does not have these slips, and some go against later rulings: “salpéturssýra” is missing its t, and “Gleyp himna” should say porous, and you ruled hitastig for temperature two days later.",
+   "how": "change the words and draw the picture again.",
+   "labels": [
+    {
+     "en": "Higher amplitude / Lower amplitude",
+     "live": "Hærra útslag / Lægra útslag",
+     "rel": "Hærri sveifluvídd / Lægri sveifluvídd",
+     "to": "Hærra útslag / Lægra útslag"
+    },
+    {
+     "en": "nitric acid",
+     "live": "saltpéturssýra",
+     "rel": "salpéturssýra",
+     "to": "saltpéturssýra"
+    },
+    {
+     "en": "Porous barrier",
+     "live": "Gljúpt skilrúm",
+     "rel": "Gleyp himna",
+     "to": "Gropin himna"
+    },
+    {
+     "en": "Alpha particles",
+     "live": "English",
+     "rel": "Alfaagnir",
+     "to": "Alfaeindir"
+    },
+    {
+     "en": "ZnS face-centered unit cell",
+     "live": "ZnS hliðlæg grindareining",
+     "rel": "ZnS hliðarsetin grindareining",
+     "to": "ZnS hliðlæg grindareining"
+    },
+    {
+     "en": "Face-centered simple cubic structure",
+     "live": "Hliðlæg einföld teningslaga bygging",
+     "rel": "Hliðarsetinn, einfaldur teningur",
+     "to": "Hliðlæg einföld teningslaga bygging"
+    },
+    {
+     "en": "Temperature (K) / (°C)",
+     "live": "English",
+     "rel": "Hiti (K) / Hiti (°C)",
+     "to": "Hitastig (K) / Hitastig (°C)"
+    }
+   ]
+  },
+  {
+   "id": "gloss",
+   "group": "page",
+   "title": "An English term printed twice, two sections",
+   "where": "Sections 14.1 and 19.2",
+   "figs": [],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "Section 14.1 reads “tvíhegða (e. amphiprotic) (e. amphiprotic)”, and the same for amphoteric. Section 19.2 does it for chelate. Live prints each once. Our own code adds the English word where the text already has it.",
+   "how": "a small change in our page code, then render the pages again.",
+   "labels": []
+  },
+  {
+   "id": "pagecount",
+   "group": "page",
+   "title": "Page count that changes while reading",
+   "where": "Section 20.1",
+   "figs": [],
+   "ruling": "fix",
+   "by": "group",
+   "note": "",
+   "why": "In section 20.1, read page by page, the count goes from “af 13” to “af 14” on the eighth page. One picture is given a height one pixel too small, so the text moves when it loads. I walked all 132 sections with pictures, and only this one does it. It is also the test that fails on all five website runs.",
+   "how": "a small change in our page code, then render the pages again.",
+   "labels": []
+  },
+  {
+   "id": "sharedterms",
+   "group": "page",
+   "title": "One Icelandic word for two English terms",
+   "where": "Key terms, chapters 14 and 19",
+   "figs": [],
+   "ruling": "accept",
+   "by": "group",
+   "note": "",
+   "why": "Tvíhegða stands for both amphiprotic and amphoteric, and rúmhverfur for both geometric and spatial isomers. This follows your own rulings of 10 and 11 October, and the English is printed beside each. Live has seven such pairs, the release four.",
+   "how": "a new term, which changes the Fable text and the frozen study units.",
+   "labels": []
+  },
+  {
+   "id": "swipes",
+   "group": "page",
+   "title": "Short sideways swipes",
+   "where": "Mostly on phones",
+   "figs": [],
+   "ruling": "accept",
+   "by": "group",
+   "note": "",
+   "why": "59 formulas and tables that fit today need a small swipe to the side, 55 of them on a phone. Most are 2 to 30 pixels over. In return, 450 places that live cuts off can now be read in full. This holds only if the reader pull requests #470, #471 and #472 go out with the sync.",
+   "how": "a change in the website’s reader.",
+   "labels": []
+  }
+ ]
+}

@@ -103,14 +103,19 @@ function svgOpenTag(text) {
   return null;
 }
 
-/** @returns {{width:number,height:number}|null} */
-export function svgDimensions(text) {
+/** The declared size in CSS px, unrounded: 117pt x 46pt is 156 x 61.33. */
+function svgExactSize(text) {
   const tag = svgOpenTag(text);
   if (!tag) return null;
   const w = svgLengthPx(attrValue(tag, 'width'));
   const h = svgLengthPx(attrValue(tag, 'height'));
-  if (w == null || h == null) return null;
-  return { width: Math.round(w), height: Math.round(h) };
+  return w == null || h == null ? null : { width: w, height: h };
+}
+
+/** @returns {{width:number,height:number}|null} */
+export function svgDimensions(text) {
+  const exact = svgExactSize(text);
+  return exact && { width: Math.round(exact.width), height: Math.round(exact.height) };
 }
 
 function pngDimensions(buf) {
@@ -177,9 +182,12 @@ function jpegDimensions(buf) {
 }
 
 /**
- * The displayed size of an image file and the format its bytes say it is.
+ * The displayed size of an image file, the same size unrounded, and the format its bytes say it is.
+ * A height for another width is worked out from the UNROUNDED size, so it is rounded once. From the
+ * rounded one, 20.1's LineStruct8 got a box a pixel shorter than its drawing, and the text below it
+ * moved when the picture loaded.
  * @param {string} filePath
- * @returns {{width:number,height:number,kind:'png'|'jpeg'|'gif'|'svg'}|null}
+ * @returns {{width:number,height:number,exact:{width:number,height:number},kind:'png'|'jpeg'|'gif'|'svg'}|null}
  */
 function sniffImage(filePath) {
   let buf;
@@ -189,6 +197,7 @@ function sniffImage(filePath) {
     return null;
   }
   let dims = null;
+  let exact = null;
   let kind = null;
   if (buf[0] === 0x89 && buf.toString('latin1', 1, 4) === 'PNG') {
     dims = pngDimensions(buf);
@@ -200,11 +209,13 @@ function sniffImage(filePath) {
     dims = gifDimensions(buf);
     kind = 'gif';
   } else if (/\.svgz?$/i.test(filePath) || buf.toString('utf8', 0, 512).includes('<svg')) {
-    dims = svgDimensions(buf.toString('utf8'));
+    const text = buf.toString('utf8');
+    dims = svgDimensions(text);
+    exact = svgExactSize(text);
     kind = 'svg';
   }
   if (!dims || !(dims.width > 0) || !(dims.height > 0)) return null;
-  return { width: dims.width, height: dims.height, kind };
+  return { width: dims.width, height: dims.height, exact: exact ?? dims, kind };
 }
 
 /**
@@ -346,6 +357,8 @@ export function inlineMediaSizeAttrs(src, mediaClass) {
   else if (factor !== 1 && copy.kind !== 'svg') raster = copy;
   if (!raster) return printSize;
   const width = Math.round(raster.width * factor);
-  const height = Math.round((width * copy.height) / copy.width);
+  // A size in pt is not exact in px (10 pt is 13.333333333333334), so an exact half can come out just
+  // under one. Cut to six decimals first, it is a half again and rounds up.
+  const height = Math.round(Number(((width * copy.exact.height) / copy.exact.width).toFixed(6)));
   return width > 0 && height > 0 ? ` width="${width}" height="${height}"` : printSize;
 }

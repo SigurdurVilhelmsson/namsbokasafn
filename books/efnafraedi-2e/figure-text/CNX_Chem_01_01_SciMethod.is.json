@@ -1,10 +1,10 @@
 {
  "version": 1,
  "basename": "CNX_Chem_01_01_SciMethod",
- "renderHash": "801ce9c76371d09c",
- "composedHash": "801ce9c76371d09c",
+ "renderHash": "a0ffce59f186736a",
+ "composedHash": "a0ffce59f186736a",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Observation|and|curiosity": "Athugun og forvitni",
   "Form|hypothesis;|make|prediction": "Mynda tilgátu; setja fram spá",
@@ -13,7 +13,7 @@
   "Observation|becomes|law": "Athugun verður að lögmáli",
   "Hypothesis|becomes|theory": "Tilgáta verður að kenningu",
   "Much additional|testing yields|constant|observations": "Miklar viðbótarprófanir gefa stöðugar athuganir",
-  "Further testing|does not support|hypothesis": "Frekari prófanir styðja ekki tilgátu",
+  "Further testing|does not support|hypothesis": "Frekari prófanir\nstyðja ekki\ntilgátu",
   "Results|are consistent with|prediction": "Niðurstöður eru í samræmi við spá",
   "Much additional|testing supports|hypothesis": "Miklar viðbótarprófanir styðja tilgátu",
   "Next ...": "Næst ...",

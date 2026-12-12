@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_05_01_OxyacTorch",
- "renderHash": "1f4486f747baeec5",
- "composedHash": "1f4486f747baeec5",
+ "renderHash": "fbe04e51e6941e10",
+ "composedHash": "fbe04e51e6941e10",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "INSTANT": "STRAX",
-  "SINGLE USE ONLY": "AÐEINS TIL EINNOTA",
+  "INSTANT": "INSTANT",
+  "SINGLE USE ONLY": "SINGLE USE ONLY",
   "ammonium nitrate": "ammóníumnítrat",
   "Inner bag of water": "Innri poki með vatni"
  },

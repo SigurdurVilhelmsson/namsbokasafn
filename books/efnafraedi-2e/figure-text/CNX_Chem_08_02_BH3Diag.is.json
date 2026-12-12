@@ -1,15 +1,15 @@
 {
  "version": 1,
  "basename": "CNX_Chem_08_02_BH3Diag",
- "renderHash": "077e07e78340b442",
- "composedHash": "077e07e78340b442",
+ "renderHash": "af9dd2259c1c31d8",
+ "composedHash": "af9dd2259c1c31d8",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Orbitals in an isolated B atom": "Sviðrúm í einangruðu B-atómi",
-  "Orbitals in the sp2 hybridized B atom in BH3": "Sviðrúm í sp2-blendnuðu B-atómi í BH3",
-  "Hybridization": "Blending",
-  "Unhybridized": "Óblendnað"
+  "Orbitals in an isolated B atom": "Svigrúm í einangruðu B-atómi",
+  "Orbitals in the sp2 hybridized B atom in BH3": "Svigrúm í sp2-blönduðu B-atómi í BH3",
+  "Hybridization": "Svigrúmablöndun",
+  "Unhybridized": "Óblandað"
  },
  "mtAlternatives": {
   "Orbitals in an isolated B atom": {

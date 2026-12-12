@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_21_04_CritMass",
- "renderHash": "e19b3f5a50699733",
- "composedHash": "e19b3f5a50699733",
+ "renderHash": "0fe4296af5b25870",
+ "composedHash": "0fe4296af5b25870",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Sub-critical mass": "Undirkrítískur massi",
-  "Critical mass": "Krítískur massi"
+  "Sub-critical mass": "Undirmarksmassi",
+  "Critical mass": "Markmassi"
  },
  "mtAlternatives": {
   "Sub-critical mass": {

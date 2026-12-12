@@ -1,15 +1,15 @@
 {
  "version": 1,
  "basename": "CNX_Chem_03_01_glycinemass_img",
- "renderHash": "5f250a8250f3c8ff",
- "composedHash": "5f250a8250f3c8ff",
+ "renderHash": "452b065e6e88b2b6",
+ "composedHash": "452b065e6e88b2b6",
  "composedVersion": "6",
  "composerVersion": "6",
  "blocks": {
   "Element": "Frumefni",
   "Quantity|(mol element/|mol compound)": "Magn (mól frumefnis/mól efnasambands)",
   "Molar mass|(g/mol element)": "Mólmassi (g/mól frumefnis)",
-  "Subtotal|(g/mol compound)": "Samtals (g/mól efnasamband)",
+  "Subtotal|(g/mol compound)": "Samtals (g/mól efnasambands)",
   "Molecular mass (g/mol compound)": "Sameindamassi (g/mól efnasambands)"
  }
 }

@@ -1,17 +1,17 @@
 {
  "version": 1,
  "basename": "CNX_Chem_01_06_TempScales",
- "renderHash": "dd0f4c58de1033fd",
- "composedHash": "dd0f4c58de1033fd",
+ "renderHash": "2527bd112fc7462f",
+ "composedHash": "2527bd112fc7462f",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Fahrenheit": "Fahrenheit",
   "Boiling|point|of water": "Suðumark vatns",
   "Freezing|point|of water": "Frostmark vatns",
   "180 Fahrenheit|degrees": "180 Fahrenheit-gráður",
-  "Celsius": "Selsíus",
-  "100 Celsius|degrees": "100 selsíusgráður",
+  "Celsius": "Celsíus",
+  "100 Celsius|degrees": "100 Celsíusgráður",
   "Kelvin": "Kelvin",
   "100 kelvins": "100 kelvin"
  },

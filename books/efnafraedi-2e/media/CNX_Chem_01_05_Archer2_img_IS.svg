@@ -109,9 +109,9 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER
 DEALINGS IN THE FONT SOFTWARE.
 
 </metadata>
-<text x="25.727" y="162.857" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211d1d" xml:space="preserve" style="font-kerning:none">Bogamaður W</text>
-<text x="137.227" y="162.857" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211d1d" xml:space="preserve" style="font-kerning:none">Bogamaður X</text>
-<text x="242.455" y="162.857" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211d1d" xml:space="preserve" style="font-kerning:none">Bogamaður Y</text>
-<text x="354.758" y="162.857" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211d1d" xml:space="preserve" style="font-kerning:none">Bogamaður Z</text>
+<text x="28.229" y="162.857" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211d1d" xml:space="preserve" style="font-kerning:none">Bogmaður W</text>
+<text x="139.730" y="162.857" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211d1d" xml:space="preserve" style="font-kerning:none">Bogmaður X</text>
+<text x="244.958" y="162.857" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211d1d" xml:space="preserve" style="font-kerning:none">Bogmaður Y</text>
+<text x="357.260" y="162.857" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211d1d" xml:space="preserve" style="font-kerning:none">Bogmaður Z</text>
 </g>
 </svg>

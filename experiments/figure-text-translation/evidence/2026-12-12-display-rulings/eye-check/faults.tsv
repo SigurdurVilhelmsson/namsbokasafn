@@ -1,0 +1,116 @@
+n	figure	label	kind	confirmed	live has it	severity	outcome
+0	01_05_SigDigits4_img	5,3853	misplaced	yes	yes	reader-would-notice	live has it too
+1	01_05_SigDigits4_img	64,77	misplaced	yes	yes	minor	live has it too
+2	01_05_SigDigits5_img	0,008020	misplaced	yes	yes	reader-would-notice	live has it too
+3	01_05_SigDigits5_img	3090	misplaced	yes	no	trivial	accepted as it is by [USER] 2026-12-12, there before this branch
+4	01_05_SigDigits5_img	Innilokað	too-small	yes	no	minor	accepted as it is by [USER] 2026-12-12, from this branch's words
+5	01_05_SigDigits1_img	1267 m	misplaced	yes	no	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+6	01_01_FuelCell	Róteindaskiptihimna	too-small	yes	no	minor	fixed on the branch
+7	01_01_FuelCell	Róteindaskiptihimna	misplaced	yes	no	minor	fixed on the branch
+8	01_03_PeriodicPU	Uut, Uup, Uus, Uuo (únúntríum, únúnpentíum, únúnseptíum, únúnoktíum)	other	yes	yes	reader-would-notice	live has it too
+9	01_03_PeriodicPU	Fast efni	overlap	yes	no	minor	fixed on the branch
+10	01_03_PeriodicPU	Sætistala	misplaced	yes	no	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+11	01_03_PeriodicPU	praseódýmíum, prótaktíníum, mendelevíum, rutherfordíum, darmstadtíum, kópernikíum, únúnpentíum, únúnseptíum, brennisteinn	too-small	no	no	trivial	not confirmed
+12	01_01_ChemWeb	Jarðvísindi	other	yes	no	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+13	01_04_Volume	1,8 cm tíu senta peningur	too-small	yes	no	minor	accepted as it is by [USER] 2026-12-12, from this branch's words
+14	01_04_Volume	tíu senta peningur	misplaced	yes	no	trivial	accepted as it is by [USER] 2026-12-12, from this branch's words
+15	01_04_CylRebar	= 22,4 ml	other	yes	no	trivial	accepted as it is by [USER] 2026-12-12, there before this branch
+16	01_04_CylRebar	„Loka“ rúmmál / „Upphafs“ rúmmál	wrong-word	yes	yes	minor	live has it too
+17	01_04_CylRebar	(background)	drawing-damaged	no	yes	trivial	not confirmed
+18	01_01_SciMethod	Niðurstöður eru í samræmi við spá	lost-formatting	yes	no	trivial	accepted as it is by [USER] 2026-12-12, there before this branch
+19	01_06_TempScales	180 Fahrenheit-gráður	other	no	no	trivial	not confirmed
+20	00_BB_Dependence_img	Hvernig y er háð x	too-small	yes	live is in English	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+21	01_01_FuelCell	(colours)	drawing-damaged	no	yes	trivial	not confirmed
+22	04_03_moleratio2_img	Hlutfallaþáttur	other	yes	no	reader-would-notice	fixed on the branch, on [USER]'s ruling of 2026-12-12
+23	04_05_map8_img	CaSO4	wrong-word	yes	yes	reader-would-notice	live has it too
+24	06_01_emspectrum	Sýnilegt ljós	drawing-damaged	yes	yes	reader-would-notice	live has it too
+25	06_04_Econtable	He 1	other	yes	yes	reader-would-notice	live has it too
+26	06_01_emspectrum	Útvarpsútsendingar og þráðlaust útvarp	misplaced	yes	live is in English	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+27	06_01_emspectrum	Úthljóð	other	yes	yes	minor	live has it too
+28	02_05_PerTable1	Sætistala	misplaced	yes	no	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+29	05_02_Calorim	Hitamælir	misplaced	yes	no	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+30	05_02_Calorim	Lok	misplaced	yes	no	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+31	06_03_Electrnin	Rafeinda‐	too-small	yes	no	minor	fixed on the branch
+32	08_01_Morse-3a8e	H	drawing-damaged	yes	yes	minor	live has it too
+33	08_04_Band	Leiðni	wrong-word	yes	live is in English	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+34	08_02_CO2Diag	Svigrúm í einangruðu C atómi	wrong-word	yes	no	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+35	08_04_Band	Orkubil	misplaced	yes	live is in English	trivial	accepted as it is by [USER] 2026-12-12, there before this branch
+36	02_05_PerTable1	Lota	cut-off	no	no	trivial	not confirmed
+37	06_04_Econtable	Lota	cut-off	no	no	trivial	not confirmed
+38	06_04_Econtable	Mg	drawing-damaged	yes	no	trivial	accepted as it is by [USER] 2026-12-12, there before this branch
+39	06_04_Econtable	Ce 1	other	no	yes	trivial	not confirmed
+40	06_01_emspectrum	Útfjólublátt	too-small	yes	live is in English	trivial	accepted as it is by [USER] 2026-12-12, there before this branch
+41	06_01_emspectrum	Geimgeisli	misplaced	no	live is in English	trivial	not confirmed
+42	05_02_Calorim	Hvarfblanda	misplaced	yes	no	trivial	accepted as it is by [USER] 2026-12-12, there before this branch
+43	02_03_MassSpec	Rafeindageislagjafi	misplaced	no	no	trivial	not confirmed
+44	03_01_exocytosis-88f6	Taugafruma	overlap	yes	no	trivial	accepted as it is by [USER] 2026-12-12, from this branch's words
+45	03_01_glycinemass_img	Samtals (g/mól efnasambands)	too-small	yes	no	trivial	accepted as it is by [USER] 2026-12-12, there before this branch
+46	03_03_empform	Reynsluformúla	too-small	yes	live is in English	trivial	accepted as it is by [USER] 2026-12-12, there before this branch
+47	03_03_empform	Massi A atóma	wrong-word	yes	no	trivial	accepted as it is by [USER] 2026-12-12, there before this branch
+48	04_03_flowchart	Eðlismassi	too-small	yes	yes	trivial	live has it too
+49	04_03_moleratio1_img	Hlutfallaþáttur	other	yes	no	trivial	accepted as it is by [USER] 2026-12-12, there before this branch
+50	05_01_OxyacTorch	INSTANT	drawing-damaged	no	yes	trivial	not confirmed
+51	02_02_GoldFoil3	Gullþynna	other	no	yes	trivial	not confirmed
+52	11_04_LabDistill	Söfnunarkolba	overlap	yes	no	reader-would-notice	fixed on the branch, on [USER]'s ruling of 2026-12-12
+53	11_04_phasediag	Suðumark hreins leysis	overlap	yes	yes	reader-would-notice	live has it too
+54	10_07_XRyDiff2	Röntgengeislagjafi	too-small	yes	no	reader-would-notice	fixed on the branch, on [USER]'s ruling of 2026-12-12
+55	12_07_Enzyme	(drawing)	other	yes	yes	reader-would-notice	live has it too
+56	10_02_CapRise	(drawing)	drawing-damaged	yes	yes	reader-would-notice	live has it too
+57	11_04_LabDistill	Suðumarkshiti	misplaced	yes	no	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+58	12_07_CatConvert	Þrívirkur / afoxunarhvati	misplaced	yes	live is in English	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+59	11_03_gasdissolv	köfnunarefni	too-small	yes	no	trivial	accepted as it is by [USER] 2026-12-12, there before this branch
+60	11_04_EX03Steps_img	Breyting á / suðumarki	too-small	yes	no	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+61	11_04_Ex08Steps_img	Flæði‐ / þrýstingur	too-small	yes	no	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+62	10_01_KMTPhases1	Aukin hreyfiorka (hiti)	ruling-not-met	yes	yes	minor	live has it too
+63	12_01_KDataH2O2	Δt (h)	other	yes	yes	minor	live has it too
+64	08_04_ssigma	(drawing)	other	yes	yes	minor	live has it too
+65	11_04_LabDistill	Hræri/hitunarplata	wrong-word	yes	no	trivial	accepted as it is by [USER] 2026-12-12, there before this branch
+66	11_04_LabDistill	Suðumarkshiti	ruling-not-met	no	yes	trivial	not confirmed
+67	10_05_Carbon	1,4 × 10–10 m / Fjarlægð milli / miðju atóma	wrong-word	no	yes	trivial	not confirmed
+68	10_05_Carbon	(drawing)	other	no	yes	trivial	not confirmed
+69	12_07_CatReCoDig	Framvinda efnahvarfs	too-small	yes	no	trivial	accepted as it is by [USER] 2026-12-12, from this branch's words
+70	10_04_Ex06answer_img	(drawing)	other	no	live is in English	trivial	not confirmed
+71	11_03_gasdissolv	(drawing)	other	no	yes	trivial	not confirmed
+72	14_03_corresp	HN3	other	yes	yes	reader-would-notice	live has it too
+73	14_03_corresp	Fullkomin sýrujónun í vatni / Engin basajónun í vatni / Engin sýrujónun í vatni / Fullkomin basajónun í vatni	other	yes	no	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+74	14_03_strong	litíumhýdroxíð	other	no	yes	trivial	not confirmed
+75	14_07_titration2	Sýrustigssvið lakkmúss	misplaced	yes	no	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+76	14_07_titration2	Sýrustigssvið metýlappelsínuguls	too-small	yes	live is in English	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+77	15_02_Displace_img	Ný afleiða	drawing-damaged	yes	yes	reader-would-notice	live has it too
+78	17_05_DryCell	Neðsta málmlok (−)	misplaced	yes	no	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+79	17_05_FuelCell	Eldsneyti inn / Umfram-eldsneyti	too-small	yes	no	minor	accepted as it is by [USER] 2026-12-12, from this branch's words
+80	17_06_Protect	Fórnaranóða	too-small	no	no	trivial	not confirmed
+81	17_08_Daniell	Élément Daniell.	drawing-damaged	yes	yes	minor	live has it too
+82	18_01_PeriodicPU3	Fast efni	overlap	yes	live is in English	minor	fixed on the branch
+83	18_01_PeriodicPU3	Lota	cut-off	no	no	trivial	not confirmed
+84	18_02_DownsCell	Inntak fyrir NaCl	overlap	yes	yes	reader-would-notice	live has it too
+85	18_02_DownsCell	Spennugjafi	overlap	yes	no	reader-would-notice	fixed on the branch, on [USER]'s ruling of 2026-12-12
+86	18_02_DownsCell	Járnnet	misplaced	yes	no	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+87	18_02_DownsCell	Úttak fyrir Cl2	cut-off	yes	no	trivial	accepted as it is by [USER] 2026-12-12, there before this branch
+88	19_01_PeriodicEConfig	Uut únúntríum / Uup únúnpentíum / Uus únúnseptíum / Uuo únúnoktíum	other	yes	yes	reader-would-notice	live has it too
+89	19_01_PeriodicEConfig	Sætistala	misplaced	yes	live is in English	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+90	19_01_PeriodicEConfig	Fast efni	overlap	yes	no	minor	fixed on the branch
+91	19_02_structures	Fimmhyrndur tvípíramídi	wrong-word	yes	no	trivial	accepted as it is by [USER] 2026-12-12, there before this branch
+92	19_03_Lowhigh	Háspuni, lítið Δoct	misplaced	no	yes	trivial	not confirmed
+93	20_04_pyridinium_img	þríhyrningslaga flatt, sp2 / þríhyrningslaga flöt, sp2	other	yes	yes	reader-would-notice	live has it too
+94	21_01_BindEnergy	Kjarnasamruni	overlap	yes	no	reader-would-notice	fixed on the branch, on [USER]'s ruling of 2026-12-12
+95	21_01_BindEnergy	Kjarnaklofnun	overlap	yes	no	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+96	21_03_CarbonDate	(background, no label)	drawing-damaged	yes	no	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+97	21_03_CarbonDate	(background, no label)	drawing-damaged	yes	no	trivial	accepted as it is by [USER] 2026-12-12, there before this branch
+98	21_03_CarbonDate	Hrörnun hefst	too-small	no	no	trivial	not confirmed
+99	21_04_ControlRod	Eldsneytisstangir	overlap	yes	yes	reader-would-notice	live has it too
+100	21_04_ControlRod	Eldsneytisstangir	too-small	yes	no	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+101	21_04_CritMass	(starbursts and circles, no label)	drawing-damaged	yes	no	trivial	accepted as it is by [USER] 2026-12-12, there before this branch
+102	21_04_FissnBomb	(bomb a, no label)	drawing-damaged	yes	yes	trivial	live has it too
+103	21_04_FissnBomb	Sprengikveikjur	misplaced	yes	live is in English	trivial	accepted as it is by [USER] 2026-12-12, there before this branch
+104	21_05_SmokeAlarm	Ameríkíumgjafi	overlap	yes	live is in English	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+105	21_06_Exposure1	Filmuskammtamælir eða skammtamælir mælir vefjaskemmdaálag í rem eða sívert	misplaced	yes	live is in English	minor	fixed on the branch
+106	21_06_Exposure1	(blue shirt, no label)	drawing-damaged	yes	yes	minor	live has it too
+107	21_06_Exposure1	14601ARE07/20/2002	other	no	no	trivial	not confirmed
+108	21_06_Exposure2	Árlegur hámarksskammtur fyrir starfsmenn í kjarnorkuverum (NRC)	other	yes	live is in English	trivial	accepted as it is by [USER] 2026-12-12, from this branch's words
+109	21_06_IonRadSpec	Útfjólublátt	too-small	yes	live is in English	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+110	21_06_IonRadSpec	Sýnilegt ljós	lost-formatting	yes	live is in English	minor	fixed on the branch
+111	21_06_IonRadSpec	Útvarps- og þráðlausar bylgjur	overlap	no	live is in English	trivial	not confirmed
+112	21_06_RadonExpos	Innöndun hrörnunarafurða radons	overlap	yes	live is in English	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+113	21_06_RadonExpos	Geislaskemmdir á DNA	misplaced	yes	live is in English	minor	accepted as it is by [USER] 2026-12-12, there before this branch
+114	21_06_RadonExpos	(cellar wall, no label)	drawing-damaged	no	no	trivial	not confirmed

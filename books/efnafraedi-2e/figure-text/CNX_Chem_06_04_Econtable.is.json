@@ -1,17 +1,17 @@
 {
  "version": 1,
  "basename": "CNX_Chem_06_04_Econtable",
- "renderHash": "7a22d88697322e70",
- "composedHash": "7a22d88697322e70",
+ "renderHash": "534ae4d441d4604c",
+ "composedHash": "534ae4d441d4604c",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Electron Configuration Table": "Tafla yfir rafeindaskipan",
   "Group": "Flokkur",
   "Period": "Lota",
   "Electrons": "Rafeindir",
   "Name": "Nafn",
-  "Subshell": "Undirsvið"
+  "Subshell": "Undirhvolf"
  },
  "mtAlternatives": {
   "Group": {

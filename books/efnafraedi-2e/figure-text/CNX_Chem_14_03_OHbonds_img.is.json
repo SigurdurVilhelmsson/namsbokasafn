@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_14_03_OHbonds_img",
- "renderHash": "d589c765b6790aff",
- "composedHash": "d589c765b6790aff",
+ "renderHash": "74422d85a37d4e6b",
+ "composedHash": "74422d85a37d4e6b",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Bond b": "Skuldabréf b",
-  "Bond a": "Skuldabréf a"
+  "Bond b": "Tengi b",
+  "Bond a": "Tengi a"
  },
  "mtJoined": {
   "status": "ok",

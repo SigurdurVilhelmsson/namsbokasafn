@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_20_02_polyols_img",
- "renderHash": "940165ea6e75a272",
- "composedHash": "940165ea6e75a272",
+ "renderHash": "37144b3669c03d03",
+ "composedHash": "37144b3669c03d03",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "1,2,3-propanetriol": "1,2,3-própanþríól",
-  "1,2-ethanediol": "1,2-etanþíól"
+  "1,2,3-propanetriol": "1,2,3-própantríól",
+  "1,2-ethanediol": "1,2-etandíól"
  },
  "mtAlternatives": {
   "1,2,3-propanetriol": {

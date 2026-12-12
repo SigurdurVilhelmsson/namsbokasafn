@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_21_01_BindEnergy",
- "renderHash": "c8f195cc922b2e3c",
- "composedHash": "c8f195cc922b2e3c",
+ "renderHash": "7f2cc67470499e9c",
+ "composedHash": "7f2cc67470499e9c",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Mass number": "Massatala",
-  "Binding energy per nucleon (MeV)": "Bindiefni á hverja kjarneind (MeV)",
+  "Binding energy per nucleon (MeV)": "Bindiorka á hverja kjarneind (MeV)",
   "Fusion": "Kjarnasamruni",
   "Fission": "Kjarnaklofnun"
  },

@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_08_03_spC",
- "renderHash": "d88f66f64dce5ddb",
- "composedHash": "d88f66f64dce5ddb",
+ "renderHash": "700c59b49acf1f4d",
+ "composedHash": "700c59b49acf1f4d",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Unhybridized|p orbital": "Óblendingað p-svigrúm",
-  "Second|unhybridized|p orbital": "Annað óblendingað p-svigrúm"
+  "Unhybridized|p orbital": "Óblandað p-svigrúm",
+  "Second|unhybridized|p orbital": "Annað óblandað p-svigrúm"
  },
  "mtAlternatives": {
   "Unhybridized|p orbital": {

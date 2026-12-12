@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_09_04_GasDiff",
- "renderHash": "ce7bc11dacab899f",
- "composedHash": "ce7bc11dacab899f",
+ "renderHash": "5f2b2de190295d0f",
+ "composedHash": "5f2b2de190295d0f",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "High pressure|feed tube": "Háþrýstiaðveitulögn",
-  "Porous barrier": "Gleyp himna",
+  "Porous barrier": "Gropin himna",
   "Higher speed 235UF6|diffuses through barrier ": "Hraðfara 235UF6 smýgur hraðar í gegnum himnuna",
   "faster than 238UF6": "en 238UF6",
   "Depleted 238UF6": "Snautt 238UF6",

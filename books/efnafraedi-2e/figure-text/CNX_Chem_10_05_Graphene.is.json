@@ -1,14 +1,14 @@
 {
  "version": 1,
  "basename": "CNX_Chem_10_05_Graphene",
- "renderHash": "8413764fc3015783",
- "composedHash": "8413764fc3015783",
+ "renderHash": "56d5f617e9bb6c3a",
+ "composedHash": "56d5f617e9bb6c3a",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Nanotube": "Nanórör",
-  "Graphene sheet": "Grafenþynna",
-  "Stacked sheets": "Staflaðar þynnur",
+  "Graphene sheet": "Grafenlag",
+  "Stacked sheets": "Stöfluð lög",
   "Buckyball": "Knattkol (e. buckyball)"
  },
  "mtAlternatives": {

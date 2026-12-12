@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_08_04_Gouy",
- "renderHash": "6f2135ce9a786a64",
- "composedHash": "6f2135ce9a786a64",
+ "renderHash": "0d86b239601b9fd9",
+ "composedHash": "0d86b239601b9fd9",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Electromagnets": "Rafseglar",
-  "Sample": "Sýnishorn",
+  "Sample": "Sýni",
   "Magnetic|field": "Segulsvið"
  },
  "mtJoined": {

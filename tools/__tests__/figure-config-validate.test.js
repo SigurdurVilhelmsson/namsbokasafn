@@ -7,6 +7,9 @@ import {
   buildValidatorCorpus,
   repeatedKeyProblems,
   HELD_SCRIPT_CHARS,
+  LP_ALIGNS,
+  LP_FIELDS,
+  LP_MAX_HALO,
   MS_FACTORS,
   MS_FIELDS,
 } from '../lib/figure-config-validate.js';
@@ -1202,6 +1205,7 @@ const AE_SHAFT = {
   bbox: [220, 120, 226.652, 120],
 };
 const AE_LINE = { text: 'Bravo', origin: [30, 80] };
+const AE_FORM = { name: '/Fm4', bbox: [272.7, 82.5, 324.6, 93.6] };
 const aeOps = () => [
   { op: 'move-paths', dx: -15, select: [AE_PATH], note: 'a free-text note' },
   { op: 'move-edge', edge: 'left', to: 110, select: [AE_PATH] },
@@ -1478,6 +1482,49 @@ describe("validateFigureConfig — artworkEdits (§C140 '6', R-15a)", () => {
       null,
       /artworkEdits\.CNX_Other\[3\]\.select\[0\]\.origin must be \[x, y\]/,
     ],
+    // figure register ㉓ — drop-form selects a form by name and box; outline-text a one-glyph line. Neither has a dx.
+    [
+      'a drop-form that carries a dx',
+      (c) => {
+        c.artworkEdits.CNX_Other = [{ op: 'drop-form', dx: 1, select: [AE_FORM] }];
+      },
+      null,
+      /artworkEdits\.CNX_Other\[0\] has unknown field\(s\) dx/,
+    ],
+    [
+      'a drop-form whose form name has no slash',
+      (c) => {
+        c.artworkEdits.CNX_Other = [{ op: 'drop-form', select: [{ ...AE_FORM, name: 'Fm4' }] }];
+      },
+      null,
+      /artworkEdits\.CNX_Other\[0\]\.select\[0\]\.name must be a form name such as \/Fm4/,
+    ],
+    [
+      'a drop-form whose bbox has y0 > y1',
+      (c) => {
+        c.artworkEdits.CNX_Other = [
+          { op: 'drop-form', select: [{ ...AE_FORM, bbox: [0, 9, 10, 1] }] },
+        ];
+      },
+      null,
+      /artworkEdits\.CNX_Other\[0\]\.select\[0\]\.bbox must be \[x0, y0, x1, y1\]/,
+    ],
+    [
+      'a drop-form that selects a path',
+      (c) => {
+        c.artworkEdits.CNX_Other = [{ op: 'drop-form', select: [AE_PATH] }];
+      },
+      null,
+      /artworkEdits\.CNX_Other\[0\]\.select\[0\] must have exactly bbox, name/,
+    ],
+    [
+      'an outline-text that selects a form',
+      (c) => {
+        c.artworkEdits.CNX_Other = [{ op: 'outline-text', select: [AE_FORM] }];
+      },
+      null,
+      /artworkEdits\.CNX_Other\[0\]\.select\[0\] must have exactly origin, text/,
+    ],
     [
       'a basename that is in no book',
       (c) => {
@@ -1592,6 +1639,17 @@ describe("validateFigureConfig — artworkEdits (§C140 '6', R-15a)", () => {
         c.artworkEdits.CNX_Pin[3].dy = 8;
       },
     ],
+    [
+      'a drop-form and an outline-text (figure register ㉓)',
+      (c) => {
+        c.artworkEdits = {
+          CNX_Pin: [
+            { op: 'drop-form', select: [AE_FORM], note: 'a shadow' },
+            { op: 'outline-text', select: [AE_LINE] },
+          ],
+        };
+      },
+    ],
   ])('CONTROL: %s passes', (_label, mutateCfg) => {
     const c = aeCfg();
     const k = aeCorpus();
@@ -1623,6 +1681,8 @@ describe("validateFigureConfig — artworkEdits (§C140 '6', R-15a)", () => {
         ['dx', 'note', 'to'],
       ],
       'move-line-end': [['dx', 'edge', 'op', 'select'], ['note']],
+      'drop-form': [['op', 'select'], ['note']],
+      'outline-text': [['op', 'select'], ['note']],
       'move-paths': [['dx', 'op', 'select'], ['note']],
       'move-text': [
         ['op', 'select'],
@@ -1632,7 +1692,12 @@ describe("validateFigureConfig — artworkEdits (§C140 '6', R-15a)", () => {
     expect({
       path: sorted(mod.AE_SELECT_FIELDS?.path ?? []),
       line: sorted(mod.AE_SELECT_FIELDS?.line ?? []),
-    }).toEqual({ path: ['bbox', 'colour', 'paint'], line: ['origin', 'text'] });
+      form: sorted(mod.AE_SELECT_FIELDS?.form ?? []),
+    }).toEqual({
+      path: ['bbox', 'colour', 'paint'],
+      line: ['origin', 'text'],
+      form: ['bbox', 'name'],
+    });
   });
 });
 
@@ -1778,6 +1843,183 @@ describe("validateFigureConfig — sourceAlignedBoxes (§C140 '6', R-5c2)", () =
     const c = sbCfg();
     c.sourceAlignedBoxes.CNX_Other = 'short';
     expect(validateFigureConfig(c, baseCorpus()).join('\n')).toMatch(/needs a reason of over 40/);
+  });
+});
+
+// figure register ㉓ — labelPlacements: {basename: {blockKey: {align, reason, ...}}}. Keyed like maskSupersample (type,
+// fold, exactly one book), its corpus rules, anchorExclusions' sidecar rule, and the entry's shape. The
+// counts against the value, the source size and the page edge are compose time's.
+const LP_KEY = 'Gold foil';
+const lpCfg = () => ({
+  ...baseCfg(),
+  labelPlacements: { CNX_Other: { [LP_KEY]: { align: 'left', reason: R } } },
+});
+const lpCorpus = () => ({
+  ...baseCorpus(),
+  placeState: {
+    CNX_Other: {
+      rows: 1,
+      translatedCopies: [`CNX_Other${S}.svg`],
+      svgRows: 1,
+      sidecarKeys: [LP_KEY, 'Magnet'],
+    },
+  },
+});
+const lpOf = (c) => c.labelPlacements.CNX_Other[LP_KEY];
+const LP_AT =
+  /labelPlacements\.CNX_Other\[Gold foil\]\.at must be a non-empty list of \[along, normal\]/;
+const LP_WORDS =
+  /labelPlacements\.CNX_Other\[Gold foil\]\.words must be a non-empty list of counts/;
+const LP_SIZE = /labelPlacements\.CNX_Other\[Gold foil\]\.size must be a number of points above 0/;
+const LP_HALO =
+  /labelPlacements\.CNX_Other\[Gold foil\]\.halo must be a width above 0 and at most 3 pt/;
+const LP_REASON = /labelPlacements\.CNX_Other\[Gold foil\] needs a reason of over 40 characters/;
+
+describe('validateFigureConfig — labelPlacements (figure register ㉓)', () => {
+  it('a valid entry passes — the baseline every failing case below differs from by one change', () => {
+    expect(validateFigureConfig(lpCfg(), lpCorpus())).toEqual([]);
+  });
+
+  it.each([
+    [
+      'a table that is not an object',
+      (c) => (c.labelPlacements = []),
+      /labelPlacements must be an object/,
+    ],
+    ['a null table', (c) => (c.labelPlacements = null), /labelPlacements must be an object/],
+    [
+      'an empty entry',
+      (c) => (c.labelPlacements.CNX_Other = {}),
+      /labelPlacements\.CNX_Other must be a non-empty object of \{blockKey: entry\}/,
+    ],
+    [
+      'an empty block key',
+      (c) => (c.labelPlacements.CNX_Other = { '': lpOf(c) }),
+      /labelPlacements\.CNX_Other: a block key must be a non-empty string/,
+    ],
+    [
+      'a label entry that is a string',
+      (c) => (c.labelPlacements.CNX_Other[LP_KEY] = R),
+      /labelPlacements\.CNX_Other\[Gold foil\] must be an object \{align, reason/,
+    ],
+    [
+      'an unknown field',
+      (c) => (lpOf(c).dx = 1),
+      /labelPlacements\.CNX_Other\[Gold foil\] has unknown field\(s\): dx/,
+    ],
+    [
+      'no align',
+      (c) => delete lpOf(c).align,
+      /labelPlacements\.CNX_Other\[Gold foil\]\.align must be one of left, center, right/,
+    ],
+    ['an empty at', (c) => (lpOf(c).at = []), LP_AT],
+    ['an at that is one bare pair', (c) => (lpOf(c).at = [1, 2]), LP_AT],
+    ['an at pair of three numbers', (c) => (lpOf(c).at = [[1, 2, 3]]), LP_AT],
+    ['a words count of 0', (c) => (lpOf(c).words = [2, 0]), LP_WORDS],
+    ['a words count of 1.5', (c) => (lpOf(c).words = [1.5]), LP_WORDS],
+    ['a size of 0', (c) => (lpOf(c).size = 0), LP_SIZE],
+    [
+      'a weight other than bold',
+      (c) => (lpOf(c).weight = 'regular'),
+      /labelPlacements\.CNX_Other\[Gold foil\]\.weight can only be "bold"/,
+    ],
+    ['a halo of 0', (c) => (lpOf(c).halo = 0), LP_HALO],
+    ['a halo over the limit', (c) => (lpOf(c).halo = 3.01), LP_HALO],
+    ['no reason', (c) => delete lpOf(c).reason, LP_REASON],
+    ['a reason of 40 characters', (c) => (lpOf(c).reason = 'x'.repeat(40)), LP_REASON],
+    [
+      'a basename that is in no book',
+      (c) => (c.labelPlacements = { CNX_Nowhere: c.labelPlacements.CNX_Other }),
+      /labelPlacements\.CNX_Nowhere names an image in 0 books/,
+    ],
+    [
+      'two basenames that fold to the same key',
+      (c) => (c.labelPlacements.cnx_other = c.labelPlacements.CNX_Other),
+      /labelPlacements: CNX_Other and cnx_other fold to the same key/,
+    ],
+    [
+      'a retired figure',
+      (c) => (c.labelPlacements = { CNX_Ret: c.labelPlacements.CNX_Other }),
+      /labelPlacements\.CNX_Ret is also in retiredFigures/,
+    ],
+    [
+      'a kept figure',
+      (c) => (c.labelPlacements = { CNX_Kept: c.labelPlacements.CNX_Other }),
+      /labelPlacements\.CNX_Kept is also in keptCopies/,
+    ],
+    [
+      'a superseded figure',
+      (c) => (c.labelPlacements = { CNX_Sup: c.labelPlacements.CNX_Other }),
+      /labelPlacements\.CNX_Sup is also in supersededArtwork/,
+    ],
+  ])('refuses %s', (_label, mutate, pattern) => {
+    const c = lpCfg();
+    mutate(c);
+    expect(validateFigureConfig(c, lpCorpus()).join('\n')).toMatch(pattern);
+  });
+
+  it.each([
+    [
+      'a figure with no image-mapping row naming an .svg',
+      (s) => (s.svgRows = 0),
+      /labelPlacements\.CNX_Other has no image-mapping row naming an \.svg/,
+    ],
+    [
+      'a figure with no translated copy',
+      (s) => (s.translatedCopies = []),
+      /labelPlacements\.CNX_Other has no translated copy at the top of its book's media\//,
+    ],
+    [
+      'a figure with no sidecar',
+      (s) => (s.sidecarKeys = null),
+      /labelPlacements\.CNX_Other has no committed sidecar figure-text\/CNX_Other\.is\.json/,
+    ],
+    [
+      'a key the sidecar does not carry',
+      (s) => (s.sidecarKeys = ['Magnet']),
+      /labelPlacements\.CNX_Other\[Gold foil\] is not a block key of figure-text\/CNX_Other\.is\.json/,
+    ],
+  ])('refuses %s', (_label, mutate, pattern) => {
+    const k = lpCorpus();
+    mutate(k.placeState.CNX_Other);
+    expect(validateFigureConfig(lpCfg(), k).join('\n')).toMatch(pattern);
+  });
+
+  it.each([
+    ['an absent table', (c) => delete c.labelPlacements],
+    ['an empty table', (c) => (c.labelPlacements = {})],
+    [
+      'every optional field at once',
+      (c) =>
+        Object.assign(lpOf(c), {
+          align: 'center',
+          at: [[-1.5, 2]],
+          words: [2],
+          size: 7.2,
+          weight: 'bold',
+          halo: 3,
+        }),
+    ],
+  ])('CONTROL: %s passes', (_label, mutate) => {
+    const c = lpCfg();
+    mutate(c);
+    expect(validateFigureConfig(c, lpCorpus())).toEqual([]);
+  });
+
+  it('CONTROL: a corpus with no placeState passes a valid entry and still refuses a bad align', () => {
+    expect(validateFigureConfig(lpCfg(), baseCorpus())).toEqual([]);
+    const c = lpCfg();
+    lpOf(c).align = 'justify';
+    expect(validateFigureConfig(c, baseCorpus()).join('\n')).toMatch(/align must be one of/);
+  });
+
+  // 🔴 THE SAME LITERALS AS experiments/figure-text-translation/test_labelplacements.py. Change both or neither.
+  it('LP-1: LP_FIELDS, LP_ALIGNS and LP_MAX_HALO are the literals labelplacements.py is pinned to', () => {
+    expect({ fields: LP_FIELDS, aligns: LP_ALIGNS, halo: LP_MAX_HALO }).toEqual({
+      fields: ['align', 'at', 'halo', 'reason', 'size', 'weight', 'words'],
+      aligns: ['left', 'center', 'right'],
+      halo: 3,
+    });
   });
 });
 
@@ -2442,6 +2684,31 @@ describe('buildValidatorCorpus on a throwaway books/ tree (§C140 ㊵, spec D11)
       'maskSupersample.CNX_Bare has no image-mapping',
       'maskSupersample.CNX_Bare has no translated',
       'maskSupersample.CNX_Png has no image-mapping',
+    ]);
+  });
+
+  // figure register ㉓ — placeState is maskState's measurement plus the sidecar's block keys, read for this table's keys.
+  it('placeState: reports rows, copies and sidecar keys, and the validator names each gap', () => {
+    const root = heldTree();
+    writeSidecarRaw(root, 'CNX_Svg', JSON.stringify({ blocks: { 'Gold foil': 'Gullþynna' } }));
+    const v = { 'Gold foil': { align: 'left', reason: R } };
+    const cfgP = { labelPlacements: { CNX_Svg: v, CNX_Bare: v, CNX_Absent: v } };
+    const k = buildValidatorCorpus(root, cfgP);
+    expect(k.placeState).toEqual({
+      CNX_Svg: {
+        rows: 1,
+        translatedCopies: [`CNX_Svg${S}.svg`],
+        svgRows: 1,
+        sidecarKeys: ['Gold foil'],
+      },
+      CNX_Bare: { rows: 0, translatedCopies: [], svgRows: 0, sidecarKeys: null },
+    });
+    const named = validateFigureConfig(cfgP, k).map((p) => p.split(' ').slice(0, 4).join(' '));
+    expect(named.sort()).toEqual([
+      'labelPlacements.CNX_Absent names an image',
+      'labelPlacements.CNX_Bare has no committed',
+      'labelPlacements.CNX_Bare has no image-mapping',
+      'labelPlacements.CNX_Bare has no translated',
     ]);
   });
 });

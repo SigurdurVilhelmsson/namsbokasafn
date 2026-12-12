@@ -124,7 +124,8 @@ export function tallyOutcome(tally, outcome) {
  * @param {{undecodedFigures?: number, undecodedLabels?: number, unformattedFigures?: number,
  *   overflowFigures?: number, localizedFigures?: number, containerErrorFigures?: number,
  *   heldFigures?: number, relaidFigures?: number, belowSourceFigures?: number,
- *   anchorExcludedFigures?: number, sourceAlignedFigures?: number, artworkEditFigures?: number,
+ *   anchorExcludedFigures?: number, sourceAlignedFigures?: number, placedFigures?: number,
+ *   artworkEditFigures?: number,
  *   ringGateFailedFigures?: number}} [extra]
  *   counted over the records, not derivable from the tally. `unformattedFigures` through
  *   `containerErrorFigures` are `translated` figures whose compose.json carried a non-empty list
@@ -133,7 +134,7 @@ export function tallyOutcome(tally, outcome) {
  *   `heldBlockValues`, [USER]'s values (§C140 ㊾ D5(a)); `relaidFigures`, `belowSourceFigures` and
  *   `anchorExcludedFigures` are `translated` figures whose compose.json carried a non-empty
  *   `relaid` / `belowSource` / `anchorExcluded` list (§C140 '6', G8), and `sourceAlignedFigures` likewise
- *   for `sourceAligned` (R-5c2); `artworkEditFigures` are
+ *   for `sourceAligned` (R-5c2) and `placedFigures` for `placed` (㉓); `artworkEditFigures` are
  *   figures counted as `heldFigures` are whose prepare.json carried `artworkEdits` (R-15a);
  *   `ringGateFailedFigures` are figures
  *   whose ring gate could not run (㊼).
@@ -260,6 +261,11 @@ export function verdict(tally, enumeratedCount, extra = {}) {
       extra.sourceAlignedFigures,
       (n) =>
         `${n} figure(s) had labels laid out in a box with the source's alignment (sourceAlignedBoxes) — the report names each`,
+    ],
+    [
+      extra.placedFigures,
+      (n) =>
+        `${n} figure(s) had labels drawn where labelPlacements says ([USER]'s ruling) — the report names each`,
     ],
     [
       extra.artworkEditFigures,

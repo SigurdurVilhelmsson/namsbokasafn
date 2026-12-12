@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_12_07_CatReCoDig",
- "renderHash": "0ba1a0233890cf4d",
- "composedHash": "0ba1a0233890cf4d",
+ "renderHash": "f253cd2afb81a7b6",
+ "composedHash": "f253cd2afb81a7b6",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Energy": "Orka",
-  "Extent of reaction": "Hvarfstig",
+  "Extent of reaction": "Framvinda efnahvarfs",
   "Reactants": "Hvarfefni",
   "Products": "Myndefni"
  },

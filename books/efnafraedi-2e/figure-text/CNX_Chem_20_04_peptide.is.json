@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_20_04_peptide",
- "renderHash": "48f7308541b77083",
- "composedHash": "48f7308541b77083",
+ "renderHash": "a39a80cf38dc79a1",
+ "composedHash": "a39a80cf38dc79a1",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Condensation|reaction": "Þéttihvarf",
-  "Amino|group": "Amínóhópur",
+  "Amino|group": "Amínó‐\nhópur",
   "Carboxyl|group": "Karboxýlhópur",
   "Peptide bond": "Peptíðtengi",
   "Polypeptide chain": "Fjölpeptíðkeðja",

@@ -1,12 +1,12 @@
 {
  "version": 1,
  "basename": "CNX_Chem_18_08_Exercise8d_img",
- "renderHash": "0ee5e53f9ad1ead9",
- "composedHash": "0ee5e53f9ad1ead9",
+ "renderHash": "9c7e0f84218300aa",
+ "composedHash": "9c7e0f84218300aa",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Tetrahedral": "Fjórfletnings-"
+  "Tetrahedral": "Ferflötungslaga"
  },
  "mtJoined": {
   "status": "single-label",

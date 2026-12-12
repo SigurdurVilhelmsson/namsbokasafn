@@ -1,10 +1,10 @@
 {
  "version": 1,
  "basename": "CNX_Chem_11_03_solubility",
- "renderHash": "0185bf8257b07279",
- "composedHash": "0185bf8257b07279",
+ "renderHash": "083dc0728731d143",
+ "composedHash": "083dc0728731d143",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Sugar|(C12H22O11)": "Sykur (C12H22O11)",
   "KNO3": "KNO3",
@@ -14,7 +14,7 @@
   "KCl": "KCl",
   "NaCl": "NaCl",
   "Temperature (°C)": "Hitastig (°C)",
-  "Solubility (g solute per 100 g H2O)": "Leysni (g af uppleystu efni í 100 g af H2O)"
+  "Solubility (g solute per 100 g H2O)": "Leysni (g af leystu efni í 100 g af H2O)"
  },
  "mtAlternatives": {
   "Temperature (°C)": {

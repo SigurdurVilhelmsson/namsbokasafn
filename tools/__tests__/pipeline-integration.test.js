@@ -861,6 +861,68 @@ describe('annotateInlineTerms', () => {
     expect(annotatedCount).toBe(1);
   });
 
+  // Sections 14.1 and 19.2 ([USER] 2026-12-12, "An English term printed twice"): the Fable text carries
+  // its own "(e. …)" straight after the marker, so ours printed the English twice. The text's own gloss
+  // stays and ours is left out.
+  it('should leave out its gloss when the text right after the term already gives it', () => {
+    const en = new Map([['seg1', 'Water is [[term:amphiprotic|t1]].']]);
+    const is = new Map([['seg1', 'Vatn er [[term:tvíhegða|t1]] (e. amphiprotic).']]);
+
+    const { segments, annotatedCount } = annotateInlineTerms(is, en);
+    expect(segments.get('seg1')).toBe('Vatn er [[term:tvíhegða|t1]] (e. amphiprotic).');
+    expect(annotatedCount).toBe(0);
+  });
+
+  it('should leave out its gloss when the text’s own gloss goes on after the term', () => {
+    const en = new Map([['seg1', 'It forms a __chelate__.']]);
+    const is = new Map([['seg1', 'Úr verður __klóefni__ (e. Chelate, borið fram „KEY-late“).']]);
+
+    const { segments } = annotateInlineTerms(is, en);
+    expect(segments.get('seg1')).toBe('Úr verður __klóefni__ (e. Chelate, borið fram „KEY-late“).');
+  });
+
+  it('should keep pairing the later terms after leaving one gloss out', () => {
+    const en = new Map([['seg1', 'Both __amphiprotic__ and __amphoteric__.']]);
+    const is = new Map([['seg1', '__Tvíhegða__ (e. amphiprotic) og __tvíhegða__.']]);
+
+    const { segments, annotatedCount } = annotateInlineTerms(is, en);
+    expect(segments.get('seg1')).toBe(
+      '__Tvíhegða__ (e. amphiprotic) og __tvíhegða (e. amphoteric)__.'
+    );
+    expect(annotatedCount).toBe(1);
+  });
+
+  // Both shapes are chemistry's own: "atomic mass unit (amu)" and "ion-product constant for water, K_w".
+  it.each([
+    ['atomic mass unit (amu)', ''],
+    ['ion-product constant for water, Kw', ', við 25 °C'],
+  ])(
+    'should recognise the text’s own gloss of a term that holds punctuation: %s',
+    (term, after) => {
+      const en = new Map([['seg1', `The [[term:${term}|t1]] is used.`]]);
+      const text = `Notað er [[term:heitið|t1]] (e. ${term}${after}).`;
+
+      const { segments } = annotateInlineTerms(new Map([['seg1', text]]), en);
+      expect(segments.get('seg1')).toBe(text);
+    }
+  );
+
+  it('should still gloss a term when the gloss after it gives another English term', () => {
+    const en = new Map([['seg1', 'An __acid__ in rain.']]);
+    const is = new Map([['seg1', '__Sýra__ (e. acid rain) í regni.']]);
+
+    const { segments } = annotateInlineTerms(is, en);
+    expect(segments.get('seg1')).toBe('__Sýra (e. acid)__ (e. acid rain) í regni.');
+  });
+
+  it('should still gloss a term when the same gloss comes later in the sentence', () => {
+    const en = new Map([['seg1', 'An __acid__ in rain.']]);
+    const is = new Map([['seg1', '__Sýra__ í regni (e. acid).']]);
+
+    const { segments } = annotateInlineTerms(is, en);
+    expect(segments.get('seg1')).toBe('__Sýra (e. acid)__ í regni (e. acid).');
+  });
+
   it('should skip segments with no EN terms (only bold)', () => {
     const en = new Map([['seg1', 'This is **important** text.']]);
     const is = new Map([['seg1', 'Þetta er __mikilvægur__ texti.']]);

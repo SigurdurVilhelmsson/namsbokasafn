@@ -1,0 +1,337 @@
+case	figure	English label (| = new source line)	before	after
+dependence	00_BB_Dependence_img	Dependence of y on x	Fylgni y við x	Hvernig y er háð x
+appendixe	00_EE_Density_img	Temperature (°C)	Hiti (°C)	Hitastig (°C)
+appendixe	00_EE_Vapor_img	Temperature (°C)	Hiti (°C)	Hitastig (°C)
+appendixe	00_EE_Vapor_img	Vapor pressure (torr)	Gufuþrýstingur (torr)	Gufunarþrýstingur (torr)
+appendixe	00_EE_Vapor_img	Vapor Pressure as a Function of Temperature	Gufuþrýstingur sem fall af hita	Gufunarþrýstingur sem fall af hitastigi
+appendixe	00_EE_WaterpKw_img	Temperature (°C)	Hiti (°C)	Hitastig (°C)
+appendixe	00_EE_WaterpKw_img	Water pKw as a Function of Temperature	pKw vatns sem fall af hita	pKw vatns sem fall af hitastigi
+chemweb	01_01_ChemWeb	Materials Science	Efnisvísindi	Efnisfræði
+chemweb	01_01_ChemWeb	Nanoscience|Nanotechnology	Nanovísindi og nanótækni	Nanóvísindi og nanótækni
+fuelcell1	01_01_FuelCell	Cathode	Bakskaut	Katóða
+fuelcell1	01_01_FuelCell	Proton|exchange|membrane	Rófskiptihimna	Róteinda‐\nskiptihimna
+fuelcell1	01_01_FuelCell	Anode	Forskaut	Anóða
+layout: scimethod	01_01_SciMethod	Further testing|does not support|hypothesis	Frekari prófanir styðja ekki tilgátu	Frekari prófanir\nstyðja ekki\ntilgátu
+states	01_02_StatesMatt	Takes shape of container|Forms horizontal surface|Has fixed volume	Tekur sér lögun íláts Myndar lárétt yfirborð Hefur fast rúmmál	Tekur á sig lögun íláts Myndar lárétt yfirborð Hefur fast rúmmál
+tables	01_03_PeriodicPU	Metalloid	Málmungur	Hálfmálmur
+tables	01_03_PeriodicPU	lithium	litíum	liþíum
+tables	01_03_PeriodicPU	yttrium	ýttríum	yttríum
+tables	01_03_PeriodicPU	zirconium	sirkon	sirkoníum
+tables	01_03_PeriodicPU	tungsten	volfram	wolfram
+tables	01_03_PeriodicPU	seaborgium	sæborgíum	seaborgíum
+tables	01_03_PeriodicPU	bohrium	bóríum	bohríum
+tables	01_03_PeriodicPU	ruthenium	rúþen	rúþeníum
+tables	01_03_PeriodicPU	germanium	german	germaníum
+tables	01_03_PeriodicPU	antimony	antimon	antímon
+tables	01_03_PeriodicPU	polonium	pólon	póloníum
+tables	01_03_PeriodicPU	astatine	astat	astatín
+tables	01_03_PeriodicPU	lanthanum	lantan	lanþan
+tables	01_03_PeriodicPU	actinium	aktín	aktíníum
+tables	01_03_PeriodicPU	praseodymium	praseódým	praseódýmíum
+tables	01_03_PeriodicPU	protactinium	prótaktín	prótaktíníum
+tables	01_03_PeriodicPU	neodymium	neódým	neódýmíum
+tables	01_03_PeriodicPU	promethium	prómetíum	prómeþíum
+tables	01_03_PeriodicPU	plutonium	plúton	plútóníum
+tables	01_03_PeriodicPU	europium	evropíum	evrópíum
+tables	01_03_PeriodicPU	gadolinium	gadólín	gadólíníum
+tables	01_03_PeriodicPU	curium	kúrín	curíum
+tables	01_03_PeriodicPU	thulium	þúlíum	túlíum
+tables	01_03_PeriodicPU	ytterbium	ýtterbíum	ytterbíum
+layout: cylrebar	01_04_CylRebar	Rebar mass|= 69.658 g	Massi steypustyrktarjárns = 69,658 g	Massi steypustyrktarjárns\n= 69,658 g
+layout: cylrebar	01_04_CylRebar	“Final” volume|= 22.4 mL	„Loka“ rúmmál = 22,4 ml	„Loka“ rúmmál\n= 22,4 ml
+layout: cylrebar	01_04_CylRebar	“Initial” volume|= 13.5 mL	„Upphafs“ rúmmál = 13,5 ml	„Upphafs“ rúmmál\n= 13,5 ml
+volume	01_04_Volume	1.8 cm|Dime	1,8 cm tíkall	1,8 cm\ntíu senta peningur
+archer	01_05_Archer2_img	Archer W	Bogamaður W	Bogmaður W
+archer	01_05_Archer2_img	Archer X	Bogamaður X	Bogmaður X
+archer	01_05_Archer2_img	Archer Y	Bogamaður Y	Bogmaður Y
+archer	01_05_Archer2_img	Archer Z	Bogamaður Z	Bogmaður Z
+sigdigits	01_05_SigDigits1_img	First nonzero figure on the left	Fyrsta markverða talan frá vinstri	Fyrsti tölustafur frá vinstri sem er ekki núll
+sigdigits	01_05_SigDigits4_img	Ten thousandths place|Thousandths place: least precise	Tíþúsundshlutastaða Þúsundshlutastaða: minnst nákvæmt	Tíuþúsundustu hlutar\nÞúsundustu hlutar: minnst nákvæmt
+sigdigits	01_05_SigDigits4_img	Round to thousandths	Námunda að þúsundustu	Námunda að þúsundustu hlutum
+sigdigits	01_05_SigDigits4_img	Round to ones	Námunda að einum	Námunda að einingum
+sigdigits	01_05_SigDigits5_img	Captive	Fangi	Innilokað
+sigdigits	01_05_SigDigits5_img	Trailing	Eftirbátur	Aftast
+sigdigits	01_05_SigDigits5_img	Leading	Leiðtogi	Fremst
+tempscales	01_06_TempScales	Celsius	Selsíus	Celsíus
+tempscales	01_06_TempScales	100 Celsius|degrees	100 selsíusgráður	100 Celsíusgráður
+dalton	02_01_Dalton10_img	Products of the change	Afurðir breytingarinnar	Myndefni breytingarinnar
+dalton	02_01_Dalton6_img	Products of the change	Afurðir breytingarinnar	Myndefni breytingarinnar
+dalton	02_01_Dalton8_img	Products of the change	Afurðir breytingarinnar	Myndefni breytingarinnar
+multprop	02_01_MultProp	Copper atom	Koparfrumeind	Koparatóm
+goldfoil	02_02_GoldFoil3	A very small number|of α particles are|significantly deflected	Afar fáar α-agnir beygja verulega frá	Örfáar α-eindir\nsveigja verulega\naf leið
+goldfoil	02_02_GoldFoil3	A few α|particles are|slightly deflected	Nokkrar α-agnir beygja lítillega frá	Nokkrar α-eindir sveigja lítillega af leið
+goldfoil	02_02_GoldFoil3	Most α|particles|are not|deflected	Flestar α-agnir beygja ekki frá	Flestar α-eindir sveigja ekki af leið
+rutherford	02_02_Rutherford	Beam of	Geisli af	Geisli:
+rutherford	02_02_Rutherford	α particles	α-ögnum	α-eindir
+rutherford	02_02_Rutherford	Radium source of α particles	Radíumuppspretta α-agna	Radíumuppspretta α-einda
+rutherford	02_02_Rutherford	Luminescent screen|to detect scattered	Ljómandi skjár til að greina dreifðar agnir	Ljómandi skjár til að greina dreifðar
+rutherford	02_02_Rutherford	A very small number|of α particles|are significantly|deflected	Mjög fáar α-agnir sveigja verulega frá	Örfáar α-eindir sveigja verulega af leið
+rutherford	02_02_Rutherford	A few α|particles are|slightly deflected	Nokkrar α-agnir sveigja örlítið frá	Nokkrar α-eindir sveigja örlítið af leið
+rutherford	02_02_Rutherford	Most α particles|pass straight|through foil	Flestar α-agnir fara beint í gegnum þynnuna	Flestar α-eindir fara beint í gegnum þynnuna
+tables	02_05_PerTable1	Metalloid	Málmungur	Hálfmálmur
+tables	02_05_PerTable1	lithium	litíum	liþíum
+tables	02_05_PerTable1	yttrium	ýttríum	yttríum
+tables	02_05_PerTable1	zirconium	sirkon	sirkoníum
+tables	02_05_PerTable1	tungsten	volfram	wolfram
+tables	02_05_PerTable1	seaborgium	sæborgíum	seaborgíum
+tables	02_05_PerTable1	bohrium	bóríum	bohríum
+tables	02_05_PerTable1	ruthenium	rúþen	rúþeníum
+tables	02_05_PerTable1	antimony	antimon	antímon
+tables	02_05_PerTable1	tennessine	tenessín	tennessín
+tables	02_05_PerTable1	polonium	pólon	póloníum
+tables	02_05_PerTable1	astatine	astat	astatín
+tables	02_05_PerTable1	lanthanum	lantan	lanþan
+tables	02_05_PerTable1	actinium	aktiníum	aktíníum
+tables	02_05_PerTable1	praseodymium	praseódým	praseódýmíum
+tables	02_05_PerTable1	protactinium	prótaktiníum	prótaktíníum
+tables	02_05_PerTable1	neodymium	neódým	neódýmíum
+tables	02_05_PerTable1	promethium	prómetíum	prómeþíum
+tables	02_05_PerTable1	plutonium	plúton	plútóníum
+tables	02_05_PerTable1	europium	evropíum	evrópíum
+tables	02_05_PerTable1	americium	amerikíum	ameríkíum
+tables	02_05_PerTable1	curium	kúríum	curíum
+tables	02_05_PerTable1	thulium	þúlíum	túlíum
+tables	02_05_PerTable1	ytterbium	ýtterbíum	ytterbíum
+neuron	03_01_exocytosis-88f6	Neuron	Taugungur	Taugafruma
+divide	03_01_glycinemass_img	Subtotal|(g/mol compound)	Samtals (g/mól efnasamband)	Samtals (g/mól efnasambands)
+divide	03_02_sacch_img-3278	Divide by molar|mass (g/mol)	Deilið með mólmassa (g/mól)	Deila með mólmassa (g/mól)
+divide	03_03_empform	Divide by|molar mass	Deilið með mólmassa	Deila með mólmassa
+divide	03_03_empform	Divide by|lowest number|of moles	Deilið með lægsta mólfjölda	Deila með lægsta mólfjölda
+stoich	04_03_flowchart	Density	Þéttleiki	Eðlismassi
+stoich	04_03_flowchart	Stoichiometric|factor	Efnajöfnustuðull	Hlutfallaþáttur
+stoich	04_03_map2_img	Stoichiometric|factor	Efnajöfnustuðull	Hlutfallaþáttur
+stoich	04_03_map3_img	Stoichiometric|factor	Efnajöfnustuðull	Hlutfallaþáttur
+stoich	04_03_moleratio1_img	Stoichiometric |factor	Efnajöfnustuðull	Hlutfallaþáttur
+stoich	04_03_moleratio2_img	Stoichiometric |factor	Efnajöfnustuðull	Hlutfalla‐\nþáttur
+sandwich	04_04_sandwich	Provided with:	Fylgir með:	Við fáum:
+stoich	04_05_combmap_img	Stoichiometric|factor	Hlutfalls‐\nstuðull	Hlutfalla‐\nþáttur
+sample	04_05_combustion	Sample	Sýnishorn	Sýni
+stoich	04_05_map7_img	Stoichiometric|factor	Efnajöfnustuðull	Hlutfallaþáttur
+stoich	04_05_map8_img	Stoichiometric|factor	Efnajöfnustuðull	Hlutfallaþáttur
+icepack	05_01_OxyacTorch	INSTANT	STRAX	INSTANT
+icepack	05_01_OxyacTorch	SINGLE USE ONLY	AÐEINS TIL EINNOTA	SINGLE USE ONLY
+density	05_02_Calorim	Reaction|mixture	Efnahvarfsblanda	Hvarfblanda
+hessco2	05_03_HessCO2	Enthalpy change|of exothermic reaction|in 1 or 2 steps	Varmabreyting útvermins efnahvarfs í 1 eða 2 skrefum	Vermibreyting útvermins efnahvarfs í 1 eða 2 skrefum
+hessco2	05_03_HessCO2	Enthalpy of|reactants	Varmi hvarfefna	Vermi hvarfefna
+hessco2	05_03_HessCO2	Enthalpy of|products	Varmi myndefna	Vermi myndefna
+summit	05_03_Summit	Base	Grunnbúðir	Rætur
+passed	06_01_Frequency	Higher amplitude	Hærri sveifluvídd	Hærra útslag
+passed	06_01_Frequency	Lower amplitude	Lægri sveifluvídd	Lægra útslag
+electrnin	06_03_Electrnin	Electron	Rafeind	Rafeinda‐
+electrnin	06_03_Electrnin	source	uppruni	gjafi
+layout: spin	06_03_spin	Spin +   ,|spin-up	Spuni + , spuni upp	Spuni +   ,\nspuni upp
+layout: spin	06_03_spin	Spin –   ,|spin-down	Spuni – , spuni niður	Spuni –   ,\nspuni niður
+econtable	06_04_Econtable	Subshell	Undirsvið	Undirhvolf
+valence	06_04_Valence	Abbreviation [Ne]3s1	Skammstöfun [Ne]3s1	Stytting [Ne]3s1
+nh3	07_06_NH3	Lone pair	Eindapar	Óbundið rafeindapar
+osc	07_06_OSC_img	Bond moments	Tengiskautun	Tengisvægi
+osc	07_06_OSC_img	Overall dipole moment	Heildarskautun	Heildartvískautsvægi
+morse	08_01_Morse-3a8e	(H—H bond length)	(H–H tengslengd)	(H–H tengilengd)
+morse	08_01_Morse-3a8e	Sufficiently far apart|to have no interaction	Nógu langt í sundur til að hafa engin víxlhrif	Nógu langt í sundur til að engin víxlverkun sé
+hybrid	08_02_BH3Diag	Orbitals in an isolated B atom	Sviðrúm í einangruðu B-atómi	Svigrúm í einangruðu B-atómi
+hybrid	08_02_BH3Diag	Orbitals in the sp2 hybridized B atom in BH3	Sviðrúm í sp2-blendnuðu B-atómi í BH3	Svigrúm í sp2-blönduðu B-atómi í BH3
+hybrid	08_02_BH3Diag	Hybridization	Blending	Svigrúmablöndun
+hybrid	08_02_BH3Diag	Unhybridized	Óblendnað	Óblandað
+hybrid	08_02_CO2Diag	Hybridization	Blending	Svigrúmablöndun
+hybrid	08_02_sp3Diag	Hybridization	Blending	Svigrúmablöndun
+hybrid	08_02_spDiag	Orbitals in the sp hybridized Be in BeCl2	Svigrúm í sp-blendnu Be í BeCl2	Svigrúm í sp-blönduðu Be í BeCl2
+hybrid	08_02_spDiag	Hybridization	Blending	Svigrúmablöndun
+hybrid	08_02_spDiag	Unhybridized	Óblendin	Óblandað
+hybrid	08_03_sp3config	Orbitals in the sp2 hybridized C atom in C2H4	Svigrúm í sp2-blendnuðu C-atómi í C2H4	Svigrúm í sp2-blönduðu C-atómi í C2H4
+hybrid	08_03_sp3config	Hybridization	Blending	Svigrúmablöndun
+hybrid	08_03_sp3config	Unhybridized	Óblendnað	Óblandað
+hybrid	08_03_spC	Unhybridized|p orbital	Óblendingað p-svigrúm	Óblandað p-svigrúm
+hybrid	08_03_spC	Second|unhybridized|p orbital	Annað óblendingað p-svigrúm	Annað óblandað p-svigrúm
+band	08_04_Band	Valence	Gilgildisborði	Gildisborði
+sample	08_04_Gouy	Sample	Sýnishorn	Sýni
+layout: smallasked	08_04_ssigma	Antibonding|orbital, σs	Andtengisvigrúm, σs	Andtengi‐\nsvigrúm, σs
+passed	09_02_Charles2	Temperature (K)	Hiti (K)	Hitastig (K)
+passed	09_02_Charles2	Temperature (oC)	Hiti (°C)	Hitastig (°C)
+watervapor2	09_03_WaterVapor2	Temperature (°C)	Hiti (°C)	Hitastig (°C)
+watervapor2	09_03_WaterVapor2	Vapor pressure	Gufuþrýstingur	Gufunarþrýstingur (torr)
+watervapor2	09_03_WaterVapor2	Vapor pressure at (100 °C)	Gufuþrýstingur við (100 °C)	Gufunarþrýstingur við (100 °C)
+passed	09_04_GasDiff	Porous barrier	Gleyp himna	Gropin himna
+realgas	09_06_RealGas2	Ideal	Tilvalið	Kjörgas
+realgas	09_06_RealGas2	Real	Raunverulegt	Raungas
+geckos	10_01_Geckos	Spatulae	Spatúlur	Spaðar (spatulae)
+geckos	10_01_Geckos	Setae	Burst	Hár (setae)
+kmtphases	10_01_KMTPhases1	Increasing IMF	Aukning AGS	Vaxandi millisameindakraftar
+layout: caprise	10_02_CapRise	Capillary|attraction	Háræðaaðdráttur	Háræða‐\naðdráttur
+layout: caprise	10_02_CapRise	Capillary|repulsion	Háræðafráhrinding	Háræða‐\nfráhrinding
+heatcurve	10_03_HeatCurve	Amount of heat added	Magn viðbætts hita	Viðbætt varmamagn
+atm	10_04_Ex06answer_img	65 atm	65 loftþrýstingseiningar	65 atm
+supcrit	10_04_SupCritCof	Supercritical CO2	Yfirgagnrýnt CO2	Yfirmarks-CO2
+supcrit	10_04_SupCritCof	Supercritical CO2 + caffeine	Yfirgagnrýnt CO2 + koffín	Yfirmarks-CO2 + koffín
+supcrit	10_04_SupCritCof	Absorption|vessel	Ídælingarílát	Gleypniílát
+layout: smallasked	10_05_Carbon	1.4 × 10–10 m|Distance between|center of atoms	1,4 × 10–10 m Fjarlægð milli miðju atóma	1,4 × 10–10 m\nFjarlægð milli\nmiðju atóma
+crystdfcts	10_05_CrystDfcts	Vacancy	Lausastaða	Eyða
+layout: crystdfcts	10_05_CrystDfcts	Interstitial|impurity	Millirýmisóhreinindi	Millirýmis‐\nóhreinindi
+graphene	10_05_Graphene	Graphene sheet	Grafenþynna	Grafenlag
+graphene	10_05_Graphene	Stacked sheets	Staflaðar þynnur	Stöfluð lög
+typessol	10_05_TypesSol	Amorphous	Formlaust	Myndlaust
+lattices	10_06_BdyCntrdCb	Body-centered cubic structure	Miðjusett rúmsgrind	Miðlæg teningslaga bygging
+lattices	10_06_CbcCltPckd	Cubic closest packed structure	Kúbísk þéttpökkuð bygging	Teningslaga þéttpökkuð bygging
+lattices	10_06_ClstPckng2	Hexagonal closest|packed	Sexstrend þéttpökkuð	Sexhyrnd þéttpökkun
+lattices	10_06_ClstPckng2	Cubic closest|packed	Kúbísk þéttpökkuð	Teningslaga þéttpökkun
+lattices	10_06_CubUntCll	Cubic unit cells	Kúbískar einingarsellur	Teningslaga grindareiningar
+lattices	10_06_CubUntCll	Simple cubic	Einföld kúbísk	Einföld teningslaga
+lattices	10_06_CubUntCll	Body-centered cubic	Miðjusett kúbísk	Miðlæg teningslaga
+lattices	10_06_CubUntCll	Face-centered cubic	Flötasett kúbísk	Hliðlæg teningslaga
+lattices	10_06_SimpleCub3	Simple cubic lattice cell	Einföld rúmsentreruð einingarfruma	Einföld teningslaga grindareining
+lattices	10_06_UnitCell1	Unit cell	Einingarfruma	Grindareining
+passed	10_06_ZnSStrctr	ZnS face-centered unit cell	ZnS hliðarsetin grindareining	ZnS hliðlæg grindareining
+lattices	10_07_CaF2Strctr	CaF2 face-centered unit cell	CaF2 flatarmálmiðjuð einingarfruma	CaF2 hliðlæg grindareining
+lattices	10_07_CsClStrctr	Simple cubic structure	Einföld teningsgrind	Einföld teningslaga bygging
+passed	10_07_NaClStrctr	Face-centered simple cubic structure	Hliðarsetinn, einfaldur teningur	Hliðlæg einföld teningslaga bygging
+xrydiff	10_07_XRyDiff2	X-ray diffraction	Röntgengreining	Röntgenbeygja
+xrydiff	10_07_XRyDiff2	X-ray diffraction pattern	Röntgengreiningarmynstur	Röntgenbeygjumynstur
+solute	11_01_solusolv	Solute	Uppleysingur	Leyst efni
+solute	11_01_solusolv	Expanded solute	Þaninn uppleysingur	Þanið leyst efni
+helium	11_03_gasdissolv	helium	helín	helíum
+solute	11_03_solubility	Solubility (g solute per 100 g H2O)	Leysni (g af uppleystu efni í 100 g af H2O)	Leysni (g af leystu efni í 100 g af H2O)
+ex03steps	11_04_EX03Steps_img	Change in|boiling|point	Suðumarksbreyting	Breyting á\nsuðumarki
+osmotic	11_04_Ex08Steps_img	Osmotic|pressure	Osmótískur þrýstingur	Flæði‐\nþrýstingur
+fault 52	11_04_LabDistill	Receiving|flask	Söfnunarkolba	Söfnunar‐\nkolba
+labdistill	11_04_LabDistill	Still|receiver	Eimingarílat	Móttöku‐\nstykki
+osmotic	11_04_osmosis	Osmotic|pressure	Osmósuþrýstingur	Flæðiþrýstingur
+atm	11_04_phasediag	1 atm	1 loftþrýstingur	1 atm
+detergent	11_05_detrg	sodium lauryl sulfate (detergent)	natríumlárýlsúlfat (hreinsiefni)	natríumlárýlsúlfat (þvottaefni)
+layout: kdata	12_01_KDataH2O2	Rate of Decomposition,|(mol L	Hraði niðurbrots, (mól L	Hraði niðurbrots,\n(mól L
+virkniastand	12_06_BimoElRe	Transition state	Umbreytingarástand	Virkniástand
+catconvert	12_07_CatConvert	Three-way reduction|catalyst	Þrívegis hvati	Þrívirkur afoxunarhvati
+catconvert	12_07_CatConvert	Two-way oxidation catalyst	Tvívegis oxunarhvati	Tvívirkur oxunarhvati
+catrecodig	12_07_CatReCoDig	Extent of reaction	Hvarfstig	Framvinda efnahvarfs
+enzyme	12_07_Enzyme	Active|site|changes|to fit	Hvarfseta breytist til að passa	Hvarfstöð breytist til að passa
+enzyme	12_07_Enzyme	Active|site is|proper |shape	Hvarfseta er í réttu formi	Hvarfstöð hefur rétta lögun
+layout: energyaxis	12_07_Exercise4a_img	0|Extent of reaction	0 Framvinda efnahvarfs	0\nFramvinda efnahvarfs
+layout: energyaxis	12_07_Exercise4b_img	5|0|Extent of reaction	5 0 Framvinda efnahvarfs	5\n0\nFramvinda efnahvarfs
+layout: energyaxis	12_07_Exercise5a_img	5|0|Extent of reaction	5 0 Framvinda efnahvarfs	5\n0\nFramvinda efnahvarfs
+layout: energyaxis	12_07_Exercise5b_img	5|0|Extent of reaction	5 0 Framvinda efnahvarfs	5\n0\nFramvinda efnahvarfs
+layout: energyaxis	12_07_Rxndiagramex_img	5|0|Extent of reaction	5 0 Framvinda efnahvarfs	5\n0\nFramvinda efnahvarfs
+fishlemon	14_03_FishLemon	Putrescine	Pútresín	Pútreskín
+ohbonds	14_03_OHbonds_img	Bond b	Skuldabréf b	Tengi b
+ohbonds	14_03_OHbonds_img	Bond a	Skuldabréf a	Tengi a
+corresp	14_03_corresp	hydronium ion	oxóníumjón	hýdróníumjón
+corresp	14_03_corresp	acetic acid	edikssýra	ediksýra
+corresp	14_03_corresp	dihydrogen phosphate ion	dívetnisfosfatjón	tvívetnisfosfatjón
+strengths	14_03_strengths	Relative conjugate base strength	Hlutfallslegur styrkur samsvarandi basa	Hlutfallslegur styrkur samoka basa
+passed	14_03_strong	nitric acid	salpéturssýra	saltpéturssýra
+buffer	14_06_bufferchrt	Buffer solution|after addition|of strong base	Jafnalausn eftir viðbót á sterkum basa	Stuðpúðalausn eftir viðbót sterks basa
+buffer	14_06_bufferchrt	Buffer solution|after addition|of strong acid	Jafnalausn eftir viðbót á sterkri sýru	Stuðpúðalausn eftir viðbót sterkrar sýru
+buffer	14_06_bufferchrt	Buffer solution|equimolar in|acid and base	Jafnalausn með jafnmólstyrk sýru og basa	Stuðpúðalausn með jöfnum mólstyrk sýru og basa
+titration	14_07_titration2	Phenolphthalein|pH range	Sýrustigssvið fenólftalíns	Sýrustigssvið fenólftaleíns
+adducts	15_02_BF3-LA_img	Acid-base|adduct	Sýru-basa aðdukt	Sýru-basa afleiða
+layout: adducts	15_02_BF3-LA_img	Lewis|base	Lewis-basi	Lewis-\nbasi
+layout: adducts	15_02_BF3-LA_img	Lewis|acid	Lewis-sýra	Lewis-\nsýra
+adducts	15_02_Displace_img	New adduct	Nýtt aðdukt	Ný afleiða
+adducts	15_02_Displace_img	Acid-base|adduct	Sýru-basa aðdukt	Sýru-basa afleiða
+adducts	15_02_NH3-LBase_img	Acid-base|adduct	Sýru-basa viðbótarefni	Sýru-basa afleiða
+adducts	15_02_NonmetalOx_img	Acid-base|adduct	Sýru-basa viðbótarefni	Sýru-basa afleiða
+spontaneous	16_02_Gas	Spontaneous	Sjálfkrafa	Sjálfgengt
+spontaneous	16_02_Gas	Nonspontaneous	Ekki sjálfkrafa	Ósjálfgengt
+plugs	17_02_Galvanicel	Porous|plug	Gropin tappa	Gropinn tappi
+atm	17_03_SHE	H2(g) at 1 atm	H2(g) við 1 loftþrýsting	H2(g) við 1 atm
+atm	17_03_SHE	Pt electrode atoms	Pt-rafskautsfrumeindir	Atóm Pt-rafskauts
+drycell	17_05_DryCell	Carbon rod|(electrode)	Kolefnisstafur (rafskaut)	Kolefnisstöng (rafskaut)
+drycell	17_05_DryCell	zinc can|(electrode)	Sinkhylki (rafskaut)	Sinkdós (rafskaut)
+drycell	17_05_DryCell	Porous|separator	Glöggur skiljari	Gropin skilja
+drycell	17_05_DryCell	Paste of MnO2, NH4Cl,|ZnCl2, water (cathode)	Deig úr MnO2, NH4Cl, ZnCl2, vatni (bakskaut)	Mauk úr MnO2, NH4Cl, ZnCl2, vatni (katóða)
+fuelcell17	17_05_FuelCell	Cathode	Bakskaut	Katóða
+fuelcell17	17_05_FuelCell	Electrolyte	Rafvaki	Rafkleyfi
+fuelcell17	17_05_FuelCell	Anode	Forskaut	Anóða
+fuelcell17	17_05_FuelCell	Unused|gases|out	Ónotaðar lofttegundir út	Ónotuð gös út
+fuelcell17	17_05_FuelCell	Excess|fuel	Uframeldsneyti	Umfram‐\neldsneyti
+nicd	17_05_NiCd	“Jelly-roll”	„Hlauprúlla“	„Rúlluterta“
+nicd	17_05_NiCd	Metal top cover (+)	Efri málmlok (+)	Efra málmlok (+)
+nicd	17_05_NiCd	Metal bottom cover (−)	Neðri málmlok (−)	Neðra málmlok (−)
+rust	17_06_Protect	Object|to be|protected|(cathode)	Hlutur sem á að verja (bakskaut)	Hlutur sem á að verja (katóða)
+rust	17_06_Protect	Sacrificial|anode	Fórnarskaut	Fórnaranóða
+rust	17_06_Rust	Cathodic site	Bakskautssvæði	Katóðusvæði
+rust	17_06_Rust	Anodic site	Fórnarskautssvæði	Anóðusvæði
+plugs	17_08_Daniell	Porous|plug	Gropin tappi	Gropinn tappi
+tables	18_01_PeriodicPU3	lithium	litíum	liþíum
+tables	18_01_PeriodicPU3	yttrium	ýttríum	yttríum
+tables	18_01_PeriodicPU3	zirconium	sirkon	sirkoníum
+tables	18_01_PeriodicPU3	tungsten	volfram	wolfram
+tables	18_01_PeriodicPU3	seaborgium	sæborgíum	seaborgíum
+tables	18_01_PeriodicPU3	bohrium	bóríum	bohríum
+tables	18_01_PeriodicPU3	ruthenium	rúþen	rúþeníum
+tables	18_01_PeriodicPU3	antimony	antimon	antímon
+tables	18_01_PeriodicPU3	tennessine	tenessín	tennessín
+tables	18_01_PeriodicPU3	polonium	pólon	póloníum
+tables	18_01_PeriodicPU3	astatine	astat	astatín
+tables	18_01_PeriodicPU3	lanthanum	lantan	lanþan
+tables	18_01_PeriodicPU3	actinium	aktiníum	aktíníum
+tables	18_01_PeriodicPU3	praseodymium	praseódým	praseódýmíum
+tables	18_01_PeriodicPU3	protactinium	prótaktiníum	prótaktíníum
+tables	18_01_PeriodicPU3	neodymium	neódým	neódýmíum
+tables	18_01_PeriodicPU3	promethium	prómetíum	prómeþíum
+tables	18_01_PeriodicPU3	plutonium	plúton	plútóníum
+tables	18_01_PeriodicPU3	europium	evropíum	evrópíum
+tables	18_01_PeriodicPU3	americium	amerikíum	ameríkíum
+tables	18_01_PeriodicPU3	curium	kúríum	curíum
+tables	18_01_PeriodicPU3	thulium	þúlíum	túlíum
+tables	18_01_PeriodicPU3	ytterbium	ýtterbíum	ytterbíum
+fault 85	18_02_DownsCell	Voltage|source	Spennugjafi	Spennu‐\ngjafi
+downscell	18_02_DownsCell	Iron|screen	Járnskermur	Járnnet
+downscell	18_02_DownsCell	Cathode (–)	Katþóða (–)	Katóða (–)
+answer-shapes	18_08_Exercise8a_img	Tetrahedral	Fjórflettu-	Ferflötungslaga
+answer-shapes	18_08_Exercise8b_img	Trigonal bipyramid	Þríhyrndur tvípíramídi	Þríhyrnd tvípýramída
+answer-shapes	18_08_Exercise8c_img	Octahedral	Áttflötungs-	Áttflötungslaga
+answer-shapes	18_08_Exercise8d_img	Tetrahedral	Fjórfletnings-	Ferflötungslaga
+answer-shapes	18_11_Exercise4a_img	Square pyramidal	Ferkantaður pýramídi	Ferningspýramída
+answer-shapes	18_11_Exercise4c_img	Trigonal bipyramidal	Þríhyrndur tvípíramídi	Þríhyrnd tvípýramída
+answer-shapes	18_11_Exercise4d_img	Seesaw	Róla	Vegasalt
+tables	19_01_PeriodicEConfig	Metalloid	Málmungur	Hálfmálmur
+tables	19_01_PeriodicEConfig	lithium	litíum	liþíum
+tables	19_01_PeriodicEConfig	yttrium	ýttríum	yttríum
+tables	19_01_PeriodicEConfig	zirconium	sirkon	sirkoníum
+tables	19_01_PeriodicEConfig	tungsten	volfram	wolfram
+tables	19_01_PeriodicEConfig	seaborgium	sæborgíum	seaborgíum
+tables	19_01_PeriodicEConfig	bohrium	bóríum	bohríum
+tables	19_01_PeriodicEConfig	ruthenium	rúþen	rúþeníum
+tables	19_01_PeriodicEConfig	germanium	german	germaníum
+tables	19_01_PeriodicEConfig	antimony	antimon	antímon
+tables	19_01_PeriodicEConfig	polonium	pólon	póloníum
+tables	19_01_PeriodicEConfig	astatine	astat	astatín
+tables	19_01_PeriodicEConfig	lanthanum	lantan	lanþan
+tables	19_01_PeriodicEConfig	actinium	aktiníum	aktíníum
+tables	19_01_PeriodicEConfig	praseodymium	praseódým	praseódýmíum
+tables	19_01_PeriodicEConfig	protactinium	prótaktiníum	prótaktíníum
+tables	19_01_PeriodicEConfig	neodymium	neódým	neódýmíum
+tables	19_01_PeriodicEConfig	promethium	prómetíum	prómeþíum
+tables	19_01_PeriodicEConfig	plutonium	plúton	plútóníum
+tables	19_01_PeriodicEConfig	europium	evropíum	evrópíum
+tables	19_01_PeriodicEConfig	americium	amerikíum	ameríkíum
+tables	19_01_PeriodicEConfig	curium	kúríum	curíum
+tables	19_01_PeriodicEConfig	thulium	þúlíum	túlíum
+tables	19_01_PeriodicEConfig	ytterbium	ýtterbíum	ytterbíum
+structures19	19_02_structures	Square antiprism	Ferhyrndur andstæðingur	Ferningslaga andstrendingur
+spin19	19_03_FECN6FEH2O_img	Low spin, diamagnetic, P<Δoct	Lágspuni, þvermósegulmagnað, P<Δoct	Lágspuni, mótseglandi, P<Δoct
+spin19	19_03_FECN6FEH2O_img	High spin, paramagnetic, P>Δoct	Háspuni, hliðsegulmagnað, P>Δoct	Háspuni, meðseglandi, P>Δoct
+spin19	19_03_Lowhigh	High spin,|small Δoct	Hárspuni, lítið Δoct	Háspuni, lítið Δoct
+geoisomers	20_01_geoIsomers_img	cis isomer	cis-ísómera	cis-hverfa
+geoisomers	20_01_geoIsomers_img	trans isomer	trans-ísómera	trans-hverfa
+polyols	20_02_polyols_img	1,2,3-propanetriol	1,2,3-própanþríól	1,2,3-própantríól
+polyols	20_02_polyols_img	1,2-ethanediol	1,2-etanþíól	1,2-etandíól
+layout: peptide	20_04_peptide	Amino|group	Amínóhópur	Amínó‐\nhópur
+pyridinium	20_04_pyridinium_img	pyridine,|trigonal planar, sp2	pýridín, þríhyrningslaga, sp2	pýridín, þríhyrningslaga flatt, sp2
+pyridinium	20_04_pyridinium_img	pyridinium ion,|trigonal planar, sp2	pýridínjón, þríhyrningslaga, sp2	pýridíníumjón, þríhyrningslaga flöt, sp2
+bindenergy	21_01_BindEnergy	Binding energy per nucleon (MeV)	Bindiefni á hverja kjarneind (MeV)	Bindiorka á hverja kjarneind (MeV)
+carbondate	21_03_CarbonDate	Trace	Leifar	Snefilmagn
+controlrod	21_04_ControlRod	Fuel rods	Kjarnorkueldsneytisstaflar	Eldsneytisstangir
+controlrod	21_04_ControlRod	Grid	Tafla	Grind
+critmass	21_04_CritMass	Sub-critical mass	Undirkrítískur massi	Undirmarksmassi
+critmass	21_04_CritMass	Critical mass	Krítískur massi	Markmassi
+fissionyield	21_04_Fission2	Fission yield (%)	Klofningsafrakstur (%)	Klofnunarheimtur (%)
+bombs	21_04_FissnBomb	beryllium - polonium initiator	Beryllíum-pólóníum kveikir	Beryllíum-póloníum-kveikir
+bombs	21_04_FissnBomb	plutonium 239	Plútoníum 239	Plútóníum-239
+bombs	21_04_FissnBomb	uranium 235	Úraníum 235	Úran-235
+passed	21_05_SmokeAlarm	Alpha|particles	Alfaagnir	Alfaeindir
+exposure	21_06_Exposure1	measured in bequerels or curies	mældur í bekerelum eða kúrím	mældur í bekerelum eða curie
+exposure	21_06_Exposure1	Absorbed dose measured in grays or rads	Geislaálag mælt í greium eða rödum	Gleyptur skammtur mældur í gray eða rad
+exposure	21_06_Exposure1	measures tissue damage	mælir vefjaskemmdir	mælir vefjaskemmdaálag
+exposure	21_06_Exposure1	exposure in rems or sieverts	útsetning í remum eða sívertum	í rem eða sívert
+layout: exposure2	21_06_Exposure2	Annual nuclear worker|doses limit (NRC)|Whole body CT	Árlegur hámarksskammtur fyrir starfsmenn í kjarnorkuverum (NRC) Tölvusneiðmynd af heilum líkama	Árlegur hámarksskammtur\nfyrir starfsmenn í kjarnorkuverum (NRC)\nTölvusneiðmynd af heilum líkama
+layout: exposure2	21_06_Exposure2	Annual public dose|limit (NRC)|From your body	Árleg geislamörk fyrir almenning (NRC) Frá líkamanum	Árleg geislamörk\nfyrir almenning (NRC)\nFrá líkamanum
+radon	21_06_RadonExpos	Alpha|particle	Alfa-ögn	Alfaeind

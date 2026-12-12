@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_17_06_Protect",
- "renderHash": "9e34aca2a6c15d57",
- "composedHash": "9e34aca2a6c15d57",
+ "renderHash": "ead07872c92a2338",
+ "composedHash": "ead07872c92a2338",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Object|to be|protected|(cathode)": "Hlutur sem á að verja (bakskaut)",
-  "Sacrificial|anode": "Fórnarskaut"
+  "Object|to be|protected|(cathode)": "Hlutur sem á að verja (katóða)",
+  "Sacrificial|anode": "Fórnaranóða"
  },
  "mtJoined": {
   "status": "ok",

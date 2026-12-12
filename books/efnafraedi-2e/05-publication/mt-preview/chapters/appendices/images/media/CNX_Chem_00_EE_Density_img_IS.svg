@@ -188,7 +188,7 @@ DEALINGS IN THE FONT SOFTWARE.
 <text x="220.284" y="201.893" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve">80</text>
 <text x="261.781" y="201.893" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve">100</text>
 <text x="305.781" y="201.893" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve">120</text>
-<text x="172.176" y="216.142" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve" style="font-kerning:none">Hiti (°C)</text>
+<text x="163.671" y="216.142" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve" style="font-kerning:none">Hitastig (°C)</text>
 <text x="11.596" y="144.949" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve" transform="rotate(-90.0000 11.596 144.949)" style="font-kerning:none">Eðlismassi </text>
 <text x="11.596" y="99.439" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve" transform="rotate(-90.0000 11.596 99.439)" style="font-kerning:none">(kg/m</text>
 <text x="7.596" y="76.939" font-family="FigIS" font-weight="400" font-size="7.000" fill="#211c1d" xml:space="preserve" transform="rotate(-90.0000 7.596 76.939)" style="font-kerning:none">3</text>

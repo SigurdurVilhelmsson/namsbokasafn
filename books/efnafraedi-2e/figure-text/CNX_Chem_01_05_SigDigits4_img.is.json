@@ -1,14 +1,14 @@
 {
  "version": 1,
  "basename": "CNX_Chem_01_05_SigDigits4_img",
- "renderHash": "992b6b1d8f87be4c",
- "composedHash": "992b6b1d8f87be4c",
+ "renderHash": "6f4d2634ee6f796e",
+ "composedHash": "6f4d2634ee6f796e",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Ten thousandths place|Thousandths place: least precise": "Tíþúsundshlutastaða Þúsundshlutastaða: minnst nákvæmt",
-  "Round to thousandths": "Námunda að þúsundustu",
-  "Round to ones": "Námunda að einum",
+  "Ten thousandths place|Thousandths place: least precise": "Tíuþúsundustu hlutar\nÞúsundustu hlutar: minnst nákvæmt",
+  "Round to thousandths": "Námunda að þúsundustu hlutum",
+  "Round to ones": "Námunda að einingum",
   "Answer is 65 g": "Svarið er 65 g"
  },
  "mtJoined": {

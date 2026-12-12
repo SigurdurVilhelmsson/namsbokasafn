@@ -1,15 +1,15 @@
 {
  "version": 1,
  "basename": "CNX_Chem_12_01_KDataH2O2",
- "renderHash": "012e96ab26c189cf",
- "composedHash": "012e96ab26c189cf",
+ "renderHash": "13b6ebfb41fb9f4f",
+ "composedHash": "13b6ebfb41fb9f4f",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Time (h)": "Tími (klst)",
   "[H2O2] (mol L": "[H2O2] (mól L",
   "Δ[H2O2] (mol L": "Δ[H2O2] (mól L",
-  "Rate of Decomposition,|(mol L": "Hraði niðurbrots, (mól L"
+  "Rate of Decomposition,|(mol L": "Hraði niðurbrots,\n(mól L"
  },
  "mtAlternatives": {
   "Time (h)": {

@@ -1,17 +1,17 @@
 {
  "version": 1,
  "basename": "CNX_Chem_21_04_FissnBomb",
- "renderHash": "6d528421345e78ea",
- "composedHash": "6d528421345e78ea",
+ "renderHash": "bf0a43a9eba21385",
+ "composedHash": "bf0a43a9eba21385",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "beryllium - polonium initiator": "Beryllíum-pólóníum kveikir",
+  "beryllium - polonium initiator": "Beryllíum-póloníum-kveikir",
   "Detonators": "Sprengikveikjur",
   "Conventional|explosive": "Hefðbundið sprengiefni",
-  "plutonium 239": "Plútoníum 239",
+  "plutonium 239": "Plútóníum-239",
   "Detonator": "Sprengikveikja",
-  "uranium 235": "Úraníum 235"
+  "uranium 235": "Úran-235"
  },
  "mtAlternatives": {
   "beryllium - polonium initiator": {

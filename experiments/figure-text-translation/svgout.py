@@ -21,6 +21,7 @@ from pathlib import Path
 import _deps
 import figis
 
+HALO = '#231f20'          # K=1 as figcolour.fill_rgb converts it: the artwork's own black
 FAMILY = figis.FAMILY     # 'FigIS': a local name; must not collide with a real installed family
 
 
@@ -153,6 +154,9 @@ def write_svg(artwork_svg, out_path, items, page_h, raster_png=None):
                  f'font-weight="{700 if it["bold"] else 400}"',
                  *(['font-style="italic"'] if it.get('italic') else []),
                  f'font-size="{it["size"]:.3f}"', f'fill="{fill}"',
+                 # figure register ㉓: a labelPlacements halo: the letters' outline in black, painted before the fill.
+                 *([f'stroke="{HALO}"', f'stroke-width="{it["halo"]:.3f}"', 'stroke-linejoin="round"',
+                    'paint-order="stroke"'] if it.get('halo') else []),
                  'xml:space="preserve"']
         if abs(it['rot']) > 1e-6:
             attrs.append(f'transform="rotate({-it["rot"]:.4f} {x:.3f} {y:.3f})"')

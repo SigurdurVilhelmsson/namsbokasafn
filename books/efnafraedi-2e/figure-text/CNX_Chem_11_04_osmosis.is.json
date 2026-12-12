@@ -1,15 +1,15 @@
 {
  "version": 1,
  "basename": "CNX_Chem_11_04_osmosis",
- "renderHash": "3fca09eb5d83469c",
- "composedHash": "3fca09eb5d83469c",
+ "renderHash": "8cacca8463d5bb2b",
+ "composedHash": "8cacca8463d5bb2b",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Pure solvent": "Hreinn leysir",
   "Semipermeable|membrane": "Hálfgegndræp himna",
   "Solution": "Lausn",
-  "Osmotic|pressure": "Osmósuþrýstingur"
+  "Osmotic|pressure": "Flæðiþrýstingur"
  },
  "mtJoined": {
   "status": "ok",

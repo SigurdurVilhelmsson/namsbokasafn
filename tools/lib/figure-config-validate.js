@@ -1,13 +1,14 @@
 /**
  * The figure config's four policy tables, its two per-block tables, `heldBlockValues` and
  * `anchorExclusions`, its per-figure artwork-edit table, `artworkEdits`, its per-figure
- * source-aligned-box switch, `sourceAlignedBoxes`, and its per-figure soft-mask redraw,
- * `maskSupersample`, checked against the repo
+ * source-aligned-box switch, `sourceAlignedBoxes`, its per-figure soft-mask redraw,
+ * `maskSupersample`, and its per-label placement table, `labelPlacements`, checked against the repo
  * (§C140 ㊵, spec D11; `keptCopies`, §C140 ㊾, spec 2026-10-02 D1; `heldBlockValues`, §C140 ㊾, spec
  * 2026-10-02 D5(a); `anchorExclusions`, §C140 '6', ruling R-20, spec 2026-10-05 D-a; `artworkEdits`,
  * §C140 '6', rulings R-15a/R-15a2; `sourceAlignedBoxes`, §C140 '6', ruling R-5c2, record
  * docs/decisions/2026-10-07-hazdiamond-keeps-source-box-alignment.md; `maskSupersample`, §C140 B3,
- * which figures may carry an entry being [USER]'s ruling B3c in the campaign register).
+ * which figures may carry an entry being [USER]'s ruling B3c in the campaign register;
+ * `labelPlacements`, figure register ㉓, [USER]'s display-case rulings of 2026-12-12).
  *
  * Run by `npm test` (tools/__tests__/figure-config-validate.test.js), and run LOCALLY before any
  * pin's buy: CI only sees a pin after the money is spent, because a pin lands in the commit that
@@ -43,6 +44,13 @@
  * the rewrite. Here: the owner book, the policy overlaps, the `.svg` row, the translated copy, and the
  * shape of every op and selector (`artworkEditsProblems`, a second implementation of `for_figure`).
  *
+ * ⚠️ WHAT THIS CANNOT CHECK FOR `labelPlacements`, AND WHO DOES. Whether a key is a send:true block of the
+ * current read layer is `figure-compose.py`'s pre-flight; the line and word counts against the value, a size
+ * over the source's, a bold run to take the font of, the page edge, and whether every configured label was
+ * drawn are compose time's (labelplacements.py, compose.py's `placementErrors`, figure-compose.py's verify).
+ * Here: the owner book, the policy overlaps, the entry's shape, the key being a block key of the figure's
+ * committed sidecar, the `.svg` row and the translated copy.
+ *
  * ⚠️ A REPEATED KEY IS INVISIBLE TO `validateFigureConfig`, which reads the PARSED config: JSON.parse
  * keeps only the last of two equal keys. `repeatedKeyProblems` reads the raw text instead; the
  * committed-config test runs both.
@@ -69,6 +77,7 @@ const TABLES = ['supersededArtwork', 'retiredFigures', 'keptCopies', 'artworkPin
 // §C140 '6' R-5c2 — `sourceAlignedBoxes` is keyed by basename; its value is a reason string, but it stays OUT
 // of TABLES for the same reason heldBlockValues does: the pin overlap list must never read it.
 // §C140 B3 — `maskSupersample` likewise: keyed by basename, its values are {factor, reason} objects.
+// figure register ㉓ — `labelPlacements` likewise: keyed by basename, values are {blockKey: {align, reason, ...}} objects.
 const KEYED = [
   ...TABLES,
   'heldBlockValues',
@@ -76,6 +85,7 @@ const KEYED = [
   'artworkEdits',
   'sourceAlignedBoxes',
   'maskSupersample',
+  'labelPlacements',
 ];
 // §C140 '6' R-15a — `artworkEdits` is keyed by basename too (same fold / exactly-one-book loops);
 // its per-figure value is a LIST of ops, checked by artworkEditsProblems (a SECOND implementation of
@@ -92,9 +102,20 @@ export const AE_OPS = {
     ['note', 'dx', 'dy'],
   ],
   'move-line-end': [['op', 'edge', 'dx', 'select'], ['note']],
+  // figure register ㉓: both take the selected object as it is, so neither has a distance.
+  'drop-form': [['op', 'select'], ['note']],
+  'outline-text': [['op', 'select'], ['note']],
 };
-export const AE_SELECT_FIELDS = { path: ['bbox', 'colour', 'paint'], line: ['origin', 'text'] };
+export const AE_SELECT_FIELDS = {
+  path: ['bbox', 'colour', 'paint'],
+  line: ['origin', 'text'],
+  form: ['bbox', 'name'],
+};
+// What each op selects; every op not named here selects painted paths.
+const AE_SELECTS = { 'move-text': 'line', 'outline-text': 'line', 'drop-form': 'form' };
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+const isBbox = (bb) =>
+  Array.isArray(bb) && bb.length === 4 && bb.every(isNum) && bb[0] <= bb[2] && bb[1] <= bb[3];
 
 /** -> problems for the `artworkEdits` table (shape only; selectors are matched at prepare time). */
 export function artworkEditsProblems(table) {
@@ -138,23 +159,29 @@ export function artworkEditsProblems(table) {
         for (const axis of ['dx', 'dy'])
           if (Object.hasOwn(op, axis) && !isNum(op[axis]))
             problems.push(`${w}.${axis} must be a number`);
-      } else if (!isNum(op.dx)) problems.push(`${w}.dx must be a number`);
+      } else if (req.includes('dx') && !isNum(op.dx)) problems.push(`${w}.dx must be a number`);
       if (!Array.isArray(op.select) || op.select.length === 0) {
         problems.push(`${w}.select must be a non-empty list`);
         return;
       }
-      const fields = op.op === 'move-text' ? AE_SELECT_FIELDS.line : AE_SELECT_FIELDS.path;
+      const kind = Object.hasOwn(AE_SELECTS, op.op) ? AE_SELECTS[op.op] : 'path';
+      const fields = AE_SELECT_FIELDS[kind];
       op.select.forEach((s, j) => {
         const ws = `${w}.select[${j}]`;
         if (!isPlainObject(s) || Object.keys(s).sort().join() !== fields.join()) {
           problems.push(`${ws} must have exactly ${fields.join(', ')}`);
           return;
         }
-        if (op.op === 'move-text') {
+        if (kind === 'line') {
           if (typeof s.text !== 'string' || s.text === '')
             problems.push(`${ws}.text must be a non-empty string`);
           if (!Array.isArray(s.origin) || s.origin.length !== 2 || !s.origin.every(isNum))
             problems.push(`${ws}.origin must be [x, y]`);
+        } else if (kind === 'form') {
+          if (typeof s.name !== 'string' || !s.name.startsWith('/'))
+            problems.push(`${ws}.name must be a form name such as /Fm4`);
+          if (!isBbox(s.bbox))
+            problems.push(`${ws}.bbox must be [x0, y0, x1, y1] with x0<=x1, y0<=y1`);
         } else {
           if (s.paint !== 'fill' && s.paint !== 'stroke')
             problems.push(`${ws}.paint must be fill or stroke`);
@@ -164,14 +191,7 @@ export function artworkEditsProblems(table) {
             !s.colour.slice(1).every(isNum)
           )
             problems.push(`${ws}.colour must be [operator, numbers...]`);
-          const bb = s.bbox;
-          if (
-            !Array.isArray(bb) ||
-            bb.length !== 4 ||
-            !bb.every(isNum) ||
-            bb[0] > bb[2] ||
-            bb[1] > bb[3]
-          )
+          if (!isBbox(s.bbox))
             problems.push(`${ws}.bbox must be [x0, y0, x1, y1] with x0<=x1, y0<=y1`);
         }
       });
@@ -202,6 +222,40 @@ export const MS_FACTORS = [2, 3, 4];
 export const MS_FIELDS = ['factor', 'reason'];
 
 /**
+ * figure register ㉓ — a `labelPlacements` label entry's fields, its alignments and the widest halo, in points.
+ * 🔴 A SECOND IMPLEMENTATION of experiments/figure-text-translation/labelplacements.py's FIELDS, ALIGNS and
+ * MAX_HALO and of its `_check_label`: both tests pin this literal. Change both or neither.
+ */
+export const LP_FIELDS = ['align', 'at', 'halo', 'reason', 'size', 'weight', 'words'];
+export const LP_ALIGNS = ['left', 'center', 'right'];
+export const LP_MAX_HALO = 3;
+
+/** -> problems for one `labelPlacements` label entry (shape only; `where` names it). */
+function labelPlacementProblems(v, where) {
+  if (!isPlainObject(v)) return [`${where} must be an object {align, reason, ...}`];
+  const problems = [];
+  const has = (f) => Object.hasOwn(v, f);
+  const unknown = Object.keys(v).filter((f) => !LP_FIELDS.includes(f));
+  if (unknown.length) problems.push(`${where} has unknown field(s): ${unknown.join(', ')}`);
+  if (!LP_ALIGNS.includes(v.align))
+    problems.push(`${where}.align must be one of ${LP_ALIGNS.join(', ')}`);
+  const isPair = (p) => Array.isArray(p) && p.length === 2 && p.every(isNum);
+  if (has('at') && !(Array.isArray(v.at) && v.at.length && v.at.every(isPair)))
+    problems.push(`${where}.at must be a non-empty list of [along, normal] numbers`);
+  const isCount = (n) => Number.isInteger(n) && n > 0;
+  if (has('words') && !(Array.isArray(v.words) && v.words.length && v.words.every(isCount)))
+    problems.push(`${where}.words must be a non-empty list of counts above 0`);
+  if (has('size') && !(isNum(v.size) && v.size > 0))
+    problems.push(`${where}.size must be a number of points above 0`);
+  if (has('weight') && v.weight !== 'bold') problems.push(`${where}.weight can only be "bold"`);
+  if (has('halo') && !(isNum(v.halo) && v.halo > 0 && v.halo <= LP_MAX_HALO))
+    problems.push(`${where}.halo must be a width above 0 and at most ${LP_MAX_HALO} pt`);
+  if (typeof v.reason !== 'string' || v.reason.trim().length <= MIN_REASON)
+    problems.push(`${where} needs a reason of over ${MIN_REASON} characters`);
+  return problems;
+}
+
+/**
  * The 24 sub/superscript characters a held value may use: ₀–₉ ₊ ₋ lowered, ⁰ ¹ ² ³ ⁴–⁹ ⁺ ⁻ raised.
  * compose.py decodes each to its base glyph drawn in the block's OWN source script style, never
  * as the glyph itself (the pinned faces lack ⁰ ⁻ ⁺); ₋ and ⁻ draw U+2013.
@@ -223,10 +277,13 @@ const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArr
  *          anchorState?:Object<string,{sidecarKeys:(string[]|null)}>,
  *          editState?:Object<string,{rows:number, translatedCopies:string[], svgRows:number}>,
  *          boxState?:Object<string,{rows:number, translatedCopies:string[], svgRows:number}>,
- *          maskState?:Object<string,{rows:number, translatedCopies:string[], svgRows:number}>}} corpus
+ *          maskState?:Object<string,{rows:number, translatedCopies:string[], svgRows:number}>,
+ *          placeState?:Object<string,{rows:number, translatedCopies:string[], svgRows:number,
+ *                                     sidecarKeys:(string[]|null)}>}} corpus
  *   `heldState` is optional: a corpus without it (Part 1's fixtures) skips the held corpus rules.
  *   `anchorState` likewise skips the anchorExclusions sidecar rule, `editState` the artworkEdits
- *   row and copy rules, `boxState` sourceAlignedBoxes' and `maskState` maskSupersample's.
+ *   row and copy rules, `boxState` sourceAlignedBoxes', `maskState` maskSupersample's and `placeState`
+ *   labelPlacements' (its sidecar rule too).
  * @returns {string[]} problems; empty when the config is valid
  */
 export function validateFigureConfig(cfg, corpus) {
@@ -646,6 +703,50 @@ export function validateFigureConfig(cfg, corpus) {
       problems.push(`maskSupersample.${b} has no translated copy at the top of its book's media/`);
     }
   }
+
+  // figure register ㉓ — labelPlacements: {basename: {blockKey: {align, reason, ...}}}. maskSupersample's corpus rules
+  // (an entry acts only when the figure is composed again) plus anchorExclusions' sidecar rule: a placed
+  // label is a BOUGHT one, so its key must be a block key of the figure's committed sidecar.
+  const placeState = corpus.placeState || {}; // fixtures that predate the table carry none
+  for (const [b, entry] of Object.entries(tables.labelPlacements)) {
+    for (const [t, keys] of neverComposed) {
+      if (keys.has(normkey(b))) {
+        problems.push(
+          `labelPlacements.${b} is also in ${t} (${keys.get(normkey(b))}) — that figure is never composed, so its placements never act`
+        );
+      }
+    }
+    const s = placeState[b];
+    if (s && !s.svgRows) {
+      problems.push(
+        `labelPlacements.${b} has no image-mapping row naming an .svg — no run recomposes it`
+      );
+    }
+    if (s && s.translatedCopies.length === 0) {
+      problems.push(`labelPlacements.${b} has no translated copy at the top of its book's media/`);
+    }
+    if (s && s.sidecarKeys === null) {
+      problems.push(
+        `labelPlacements.${b} has no committed sidecar figure-text/${b}.is.json — a placement is for a bought label`
+      );
+    }
+    if (!isPlainObject(entry) || Object.keys(entry).length === 0) {
+      problems.push(`labelPlacements.${b} must be a non-empty object of {blockKey: entry}`);
+      continue;
+    }
+    for (const [k, v] of Object.entries(entry)) {
+      if (k === '') {
+        problems.push(`labelPlacements.${b}: a block key must be a non-empty string`);
+        continue;
+      }
+      if (s && s.sidecarKeys !== null && !s.sidecarKeys.includes(k)) {
+        problems.push(
+          `labelPlacements.${b}[${k}] is not a block key of figure-text/${b}.is.json — renamed, re-extracted or mistyped`
+        );
+      }
+      problems.push(...labelPlacementProblems(v, `labelPlacements.${b}[${k}]`));
+    }
+  }
   return problems;
 }
 
@@ -771,7 +872,9 @@ function sidecarKeysStrict(bookDir, basename) {
  *            anchorState:Object<string,{sidecarKeys:(string[]|null)}>,
  *            editState:Object<string,{rows:number, translatedCopies:string[], svgRows:number}>,
  *            boxState:Object<string,{rows:number, translatedCopies:string[], svgRows:number}>,
- *            maskState:Object<string,{rows:number, translatedCopies:string[], svgRows:number}>}}
+ *            maskState:Object<string,{rows:number, translatedCopies:string[], svgRows:number}>,
+ *            placeState:Object<string,{rows:number, translatedCopies:string[], svgRows:number,
+ *                                      sidecarKeys:(string[]|null)}>}}
  */
 export function buildValidatorCorpus(repoRoot, cfg) {
   const booksDir = path.join(repoRoot, 'books');
@@ -839,6 +942,13 @@ export function buildValidatorCorpus(repoRoot, cfg) {
   // §C140 B3 — a mask-redraw figure is measured exactly as an edited one is; no sidecar is read.
   const maskState = copyState(cfg.maskSupersample);
   for (const k of Object.keys(maskState)) maskState[k].svgRows = svgRowsOf(k);
+  // figure register ㉓ — a figure with placed labels is measured as an edited one is, plus its sidecar's block keys.
+  const placeState = copyState(cfg.labelPlacements);
+  for (const k of Object.keys(placeState)) {
+    const owner = Object.keys(basenamesByBook).find((b) => basenamesByBook[b].has(k));
+    placeState[k].svgRows = svgRowsOf(k);
+    placeState[k].sidecarKeys = sidecarKeysStrict(path.join(booksDir, owner), k);
+  }
   // §C140 '6' R-20 — an excluded figure needs only its sidecar's block keys (read STRICTLY, as for
   // heldState). A key that is not exactly one book's image gets no state; the exactly-one-book rule
   // names it.
@@ -858,5 +968,6 @@ export function buildValidatorCorpus(repoRoot, cfg) {
     editState,
     boxState,
     maskState,
+    placeState,
   };
 }

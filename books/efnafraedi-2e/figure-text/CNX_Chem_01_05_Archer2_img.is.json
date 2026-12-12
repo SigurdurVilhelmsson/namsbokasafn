@@ -1,15 +1,15 @@
 {
  "version": 1,
  "basename": "CNX_Chem_01_05_Archer2_img",
- "renderHash": "cc8056062d6e4508",
- "composedHash": "cc8056062d6e4508",
+ "renderHash": "d4e536e62c24574a",
+ "composedHash": "d4e536e62c24574a",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Archer W": "Bogamaður W",
-  "Archer X": "Bogamaður X",
-  "Archer Y": "Bogamaður Y",
-  "Archer Z": "Bogamaður Z"
+  "Archer W": "Bogmaður W",
+  "Archer X": "Bogmaður X",
+  "Archer Y": "Bogmaður Y",
+  "Archer Z": "Bogmaður Z"
  },
  "mtAlternatives": {
   "Archer W": {

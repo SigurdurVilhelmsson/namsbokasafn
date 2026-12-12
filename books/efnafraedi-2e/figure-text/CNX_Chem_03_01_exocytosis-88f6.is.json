@@ -1,14 +1,14 @@
 {
  "version": 1,
  "basename": "CNX_Chem_03_01_exocytosis-88f6",
- "renderHash": "765edf58ecfe5c4f",
- "composedHash": "765edf58ecfe5c4f",
+ "renderHash": "cfd0fa18d31fc496",
+ "composedHash": "cfd0fa18d31fc496",
  "composedVersion": "6",
- "composerVersion": "1",
+ "composerVersion": "6",
  "blocks": {
   "Synapse": "Taugamót",
   "Vesicles": "Bólur",
-  "Neuron": "Taugungur",
+  "Neuron": "Taugafruma",
   "Neurotransmitters": "Taugaboðefni"
  }
 }
