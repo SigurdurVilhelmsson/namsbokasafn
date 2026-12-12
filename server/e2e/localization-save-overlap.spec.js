@@ -41,6 +41,7 @@ const FAITHFUL = 'Hitinn var 50 °F.';
 const SAVED = `${FAITHFUL} Vistaður texti.`; // a localized unit's text as the spec opens it
 const OLDER = `${FAITHFUL} Eldri texti.`;
 const NEWER = `${FAITHFUL} Nýrri texti.`;
+const NEWEST = `${FAITHFUL} Nýjasti texti.`;
 const COLLEAGUES = `${FAITHFUL} Texti annars.`;
 const RESTORED = `${FAITHFUL} Texti eldri útgáfu.`;
 const BLOCKED = `${NEWER} [[i:`; // an open marker: the page's own check refuses to send it
@@ -230,10 +231,17 @@ async function stubUnits(page, { localized = false, review = false } = {}) {
       },
     })
   );
-  // A head editor approves a held edit: it is written to the unit's file, which gets a new time.
-  await page.route(`**/api/localization-editor/loc-edit/*/approve`, (route) => {
-    const segmentId = decodeURIComponent(new URL(route.request().url()).pathname.split('/')[4]);
-    write(segmentId.split(':')[0], [{ segmentId, content: held[segmentId].content }]);
+  /** The approvals and rejections received, each with the text it was about. @type {string[]} */
+  const judged = [];
+  // A head editor approves a held edit: it is written to the unit's file, which gets a new time. Or rejects it.
+  await page.route(`**/api/localization-editor/loc-edit/*/*`, (route) => {
+    const [segmentId, action] = new URL(route.request().url()).pathname
+      .split('/')
+      .slice(4)
+      .map(decodeURIComponent);
+    judged.push(`${action}: ${held[segmentId].content}`);
+    if (action === 'approve')
+      write(segmentId.split(':')[0], [{ segmentId, content: held[segmentId].content }]);
     delete held[segmentId];
     return route.fulfill({ json: { success: true } });
   });
@@ -273,6 +281,7 @@ async function stubUnits(page, { localized = false, review = false } = {}) {
   return {
     sent,
     held,
+    judged,
     opened,
     /** The text the server holds for `segmentId`: the edit that waits for review, else the file's, else the faithful. */
     holds: (segmentId) =>
@@ -364,10 +373,20 @@ const tick = (page, name) => page.evaluate((n) => window.__tick(n), name);
 // @ts-ignore - set by installTickers
 const due = (page, name) => page.evaluate((n) => window.__due(n), name);
 
-/** The page is to try a failed save again: wait until it has set that timer, let it run, and return how long it was to wait. */
+/**
+ * The page is to try a failed save again: wait until it has set that timer, let it run, and return how long it was to
+ * wait. Before a try the page asks who is signed in, and the stub does not answer that; so this waits for the answer.
+ */
 async function tryAgain(page) {
   await expect.poll(() => due(page, 'edTryAgain')).toHaveLength(1);
-  return (await tick(page, 'edTryAgain'))[0];
+  const isAsk = (request) => request.url().endsWith('/api/auth/me');
+  const asked = Promise.race([
+    page.waitForEvent('requestfinished', isAsk),
+    page.waitForEvent('requestfailed', isAsk),
+  ]);
+  const [ms] = await tick(page, 'edTryAgain');
+  await asked;
+  return ms;
 }
 
 /**
@@ -387,6 +406,12 @@ async function openUnit(page, options) {
     (answers.accept || d.type() === 'alert' ? d.accept() : d.dismiss()).catch(() => {});
   });
   await page.goto('/localization');
+  await openFromStart(page);
+  return { server, dialogs, answers, questions: () => dialogs.filter((d) => !/^alert:/.test(d)) };
+}
+
+/** On the page as it loads: choose the book and its chapter, and open the first unit. */
+async function openFromStart(page) {
   await page.waitForLoadState('networkidle');
   await page.locator('#ed-book-select').selectOption(BOOK);
   const chapterSelect = page.locator('#ed-chapter-select');
@@ -395,7 +420,6 @@ async function openUnit(page, options) {
     .toBeGreaterThan(1);
   await chapterSelect.selectOption(CHAPTER);
   await openFromList(page);
-  return { server, dialogs, answers, questions: () => dialogs.filter((d) => !/^alert:/.test(d)) };
 }
 
 /** From the module list: open a unit, and wait for its rows. */
@@ -414,26 +438,30 @@ async function leaveAndOpen(page, moduleId = MODULE) {
 /**
  * Where the page says saved, the server holds that text: every row of the open unit that is not marked unsaved, and
  * every row at all when the status line says that everything is saved. Not asked of a text a colleague has written
- * since: the page cannot know of it.
+ * since: the page cannot know of it. Asked of the rows as they stand, and once more with every row drawn: that draws
+ * them again from what the page remembers, which need not be what a box showed.
  */
 async function saidSavedIsSaved(page, server) {
   if (!(await page.locator('#editor-container').isVisible())) return;
-  await page.locator('#filter-type').selectOption('all'); // a row the filter hides says nothing
-  const said = await page.evaluate(
-    ({ ids, allSaved }) => {
-      const all = document.getElementById('save-status-text')?.textContent === allSaved;
-      return ids.flatMap(([id, css]) => {
-        const row = document.getElementById(`row-${css}`);
-        if (!row || (!all && row.classList.contains('modified'))) return [];
-        const box = /** @type {HTMLTextAreaElement} */ (document.getElementById(`ta-${css}`));
-        return [[id, box.value]];
-      });
-    },
-    {
-      ids: Object.values(UNITS).flatMap((l) => l.map((id) => [id, cssId(id)])),
-      allSaved: UI.save.allSaved,
-    }
-  );
+  const read = () =>
+    page.evaluate(
+      ({ ids, allSaved }) => {
+        const all = document.getElementById('save-status-text')?.textContent === allSaved;
+        return ids.flatMap(([id, css]) => {
+          const row = document.getElementById(`row-${css}`);
+          if (!row || (!all && row.classList.contains('modified'))) return [];
+          const box = /** @type {HTMLTextAreaElement} */ (document.getElementById(`ta-${css}`));
+          return [[id, box.value]];
+        });
+      },
+      {
+        ids: Object.values(UNITS).flatMap((l) => l.map((id) => [id, cssId(id)])),
+        allSaved: UI.save.allSaved,
+      }
+    );
+  const asItStands = await read();
+  await page.locator('#filter-type').selectOption('all');
+  const said = [...asItStands, ...(await read())];
   const known = said.filter(([id]) => server.holds(id) !== COLLEAGUES);
   expect(known).toEqual(known.map(([id]) => [id, server.holds(id)]));
 }
@@ -444,7 +472,7 @@ const SENDERS = {
     row(page, segmentId).locator('.btn-save-seg').click(),
   // dispatched, not clicked: the page disables the button while a bulk save runs, and click() would wait for that
   '"Vista allt"': (page) => page.locator('#btn-save-all').dispatchEvent('click'),
-  'the autosave': async (page) => expect(await tick(page, 'edAutoSave')).toHaveLength(1),
+  'the autosave': async (page) => expect(await tick(page, 'edAutoSave')).toEqual([60000]),
 };
 
 /**
@@ -587,17 +615,24 @@ test.describe('one save of a unit on its way at a time', () => {
     await expect(indicator(page, OTHER)).toHaveText(UI.save.saved);
   });
 
-  test('a row saved twice while it waits is sent once', async ({ page }) => {
-    const { server } = await openUnit(page);
-    const first = await sendAndHold(page, server, 'its own button');
-    await box(page, OTHER).fill(NEWER);
-    await SENDERS['its own button'](page, OTHER);
-    await SENDERS['its own button'](page, OTHER);
-    first.answer('ok');
-    await landedAndAnswered(page, server, [NEWER], OTHER);
-    await settled(page);
-    expect(server.sentTexts(OTHER)).toEqual([NEWER]);
-  });
+  for (const sender of Object.keys(SENDERS)) {
+    test(`saved by ${sender} twice while it waits, and then refused: it was sent once`, async ({
+      page,
+    }) => {
+      const { server } = await openUnit(page);
+      const first = await sendAndHold(page, server, 'its own button', { segmentId: OTHER });
+      await box(page).fill(NEWER);
+      await SENDERS[sender](page);
+      await SENDERS[sender](page);
+      const second = server.holdNext();
+      first.answer('ok');
+      await second.arrived;
+      second.answer(400); // a second one in the line would still have this text to send
+      await expect(statusText(page)).toHaveText(UI.save.unsaved(1));
+      await settled(page);
+      expect(server.sentTexts()).toEqual([NEWER]);
+    });
+  }
 
   for (const sender of Object.keys(SENDERS)) {
     test(`saved by ${sender} while a save already carries its text: nothing more is sent, and nothing is said`, async ({
@@ -920,6 +955,8 @@ test.describe('a save that failed is tried again', () => {
     await second.arrived;
     second.answer(500); // the server holds OLDER, whatever the page has sent since
     await expect.poll(() => due(page, 'edTryAgain')).toEqual([2000]);
+    await box(page).fill(NEWER);
+    await box(page).fill(FAITHFUL); // the page judges the row again
     await expect(statusText(page)).toHaveText(UI.save.unsaved(1));
     await expect(row(page)).toHaveClass(/\bmodified\b/);
     await tryAgain(page);
@@ -964,6 +1001,45 @@ test.describe('a save that failed is tried again', () => {
     await tryAgain(page);
     await landedAndAnswered(page, server, [OLDER]);
     expect(server.held[SEG].category).toBe('unit-conversion');
+  });
+
+  test('a "Vista allt" that lands at the second try leaves the person in the box they type in', async ({
+    page,
+  }) => {
+    const { server } = await openUnit(page, { localized: true });
+    const first = await sendAndHold(page, server, '"Vista allt"');
+    first.answer(500);
+    await expect.poll(() => due(page, 'edTryAgain')).toEqual([1000]);
+    await box(page, OTHER).fill(`${SAVED} a`);
+    await page.keyboard.press('ArrowLeft'); // the caret stands before the last letter
+    await tryAgain(page);
+    await landedAndAnswered(page, server, [OLDER]);
+    await expect(indicator(page)).toHaveText(UI.save.saved);
+    await expect(box(page, OTHER)).toBeFocused();
+    await page.keyboard.type('b');
+    await expect(box(page, OTHER)).toHaveValue(`${SAVED} ba`);
+  });
+
+  test('when the tab is closed, the text is offered as a draft, and the next page sends nothing by itself', async ({
+    page,
+  }) => {
+    const { server, questions } = await openUnit(page, { localized: true });
+    const first = await sendAndHold(page, server, 'its own button');
+    first.answer(500);
+    await expect.poll(() => due(page, 'edTryAgain')).toEqual([1000]);
+    await page.reload(); // as closing the tab: the browser asks, and everything the page held in memory goes
+    expect(questions()).toEqual(['beforeunload:']);
+    await page.waitForLoadState('networkidle');
+    const queued = await page.evaluate(() =>
+      Object.entries(localStorage).filter(([k, v]) => k.startsWith('saveRetryQueue') && v !== '[]')
+    );
+    expect(queued).toEqual([]);
+    await openFromStart(page);
+    expect(questions().at(-1)).toBe(`confirm:${UI.confirm.draftRecovery(1)}`);
+    await expect(box(page)).toHaveValue(OLDER);
+    await expect(statusText(page)).toHaveText(UI.save.unsaved(1));
+    await settled(page);
+    expect(server.sentTexts()).toEqual([OLDER]); // the one that failed
   });
 
   test('a text that is unsendable by then ends the tries', async ({ page }) => {
@@ -1275,16 +1351,91 @@ test.describe('a unit that is left', () => {
     }
   }
 
-  test('a save that waited is not sent once its unit was left', async ({ page }) => {
+  for (const sender of Object.keys(SENDERS)) {
+    test(`saved by ${sender} while another save is on its way, its unit then left: nothing is sent, not the next unit's text either`, async ({
+      page,
+    }) => {
+      const { server } = await openUnit(page, { localized: true });
+      const first = await sendAndHold(page, server, 'its own button');
+      await box(page, OTHER).fill(NEWER);
+      await SENDERS[sender](page, OTHER);
+      await leaveAndOpen(page, MODULE_2);
+      await box(page, SEG_2).fill(NEWER);
+      first.answer('ok');
+      await landedAndAnswered(page, server, [OLDER]);
+      await settled(page);
+      expect(server.sent).toHaveLength(1);
+      await expect(statusText(page)).toHaveText(UI.save.unsaved(1));
+    });
+  }
+
+  test('the "Vista allt" button of the unit open now is not let go by the answer to another unit', async ({
+    page,
+  }) => {
     const { server } = await openUnit(page, { localized: true });
-    const first = await sendAndHold(page, server, 'its own button');
-    await box(page, OTHER).fill(NEWER);
-    await SENDERS['its own button'](page, OTHER);
+    const first = await sendAndHold(page, server, '"Vista allt"');
     await leaveAndOpen(page, MODULE_2);
+    const second = await sendAndHold(page, server, '"Vista allt"', {
+      text: NEWER,
+      segmentId: SEG_2,
+    });
     first.answer('ok');
     await landedAndAnswered(page, server, [OLDER]);
-    await settled(page);
-    expect(server.sentTexts(OTHER)).toEqual([]);
+    await expect(page.locator('#btn-save-all')).toBeDisabled();
+    second.answer('ok');
+    await landedAndAnswered(page, server, [NEWER], SEG_2);
+    await expect(page.locator('#btn-save-all')).toBeEnabled();
+  });
+
+  // A save of a row as it is holds no unsaved text. Leaving ends it all the same, so it is asked about too.
+  for (const [
+    what,
+    options,
+    prepare,
+  ] of /** @type {Array<[string, object, (page: any) => Promise<any>]>} */ ([
+    ['a row saved as it is', {}, async () => {}],
+    [
+      'a row with only a category picked, review on',
+      { localized: true, review: true },
+      (page) => picker(page).selectOption('formatting'),
+    ],
+  ])) {
+    test(`${what}: "Til baka" asks while its save is to be tried again, and a no lets it land`, async ({
+      page,
+    }) => {
+      const { server, answers, questions } = await openUnit(page, options);
+      await prepare(page);
+      const first = server.holdNext();
+      await SENDERS['its own button'](page);
+      await first.arrived;
+      first.answer(500);
+      await expect.poll(() => due(page, 'edTryAgain')).toEqual([1000]);
+      answers.accept = false;
+      await page.locator('#btn-back').click();
+      expect(questions()).toEqual([`confirm:${UI.confirm.leaveUnsaved}`]);
+      await tryAgain(page);
+      await expect.poll(() => server.landedTexts()).toHaveLength(1);
+      await settled(page);
+      await page.locator('#btn-back').click(); // control: nothing is under way any more
+      await expect(page.locator('#editor-container')).toBeHidden();
+      expect(questions()).toHaveLength(1);
+    });
+  }
+
+  test('a row saved as it is while another save is on its way: "Til baka" asks, and so does the browser', async ({
+    page,
+  }) => {
+    const { server, answers, questions } = await openUnit(page);
+    const first = server.holdNext();
+    await SENDERS['its own button'](page);
+    await first.arrived;
+    await SENDERS['its own button'](page, OTHER);
+    answers.accept = false;
+    await page.locator('#btn-back').click();
+    await page.close({ runBeforeUnload: true });
+    await expect.poll(questions).toEqual([`confirm:${UI.confirm.leaveUnsaved}`, 'beforeunload:']);
+    first.answer('ok');
+    await landedAndAnswered(page, server, [FAITHFUL], OTHER);
   });
 
   test('a no to "Til baka" leaves the next try as it was', async ({ page }) => {
@@ -1510,11 +1661,56 @@ test.describe('a version restore and an approval write the unit too', () => {
     expect(server.sent).toEqual([]);
   });
 
+  test('text typed on in the same row while a restore is on its way is kept', async ({ page }) => {
+    const { server, questions } = await openUnit(page, { localized: true });
+    await box(page).fill(OLDER);
+    const held = await restore(page, server);
+    await held.arrived;
+    await box(page).fill(NEWER);
+    held.answer();
+    await expect.poll(() => questions().at(-1)).toBe(`confirm:${UI.confirm.draftRecovery(1)}`);
+    await expect(box(page, OTHER)).toHaveValue(RESTORED);
+    await expect(box(page)).toHaveValue(NEWER);
+    await expect(statusText(page)).toHaveText(UI.save.unsaved(1));
+  });
+
+  test('what was unsaved before a restore goes, also when an older save of the row lands in between', async ({
+    page,
+  }) => {
+    const { server, questions } = await openUnit(page, { localized: true });
+    const first = await sendAndHold(page, server, 'its own button');
+    await box(page).fill(NEWER);
+    const held = await restore(page, server);
+    first.answer('ok');
+    await held.arrived;
+    held.answer();
+    await expect(box(page)).toHaveValue(RESTORED);
+    await expect(statusText(page)).toHaveText(UI.save.allSaved);
+    expect(questions()).toHaveLength(1); // the restore's own
+  });
+
+  test('the button of a restore that waits is off, and on again if the restore is refused', async ({
+    page,
+  }) => {
+    const { server, dialogs } = await openUnit(page, { localized: true });
+    const first = await sendAndHold(page, server, 'its own button');
+    await page.route(`**${API}/${CHAPTER}/*/restore/*`, (route) =>
+      route.fulfill({ status: 500, json: { error: 'stub' } })
+    );
+    await restore(page, server);
+    const button = page.locator('.vh-restore[data-version="1"]');
+    await expect(button).toBeDisabled();
+    await expect(page.locator('.vh-restore[data-version="2"]')).toBeEnabled();
+    first.answer('ok');
+    await expect.poll(() => dialogs.at(-1)).toContain(`alert:${UI.common.errorPrefix}`);
+    await expect(button).toBeEnabled();
+  });
+
   test('two restores right after each other: the unit shows the last one', async ({ page }) => {
     const { server, questions } = await openUnit(page, { localized: true });
     const held = await restore(page, server);
     await held.arrived;
-    await page.locator('.vh-restore[data-version="1"]').click();
+    await page.locator('.vh-restore[data-version="2"]').click();
     held.answer();
     await expect.poll(() => server.opened.length).toBe(3);
     await expect(toasts(page, 'success')).toHaveCount(2);
@@ -1568,6 +1764,67 @@ test.describe('a version restore and an approval write the unit too', () => {
     expect(questions()).toEqual([]);
     current = null; // the page shows the file's text of a segment whose edit waits for review, as it did before
   });
+
+  for (const action of ['approve', 'reject']) {
+    const button = `.loc-${action}`;
+
+    /** SEG has an edit that waits for review, with the text OLDER, and the list shows it. */
+    async function listed(page) {
+      const opened = await openUnit(page, { localized: true, review: true });
+      await box(page).fill(OLDER);
+      await SENDERS['"Vista allt"'](page);
+      await landedAndAnswered(page, opened.server, [OLDER]);
+      await expect(page.locator('#loc-pending-list')).toContainText(OLDER);
+      return opened;
+    }
+
+    test(`${action}: the text the list shows is judged, and the unit is loaded again`, async ({
+      page,
+    }) => {
+      const { server, dialogs } = await listed(page);
+      await page.locator(button).click();
+      await expect.poll(() => server.opened.length).toBe(2);
+      expect(server.judged).toEqual([`${action}: ${OLDER}`]);
+      await expect(box(page)).toHaveValue(action === 'approve' ? OLDER : SAVED);
+      await expect(page.locator('#loc-pending-panel')).toBeHidden();
+      expect(dialogs.filter((d) => d.startsWith('alert:'))).toEqual([]);
+    });
+
+    test(`${action}: a text that a later save brought is not judged, but shown`, async ({
+      page,
+    }) => {
+      const { server } = await listed(page);
+      const first = await sendAndHold(page, server, 'its own button', { text: NEWER });
+      first.answer(500);
+      await expect.poll(() => due(page, 'edTryAgain')).toEqual([1000]);
+      await page.locator(button).click();
+      await box(page).fill(NEWEST); // typed after the press; the next try takes it
+      await tryAgain(page);
+      await landedAndAnswered(page, server, [OLDER, NEWEST]);
+      await expect(page.locator('#loc-pending-list')).toContainText(NEWEST);
+      await expect(page.locator(button)).toBeEnabled();
+      await settled(page);
+      expect(server.judged).toEqual([]);
+      expect(server.held[SEG].content).toBe(NEWEST);
+      await expect(box(page)).toHaveValue(NEWEST);
+      expect(server.opened).toEqual([MODULE]);
+    });
+
+    test(`${action}: both buttons are off while it waits, and on again if it is refused`, async ({
+      page,
+    }) => {
+      const { server, dialogs } = await listed(page);
+      const first = await sendAndHold(page, server, 'its own button', { segmentId: OTHER });
+      await page.route('**/api/localization-editor/loc-edit/*/*', (route) =>
+        route.fulfill({ status: 500, json: { error: 'stub' } })
+      );
+      await page.locator(button).click();
+      for (const b of ['.loc-approve', '.loc-reject']) await expect(page.locator(b)).toBeDisabled();
+      first.answer('ok');
+      await expect.poll(() => dialogs.at(-1)).toContain(`alert:${UI.common.errorPrefix}`);
+      for (const b of ['.loc-approve', '.loc-reject']) await expect(page.locator(b)).toBeEnabled();
+    });
+  }
 
   test('two approvals right after each other: the next save is no conflict', async ({ page }) => {
     const { server, questions } = await openUnit(page, { localized: true, review: true });

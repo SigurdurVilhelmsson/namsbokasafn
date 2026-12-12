@@ -646,23 +646,33 @@
         { credentials: 'include' }
       );
 
-      var enforced = !!data.enforceLocalizationReview;
-      banner.style.display = enforced ? 'block' : 'none';
-
-      var pending = (data.edits || []).filter(function (e) {
-        return e.status === 'pending';
-      });
-
-      // Head-editors get the approve/reject panel when there is work to review
-      if (enforced && edIsHeadEditor() && pending.length > 0) {
-        panel.style.display = 'block';
-        edRenderPendingList(pending);
-      } else {
-        panel.style.display = 'none';
-      }
+      edShowReviewState(data);
     } catch {
       // Non-fatal — the editor still works without the review panel
       banner.style.display = 'none';
+      panel.style.display = 'none';
+    }
+  }
+
+  /** The edits of a pending-edits answer that wait for review. */
+  function edPendingOf(data) {
+    return (data.edits || []).filter(function (e) {
+      return e.status === 'pending';
+    });
+  }
+
+  /** Draw the banner and the panel from a pending-edits answer. */
+  function edShowReviewState(data) {
+    var enforced = !!data.enforceLocalizationReview;
+    document.getElementById('loc-review-banner').style.display = enforced ? 'block' : 'none';
+
+    // Head-editors get the approve/reject panel when there is work to review
+    var pending = edPendingOf(data);
+    var panel = document.getElementById('loc-pending-panel');
+    if (enforced && edIsHeadEditor() && pending.length > 0) {
+      panel.style.display = 'block';
+      edRenderPendingList(pending);
+    } else {
       panel.style.display = 'none';
     }
   }
@@ -687,36 +697,49 @@
           '</div>' +
           '</div>' +
           '<div class="loc-pending-actions">' +
-          '<button class="btn btn-secondary btn-sm loc-approve" data-id="' +
-          e.id +
-          '">Samþykkja</button>' +
-          '<button class="btn btn-secondary btn-sm loc-reject" data-id="' +
-          e.id +
-          '">Hafna</button>' +
+          '<button class="btn btn-secondary btn-sm loc-approve">Samþykkja</button>' +
+          '<button class="btn btn-secondary btn-sm loc-reject">Hafna</button>' +
           '</div>' +
           '</div>'
         );
       })
       .join('');
 
-    list.querySelectorAll('.loc-approve').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        edReviewPending(btn.getAttribute('data-id'), 'approve');
+    list.querySelectorAll('.loc-pending-row').forEach(function (row, i) {
+      row.querySelector('.loc-approve').addEventListener('click', function () {
+        edReviewPending(pending[i], 'approve', row);
       });
-    });
-    list.querySelectorAll('.loc-reject').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        edReviewPending(btn.getAttribute('data-id'), 'reject');
+      row.querySelector('.loc-reject').addEventListener('click', function () {
+        edReviewPending(pending[i], 'reject', row);
       });
     });
   }
 
-  async function edReviewPending(editId, action) {
+  /**
+   * Approve or reject a held edit, in the unit's line. A save of the same segment puts its text into the same edit, so
+   * one that went before it there, or was sent since the list was drawn, may have changed what the edit holds. The
+   * person judged the text that the list showed: if it is no longer that one, the list is drawn again and nothing is
+   * sent.
+   * @param {{id: number, edited_content: string}} edit - as the list shows it
+   * @param {'approve'|'reject'} action
+   * @param {HTMLElement} row - its row in the list
+   */
+  async function edReviewPending(edit, action, row) {
     if (action === 'reject' && !window.confirm('Hafna þessari staðfærslu?')) return;
     var unit = edUnit;
+    var buttons = row.querySelectorAll('button');
+    edSetDisabled(buttons, true); // asked for: it may have to wait
     await edInTurn(unit.url, async function () {
       try {
-        await fetchJson(ED_API_BASE + '/loc-edit/' + editId + '/' + action, {
+        var data = await fetchJson(unit.url + '/pending-edits', { credentials: 'include' });
+        var asListed = edPendingOf(data).some(function (e) {
+          return e.id === edit.id && e.edited_content === edit.edited_content;
+        });
+        if (!asListed) {
+          if (edShowsUnit(unit)) edShowReviewState(data);
+          return;
+        }
+        await fetchJson(ED_API_BASE + '/loc-edit/' + edit.id + '/' + action, {
           method: 'POST',
           credentials: 'include',
           headers: { 'Content-Type': 'application/json' },
@@ -725,9 +748,15 @@
         // Approve writes to 04-localized-content/, so reload the module to reflect it
         if (edShowsUnit(unit)) await edReload();
       } catch (err) {
+        edSetDisabled(buttons, false);
         alert(UI.common.errorPrefix + err.message);
       }
     });
+  }
+
+  /** @param {Iterable<HTMLButtonElement>} buttons */
+  function edSetDisabled(buttons, disabled) {
+    for (const button of buttons) button.disabled = disabled;
   }
 
   function edRenderStats() {
@@ -1414,6 +1443,18 @@
     }
   }
 
+  /** Draw the rows again, and leave the person in the box they type in: a save can land while they do. */
+  function edDrawRowsAgain() {
+    var at = document.activeElement;
+    var place = /^ta-/.test(at.id) && [at.selectionStart, at.selectionEnd, at.scrollTop];
+    edRenderSegments();
+    var ta = place && document.getElementById(at.id);
+    if (!ta) return; // in no box, or the filter hides its row now
+    ta.focus({ preventScroll: true });
+    ta.setSelectionRange(place[0], place[1]);
+    ta.scrollTop = place[2];
+  }
+
   /** What stands beside "Vista allt" (edSave's `show`). */
   function edShowBulk(state, detail) {
     var globalInd = document.getElementById('global-save-indicator');
@@ -1436,7 +1477,7 @@
         if (globalInd.textContent === saved) globalInd.textContent = '';
       }, 3000);
 
-      edRenderSegments();
+      edDrawRowsAgain();
       edLoadReviewState();
 
       // Reset autosave timer to avoid redundant save right after manual save
@@ -1474,8 +1515,19 @@
   // BACK BUTTON
   // ----------------------------------------------------------------
 
+  /**
+   * Whether leaving now would drop something. That is an unsaved change, or the save of a row as it is
+   * (edSaveSingleSegment), which holds none: it ends with the unit like any other.
+   */
+  function edLeavingDropsWork() {
+    return (
+      Object.keys(edPendingChanges).length > 0 ||
+      (edUnit !== null && (edUnit.waiting.size > 0 || edUnit.sending.length > 0))
+    );
+  }
+
   document.getElementById('btn-back').addEventListener('click', function () {
-    if (Object.keys(edPendingChanges).length > 0) {
+    if (edLeavingDropsWork()) {
       if (!confirm(UI.confirm.leaveUnsaved)) return;
     }
     edClearDraft();
@@ -1489,7 +1541,7 @@
     edPendingChanges = {};
     edSelectedCategories = {};
     edLastServerSaveTime = null;
-    // Its saves end here, the one waiting to be tried again too: the question above said that its text is lost.
+    // Its saves end here, the one waiting to be tried again too: the question above was about them.
     var left = edUnit;
     edUnit = null;
     edOpening = null; // and a reload of it that is under way
@@ -1568,7 +1620,7 @@
 
       list.querySelectorAll('.vh-restore').forEach((btn) => {
         btn.addEventListener('click', () =>
-          edRestoreToVersion(parseInt(btn.getAttribute('data-version'), 10))
+          edRestoreToVersion(parseInt(btn.getAttribute('data-version'), 10), btn)
         );
       });
     } catch (err) {
@@ -1577,7 +1629,7 @@
     }
   }
 
-  async function edRestoreToVersion(version) {
+  async function edRestoreToVersion(version, button) {
     const ok = window.confirm(
       'Færa þessa einingu aftur í útgáfu ' +
         version +
@@ -1586,7 +1638,8 @@
     if (!ok) return;
 
     const unit = edUnit;
-    const unsaved = Object.assign({}, edPendingChanges);
+    const unsaved = Object.entries(edPendingChanges).map(([id, change]) => [id, change.content]);
+    edSetDisabled([button], true); // asked for: it may have to wait
     await edInTurn(unit.url, async function () {
       try {
         const result = await fetchJson(`${unit.url}/restore/${version}`, {
@@ -1613,13 +1666,13 @@
         // before the drafts are cleared, because the draft timer ticks during the reload and would write it back. The
         // file's new time is left to the reload: should it fail, the rows still hold the old texts, and a save of one
         // must be refused, not written over the restored version.
-        for (const segmentId of Object.keys(unsaved)) {
-          if (edPendingChanges[segmentId] === unsaved[segmentId])
-            delete edPendingChanges[segmentId];
+        for (const [segmentId, content] of unsaved) {
+          if (edPendingChanges[segmentId]?.content === content) delete edPendingChanges[segmentId];
         }
         edClearDraft();
         await edReload();
       } catch (err) {
+        edSetDisabled([button], false);
         alert(UI.common.errorPrefix + err.message);
       }
     });
@@ -1660,7 +1713,7 @@
       clearInterval(edDraftTimer);
       edDraftTimer = null;
     }
-    if (Object.keys(edPendingChanges).length > 0) {
+    if (edLeavingDropsWork()) {
       edSaveDraft(); // last-chance save to localStorage
       e.preventDefault();
       e.returnValue = '';
