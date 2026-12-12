@@ -2,7 +2,8 @@
 
 > **Proposed 2026-12-12. Not approved, nothing in it is built.** Status lives in the register. It replaces the approach
 > of `427f498b4` and `5f3426214` on `fix/c218-pass2-save-in-flight`, which stay on that local branch until [USER]
-> chooses. Whatever is chosen merges after the B1 freeze PR (the wide rule).
+> chooses. Whatever is chosen merges before the B1 freeze, after Pass 1's changes ([USER], 2026-12-12; until that ruling
+> it was to merge after the freeze PR).
 
 ## The problem
 
