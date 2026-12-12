@@ -1,15 +1,15 @@
 {
  "version": 1,
  "basename": "CNX_Chem_04_03_moleratio2_img",
- "renderHash": "590953c8ef2a9ac9",
- "composedHash": "590953c8ef2a9ac9",
+ "renderHash": "0af93bab2e4e25ed",
+ "composedHash": "0af93bab2e4e25ed",
  "composedVersion": "6",
  "composerVersion": "6",
  "blocks": {
   "Moles of C3H8": "Mól af C3H8",
   "Moles of CO2": "Mól af CO2",
   "Molecules of |CO2": "CO2-sameindir",
-  "Stoichiometric |factor": "Hlutfallaþáttur",
+  "Stoichiometric |factor": "Hlutfalla‐\nþáttur",
   "Avogadro’s|number": "Tala Avogadros"
  }
 }

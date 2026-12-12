@@ -225,14 +225,22 @@ describe('figure-text-config (§C140 ㊵)', () => {
     // their figures' first sidecars. CNX_Chem_02_03_MassSpec's and CNX_Chem_06_02_Hlevels' are part of the
     // same rulings: both figures were recomposed by name from the file the pin names. To undo those:
     // remove the two pins, pin the digest of the two that are left, and recompose the two by name.
+    // 🔴 AND ONCE MORE THE SAME WAY, THE SAME DAY: [USER] ruled "fix" on five pictures the eye check had
+    // reported (the register's entry of that date quotes the ruling). labelPlacements gains
+    // CNX_Chem_04_03_moleratio2_img, CNX_Chem_10_07_XRyDiff2 and CNX_Chem_21_01_BindEnergy, artworkEdits
+    // CNX_Chem_21_01_BindEnergy, and artworkPins CNX_Chem_04_03_moleratio2_img. The other two of the five,
+    // CNX_Chem_11_04_LabDistill and CNX_Chem_18_02_DownsCell, needed only a line break in their label file.
+    // The five were recomposed by name and COMPOSER_VERSION stays '6'. To undo it: remove those entries,
+    // pin 'ff90c8f7d0ef336c', 'cfff0d7ac05b416b' and '2ca6c33969bdeb98' again, take the line breaks out of
+    // the label files, and recompose the five by name.
     6: {
       heldBlockValues: '17769c441323814e',
-      artworkEdits: 'ff90c8f7d0ef336c',
+      artworkEdits: 'b9b4742c27b1f66f',
       anchorExclusions: 'f1a929f8f6199a57',
       sourceAlignedBoxes: '2ca51092578564eb',
       maskSupersample: '0a692c3f118ad2e5',
-      labelPlacements: 'cfff0d7ac05b416b',
-      artworkPins: '2ca6c33969bdeb98',
+      labelPlacements: '208c28e1e10fe72c',
+      artworkPins: 'cc970e4b6dc42e23',
     },
   };
 

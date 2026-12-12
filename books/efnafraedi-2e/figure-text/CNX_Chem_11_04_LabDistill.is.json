@@ -1,8 +1,8 @@
 {
  "version": 1,
  "basename": "CNX_Chem_11_04_LabDistill",
- "renderHash": "2703891cc2cd2d61",
- "composedHash": "2703891cc2cd2d61",
+ "renderHash": "54548586a077ffa8",
+ "composedHash": "54548586a077ffa8",
  "composedVersion": "6",
  "composerVersion": "6",
  "blocks": {
@@ -14,7 +14,7 @@
   "Sample|mixture": "Sýnisblanda",
   "Stirrer/heat plate": "Hræri/hitunarplata",
   "Heat source": "Hitagjafi",
-  "Receiving|flask": "Söfnunarkolba",
+  "Receiving|flask": "Söfnunar‐\nkolba",
   "Still|receiver": "Móttöku‐\nstykki"
  },
  "mtAlternatives": {

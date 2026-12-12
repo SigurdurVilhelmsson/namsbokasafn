@@ -1,8 +1,8 @@
 {
  "version": 1,
  "basename": "CNX_Chem_18_02_DownsCell",
- "renderHash": "e3ed2fe873e17f99",
- "composedHash": "e3ed2fe873e17f99",
+ "renderHash": "9401aa2cabf37014",
+ "composedHash": "9401aa2cabf37014",
  "composedVersion": "6",
  "composerVersion": "6",
  "blocks": {
@@ -13,7 +13,7 @@
   "Iron|screen": "Járnnet",
   "Na outlet": "Úttak fyrir Na",
   "Anode (+)": "Anóða (+)",
-  "Voltage|source": "Spennugjafi",
+  "Voltage|source": "Spennu‐\ngjafi",
   "Cathode (–)": "Katóða (–)"
  },
  "mtAlternatives": {

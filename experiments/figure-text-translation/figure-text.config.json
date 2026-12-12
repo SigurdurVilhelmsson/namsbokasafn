@@ -86,6 +86,12 @@
       "edition": "first-edition",
       "file": "Ch_06/Source_File/CNX_Chem_06_02_Hlevels.pdf",
       "reason": "[USER] 2026-12-12, the display-case rulings: this is the drawing the published picture was made from. The updates tree's file of the same name has the same labels, but its lower half is empty."
+    },
+    "CNX_Chem_04_03_moleratio2_img": {
+      "kind": "override",
+      "edition": "first-edition",
+      "file": "Ch_04/Source_File/CNX_Chem_04_03_moleratio2_img.pdf",
+      "reason": "[USER] 2026-12-12, one of the five open faults ruled fix: the updates tree's file holds the same boxes and labels on a page more than three times as tall, so most of the picture is an empty area. This file is cropped as the published picture is. Its lines are the lighter grey that live has too; the updates file and the published picture have them darker."
     }
   },
   "_artworkPins": "§C140 ㊵. {basename: {kind, edition, file, reason}}: the ONE file a figure's artwork is taken from. `edition` is a key of this book's trees in sources.local.json; `file` is a path inside that tree, never a stem or a pattern. kind `alias` fills a hole in the delivery, and is refused as pin-conflict once any file matches the basename, exactly or folded. kind `override` deliberately replaces the normal lookup. A missing file is refused as pin-missing, never a fall-back; a malformed entry as pin-invalid; two pins naming one file as pin-conflict. A pin lands in the commit that runs its buy, after tools/lib/figure-config-validate.js passes locally: CI runs only after the money is spent.",
@@ -349,6 +355,21 @@
           }
         ],
         "note": "[USER] 2026-12-12, the display-case rulings: the brace that joins the two pointer lines above the graphite. No web font draws it, so it is drawn from the outline in the source file."
+      }
+    ],
+    "CNX_Chem_21_01_BindEnergy": [
+      {
+        "op": "move-edge",
+        "edge": "right",
+        "to": 104.0,
+        "select": [
+          {
+            "paint": "fill",
+            "colour": ["k", 0.0, 0.0, 0.0, 0.0],
+            "bbox": [55.5, 61.667, 88.0, 73.667]
+          }
+        ],
+        "note": "[USER] 2026-12-12, one of the five open faults ruled fix: the white box behind the word is widened with it, so no grid line runs through the letters. labelPlacements moves the word clear of the curve."
       }
     ]
   },
@@ -682,6 +703,39 @@
         "align": "right",
         "size": 7.2,
         "reason": "[USER] 2026-12-12, the display-case rulings: each bar name ends under its own bar, as in the source, and starts inside the picture."
+      }
+    },
+    "CNX_Chem_21_01_BindEnergy": {
+      "Fusion": {
+        "align": "left",
+        "at": [[54, 64.05]],
+        "size": 7.5,
+        "reason": "[USER] 2026-12-12, one of the five open faults ruled fix: the Icelandic word is twice as long as the English one, so it starts just right of the curve and is drawn at the size of the other process name. artworkEdits widens the white box behind it."
+      }
+    },
+    "CNX_Chem_10_07_XRyDiff2": {
+      "X-ray source": {
+        "align": "left",
+        "reason": "[USER] 2026-12-12, one of the five open faults ruled fix: the label keeps the source's size and left edge. It was drawn smaller to end before the label beside it, and the two read as one line."
+      },
+      "Collimator to|focus beam": {
+        "align": "left",
+        "at": [[80, 62.8], [80, 52.0]],
+        "words": [2, 3],
+        "reason": "[USER] 2026-12-12, one of the five open faults ruled fix: moved 16 pt right, still under its pointer, to leave a clear gap after the label before it at full size."
+      }
+    },
+    "CNX_Chem_04_03_moleratio2_img": {
+      "Stoichiometric |factor": {
+        "align": "center",
+        "at": [[110.8, 13.4], [110.8, 2.6]],
+        "reason": "[USER] 2026-12-12, one of the five open faults ruled fix: the pinned drawing is cropped just under its last text line, so both lines are lifted 1.7 pt to keep the letter below the line inside the picture. The label is centred between the two boxes."
+      },
+      "Avogadro’s|number": {
+        "align": "center",
+        "at": [[249.4, 13.4], [249.4, 2.6]],
+        "words": [1, 1],
+        "reason": "[USER] 2026-12-12, one of the five open faults ruled fix: lifted 1.7 pt like the label beside it, for the same reason: the g would be cut at the bottom edge."
       }
     }
   },
