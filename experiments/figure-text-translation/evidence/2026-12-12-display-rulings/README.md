@@ -3,7 +3,8 @@
 On 2026-12-12 [USER] ruled on 103 cases on a private page, "Display cases to rule on": chemistry pictures and pages
 whose release version showed a fault that the live page does not have. The rule behind it is [USER]'s of 10
 December: "a case the live page lacks is fixed or accepted in writing before the sync, and one live already shows
-holds nothing back". 99 cases were ruled fix, 4 accept.
+holds nothing back". 99 cases were ruled fix, 4 accept. Later that day [USER] ruled on the 57 faults that looking at the
+pictures had turned up: five to fix, and the other 52 accepted as they are (§4).
 
 The fixes are on the branch `fix/chem-display-rulings-2026-12-12`, cut from `c89d2f6ee`. This folder holds the
 rulings and the checks. Status and what is still open: the campaign register's 2026-12-12 ⏭ entry for the display
@@ -18,7 +19,7 @@ cases. The drawing tool's side: figure register ㉓ (`experiments/figure-text-tr
 | §5 `website-checks/` | five runs of the website's checks, their one failure, its cause, and the fixed pages |
 | §6 `prod-check/` | two count-only checks [USER] can run on production before the merge |
 
-Nothing was bought: 0 ISK. Claude Code agents did the two passes of §4; no other check called a model.
+Nothing was bought: 0 ISK. Claude Code agents did the two passes of §4 and its second look; no other check called a model.
 
 **Redactions.** In the copied scripts, `<repo>`, `<vefur>` and `<path>` stand for local checkouts and files. Of the
 agents' work in §4 only the structured fields are kept, not their text. `rulings.json` leaves out the page's
@@ -29,9 +30,11 @@ address, its versions and the time stamps of the single answers.
 - **`rulings.json`** holds the 103 cases: the page's title, place, reason, proposed fix and proposed words, the
   ruling, and whether it was given on the case or on its group ("accept the recommendations in this group"). [USER]
   accepted the recommendation in every case and saved no note and no other wording.
-- **`words/values.tsv`** lists the 334 label values changed, in 149 figures, with the value before and after (`\n` is
-  a line break). 301 are the page's words, 7 are its words with a line break added, 18 change only a line break and 4
-  restore a line layout. An eighth line break, the fuel cell's, was added after §4. The values are the API's or
+- **`words/values.tsv`** lists the 336 label values changed, in 149 figures, with the value before and after (`\n` is
+  a line break). Of the 334 made for the page's cases, 301 were the page's words, 7 its words with a line break added,
+  18 changed only a line break and 4 restored a line layout; the fuel cell's line break came after §4. The five
+  pictures ruled on later added a line break to a ruled word (4.3's *Hlutfallaþáttur*) and to two labels no case had
+  named (`fault 52`, `fault 85`). The values are the API's or
   earlier rulings' before, and [USER]'s rulings after; `books/efnafraedi-2e/figure-label-status.json` records them as
   provisional.
   - **4 were not on the page.** They carry a case's reason, or a sister row's word, over to another label of the same
@@ -52,7 +55,8 @@ So the 153 changed pictures changed because their words or their table entries d
 
 After the review of the branch two refusals were added to the drawing code and one to the placement table. The 33
 figures with a placement, a drawing edit or one of the two new pins were then redrawn with `figure-run.js`: every copy and
-every label file came out byte for byte as committed.
+every label file came out byte for byte as committed. The five pictures of §4's last part were changed after that, through
+the label files and the tables only.
 
 ## 3. `render-check/`: the pages changed as predicted
 
@@ -61,8 +65,9 @@ should change, and to what size. `compare.py` then compares the rendered pages w
 (`prediction.json`, `compare.txt`):
 
 - 50 pages and 153 published pictures change; nothing is added or removed.
-- 177 declared heights change, all as predicted: 175 by 1 or 2 px, because a height is now worked out from the
-  drawing's unrounded size; 2 because the figure (MassSpec, Hlevels) is now made from another drawing.
+- 178 declared heights change, all as predicted: 175 by 1 or 2 px, because a height is now worked out from the
+  drawing's unrounded size; 3 because the figure (MassSpec, Hlevels, and 4.3's second mole-ratio chart) is now made
+  from another drawing.
 - 2 figures show OpenStax's own picture. One of them, Figure 6.21, loses its review mark with it.
 - 3 double glosses are gone, 2 in section 14.1 and 1 in section 19.2.
 - All 701 published translated pictures that have a `media/` source equal it, and no page holds a raw `[[`.
@@ -72,6 +77,9 @@ Hlevels the predictor was wrong: it assumed the old declared width stays, but th
 own size. For section 20.4's amide1 the code was wrong: the height is exactly 212.5 px, and dividing before
 multiplying made it 212 instead of 213. That was fixed test-first. The predictor was corrected after that first
 comparison, so the final match is not blind on those three tags.
+
+For the five pictures ruled on later, both scripts were run again on the rendered pages of chapters 4, 10, 11, 18 and 21.
+One more tag changes, the mole-ratio chart's in section 4.3 (424 px high before, 136 now), and nothing else.
 
 After the review of the branch, two small changes to the page code (a gloss for a term that holds a comma or a
 parenthesis, and exact halves in point sizes) were checked the same way: the whole book was injected and rendered again,
@@ -95,7 +103,7 @@ on the enlarged pictures.
   - 8 came from this branch's own words or placements, and are fixed on the branch (the fuel cell's label, "Fast
     efni" in three tables, Exposure1's line spacing, the edge of "Sýnilegt ljós", and the electron source label). The
     same legend fix was made in the fourth table;
-  - 57 are open. None was a case on the ruling page, so [USER] has not ruled on them.
+  - 57 were open when the look was done. None was a case on the ruling page. [USER] ruled on them later that day (below).
     - 50 were in the release before this branch. The re-check rates 5 of them as something a reader would notice:
       `04_03_moleratio2_img`, `10_07_XRyDiff2`, `11_04_LabDistill`, `18_02_DownsCell` and `21_01_BindEnergy`.
     - 7 come from this branch's own words or placements, in 6 figures: a label is set smaller than its neighbours
@@ -103,6 +111,26 @@ on the enlarged pictures.
       touches a fibre's end (`03_01_exocytosis-88f6`) or takes a third line (`21_06_Exposure2`). 3 are minor and 4
       trivial.
     - Over all 57: 5 a reader would notice, 30 minor, 22 trivial.
+
+**The ruling on the 57,** [USER], 2026-12-12: "Yes, add the fixes for the five noticeable pictures (18.2 Downs cell, 11.4 distillation, 21.1 binding energy, Figure 10.66, 4.3 mole-ratio chart) to PR #990, and I accept the other 52 faults as they are. Record both in the register and update the dashboard to match. Leave the merge to me."
+
+- **The five are fixed on the branch.** *Spennugjafi* (`18_02_DownsCell`) and *Söfnunarkolba* (`11_04_LabDistill`) break
+  in two lines, as live's do. *Kjarnasamruni* (`21_01_BindEnergy`) starts right of the curve, and the white box behind it
+  is widened. In `10_07_XRyDiff2` *Röntgengeislagjafi* has the source's size again, and the label beside it moves 20 pt
+  right. `04_03_moleratio2_img` is drawn from another source file (next point).
+- ⚠️ **4.3's chart now has paler lines.** The file it was drawn from has a page more than three times as tall as the
+  published picture, and the tools cannot crop a drawing. The other file OpenStax supplied, in the tree this tool calls
+  `first-edition` (it is the main delivery of Chemistry 2e), is cropped as published. But it is the drawing from before
+  OpenStax's contrast revision: its lines are rgb 128,129,132, as live's are, and the published picture's are 88,87,92.
+  Against the blue ground that is a contrast of about 3 to 1 instead of more than 5 to 1. The text is not affected. The
+  selected tree normally wins over the main delivery ([USER], 2026-09-04), so this figure is an exception to that ruling.
+- **The other 52 are accepted as they are:** 30 minor and 22 trivial, 45 from before this branch and 7 from its own words
+  or placements. `faults.tsv` names each one.
+- **A second look** (`five-second-look.tsv`): two other agents looked at the five new pictures, and a third re-checked
+  each report. The five faults are gone. Two trivial faults in the same pictures had not been reported before, so the
+  ruling does not cover them: *Sýnisblanda* in `11_04_LabDistill` stands a little below the end of its pointer, and the
+  two process names in `21_01_BindEnergy` are set smaller than the axis numbers. One report, that the gap in `10_07_XRyDiff2` was still small,
+  led to the last 4 pt of its move, which Claude looked at and the agents did not.
 
 The outcome column is Claude's; "live has it" and the severity are the re-checkers'. For "there before", Claude compared
 the picture of `c89d2f6ee` with the new one where the fault touches a label this branch changed, and for the five; the
@@ -134,7 +162,12 @@ efni's `main` of that day. Each run copies efni's content in and runs the browse
 A first walk of the fixed pages was thrown away: the preview server had stopped after 14 sections. The walk reports
 sections it could not open, and the kept files hold none.
 
-The pictures redrawn after §4 came after the walk. No page's HTML changed with them, and their sizes did not.
+The first pictures redrawn after §4 came after the walk. No page's HTML changed with them, and their sizes did not. The
+five ruled on later do change a page, so the 38 sections with pictures in their chapters (4, 10, 11, 18, 21) were read
+again, with the release's reader: no count moves (`walk-five-chapters.json`, 818 pages read). Two earlier tries were
+thrown away, because the preview still served an old page or cut a picture short; the kept one was started after all six
+changed files were fetched and found equal to the committed ones. The last change to `10_07_XRyDiff2` came after it and
+moves one label only.
 
 **Blind spot.** The walks ran at 1280 × 720 in Chromium, in a private preview. The website's own checks have not yet
 run on these pages: they read efni's `main`.

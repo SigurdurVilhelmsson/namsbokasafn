@@ -102,7 +102,7 @@ stoich	04_03_flowchart	Stoichiometric|factor	Efnajöfnustuðull	Hlutfallaþáttu
 stoich	04_03_map2_img	Stoichiometric|factor	Efnajöfnustuðull	Hlutfallaþáttur
 stoich	04_03_map3_img	Stoichiometric|factor	Efnajöfnustuðull	Hlutfallaþáttur
 stoich	04_03_moleratio1_img	Stoichiometric |factor	Efnajöfnustuðull	Hlutfallaþáttur
-stoich	04_03_moleratio2_img	Stoichiometric |factor	Efnajöfnustuðull	Hlutfallaþáttur
+stoich	04_03_moleratio2_img	Stoichiometric |factor	Efnajöfnustuðull	Hlutfalla‐\nþáttur
 sandwich	04_04_sandwich	Provided with:	Fylgir með:	Við fáum:
 stoich	04_05_combmap_img	Stoichiometric|factor	Hlutfalls‐\nstuðull	Hlutfalla‐\nþáttur
 sample	04_05_combustion	Sample	Sýnishorn	Sýni
@@ -191,6 +191,7 @@ helium	11_03_gasdissolv	helium	helín	helíum
 solute	11_03_solubility	Solubility (g solute per 100 g H2O)	Leysni (g af uppleystu efni í 100 g af H2O)	Leysni (g af leystu efni í 100 g af H2O)
 ex03steps	11_04_EX03Steps_img	Change in|boiling|point	Suðumarksbreyting	Breyting á\nsuðumarki
 osmotic	11_04_Ex08Steps_img	Osmotic|pressure	Osmótískur þrýstingur	Flæði‐\nþrýstingur
+fault 52	11_04_LabDistill	Receiving|flask	Söfnunarkolba	Söfnunar‐\nkolba
 labdistill	11_04_LabDistill	Still|receiver	Eimingarílat	Móttöku‐\nstykki
 osmotic	11_04_osmosis	Osmotic|pressure	Osmósuþrýstingur	Flæðiþrýstingur
 atm	11_04_phasediag	1 atm	1 loftþrýstingur	1 atm
@@ -271,6 +272,7 @@ tables	18_01_PeriodicPU3	americium	amerikíum	ameríkíum
 tables	18_01_PeriodicPU3	curium	kúríum	curíum
 tables	18_01_PeriodicPU3	thulium	þúlíum	túlíum
 tables	18_01_PeriodicPU3	ytterbium	ýtterbíum	ytterbíum
+fault 85	18_02_DownsCell	Voltage|source	Spennugjafi	Spennu‐\ngjafi
 downscell	18_02_DownsCell	Iron|screen	Járnskermur	Járnnet
 downscell	18_02_DownsCell	Cathode (–)	Katþóða (–)	Katóða (–)
 answer-shapes	18_08_Exercise8a_img	Tetrahedral	Fjórflettu-	Ferflötungslaga

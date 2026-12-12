@@ -1,6 +1,6 @@
 files added [] 0 | removed [] 0
 changed files Counter({'.svg': 153, '.html': 50})
-{'img height as predicted': 177, 'OTHER': 4, 'retired img': 2}
+{'img height as predicted': 178, 'OTHER': 4, 'retired img': 2}
 predicted but unchanged: []
 of the 12 either-way tags, moved: []
 OTHER ('chapters/06/6-3-throun-skammtakenningarinnar.html', '<figure id="CNX_Chem_06_03_Oshapes" data-figure-number="6.21" data-figure-review="mt-preview">', '<figure id="CNX_Chem_06_03_Oshapes" data-figure-number="6.21">')
