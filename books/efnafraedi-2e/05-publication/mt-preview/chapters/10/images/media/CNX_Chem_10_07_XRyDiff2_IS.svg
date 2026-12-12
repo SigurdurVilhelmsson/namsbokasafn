@@ -4647,13 +4647,13 @@ DEALINGS IN THE FONT SOFTWARE.
 <text x="160.980" y="141.264" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">Myndflötur</text>
 <text x="120.475" y="33.941" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">Kristallað</text>
 <text x="120.475" y="44.939" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">efni</text>
-<text x="63.953" y="110.523" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">Geislasafnari til</text>
-<text x="63.953" y="121.521" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">að beina geisla</text>
+<text x="80.000" y="110.610" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">Geislasafnari til</text>
+<text x="80.000" y="121.410" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">að beina geisla</text>
 <text x="61.105" y="141.263" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">Röntgenbeygja</text>
 <text x="250.210" y="141.263" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">Röntgenbeygjumynstur</text>
 <text x="291.560" y="18.893" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">Röntgengeisli</text>
 <text x="233.538" y="7.594" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">Beygðir röntgengeislar</text>
-<text x="0.342" y="121.004" font-family="FigIS" font-weight="400" font-size="7.500" fill="#231f20" xml:space="preserve" style="font-kerning:none">Röntgengeislagjafi</text>
+<text x="0.342" y="121.004" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve" style="font-kerning:none">Röntgengeislagjafi</text>
 <text x="94.389" y="170.681" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve">(a)</text>
 <text x="290.993" y="170.681" font-family="FigIS" font-weight="400" font-size="9.000" fill="#231f20" xml:space="preserve">(b)</text>
 </g>
