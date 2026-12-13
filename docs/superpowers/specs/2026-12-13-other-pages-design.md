@@ -36,7 +36,8 @@ them repeats.
 - A returned row you have since confirmed leaves the list.
 
 **IR-19, the rest. An answer reaches the person who asked.** Today the answer to a reviewer's question is shown only
-inside the unit. Heim gets a list for the person who asked, with the first words of each answer and a link to the row.
+inside the unit. Heim gets a list for the person who asked, with the first words of each answer, who wrote it (by the
+name Heim shows today, which is the sign-in address) and a link to the row.
 
 **IR-30. "Forskoðun" shows the pictures.** They are missing today because the page asks for them at the reader site's
 address. The preview still leaves out the exercises, the summary and the key equations, so 891 of the 1,149 pictures can
@@ -47,7 +48,8 @@ be seen there.
 
 **IR-28. One name for each section, and numbers that agree.**
 
-- A section is called "9.1 Gasþrýstingur" everywhere, instead of its id, or the book's English title.
+- A section is called "9.1 Gasþrýstingur" on the cards, in Yfirlestrar, in Heim's lists and on Framvinda, instead of its
+  id or the book's English title.
 - Six chapter titles in the menus change to the ones the chapters themselves show, for example "Varmefnafræði" → "Varmaefnafræði".
 - Framvinda counts confirmed rows in its bars and percentages. It never shows 100% while a row is left. Its three English
   lines become Icelandic.
@@ -73,7 +75,9 @@ section cards can be opened with the keyboard. The faint grey text can be made r
 - **Úthlutanir does not ask "are you sure?".** The question would come at every arrow press.
 - The preview shows the text as it was last prepared, never what you just saved. References still show "?". It looks
   plainer than the reader site.
-- Pass 2's headings, Bækur, Stjórnandi, notices and e-mails keep today's names until after the study.
+- Pass 2's headings, Bækur, Stjórnandi, the management part of Heim, the glossary worklist, the activity lines, notices
+  and e-mails keep today's names until after the study.
+- In Úthlutanir, a choice that was not saved is dropped without a question when you leave the page or change book.
 - A title that an editor changes shows in the lists only after saving to files, which is on hold for chemistry.
 - The other books keep the titles they have today.
 
@@ -90,51 +94,53 @@ section cards can be opened with the keyboard. The faint grey text can be made r
 
 ## 5. One order for all three designs
 
-Pass 1 comes first. The days are estimates from reading the code, tests included, and can be wrong in both directions.
+Pass 1 comes first, as you ruled. The days are estimates from reading the code, tests included, and can be wrong in
+both directions.
 
 1. The first design.
-2. The second design, rows 1 to 6 of its table.
+2. The second design, all nine rows.
 3. This design, in the order below.
-4. The second design, rows 7 to 9.
 
-**I ask for one exception:** IR-26 goes in before the second design's IR-15, because both use the same few lines that run
-when the page opens. It is one to two hours (question 1).
+**I ask for three exceptions (question 1).** IR-26 goes in just before the second design's IR-15 (its row 5), because
+both use the same few lines that run when the page opens. IR-22 and IR-21 go in before the second design's rows 7 to 9:
+the first decides who holds which chapter, and the second tells editors that nothing waits when something does.
 
-| Order | What                                                | Work          | On a timed page? | Why here                                                        |
-| ----- | --------------------------------------------------- | ------------- | ---------------- | --------------------------------------------------------------- |
-| 1     | IR-22, "Vista" in Úthlutanir                        | half a day    | no               | Has to be live before you assign the chapters                   |
-| 2     | IR-26, the chapter box                              | 1 to 2 hours  | yes              | Small; comes before IR-15                                       |
-| 3     | IR-21 with the rest of IR-19                        | 1.5 to 2 days | no               | The only fault here that says nothing is left when something is |
-| 4     | IR-30, pictures in the preview                      | 4 to 6 hours  | yes              |                                                                 |
-| 5     | IR-28, the numbers on Framvinda                     | half a day    | no               | Gives the count that the next row uses                          |
-| 6     | IR-24, the count on the cards and Heim              | 1 day         | yes              |                                                                 |
-| 7     | IR-28, the names                                    | 1 to 1.5 days | yes              | Cards, Yfirlestrar and the chapter menu first                   |
-| 8     | IR-25, "Til baka"                                   | half a day    | yes              | After both Pass 1 designs, which change the same file           |
-| 9     | IR-29, the theme button and the cards by keyboard   | half a day    | yes              |                                                                 |
-| 10    | IR-27, the folded part, "Viðaukar", only your books | half a day    | no               |                                                                 |
-| 11    | IR-23, the menu line                                | 1 to 2 hours  | yes              | Until then the address can be sent to the editors               |
-| 12    | IR-29, the grey                                     | 2 hours       | yes              | Last, so it can be judged on the finished pages                 |
-| 13    | IR-27, the Aðlögun link                             | 1 hour        | yes (the menu)   | Needs new guide text                                            |
+| Order | What                                                | Work                  | On a timed page? | Why here                                                                              |
+| ----- | --------------------------------------------------- | --------------------- | ---------------- | ------------------------------------------------------------------------------------- |
+| –     | IR-26, the chapter box                              | 1 to 2 hours          | yes              | Just before the second design's IR-15                                                 |
+| 1     | IR-22, "Vista" in Úthlutanir                        | half a day            | no               | Has to be live before you assign the chapters                                         |
+| 2     | IR-21 with the rest of IR-19                        | 1.5 to 2 days         | no               | The only fault here that says nothing is left when something is                       |
+| 3     | IR-30, pictures in the preview                      | 4 to 6 hours          | yes              |                                                                                       |
+| 4     | IR-28, the numbers on Framvinda                     | half a day            | no               | Gives the count that row 6 uses                                                       |
+| 5     | IR-28, the names, chapter titles first              | 1 to 1.5 days         | yes              | Row 6 puts chapter titles on Heim; six in the data file differ from the chapters' own |
+| 6     | IR-24, the count on the cards and Heim              | 1 day                 | yes              |                                                                                       |
+| 7     | IR-25, "Til baka"                                   | half a day            | yes              | Changes the same file as both Pass 1 designs                                          |
+| 8     | IR-29, the theme button and the cards by keyboard   | half a day            | yes              |                                                                                       |
+| 9     | IR-27, the folded part, "Viðaukar", only your books | half a day            | no               |                                                                                       |
+| 10    | IR-23, the menu line                                | 1 to 2 hours          | yes              | Until then the address can be sent to the editors                                     |
+| 11    | IR-29, the grey                                     | 2 hours               | yes              | Last, so it can be judged on the finished pages                                       |
+| 12    | IR-27, the Aðlögun link                             | 1 hour, and the guide | yes (the menu)   | Needs new guide text, not written yet                                                 |
 
 What misses the date: a "yes" row waits until after the study. A "no" row could also come later, between the freeze and
 the end of the study, if you allow it.
 
-**Approaches.** (1) This order, in five or six small branches, stopping when the date comes (recommended). (2) The ten
-cards before the second design's last rows, whatever the date. That puts other pages ahead of Pass 1, against your
-ruling. (3) Only rows 1 to 3. What can mislead or do harm is mended, and the rest waits until after the study.
+**Approaches.** (1) This order, with the three exceptions, in five or six small branches, stopping when the date comes
+(recommended). (2) The same order without the exceptions, exactly as ruled: IR-22 and IR-21 then wait until the whole of
+Pass 1 is in, and may miss the date. (3) Only rows 1 and 2 of this design, and the rest after the study.
 
 ## 6. For [USER]
 
 **Questions.** My recommendation is yes to each, except where it says otherwise.
 
-1. May IR-26 go in before the second design is finished? You ruled that Pass 1 always comes first. This one is on the
-   Pass 1 page, but it is in this list.
+1. May the three exceptions in section 5 go ahead of Pass 1: IR-26 before the second design's IR-15, and IR-22 and IR-21
+   before its rows 7 to 9? You ruled that Pass 1 always comes first, so these are yours.
 2. IR-21: may a returned row leave the editor's Heim when someone else has since edited the same row? Otherwise Heim leads
    to a row that shows no reason.
 3. IR-19 and IR-21: may a question leave the author's Heim once they have answered it, when it goes to the asker's Heim
    at the same time? It comes back when the asker, or someone else, writes again.
 4. IR-15 in the second design: may "Halda áfram við bút 61" mean the first unhandled row after your own last work in that
-   unit? Then nothing needs to be stored, and it works in every browser. The second design said "stored per person".
+   unit? Then nothing needs to be stored, and it works in every browser. The second design now says this, pending your
+   answer.
 5. IR-27: may head editors stop seeing other books in the management part of Heim?
 6. IR-27: may the Aðlögun link be hidden from head editors until a unit can be opened there? This changes your answer of
    14 November (answer 12), so I ask. I suggest leaving it until after the study, since the guide names the link in four
@@ -147,11 +153,13 @@ ruling. (3) Only rows 1 to 3. What can mislead or do harm is mended, and the res
    so during the study the guide should change only by a noted decision.
 
 **To decide after a count.** Without the limit, old returned rows come back on Heim. Some can be in a book or a chapter
-that the editor can no longer change. Before IR-21 merges, one count in production shows how many there are, by book and
-status only. It must not be by chapter, because one person holds a chapter. A second count, of old review requests by
-book and status, shows whether Framvinda's third line can ever appear.
+that the editor can no longer change. Before IR-21 merges, two totals from production show how many: the returned rows by
+book and status, and the number of them in a chapter their author no longer holds, as one number. Neither may be grouped
+by chapter, because one person holds a chapter. A third total, of old review requests by book and status, shows whether
+Framvinda's third line can ever appear.
 
-**Wording to approve.** Everything else reuses text that the pages show today.
+**Wording to approve.** Everything else reuses text that the pages show today, except the guide text for IR-27's link,
+which is written only if you answer yes to question 6.
 
 | Where                                                   | Suggested text                                                                                                                                                                                                          |
 | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -166,8 +174,8 @@ book and status, shows whether Framvinda's third line can ever appear.
 | IR-23, the menu                                         | Leiðbeiningar                                                                                                                                                                                                           |
 | IR-30, when there is nothing to show (in English today) | Engin þýðing er tilbúin til forskoðunar í þessari einingu.                                                                                                                                                              |
 | The guide, at Forskoðun (IR-30)                         | Forskoðun sýnir textann eins og hann var síðast undirbúinn fyrir vefinn. Breytingar sem þú hefur vistað sjást ekki þar fyrr en þær hafa verið færðar í skrár. Æfingar, samantekt og lykiljöfnur sjást ekki í forskoðun. |
-| The guide, at Kaflarnir þínir (IR-24)                   | … hver með heiti sínu, fjölda afgreiddra búta og tengli sem opnar kaflann í **Ritli**                                                                                                                                   |
-| The guide, about the section cards (IR-24)              | Á spjaldi hverrar einingar stendur hve margir bútar eru afgreiddir, þ.e. breyttir eða staðfestir.                                                                                                                       |
+| The guide, at Kaflarnir þínir (IR-24)                   | … hver með heiti sínu, fjölda afgreiddra textabúta og tengli sem opnar kaflann í **Ritli**                                                                                                                              |
+| The guide, about the section cards (IR-24)              | Á spjaldi hverrar einingar stendur hve margir textabútar eru afgreiddir, þ.e. breyttir eða staðfestir.                                                                                                                  |
 | The guide, the menu's lines (IR-23)                     | **Leiðbeiningar** — Þessar leiðbeiningar                                                                                                                                                                                |
 
 **My calls, for you to correct.** "Kafli 9 — Gös" on Heim is the form the chapter menu uses today. The unit "Lýsigögn
@@ -195,12 +203,16 @@ box was measured in a small model of the page, not in the page.
    - One read function without a limit: the reader's rejected and discussed edits, less the rejected ones whose segment
      has an active confirmation. The author is compared by id (`isSameAuthor`). Used by both routes, with `slice(1)`.
    - The counts come from `getUserHeadlineCounts`. The number to decide is the sum of `pendingCount` from
-     `getModulesWithPendingEdits({ books, excludeOwnFor })`, with `headedBooks(user)` held to the books open to editors.
-     `readyToApplyCount` is held to the same books.
+     `getModulesWithPendingEdits({ books, excludeOwnFor })`. `books` is null for an admin (every book, as Yfirlestrar
+     has it); for a head editor it is `headedBooks(user)` held to the books open to editors. `readyToApplyCount` is held
+     to the same books.
    - Yfirlestrar lists every book you work in, and Heim counts those you head. Write the difference in the code and test it.
-   - "Vel gert" and the card below it use one answer, from `buildEmptyTaskMessage`. If the numbers could not be read, the
-     page does not celebrate.
-   - Questions 2 and 3 compare with `isNewer` (`editRecency.js`). Question 3 is never built without IR-19's list.
+   - "Vel gert" and the card below it use one answer, from `buildEmptyTaskMessage`, which also learns whether answers
+     wait (it takes no such input today). It never celebrates while answers wait, or when the numbers could not be read.
+   - Question 2 compares edits with `isNewer` (`editRecency.js`). Question 3 compares replies, by time and id, and is
+     never built without IR-19's list. A head editor can ask a question on their own edit (`markForDiscussion` has no
+     author check), so when the asker is the author the row stays on their Heim as today; otherwise it would be on
+     nobody's.
    - The answers' list: the newest edit on its segment, asked by the reader and written by someone else, with a reply made
      at or after `reviewed_at`, the newest of them not the reader's. An older reply belongs to an earlier question, because
      "Opna aftur" keeps the replies. The page must also work without the new field: the browser tests stub this route.
@@ -226,7 +238,9 @@ box was measured in a small model of the page, not in the page.
 7. **IR-28, the names** (`segmentParser.js`, `bookDataLoader.js`, and the pages).
    - The title is read from the reviewed file if there is one, else from the Fable layer, for books served from it. It
      never throws, and never reads pure MT. `enrichModules` gets the chapter, and the title step comes before its early
-     return.
+     return. Its loop writes `m.titleIs = meta.titleIs || null`, and no chemistry section has a `titleIs`, so the loop
+     must not overwrite a title already found (or the title is filled in after it). Framvinda stops adding "K9: " before
+     each line, because the label now carries the chapter.
    - 🔴 **Every page escapes the label, in the same commit that first shows a title.** Heim and Framvinda put the section
      into the page unescaped today. That was safe for an id. A title is text that editors change.
    - The 21 chapter-metadata units keep "Lýsigögn kafla" on the card, and the heading follows the card. The card stops
@@ -234,15 +248,20 @@ box was measured in a small model of the page, not in the page.
    - The number in the unit's heading goes in with IR-14, if that is built.
 8. **IR-25** ("Til baka" in `segment-editor.js`). Read whether the address is this unit's own review address first, then
    keep today's order (`clearDraft()` before `leaveModule()`, pinned). Then the address `/editor?view=reviews`, the chapter
-   box emptied without a `change` event, `highlightActiveNav()` and `renderReviewList()`. `loadModule` removes the list,
-   the banner and the "pending" filter after a successful fetch. Today all three stay over the next unit.
+   box emptied without a `change` event, `highlightActiveNav()` and `renderReviewList()`. `#modules-list` is hidden.
+   After a successful fetch, `loadModule` removes the list; it removes the banner and sets the filter back to "all" only
+   when the address is not this unit's own review address. Today all three stay over the next unit. Removing the banner
+   on a unit opened from the list would break "Til baka", because `renderReviewList` returns early without it, and two
+   tests expect the filter to stay (`unit-review.spec.js`, `unsaved-text.spec.js`).
 9. **IR-29.** The `theme.js` line goes after `layout.js` on three pages, and is added to `status.html`. A card becomes a
    `<button type="button">`, not a link: the page's click handler never stops a link, so it would open the unit and leave
    the page. It needs its own focus ring. The grey: light `#6f675e`, dark `#97928b`, in `common.css` and on the two pages
    with their own copy (`login.html`, `404.html`). Under the mouse in dark it stays at about 4.05.
 10. **IR-27** (`my-work.html`, `status.js`, `layout.js`). A native `<details>`, open for admins. Its `toggle` event loads
     the data and starts the two-minute refresh, and closing stops it. Only own books: the chapter loop, "Í bið" (the same
-    count as IR-21's), the questions, and the list of chapters to assign. `discussEditsCount.test.js`'s empty user becomes
+    count as IR-21's), the questions, and "Tilbúið til úthlutunar" (`readyForAssignment`, which is `getReadyToApply()`:
+    units with approved edits waiting to be written to files). The activity line drops the chapter when it is -1
+    (`my-work.html`, `' kafla ' + activity.chapter`; compare as a number). `discussEditsCount.test.js`'s empty user becomes
     an admin, and `ux-phase2.spec.js` gets a planted row, since it passes on an empty panel.
 11. **IR-23** (`layout.js`). No `data-paths`. Hidden until someone is signed in, because `/feedback` is open to everyone
     and draws the same menu. Both guides list the menu, so both get a line.
