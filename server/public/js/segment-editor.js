@@ -1669,7 +1669,13 @@
         })
       );
       ta.dispatchEvent(new Event('input', { bubbles: true }));
-      ta.focus();
+      // The new text is in the box: the preview above it is drawn now, not by the input's timer, so the box stands
+      // where it stays when it is shown (IR-05). refreshSuggestionView draws only a row with suggestions.
+      const previewEl = document.getElementById('preview-' + cssId(segmentId));
+      if (previewEl) previewEl.innerHTML = panePreviewHtml(segmentId, ta.value);
+      refreshSuggestionView(segmentId);
+      ta.focus({ preventScroll: true });
+      showOpenBox(segmentId);
       if (discardsKept) saveDraft(); // the draft holds the new text now, not the kept one (PR1 review C12)
     }
   }
@@ -2702,6 +2708,7 @@
     }
     ta.dispatchEvent(new Event('input', { bubbles: true }));
     refreshSuggestionView(segmentId);
+    showOpenBox(segmentId); // the pane's text changed after it opened, so its box may have grown (IR-05)
   }
 
   function renderSegmentRow(seg) {
@@ -3297,7 +3304,6 @@
       const textarea = document.getElementById('textarea-' + cssId(segmentId));
       if (textarea) {
         textarea._segmentId = segmentId;
-        if (focus) textarea.focus();
 
         // P1: Skip listener attachment if already bound (prevents accumulation on open/close/open)
         if (!textarea._listenersAttached) {
@@ -3348,6 +3354,12 @@
           previewEl.innerHTML = panePreviewHtml(segmentId, textarea.value);
         }
         refreshBackdrop(segmentId);
+        // The preview above the box is drawn, so the box stands where it stays: focus it without the browser's own
+        // scroll, then bring it and its Vista into the window (IR-05).
+        if (focus) {
+          textarea.focus({ preventScroll: true });
+          showOpenBox(segmentId);
+        }
       }
     }
   }
@@ -3391,6 +3403,32 @@
     updateSaveStatusBar();
     saveDraft(); // a discarded text leaves the draft now, not at the next tick (PR1 review C12)
     pauseSuggestionButtons(); // the rows below moved up; Ctrl+S on a pane with nothing to save comes with no click
+  }
+
+  /**
+   * IR-05: scroll the window, instantly, so that the open pane's box top and its Vista's bottom lie between the
+   * scroll padding (below the sticky bar) and the window's bottom. Nothing moves when they lie there already. When
+   * both cannot fit, the box's top goes to the padding: the box wins over the rest of the row.
+   * @param {string} segmentId
+   */
+  function showOpenBox(segmentId) {
+    const box = openBox(segmentId);
+    if (!box) return;
+    const vista = box
+      .closest('.edit-panel')
+      .querySelector('.edit-controls [data-action="saveEdit"]');
+    // A Vista with no box of its own (not drawn) leaves the box's bottom as the end to show.
+    const end = vista && vista.getClientRects().length > 0 ? vista : box;
+    const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const windowBottom = document.documentElement.clientHeight;
+    const top = box.getBoundingClientRect().top;
+    const bottom = end.getBoundingClientRect().bottom;
+    if (top >= padding && bottom <= windowBottom) return;
+    const by =
+      top < padding || bottom - top > windowBottom - padding
+        ? Math.floor(top - padding)
+        : Math.ceil(bottom - windowBottom);
+    window.scrollBy({ top: by, behavior: 'instant' });
   }
 
   /**

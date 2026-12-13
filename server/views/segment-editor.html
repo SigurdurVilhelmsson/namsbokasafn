@@ -679,6 +679,20 @@
         padding: inherit;
         border: 1px solid transparent;
         box-sizing: border-box;
+        /* Both keep a scrollbar's room, so their lines break at the same width when the box scrolls (IR-08). */
+        scrollbar-gutter: stable;
+      }
+      /* IR-02: the box grows and shrinks with its text (min-height still holds), so it has no scrollbar of its own.
+         A drag would set a height and stop the growth. The wrapper's width does not follow its text, so a long
+         link cannot widen the column. */
+      @supports (field-sizing: content) {
+        .editor-overlay-wrap {
+          contain: inline-size;
+        }
+        .editor-overlay-wrap textarea {
+          field-sizing: content;
+          resize: none;
+        }
       }
       .marker-hl {
         border-radius: 2px;
@@ -689,10 +703,10 @@
         color: #1a1a1a;
         box-shadow: 0 0 0 1px #e8a86a inset;
       }
+      /* Not bold: the textarea above it is not, and a wider glyph moved the words away from the caret (IR-08). */
       .marker-hl-delim {
         background: #d7e7f5;
         color: #2d5b86;
-        font-weight: 600;
       }
 
       .edit-controls {
