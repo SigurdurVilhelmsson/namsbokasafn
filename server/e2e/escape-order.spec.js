@@ -7,9 +7,11 @@ const { loginAs } = require('./helpers/auth');
  * and it never reaches past an open window (the version history, the discussion dialog) to the row behind it.
  *
  * It runs on efnafraedi-2e's m68664, where seed-fixture.js plants the glossary terms ('toys', 'ancestors') a term box
- * needs; term-popup.spec.js reads the same unit. READ-ONLY: nothing is written to the server. The unit GET is rewritten on this page alone, so every row is virgin
- * (no edits, no acceptances) whatever a sibling spec has written, and the one discuss edit the thread test needs is
- * planted there, with its comments stubbed. The version list is stubbed too. User id 88650 is this spec's alone.
+ * needs; term-popup.spec.js reads the same unit. It saves, accepts and reviews nothing: no test presses Vista or a
+ * green button, and the version list and the thread are stubs. The unit GET is rewritten on this page alone, so every
+ * row is virgin (no edits, no acceptances) whatever a sibling spec has written, and the one discuss edit the thread
+ * test needs is planted there. The unit GETs (the page's and the test's own) still reach the server, which records a
+ * served version (`served_text_versions`) of any text it has not served before. User id 88650 is this spec's alone.
  */
 const BOOK = 'efnafraedi-2e';
 const CHAPTER = '1';

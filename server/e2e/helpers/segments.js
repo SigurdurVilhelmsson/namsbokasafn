@@ -37,6 +37,8 @@
  *      | unsaved-text.spec.js        | virgin rows nearest the three-quarter point (its freeRow 0..13) | third-quarter rows |
  *      | acceptance.spec.js (MTA-R3) | literal ids, `MTA_R3_ROWS`   | three consecutive first-quarter rows |
  *      | confirm-row-you-are-in.spec.js | the first six para rows and the first title row that take its suffix | first-quarter rows, read only |
+ *      | edit-box-grows.spec.js      | the first virgin rows from index 27 on (`FIRST_OWN_INDEX`) | second-quarter rows, read only |
+ *      | long-rows.spec.js           | Ctrl+Shift+Enter: the stream's first row, painted, never confirmed | a first-quarter row, read only |
  *
  *    ✏️ 2026-11-17 (register §C230): MTA-R3 used to take the first row offering "Staðfesta MT", which on the
  *    fixture is the same row this helper picks for editor-workflow and ux-phase2. When the two ran at the same
@@ -69,15 +71,24 @@
  *    and it serves `m68664` to its own page alone as its seven rows, with the edits and acceptances it plants in
  *    place of the server's. It also opens `m68663`, reading only, and owns user id 88640.
  *
- *    escape-order.spec.js (IR-06) writes nothing to the server: it serves `efnafraedi-2e`'s m68664 (the unit
-    term-popup.spec.js reads, where the seeded glossary terms are) to its own page alone with no edits or
-    acceptances and one planted discuss edit, stubs the version list and the thread, and owns user id 88650.
+ *    escape-order.spec.js (IR-06) saves, accepts and reviews nothing on the server: it serves `efnafraedi-2e`'s
+ *    m68664 (the unit term-popup.spec.js reads, where the seeded glossary terms are) to its own page alone with no
+ *    edits or acceptances and one planted discuss edit, stubs the version list and the thread, and owns user id
+ *    88650. Its unit GETs still reach the server, which records a served version of any text it has not served.
  *
  *    enter-opens-row.spec.js (IR-12) writes nothing to the server: it serves `m68664` of the fixture book to its own
  *    page alone with its edits and acceptances replaced by three planted edits (another editor's pending, an applied
  *    approval, the reader's own rejected one), records and refuses every write the page sends, and owns user id 88660.
-
-    Hence: never the first segment, never the last, plus a caller-supplied
+ *
+ *    edit-box-grows.spec.js (IR-02, IR-05, IR-08) saves and accepts nothing on the server: every save is a stub, and
+ *    its long texts come from rewriting the unit GET on its own page alone. Its rows are the first virgin rows of
+ *    `m68664` from index 27 on (`FIRST_OWN_INDEX`, `ownRows`), and it owns user id 88612.
+ *
+ *    long-rows.spec.js (IR-07) saves and accepts nothing on the server: one Ctrl+Shift+Enter on a page with no
+ *    highlight paints the stream's first row and confirms nothing, its long texts come from rewriting the unit GET
+ *    on its own page alone, and it owns user id 88607.
+ *
+ *    Hence: never the first segment, never the last, plus a caller-supplied
  *    `exclude` for id-pinned claims. Uniqueness across runs lives in the
  *    CONTENT (the caller's suffix), never in the id.
  *

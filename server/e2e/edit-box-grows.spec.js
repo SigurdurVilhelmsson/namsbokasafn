@@ -725,6 +725,8 @@ test.describe('IR-02, IR-08, IR-05: the edit box', () => {
       await expect(boxOf(row)).toBeFocused();
       await page.keyboard.type('x');
       await expect(boxOf(row)).toHaveValue(`x${TALL}`);
+      // The preview above the box is redrawn 150 ms after the input: read the place only once it shows the key.
+      await expect(row.locator('.preview-panel')).toContainText('xtall 1');
       expect((await openPlace(page, row)).top).toBe(place.top);
     });
   });

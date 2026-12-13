@@ -102,13 +102,16 @@ test.describe('IR-12 Enter opens a row', () => {
     await page.keyboard.press('Control+Shift+Enter'); // nothing highlighted: the first press paints the next row
     await expect(cursorRow(page)).toHaveCount(1);
     const id = await cursorRow(page).getAttribute('data-segment-id');
+    const row = rowOf(page, String(id));
+    const before = await row.locator('textarea').inputValue(); // the box's text, read while it is closed
     await focusBody(page);
     await expect(panes(page)).toHaveCount(0);
 
     await page.keyboard.press('Enter');
-    const row = rowOf(page, String(id));
     await expect(row.locator('.edit-panel.active')).toHaveCount(1);
     await expect(row.locator('textarea')).toBeFocused();
+    // The key opened the box and typed nothing into it (no line break dirtying the row).
+    await expect(row.locator('textarea')).toHaveValue(before);
     await expect(panes(page)).toHaveCount(1);
     expect(writes).toEqual([]);
   });
@@ -158,8 +161,8 @@ test.describe('IR-12 Enter opens a row', () => {
     await page.keyboard.press('Escape');
     await expect(panes(page)).toHaveCount(0);
 
-    // A modifier changes the key: Alt, Shift and Ctrl+Enter open nothing from the body.
-    for (const key of ['Alt+Enter', 'Shift+Enter', 'Control+Enter']) {
+    // A modifier changes the key: Alt, Shift, Ctrl and Cmd+Enter open nothing from the body.
+    for (const key of ['Alt+Enter', 'Shift+Enter', 'Control+Enter', 'Meta+Enter']) {
       await focusBody(page);
       await page.keyboard.press(key);
       await page.evaluate(
@@ -198,6 +201,8 @@ test.describe('IR-12 Enter opens a row', () => {
     await page.keyboard.press('Control+Shift+Enter'); // a highlight Escape must neither move nor scroll to
     await expect(cursorRow(page)).toHaveCount(1);
     const highlighted = await cursorRow(page).getAttribute('data-segment-id');
+    // Precondition: the box closed below is not the highlighted row, so "the highlight stays" can fail.
+    expect(highlighted).not.toBe(first.segmentId);
     const row = rowOf(page, first.segmentId);
     await row.locator('.btn-edit').click();
     await expect(row.locator('.edit-panel.active')).toHaveCount(1);
