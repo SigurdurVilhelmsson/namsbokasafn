@@ -550,8 +550,17 @@
         line-height: 1.6;
         white-space: pre-wrap;
         word-break: break-word;
+      }
+
+      /* A row open for editing keeps the limit on its old Icelandic text, so the box is not pushed down. */
+      .segment-row.editing .col-is .segment-content {
         max-height: 200px;
         overflow-y: auto;
+      }
+
+      /* Scrolling to a row or a box stops below the sticky bar (IR-05, IR-07). */
+      html {
+        scroll-padding-top: calc(var(--topbar-height) + var(--spacing-md));
       }
 
       /* --- Diff display --- */

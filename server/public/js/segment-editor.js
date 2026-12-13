@@ -3130,7 +3130,10 @@
     const row = document.getElementById('row-' + cssId(cursorSegmentId));
     if (row) {
       row.classList.add('kbd-cursor');
-      row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      // A row taller than the window less the scroll padding cannot be centred: start it at the padding.
+      const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const tall = row.getBoundingClientRect().height > window.innerHeight - padding;
+      row.scrollIntoView({ block: tall ? 'start' : 'center', behavior: 'smooth' });
     }
   }
 
