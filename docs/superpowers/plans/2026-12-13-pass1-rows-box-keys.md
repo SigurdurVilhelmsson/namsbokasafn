@@ -15,12 +15,13 @@ holds over the spec only where it says so.
 
 ## Global Constraints
 
-- **Icelandic text.** Add no user-facing Icelandic text except these five, copied byte for byte:
+- **Icelandic text.** Add no user-facing Icelandic text except these six, copied byte for byte (the sixth was approved by [USER] on 2026-12-13, after the plan was first written):
   - `Síurnar sýna enga fleiri óyfirfarna búta.` (IR-04, when the filters hide every row that is left)
   - `Breyta bútnum (Enter þegar hann er auðkenndur)` (IR-12, the tooltip on "Breyta")
   - Guide, at Ctrl+Shift+Enter: `Ef þú ert í opnum textabút er það hann sem er staðfestur, nema þar sé óvistaður texti. Textabútum sem síurnar fela er sleppt.`
   - Guide, before today's text at Esc: `Loka hugtakaglugganum ef hann er opinn. Annars:`
   - Guide, a new line for Enter: `Opnar auðkennda textabútinn til breytinga, eða þann sem þú smelltir á. Virkar ekki þegar reitur, hnappur eða listi er virkur.`
+  - IR-04, when the key in an open box meets a new note or category (key `UI.acceptance.noteNotConfirmed`; two paragraphs, written in `ui-strings.js` with `\n\n` between them): `Ekkert var staðfest: flokkur/athugasemd fylgja ekki með staðfestingu, aðeins með breytingu á textanum.` then `Ef textinn er réttur eins og hann er, taktu flokkinn og athugasemdina út og staðfestu svo.`
   - Everything else the page shows reuses text it shows today.
 - **The study records nothing new.** No request body, no research key and no recorded field changes, and `acceptOrigin` takes only values it takes today. The unit's answer gains exactly two keys, `pipelineRefusedFor` (an array of role names) and `applyHeld` (a string or `null`). Both are settings of the book; neither carries a time or anything about a person.
 - **`server/public/js/activity-ticks.js` is not touched.** The recording line's markup stays byte for byte (`editorSessionIdBodies.test.js` pins it): `<span id="research-capture-line" class="research-capture-line" hidden></span>`.
@@ -54,8 +55,8 @@ holds over the spec only where it says so.
 | R5 | IR-02 | Inside `@supports (field-sizing: content)`: `.editor-overlay-wrap { contain: inline-size; }` and `.editor-overlay-wrap textarea { field-sizing: content; resize: none; }`. Outside it: `scrollbar-gutter: stable` on **both** the textarea and `.marker-backdrop`. `min-height: 80px` stays. | A drag (`resize`) sets an inline height and would stop the growth. Both boxes need the gutter so their line widths match in the fallback. |
 | R6 | IR-05 | One helper, `showOpenBox(segmentId)`, scrolls the window (instantly) so that the pane's textarea top and its Vista button's bottom lie between `scroll-padding-top` and the window's bottom. If they are already there, it does nothing. If they cannot both fit, the textarea's top goes to the padding. Its callers: `openEditPanel` **only when `focus` is true**, `insertRepetition`, and `acceptSuggestionGroup`. `restoreDraft` is unchanged. | `installDraft` calls `openEditPanel(…, { focus: false })` on every re-render that holds a draft, and an unconditional helper would scroll the page while someone types. |
 | R7 | IR-04 | "Shows '1 óvistuð breyting'" means `saveRetry.showToast(UI.save.unsaved(1), 'info')`. | The status line already shows it, so a toast of the same text is the only way to answer the key press. Count 1, because the toast is about this row. |
-| R8 | IR-04 | "Only the note or the category has changed" is decided from the DOM defaults (`input.value !== input.defaultValue`, and an `<option>` whose `selected !== defaultSelected`). The answer is `showAlert(editorLabels().unchangedNothingSaved)`, the message today's Vista gives. | No state records a change, and on a re-edit row both fields are pre-filled. ⚠️ The message ends by recommending the green button, which would lose the note. That is today's text, so it is reported to [USER], not changed. |
-| R9 | IR-04 | "In an open box" means the focus is inside an `.edit-panel.active`. There, the key confirms that row only if the row shows an enabled single green button, with `acceptOrigin` `'keyboard-stream'`. If the row has no such button, the key does nothing, says nothing, and **never** falls through to the highlighted row. | Falling through would confirm a row out of sight, which is what IR-04 removes. No existing text fits, so none is invented. |
+| R8 | IR-04, IR-03 | **Amended 2026-12-13 on [USER]'s ruling: today's message is NOT reused**, because it ends by recommending the green button, which would lose the note. One predicate, `paneHoldsNewNote(segmentId)`, is true when the row's open pane holds a note or category the editor added. That means the note input's trimmed value is non-empty and differs from its `defaultValue`, **or** the category select's value is non-empty and differs from its *opening value*. The opening value is the value of the option with `defaultSelected`, and if no option has it, the first option's value. When the key in an open box meets it, the page shows `showAlert(UI.acceptance.noteNotConfirmed)` (the sixth text, one text for both label sets, read directly as `noneLeft` is). **[USER] also ruled that the single green button is grey while `paneHoldsNewNote` is true**, as well as while the row holds unsaved text. | A confirmation never carries a note or category, and they are saved only with a change to the text, so the message must not suggest changing the text. ⚠️ **Measured trap:** a `<select>` whose placeholder option has no `selected` attribute reports `options[0].selected === true` but `defaultSelected === false`. Comparing `selected` with `defaultSelected` would fire on every untouched fresh pane. A pre-filled note from the editor's own older edit, left as it is, is already stored with that edit, so it does not count. |
+| R9 | IR-04 | "In an open box" means the focus is inside an `.edit-panel.active`. There, the key checks, **in this order**: (1) if the row offers no single green button at all (none drawn, whether enabled or not), it does nothing and says nothing; (2) if `rowHoldsUnsavedText`, it shows R7's toast; (3) if `paneHoldsNewNote`, it shows R8's alert; (4) otherwise it confirms the row with `acceptOrigin` `'keyboard-stream'`. It **never** falls through to the highlighted row. | Falling through would confirm a row out of sight, which is what IR-04 removes. Step 1 asks whether the button is *drawn*, not whether it is *enabled*: since R8 greys the button over a new note, an "enabled" test would swallow R8's message. No existing text fits a row without the button, so none is invented. |
 | R10 | IR-04 | A row is *shown to the stream* when its `tr` is drawn (`document.getElementById('row-' + cssId(id))`) and it does not hold unsaved text. `nextUnhandledAfter` skips rows that are not shown, through a new line placed before its pinned line. Without a box, a press confirms the highlighted row only if that row is shown. Otherwise it moves the highlight to the next shown target after the highlight, wrapping to the top, and confirms nothing. If no target is shown but some exist, it toasts the new text. If none exist, it behaves as today. | Rows the filters hide are not in the DOM. A held key is blocked by a block of its own, placed before the pinned Ctrl+Shift+Enter block, which calls `preventDefault()` and returns when `e.repeat` is set. The pinned block is not changed. |
 | R11 | IR-06 | The Escape handler closes `#term-popup` (through `closeTermPopup()`) right after the lookup-dropdown check. Then, if `historyOverlayOpen()` or a `dialog[open]` exists, it returns without acting and without `preventDefault()`, so the browser closes the dialog itself. The history overlay is not closed by Escape. | The spec says only that Escape "never reaches the row behind it". Closing the history window would be a new behaviour. |
 | R12 | IR-12 | Enter (all four modifiers up, `!e.repeat`, `!e.isComposing`) opens a row in two cases. When the focus is a `.segment-content` cell, it opens that cell's row. When the focus is `body`, it opens the painted `#segments-body tr.kbd-cursor`. It opens only a row that has a `.btn-edit`. It does nothing inside a field, button, link, `<select>`, `<summary>`, contentEditable, `role=button`, an active pane, an open dialog or the open history. When Escape closes a pane, it focuses that row's Icelandic cell (`#is-<id>`) with `preventScroll`, so Enter reopens the same row, and no highlight is moved or scrolled. `focusOwnsKey` is not changed. | `focusOwnsKey` deliberately returns false for `SELECT`, and a test pins that. Painting the highlight on close would scroll the page, and would retarget Ctrl+Shift+Enter. |
@@ -223,34 +224,41 @@ holds over the spec only where it says so.
   - Then report to the controller, who runs the B1 calibration before Task 4. Scrolls the helper starts are dispatched by the browser and may count as activity; the calibration's `acts` assertions decide.
 - [ ] **Step 5: Commit:** `feat(editor): the edit box grows with its text, clicks land in the word, and an opened box is in view (IR-02, IR-08, IR-05)`.
 
-### Task 4: IR-03 (a grey green button over unsaved text) and IR-04 (Ctrl+Shift+Enter acts on the row you are in)
+### Task 4: IR-03 (a grey green button over unsaved text or a new note) and IR-04 (Ctrl+Shift+Enter acts on the row you are in)
 
 **Files:**
 - Modify SE:
   - new `rowHoldsUnsavedText` and `refreshAcceptButtons`, declared directly after `function keepsRowInPlace(`'s body and before `function rerenderRows(`;
-  - new `streamRowShown(segmentId)`, declared just after those two;
+  - new `streamRowShown(segmentId)` and `paneHoldsNewNote(segmentId)` (R8), declared just after those two;
+  - one delegated `input`/`change` listener that re-runs `refreshAcceptButtons()` when a pane's note input or category select changes (check `editorNoInlineHandlers.test.js`'s rule on dispatchers before choosing where it goes);
   - `updateSaveStatusBar`;
   - `saveEdit`, at the `savesInFlight.add(segmentId)` call and at each `savesInFlight.delete(segmentId)` call;
   - `acceptSegmentAndAdvance`;
   - `nextUnhandledAfter`;
   - `acceptAtCursor`;
   - the keydown listener (a new repeat block).
-- Modify: UIS (`acceptance.noneShown`), `docs/editor-guide/README.is.md` and `README.md` (the Ctrl+Shift+Enter row)
+- Modify: UIS (`acceptance.noneShown`, `acceptance.noteNotConfirmed`), `docs/editor-guide/README.is.md` and `README.md` (the Ctrl+Shift+Enter row)
 - Create: `server/e2e/confirm-row-you-are-in.spec.js`
 - Modify: `server/e2e/served-base-client.spec.js` T4
 
 **Interfaces:**
 - Produces:
   - `rowHoldsUnsavedText(segmentId: string): boolean` = `keepsRowInPlace(segmentId) || savesInFlight.has(segmentId)`;
-  - `refreshAcceptButtons(): void` (sets `disabled` on every `#segments-body .btn-accept[data-mode="single"]` from its `data-segment-id`);
-  - `streamRowShown(segmentId: string): boolean` (R10).
+  - `refreshAcceptButtons(): void` (sets `disabled` on every `#segments-body .btn-accept[data-mode="single"]` to `rowHoldsUnsavedText(id) || paneHoldsNewNote(id)`, from its `data-segment-id`);
+  - `streamRowShown(segmentId: string): boolean` (R10);
+  - `paneHoldsNewNote(segmentId: string): boolean` (R8; `false` when the row has no open pane).
   - Task 6 reads none of them.
 
 - [ ] **Step 1: Write the failing E2E** `confirm-row-you-are-in.spec.js`. Count accept POSTs with a route that records them, the way `acceptance.spec.js` does.
   - `'the green button is grey while its row holds typed text'`: type in row A. A's `.btn-accept` is disabled, and row B's is enabled (control). Hætta við → enabled. Type again, then Vista → enabled after the save.
+  - `'the green button is grey while the open box holds a new note or category'`: open row A unchanged; the button is enabled. Type a note → disabled. Empty the note → enabled. Choose a category → disabled. Choose „Flokkur..." again → enabled.
   - `'the key in an open unchanged box confirms that row'`: paint the highlight on row B first (one press with no box), then open row A unchanged and press. One POST, for A, `acceptOrigin` `'keyboard-stream'`.
   - `'the key over typed text confirms nothing and says 1 óvistuð breyting'`: no POST; a toast with exactly `1 óvistuð breyting`.
-  - `'the key with only the note changed confirms nothing and says why'`: no POST; the dialog text equals `editorLabels().unchangedNothingSaved`'s Fable or non-Fable text, whichever the fixture serves.
+  - `'the key with a new note confirms nothing and says why'`: no POST; the dialog text equals the sixth approved text exactly (both paragraphs, `\n\n` between them). Repeat with a new category instead of a note.
+  - `'after removing the note and the category, the key confirms'`: continue the previous test; empty the note, choose „Flokkur...", press again → one POST.
+  - **Guard** `'an untouched fresh box is confirmed by the key'`: open a row with no edits, touch nothing, press → one POST. Its mutant is the trap R8 names: decide the category by `option.selected !== option.defaultSelected`.
+  - **Guard** `'a note left as the editor's own older edit filled it in does not stop the key'`: a row whose latest edit is the reader's own and not in flight (for example rejected), with an `editor_note`, still offering the green button. If the fixture has no such row, plant one the way the existing specs plant edits, or report `NEEDS_CONTEXT`. Open it, touch nothing, press → one POST. Its mutant: compare the note with `''` instead of with `defaultValue`.
+  - `'the key in a box whose row offers no green button does nothing'`: a row with an acceptance chip. Open it with a new note and press → no POST and no dialog. This shows that step (1) of R9 runs before R8.
   - `'a highlight on a row the filters hide moves, and the next press confirms'`: no POST on the first press, and `tr.kbd-cursor` is a drawn row; one POST on the second.
   - `'when the filters hide every row left, the key says so'`: the toast is exactly `Síurnar sýna enga fleiri óyfirfarna búta.`
   - `'a held key confirms one row'`: `keyboard.down('Control')`, `down('Shift')`, then `down('Enter')` three times (Playwright marks the repeats), then `up`. Exactly one POST.
@@ -262,8 +270,8 @@ holds over the spec only where it says so.
   - If no background path keeps a row stale, stop and report `NEEDS_CONTEXT`.
 - [ ] **Step 3: Run and see them fail.** The new tests in `confirm-row-you-are-in.spec.js` fail on today's code. The rewritten T4 passes on today's code too; its red is the mutant named in Step 2.
 - [ ] **Step 4: Implement.**
-  - UIS gets `acceptance.noneShown: 'Síurnar sýna enga fleiri óyfirfarna búta.'`.
-  - `updateSaveStatusBar` calls `refreshAcceptButtons()`, and so do `saveEdit`'s `savesInFlight.add` and each of its deletes.
+  - UIS gets `acceptance.noneShown: 'Síurnar sýna enga fleiri óyfirfarna búta.'` and `acceptance.noteNotConfirmed`, the sixth text in Global Constraints, byte for byte, with `\n\n` between its two paragraphs. It is a single text, not a Fable/MT pair, and SE reads it directly as `UI.acceptance.noteNotConfirmed`, not through `editorLabels()`.
+  - `updateSaveStatusBar` calls `refreshAcceptButtons()`, and so do `saveEdit`'s `savesInFlight.add` and each of its deletes, and the new note/category listener.
   - `acceptSegmentAndAdvance`'s first statement refuses a row that `rowHoldsUnsavedText` reports (R7), before `cursorSegmentId = nextUnhandledAfter(segmentId);`.
   - `nextUnhandledAfter` gains `if (!streamRowShown(segs[i].segmentId)) continue;` before its pinned line, which stays byte for byte: `if (isKeyboardAcceptTarget(segs[i])) return segs[i].segmentId;`.
   - `acceptAtCursor` implements R9 first, then R10. The new block `if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.shiftKey && e.repeat) { e.preventDefault(); return; }` goes directly before the existing Ctrl+Shift+Enter block.
@@ -273,12 +281,12 @@ holds over the spec only where it says so.
     - `keepsRowInPlace`'s body is pinned;
     - exactly 3 matches of `acceptEligibility\.\w+\(eligibilityView\(seg\)\)` and 6 of `baselineTextFor(seg, latestEdit)` — so `renderSegmentRow` is not changed;
     - 7 of `loadModule(currentModuleId`;
-    - `unchangedNothingSaved` is read only through `editorLabels()`;
+    - `unchangedNothingSaved` and `unchangedWithdrawConfirm` are NOT changed and are still read only through `editorLabels()` (their wording is a separate question for [USER]);
     - alerts only through `showAlert`, with purpose `'other'`.
 - [ ] **Step 5: Run and pass:**
   - `confirm-row-you-are-in`, `served-base-client`, `acceptance`, `unit-review`, `opening-unrecorded`, `fable-flag`, `unsaved-text`, `activity-ticks`, `front-page`;
   - `ui-strings.test.js` and the SE/HTML-reading test files.
-- [ ] **Step 6: Commit:** `feat(editor): the green button waits for unsaved text, and Ctrl+Shift+Enter acts on the row you are in (IR-03, IR-04)`.
+- [ ] **Step 6: Commit:** `feat(editor): the green button waits for unsaved text or a new note, and Ctrl+Shift+Enter acts on the row you are in (IR-03, IR-04)`.
 
 ### Task 5: IR-06 (Escape closes the term box first, and never reaches past a window)
 
