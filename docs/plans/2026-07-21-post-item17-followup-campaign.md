@@ -93,6 +93,24 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-13 ([USER] chooses one save at a time for the Pass 2 guard (§C218, D16); it is built on its local branch, with two older faults of the page fixed; three interface designs wait for approval; nothing pushed, nothing merged) — RECORDS ONE RULING AND A BUILD; ANSWERS THE GUARD'S THREE QUESTIONS IN THE 2026-12-12 ENTRY ON THE REVIEW'S START
+
+- **Ruled, [USER], 2026-12-12:** "Option A for the Pass 2 guard: one save at a time. Yes, a failed save ends when the person leaves the unit and says yes, and fix faults 1 and 2 on the same branch. Build it test-first on fix/c218-pass2-save-in-flight; don't push."
+- **Built,** on the local branch `fix/c218-pass2-save-in-flight` at `093a66c77`, not pushed. The design record is `docs/superpowers/specs/2026-12-12-pass2-one-save-at-a-time-design.md`, on the same branch; its passages marked "(build)" are Claude's, for [USER] to check. What changes for an editor:
+  - Saves, approvals, rejections and version restores of a unit go one at a time, and a retry sends the text as it is then. While a failed save is tried again, the rest of the unit waits, at most about 7 seconds.
+  - An approval or a rejection acts only on the text that the list showed. If the text has changed, the list is drawn again.
+  - A conflict and a version restore no longer lose unsaved text (faults 1 and 2).
+- **Checked,** on 2026-12-13, at `46a9f440d`, a throwaway merge of `main` and the branch that was never pushed: the unit tests, lint, the format check and the whole browser suite with the B1 calibration, all clean. The reviews' findings were reproduced against the real router, before and after the fixes, or by a second reader. Also checked: the commit's security review; 1,200 random runs, whose three hits are explained (one intended, one older than this work, one the documented case of a restore whose reload fails); and mutants of the page, every one killed. The evidence is off-repo, in `~/.cache/namsbokasafn-audit/2026-12-12-c218-guard-review/final/`.
+- **Pass 2 cannot be used for any book today:** no book has a faithful file to open (`03-faithful-translation/` holds only the test fixture), and chemistry is held from writing one (§C203). So neither the guard nor the faults below can touch the study while that hold stands.
+- **Found by the reviews in the Pass 2 page on `main`, not fixed:** faults 3 to 15 of the design. Five of them, 5 to 9, can lose text. They have to be settled before Pass 2 opens for a book. Claude suggests leaving them until then, and spending the days before the freeze on Pass 1. [USER]'s choice.
+- **Three interface designs wait for approval,** all on the local branch `docs/interface-design-1-rows-box-keys`, not pushed. Nothing in them is built. The first is IR-01 to IR-09 and IR-12 (`docs/superpowers/specs/2026-12-13-pass1-rows-box-keys-design.md`). The second is IR-10, IR-11 and IR-13 to IR-19 (`docs/superpowers/specs/2026-12-13-pass1-messages-undo-returned-rows-design.md`), with an order that can stop anywhere. The third is IR-21 to IR-30 and the rest of IR-19 (`docs/superpowers/specs/2026-12-13-other-pages-design.md`). It puts all three in one order that can stop anywhere, with Pass 1 first. By Claude's estimates the three do not all fit before 22 December: the second and the third are about eight days each, and the first comes before both.
+- **Found while tracing, open:**
+  - **The preface counts as one of the study's 134 units** (the B1 protocol, P2), but the editor never opens it (`server/middleware/validateParams.js` refuses chapter 0, and the G1.7 design records it). So at most 133 can be completed. The protocol needs a sentence about it before it is frozen, or the editor has to open chapter 0. [USER]'s.
+  - `apply-and-render` (`server/routes/segment-editor.js`) has no check of its own for the publishing hold. The hold on saving to files stops it first today, so it matters only if that hold is lifted alone.
+- **Next:** [USER]'s: the first interface design with its questions and wording, then the second and the third; the push and the PR of the guard; the preface. Claude's: the build of each design when it is approved.
+- **Dashboard:** s32, s33 and the skerfur card take the ruling, the build and the designs.
+- **This entry is on `docs/register-2026-12-13-pass2-guard-a`,** cut from `main` at `d966748d0`, not pushed. If you read it on `main`, its PR has merged.
+
 ### ⏭ 2026-12-12 (#990, the fixes for the display cases, and #994, the register, are merged on [USER]'s word, after two count-only checks on production passed; the B1 calibration passes on `main` with #990 in; nothing deployed) — RECORDS TWO MERGES, A PRODUCTION CHECK AND A CALIBRATION RUN; ANNOTATES B1'S ORDER, THE DISPLAY-CASE ENTRY AND THE 2026-12-11 LIST OF WHAT REMAINS
 
 - **Asked, [USER], 2026-12-12:** "Run the two production checks again, and if they still pass, merge #990 into main with a merge commit, then #994. Record both merges in the register and update the dashboard to match, then tell me when to deploy."
@@ -135,7 +153,7 @@
 - **Claude's reading, not ruled:**
   - The two dates cover every change that counts by the wide rule, not only the segment editor and the book glossary.
   - What is not merged by 28 December does not go in before the freeze. A change to another page can still merge after the freeze PR. One to the two instrumented pages is bound by §C305's rule: from the first unit on, bug fixes and dated interventions only.
-- **Merging earlier is not approval to build.** Each interface card still needs its design approved, and the Pass 2 guard needs [USER]'s choice of approach (below).
+- **Merging earlier is not approval to build.** Each interface card still needs its design approved, and the Pass 2 guard needs [USER]'s choice of approach (below). ✏️ *2026-12-12, later: [USER] chose A, one save at a time (the ⏭ 2026-12-13 entry on the guard).*
 - **Still [USER]'s, because the rulings do not name them:**
   - #990's condition, "as long as it's ready for the 19 December deploy": does it move with the date? ✏️ *2026-12-12, later: nothing left to decide: #990 is merged (the ⏭ 2026-12-12 entry for #990's and #994's merge).*
   - A deploy before the last editor change. The old order had one by 19 December; nothing replaces that date. Until a deploy, production stays behind `main`, and a content-backup run there with content to push is refused.
@@ -154,7 +172,7 @@
 - **The Pass 2 save guard: a design instead of a third round of fixes.**
   - *Corrected size.* The second review of `5f3426214` (three reviewers, each finding checked by a second reader) confirmed 25 findings, about 17 of them distinct. The entry below names the two that matter most.
   - Most come from one cause: a failed save is kept as a copy and sent again, whatever has been saved since.
-  - A proposed design with three approaches is on the same local branch (`32b64ff8d`, `docs/superpowers/specs/2026-12-12-pass2-one-save-at-a-time-design.md`), not pushed. Claude recommends A: the page sends one save at a time, and a retry sends the text as it is then. Its three questions are [USER]'s.
+  - A proposed design with three approaches is on the same local branch (`32b64ff8d`, `docs/superpowers/specs/2026-12-12-pass2-one-save-at-a-time-design.md`), not pushed. Claude recommends A: the page sends one save at a time, and a retry sends the text as it is then. Its three questions are [USER]'s. ✏️ *2026-12-12, later: answered: A, yes and yes (the ⏭ 2026-12-13 entry on the guard).*
   - *Pass 1 does not have this fault*, by a reading of its code and its existing tests: each save names the text it started from, and the server refuses one that no longer fits.
 - **Found by that review on `main`, in the Pass 2 page, older than the guard, not fixed:**
   - After a save conflict the page reloads the unit and can lose unsaved text: when the filter is anything but "Allar", or when the person types or leaves, or the load fails, during the reload.
