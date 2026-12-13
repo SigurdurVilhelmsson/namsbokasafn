@@ -93,6 +93,124 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-13 ([USER] rules the 29 decisions left before the chemistry sync, parts 3 and 4 of the 2026-12-11 list, on a private page: 22 as recommended, 6 otherwise and 1 that had no recommendation; the release opens once more to mend 17.3, 17.4, the index of the cell potential and one picture; the website ships in two deploys, #470 and #471 first; nothing is built yet) — RECORDS [USER]'S RULINGS; NOTHING BUILT, MERGED, DEPLOYED OR SYNCED; ANNOTATES THE ENTRY BELOW AND THE 2026-12-11 LIST OF WHAT REMAINS, AND CORRECTS THAT LIST'S THREE LINES THAT CALL B7 "ON LIVE TOO"
+
+- **Asked, [USER], 2026-12-13, in turn:**
+  - "While the website checks run, list the decisions in o05, parts 3 and 4, that are still mine before the chemistry sync, in the order I should take them, with your recommendation for each."
+  - "Put the open decisions from o05, parts 3 and 4, on a private page like the display cases one, in the order I should take them, with your recommendation, the options and a picture where it helps, so I can rule on them there."
+  - "I've finished ruling on the sync decisions page. Read my answers and notes, record the rulings in the register as a docs-only PR, and update the dashboard as roll ch. Leave the merge to me."
+- **The page,** "Decisions before the chemistry sync", is private. It holds 29 decisions in six groups. Each has its options, Claude's recommendation and what happens if it is left. Decision 6 has no recommendation, because only [USER] could answer it.
+  - Most of the decisions are parts 3 and 4 of the 2026-12-11 list.
+  - Decisions 2 and 3 are faults Claude found while building the page.
+  - Decisions 17 and 18 are two of #472's choices in that list, with what the page found about them: B7 is not on live, though that list said it was, and on a phone 42 drawings stop opening.
+- **Read on 2026-12-13 at 09:35Z:**
+  - Every decision has its own answer, and two answers carry a note.
+  - No group answer was saved.
+  - A decision with no answer would have been open, so nothing is inferred.
+- **Committed** at [`test-results/chemistry-sync-decisions-2026-12-13/`](../../test-results/chemistry-sync-decisions-2026-12-13/README.md). For each decision `rulings.json` holds its question, its options as shown, the recommendation, the answer and the note. It also holds the wording the page proposed for decisions 19 to 22. The page's facts and reasons are not copied; where a ruling depends on one, it is given below.
+- **The rulings,** by the page's groups and numbers. Quoted words are the option [USER] chose. "(rec.)" marks an answer that follows the recommendation.
+  - **1. Dates and plan**
+
+    1. *The day of the sync:* "As soon as everything is ready". [USER]'s note: "Exams are over." The recommendation was the first free day after the last autumn exam that uses the book, and the note says that day has come. The page also asked for the first day of spring teaching, and it is not given. This answer replaces [USER]'s word of 29 November, that the sync could run as soon as the preview passes, which the 2026-12-11 list had opened again.
+    2. *Two faults found late* (rec.): "Mend both before the sync".
+       - 17.3 and 17.4 say „bakskaut“ and „forskaut“ in 14 places, where the equations and the rest of both pages say „katóða“ and „anóða“, as live does.
+       - One picture in chapter 10's exercises says „etýlen glýkól“ in two words, where the text and live's picture write „etýlenglýkól“.
+    3. *Two ways to write the cell potential* (rec.): "Write „cell“ in the text too", in the same Fable run as 2.
+       - All 50 equations with this index write „cell“, by [USER]'s ruling of 4 September, and that ruling stands.
+       - The running text writes „ker“ in 11 places (17.3, 17.4, the key equations, the key terms and the summary) and „cell“ in 3.
+    4. *Website fixes first, or everything at once* (rec.): "Two deploys: #470 and #471 first, then the content with #472 and #468". This settles the ⚠️ in part 3 of the 2026-12-11 list, where three sources disagreed.
+    5. *SvelteKit 3* (rec.): "After the content, as its own deploy".
+    6. *A separate agreement with the AI provider:* "No, there is no separate agreement". So the public terms that `docs/decisions/2026-10-28-ai-provider-output-terms.md` pins govern, and the one point that record left unchecked is answered.
+    7. *The credit sentence* (rec.): "Yes, on the front page only". It goes into the project description on the website's front page, in a small website PR of its own. The sentence is in the private funding companion. The book's pages get it with the first chapter an editor has reviewed, and this release has none.
+    8. *The reading condition* (rec.): "Count it as met, no new test". [USER]'s blind ranking of chapter 10 (Fable's text first in 52 of 60 segments) stands for the sampled read that the rule of 6 September asks for.
+  - **2. Website fixes in #470 and #471**
+
+    9. *A2, wide formulas in worked examples:* "Make the text in the 8 boxes concerned 6 px narrower instead". The recommendation was to keep it as built. This changes #470, so #471 and #472, which stand on it, are checked again too.
+    10. *Printed tables, `74fd7ad`* (rec.): "Keep it".
+    11. *A4, three tables still too wide for A4:* "Mend them before the sync". These are the tables in 2.3, 20.1 and appendix M. The recommendation was to accept them, because live cuts the same tables by more. The fix is a new change in #471, and the tables will print in smaller type.
+    12. *The dark theme's margin, `f2c2d22`* (rec.): "Keep the margin".
+    13. *The changed UI-22 test, `9208691`:* "Tidy them now, before #471 is merged". That means the neighbouring test that became weaker and the comment that is out of date. The recommendation was to approve the test and tidy both after the release.
+    14. *Merging #470 and #471* (rec.): "Yes, merge them when they are green; I accept the costs". The condition is that [USER]'s answers above are built in and the checks pass. The costs are the ones the two PR descriptions list.
+  - **3. Small drawings on the page, #472**
+
+    15. *B11a-ground* (rec.): "Keep it".
+    16. *B11a-td* (rec.): "Keep the exception".
+    17. *B7 and B7 × B11a* (rec.): "Accept the new sizes". These are 21 formulas and small diagrams in exercises and answers. The release draws them at 156 px, where live fills the column. Live does not have this, so it needed a written answer (the ✏️ notes on B7 in the 2026-12-11 list). The answer covers these 21 drawings inside paragraphs; B7's drawings between paragraphs are open (What the rulings change).
+    18. *B11a-zoom, fewer drawings open when tapped:* "Mend the viewer before the sync". The recommendation was to accept it and mend the viewer afterwards. The mend is a small website change, which can go out with the first deploy.
+        - On a phone, 42 drawings stop opening.
+        - The viewer opens a picture only above a size limit that is older than the release (→ see vefur `src/lib/actions/figureViewer.ts`).
+  - **4. The words on the website, #468**
+
+    19. *Clause D.3 of the AI provider's terms* (rec.): "Add the warning with the words in the table". The warning goes into the notice and onto the licence page, for the parts that carry no notice. The teachers' page's similar box gets the same words.
+    20. *„Yfirlesnir kaflar“ and „staðfært“* (rec.): "Replace them with the words in the table".
+    21. *Other sentences that will be out of date* (rec.): "Correct them with the words in the table, and leave the list of people". These are in the FAQ, on the teachers' page, and in the website repository's `README.md`, `LICENSE` and `CONTENT-LICENSE.md`.
+    22. *The seven `D20: proposed` texts:* "I want other words". The recommendation was to approve all seven as shown. [USER]'s note, verbatim: "3: "Efnið er vélþýtt með Erlendi, þýðingarvél Miðeindar. Í....."" and "7: "yfirlestur kennara og kaflahlutar" (no comma before "og")."
+        - ⚠️ **Claude's reading, for [USER] to confirm before #468 changes:**
+          - In 3, „vélþýðingarvél“ becomes „þýðingarvél“ and the rest stays.
+          - In 7, the comma before „og“ goes.
+          - 1, 2, 4, 5 and 6 are approved as shown, and 5 and 7 keep the page's one-word change, to „kaflahluti“ in 5 and „kaflahlutar“ in 7.
+        - On that reading, 3 is: „Efnið er vélþýtt með Erlendi, þýðingarvél Miðeindar. Í efnafræðibókinni er textinn vélþýðing yfirfarin af gervigreind; í hinum bókunum birtist vélþýðingin án þeirrar yfirferðar.“
+        - And 7 is: „Vélþýðing yfirfarin af gervigreind. Í efnafræðibókinni fór gervigreind yfir vélþýðinguna frá Erlendi (Miðeind) áður en textinn var birtur. Sú yfirferð er ekki yfirlestur kennara og kaflahlutar sem hafa ekki farið í gegnum yfirlestur bera áfram merkið „Vélþýtt efni“.“
+  - **5. Quality checks.** The page said that the answers in this group go into one short decision record. It is not written yet (Next).
+
+    23. *The term condition* (rec.): "Yes, it is met". 542 of 607 taught terms are used consistently in the release, against 401 on live.
+    24. *Q4, the new page counts* (rec.): "Accept it". This is the page check's new reference count, taken from the rebuilt book on 6 December.
+    25. *The 391 notes from the page audit* (rec.): "Accept them as one group, in a short record".
+    26. *The fifth check* (rec.): "Accept today's run". The run was made with a helper script, and Claude is to save the script and its output in the repository.
+    27. *Keeping the evidence* (rec.): "Yes, both". The check results are to be saved in the repository, and #985 brought up to date for [USER] to merge (it holds 541 of 607, measured on an older commit).
+  - **6. The last steps**
+
+    28. *A last look at what ships* (rec.): "Yes, a short preview of the final version", before the lift.
+    29. *A message to the teachers* (rec.): "One short message a few days before". Claude drafts it in Icelandic once the wording above is settled.
+- **Still [USER]'s, and not on the page:**
+  - The written lift of the hold.
+  - [USER]'s word on the cost cap for the Fable run that decisions 2 and 3 ask for. The trial's ledger stands above the ceiling `CAP_USD` (→ see `tools/ai-review/config.js`), so a paid run is refused until it is ruled again (`docs/decisions/2026-12-12-cap-usd-back-to-100-after-lattice-run.md`). The answer "mend" is not that word.
+  - The freeze re-cut for that run.
+  - The efni deploy after the run.
+  - The merges of the efni PR that carries the run, of the viewer change (18) and of the credit sentence's PR (7). Decision 14 covers only #470 and #471.
+- **What the rulings change:**
+  - **The release opens again.** It needs a Fable run on 17.3, 17.4 and chapter 17's end pages, a redraw of the picture in chapter 10's exercises and a re-render. Then an efni PR, [USER]'s merge and deploy, and `study-freeze.js check` on production, because the run carries a re-cut. After that the release checkout moves to the new `main`, and the dry run, the redirect check and the five website runs at `d966748d0` (the entry below) are due again. The website runs read efni's `main`, so they can run only after the merge.
+  - **Group 5's checks were measured before the reopening:** the counted QC checks on the release's pages, and the term count. They are run again on the commit that ships, and the decision record for group 5 and #985 cite that commit. [USER]'s acceptance covers what they found then; anything new goes to [USER].
+  - **Editors may open these sections from the first week of January.** Mending them here before then keeps the correction out of the editors' layer.
+  - **The website:** three of the four vefur drafts change in their own code: #470 (9), #471 (11 and 13) and #468 (19 to 22). #472, stacked on #471, is brought up to date on it. Two website changes are new: the viewer (18), whose PR is not chosen yet (it can go out with the first deploy), and the credit sentence (7). Every changed head is checked again.
+  - **B7's drawings between paragraphs are not covered.** Decision 17 accepted the 21 drawings inside paragraphs. B7 also has 22 drawings between paragraphs, 13 of them translated, which were not measured against live in a browser. If live lacks their change, they need a written answer before the sync.
+  - **None of this is the lift of the hold.**
+- **Next:**
+  - **[USER]'s, now:**
+    - confirm or correct Claude's reading of decision 22;
+    - give the word to build what these rulings ask for;
+    - rule the cost cap and the re-cut for chapter 17's run.
+    - The first day of spring teaching, which the page asked for, is not needed for the answer given.
+  - **Claude's, once [USER] gives the word to build:**
+    - **efni:**
+      - list and count the segments of decisions 2 and 3 before any paid call;
+      - the run, once [USER] has ruled the cap;
+      - the re-cut, once [USER] has ruled it, after a count on production like the one for m68741;
+      - the picture, the re-render and an efni PR.
+    - **vefur:**
+      - #470 (9) and #471 (11, 13), and #472 brought up to date on #471;
+      - the viewer (18), in a PR still to be chosen;
+      - #468 (19 to 22), once [USER] has confirmed the reading of decision 22;
+      - the credit sentence's PR (7);
+      - before the first deploy, a look at #470 and #471 against today's live text and on the three paused books, as the page promised (4).
+    - **B7's 13 translated drawings between paragraphs,** measured against live in a browser. If live lacks the change, [USER] answers in writing.
+    - **The evidence (26, 27),** #985 and the decision record for group 5, at the commit that ships.
+    - **The teachers' message (29),** drafted in Icelandic for [USER] to send.
+  - **Then, in two strands that do not wait for each other:**
+    - **The website fixes:**
+      - the checks on #470 and #471, then Claude merges them when they pass (14);
+      - [USER]'s merge of the viewer change;
+      - [USER]'s first deploy.
+    - **The content:**
+      - [USER]'s merge of the efni PR, the deploy and `study-freeze.js check` on production;
+      - the release checkout, the dry run, the redirect check and the website runs again, and group 5's checks again;
+      - [USER]'s preview (28);
+      - the teachers' message, a few days before (29);
+      - [USER]'s written lift of the hold;
+      - the sync, with #472 and #468.
+- **Dashboard:** o05 and the "other" card follow this entry. It was asked for as roll ch, but another Claude session had just written ch, so this is roll ci.
+- **This entry is on `docs/register-2026-12-13-sync-decisions-ruled`,** cut from #996's head `f595ac6ee`, so its PR carries #996's commit as well. Its PR is docs only, and the merge is [USER]'s. ⚠️ Merging it, or #996, puts production behind `main`, so it is best merged just before the next deploy. If you read it on `main`, its PR has merged.
+
 ### ⏭ 2026-12-13 (`d966748d0` is deployed by [USER]: the display-case pictures and the two Pass 1 fixes are on the editing server, and the study-freeze check passes there; the release checkout is at the same commit, where the sync's dry run and the redirect check pass; the website's checks pass on vefur `main` and its four open release PRs; nothing synced) — RECORDS A DEPLOY AND SEVEN CHECK RESULTS; ANNOTATES THE THREE ⏭ 2026-12-12 ENTRIES THAT WAITED FOR THE DEPLOY, THE DISPLAY-CASE ENTRY AND THE 2026-12-11 LIST OF WHAT REMAINS
 
 - **Asked, [USER], 2026-12-13:** "deploy has run. Here is the result of the study-freeze check:", with the output; then "Yes, do both: record the d966748d0 deploy in the register as a docs-only PR and update the dashboard, then move the release checkout to d966748d0, run the sync's dry run and the redirect check on it, and re-run the website's checks on #468, #470, #471, #472 and vefur main. Leave the merge to me, and don't sync or deploy anything."
@@ -118,7 +236,7 @@
   - The run on #468 is the second attempt of its own pull-request run; the other four were started by hand on the branch.
   - ⚠️ These results belong to these five heads and to efni at `d966748d0`. A change to a head, or an efni merge that changes chemistry's pages, pictures or text, asks for them again before the sync.
 - **Readers see none of this** until the chemistry sync, which is a separate decision.
-- **Next:** [USER]'s: the open decisions of parts 3 and 4 of the 2026-12-11 list, which Claude is putting on a private page at [USER]'s request, in the order to take them. Claude's, on [USER]'s word after that: the changes those rulings ask for, and then the website's checks again on the heads that change.
+- **Next:** [USER]'s: the open decisions of parts 3 and 4 of the 2026-12-11 list, which Claude is putting on a private page at [USER]'s request, in the order to take them. Claude's, on [USER]'s word after that: the changes those rulings ask for, and then the website's checks again on the heads that change. ✏️ *2026-12-13: ruled, all 29 (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, above).*
 - **Dashboard:** o05, s09, two track cards and the gate rows that waited for the deploy take it.
 - **This entry is on `docs/register-2026-12-13-d966748d0-deployed`,** cut from `main` at `d966748d0`; its PR is docs only, and the merge is [USER]'s. ⚠️ Merging it puts production one commit behind `main`, so it is best merged just before the next deploy. If you read it on `main`, its PR has merged.
 
@@ -478,7 +596,7 @@
 - **This entry is on #984's branch, `docs/register-2026-12-11-chemistry-publication-remaining`, pushed on 2026-12-12 under the overnight permission above, not merged.**
   - ✏️ *2026-12-12, later: merged, on [USER]'s word ("Once #984's unit and E2E tests pass, merge it into main with a merge commit, confirm #980's commits landed with it, then update the register and dashboard to match"). `main` (`be93bf893`, #986) was merged into the branch first, also on [USER]'s word, as `ddd798f4d`: both sides' entries were kept and none was edited. #984 then merged as `bcbdc4a32` at 14:05:09Z. All 24 of #980's commits are on `main` with it, and GitHub marks #980 merged. So where an entry below says that #980, or this PR, is open or not merged, it has since merged.*
 
-### ⏭ 2026-12-11 (what remains before chemistry's Fable-reviewed text and updated images reach namsbokasafn.is, in one list: what is ruled is built, none of the release's open PRs is merged, and nothing is synced or deployed; the next step is D6 on production) — RECORDS AN INVENTORY OF OPEN WORK; NO MERGE, NO DEPLOY, NOTHING SYNCED; THE RELEASE'S OPEN LISTS IN THE 2026-12-06 ⏸ BLOCK ABOVE AND IN THE ENTRIES BELOW STAY AS WRITTEN, AND WHERE THEY DIFFER FROM THIS ONE, THIS ONE IS NEWER ✏️ *2026-12-12: step 1 is done. D6 passed, and #984 (with #980), #978 and #979 are merged, and #981 after them. Step 2's deploy is done too: production runs `d45cda564` and the study-freeze check passes there. Nothing is synced to readers. Next are [USER]'s decisions and gates in 3 and 4.*
+### ⏭ 2026-12-11 (what remains before chemistry's Fable-reviewed text and updated images reach namsbokasafn.is, in one list: what is ruled is built, none of the release's open PRs is merged, and nothing is synced or deployed; the next step is D6 on production) — RECORDS AN INVENTORY OF OPEN WORK; NO MERGE, NO DEPLOY, NOTHING SYNCED; THE RELEASE'S OPEN LISTS IN THE 2026-12-06 ⏸ BLOCK ABOVE AND IN THE ENTRIES BELOW STAY AS WRITTEN, AND WHERE THEY DIFFER FROM THIS ONE, THIS ONE IS NEWER ✏️ *2026-12-12: step 1 is done. D6 passed, and #984 (with #980), #978 and #979 are merged, and #981 after them. Step 2's deploy is done too: production runs `d45cda564` and the study-freeze check passes there. Nothing is synced to readers. Next are [USER]'s decisions and gates in 3 and 4.* ✏️ *2026-12-13: ruled on a private page, all but the written lift of the hold (the ⏭ 2026-12-13 entry for [USER]'s sync decisions).*
 
 - **Asked, [USER], 2026-12-11:** "What remains to be done before we merge, sync and publish the Fable reviewed text and updated images on namsbokasafn.is?", then "Yes, record this list as one register entry on a new docs branch and update the dashboard to match", then "Yes, push docs/register-2026-12-11-chemistry-publication-remaining and open a docs-only PR against main, noting it contains #980's commits. Leave the merge to me.", then "Yes, I ruled the display-case rule on the dashboard's o05 on 10 Dec: a case the live page lacks is fixed or accepted in writing before the sync, and one live already shows holds nothing back. Record it as settled in #984's entry with a new commit, then update o05 to match", then "I rule B12: retire the CuCN2⁻ and Oxistatra copies. Build it on #979 with the supersededArtwork entries and the ch15/ch19 re-render, add the two names to D6, re-run the image checks, dry run and redirect check, then record it in #984's entry and update o05".
 - **How the list was made:** read-only, 0 ISK. Four readers, one each for this register at `6b5fde67b`, efni's open PRs and their CI, vefur's repository and its deploy guide, and the off-repo release note and decision list (`~/.cache/namsbokasafn-audit/2026-12-09-publish-prep/PUBLISH-PREP.md` and `DECISIONS.md`); a verifier for each, which tried to close every item from newer evidence; and a completeness critic over all four. Claude then re-read the sources of the points that change what [USER] does. The two off-repo files are evidence, not status.
@@ -488,7 +606,9 @@
   - The images: at `75f49acba`, B12's head, 1,148 references on 251 pages, none to a missing file, and the 703 translated copies the pages reference equal their `media/` copies byte for byte. At `dfc23e454` the published files of all 14 kept copies did too, by blob hash, and all 14 are among those 703.
   - B12: [USER] ruled it on 2026-12-11 (under Asked): retire both copies. Built on #979: `2782b623e` (two `retiredFigures` and two `supersededArtwork` entries, so that no recompose redraws them from the first-edition vectors; the retire tool removed the two mapping rows and `media/` copies; neither had a sidecar), `75ef677cd` (chapters 15 and 19 re-injected) and `75f49acba` (their re-render: two pages, one `<img>` each, CuCN2⁻ at OpenStax's 325 × 43 and Oxistatra at 975 × 206, the originals' own sizes, as two blind predictions named byte for byte). The sync's dry run at `75f49acba` deletes the same 29 files as at `2bcf7ac54` and writes nothing. Figure register ㉒ records the ruling.
   - The display-case rule: [USER] ruled it on the dashboard's row o05 on 2026-12-10, where it had been offered as Claude's pick, and confirmed it here on 2026-12-11 (under Asked): "a case the live page lacks is fixed or accepted in writing before the sync, and one live already shows holds nothing back". `DECISIONS.md` tags its items by it. 60 of the census's 67 overflow cases show on the live page too (the ⏸ block's ✏️ note of 2026-12-09), so they hold nothing back. By it, the "on live too" items in the list below of what does not hold the release back (B4, B7, C2 to C5 and D5) hold nothing back. The 2026-12-06 ⏸ block's "Then" line and its ✏️ note of 2026-12-09, and the 2026-12-09 census entry's open list, still give the rule as Claude's pick and when and how the cases are settled as open.
+    ✏️ *2026-12-13: B7 is not on live (the ✏️ under the next line).*
   - The decision list's B items: B1 to B3c and B8 to B12 are ruled, and built in efni #979 or in vefur #471 and #472 (B11a leaves four choices inside #472, in 3 below). B5 and B6 are information (B6's prune is in 6 below), B4 and B7 are on live too, so by the display-case rule above they do not hold the release back.
+    ✏️ *2026-12-13: B7 was put here wrongly. It is not on live: live draws its 21 drawings inside paragraphs at the column's width (736 px on a computer, 270 px on a phone), where the release draws them at 156 px. The tag in `DECISIONS.md` describes the release's preview, not live. [USER] accepted those 21 in writing on 2026-12-13 (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 17). B7's 22 drawings between paragraphs, 13 of them translated, were not measured against live, so they stay open until they are (the ⏭ 2026-12-13 entry for [USER]'s sync decisions).*
 - **1. Before #979 and #978 merge** ([USER]'s unless marked):
   - **D6:** the count-only check of production's figure review rows (eight names since B12; a non-zero count for the named figures stops the merge), and the check that production holds no commit or uncommitted file under `books/efnafraedi-2e/figure-text/` (#979's description, "Before merging"). A verifier suggests widening the second check to `03-translated/mt-preview/` and `05-publication/mt-preview/`, where #979 changes 6 and 74 files (5 and 73 before B12) and which the content backup commits; no source asks for that yet.
     ✏️ *2026-12-12: #979 now changes 7 and 77 files in those two trees (chapter 7's re-render, the entry above).*
@@ -514,34 +634,46 @@
     ✏️ *2026-12-12, later: both done on [USER]'s word: the dry run and the redirect check pass, and the five website runs all fail on one fault in efni's content, mended on a branch that is not merged (the 2026-12-12 entry for the display cases). No fix on vefur `main` is needed. The runs are due again once that branch is on efni's `main`.* ✏️ *2026-12-12, later: that branch is merged as `8e4a778e0` (the ⏭ 2026-12-12 entry for #990's and #994's merge), so the runs are due again now, on [USER]'s word.* ✏️ *2026-12-13: run again against `d966748d0`: all five pass (the ⏭ 2026-12-13 entry for the `d966748d0` deploy).*
 - **3. Vefur's reader PRs** (#468, #470, #471 and #472, all drafts):
   - ⚠️ **First, when #470 and #471 ship.** Three sources disagree. The entry for [USER]'s rulings on B1 to B3 says "#471 is merged and deployed before the sync" (B2). `PUBLISH-PREP.md` says whatever is on vefur `main` when the lane pulls ships with the content. Vefur's reader plan (`docs/plans/2026-10-15-reader-v1.1-v1.2-review-plan.md`, its row on the content sync) says content deploys on its own train, "never with a reader change". #468 and #472 are the other way round: never on the server before the content.
+    ✏️ *2026-12-13: ruled: two deploys, #470 and #471 first, then the content with #472 and #468 (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 4).*
   - #470: A2, the example-border cost (its decision 1).
+    ✏️ *2026-12-13: ruled: the text in the 8 boxes concerned is made 6 px narrower (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 9).*
   - #471: whether to keep or drop `74fd7ad` (printed tables, droppable) and `f2c2d22` (C1, the dark-mode card); the review of `9208691`'s change to the UI-22 test; A4 (three tables still wider than A4).
+    ✏️ *2026-12-13: ruled: both commits stay, the UI-22 test's two small points are tidied before the merge, and A4's three tables are mended before the sync (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 10 to 13).*
   - #472: its four choices, B11a-td, B7 × B11a, B11a-ground and B11a-zoom.
+    ✏️ *2026-12-13: ruled: the white ground and the table-cell exception stay, the new sizes of B7's 21 drawings inside paragraphs are accepted, and the viewer is mended before the sync (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 15 to 18).*
   - #468: its seven `D20: proposed` strings, checked as one batch; clause D.3; an update from vefur `main`, which it is three commits behind (#453's), and a new CI run; then its merge, only when the content deploy follows straight after.
-    ✏️ *2026-12-12, later: updated from vefur `main` on [USER]'s word, at `00c7264a0`. Its check run fails on the same content fault as the others and is due again after the merge (the note in 2 above).*
+    ✏️ *2026-12-12, later: updated from vefur `main` on [USER]'s word, at `00c7264a0`. Its check run fails on the same content fault as the others and is due again after the merge (the note in 2 above).* ✏️ *2026-12-13: ruled: the warning of clause D.3 is added, and two of the seven texts get other words, Claude's reading of which [USER] is to confirm (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 19 to 22).*
   - ⚠️ Two colophon strings #468 leaves as they are: `/efnafraedi-2e/leyfi/` still shows `src/lib/types/book.ts`'s "Þýtt á íslensku og staðfært" and "Yfirlesnir kaflar". Once Fable's text, which no person has reviewed, is live, "Yfirlesnir kaflar" (reviewed chapters) is not true. The entry for [USER]'s credit ruling left "whether the copies left change" open.
+    ✏️ *2026-12-13: ruled: both are replaced, with the words the private page showed (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 20).*
   - No vefur train between the merge of #468 or #472 and the content deploy. Where SvelteKit 3's train falls against the content deploy is also [USER]'s: vefur's CLAUDE.md times it for late December to the first week of January.
+    ✏️ *2026-12-13: ruled: SvelteKit 3 goes after the content, as its own deploy (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 5).*
   - Dependabot's #457 and #458 are not part of this release.
 - **4. [USER]'s gates before the sync:**
   - The written lift of the hold, the first stop of vefur's checklist for a content deploy. Vefur's allowlist already admits chemistry (→ see `scripts/lib/published-books.js` there), so this prose is the only stop.
+    ✏️ *2026-12-13: still [USER]'s, as a written message; the private page did not ask for it (the ⏭ 2026-12-13 entry for [USER]'s sync decisions).*
   - Q4, §C206's new baseline, which decides 1.8's QC leg (the overnight entry's QC record). That leg's definition (`docs/decisions/2026-11-08-chemistry-sync-path-answers.md`, answer 2) asks that every counted check exit 0, with any remaining finding judged and recorded. In the overnight entry's QC record, `audit-render-output` gives its control's issue lines less one, and remt-battery's `--tier 3`, the battery's output tier, runs no check from the CLI (all five skipped, by design); the four reading agents found no record that either was judged under that definition.
-    ✏️ *2026-12-12: four of the five counted checks were run on `75f49acba`'s pages, and `audit-render-output`'s 391 issues are the same as `main`'s; the battery's output tier was not run, and nothing is judged (the entry above).*
+    ✏️ *2026-12-12: four of the five counted checks were run on `75f49acba`'s pages, and `audit-render-output`'s 391 issues are the same as `main`'s; the battery's output tier was not run, and nothing is judged (the entry above).* ✏️ *2026-12-13: judged by [USER]: the new baseline, the 391 notes as one group and the fifth check's run are accepted; a short decision record is to follow, with the evidence, at the commit that ships; neither is written yet (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 24 to 27).*
   - 1.8's term-consistency leg, and whether its reading leg is judged again on Fable's text.
-    ✏️ *2026-12-12: measured on the Fable layer, as draft #985 (the entry above). Later the same day the *lattice energy* entry was corrected on #979, which makes it 542 of 607.*
+    ✏️ *2026-12-12: measured on the Fable layer, as draft #985 (the entry above). Later the same day the *lattice energy* entry was corrected on #979, which makes it 542 of 607.* ✏️ *2026-12-13: judged by [USER]: the term condition is met, and the reading condition is met with no new test (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 23 and 8).*
   - The display cases, where by the display-case rule (Settled) a case the live page lacks is fixed or accepted in writing before the sync, and one live already shows holds nothing back: the census page's 124 cases with a verdict column (none saved when `DECISIONS.md` was last written), and its figure and term cases, among them (the census ran on `15e2d9865`, before #979): labels cut at the figure edge (57 flagged; the six worst were checked by eye, and five labels are real cuts: `VapPress1` ships live's June copy instead, and the other three figures, 10.5's `CrystDfcts`, 10.2's `CapRise` and 17.5's `FuelCell` (two labels), ship as the census saw them, their copies unchanged at `dfc23e454`); §14.1's amphiprotic and amphoteric both rendered *tvíhegða*; key terms where one Icelandic word now stands for two English terms (new: *rúmhverfur* and *tvíhegða*); §19.2's *klóefni* with two glosses; 33 labels in 21 figures that use a word a ruling says to avoid.
     ✏️ *2026-12-12, later: ruled by [USER]: 99 to fix, 4 accepted (5 answered on the case, 98 on its group). The fixes are built on a branch, not merged (the 2026-12-12 entry for the display cases). Of 57 faults found since then, [USER] ruled five to be fixed, which are built on the same branch, and accepted the other 52 as they are. [USER] also accepted the five trivial points found after that.* ✏️ *2026-12-12, later: merged as `8e4a778e0` (the ⏭ 2026-12-12 entry for #990's and #994's merge).*
   - The date, timed with classes (the 2026-09-16 decision), and telling the teachers whose classes use the book.
+    ✏️ *2026-12-13: ruled: as soon as everything is ready ("Exams are over."), and one short message to the teachers a few days before (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 1 and 29).*
   - Three questions no list named:
     - whether this release is follow-on-funded material on the reader. If it is, the credit sentence that the private funding companion holds goes on the reader when it ships (CLAUDE.md § This repository is public);
+      ✏️ *2026-12-13: ruled: the credit sentence goes on the website's front page only, in a small PR of its own; the book's pages get it with the first chapter an editor has reviewed (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 7).*
     - whether to preview what ships: [USER]'s preview of 2026-12-08 was `15e2d9865` at vefur `70606d53a`, without #979 and without vefur #453 (the redirect rows), #468 or #470 to #472;
+      ✏️ *2026-12-13: ruled: yes, a short preview of the final version, before the lift (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 28).*
     - the AI provider's output terms: `docs/decisions/2026-10-28-ai-provider-output-terms.md` pins the version effective 2025-06-17 and says a run under a newer version needs a new record. No newer record exists, and whether the terms changed before the Fable runs whose output ships has not been checked. Claude can check.
-      ✏️ *2026-12-12: checked (the entry above): the effective date and the four quoted clauses are unchanged; whether a separately signed agreement exists is [USER]'s.*
+      ✏️ *2026-12-12: checked (the entry above): the effective date and the four quoted clauses are unchanged; whether a separately signed agreement exists is [USER]'s.* ✏️ *2026-12-13: answered by [USER]: there is no separate agreement (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 6).*
 - **5. The sync and the vefur deploy,** [USER]'s, by vefur's `docs/guides/deployment.md` ("The checklist for a content deploy"): the lane's pull and `npm ci`; the checksum against the server over ssh (so far only over HTTPS); `$before`; the D20 grep; the sync of chemistry alone, dry run first, never `--prune`; the renames check; the build; the comparison with the server; the deploy's dry run; the live build's backup; `--apply`; the live check. That checklist has never run, and two gaps are known: its step 1 runs `git worktree add` where the release checkout already exists (`PUBLISH-PREP.md` uses `checkout --detach`), and no step restores the lane from `$before` if [USER] stops between the sync and `--apply` (its rollback covers the server only).
 - **6. After publication, none of it holding the release back:** the nginx 301 rows, optional, once the old pages are gone; the composer fixes ⑳ (a) to (g), with AmmonDeriv's recompose; `retire-translated-figure.js --prune` for the 22 published translated copies that, at `75f49acba`, have no `media/` source and that no page shows (13 retired copies and 9 older ones; 20 before B12, `PUBLISH-PREP.md`'s re-checks); vefur's CLAUDE.md status block; a register entry and the dashboard; the method write-up, saying that chemistry's published preview is the Fable layer from this sync on (the 2026-12-04 decision); this register's ⏩ RESUME block, dated 2026-10-09. Readers' saved highlights anchor on their exact text and its context (vefur `src/lib/utils/textAnchor.ts`), so one may not find its place where Fable changed the text.
 - **Not holding the release back** (B4, B7, C2 to C5 and D5 by the display-case rule in Settled, since `DECISIONS.md` tags them on live too): Q5, §C294, argon's `state: flagged`, C2 to C5 (C3: efni sets display equations in text style where OpenStax uses display style, on live too; whether efni changes that, with a re-render of every chapter, and when, is [USER]'s), B4 and B7, the 38 older addresses with no redirect (`DECISIONS.md` D5), the dated-note question for the READMEs #983 lists, and whether #981's test also covers `claude.site` and `claudeusercontent.com`.
+  ✏️ *2026-12-13: B7 is not on live, so it needed a written answer: [USER] has accepted its 21 drawings inside paragraphs, and its drawings between paragraphs wait for a measurement (the ✏️ under Settled above, and the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 17).*
 - **The next step:** D6 on production.
   - ✏️ *2026-12-12: D6 passed, the merges are done (1 above), and the efni deploy and `study-freeze.js check` on production are done (2 above). Next, [USER]'s: the decisions and gates in 3 and 4. Claude can move the release checkout to `d6bb7ae3a` or later and run the dry run and the redirect check on it, on [USER]'s word.* ✏️ *2026-12-13: the release checkout is at `d966748d0`, and both checks pass there (the ⏭ 2026-12-13 entry for the `d966748d0` deploy).*
   - ✏️ *2026-12-12, later: that is done, and the display cases are ruled on (the 2026-12-12 entry for the display cases, which gives the next step).*
+  - ✏️ *2026-12-13: the decisions in 3 and 4 are ruled, all but the lift of the hold; the next steps are in the ⏭ 2026-12-13 entry for [USER]'s sync decisions.*
 - **Dashboard:** this entry is the source for row o05, which now carries this list in brief in place of the history the entries below hold, and for the "other" card's next action, which now points to it.
   - ✏️ *2026-12-12: o05, o29 and the "other" card follow these notes.*
 - **This entry is on the branch `docs/register-2026-12-11-chemistry-publication-remaining`, cut from #980's head `6b5fde67b` so that it contains #980's commits, pushed on [USER]'s word on 2026-12-11 and opened as a PR against `main`, not merged.**
