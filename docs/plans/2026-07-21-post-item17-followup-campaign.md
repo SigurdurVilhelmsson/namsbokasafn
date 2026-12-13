@@ -93,7 +93,7 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
-### ⏭ 2026-12-13 (the website changes that [USER]'s sync rulings ask for are built, in six vefur pull requests: #470 (9), #471 (11 and 13), #472 brought up to date on #471, #468 (19 to 22), and two new ones, #473 for the credit sentence (7) and #474 for the viewer (18); B7 is measured against live, and [USER] accepts its 13 translated drawings between paragraphs at their own size; its one untranslated drawing inside a paragraph, Question3a, rests on Claude's reading of decision 17, for [USER] to confirm; nothing merged, deployed or synced) — RECORDS SIX BUILDS AND THEIR CHECKS, THREE MEASUREMENTS, ONE RULING AND [USER]'S CONFIRMATION OF DECISION 22'S READING; SUPERSEDES WHO MERGES #470 AND #471 (DECISION 14); ANNOTATES THE ENTRY BELOW AND THE 2026-12-11 LIST OF WHAT REMAINS ✏️ *2026-12-13, later: [USER] has confirmed that the answer to 17 covers Question3a, at 162 px on a phone, so this entry records that confirmation too (the note under Question3a below).*
+### ⏭ 2026-12-13 (the website changes that [USER]'s sync rulings ask for are built, in six vefur pull requests: #470 (9), #471 (11 and 13), #472 brought up to date on #471, #468 (19 to 22), and two new ones, #473 for the credit sentence (7) and #474 for the viewer (18); B7 is measured against live, and [USER] accepts its 13 translated drawings between paragraphs at their own size; its one untranslated drawing inside a paragraph, Question3a, rests on Claude's reading of decision 17, for [USER] to confirm; nothing merged, deployed or synced) — RECORDS SIX BUILDS AND THEIR CHECKS, THREE MEASUREMENTS, ONE RULING AND [USER]'S CONFIRMATION OF DECISION 22'S READING; SUPERSEDES WHO MERGES #470 AND #471 (DECISION 14); ANNOTATES THE ENTRY BELOW AND THE 2026-12-11 LIST OF WHAT REMAINS ✏️ *2026-12-13, later: [USER] has confirmed that the answer to 17 covers Question3a, at 162 px on a phone, so this entry records that confirmation too (the note under Question3a below).* ✏️ *2026-12-13, later: [USER] has also ruled two of the choices this entry leaves to [USER]: #470's captions stay 12 px narrower, and #474's white ground in the viewer (`5891d7b`) stays (the notes under #470 and #474 below). #468's three extra changes are still [USER]'s.*
 
 - **Asked, [USER], 2026-12-13, in turn:**
   - "Yes, your reading of decision 22 is right. Start building what my rulings ask for: #470 (9), #471 (11 and 13) with #472 brought up to date on it, the viewer fix (18), #468 (19 to 22) and the credit sentence (7). Measure B7's 13 translated drawings between paragraphs against live first. Leave the merges to me."
@@ -129,6 +129,7 @@
   - **#470, decision 9 (A2), `07ccee5`.** Inside a worked example, a box's 6 px of room for the focus ring is now padding with no negative margin, so the box's edge stays where it was and its text moves in.
     - Over the 192 chemistry pages with maths, at 1280 and 390 px, the rule reaches exactly the 8 boxes: 5 lists (§4.2, two in §7.3, two in §17.1) and 3 captions (§9.3, §12.4, §12.5). No box passes its example's padding edge (0 px, against 6 px before), and no maths in §17.1 paints past either example's border. Outside the 8 boxes no element changed its left edge, width or height; each of the 476 that moved did so by exactly the change in height of a box above it.
     - ⚠️ **The lists are 6 px narrower, as ruled; the captions are 12 px narrower, 6 px at each side,** because a caption's room is on both sides. The picture [USER] ruled on showed lists only. Room at the end only would make it 6, but would leave something that takes focus at the start of a caption line no room on its left (none of the three captions has one today).
+      ✏️ *2026-12-13, later: ruled: the captions stay 12 px narrower, as built.* [USER]: "I rule #470's captions: keep them 12 px narrower. Keep #474's white ground." The second sentence rules #474's white ground in the viewer (the note under #474 below).
     - Four lists are taller at 390 px as their lines wrap again: §4.2's by 54 px, §7.3's second by 24 px, and each of §17.1's two by 27 px. §7.3's first list is 3 px shorter at both widths. Notes need no change.
     - Its browser test fails on the CSS before the change, with 48 failed checks (8 boxes × 2 widths × 3 checks), and passes with it.
   - **#471, decisions 11 (A4) and 13, `a2f21cf` and `d128f00`, with #470's head merged in as `434d396`** (a merge, not a rebase):
@@ -154,15 +155,19 @@
     - The viewer opens a drawing that is drawn more than 100 px wide and more than 35 px high, or drawn narrower than its own picture when that picture is more than 100 px wide (→ see vefur `src/lib/actions/figureViewer.ts`, `opensInViewer`).
     - The limit was chosen by a census of every image in the text of chemistry's 228 pages, live against the release, with the 20 pages whose address the release changes paired by section number. No image that opens on live stays closed in the release, and 102 images at 1280 px and 463 at 390 px open that did not. 14 images at 1280 px and 15 at 390 px stay closed, as on live: one-line formulas, and appendix H's small table formulas. At 40 px in place of 35, one drawing that opens on live would stay closed (20.1's GeomHybr1, drawn 154 × 36).
     - An opened drawing now sits on white, because the viewer's dark backdrop hid transparent line drawings (`5891d7b`).
+      ✏️ *2026-12-13, later: ruled: it stays, in [USER]'s words under #470's captions above.*
   - **Merges:** every pair of the six heads merged without conflict (`git merge-tree`, on the heads before `c29fd4c`, which changes only a comment). #471 contains #470, and #472 contains #471, so they merge in that order; #468, #473 and #474 stand alone. When each may merge is decision 4's: #470 and #471 for the first deploy, with #474 (18); #472 and #468 only with the content; #473 with any deploy.
 - **For [USER]'s eye, kept or dropped as [USER] chooses:** #474's white ground (`5891d7b`), and three changes in #468 that the rulings did not ask for: `LICENSE`'s line on the method now names chemistry, because that file covers every book (Claude's wording); the teachers' page's links to chapters 1 to 4 now have two-digit addresses; and a screen reader heard „Vélþýttefni“ as one word, and now hears two.
+  ✏️ *2026-12-13, later: [USER] keeps #474's white ground (the note under #474 above). #468's three changes are still [USER]'s to keep or drop.*
 - **Not done:** nothing is merged, deployed or synced. Decision 14 had Claude merging #470 and #471 once green; [USER] has since said "Leave the merges to me", so those merges are [USER]'s too.
 - **Next:**
   - **[USER]'s:**
     - confirm or correct Claude's reading that decision 17 covers Question3a;
       ✏️ *2026-12-13, later: confirmed: it does (the note under Question3a above).*
     - whether the captions in #470 stay 12 px narrower;
+      ✏️ *2026-12-13, later: ruled: they do (the note under #470 above).*
     - keep or drop: #474's white ground and #468's three extra changes;
+      ✏️ *2026-12-13, later: #474's white ground is kept (the note under #474 above); #468's three changes are still open.*
     - the merges: #470, then #471, with #474, for the first deploy; #472 and #468 only with the content (4); #473 with any deploy;
     - from the entry below: the cost cap and the re-cut for chapter 17's run, and the written lift of the hold.
   - **Claude's:**
@@ -172,6 +177,7 @@
     - the rest of the entry below's list for Claude: the efni side of decisions 2 and 3, the evidence (26, 27) and the teachers' message (29).
 - **Dashboard:** o05 and the "other" card follow this entry, as roll ck.
   ✏️ *2026-12-13, later: roll cl brings them into line with the confirmation above: o05 counts the 21 translated drawings inside paragraphs again, and Question3a leaves the list of what is yours.*
+  ✏️ *2026-12-13, later: roll cm brings them into line with the two rulings above: o05 gives #470's 5 lists at 6 px narrower and its 3 captions at 12 px, and #470's captions and #474's white ground leave the list of what is yours.*
 - **This entry is on `docs/register-2026-12-13-website-built`,** cut from #1000's head `e431f523c`, so its PR carries #996's and #1000's commits too. Its PR is docs only, and the merge is [USER]'s. ⚠️ Merging it puts production behind `main`, so it is best merged just before the next deploy. If you read it on `main`, its PR has merged.
 
 ### ⏭ 2026-12-13 ([USER] rules the 29 decisions left before the chemistry sync, parts 3 and 4 of the 2026-12-11 list, on a private page: 22 as recommended, 6 otherwise and 1 that had no recommendation; the release opens once more to mend 17.3, 17.4, the index of the cell potential and one picture; the website ships in two deploys, #470 and #471 first; nothing is built yet) — RECORDS [USER]'S RULINGS; NOTHING BUILT, MERGED, DEPLOYED OR SYNCED; ANNOTATES THE ENTRY BELOW AND THE 2026-12-11 LIST OF WHAT REMAINS, AND CORRECTS THAT LIST'S THREE LINES THAT CALL B7 "ON LIVE TOO"
@@ -207,6 +213,7 @@
   - **2. Website fixes in #470 and #471**
 
     9. *A2, wide formulas in worked examples:* "Make the text in the 8 boxes concerned 6 px narrower instead". The recommendation was to keep it as built. This changes #470, so #471 and #472, which stand on it, are checked again too.
+        ✏️ *2026-12-13, later: as built in #470, the 5 lists among the 8 boxes are 6 px narrower and the 3 captions 12 px, 6 px at each side, because a caption's room is on both sides. [USER] has ruled that the captions stay so (the ⏭ 2026-12-13 entry for the website builds).*
     10. *Printed tables, `74fd7ad`* (rec.): "Keep it".
     11. *A4, three tables still too wide for A4:* "Mend them before the sync". These are the tables in 2.3, 20.1 and appendix M. The recommendation was to accept them, because live cuts the same tables by more. The fix is a new change in #471, and the tables will print in smaller type.
     12. *The dark theme's margin, `f2c2d22`* (rec.): "Keep the margin".
@@ -731,6 +738,7 @@
   - #470: A2, the example-border cost (its decision 1).
     ✏️ *2026-12-13: ruled: the text in the 8 boxes concerned is made 6 px narrower (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 9).*
     ✏️ *2026-12-13, later: built, at `07ccee5` (the ⏭ 2026-12-13 entry for the website builds).*
+    ✏️ *2026-12-13, later: its 3 captions are 12 px narrower, 6 px at each side, and [USER] has ruled that they stay so (the ⏭ 2026-12-13 entry for the website builds).*
   - #471: whether to keep or drop `74fd7ad` (printed tables, droppable) and `f2c2d22` (C1, the dark-mode card); the review of `9208691`'s change to the UI-22 test; A4 (three tables still wider than A4).
     ✏️ *2026-12-13: ruled: both commits stay, the UI-22 test's two small points are tidied before the merge, and A4's three tables are mended before the sync (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 10 to 13).*
     ✏️ *2026-12-13, later: built, at `434d396`, with #470 merged in (the ⏭ 2026-12-13 entry for the website builds).*
