@@ -185,6 +185,12 @@ async function openBox(page, seg) {
   return row;
 }
 
+/** Move the focus out of every box, to the page itself. */
+async function blurToBody(page) {
+  await page.evaluate(() => document.activeElement && document.activeElement.blur());
+  expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+}
+
 /** Press the key and wait until the one accept it sends is answered and the unit has reloaded. */
 async function pressAndReload(page, posts) {
   const before = posts.length;
@@ -517,6 +523,48 @@ test.describe('IR-04: Ctrl+Shift+Enter acts on the row you are in', () => {
     expect(posts).toEqual([]); // ... and confirmed nothing (the next POST, below, must be the first)
     await pressAndReload(page, posts);
     expect(posts.map((p) => [p.segmentId, p.acceptOrigin])).toEqual([[moved, 'keyboard-stream']]);
+  });
+
+  // The stream sees a row only while its green button would be enabled, so a box holding a new note, with the
+  // focus outside it, is never confirmed by the key (the note would go with the pane) and never takes the highlight.
+  test("with the focus outside a box holding a new note, the key does not confirm that box's row", async ({
+    page,
+  }) => {
+    const { rows, posts, dialogs } = await setUp(page);
+    await page.keyboard.press(KEY); // no box: paints the highlight on the stream's first row
+    await expect(cursorRow(page)).toHaveCount(1);
+    const id = await cursorRow(page).getAttribute('data-segment-id');
+    const seg = Object.values(rows).find((s) => s.segmentId === id);
+    const row = await openBox(page, seg);
+    await noteOf(row).fill(NEW_NOTE);
+    await expect(row.locator(ACCEPT)).toBeDisabled();
+    await blurToBody(page);
+    await page.keyboard.press(KEY);
+    await expect(cursorRow(page)).toHaveCount(1);
+    await expect(cursorRow(page)).not.toHaveAttribute('data-segment-id', id); // the highlight left the row
+    await expect(row.locator('.edit-panel.active')).toHaveCount(1); // the box is still open ...
+    await expect(noteOf(row)).toHaveValue(NEW_NOTE); // ... with the note in it
+    expect(dialogs).toEqual([]); // R8's alert is for a press in the box only
+    await controlClick(page, posts, rows.b.segmentId === id ? rows.c : rows.b);
+  });
+
+  test('the highlight never lands on a row whose box holds a new note', async ({ page }) => {
+    const { rows, posts } = await setUp(page);
+    // The stream's first row in the table: the row the first press would paint.
+    const order = await page
+      .locator('#segments-body tr[data-segment-id]')
+      .evaluateAll((trs) => trs.map((tr) => tr.getAttribute('data-segment-id')));
+    const targets = [rows.a, rows.b, rows.c, rows.d, rows.title].map((s) => s.segmentId);
+    const first = order.find((id) => targets.includes(id));
+    const seg = Object.values(rows).find((s) => s.segmentId === first);
+    const row = await openBox(page, seg);
+    await noteOf(row).fill(NEW_NOTE);
+    await blurToBody(page);
+    await page.keyboard.press(KEY); // no highlight yet: the press paints one, past the row with the note
+    await expect(cursorRow(page)).toHaveCount(1);
+    await expect(cursorRow(page)).not.toHaveAttribute('data-segment-id', first);
+    expect(posts).toEqual([]);
+    await expect(noteOf(row)).toHaveValue(NEW_NOTE);
   });
 
   test('when the filters hide every row left, the key says so', async ({ page }) => {

@@ -4254,9 +4254,15 @@
     }
   }
 
-  /** IR-04 (R10): the Ctrl+Shift+Enter stream sees a row only while it is drawn and holds no unsaved text. */
+  /**
+   * IR-04 (R10): the Ctrl+Shift+Enter stream sees a row only while it is drawn and its green button would be enabled
+   * (IR-03): it holds no unsaved text, and its open box holds no new note or category. So with the focus outside such
+   * a box the key neither confirms that row, which would lose the note with the pane, nor highlights it.
+   */
   function streamRowShown(segmentId) {
-    return !!rowElement(segmentId) && !rowHoldsUnsavedText(segmentId);
+    return (
+      !!rowElement(segmentId) && !rowHoldsUnsavedText(segmentId) && !paneHoldsNewNote(segmentId)
+    );
   }
 
   /**
