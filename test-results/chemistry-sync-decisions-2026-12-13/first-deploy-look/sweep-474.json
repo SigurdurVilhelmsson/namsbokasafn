@@ -1,0 +1,179 @@
+{
+ "pairs": 240,
+ "unpaired": [],
+ "load_errors": [],
+ "per_setting": {
+  "1280": {
+   "pages": 80,
+   "cuts_before": 0,
+   "cuts_after": 0,
+   "pages_cut_before": 0,
+   "pages_cut_after": 0,
+   "new_cuts": 0,
+   "fixed_cuts": 0,
+   "pages_with_changed_boxes": 0,
+   "changed_boxes": 0,
+   "moved_only": 0
+  },
+  "390": {
+   "pages": 80,
+   "cuts_before": 0,
+   "cuts_after": 0,
+   "pages_cut_before": 0,
+   "pages_cut_after": 0,
+   "new_cuts": 0,
+   "fixed_cuts": 0,
+   "pages_with_changed_boxes": 0,
+   "changed_boxes": 0,
+   "moved_only": 0
+  },
+  "390-dark": {
+   "pages": 80,
+   "cuts_before": 0,
+   "cuts_after": 0,
+   "pages_cut_before": 0,
+   "pages_cut_after": 0,
+   "new_cuts": 0,
+   "fixed_cuts": 0,
+   "pages_with_changed_boxes": 0,
+   "changed_boxes": 0,
+   "moved_only": 0
+  }
+ },
+ "per_book": {
+  "edlisfraedi-2e": {
+   "1280": {
+    "pages": 15,
+    "cuts_before": 0,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 0,
+    "changed_boxes": 0
+   },
+   "390": {
+    "pages": 15,
+    "cuts_before": 0,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 0,
+    "changed_boxes": 0
+   },
+   "390-dark": {
+    "pages": 15,
+    "cuts_before": 0,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 0,
+    "changed_boxes": 0
+   }
+  },
+  "efnafraedi-2e": {
+   "1280": {
+    "pages": 24,
+    "cuts_before": 0,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 0,
+    "changed_boxes": 0
+   },
+   "390": {
+    "pages": 24,
+    "cuts_before": 0,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 0,
+    "changed_boxes": 0
+   },
+   "390-dark": {
+    "pages": 24,
+    "cuts_before": 0,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 0,
+    "changed_boxes": 0
+   }
+  },
+  "liffraedi-2e": {
+   "1280": {
+    "pages": 19,
+    "cuts_before": 0,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 0,
+    "changed_boxes": 0
+   },
+   "390": {
+    "pages": 19,
+    "cuts_before": 0,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 0,
+    "changed_boxes": 0
+   },
+   "390-dark": {
+    "pages": 19,
+    "cuts_before": 0,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 0,
+    "changed_boxes": 0
+   }
+  },
+  "orverufraedi": {
+   "1280": {
+    "pages": 22,
+    "cuts_before": 0,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 0,
+    "changed_boxes": 0
+   },
+   "390": {
+    "pages": 22,
+    "cuts_before": 0,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 0,
+    "changed_boxes": 0
+   },
+   "390-dark": {
+    "pages": 22,
+    "cuts_before": 0,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 0,
+    "changed_boxes": 0
+   }
+  }
+ },
+ "new_cuts": [],
+ "fixed_cuts_by_setting": {},
+ "new_console": {},
+ "changed_boxes": [],
+ "changed_by_tag": {},
+ "img_white_light": {
+  "before": 488,
+  "after": 488,
+  "gained": {}
+ },
+ "img_dark": {
+  "before_card": 244,
+  "after_card": 244,
+  "total": 256
+ },
+ "reading_areas": {
+  "1->1": 240
+ },
+ "height_changes": [],
+ "only_in_one": [],
+ "style_changes": {},
+ "room_only": {},
+ "column_page_boxes": {},
+ "expected_pairs": 240,
+ "images_per_book": {
+  "edlisfraedi-2e": 162,
+  "efnafraedi-2e": 231,
+  "liffraedi-2e": 183,
+  "orverufraedi": 192
+ }
+}

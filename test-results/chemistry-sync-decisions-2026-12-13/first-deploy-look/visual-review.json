@@ -1,0 +1,761 @@
+{
+ "about": "The visual review of the screenshot pairs (left: live's code, right: #470 + #471, or the first deploy for the viewer pairs). Seven reviewers each judged a share of the pairs against review-context.md, which lists the intended changes; a verifier re-judged every pair a reviewer flagged (a verdict other than 'as intended' or 'no visible change'). Only the ids, the verdicts and why each pair was chosen are kept here; the reviewers' own words are not. The register entry describes the flagged pairs. A pair's id is its file name in shots/ without '.pair.png'; most of those files are not committed.",
+ "reviewed": 115,
+ "expected": 115,
+ "missing": [],
+ "verdictCounts": {
+  "as intended": 88,
+  "reads badly but intended": 13,
+  "no visible change": 10,
+  "defect": 4
+ },
+ "flagged": 17,
+ "verifier_counts": {
+  "real and intended": 16,
+  "real, not intended": 0,
+  "not real": 1
+ },
+ "items": [
+  {
+   "id": "edli-4-5-thverkraftur-spenn-390-xl-dys-aside-0",
+   "chosen_because": "aside:height in edlisfraedi-2e: largest of 2",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-i-1280-narrow-xl-dys-caption-7",
+   "chosen_because": "caption:height in efnafraedi-2e: largest of 24",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "liff-5-4-magnflutningur-390-xl-dys-caption-14",
+   "chosen_because": "caption:width+height in liffraedi-2e: typical of 6",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "liff-3-1-nymyndun-lifraenna-390-xl-dys-figcaption-21",
+   "chosen_because": "figcaption:height in liffraedi-2e: typical of 116",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-8-4-sameindasvigrumake-390-xl-dys-h1-28",
+   "chosen_because": "h1:height in efnafraedi-2e: largest of 3",
+   "verdict": "reads badly but intended",
+   "verifier": {
+    "real": true,
+    "intended": true
+   }
+  },
+  {
+   "id": "efna-11-4-samthynningareigi-390-dark-img-35",
+   "chosen_because": "img:left+height in efnafraedi-2e: typical of 173",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "orve-5-critical-thinking-390-dark-img-42",
+   "chosen_because": "img:left+width+height in orverufraedi: largest of 3",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "edli-4-ap-test-prep-390-li-49",
+   "chosen_because": "li:height in edlisfraedi-2e: typical of 107",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-7-3-lewis-takn-og-lewi-390-xl-dys-li-56",
+   "chosen_because": "li:width in efnafraedi-2e: largest of 125",
+   "verdict": "no visible change",
+   "verifier": null
+  },
+  {
+   "id": "edli-4-problems-exercises-390-mjx-container-63",
+   "chosen_because": "mjx-container:left+width+height in edlisfraedi-2e: typical of 423",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "edli-4-problems-exercises-390-xl-dys-p-70",
+   "chosen_because": "p:height in edlisfraedi-2e: largest of 427",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "orve-5-0-introduction-390-p-77",
+   "chosen_because": "p:height in orverufraedi: typical of 112",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-12-exercises-1280-narrow-xl-dys-table-84",
+   "chosen_because": "table:width+height in efnafraedi-2e: largest of 6",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "liff-answer-key-390",
+   "chosen_because": "answer key column in liffraedi-2e at 390",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-4-2-flokkun-efnahvarfa-390-mjx-container-cut-98",
+   "chosen_because": "chemistry maths cut at 390 on live: 288 px past the column on live",
+   "verdict": "no visible change",
+   "verifier": null
+  },
+  {
+   "id": "chem-10-exercises-390-xl-dys-face",
+   "chosen_because": "long word or address that live runs past the edge, or chapter-end face change",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "tap-edli-empty-src-broken-390-6",
+   "chosen_because": "#474 tap: empty src (broken picture, alt text drawn) (left = live code, right = first deploy; the text file says whether the viewer opened)",
+   "verdict": "defect",
+   "verifier": {
+    "real": true,
+    "intended": true
+   }
+  },
+  {
+   "id": "efna-20-4-amin-og-amid-390-xl-dys-aside-1",
+   "chosen_because": "aside:height in efnafraedi-2e: largest of 340",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-16-4-frjals-orka-1280-narrow-xl-dys-caption-8",
+   "chosen_because": "caption:height in efnafraedi-2e: typical of 24",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "orve-1-3-tegundir-orvera-390-xl-dys-caption-15",
+   "chosen_because": "caption:width+height in orverufraedi: largest of 2",
+   "verdict": "reads badly but intended",
+   "verifier": {
+    "real": false,
+    "intended": true
+   }
+  },
+  {
+   "id": "orve-5-4-thorungar-390-xl-dys-figcaption-22",
+   "chosen_because": "figcaption:height in orverufraedi: largest of 118",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-8-4-sameindasvigrumake-390-h1-29",
+   "chosen_because": "h1:height in efnafraedi-2e: typical of 3",
+   "verdict": "reads badly but intended",
+   "verifier": {
+    "real": true,
+    "intended": true
+   }
+  },
+  {
+   "id": "efna-6-4-rafeindabygging-at-390-dark-img-36",
+   "chosen_because": "img:left+width in efnafraedi-2e: largest of 1",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "orve-1-critical-thinking-390-dark-img-43",
+   "chosen_because": "img:left+width+height in orverufraedi: typical of 3",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-2-2-throun-atomkenning-390-xl-dys-li-50",
+   "chosen_because": "li:height in efnafraedi-2e: largest of 51",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-17-1-yfirlit-yfir-oxun-1280-li-57",
+   "chosen_because": "li:width in efnafraedi-2e: typical of 125",
+   "verdict": "no visible change",
+   "verifier": null
+  },
+  {
+   "id": "efna-13-exercises-1280-mjx-container-64",
+   "chosen_because": "mjx-container:left+width+height in efnafraedi-2e: largest of 4661",
+   "verdict": "reads badly but intended",
+   "verifier": {
+    "real": true,
+    "intended": true
+   }
+  },
+  {
+   "id": "edli-4-problems-exercises-1280-p-71",
+   "chosen_because": "p:height in edlisfraedi-2e: typical of 427",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "edli-4-8-itarefni-inngangur-1280-narrow-xl-dys-table-78",
+   "chosen_because": "table:height in edlisfraedi-2e: largest of 2",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-12-exercises-1280-narrow-xl-dys-table-85",
+   "chosen_because": "table:width+height in efnafraedi-2e: typical of 6",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "orve-answer-key-1280",
+   "chosen_because": "answer key column in orverufraedi at 1280",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "chem-dark-inpara-q3b",
+   "chosen_because": "dark theme: a drawing inside a paragraph, outside .media-inline, has no white card in either build",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "tap-edli-newly-open-36-100-1280-0",
+   "chosen_because": "#474 tap: newly open: 36-100 px high (left = live code, right = first deploy; the text file says whether the viewer opened)",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "ground-0",
+   "chosen_because": "#474 white ground: left = #470+#471 without #474, right = first deploy",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-17-1-yfirlit-yfir-oxun-390-aside-2",
+   "chosen_because": "aside:height in efnafraedi-2e: typical of 340",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "liff-5-4-magnflutningur-1280-narrow-xl-dys-caption-9",
+   "chosen_because": "caption:height in liffraedi-2e: largest of 2",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "edli-4-3-annad-logmal-newto-390-xl-dys-figcaption-16",
+   "chosen_because": "figcaption:height in edlisfraedi-2e: largest of 73",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "orve-1-3-tegundir-orvera-1280-narrow-xl-dys-figcaption-23",
+   "chosen_because": "figcaption:height in orverufraedi: typical of 118",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-21-3-geislavirk-hrornu-390-xl-dys-h4-30",
+   "chosen_because": "h4:height in efnafraedi-2e: largest of 12",
+   "verdict": "reads badly but intended",
+   "verifier": {
+    "real": true,
+    "intended": true
+   }
+  },
+  {
+   "id": "edli-4-0-introduction-390-dark-img-37",
+   "chosen_because": "img:left+width+height in edlisfraedi-2e: largest of 1",
+   "verdict": "defect",
+   "verifier": {
+    "real": true,
+    "intended": true
+   }
+  },
+  {
+   "id": "efna-7-3-lewis-takn-og-lewi-390-xl-dys-img-44",
+   "chosen_because": "img:width in efnafraedi-2e: largest of 12",
+   "verdict": "no visible change",
+   "verifier": null
+  },
+  {
+   "id": "efna-7-3-lewis-takn-og-lewi-1280-li-51",
+   "chosen_because": "li:height in efnafraedi-2e: typical of 51",
+   "verdict": "no visible change",
+   "verifier": null
+  },
+  {
+   "id": "efna-7-3-lewis-takn-og-lewi-390-dark-li-58",
+   "chosen_because": "li:width+height in efnafraedi-2e: largest of 30",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-16-exercises-1280-mjx-container-65",
+   "chosen_because": "mjx-container:left+width+height in efnafraedi-2e: typical of 4661",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-18-summary-390-xl-dys-p-72",
+   "chosen_because": "p:height in efnafraedi-2e: largest of 6921",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-g-1280-narrow-xl-dys-table-79",
+   "chosen_because": "table:height in efnafraedi-2e: largest of 333",
+   "verdict": "defect",
+   "verifier": {
+    "real": true,
+    "intended": true
+   }
+  },
+  {
+   "id": "edli-answer-key-1280",
+   "chosen_because": "answer key column in edlisfraedi-2e at 1280",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "orve-answer-key-390",
+   "chosen_because": "answer key column in orverufraedi at 390",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "chem-dark-inpara-q4",
+   "chosen_because": "dark theme: a drawing inside a paragraph, outside .media-inline, has no white card in either build",
+   "verdict": "no visible change",
+   "verifier": null
+  },
+  {
+   "id": "tap-efna-newly-open-36-100-1280-1",
+   "chosen_because": "#474 tap: newly open: 36-100 px high (left = live code, right = first deploy; the text file says whether the viewer opened)",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "ground-1",
+   "chosen_because": "#474 white ground: left = #470+#471 without #474, right = first deploy",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "liff-5-2-ovirkur-flutningur-390-xl-dys-aside-3",
+   "chosen_because": "aside:height in liffraedi-2e: largest of 20",
+   "verdict": "no visible change",
+   "verifier": null
+  },
+  {
+   "id": "edli-4-8-itarefni-inngangur-390-xl-dys-caption-10",
+   "chosen_because": "caption:width+height in edlisfraedi-2e: largest of 2",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "edli-4-problems-exercises-390-figcaption-17",
+   "chosen_because": "figcaption:height in edlisfraedi-2e: typical of 73",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-12-5-arekstrakenningin-390-dark-figcaption-24",
+   "chosen_because": "figcaption:left+width in efnafraedi-2e: largest of 9",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-5-2-varmamaelingar-390-h4-31",
+   "chosen_because": "h4:height in efnafraedi-2e: typical of 12",
+   "verdict": "reads badly but intended",
+   "verifier": {
+    "real": true,
+    "intended": true
+   }
+  },
+  {
+   "id": "efna-h-390-xl-dys-img-38",
+   "chosen_because": "img:left+width+height in efnafraedi-2e: largest of 149",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-7-3-lewis-takn-og-lewi-390-img-45",
+   "chosen_because": "img:width in efnafraedi-2e: typical of 12",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "liff-5-exercises-390-dark-li-52",
+   "chosen_because": "li:height in liffraedi-2e: largest of 62",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-7-3-lewis-takn-og-lewi-390-li-59",
+   "chosen_because": "li:width+height in efnafraedi-2e: typical of 30",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "edli-4-problems-exercises-1280-mjx-container-66",
+   "chosen_because": "mjx-container:width+height in edlisfraedi-2e: largest of 31",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-10-exercises-390-p-73",
+   "chosen_because": "p:height in efnafraedi-2e: typical of 6921",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-6-exercises-390-table-80",
+   "chosen_because": "table:height in efnafraedi-2e: typical of 333",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "edli-answer-key-390",
+   "chosen_because": "answer key column in edlisfraedi-2e at 390",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "edli-4-7-frekari-notkun-a-l-390-mjx-container-cut-94",
+   "chosen_because": "physics display maths cut at 390 on live: 238 px past the column on live",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "chem-8-4-title-390-longword",
+   "chosen_because": "long word or address that live runs past the edge, or chapter-end face change",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "tap-efna-newly-open-drawn-1280-2",
+   "chosen_because": "#474 tap: newly open: drawn smaller than own picture (left = live code, right = first deploy; the text file says whether the viewer opened)",
+   "verdict": "reads badly but intended",
+   "verifier": {
+    "real": true,
+    "intended": true
+   }
+  },
+  {
+   "id": "liff-5-1-ihlutir-og-bygging-390-xl-dys-aside-4",
+   "chosen_because": "aside:height in liffraedi-2e: typical of 20",
+   "verdict": "no visible change",
+   "verifier": null
+  },
+  {
+   "id": "efna-10-5-fastur-efnishamur-390-xl-dys-caption-11",
+   "chosen_because": "caption:width+height in efnafraedi-2e: largest of 156",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-20-4-amin-og-amid-390-xl-dys-figcaption-18",
+   "chosen_because": "figcaption:height in efnafraedi-2e: largest of 1242",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-12-4-heildud-hradalogm-390-figcaption-25",
+   "chosen_because": "figcaption:left+width in efnafraedi-2e: typical of 9",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-h-390-xl-dys-img-32",
+   "chosen_because": "img:left in efnafraedi-2e: largest of 3",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-20-4-amin-og-amid-390-dark-img-39",
+   "chosen_because": "img:left+width+height in efnafraedi-2e: typical of 149",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-7-3-lewis-takn-og-lewi-390-xl-dys-img-46",
+   "chosen_because": "img:width+height in efnafraedi-2e: largest of 11",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "liff-3-exercises-390-li-53",
+   "chosen_because": "li:height in liffraedi-2e: typical of 62",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-4-2-flokkun-efnahvarfa-1280-narrow-xl-dys-mjx-container-60",
+   "chosen_because": "mjx-container:left in efnafraedi-2e: largest of 26",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "edli-4-problems-exercises-390-mjx-container-67",
+   "chosen_because": "mjx-container:width+height in edlisfraedi-2e: typical of 31",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "liff-3-summary-390-xl-dys-p-74",
+   "chosen_because": "p:height in liffraedi-2e: largest of 171",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "liff-3-4-protin-1280-narrow-xl-dys-table-81",
+   "chosen_because": "table:height in liffraedi-2e: largest of 8",
+   "verdict": "reads badly but intended",
+   "verifier": {
+    "real": true,
+    "intended": true
+   }
+  },
+  {
+   "id": "efna-answer-key-1280",
+   "chosen_because": "answer key column in efnafraedi-2e at 1280",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "edli-4-5-thverkraftur-spenn-390-mjx-container-cut-95",
+   "chosen_because": "physics display maths cut at 390 on live: 145 px past the column on live",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "chem-4-4-h4-390-longword",
+   "chosen_because": "long word or address that live runs past the edge, or chapter-end face change",
+   "verdict": "reads badly but intended",
+   "verifier": {
+    "real": true,
+    "intended": true
+   }
+  },
+  {
+   "id": "tap-efna-opened-before-too-1280-3",
+   "chosen_because": "#474 tap: opened before too (control) (left = live code, right = first deploy; the text file says whether the viewer opened)",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "orve-1-1-thad-sem-forfedur-390-xl-dys-aside-5",
+   "chosen_because": "aside:height in orverufraedi: largest of 10",
+   "verdict": "no visible change",
+   "verifier": null
+  },
+  {
+   "id": "efna-21-6-liffraedileg-ahri-1280-narrow-xl-dys-caption-12",
+   "chosen_because": "caption:width+height in efnafraedi-2e: typical of 156",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-19-2-girdiefnafraedi-h-1280-narrow-xl-dys-figcaption-19",
+   "chosen_because": "figcaption:height in efnafraedi-2e: typical of 1242",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-9-3-hlutfallaefnafraed-390-xl-dys-figcaption-26",
+   "chosen_because": "figcaption:left+width+height in efnafraedi-2e: largest of 6",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-i-1280-narrow-xl-dys-img-33",
+   "chosen_because": "img:left in efnafraedi-2e: typical of 3",
+   "verdict": "reads badly but intended",
+   "verifier": {
+    "real": true,
+    "intended": true
+   }
+  },
+  {
+   "id": "liff-3-5-kjarnsyrur-390-dark-img-40",
+   "chosen_because": "img:left+width+height in liffraedi-2e: largest of 7",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-7-3-lewis-takn-og-lewi-390-img-47",
+   "chosen_because": "img:width+height in efnafraedi-2e: typical of 11",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "orve-5-2-snikjusveppir-390-xl-dys-li-54",
+   "chosen_because": "li:height in orverufraedi: largest of 197",
+   "verdict": "reads badly but intended",
+   "verifier": {
+    "real": true,
+    "intended": true
+   }
+  },
+  {
+   "id": "efna-12-5-arekstrakenningin-1280-mjx-container-61",
+   "chosen_because": "mjx-container:left in efnafraedi-2e: typical of 26",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-7-key-equations-390-xl-dys-mjx-container-68",
+   "chosen_because": "mjx-container:width+height in efnafraedi-2e: largest of 3464",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "liff-5-exercises-390-p-75",
+   "chosen_because": "p:height in liffraedi-2e: typical of 171",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "liff-3-5-kjarnsyrur-1280-narrow-xl-dys-table-82",
+   "chosen_because": "table:height in liffraedi-2e: typical of 8",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-answer-key-390",
+   "chosen_because": "answer key column in efnafraedi-2e at 390",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "orve-1-3-tegundir-orvera-390-p-96",
+   "chosen_because": "microbiology reference with a long address cut at 390 on live",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "chem-2-2-footnote-390-longaddress",
+   "chosen_because": "long word or address that live runs past the edge, or chapter-end face change",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "tap-liff-newly-open-36-100-390-4",
+   "chosen_because": "#474 tap: newly open: 36-100 px high (left = live code, right = first deploy; the text file says whether the viewer opened)",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "orve-5-2-snikjusveppir-390-xl-dys-aside-6",
+   "chosen_because": "aside:height in orverufraedi: typical of 10",
+   "verdict": "no visible change",
+   "verifier": null
+  },
+  {
+   "id": "liff-3-4-protin-390-xl-dys-caption-13",
+   "chosen_because": "caption:width+height in liffraedi-2e: largest of 6",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "liff-5-2-ovirkur-flutningur-390-xl-dys-figcaption-20",
+   "chosen_because": "figcaption:height in liffraedi-2e: largest of 116",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-9-3-hlutfallaefnafraed-1280-narrow-xl-dys-figcaption-27",
+   "chosen_because": "figcaption:left+width+height in efnafraedi-2e: typical of 6",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-7-3-lewis-takn-og-lewi-390-dark-img-34",
+   "chosen_because": "img:left+height in efnafraedi-2e: largest of 173",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "liff-5-3-virkar-flutningar-390-dark-img-41",
+   "chosen_because": "img:left+width+height in liffraedi-2e: typical of 7",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "edli-4-ap-test-prep-390-xl-dys-li-48",
+   "chosen_because": "li:height in edlisfraedi-2e: largest of 107",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "orve-1-summary-390-li-55",
+   "chosen_because": "li:height in orverufraedi: typical of 197",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "edli-4-problems-exercises-1280-mjx-container-62",
+   "chosen_because": "mjx-container:left+width+height in edlisfraedi-2e: largest of 423",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "efna-14-exercises-390-mjx-container-69",
+   "chosen_because": "mjx-container:width+height in efnafraedi-2e: typical of 3464",
+   "verdict": "defect",
+   "verifier": {
+    "real": true,
+    "intended": true
+   }
+  },
+  {
+   "id": "orve-5-2-snikjusveppir-390-xl-dys-p-76",
+   "chosen_because": "p:height in orverufraedi: largest of 112",
+   "verdict": "reads badly but intended",
+   "verifier": {
+    "real": true,
+    "intended": true
+   }
+  },
+  {
+   "id": "orve-1-3-tegundir-orvera-1280-narrow-xl-dys-table-83",
+   "chosen_because": "table:height in orverufraedi: largest of 2",
+   "verdict": "reads badly but intended",
+   "verifier": {
+    "real": true,
+    "intended": true
+   }
+  },
+  {
+   "id": "liff-answer-key-1280",
+   "chosen_because": "answer key column in liffraedi-2e at 1280",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "orve-5-2-snikjusveppir-390-p-97",
+   "chosen_because": "microbiology long word cut at 390 on live",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "phys-4-ap-test-prep-1280-face",
+   "chosen_because": "long word or address that live runs past the edge, or chapter-end face change",
+   "verdict": "as intended",
+   "verifier": null
+  },
+  {
+   "id": "tap-orve-newly-open-36-100-390-5",
+   "chosen_because": "#474 tap: newly open: 36-100 px high (left = live code, right = first deploy; the text file says whether the viewer opened)",
+   "verdict": "as intended",
+   "verifier": null
+  }
+ ]
+}
