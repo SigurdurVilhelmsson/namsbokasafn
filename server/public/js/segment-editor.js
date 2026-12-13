@@ -6035,6 +6035,7 @@
       if (target) {
         e.preventDefault();
         openEditPanel(target);
+        pauseSuggestionButtons(); // a redraw by a key rather than a click (G1.23 guard)
         return;
       }
     }

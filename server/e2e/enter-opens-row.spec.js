@@ -247,4 +247,59 @@ test.describe('IR-12 Enter opens a row', () => {
     );
     expect(writes).toEqual([]);
   });
+
+  test('Enter with the history open does not open the row behind it', async ({ page }) => {
+    const { writes } = await setUp(page);
+    await page.route(`**${MODULE_URL}/versions`, (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ versions: [] }),
+      })
+    );
+    await page.keyboard.press('Control+Shift+Enter'); // the highlight Enter would open from the body
+    await expect(cursorRow(page)).toHaveCount(1);
+    const id = String(await cursorRow(page).getAttribute('data-segment-id'));
+    await page.locator('#btn-history').click();
+    const overlay = page.locator('#vh-overlay');
+    await expect(overlay).toHaveClass(/active/);
+    // A click on the overlay's list leaves the focus on the page under it: the control that the setup is live.
+    await page.locator('#vh-overlay .vh-modal header h3').click();
+    expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+
+    await page.keyboard.press('Enter');
+    await page.evaluate(
+      () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+    );
+    await expect(panes(page)).toHaveCount(0);
+
+    // Control: closed again, the same Enter opens the highlighted row.
+    await page.locator('#vh-close').click();
+    await expect(overlay).not.toHaveClass(/active/);
+    await focusBody(page);
+    await page.keyboard.press('Enter');
+    await expect(rowOf(page, id).locator('.edit-panel.active')).toHaveCount(1);
+    expect(writes).toEqual([]);
+  });
+
+  test('Enter opening a row pauses the suggestion buttons, as a key redraw does', async ({
+    page,
+  }) => {
+    const { first, writes } = await setUp(page);
+    await rowOf(page, first.segmentId).locator('.col-is .segment-content').click();
+    // <html>'s marker clears after half a second, so record that it was set rather than race the clear.
+    await page.evaluate(() => {
+      window.__paused = false;
+      new MutationObserver(() => {
+        if (document.documentElement.hasAttribute('data-sugg-paused')) window.__paused = true;
+      }).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-sugg-paused'],
+      });
+    });
+    await page.keyboard.press('Enter');
+    await expect(rowOf(page, first.segmentId).locator('.edit-panel.active')).toHaveCount(1);
+    await expect.poll(() => page.evaluate(() => window.__paused)).toBe(true);
+    expect(writes).toEqual([]);
+  });
 });
