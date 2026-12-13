@@ -10,8 +10,9 @@ const segmentValidation = require('../public/js/segment-validation');
  *
  * READ-ONLY: nothing is written to the server. Every accept and every save is a route stub, and the unit GET is
  * rewritten on this page alone to seven rows of fixture m68664, with the server's edits and acceptances replaced by
- * the two planted here (an acceptance on one row, the reader's own rejected edit with a note on another). So no
- * sibling spec's write can move a row this spec presses on, and the stream's first row is always one of ours.
+ * the two planted here (an acceptance on one row, the reader's own rejected edit with a note on another; the
+ * discussion window's test plants a third, a discuss edit, and stubs its thread). So no sibling spec's write can
+ * move a row this spec presses on, and the stream's first row is always one of ours.
  * The last test also opens fixture m68663, reading only.
  */
 const BOOK = '__e2e-fixture__';
@@ -94,15 +95,45 @@ const ownRejectedEdit = (seg) => ({
   applied_at: null,
 });
 
-/** Serve the unit, on every GET this page sends, as the seven rows with only the two planted states. */
-async function serveOwnRows(page, rows) {
+/** The edit planted on row d for the discussion window's test: the reader's own, marked "Ræða", with a topic. */
+const DISCUSS_EDIT_ID = 987004;
+const ownDiscussEdit = (seg) => ({
+  id: DISCUSS_EDIT_ID,
+  segment_id: seg.segmentId,
+  status: 'discuss',
+  editor_username: USERNAME,
+  reviewer_username: 'e2e-reviewer',
+  reviewer_note: 'e2e topic',
+  category: null,
+  editor_note: null,
+  original_content: seg.is,
+  edited_content: `${seg.is} (older)`,
+  created_at: '2026-12-01 10:00:00',
+  applied_at: null,
+});
+
+/**
+ * Serve the unit, on every GET this page sends, as the seven rows with only the two planted states; with `discuss`,
+ * a third: row d's discuss edit (its thread's replies are stubbed too).
+ */
+async function serveOwnRows(page, rows, { discuss = false } = {}) {
   const keep = new Set(Object.values(rows).map((s) => s.segmentId));
+  if (discuss) {
+    await page.route(`**/api/segment-editor/edit/${DISCUSS_EDIT_ID}/comments`, (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ comments: [] }),
+      })
+    );
+  }
   await page.route(`**${MODULE_URL}`, async (route) => {
     if (route.request().method() !== 'GET') return route.continue();
     const response = await route.fetch();
     const json = await response.json();
     json.segments = json.segments.filter((s) => keep.has(s.segmentId));
     json.edits = { [rows.rejected.segmentId]: [ownRejectedEdit(rows.rejected)] };
+    if (discuss) json.edits[rows.d.segmentId] = [ownDiscussEdit(rows.d)];
     json.acceptances = {
       [rows.accepted.segmentId]: {
         id: 987001,
@@ -166,11 +197,11 @@ async function openUnit(page) {
   await background;
 }
 
-/** Sign in, serve the seven rows, record accepts and dialogs, open the unit. */
-async function setUp(page) {
+/** Sign in, serve the seven rows (`discuss`: see serveOwnRows), record accepts and dialogs, open the unit. */
+async function setUp(page, { discuss = false } = {}) {
   await loginAs(page, 'admin', USER_ID, { username: USERNAME });
   const rows = await chooseRows(page);
-  await serveOwnRows(page, rows);
+  await serveOwnRows(page, rows, { discuss });
   const posts = await recordAccepts(page);
   const dialogs = recordDialogs(page);
   await openUnit(page);
@@ -578,6 +609,39 @@ test.describe('IR-04: Ctrl+Shift+Enter acts on the row you are in', () => {
     await expect(cursorRow(page)).toHaveCount(0);
     await page.locator('#filter-status').selectOption('all');
     await controlClick(page, posts, rows.b);
+  });
+
+  // The discussion window is a modal <dialog> over the table: the highlighted row is behind it, out of sight, so the
+  // key confirms nothing while it is open, as under the version history (§C262).
+  test('the key with the discussion window open confirms nothing', async ({ page }) => {
+    const { rows, posts, dialogs } = await setUp(page, { discuss: true });
+    await page.keyboard.press(KEY); // no box: paints the highlight on the stream's first row
+    await expect(cursorRow(page)).toHaveCount(1);
+    const highlighted = String(await cursorRow(page).getAttribute('data-segment-id'));
+    await rowOf(page, rows.d.segmentId).locator('.btn-thread').click();
+    const dialog = page.locator('#discussion-dialog');
+    await expect(dialog).toBeVisible();
+    // The control that the setup is live: the focus is in the window, in no box.
+    expect(await page.evaluate(() => !!document.activeElement?.closest('dialog[open]'))).toBe(true);
+
+    await page.keyboard.press(KEY);
+    await page.evaluate(
+      () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+    );
+    expect(posts).toEqual([]);
+    await expect(dialog).toBeVisible();
+    await expect(cursorRow(page)).toHaveAttribute('data-segment-id', highlighted);
+
+    // Control, and the wait for the assertion: closed again, the same press confirms the highlighted row. Had the
+    // press above confirmed it, its request would have gone first, and this press would confirm the next row.
+    await page.locator('#discussion-close').click();
+    await expect(dialog).toBeHidden();
+    await blurToBody(page);
+    await pressAndReload(page, posts);
+    expect(posts.map((p) => [p.segmentId, p.acceptOrigin])).toEqual([
+      [highlighted, 'keyboard-stream'],
+    ]);
+    expect(dialogs).toEqual([]);
   });
 
   test('a held key confirms one row', async ({ page }) => {

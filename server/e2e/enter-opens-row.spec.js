@@ -282,6 +282,43 @@ test.describe('IR-12 Enter opens a row', () => {
     expect(writes).toEqual([]);
   });
 
+  // Back hides the unit's table but leaves its rows in the page, the highlight still painted on one (leaveModule).
+  // Enter on the module list must not open a box in the unit that was left.
+  test('after Back, Enter on the module list opens nothing in the unit left', async ({ page }) => {
+    const { writes } = await setUp(page);
+    await page.keyboard.press('Control+Shift+Enter'); // the highlight Enter would open
+    await expect(cursorRow(page)).toHaveCount(1);
+    const id = String(await cursorRow(page).getAttribute('data-segment-id'));
+    // Control: before Back, the same Enter from the body opens the highlighted row.
+    await focusBody(page);
+    await page.keyboard.press('Enter');
+    await expect(rowOf(page, id).locator('.edit-panel.active')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(panes(page)).toHaveCount(0);
+
+    await page.locator('#btn-back').click();
+    await expect(page.locator('#editor-container')).toBeHidden();
+    await expect(page.locator('#module-selector')).toBeVisible();
+    await expect(page.locator('.module-card').first()).toBeVisible({ timeout: 10000 });
+    await expect(cursorRow(page)).toHaveCount(1); // the left unit's highlight is still in the page, hidden
+    // The hidden Back button gives the focus up to the page body, where Enter reads the highlight.
+    await expect
+      .poll(() => page.evaluate(() => document.activeElement === document.body))
+      .toBe(true);
+    await page.evaluate(
+      () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+    );
+    const scrollBefore = await page.evaluate(() => window.scrollY);
+
+    await page.keyboard.press('Enter');
+    await page.evaluate(
+      () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+    );
+    await expect(page.locator('.edit-panel.active')).toHaveCount(0);
+    expect(await page.evaluate(() => window.scrollY), 'Enter does not scroll').toBe(scrollBefore);
+    expect(writes).toEqual([]);
+  });
+
   test('Enter opening a row pauses the suggestion buttons, as a key redraw does', async ({
     page,
   }) => {

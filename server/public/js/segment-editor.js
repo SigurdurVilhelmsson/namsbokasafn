@@ -2104,11 +2104,14 @@
   /**
    * The row Enter opens (IR-12): the row of a focused text cell, or, with the focus on the page body, the painted
    * highlight. Only a row that offers a Breyta and holds no open pane. Any other focus (a field, button, link, select)
-   * is the focused thing's own, so it yields none.
+   * is the focused thing's own, so it yields none. None while no unit is open, and none that is not drawn: Back
+   * (leaveModule) hides the table but leaves its rows and the painted highlight in the page, and a box opened there
+   * would be found by the next Escape on the module list.
    * @param {Element|null} el the focused element
    * @returns {string|null} a segmentId
    */
   function enterTargetRow(el) {
+    if (!moduleData) return null;
     let row = null;
     if (!el || el === document.body) {
       row = document.querySelector('#segments-body tr.kbd-cursor');
@@ -2117,6 +2120,7 @@
     }
     if (!row || !row.querySelector('.btn-edit') || row.querySelector('.edit-panel.active'))
       return null;
+    if (row.getClientRects().length === 0) return null;
     return row.getAttribute('data-segment-id') || null;
   }
 
@@ -5984,6 +5988,19 @@
 
     // IR-04: a held Ctrl/Cmd+Shift+Enter confirms one row, not one after another.
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.shiftKey && e.repeat) {
+      e.preventDefault();
+      return;
+    }
+
+    // Nor while a dialog (the discussion window, opened modal) covers the table: the highlighted row is behind it,
+    // out of sight, as under the version history in the block below. A block of its own, as the one above: the block
+    // below is pinned as it stands.
+    if (
+      e.key === 'Enter' &&
+      (e.ctrlKey || e.metaKey) &&
+      e.shiftKey &&
+      document.querySelector('dialog[open]')
+    ) {
       e.preventDefault();
       return;
     }
