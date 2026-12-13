@@ -143,7 +143,9 @@ Those that block work or say something wrong:
     nothing for a press in such a list of held edits; `main` approves the other unit's edit.
 13. **One row over 10,000 characters** stops the autosave of every other row in the unit, without a word.
 14. **The autosave does not ask who is signed in,** and neither do a row's button and "Vista allt" at their first try. If
-    someone else signs in in another tab, text typed before that is saved in the new person's name.
+    someone else signs in in another tab, text typed before that is saved in the new person's name. **(build)** An
+    approval, a rejection and a version restore now ask when their turn comes. And once the page has seen that someone
+    else is signed in, nothing that waits in the line is sent.
 15. **Escape asks the question about unsaved changes twice.**
 
 ## Tests

@@ -1,12 +1,14 @@
 /**
- * §C218: the localization editor asks who is signed in NOW (userStorage.signedInNow()) in two places, as the segment
- * editor does (segmentEditorSignedInNow.test.js), because the id userStorage memoised at load can be stale (someone
- * else signed in since, in this tab or another):
+ * §C218: the localization editor asks who is signed in NOW (userStorage.signedInNow()), as the segment editor does
+ * (segmentEditorSignedInNow.test.js), because the id userStorage memoised at load can be stale (someone else signed in
+ * since, in this tab or another):
  *
  * - when it opens a unit (edOpen, which edLoadModule and edReload run): nobody known at all → sign-in; someone else or
  *   nobody now → reload before anything opens; could not ask → open nothing (ruling R12c): it throws into edOpen's own
  *   catch before the unit is fetched, so nothing is claimed, rendered or restored, and no timer starts. A pane that is
  *   open stays as it was until all of the unit has arrived, its unsaved changes and its timers included;
+ * - when the turn of an approval, a rejection or a version restore comes, just before it is sent (edStillSignedIn, which
+ *   edOpen asks through too): someone else or nobody → reload, and nothing that waits in the line is sent;
  * - when a page is restored from the back-forward cache (a `pageshow` listener): someone else or nobody → reload.
  *
  * The listener runs here on its own source, sliced out of localization-editor.js. No E2E can reach it: this repo's
@@ -114,19 +116,17 @@ describe('opening a unit asks who is signed in now, before anything opens (order
   const fn = code(between('async function edOpen(', 'async function edFetchCategories('));
   // Bounded at both ends: from the function's start to its outer catch, so nothing after the catch satisfies a pin.
   const tryPart = fn.slice(0, fn.indexOf('} catch (err) {'));
-  const unknownAt = () => tryPart.search(/if \(now === undefined\) throw new Error\(/);
+  const ASK = 'if (!(await edStillSignedIn())) return;';
 
   it('edOpen has one outer catch, and its try holds the whole open', () => {
     expect([fn.indexOf('try {') > -1, fn.split('} catch (err) {').length - 1]).toEqual([true, 1]);
   });
-  it('it learns the id, goes to sign-in on none, then asks, and on a change reloads and returns, before the fetch', () => {
+  it('it learns the id, goes to sign-in on none, then asks, and on a change returns, before the fetch', () => {
     const tryAt = tryPart.indexOf('try {');
     const ready = tryPart.search(
       /if \(\(await userStorage\.ready\(\)\) === null\) \{\s*window\.location\.href =\s*'\/api\/auth\/login\?redirect=' \+\s*encodeURIComponent\(window\.location\.pathname \+ window\.location\.search\);\s*return;\s*\}/
     );
-    const ask = tryPart.search(
-      /var now = await userStorage\.signedInNow\(\);\s*if \(signedInChanged\(now\)\) \{\s*window\.location\.reload\(\);\s*return;\s*\}/
-    );
+    const ask = tryPart.indexOf(ASK);
     const fetchUnit = tryPart.indexOf('var data = await fetchJson(');
     expect([tryAt > -1, ready > tryAt, ask > ready, fetchUnit > ask]).toEqual([
       true,
@@ -135,10 +135,16 @@ describe('opening a unit asks who is signed in now, before anything opens (order
       true,
     ]);
   });
-  it('could not ask: it throws into the catch before the unit is fetched', () => {
-    const ask = tryPart.indexOf('var now = await userStorage.signedInNow();');
-    const fetchUnit = tryPart.indexOf('var data = await fetchJson(');
-    expect([ask > -1, unknownAt() > ask, fetchUnit > unknownAt()]).toEqual([true, true, true]);
+  it('an approval, a rejection and a version restore ask just before they are sent', () => {
+    const sends = [
+      "await fetchJson(ED_API_BASE + '/loc-edit/'",
+      'await fetchJson(`${unit.url}/restore/',
+    ];
+    const before = sends.map((send) => {
+      const at = code(src).indexOf(send);
+      return code(src).slice(0, at).trimEnd().split('\n').slice(-2).join('\n');
+    });
+    expect(before.map((lines) => lines.includes(ASK))).toEqual([true, true]);
   });
   it('nothing of the open unit changes until all of the new one has arrived, and then in one step', () => {
     // So text typed meanwhile is kept, and a load that fails, or that "Til baka" or a newer open ends, loses nothing.
@@ -214,7 +220,8 @@ describe("edOpen's questions before the unit is fetched, and its replacing of th
    * recorded, and an open pane's state (unit m1, `pending` changes). 'fetch' means it would go on to fetch the unit.
    * With `arrived`, the unit has then come, and the lines that replace the open one by it run too. The open asks for
    * unit `moduleId` (m2 unless a test reloads m1). Every draft written (edSaveDraft: the unit and the pending changes
-   * it would store) is recorded.
+   * it would store) is recorded. The open unit has one row waiting to be saved, one being saved and one approval that is
+   * not done: `line` is [its stops, those that wait, those being sent, the approvals].
    */
   async function openAsks({
     learned = '1',
@@ -248,7 +255,8 @@ describe("edOpen's questions before the unit is fetched, and its replacing of th
        var edPendingChanges = pendingAtOpen;
        var edSelectedCategories = { seg: 'formatting' };
        var edModuleData, edLastModified, edSegmentCategories, edUnsettledTexts;
-       var edUnit = { url: '/m1' };
+       var edUnit = { url: '/m1', stops: 0, waiting: new Set(['row']), sending: ['row'] };
+       var edJudging = new Set(['1']);
        var edOpening = {};
        var drafts = [];
        function edSaveDraft() {
@@ -269,6 +277,7 @@ describe("edOpen's questions before the unit is fetched, and its replacing of th
              pending: Object.keys(edPendingChanges),
              categories: Object.keys(edSelectedCategories),
              drafts: drafts,
+             line: [edUnit.stops, edUnit.waiting.size, edUnit.sending.length, edJudging.size],
            };
          },
        };`
@@ -302,7 +311,10 @@ describe("edOpen's questions before the unit is fetched, and its replacing of th
     pending: ['seg'],
     categories: ['seg'],
     drafts: [],
+    line: [0, 1, 1, 1],
   };
+  // The same, and nothing that waited in its line is sent.
+  const ended = { ...untouched, line: [1, 0, 0, 0] };
 
   it('nobody known at all: it goes to sign-in, with the way back, and asks nothing more', async () => {
     expect(await openAsks({ learned: null, now: '1' })).toEqual({
@@ -323,18 +335,18 @@ describe("edOpen's questions before the unit is fetched, and its replacing of th
       state: untouched,
     });
   });
-  it('someone else: it reloads and returns before the fetch, and leaves the open pane as it was', async () => {
+  it('someone else: it reloads and returns before the fetch, leaves the open pane as it was, and ends what waits', async () => {
     expect(await openAsks({ now: '2' })).toEqual({
       outcome: undefined,
       calls: { asked: 1, reloads: 1, href: null },
-      state: untouched,
+      state: ended,
     });
   });
-  it('nobody now: it reloads and returns before the fetch, and leaves the open pane as it was', async () => {
+  it('nobody now: it reloads and returns before the fetch, leaves the open pane as it was, and ends what waits', async () => {
     expect(await openAsks({ now: null })).toEqual({
       outcome: undefined,
       calls: { asked: 1, reloads: 1, href: null },
-      state: untouched,
+      state: ended,
     });
   });
   it('the same person (control): it goes on to fetch the unit, and the open pane is still as it was', async () => {
@@ -356,6 +368,7 @@ describe("edOpen's questions before the unit is fetched, and its replacing of th
         pending: [],
         categories: [],
         drafts: [{ module: 'm1', changes: { seg: { content: 'typed', category: '' } } }],
+        line: [0, 0, 0, 1],
       },
     });
   });
@@ -363,14 +376,14 @@ describe("edOpen's questions before the unit is fetched, and its replacing of th
     expect(await openAsks({ now: '1', moduleId: 'm1', pending: {}, arrived: true })).toEqual({
       outcome: 'replaced',
       calls: { asked: 1, reloads: 0, href: null },
-      state: { module: 'm1', pending: [], categories: [], drafts: [] },
+      state: { module: 'm1', pending: [], categories: [], drafts: [], line: [0, 0, 0, 1] },
     });
   });
   it('control: another unit takes nothing of the one before it', async () => {
     expect(await openAsks({ now: '1', arrived: true })).toEqual({
       outcome: 'replaced',
       calls: { asked: 1, reloads: 0, href: null },
-      state: { module: 'm2', pending: [], categories: [], drafts: [] },
+      state: { module: 'm2', pending: [], categories: [], drafts: [], line: [0, 0, 0, 1] },
     });
   });
 });

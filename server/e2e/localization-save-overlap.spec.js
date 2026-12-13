@@ -441,6 +441,12 @@ async function openUnit(page, options) {
   return { server, dialogs, answers, questions: () => dialogs.filter((d) => !/^alert:/.test(d)) };
 }
 
+/** Someone else signs in in another tab of the same browser: from now on the server says it is `id`. */
+const signInAs = (page, id) =>
+  page.route('**/api/auth/me', (route) =>
+    route.fulfill({ json: { authenticated: true, user: { id, role: 'admin' } } })
+  );
+
 /** On the page as it loads: choose the book and its chapter, and open the first unit. */
 async function openFromStart(page) {
   await page.waitForLoadState('networkidle');
@@ -1182,6 +1188,23 @@ test.describe('a save that failed is tried again', () => {
     });
   }
 
+  test('someone else is signed in by then: what waits behind it is not sent either (§C218)', async ({
+    page,
+  }) => {
+    const { server } = await openUnit(page);
+    const first = await sendAndHold(page, server, 'its own button');
+    await box(page, OTHER).fill(NEWER);
+    await SENDERS['its own button'](page, OTHER);
+    await signInAs(page, 1);
+    first.answer(500);
+    await tryAgain(page);
+    await expect(indicator(page, OTHER)).not.toHaveText(UI.save.saving);
+    await settled(page);
+    expect(server.sentTexts(OTHER)).toEqual([]);
+    await expect(statusText(page)).toHaveText(UI.save.unsaved(2));
+    await page.unroute('**/api/auth/me');
+  });
+
   test('a try that cannot ask who is signed in sends nothing, and counts as one that failed', async ({
     page,
   }) => {
@@ -1903,6 +1926,23 @@ test.describe('a version restore and an approval write the unit too', () => {
     await expect(box(page, OTHER)).toHaveValue(NEWER);
   });
 
+  test('a restore is not sent once someone else has signed in while it waited (§C218)', async ({
+    page,
+  }) => {
+    const { server } = await openUnit(page, { localized: true });
+    const first = await sendAndHold(page, server, 'its own button');
+    await page.locator('#ed-btn-history').click();
+    await page.locator('.vh-restore[data-version="1"]').click();
+    await signInAs(page, 1);
+    const loadedAgain = page.waitForEvent('load');
+    first.answer('ok');
+    await loadedAgain;
+    await settled(page);
+    expect(server.landedTexts()).toEqual([OLDER]);
+    await page.unroute('**/api/auth/me');
+    current = null;
+  });
+
   test('a restored unit that cannot be loaded again is not written over by the next save', async ({
     page,
   }) => {
@@ -2046,9 +2086,7 @@ test.describe('a version restore and an approval write the unit too', () => {
       await judging.arrived;
       await box(page, OTHER).fill(NEWER);
       await SENDERS['its own button'](page, OTHER);
-      await page.route('**/api/auth/me', (route) =>
-        route.fulfill({ json: { authenticated: true, user: { id: 1, role: 'admin' } } })
-      );
+      await signInAs(page, 1);
       answers.accept = false; // stays on the page that the browser is told to load again
       const before = questions().length;
       judging.answer('ok');
@@ -2058,6 +2096,25 @@ test.describe('a version restore and an approval write the unit too', () => {
       await expect(statusText(page)).toHaveText(UI.save.unsaved(1));
       await page.unroute('**/api/auth/me');
       current = null; // the rows are those from before the press
+    });
+
+    test(`${action}: it is not sent once someone else has signed in while it waited (§C218)`, async ({
+      page,
+    }) => {
+      const { server, questions } = await listed(page);
+      const first = await sendAndHold(page, server, 'its own button', { segmentId: OTHER });
+      await page.locator(button).click();
+      await signInAs(page, 1);
+      const before = questions().length;
+      const loadedAgain = page.waitForEvent('load');
+      first.answer('ok');
+      await loadedAgain;
+      await settled(page);
+      expect(server.judged).toEqual([]);
+      expect(server.held[SEG].content).toBe(OLDER);
+      expect(questions().slice(before)).toEqual([]); // nothing is unsaved, so nothing holds the page back
+      await page.unroute('**/api/auth/me');
+      current = null;
     });
 
     test(`${action}: its buttons stay off once it is done, also if the unit cannot be loaded again`, async ({

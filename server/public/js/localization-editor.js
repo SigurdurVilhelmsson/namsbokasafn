@@ -451,6 +451,31 @@
   }
 
   /**
+   * §C218: whether the person this page learned is still the one signed in; another may have signed in since, in another
+   * tab of the same browser. If not, the page is loaded again, which learns it anew. That does not stop this script, so
+   * the caller returns at once, and what waits in the line ends: it would be sent as theirs. Could not ask (ruling R12c):
+   * an error, for the caller's own alert.
+   */
+  async function edStillSignedIn() {
+    var now = await userStorage.signedInNow();
+    if (now === undefined) throw new Error(UI.pipeline.connectionLost);
+    if (!signedInChanged(now)) return true;
+    if (edUnit) edUnit.stops++;
+    edNothingWaits();
+    window.location.reload();
+    return false;
+  }
+
+  /** What waits in the line will not be sent, or will be refused. So only unsaved text holds the page back (beforeunload). */
+  function edNothingWaits() {
+    edJudging.clear();
+    if (edUnit) {
+      edUnit.waiting.clear();
+      edUnit.sending = [];
+    }
+  }
+
+  /**
    * §C218 (D16): run `job` once everything asked of this unit before it has ended. Its saves, its opening, a version
    * restore and an approval all stand in this one line, so none of them meets another half done: the file's time that a
    * save carries is the one the save before it gave. Another unit has a line of its own.
@@ -520,18 +545,7 @@
           encodeURIComponent(window.location.pathname + window.location.search);
         return;
       }
-      // §C218: that id is the one this page learned, and someone else may have signed in since (another tab of the
-      // same browser). So ask who is signed in now. Someone else, or nobody: reload, which learns it again; this open
-      // fetches, restores and writes nothing, and reload() does not stop this script, so it returns at once. Could
-      // not ask (ruling R12c): open nothing. The error takes this function's own failure path, the catch below: one
-      // alert.
-      var now = await userStorage.signedInNow();
-      if (signedInChanged(now)) {
-        if (edUnit) edUnit.stops++; // nor does what waits in the open unit's line: it would be saved as theirs
-        window.location.reload();
-        return;
-      }
-      if (now === undefined) throw new Error(UI.pipeline.connectionLost);
+      if (!(await edStillSignedIn())) return; // this open fetches, restores and writes nothing
 
       var data = await fetchJson(url, { credentials: 'include' });
       var categories = await edFetchCategories(url);
@@ -756,6 +770,7 @@
           if (edShowsUnit(unit)) edShowReviewState(data);
           if (!now || waits) return;
         }
+        if (!(await edStillSignedIn())) return; // it has waited since the press
         await fetchJson(ED_API_BASE + '/loc-edit/' + edit.id + '/' + action, {
           method: 'POST',
           credentials: 'include',
@@ -1196,6 +1211,7 @@
         var now = await userStorage.signedInNow();
         if (edUnit !== unit) return;
         if (signedInChanged(now)) {
+          unit.stops++; // nor what waits behind it
           saveRetry.showToast(ED_NOT_SAVED, 'error', true);
           break;
         }
@@ -1667,6 +1683,7 @@
     edSetDisabled([button], true); // asked for: it may have to wait
     await edInTurn(unit.url, async function () {
       try {
+        if (!(await edStillSignedIn())) return; // it has waited since the press
         const result = await fetchJson(`${unit.url}/restore/${version}`, {
           method: 'POST',
           credentials: 'include',
@@ -1751,12 +1768,7 @@
   // Save drafts on auth expiry (before 401 redirect)
   window.addEventListener('auth-expired', function () {
     if (Object.keys(edPendingChanges).length > 0) edSaveDraft();
-    // What waits in the line would be refused too. So only unsaved text holds the page back (beforeunload).
-    edJudging.clear();
-    if (edUnit) {
-      edUnit.waiting.clear();
-      edUnit.sending = [];
-    }
+    edNothingWaits();
   });
 
   /**
