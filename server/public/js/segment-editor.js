@@ -4751,9 +4751,13 @@
   let applyRenderTimer = null;
 
   function showPipelinePanel() {
-    const isHeadEditor = ['head-editor', 'admin'].includes(getEffectiveRole());
+    const role = getEffectiveRole();
+    // IR-09: not for a role the server's pipeline guard refuses on this book (the unit's answer names them). Read
+    // null-safely: the roleVisibilityChanged listener can run after Back, when moduleData is null.
+    const refused = (moduleData && moduleData.pipelineRefusedFor) || [];
+    const shown = ['head-editor', 'admin'].includes(role) && !refused.includes(role);
     const panel = document.getElementById('pipeline-panel');
-    panel.style.display = isHeadEditor ? 'block' : 'none';
+    panel.style.display = shown ? 'block' : 'none';
   }
 
   document.getElementById('btn-inject').addEventListener('click', () => {
@@ -4998,10 +5002,14 @@
   // ================================================================
 
   function showApplyPanel() {
-    const isHeadEditor = ['head-editor', 'admin'].includes(getEffectiveRole());
+    const role = getEffectiveRole();
+    // IR-09: the faithful-write hold refuses every role, admins included. On a held book an admin still sees the
+    // panel, which shows the hold's text, and no other role does. Null-safe, as showPipelinePanel.
+    const applyHeld = (moduleData && moduleData.applyHeld) || null;
+    const shown = ['head-editor', 'admin'].includes(role) && !(applyHeld && role !== 'admin');
     const panel = document.getElementById('apply-panel');
-    panel.style.display = isHeadEditor ? 'block' : 'none';
-    if (isHeadEditor) {
+    panel.style.display = shown ? 'block' : 'none';
+    if (shown) {
       loadApplyStatus();
     }
   }
@@ -5019,12 +5027,15 @@
   });
 
   async function loadApplyStatus() {
+    // Nothing is fetched for a panel nobody sees (schedulePanelRefresh and the apply runs call this too).
+    if (document.getElementById('apply-panel').style.display === 'none') return;
     const statusEl = document.getElementById('apply-status');
     const btnApply = document.getElementById('btn-apply');
     const btnApplyRender = document.getElementById('btn-apply-render');
     const badge = document.getElementById('apply-badge');
 
-    statusEl.textContent = UI.apply.loading;
+    // A held book's text is known from the unit's answer, so the panel starts with it rather than "loading".
+    statusEl.textContent = (moduleData && moduleData.applyHeld) || UI.apply.loading;
     btnApply.disabled = true;
     btnApplyRender.disabled = true;
     badge.style.display = 'none';

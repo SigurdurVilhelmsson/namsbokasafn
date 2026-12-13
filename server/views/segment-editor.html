@@ -1740,6 +1740,18 @@
         color: var(--text-muted);
       }
 
+      /* --- The recording line (IR-01): its space is kept from the start, so the rows below do not move when
+         activity-ticks.js shows it, and stay where they are when nothing is recorded. The script switches it
+         only by `hidden`; a hidden line keeps its box (common.css's [hidden] rule is outranked here) and is
+         invisible, and so still hidden to assistive technology. --- */
+      #research-capture-line {
+        min-height: 1lh;
+      }
+      #research-capture-line[hidden] {
+        display: block !important;
+        visibility: hidden;
+      }
+
       /* --- Per-segment save indicators --- */
       .seg-save-ind {
         font-size: var(--text-xs);

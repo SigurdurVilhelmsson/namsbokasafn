@@ -155,15 +155,41 @@ test.describe('§5a page-auth + console sweep', () => {
  * `showPipelinePanel`/`showApplyPanel` in server/public/js/segment-editor.js,
  * gated on `getEffectiveRole()`; default `display:none` in the markup).
  *
+ * IR-09 (Pass 1 design 2026-12-13, §2): on a book the server holds, the
+ * panels it would refuse are not shown either. The unit's answer carries
+ * `pipelineRefusedFor` (the roles the pipeline guard refuses) and `applyHeld`
+ * (the faithful-write hold, which refuses admins too). The pipeline panel hides
+ * for an effective role in `pipelineRefusedFor`; the apply panel hides when
+ * `applyHeld` is set and the effective role is not admin. Admins see both, as
+ * before. Chemistry holds both; the fixture book holds neither.
+ *
  * This is read-only navigation — loading a module and reading panel
- * visibility depends on ROLE, not module content, so it carries no
+ * visibility depends on ROLE and BOOK, not module content, so it carries no
  * fixture-mutation collision with the writer specs that also touch m68664.
  *
  * Both directions are asserted: hidden for `editor` (least-privilege), and
- * at least one panel visible for `head-editor` (role-sensitivity proof — so
- * the assertion isn't vacuously "always hidden").
+ * both panels visible for `head-editor` on the fixture book (role-sensitivity
+ * proof — so the chemistry arms' "hidden" isn't vacuously "always hidden").
  */
 test.describe('§4c pipeline/apply controls are role-gated', () => {
+  const CHEM = { book: 'efnafraedi-2e', chapter: '1', module: 'm68664' };
+  const FIXTURE = { book: '__e2e-fixture__', chapter: '1', module: 'm68664' };
+  const pipelinePanel = (page) => page.locator('#pipeline-panel');
+  const applyPanel = (page) => page.locator('#apply-panel');
+  const firstRow = (page) => page.locator('.segment-row').first();
+
+  /**
+   * Open a unit by deep link. Panel visibility is decided synchronously inside
+   * loadModule() right after renderModule(), so waiting for the rendered
+   * segment list proves the module (and therefore the panel gating) has
+   * finished loading.
+   */
+  async function openUnit(page, unit) {
+    await page.goto(`/editor?book=${unit.book}&chapter=${unit.chapter}&module=${unit.module}`);
+    await page.waitForLoadState('networkidle');
+    await expect(firstRow(page)).toBeVisible({ timeout: 10000 });
+  }
+
   test('§4c editor does not see pipeline/apply panels', async ({ page }) => {
     await loginAs(page, 'editor');
     await page.goto('/editor?book=efnafraedi-2e&chapter=1&module=m68664');
@@ -176,14 +202,143 @@ test.describe('§4c pipeline/apply controls are role-gated', () => {
     await expect(page.locator('#apply-panel')).toBeHidden();
   });
 
-  test('§4c head-editor DOES see them (role-sensitivity proof)', async ({ page }) => {
+  test('§4c head-editor sees both on a book with no hold (role-sensitivity proof)', async ({
+    page,
+  }) => {
     await loginAs(page, 'head-editor');
-    await page.goto('/editor?book=efnafraedi-2e&chapter=1&module=m68664');
-    await page.waitForLoadState('networkidle');
-    await expect(page.locator('.segment-row').first()).toBeVisible({ timeout: 10000 });
-    // opening a module triggers showApplyPanel/showPipelinePanel for privileged roles
-    await expect(page.locator('#pipeline-panel, #apply-panel').first()).toBeVisible({
-      timeout: 10000,
+    await openUnit(page, FIXTURE);
+    await expect(pipelinePanel(page)).toBeVisible();
+    await expect(applyPanel(page)).toBeVisible();
+  });
+
+  test('§4c IR-09: head-editor on chemistry sees neither (the server refuses both)', async ({
+    page,
+  }) => {
+    await loginAs(page, 'head-editor');
+    await openUnit(page, CHEM);
+    await expect(pipelinePanel(page)).toBeHidden();
+    await expect(applyPanel(page)).toBeHidden();
+  });
+
+  test('§4c IR-09: admin on chemistry sees both, as before', async ({ page }) => {
+    await loginAs(page, 'admin');
+    await openUnit(page, CHEM);
+    await expect(pipelinePanel(page)).toBeVisible();
+    await expect(applyPanel(page)).toBeVisible();
+  });
+
+  test('§4c IR-09: an admin previewing head-editor sees neither on chemistry', async ({ page }) => {
+    await loginAs(page, 'admin');
+    await page.addInitScript(() => sessionStorage.setItem('rolePreviewOverride', 'head-editor'));
+    await openUnit(page, CHEM);
+    await expect(pipelinePanel(page)).toBeHidden();
+    await expect(applyPanel(page)).toBeHidden();
+  });
+
+  test('§4c IR-09: a role preview after Back throws nothing, and the unit opened again follows the role', async ({
+    page,
+  }) => {
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await loginAs(page, 'admin');
+    await openUnit(page, CHEM);
+    await expect(pipelinePanel(page)).toBeVisible();
+    await expect(applyPanel(page)).toBeVisible();
+
+    // Back leaves the unit (moduleData is null, the unit's id is kept); the preview then re-runs both panels.
+    await page.getByRole('button', { name: 'Til baka' }).click();
+    await expect(page.locator('#editor-container')).toBeHidden();
+    await page.locator('#role-preview-select').selectOption('head-editor');
+    await expect
+      .poll(() => page.evaluate(() => sessionStorage.getItem('rolePreviewOverride')))
+      .toBe('head-editor');
+
+    await page.locator(`.module-card[title^="${CHEM.module}"]`).click();
+    await expect(firstRow(page)).toBeVisible({ timeout: 10000 });
+    await expect(pipelinePanel(page)).toBeHidden();
+    await expect(applyPanel(page)).toBeHidden();
+    expect(errors).toEqual([]);
+  });
+
+  const unitApi = (unit) => `/api/segment-editor/${unit.book}/${unit.chapter}/${unit.module}`;
+
+  test("§4c IR-09: on chemistry an admin's apply panel starts with the hold, before its status answers", async ({
+    page,
+  }) => {
+    await loginAs(page, 'admin');
+    const { applyHeld } = await (await page.request.get(unitApi(CHEM))).json();
+    expect(applyHeld).toMatch(/§C203/);
+    let release = () => {};
+    const released = new Promise((resolve) => (release = resolve));
+    let asked = 0;
+    await page.route(`**${unitApi(CHEM)}/apply-status`, async (route) => {
+      asked += 1;
+      await released;
+      await route.continue();
     });
+    // No networkidle here: the held status request keeps the network busy.
+    await page.goto(`/editor?book=${CHEM.book}&chapter=${CHEM.chapter}&module=${CHEM.module}`);
+    await expect(firstRow(page)).toBeVisible({ timeout: 10000 });
+    await expect.poll(() => asked).toBeGreaterThan(0); // the status was asked for, and its answer is held back
+    await expect(page.locator('#apply-status')).toHaveText(applyHeld);
+
+    const answered = page.waitForResponse((r) => r.url().endsWith(`${unitApi(CHEM)}/apply-status`));
+    release();
+    await answered;
+    await expect(page.locator('#apply-status')).toHaveText(applyHeld); // the server's answer says the same
+  });
+
+  // READ-ONLY: the save is stubbed. Its answer carries the saved row, so the page draws it in place and refreshes
+  // its side panels a moment later (schedulePanelRefresh), as after a real save.
+  test('§4c IR-09: after a save, the refresh asks nothing for the hidden apply panel', async ({
+    page,
+  }) => {
+    await loginAs(page, 'head-editor');
+    const { stats, otherPendingSegments } = await (await page.request.get(unitApi(CHEM))).json();
+    await page.route(`**${unitApi(CHEM)}/edit`, (route) =>
+      route.fulfill({
+        json: {
+          success: true,
+          editId: 1,
+          updated: false,
+          unit: {
+            book: CHEM.book,
+            chapter: Number(CHEM.chapter),
+            moduleId: CHEM.module,
+            segmentIds: [route.request().postDataJSON().segmentId],
+            edits: {},
+            acceptances: {},
+            suggestions: {},
+            stats,
+            otherPendingSegments,
+          },
+          termWarnings: [],
+          qaFindings: [],
+        },
+      })
+    );
+    const unitLoads = [];
+    const statusAsks = [];
+    page.on('request', (r) => {
+      if (r.url().endsWith(unitApi(CHEM))) unitLoads.push(r.url());
+      if (r.url().endsWith(`${unitApi(CHEM)}/apply-status`)) statusAsks.push(r.url());
+    });
+    await openUnit(page, CHEM);
+    await expect(applyPanel(page)).toBeHidden();
+
+    const edit = { name: 'Breyta', exact: true };
+    const row = page
+      .locator('#segments-body tr')
+      .filter({ has: page.getByRole('button', edit) })
+      .first();
+    await row.getByRole('button', edit).click();
+    const box = row.locator('textarea');
+    await box.fill(`${await box.inputValue()} zz`);
+    const refreshed = page.waitForResponse((r) => r.url().endsWith(`${unitApi(CHEM)}/terms`));
+    await row.getByRole('button', { name: 'Vista', exact: true }).click();
+
+    await refreshed; // control: the side panels refreshed, and not as part of loading the unit again
+    expect(unitLoads).toHaveLength(1);
+    expect(statusAsks).toEqual([]);
   });
 });
