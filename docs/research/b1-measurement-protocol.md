@@ -294,7 +294,12 @@ The event log keeps three vocabularies apart (the served-version design, §5.10)
   different write paths and are never merged in analysis;
 - **the item type**, claimed by the client for each item in a save: `repetition-insert`, `term-insert`,
   `markup-wrap`, `ai-suggestion`, `rule-suggestion`, `draft-restore`;
-- **the acceptance origin** of a machine-translation acceptance: `single` or `keyboard-stream`.
+- **the acceptance origin** of a machine-translation acceptance: `single` or `keyboard-stream`. What each covers is
+  `[PROPOSED]` (P15, item 23): `single` is the row's green confirm button, clicked or pressed from the keyboard while
+  it has the focus; `keyboard-stream` is Ctrl/Cmd+Shift+Enter, pressed either in the stream (no box open, on the
+  highlighted row, which has no edit history and no head editor's rejection) or inside a row's open box (that row,
+  whatever its history, contested rows included). Before the Pass 1 design of 2026-12-13 (card IR-04),
+  `keyboard-stream` covered only the stream.
 
 Assists are labelled by type and reported as their own category. Hand effort is measured from the text after the last
 whole-text assist (P4). Since the 2026-11-24 record, the term pass is no longer shown to editors, so some item types
@@ -401,7 +406,8 @@ From step 5 on, a test fails if this file changes, and no consent text can be li
 Each value below is ruled at freeze step 4 (P14). Items 1–4 are the SD6 parameters the development plan leaves open.
 Items 5–19 and 22 have no source that fixes them, so this draft proposes each with its reasoning. None of them changes
 what the instruments capture: most are applied at analysis, item 11 is a calibration criterion, and items 14 and 17 are
-procedures. Items 20–21 are questions about the registered file itself.
+procedures. Items 20–21 are questions about the registered file itself. Item 23 states what a recorded value covers,
+which [USER] ruled on 2026-12-13; a decision record will follow.
 
 | # | Value | Marker | Options, or the proposal and its reasoning | Fills |
 |---|---|---|---|---|
@@ -427,3 +433,4 @@ procedures. Items 20–21 are questions about the registered file itself.
 | 20 | How the registered file names the investigator | `[RULING NEEDED]` | This draft writes `[USER]`, as every committed file in the repository does | the whole file |
 | 21 | Whether the registered file carries the contract's credit sentence | `[RULING NEEDED]` | The sentence lives in a private file outside the repository and is not quoted here | the whole file |
 | 22 | A tick without `idleMs` | `[PROPOSED]` | None of it counts as active time, and each session reports how many such ticks it had. The real client sends `idleMs` on every tick; the ingest admits a tick without one (a modal record carries none by design), so such a tick is a client defect whose idle time is unknown. Counting it as active would add time nobody measured, while counting none of it loses at most one tick's length per tick, and the count shows how much. Not seen in the calibration, which asserts the count is 0 | P5, P8 |
+| 23 | What each acceptance origin covers | `[PROPOSED]` | `single`: the row's green confirm button, clicked or pressed from the keyboard while it has the focus. `keyboard-stream`: Ctrl/Cmd+Shift+Enter, either in the stream, with no box open, on the highlighted row (a row with no edit history and no head editor's rejection), or inside a row's open box, on that row, whatever its history, contested rows included. Before the Pass 1 design of 2026-12-13 (card IR-04), `keyboard-stream` covered only the stream. The in-box case comes from the build's ruling T4-c7, which keeps the two values the event log already had instead of adding a third; [USER] ruled on 2026-12-13 to keep it, and a decision record will follow. The date the change reaches editors is kept in the register (item 17). The two cases are not told apart by the acceptance or by the ticks: the acceptance's body (`buildAcceptBody`) and its `mt-accept` event carry the origin and nothing about an open box, and a tick's context names the open box's segment when a box is open and the highlighted row's otherwise, without saying which (`tickContext`). Only a `keyboard-stream` acceptance of a row that carried an edit when the page served the unit can be attributed, to the box, since the stream never offers such a row; whether the recorded data reconstructs that history at the moment of the press is not yet established | P7 |

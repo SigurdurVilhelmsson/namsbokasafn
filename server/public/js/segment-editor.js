@@ -3127,13 +3127,18 @@
   /**
    * The Ctrl+Shift+Enter rapid-accept stream — virgin MT rows only.
    *
-   * Deliberately NARROWER than accept-eligibility (MTA-R3). A row carrying a
-   * head editor's rejection may be attested, but with a deliberate click and
-   * its history on screen. The keyboard flow is a motor rhythm — read, press,
-   * read, press — built for rows whose only judgment is "is this sentence
-   * fine"; sweeping contested rows into it is exactly where blind attestation
-   * happens. The facet above intentionally disagrees, and says so in the
-   * exhausted-stream toast.
+   * Deliberately NARROWER than accept-eligibility (MTA-R3). The stream (the
+   * key with no box open, on the highlighted row) skips every row with an
+   * edit history, contested rows included: it is a motor rhythm — read,
+   * press, read, press — built for rows whose only judgment is "is this
+   * sentence fine", and sweeping contested rows into it is where blind
+   * attestation happens. The facet above intentionally disagrees, and says
+   * so in the exhausted-stream toast.
+   *
+   * The key pressed inside a row's open box is not the stream and does not
+   * ask this: it confirms the row the box belongs to whenever that row offers
+   * its green button, whatever its history, contested rows included (IR-04,
+   * R9). Both are recorded as acceptOrigin 'keyboard-stream'.
    */
   function isKeyboardAcceptTarget(seg) {
     return (
