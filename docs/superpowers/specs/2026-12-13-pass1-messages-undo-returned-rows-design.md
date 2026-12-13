@@ -65,7 +65,8 @@ nothing can be written it says why, instead of "finnst hvergi annars staðar".
   answer. That keeps `As` (the element) and `as` apart.
 - "Nota þessa þýðingu", a restored draft and "Endurstilla" still cannot be undone with Ctrl+Z, because hand effort is
   measured from that text.
-- If you send a returned row in again and then withdraw it, the reason no longer shows on the row. It is still on Heim.
+- If you send a returned row in again and then withdraw it, the reason is gone for you: it no longer shows on the row, and
+  Heim stops listing the row when you send it in. That is so today. The database keeps both the words and the reason.
 - The browser's Back button leaves the page, as today.
 
 ## 4. What the study sees
@@ -159,9 +160,13 @@ texts, the two trials and their scripts are kept off-repo
    height limit of its own, or a long text pushes the reply box away.
 5. **IR-14.** The status element stands beside `#topbar-title`, not in it. The filter line is sticky only in windows of at
    least 1024 × 600 px, and the scroll padding grows with it in the same rule. The row number is the place in the whole
-   unit, so it keeps its gaps under a filter.
+   unit, so it keeps its gaps under a filter. `renderProgress` rounds before it compares, so in a long unit the bar turns
+   green one row too early today: compare the two counts instead.
 6. **IR-15.** `history.replaceState`, only after the unit has loaded, never in `leaveModule`, and in a `try` of its own. It
-   drops `segment` and `view` when the unit changes. The offered row is stored per person, and is never a scroll position.
+   drops `segment` and `view` when the unit changes. The offered row is never a scroll position. What it is, is question 4 of
+   [the third design](2026-12-13-other-pages-design.md): the first unhandled row after the reader's own last work in the
+   unit, read from the edits and confirmations that the unit's answer already carries, so that nothing is stored. A row
+   that "Beita víðar" wrote (origin `propagation`) does not count as own work.
 7. **IR-13.** The browser's own MathML, from the equations that the unit's answer already carries. Only the 22 element
    types the book uses, with known attributes; anything else leaves the code. Paired by number, never by position. In the
    trial Chromium drew all 5,644 formulas, but **not the line through cancelled units** (`menclose`, 22 places in rows),
