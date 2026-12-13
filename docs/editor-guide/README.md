@@ -182,7 +182,7 @@ Above the table, filters narrow the list by what to show (*Sýna*), by status (*
 | Ctrl+S | Save the open edit |
 | Ctrl+Enter | Save the open edit and open the next segment that has no edit or confirmation yet, skipping rows the filters hide. If the text is unchanged, nothing is saved, and the editor points you to Ctrl+Shift+Enter instead. Head editors and admins: outside an edit box, it moves to the next edit you may approve, without approving anything. |
 | Esc | Throw away unsaved text (the editor asks first); press again to close the edit pane |
-| Ctrl+Shift+Enter | Confirm and move on: confirms the highlighted segment's starting text and moves to the next one that can be confirmed. If no segment is highlighted, the first press highlights the next one. Segments that already have an edit or a confirmation are skipped. |
+| Ctrl+Shift+Enter | Confirm and move on: confirms the highlighted segment's starting text and moves to the next one that can be confirmed. If no segment is highlighted, the first press highlights the next one. Segments that already have an edit or a confirmation are skipped. If you are in an open segment, that segment is the one confirmed, unless it holds unsaved text. Segments the filters hide are skipped. |
 
 ### Formatting Markers
 

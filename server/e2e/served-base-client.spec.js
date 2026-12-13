@@ -288,27 +288,34 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     expect(body.clientActionId).toMatch(/^\S{12,}$/);
   });
 
-  test("after a declined re-render, an accept sends the row's own text and the value check refuses it (T4)", async ({
+  /**
+   * Until IR-03 this test typed in the target's pane, so that a declined re-render left its row older than moduleData,
+   * and then clicked the green button over the typed text. IR-03 greys that button while its row holds unsaved text,
+   * and R7 refuses such an accept, and a row whose button is enabled is never older than moduleData: only the unit
+   * GET (loadModule) renews moduleData, and its full render rebuilds every row whose pane holds no unsaved text
+   * (measured 2026-12-13, Task 4 of the Pass 1 design). So this E2E cannot tell the row's text from moduleData's,
+   * and the pin "acceptSegment reads rowValues(segmentId)" in servedBaseClientPins.test.js guards that half. What it
+   * still shows: an accept from an unchanged open pane sends the text its row shows, and the server's value check
+   * refuses a text it no longer serves, writing nothing.
+   */
+  test('an accept from an unchanged open pane sends the text its row shows, and the value check refuses a text no longer served (T4)', async ({
     page,
   }) => {
-    const [target, other] = middleVirginRows(await loadModuleJson(page));
+    const [target] = middleVirginRows(await loadModuleJson(page));
     const shownIs = `${target.is} [no longer served]`;
     await rewriteFirstServe(page, target.segmentId, (s) => {
       s.is = shownIs;
     });
     await openModule(page);
-    // A dirty pane on the target keeps its row as it was served, across the reload. Another row, with no pane,
-    // is the control: the same reload rebuilds it.
+    // The pane open, its text unchanged: the green button stays enabled (IR-03 greys it only over unsaved text or a
+    // new note or category).
     await rowOf(page, target.segmentId).locator('.btn-edit').click();
-    await rowOf(page, target.segmentId).locator('textarea').fill(`${shownIs}${SUFFIX}`);
-    await declineReRender(page);
+    await expect(rowOf(page, target.segmentId).locator('.edit-panel.active')).toHaveCount(1);
     await expect(rowOf(page, target.segmentId)).toHaveAttribute('data-is', JSON.stringify(shownIs));
-    await expect(rowOf(page, other.segmentId)).toHaveAttribute('data-is', JSON.stringify(other.is));
+    await expect(rowOf(page, target.segmentId).locator('.btn-accept')).toBeEnabled();
     // An explicit handler closes the 409's alert. It is explicit because Playwright's auto-dismiss raced the page
-    // closing when the test ended mid-dialog ("session closed"); `.catch` swallows that late failure. It is
-    // installed only AFTER declineReRender, which adds and removes its own listener: two listeners would answer one
-    // dialog twice. The reload after the 409 asks nothing, and leaves the target's row alone again (its pane is
-    // still dirty).
+    // closing when the test ended mid-dialog ("session closed"); `.catch` swallows that late failure. The reload
+    // after the 409 asks nothing.
     page.on('dialog', (d) => d.dismiss().catch(() => {}));
     const posted = page.waitForRequest(
       (r) => r.url().endsWith(`${MODULE_URL}/accept`) && r.method() === 'POST'
@@ -321,7 +328,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
       page.waitForResponse((r) => r.url().endsWith(`${MODULE_URL}/repetitions`)),
     ]);
     await rowOf(page, target.segmentId).locator('.btn-accept').click();
-    expect((await posted).postDataJSON().acceptedContent).toBe(shownIs); // the row, not moduleData
+    expect((await posted).postDataJSON().acceptedContent).toBe(shownIs); // the text the row shows
     const res = await answered;
     expect(res.status()).toBe(409);
     expect((await res.json()).error).toBe('STALE_CONTENT'); // the server's value check (§5.6 Accept)

@@ -143,6 +143,8 @@
       : '';
     // A row whose pane holds unsaved text is not counted by the review bar (spec §10), so the bar follows this set.
     renderReviewBar();
+    // ... and its green button waits for Vista or Hætta við (IR-03).
+    refreshAcceptButtons();
   }
 
   // ================================================================
@@ -3118,11 +3120,12 @@
     );
   }
 
-  /** Next keyboard-acceptable segment AFTER the given one (document order). */
+  /** Next keyboard-acceptable segment AFTER the given one (document order) that the stream sees (streamRowShown). */
   function nextUnhandledAfter(segmentId) {
     const segs = moduleData?.segments || [];
     const start = segs.findIndex((s) => s.segmentId === segmentId);
     for (let i = start + 1; i < segs.length; i++) {
+      if (!streamRowShown(segs[i].segmentId)) continue;
       if (isKeyboardAcceptTarget(segs[i])) return segs[i].segmentId;
     }
     return null;
@@ -3239,20 +3242,47 @@
 
   /** Accept a segment and advance the cursor to the next unhandled row. */
   async function acceptSegmentAndAdvance(segmentId, acceptOrigin = 'single') {
+    // R7: never over text that is not saved yet (its green button is grey, IR-03); the toast says why.
+    if (rowHoldsUnsavedText(segmentId)) {
+      saveRetry.showToast(UI.save.unsaved(1), 'info');
+      return;
+    }
     cursorSegmentId = nextUnhandledAfter(segmentId);
     await acceptSegment(segmentId, acceptOrigin);
   }
 
   /**
-   * Keyboard entry point (Ctrl/Cmd+Shift+Enter): first press positions the
-   * visible cursor on the first unhandled row; a press with the cursor on an
-   * unhandled row accepts it and advances. Never blind-accepts a row the
-   * editor hasn't seen highlighted.
+   * Keyboard entry point (Ctrl/Cmd+Shift+Enter). In an open box (the focus inside an active pane) it acts on that
+   * box's row and never on the highlighted one (R9). Otherwise: a press with the cursor on an unhandled row the
+   * stream sees accepts it and advances; any other press moves the visible cursor to the next such row after it,
+   * from the top when none follows, and accepts nothing (R10). Never blind-accepts a row the editor hasn't seen
+   * highlighted, or one the filters hide.
    */
   function acceptAtCursor() {
     if (!moduleData?.segments) return;
+    const focused = document.activeElement;
+    const box =
+      focused && typeof focused.closest === 'function'
+        ? focused.closest('.edit-panel.active')
+        : null;
+    if (box) {
+      // R9, in this order. A row that offers no green button at all (drawn, enabled or not): nothing, said or done.
+      const row = box.closest('tr');
+      const segmentId = row && row.getAttribute('data-segment-id');
+      if (!segmentId || !row.querySelector('.btn-accept[data-mode="single"]')) return;
+      if (rowHoldsUnsavedText(segmentId)) {
+        saveRetry.showToast(UI.save.unsaved(1), 'info'); // R7
+        return;
+      }
+      if (paneHoldsNewNote(segmentId)) {
+        showAlert(UI.acceptance.noteNotConfirmed); // R8
+        return;
+      }
+      acceptSegmentAndAdvance(segmentId, 'keyboard-stream');
+      return;
+    }
     const cur = cursorSegmentId && moduleData.segments.find((s) => s.segmentId === cursorSegmentId);
-    if (cur && isKeyboardAcceptTarget(cur)) {
+    if (cur && isKeyboardAcceptTarget(cur) && streamRowShown(cur.segmentId)) {
       acceptSegmentAndAdvance(cur.segmentId, 'keyboard-stream');
       return;
     }
@@ -3267,7 +3297,13 @@
       );
       return;
     }
-    cursorSegmentId = first.segmentId;
+    // R10: rows are left, but perhaps not where the editor can see them.
+    const next = nextUnhandledAfter(cursorSegmentId) || nextUnhandledAfter(null);
+    if (!next) {
+      saveRetry.showToast(UI.acceptance.noneShown, 'info');
+      return;
+    }
+    cursorSegmentId = next;
     paintCursor();
   }
 
@@ -3361,6 +3397,8 @@
           showOpenBox(segmentId);
         }
       }
+      // A box opened again can still hold the note or category it was closed with (Hætta við resets the text only).
+      refreshAcceptButtons();
     }
   }
 
@@ -3647,6 +3685,7 @@
     }
 
     savesInFlight.add(segmentId);
+    refreshAcceptButtons(); // its row's green button waits for the answer (IR-03)
     const assistsSent = paneAssists(segmentId).length; // what the body above carries; later ones are not in it
     /** The pane's box, only while the pane is still open and dirty: closed or reset meanwhile, it holds no typing. */
     const boxNow = () => (dirtyEdits.has(segmentId) ? openBox(segmentId) : null);
@@ -3718,6 +3757,7 @@
         clearPaneState(segmentId);
       }
       savesInFlight.delete(segmentId); // the answer is applied: the next Vista need not wait for the reload
+      refreshAcceptButtons();
       lastServerSaveTime = Date.now();
       recentlySaved.add(segmentId);
       setTimeout(() => {
@@ -3733,6 +3773,7 @@
       return !typedOn;
     } catch (err) {
       savesInFlight.delete(segmentId); // answered: the next Vista need not wait for the reload below
+      refreshAcceptButtons();
       // Revert per-segment indicator on error
       if (savingInd) {
         savingInd.textContent = UI.save.changed;
@@ -3777,6 +3818,7 @@
       }
     } finally {
       savesInFlight.delete(segmentId);
+      refreshAcceptButtons();
     }
   }
 
@@ -4193,6 +4235,59 @@
     return dirtyEdits.has(segmentId) || heldDrafts.has(segmentId) || !!(st && st.refused);
   }
 
+  /** IR-03, IR-04: the row holds text that is not saved yet, or whose save has not been answered. */
+  function rowHoldsUnsavedText(segmentId) {
+    return keepsRowInPlace(segmentId) || savesInFlight.has(segmentId);
+  }
+
+  /**
+   * IR-03: a row's green button ("Staðfesta MT") is grey while its row holds unsaved text or its open box holds a new
+   * note or category, until Vista or Hætta við. renderSegmentRow always draws the button enabled, so this runs
+   * wherever that state can change: the status line's update, a save sent and answered, a pane opened, a note or a
+   * category changed.
+   */
+  function refreshAcceptButtons() {
+    const buttons = document.querySelectorAll('#segments-body .btn-accept[data-mode="single"]');
+    for (const button of buttons) {
+      const id = button.getAttribute('data-segment-id');
+      button.disabled = rowHoldsUnsavedText(id) || paneHoldsNewNote(id);
+    }
+  }
+
+  /** IR-04 (R10): the Ctrl+Shift+Enter stream sees a row only while it is drawn and holds no unsaved text. */
+  function streamRowShown(segmentId) {
+    return !!rowElement(segmentId) && !rowHoldsUnsavedText(segmentId);
+  }
+
+  /**
+   * R8: the row's open pane holds a note or a category the editor added. A confirmation carries neither, so it would
+   * lose them. A note or category the pane opened with (the editor's own older edit's) is stored with that edit and
+   * does not count. A category list's opening value is its `defaultSelected` option's, else its first option's: a
+   * placeholder with no `selected` attribute is selected but not defaultSelected, in every untouched fresh pane.
+   * False when the row has no open pane.
+   */
+  function paneHoldsNewNote(segmentId) {
+    const pane = document.getElementById('edit-' + cssId(segmentId));
+    if (!pane || !pane.classList.contains('active')) return false;
+    const note = document.getElementById('note-' + cssId(segmentId));
+    const noteText = note ? note.value.trim() : '';
+    if (noteText !== '' && noteText !== note.defaultValue.trim()) return true;
+    const category = document.getElementById('cat-' + cssId(segmentId));
+    if (!category || category.value === '') return false;
+    const options = [...category.options];
+    const opening = options.find((option) => option.defaultSelected) || options[0];
+    return category.value !== (opening ? opening.value : '');
+  }
+
+  // IR-03: a note typed or a category chosen in an open pane greys or frees its row's green button.
+  for (const type of ['input', 'change']) {
+    document.addEventListener(type, (e) => {
+      const field = e.target;
+      if (!(field instanceof Element) || !/^(note|cat)-/.test(field.id)) return;
+      if (field.closest('#segments-body .edit-panel')) refreshAcceptButtons();
+    });
+  }
+
   /**
    * Redraw the shown rows of these segments from moduleData with renderSegmentRow, each where it stands: no filter is
    * applied, so a row that no longer matches the filters stays until the next full render (plan ruling 5), and a row
@@ -4240,6 +4335,9 @@
       paneState.delete(id); // its pane closed with the row; it held no unsaved text (keepsRowInPlace)
     }
     if (redrawn) pauseSuggestionButtons(); // rows below may have moved on a server answer, with no click
+    // A row redrawn while its save is on its way is drawn with its green button enabled (IR-03). The in-place
+    // refresh calls this with no status-line update after it.
+    if (redrawn) refreshAcceptButtons();
   }
 
   /** Side-panel refresh delay after an in-place update: one refresh after a burst of actions (spec §5). */
@@ -5843,6 +5941,12 @@
           }
         }
       }
+    }
+
+    // IR-04: a held Ctrl/Cmd+Shift+Enter confirms one row, not one after another.
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.shiftKey && e.repeat) {
+      e.preventDefault();
+      return;
     }
 
     // Ctrl/Cmd+Shift+Enter: accept-and-advance (Staðfesta MT, item 20b)

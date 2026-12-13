@@ -36,6 +36,7 @@
  *      | served-base-client.spec.js  | virgin rows nearest the middle | mid-module rows |
  *      | unsaved-text.spec.js        | virgin rows nearest the three-quarter point (its freeRow 0..13) | third-quarter rows |
  *      | acceptance.spec.js (MTA-R3) | literal ids, `MTA_R3_ROWS`   | three consecutive first-quarter rows |
+ *      | confirm-row-you-are-in.spec.js | the first six para rows and the first title row that take its suffix | first-quarter rows, read only |
  *
  *    ✏️ 2026-11-17 (register §C230): MTA-R3 used to take the first row offering "Staðfesta MT", which on the
  *    fixture is the same row this helper picks for editor-workflow and ux-phase2. When the two ran at the same
@@ -63,6 +64,10 @@
  *
  *    unsaved-text.spec.js also owns user ids 88710 and 88711. It writes real rows in two tests
  *    only and deletes them in an afterEach; everything else it does is a stub.
+ *
+ *    confirm-row-you-are-in.spec.js (IR-03, IR-04) writes nothing to the server: every accept and save is a stub,
+ *    and it serves `m68664` to its own page alone as its seven rows, with the edits and acceptances it plants in
+ *    place of the server's. It also opens `m68663`, reading only, and owns user id 88640.
  *
  *    Hence: never the first segment, never the last, plus a caller-supplied
  *    `exclude` for id-pinned claims. Uniqueness across runs lives in the
