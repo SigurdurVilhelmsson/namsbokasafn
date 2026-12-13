@@ -101,8 +101,8 @@ Estimates from reading the code, tests included. They can be wrong in both direc
 it on one branch: one review, but nothing can be left out. (3) Only rows 1 to 4: what protects text, the data and the
 reviewing. The rest waits until after the study.
 
-The third design (the other pages, IR-21 to IR-30) also has to be built before the freeze, and Pass 1 comes first. If
-both are to fit, I suggest stopping after row 6.
+The third design (the other pages, IR-21 to IR-30) comes after all nine rows, because Pass 1 comes first. It asks, as its
+question 1, whether two of its cards (IR-22 and IR-21) may go in before rows 7 to 9.
 
 ## 6. For [USER]
 

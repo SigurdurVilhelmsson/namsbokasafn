@@ -11,9 +11,10 @@
 Ten cards about the pages around the editor, and the half of IR-19 that belongs on Heim. Most are small, and most stand
 alone.
 
-**The three designs do not all fit.** The work here is about eight days, and the second design is about eight more. Nine
-days are left until 22 December, and fifteen until 28 December. Section 5 puts everything in one order, so you can stop
-anywhere.
+**The three designs do not all fit.** The work here is about eight days, and the second design is about eight more. The
+first gives no estimate of its own, and it comes before both. Nine days are left until 22 December, and fifteen until 28
+December. So with Pass 1 first, as you ruled, little of this design is likely to be in by 22 December, and perhaps its
+first rows by 28 December. Section 5 puts everything in one order, so you can stop anywhere.
 
 ## 2. What people will notice
 
