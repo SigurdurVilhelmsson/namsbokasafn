@@ -93,6 +93,83 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-13 (the website changes that [USER]'s sync rulings ask for are built, in six vefur pull requests: #470 (9), #471 (11 and 13), #472 brought up to date on #471, #468 (19 to 22), and two new ones, #473 for the credit sentence (7) and #474 for the viewer (18); B7 is measured against live, and [USER] accepts its 13 translated drawings between paragraphs at their own size; its one untranslated drawing inside a paragraph, Question3a, rests on Claude's reading of decision 17, for [USER] to confirm; nothing merged, deployed or synced) — RECORDS SIX BUILDS AND THEIR CHECKS, THREE MEASUREMENTS, ONE RULING AND [USER]'S CONFIRMATION OF DECISION 22'S READING; SUPERSEDES WHO MERGES #470 AND #471 (DECISION 14); ANNOTATES THE ENTRY BELOW AND THE 2026-12-11 LIST OF WHAT REMAINS
+
+- **Asked, [USER], 2026-12-13, in turn:**
+  - "Yes, your reading of decision 22 is right. Start building what my rulings ask for: #470 (9), #471 (11 and 13) with #472 brought up to date on it, the viewer fix (18), #468 (19 to 22) and the credit sentence (7). Measure B7's 13 translated drawings between paragraphs against live first. Leave the merges to me."
+  - "I rule B7 option (a): accept the 13 translated drawings between paragraphs at their own size. Record today's builds and the B7 ruling in the register as a docs-only PR and update the dashboard as roll ck. Leave the merge to me."
+- **Decision 22 is confirmed as Claude read it** (the ⚠️ under 22 in the entry below): „þýðingarvél“ in 3, no comma before „og“ in 7, and the rest as the page showed it, with its one-word change in 5 and 7.
+- **B7, measured against live** (evidence: [`test-results/chemistry-sync-decisions-2026-12-13/b7/`](../../test-results/chemistry-sync-decisions-2026-12-13/b7/README.md)). Chromium, at 1280 and 390 px. Live is namsbokasafn.is. The release is a local build of vefur #472 with efni `d966748d0`'s chemistry: at #472's earlier head `7c22e3204` for the 13, and at its present head `719a8d7` for the 9 and Question3a. B7 is the drawings that carry the `scaled-down-30` class in OpenStax's CNXML, 44 in all: 22 between paragraphs (13 translated, 9 not) and 22 inside paragraphs (21 translated, and Question3a, which is not).
+  - **Whether a drawing opens in the viewer is computed throughout, never tapped:** by today's rule (vefur `main`'s: drawn wider and taller than 100 px) and by #474's rule, both from the measured sizes.
+  - **The 13 translated ones between paragraphs**, measured before #472 was brought up to date (in 2's, 6's and 10's answer keys and in 8's and 10's exercises):
+    - At 1280 px live draws 11 of them as wide as their paragraph box, 675 or 736 px, and Exercise10b and c, which are English pictures on live, at their own 650 px. The release draws all 13 at their own size, 149 to 312 px, which is 0.21 to 0.46 of live's width.
+    - OpenStax draws 11 of them at 30% of the width of its own pictures, 96 to 195 px; the other 2, Question9a and 9b, carry no class on OpenStax's current page and draw at 325 px (measured on OpenStax's pages on 2026-12-10, committed with the evidence).
+    - At 390 px live draws all 13 as wide as their box, 225 to 270 px, and the release 149 to 257 px: 8 are smaller than on live, and 5 a little larger, drawn at the width of their 257 px box (6.4's OrbDiaSh2a to c and 10.4's Exercise10b and c).
+    - Today's rule opens all 13 on live on a computer and 7 on a phone; in the release it opens 3 at both widths (HybridAll, Exercise10b and Exercise10c). #474's rule opens all 13 at both widths.
+    - Live lacks the new sizes, so by the display-case rule they needed a written answer before the sync.
+  - **[USER]'s ruling:** option (a), Claude's recommendation: the 13 stay at their own size. The other options shown were (b) OpenStax's 30% of each drawing's own width, (c) 30% of the column and (d) across the full column, as live draws them.
+  - **The 9 untranslated ones between paragraphs** (7's five Impbio pictures, 9's three manometers and 10's AceticAcid, all on exercises pages), measured after the ruling, so that every drawing of B7 between paragraphs has been measured against live: each has the same file name and the same size on live and in the release, at both widths. They are on live too, so by the display-case rule they hold nothing back. Two of them, Impbiob and Impbioe (253 × 89 px), open on neither site by today's rule; by #474's rule they would.
+  - **Question3a** (chapter 2's exercises page, the one untranslated drawing inside a paragraph), measured with the 9, at 1280, 414 and 390 px:
+    - At 1280 px it is the same as on live, 325 × 24 px.
+    - On a phone #472's cap draws it at 60% of its paragraph: 176 × 13 px at 414 px and 162 × 12 px at 390 px, where live draws it at 294 × 22 and 270 × 20.
+    - Decision 17's page showed this change among its facts: "One untranslated picture goes from 270 to 162 px on an ordinary phone." Its question named only the 21 translated drawings at 156 px. ⚠️ **Claude reads [USER]'s answer to 17 as covering Question3a too, for [USER] to confirm** (Next). Until then it is the one drawing of B7 without a written answer.
+    - By #474's rule it opens on a phone, where it is drawn narrower than its own picture, and not on a computer, where it is drawn at its own size and is only 24 px high.
+- **The six vefur pull requests,** each with its head, what it holds and its checks:
+
+  | PR | Head | Holds | CI run | Browser tests in CI |
+  |---|---|---|---|---|
+  | #470 | `07ccee5` | decision 9 | 49116272594, pass | 484 passed, 21 skipped |
+  | #471, on #470 | `434d396` | decisions 11 and 13, and #470 merged in | 49116276309, pass | 501 passed, 21 skipped |
+  | #472, on #471 | `719a8d7` | #471 merged in | 49116782302, pass | 508 passed, 21 skipped |
+  | #468 | `c29fd4c` | decisions 19 to 22 | 49122241365, running when this was written; at `bfddd92`, the head before a comment-only commit, 49118400777 passed | at `bfddd92`: 470 passed, 21 skipped |
+  | #473 | `942a1b6` | decision 7 | 49100263716, pass | 470 passed, 21 skipped |
+  | #474 | `5891d7b` | decision 18 | 49115204903, pass | 472 passed, 21 skipped |
+
+  - **#470, decision 9 (A2), `07ccee5`.** Inside a worked example, a box's 6 px of room for the focus ring is now padding with no negative margin, so the box's edge stays where it was and its text moves in.
+    - Over the 192 chemistry pages with maths, at 1280 and 390 px, the rule reaches exactly the 8 boxes: 5 lists (§4.2, two in §7.3, two in §17.1) and 3 captions (§9.3, §12.4, §12.5). No box passes its example's padding edge (0 px, against 6 px before), and no maths in §17.1 paints past either example's border. Outside the 8 boxes no element changed its left edge, width or height; each of the 476 that moved did so by exactly the change in height of a box above it.
+    - ⚠️ **The lists are 6 px narrower, as ruled; the captions are 12 px narrower, 6 px at each side,** because a caption's room is on both sides. The picture [USER] ruled on showed lists only. Room at the end only would make it 6, but would leave something that takes focus at the start of a caption line no room on its left (none of the three captions has one today).
+    - Four lists are taller at 390 px as their lines wrap again: §4.2's by 54 px, §7.3's second by 24 px, and each of §17.1's two by 27 px. §7.3's first list is 3 px shorter at both widths. Notes need no change.
+    - Its browser test fails on the CSS before the change, with 48 failed checks (8 boxes × 2 widths × 3 checks), and passes with it.
+  - **#471, decisions 11 (A4) and 13, `a2f21cf` and `d128f00`, with #470's head merged in as `434d396`** (a merge, not a rebase):
+    - **A4:** the three tables print in smaller type, each keyed on its table's id: 2.3's at 8.5pt, 20.1's at 7pt and appendix M's at 7.5pt, the largest half point at which each fits the 610 px column. On the `/print` pages the PDFs come from, 20.1's table is set at 0.925em. Under print media at A4, none of chemistry's 166 tables is cut by Ctrl+P or on the `/print` pages; all 132 of appendix M's formulas print inside the page, against 29 outside before; and 163 of the 166 tables are unchanged by Ctrl+P (165 on the `/print` pages). A second page model and a real `page.pdf()` agree.
+    - ⚠️ The smallest glyphs are 20.1's formula subscripts, about 5.25pt (7pt type at the subscripts' smaller scale). At 110% print scale the three tables are still cut, by 31 to 39 px, as are five other tables. [USER]'s ruling named no print scale; the fix is for 100%.
+    - Decision 4 ships #471 before the content, so A4 was also checked on live's own text: with live's three pages (fetched on 13 December) put in place of the release's in a local build, the new test passes all four of its cases (the three tables under Ctrl+P, and 20.1's on its `/print` page).
+    - The new test, `e2e/print-wide-tables.spec.ts`, finds the three tables by id. With chemistry synced, a missing id fails it instead of skipping it; that was run once with an id renamed, and it failed.
+    - **13:** the test with the app running now reads the real reading area. A deliberately broken reading area turns it red, where the old test's stand-in still read 608 px. The out-of-date comment in `e2e/helpers/content-fixtures.ts` is corrected.
+  - **#472, `719a8d7`:** #471's new head merged in, with no conflict. Its description now records [USER]'s rulings 15 to 18 on its four choices.
+  - **#468, decisions 19 to 22, `bfddd92`, then `c29fd4c`, which changes one code comment.** The words are copied by script from the ruled table, and a check finds every ruled string in its file and none of the replaced ones left. The `D20: proposed` markers on these strings are gone, since [USER] checked them (22).
+    - The notice now asks readers to check important facts, in the banner, the pager's text for screen readers and the teachers' page's box. The licence page says the same for the parts that carry no notice: the appendices, answer keys and glossary.
+    - The banner gains a sentence, two after its label against one: 131 px tall against 89 at 390 px, and 68 against 48 at 1280 px.
+    - Text 7's first sentence stays the heading it was, so its full stop does not show.
+    - **Not ruled and not changed:**
+      - the teachers' page's box carries the notice word for word, so it says „Þessi eining“ on a page that is not a unit;
+      - that page's „Vélþýtt efni“ part still says the marked chapters have not been checked by people;
+      - that page's links cover chapters 1 to 4 while its card says 1 to 21 (only the links' addresses changed, below);
+      - the licence page's preface says „vélþýðingarvélinni“, where text 3 now says „þýðingarvél“;
+      - vefur's README still says people edit the machine translation, and its LICENSE still says the books are adapted for Icelandic students (only its line on the method changed, below).
+    - **A correction, `c29fd4c`:** the teachers' page's links to chapters 1 to 4 had one-digit addresses, and #468's description and a code comment called those 404s. On namsbokasafn.is `/kafli/1` opens chapter 1 (checked in Chromium, with `/kafli/99` as the control), so the change to two digits only matches the book's own links. The description is corrected too.
+  - **#473, decision 7, `942a1b6`:** the credit sentence goes into the project description on the website's front page (vefur `src/lib/data/about.ts`), word for word as the private funding companion gives it. It carries no `D20: proposed` marker, because it is the contract's wording and not the website's. The book's own pages get it only with the first editor-reviewed chapter.
+  - **#474, decision 18, `9e0e533` and `5891d7b`:**
+    - The viewer opens a drawing that is drawn more than 100 px wide and more than 35 px high, or drawn narrower than its own picture when that picture is more than 100 px wide (→ see vefur `src/lib/actions/figureViewer.ts`, `opensInViewer`).
+    - The limit was chosen by a census of every image in the text of chemistry's 228 pages, live against the release, with the 20 pages whose address the release changes paired by section number. No image that opens on live stays closed in the release, and 102 images at 1280 px and 463 at 390 px open that did not. 14 images at 1280 px and 15 at 390 px stay closed, as on live: one-line formulas, and appendix H's small table formulas. At 40 px in place of 35, one drawing that opens on live would stay closed (20.1's GeomHybr1, drawn 154 × 36).
+    - An opened drawing now sits on white, because the viewer's dark backdrop hid transparent line drawings (`5891d7b`).
+  - **Merges:** every pair of the six heads merged without conflict (`git merge-tree`, on the heads before `c29fd4c`, which changes only a comment). #471 contains #470, and #472 contains #471, so they merge in that order; #468, #473 and #474 stand alone. When each may merge is decision 4's: #470 and #471 for the first deploy, with #474 (18); #472 and #468 only with the content; #473 with any deploy.
+- **For [USER]'s eye, kept or dropped as [USER] chooses:** #474's white ground (`5891d7b`), and three changes in #468 that the rulings did not ask for: `LICENSE`'s line on the method now names chemistry, because that file covers every book (Claude's wording); the teachers' page's links to chapters 1 to 4 now have two-digit addresses; and a screen reader heard „Vélþýttefni“ as one word, and now hears two.
+- **Not done:** nothing is merged, deployed or synced. Decision 14 had Claude merging #470 and #471 once green; [USER] has since said "Leave the merges to me", so those merges are [USER]'s too.
+- **Next:**
+  - **[USER]'s:**
+    - confirm or correct Claude's reading that decision 17 covers Question3a;
+    - whether the captions in #470 stay 12 px narrower;
+    - keep or drop: #474's white ground and #468's three extra changes;
+    - the merges: #470, then #471, with #474, for the first deploy; #472 and #468 only with the content (4); #473 with any deploy;
+    - from the entry below: the cost cap and the re-cut for chapter 17's run, and the written lift of the hold.
+  - **Claude's:**
+    - #468's CI at `c29fd4c`;
+    - before the first deploy, the look the sync decisions page promised (4): #470 and #471 on live's own text and on the three paused books. Only A4's three tables have been checked on live's text so far;
+    - the rest of the entry below's list for Claude: the efni side of decisions 2 and 3, the evidence (26, 27) and the teachers' message (29).
+- **Dashboard:** o05 and the "other" card follow this entry, as roll ck.
+- **This entry is on `docs/register-2026-12-13-website-built`,** cut from #1000's head `e431f523c`, so its PR carries #996's and #1000's commits too. Its PR is docs only, and the merge is [USER]'s. ⚠️ Merging it puts production behind `main`, so it is best merged just before the next deploy. If you read it on `main`, its PR has merged.
+
 ### ⏭ 2026-12-13 ([USER] rules the 29 decisions left before the chemistry sync, parts 3 and 4 of the 2026-12-11 list, on a private page: 22 as recommended, 6 otherwise and 1 that had no recommendation; the release opens once more to mend 17.3, 17.4, the index of the cell potential and one picture; the website ships in two deploys, #470 and #471 first; nothing is built yet) — RECORDS [USER]'S RULINGS; NOTHING BUILT, MERGED, DEPLOYED OR SYNCED; ANNOTATES THE ENTRY BELOW AND THE 2026-12-11 LIST OF WHAT REMAINS, AND CORRECTS THAT LIST'S THREE LINES THAT CALL B7 "ON LIVE TOO"
 
 - **Asked, [USER], 2026-12-13, in turn:**
@@ -136,6 +213,7 @@
     15. *B11a-ground* (rec.): "Keep it".
     16. *B11a-td* (rec.): "Keep the exception".
     17. *B7 and B7 × B11a* (rec.): "Accept the new sizes". These are 21 formulas and small diagrams in exercises and answers. The release draws them at 156 px, where live fills the column. Live does not have this, so it needed a written answer (the ✏️ notes on B7 in the 2026-12-11 list). The answer covers these 21 drawings inside paragraphs; B7's drawings between paragraphs are open (What the rulings change).
+        ✏️ *2026-12-13, later: the page's facts for 17 also showed Question3a, the one untranslated drawing inside a paragraph ("One untranslated picture goes from 270 to 162 px on an ordinary phone"), though its question named only the 21 translated drawings. Claude reads this answer as covering Question3a too; [USER] is to confirm it (the ⏭ 2026-12-13 entry for the website builds). B7's drawings between paragraphs are answered there.*
     18. *B11a-zoom, fewer drawings open when tapped:* "Mend the viewer before the sync". The recommendation was to accept it and mend the viewer afterwards. The mend is a small website change, which can go out with the first deploy.
         - On a phone, 42 drawings stop opening.
         - The viewer opens a picture only above a size limit that is older than the release (→ see vefur `src/lib/actions/figureViewer.ts`).
@@ -146,6 +224,7 @@
     21. *Other sentences that will be out of date* (rec.): "Correct them with the words in the table, and leave the list of people". These are in the FAQ, on the teachers' page, and in the website repository's `README.md`, `LICENSE` and `CONTENT-LICENSE.md`.
     22. *The seven `D20: proposed` texts:* "I want other words". The recommendation was to approve all seven as shown. [USER]'s note, verbatim: "3: "Efnið er vélþýtt með Erlendi, þýðingarvél Miðeindar. Í....."" and "7: "yfirlestur kennara og kaflahlutar" (no comma before "og")."
         - ⚠️ **Claude's reading, for [USER] to confirm before #468 changes:**
+          ✏️ *2026-12-13, later: confirmed by [USER] ("Yes, your reading of decision 22 is right"), and built in #468 (the ⏭ 2026-12-13 entry for the website builds).*
           - In 3, „vélþýðingarvél“ becomes „þýðingarvél“ and the rest stays.
           - In 7, the comma before „og“ goes.
           - 1, 2, 4, 5 and 6 are approved as shown, and 5 and 7 keep the page's one-word change, to „kaflahluti“ in 5 and „kaflahlutar“ in 7.
@@ -174,11 +253,14 @@
   - **Editors may open these sections from the first week of January.** Mending them here before then keeps the correction out of the editors' layer.
   - **The website:** three of the four vefur drafts change in their own code: #470 (9), #471 (11 and 13) and #468 (19 to 22). #472, stacked on #471, is brought up to date on it. Two website changes are new: the viewer (18), whose PR is not chosen yet (it can go out with the first deploy), and the credit sentence (7). Every changed head is checked again.
   - **B7's drawings between paragraphs are not covered.** Decision 17 accepted the 21 drawings inside paragraphs. B7 also has 22 drawings between paragraphs, 13 of them translated, which were not measured against live in a browser. If live lacks their change, they need a written answer before the sync.
+    ✏️ *2026-12-13, later: measured and answered (the ⏭ 2026-12-13 entry for the website builds): [USER] accepts the 13 translated ones at their own size, and the 9 untranslated ones are the same as on live. Question3a, the one untranslated drawing inside a paragraph, rests on Claude's reading of 17, for [USER] to confirm (the note under 17 above).*
   - **None of this is the lift of the hold.**
 - **Next:**
   - **[USER]'s, now:**
     - confirm or correct Claude's reading of decision 22;
+      ✏️ *2026-12-13, later: confirmed.*
     - give the word to build what these rulings ask for;
+      ✏️ *2026-12-13, later: given, and the website changes are built (the ⏭ 2026-12-13 entry for the website builds).*
     - rule the cost cap and the re-cut for chapter 17's run.
     - The first day of spring teaching, which the page asked for, is not needed for the answer given.
   - **Claude's, once [USER] gives the word to build:**
@@ -193,12 +275,15 @@
       - #468 (19 to 22), once [USER] has confirmed the reading of decision 22;
       - the credit sentence's PR (7);
       - before the first deploy, a look at #470 and #471 against today's live text and on the three paused books, as the page promised (4).
+        ✏️ *2026-12-13, later: the four items above it are built, as six PRs (the ⏭ 2026-12-13 entry for the website builds). This look is still to do, except A4's three tables, which were checked on live's text.*
     - **B7's 13 translated drawings between paragraphs,** measured against live in a browser. If live lacks the change, [USER] answers in writing.
+      ✏️ *2026-12-13, later: measured, and ruled by [USER]: option (a), their own size (the ⏭ 2026-12-13 entry for the website builds).*
     - **The evidence (26, 27),** #985 and the decision record for group 5, at the commit that ships.
     - **The teachers' message (29),** drafted in Icelandic for [USER] to send.
   - **Then, in two strands that do not wait for each other:**
     - **The website fixes:**
       - the checks on #470 and #471, then Claude merges them when they pass (14);
+        ✏️ *2026-12-13, later: [USER] has since said "Leave the merges to me", so these merges are [USER]'s (the ⏭ 2026-12-13 entry for the website builds).*
       - [USER]'s merge of the viewer change;
       - [USER]'s first deploy.
     - **The content:**
@@ -609,6 +694,7 @@
     ✏️ *2026-12-13: B7 is not on live (the ✏️ under the next line).*
   - The decision list's B items: B1 to B3c and B8 to B12 are ruled, and built in efni #979 or in vefur #471 and #472 (B11a leaves four choices inside #472, in 3 below). B5 and B6 are information (B6's prune is in 6 below), B4 and B7 are on live too, so by the display-case rule above they do not hold the release back.
     ✏️ *2026-12-13: B7 was put here wrongly. It is not on live: live draws its 21 drawings inside paragraphs at the column's width (736 px on a computer, 270 px on a phone), where the release draws them at 156 px. The tag in `DECISIONS.md` describes the release's preview, not live. [USER] accepted those 21 in writing on 2026-12-13 (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 17). B7's 22 drawings between paragraphs, 13 of them translated, were not measured against live, so they stay open until they are (the ⏭ 2026-12-13 entry for [USER]'s sync decisions).*
+    ✏️ *2026-12-13, later: B7's drawings between paragraphs are measured and answered: [USER] accepts the 13 translated ones at their own size, and the 9 untranslated ones are the same as on live. Question3a, the one untranslated drawing inside a paragraph, rests on Claude's reading of 17, for [USER] to confirm (the note under 17 in the ⏭ 2026-12-13 entry for [USER]'s sync decisions; the ⏭ 2026-12-13 entry for the website builds).*
 - **1. Before #979 and #978 merge** ([USER]'s unless marked):
   - **D6:** the count-only check of production's figure review rows (eight names since B12; a non-zero count for the named figures stops the merge), and the check that production holds no commit or uncommitted file under `books/efnafraedi-2e/figure-text/` (#979's description, "Before merging"). A verifier suggests widening the second check to `03-translated/mt-preview/` and `05-publication/mt-preview/`, where #979 changes 6 and 74 files (5 and 73 before B12) and which the content backup commits; no source asks for that yet.
     ✏️ *2026-12-12: #979 now changes 7 and 77 files in those two trees (chapter 7's re-render, the entry above).*
@@ -637,12 +723,16 @@
     ✏️ *2026-12-13: ruled: two deploys, #470 and #471 first, then the content with #472 and #468 (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 4).*
   - #470: A2, the example-border cost (its decision 1).
     ✏️ *2026-12-13: ruled: the text in the 8 boxes concerned is made 6 px narrower (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 9).*
+    ✏️ *2026-12-13, later: built, at `07ccee5` (the ⏭ 2026-12-13 entry for the website builds).*
   - #471: whether to keep or drop `74fd7ad` (printed tables, droppable) and `f2c2d22` (C1, the dark-mode card); the review of `9208691`'s change to the UI-22 test; A4 (three tables still wider than A4).
     ✏️ *2026-12-13: ruled: both commits stay, the UI-22 test's two small points are tidied before the merge, and A4's three tables are mended before the sync (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 10 to 13).*
+    ✏️ *2026-12-13, later: built, at `434d396`, with #470 merged in (the ⏭ 2026-12-13 entry for the website builds).*
   - #472: its four choices, B11a-td, B7 × B11a, B11a-ground and B11a-zoom.
     ✏️ *2026-12-13: ruled: the white ground and the table-cell exception stay, the new sizes of B7's 21 drawings inside paragraphs are accepted, and the viewer is mended before the sync (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 15 to 18).*
+    ✏️ *2026-12-13, later: brought up to date on #471, at `719a8d7`; the viewer is mended in a PR of its own, #474 (the ⏭ 2026-12-13 entry for the website builds).*
   - #468: its seven `D20: proposed` strings, checked as one batch; clause D.3; an update from vefur `main`, which it is three commits behind (#453's), and a new CI run; then its merge, only when the content deploy follows straight after.
     ✏️ *2026-12-12, later: updated from vefur `main` on [USER]'s word, at `00c7264a0`. Its check run fails on the same content fault as the others and is due again after the merge (the note in 2 above).* ✏️ *2026-12-13: ruled: the warning of clause D.3 is added, and two of the seven texts get other words, Claude's reading of which [USER] is to confirm (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 19 to 22).*
+    ✏️ *2026-12-13, later: [USER] confirmed Claude's reading of 22, and #468 is built, at `c29fd4c` (the ⏭ 2026-12-13 entry for the website builds).*
   - ⚠️ Two colophon strings #468 leaves as they are: `/efnafraedi-2e/leyfi/` still shows `src/lib/types/book.ts`'s "Þýtt á íslensku og staðfært" and "Yfirlesnir kaflar". Once Fable's text, which no person has reviewed, is live, "Yfirlesnir kaflar" (reviewed chapters) is not true. The entry for [USER]'s credit ruling left "whether the copies left change" open.
     ✏️ *2026-12-13: ruled: both are replaced, with the words the private page showed (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 20).*
   - No vefur train between the merge of #468 or #472 and the content deploy. Where SvelteKit 3's train falls against the content deploy is also [USER]'s: vefur's CLAUDE.md times it for late December to the first week of January.
@@ -670,6 +760,7 @@
 - **6. After publication, none of it holding the release back:** the nginx 301 rows, optional, once the old pages are gone; the composer fixes ⑳ (a) to (g), with AmmonDeriv's recompose; `retire-translated-figure.js --prune` for the 22 published translated copies that, at `75f49acba`, have no `media/` source and that no page shows (13 retired copies and 9 older ones; 20 before B12, `PUBLISH-PREP.md`'s re-checks); vefur's CLAUDE.md status block; a register entry and the dashboard; the method write-up, saying that chemistry's published preview is the Fable layer from this sync on (the 2026-12-04 decision); this register's ⏩ RESUME block, dated 2026-10-09. Readers' saved highlights anchor on their exact text and its context (vefur `src/lib/utils/textAnchor.ts`), so one may not find its place where Fable changed the text.
 - **Not holding the release back** (B4, B7, C2 to C5 and D5 by the display-case rule in Settled, since `DECISIONS.md` tags them on live too): Q5, §C294, argon's `state: flagged`, C2 to C5 (C3: efni sets display equations in text style where OpenStax uses display style, on live too; whether efni changes that, with a re-render of every chapter, and when, is [USER]'s), B4 and B7, the 38 older addresses with no redirect (`DECISIONS.md` D5), the dated-note question for the READMEs #983 lists, and whether #981's test also covers `claude.site` and `claudeusercontent.com`.
   ✏️ *2026-12-13: B7 is not on live, so it needed a written answer: [USER] has accepted its 21 drawings inside paragraphs, and its drawings between paragraphs wait for a measurement (the ✏️ under Settled above, and the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 17).*
+  ✏️ *2026-12-13, later: its drawings between paragraphs are measured and answered; Question3a waits on [USER]'s confirmation of Claude's reading of 17 (the ⏭ 2026-12-13 entry for the website builds).*
 - **The next step:** D6 on production.
   - ✏️ *2026-12-12: D6 passed, the merges are done (1 above), and the efni deploy and `study-freeze.js check` on production are done (2 above). Next, [USER]'s: the decisions and gates in 3 and 4. Claude can move the release checkout to `d6bb7ae3a` or later and run the dry run and the redirect check on it, on [USER]'s word.* ✏️ *2026-12-13: the release checkout is at `d966748d0`, and both checks pass there (the ⏭ 2026-12-13 entry for the `d966748d0` deploy).*
   - ✏️ *2026-12-12, later: that is done, and the display cases are ruled on (the 2026-12-12 entry for the display cases, which gives the next step).*

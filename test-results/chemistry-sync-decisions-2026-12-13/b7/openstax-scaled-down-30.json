@@ -1,0 +1,630 @@
+{
+ "rules": [
+  "#main-content:not([data-dynamic-style=\"true\"]) figure.scaled-down-30, #main-content:not([data-dynamic-style=\"true\"]) figure.scaled-down-30 > figcaption.os-caption-container, .content-excerpt:not([data-dynamic-style=\"true\"]) figure.scaled-down-30, .content-excerpt:not([data-dynamic-style=\"true\"]) fig",
+  "#main-content:not([data-dynamic-style=\"true\"]) :not(figure) > [data-type=\"media\"].scaled-down-30, .content-excerpt:not([data-dynamic-style=\"true\"]) :not(figure) > [data-type=\"media\"].scaled-down-30 { display: block; text-align: center; }",
+  "#main-content:not([data-dynamic-style=\"true\"]) :not(figure) > [data-type=\"media\"].scaled-down-30 img, .content-excerpt:not([data-dynamic-style=\"true\"]) :not(figure) > [data-type=\"media\"].scaled-down-30 img { width: 30%; }",
+  "[data-dynamic-style=\"true\"] figure.scaled-down-30 { width: 30%; margin: auto; }",
+  "[data-dynamic-style=\"true\"] figure.scaled-down-30 ~ .os-caption-container { width: 30%; margin: auto; }",
+  "[data-dynamic-style=\"true\"] :not(figure) > [data-type=\"media\"].scaled-down-30 { display: block; text-align: center; }",
+  "[data-dynamic-style=\"true\"] :not(figure) > [data-type=\"media\"].scaled-down-30 img { width: 30%; }",
+  "[data-dynamic-style=\"true\"] :not(figure) img.scaled-down-30 { width: 30%; }"
+ ],
+ "rows": [
+  {
+   "viewport": 1280,
+   "slug": "chapter-2",
+   "anchor": "fs-idm139132560",
+   "file": "CNX_Chem_02_04_Question9a_img_IS.svg",
+   "os": {
+    "w": 325,
+    "naturalW": 325,
+    "cssWidth": "325px",
+    "cssMaxWidth": "100%",
+    "colW": 719,
+    "chain": "img < button.image-button-wrapper < span < div.os-solution-container"
+   }
+  },
+  {
+   "viewport": 1280,
+   "slug": "chapter-2",
+   "anchor": "fs-idm155370112",
+   "file": "CNX_Chem_02_04_Question9b_img_IS.svg",
+   "os": {
+    "w": 325,
+    "naturalW": 325,
+    "cssWidth": "325px",
+    "cssMaxWidth": "100%",
+    "colW": 719,
+    "chain": "img < button.image-button-wrapper < span < div.os-solution-container"
+   }
+  },
+  {
+   "viewport": 1280,
+   "slug": "chapter-6",
+   "anchor": "CNX_Chem_06_04_OrbDiaSh2a_img",
+   "file": "CNX_Chem_06_04_OrbDiaSh2a_img_IS.svg",
+   "os": {
+    "w": 195,
+    "naturalW": 650,
+    "cssWidth": "195px",
+    "cssMaxWidth": "100%",
+    "colW": 650,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-solution-container"
+   }
+  },
+  {
+   "viewport": 1280,
+   "slug": "chapter-6",
+   "anchor": "CNX_Chem_06_04_OrbDiaSh2b_img",
+   "file": "CNX_Chem_06_04_OrbDiaSh2b_img_IS.svg",
+   "os": {
+    "w": 195,
+    "naturalW": 650,
+    "cssWidth": "195px",
+    "cssMaxWidth": "100%",
+    "colW": 650,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-solution-container"
+   }
+  },
+  {
+   "viewport": 1280,
+   "slug": "chapter-6",
+   "anchor": "CNX_Chem_06_04_OrbDiaSh2c_img",
+   "file": "CNX_Chem_06_04_OrbDiaSh2c_img_IS.svg",
+   "os": {
+    "w": 195,
+    "naturalW": 650,
+    "cssWidth": "195px",
+    "cssMaxWidth": "100%",
+    "colW": 650,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-solution-container"
+   }
+  },
+  {
+   "viewport": 1280,
+   "slug": "chapter-6",
+   "anchor": "CNX_Chem_06_04_OrbDiaSh2d_img",
+   "file": "CNX_Chem_06_04_OrbDiaSh2d_img_IS.svg",
+   "os": {
+    "w": 195,
+    "naturalW": 650,
+    "cssWidth": "195px",
+    "cssMaxWidth": "100%",
+    "colW": 650,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-solution-container"
+   }
+  },
+  {
+   "viewport": 1280,
+   "slug": "chapter-6",
+   "anchor": "CNX_Chem_06_04_OrbDiaSh2e_img",
+   "file": "CNX_Chem_06_04_OrbDiaSh2e_img_IS.svg",
+   "os": {
+    "w": 195,
+    "naturalW": 650,
+    "cssWidth": "195px",
+    "cssMaxWidth": "100%",
+    "colW": 650,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-solution-container"
+   }
+  },
+  {
+   "viewport": 1280,
+   "slug": "7-exercises",
+   "anchor": "fs-idm41214176",
+   "file": "CNX_Chem_07_03_Impbioa_img.jpg",
+   "os": {
+    "w": 92.4,
+    "naturalW": 308,
+    "cssWidth": "92.3906px",
+    "cssMaxWidth": "100%",
+    "colW": 699,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 1280,
+   "slug": "7-exercises",
+   "anchor": "fs-idm72883232",
+   "file": "CNX_Chem_07_03_Impbiob_img.jpg",
+   "os": {
+    "w": 75.9,
+    "naturalW": 253,
+    "cssWidth": "75.8906px",
+    "cssMaxWidth": "100%",
+    "colW": 699,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 1280,
+   "slug": "7-exercises",
+   "anchor": "fs-idm13924160",
+   "file": "CNX_Chem_07_03_Impbioc_img.jpg",
+   "os": {
+    "w": 92.4,
+    "naturalW": 308,
+    "cssWidth": "92.3906px",
+    "cssMaxWidth": "100%",
+    "colW": 699,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 1280,
+   "slug": "7-exercises",
+   "anchor": "fs-idp22935856",
+   "file": "CNX_Chem_07_03_Impbiod_img.jpg",
+   "os": {
+    "w": 67.5,
+    "naturalW": 225,
+    "cssWidth": "67.5px",
+    "cssMaxWidth": "100%",
+    "colW": 699,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 1280,
+   "slug": "7-exercises",
+   "anchor": "fs-idp35561104",
+   "file": "CNX_Chem_07_03_Impbioe_img.jpg",
+   "os": {
+    "w": 75.9,
+    "naturalW": 253,
+    "cssWidth": "75.8906px",
+    "cssMaxWidth": "100%",
+    "colW": 699,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 1280,
+   "slug": "8-exercises",
+   "anchor": "fs-idm5983024",
+   "file": "CNX_Chem_08_03_HybridCarb_img_IS.svg",
+   "os": {
+    "w": 97.5,
+    "naturalW": 325,
+    "cssWidth": "97.5px",
+    "cssMaxWidth": "100%",
+    "colW": 699,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 1280,
+   "slug": "8-exercises",
+   "anchor": "fs-idm13440432",
+   "file": "CNX_Chem_08_03_HybridSulf_img_IS.svg",
+   "os": {
+    "w": 97.5,
+    "naturalW": 325,
+    "cssWidth": "97.5px",
+    "cssMaxWidth": "100%",
+    "colW": 699,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 1280,
+   "slug": "8-exercises",
+   "anchor": "fs-idp64002112",
+   "file": "CNX_Chem_08_03_HybridAll_img_IS.svg",
+   "os": {
+    "w": 97.5,
+    "naturalW": 325,
+    "cssWidth": "97.5px",
+    "cssMaxWidth": "100%",
+    "colW": 699,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 1280,
+   "slug": "9-exercises",
+   "anchor": "fs-idm26453536",
+   "file": "CNX_Chem_09_01_Manometer6_img.jpg",
+   "os": {
+    "w": 97.5,
+    "naturalW": 325,
+    "cssWidth": "97.5px",
+    "cssMaxWidth": "100%",
+    "colW": 699,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 1280,
+   "slug": "9-exercises",
+   "anchor": "fs-idm1196240",
+   "file": "CNX_Chem_09_01_Manometer7_img.jpg",
+   "os": {
+    "w": 97.5,
+    "naturalW": 325,
+    "cssWidth": "97.5px",
+    "cssMaxWidth": "100%",
+    "colW": 699,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 1280,
+   "slug": "9-exercises",
+   "anchor": "fs-idm82208512",
+   "file": "CNX_Chem_09_01_Manometer8_img.jpg",
+   "os": {
+    "w": 97.5,
+    "naturalW": 325,
+    "cssWidth": "97.5px",
+    "cssMaxWidth": "100%",
+    "colW": 699,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 1280,
+   "slug": "chapter-10",
+   "anchor": "fs-idm69191024",
+   "file": "CNX_Chem_10_04_Exercise10b_img_IS.svg",
+   "os": {
+    "w": 195,
+    "naturalW": 650,
+    "cssWidth": "195px",
+    "cssMaxWidth": "100%",
+    "colW": 650,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-solution-container"
+   }
+  },
+  {
+   "viewport": 1280,
+   "slug": "chapter-10",
+   "anchor": "fs-idm81439280",
+   "file": "CNX_Chem_10_04_Exercise10c_img_IS.svg",
+   "os": {
+    "w": 195,
+    "naturalW": 650,
+    "cssWidth": "195px",
+    "cssMaxWidth": "100%",
+    "colW": 650,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-solution-container"
+   }
+  },
+  {
+   "viewport": 1280,
+   "slug": "10-exercises",
+   "anchor": "fs-idp16845232",
+   "file": "CNX_Chem_10_01_AceticAcid_img.jpg",
+   "os": {
+    "w": 66.3,
+    "naturalW": 221,
+    "cssWidth": "66.2969px",
+    "cssMaxWidth": "100%",
+    "colW": 699,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 1280,
+   "slug": "10-exercises",
+   "anchor": "fs-idp27423728",
+   "file": "CNX_Chem_10_01_Aminacidch_img_IS.svg",
+   "os": {
+    "w": 96,
+    "naturalW": 320,
+    "cssWidth": "96px",
+    "cssMaxWidth": "100%",
+    "colW": 699,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "chapter-2",
+   "anchor": "fs-idm139132560",
+   "file": "CNX_Chem_02_04_Question9a_img_IS.svg",
+   "os": {
+    "w": 316,
+    "naturalW": 325,
+    "cssWidth": "316px",
+    "cssMaxWidth": "100%",
+    "colW": 358,
+    "chain": "img < button.image-button-wrapper < span < div.os-solution-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "chapter-2",
+   "anchor": "fs-idm155370112",
+   "file": "CNX_Chem_02_04_Question9b_img_IS.svg",
+   "os": {
+    "w": 316,
+    "naturalW": 325,
+    "cssWidth": "316px",
+    "cssMaxWidth": "100%",
+    "colW": 358,
+    "chain": "img < button.image-button-wrapper < span < div.os-solution-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "chapter-6",
+   "anchor": "CNX_Chem_06_04_OrbDiaSh2a_img",
+   "file": "CNX_Chem_06_04_OrbDiaSh2a_img_IS.svg",
+   "os": {
+    "w": 94.8,
+    "naturalW": 650,
+    "cssWidth": "94.7969px",
+    "cssMaxWidth": "100%",
+    "colW": 316,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-solution-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "chapter-6",
+   "anchor": "CNX_Chem_06_04_OrbDiaSh2b_img",
+   "file": "CNX_Chem_06_04_OrbDiaSh2b_img_IS.svg",
+   "os": {
+    "w": 94.8,
+    "naturalW": 650,
+    "cssWidth": "94.7969px",
+    "cssMaxWidth": "100%",
+    "colW": 316,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-solution-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "chapter-6",
+   "anchor": "CNX_Chem_06_04_OrbDiaSh2c_img",
+   "file": "CNX_Chem_06_04_OrbDiaSh2c_img_IS.svg",
+   "os": {
+    "w": 94.8,
+    "naturalW": 650,
+    "cssWidth": "94.7969px",
+    "cssMaxWidth": "100%",
+    "colW": 316,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-solution-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "chapter-6",
+   "anchor": "CNX_Chem_06_04_OrbDiaSh2d_img",
+   "file": "CNX_Chem_06_04_OrbDiaSh2d_img_IS.svg",
+   "os": {
+    "w": 94.8,
+    "naturalW": 650,
+    "cssWidth": "94.7969px",
+    "cssMaxWidth": "100%",
+    "colW": 316,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-solution-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "chapter-6",
+   "anchor": "CNX_Chem_06_04_OrbDiaSh2e_img",
+   "file": "CNX_Chem_06_04_OrbDiaSh2e_img_IS.svg",
+   "os": {
+    "w": 94.8,
+    "naturalW": 650,
+    "cssWidth": "94.7969px",
+    "cssMaxWidth": "100%",
+    "colW": 316,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-solution-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "7-exercises",
+   "anchor": "fs-idm41214176",
+   "file": "CNX_Chem_07_03_Impbioa_img.jpg",
+   "os": {
+    "w": 88.8,
+    "naturalW": 308,
+    "cssWidth": "88.7969px",
+    "cssMaxWidth": "100%",
+    "colW": 296,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "7-exercises",
+   "anchor": "fs-idm72883232",
+   "file": "CNX_Chem_07_03_Impbiob_img.jpg",
+   "os": {
+    "w": 75.9,
+    "naturalW": 253,
+    "cssWidth": "75.8906px",
+    "cssMaxWidth": "100%",
+    "colW": 296,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "7-exercises",
+   "anchor": "fs-idm13924160",
+   "file": "CNX_Chem_07_03_Impbioc_img.jpg",
+   "os": {
+    "w": 88.8,
+    "naturalW": 308,
+    "cssWidth": "88.7969px",
+    "cssMaxWidth": "100%",
+    "colW": 296,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "7-exercises",
+   "anchor": "fs-idp22935856",
+   "file": "CNX_Chem_07_03_Impbiod_img.jpg",
+   "os": {
+    "w": 67.5,
+    "naturalW": 225,
+    "cssWidth": "67.5px",
+    "cssMaxWidth": "100%",
+    "colW": 296,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "7-exercises",
+   "anchor": "fs-idp35561104",
+   "file": "CNX_Chem_07_03_Impbioe_img.jpg",
+   "os": {
+    "w": 75.9,
+    "naturalW": 253,
+    "cssWidth": "75.8906px",
+    "cssMaxWidth": "100%",
+    "colW": 296,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "8-exercises",
+   "anchor": "fs-idm5983024",
+   "file": "CNX_Chem_08_03_HybridCarb_img_IS.svg",
+   "os": {
+    "w": 88.8,
+    "naturalW": 325,
+    "cssWidth": "88.7969px",
+    "cssMaxWidth": "100%",
+    "colW": 296,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "8-exercises",
+   "anchor": "fs-idm13440432",
+   "file": "CNX_Chem_08_03_HybridSulf_img_IS.svg",
+   "os": {
+    "w": 88.8,
+    "naturalW": 325,
+    "cssWidth": "88.7969px",
+    "cssMaxWidth": "100%",
+    "colW": 296,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "8-exercises",
+   "anchor": "fs-idp64002112",
+   "file": "CNX_Chem_08_03_HybridAll_img_IS.svg",
+   "os": {
+    "w": 88.8,
+    "naturalW": 325,
+    "cssWidth": "88.7969px",
+    "cssMaxWidth": "100%",
+    "colW": 296,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "9-exercises",
+   "anchor": "fs-idm26453536",
+   "file": "CNX_Chem_09_01_Manometer6_img.jpg",
+   "os": {
+    "w": 88.8,
+    "naturalW": 325,
+    "cssWidth": "88.7969px",
+    "cssMaxWidth": "100%",
+    "colW": 296,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "9-exercises",
+   "anchor": "fs-idm1196240",
+   "file": "CNX_Chem_09_01_Manometer7_img.jpg",
+   "os": {
+    "w": 88.8,
+    "naturalW": 325,
+    "cssWidth": "88.7969px",
+    "cssMaxWidth": "100%",
+    "colW": 296,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "9-exercises",
+   "anchor": "fs-idm82208512",
+   "file": "CNX_Chem_09_01_Manometer8_img.jpg",
+   "os": {
+    "w": 88.8,
+    "naturalW": 325,
+    "cssWidth": "88.7969px",
+    "cssMaxWidth": "100%",
+    "colW": 296,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "chapter-10",
+   "anchor": "fs-idm69191024",
+   "file": "CNX_Chem_10_04_Exercise10b_img_IS.svg",
+   "os": {
+    "w": 94.8,
+    "naturalW": 650,
+    "cssWidth": "94.7969px",
+    "cssMaxWidth": "100%",
+    "colW": 316,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-solution-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "chapter-10",
+   "anchor": "fs-idm81439280",
+   "file": "CNX_Chem_10_04_Exercise10c_img_IS.svg",
+   "os": {
+    "w": 94.8,
+    "naturalW": 650,
+    "cssWidth": "94.7969px",
+    "cssMaxWidth": "100%",
+    "colW": 316,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-solution-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "10-exercises",
+   "anchor": "fs-idp16845232",
+   "file": "CNX_Chem_10_01_AceticAcid_img.jpg",
+   "os": {
+    "w": 66.3,
+    "naturalW": 221,
+    "cssWidth": "66.2969px",
+    "cssMaxWidth": "100%",
+    "colW": 296,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  },
+  {
+   "viewport": 390,
+   "slug": "10-exercises",
+   "anchor": "fs-idp27423728",
+   "file": "CNX_Chem_10_01_Aminacidch_img_IS.svg",
+   "os": {
+    "w": 88.8,
+    "naturalW": 320,
+    "cssWidth": "88.7969px",
+    "cssMaxWidth": "100%",
+    "colW": 296,
+    "chain": "img < button.image-button-wrapper < span.scaled-down-30 < div.os-problem-container"
+   }
+  }
+ ]
+}
