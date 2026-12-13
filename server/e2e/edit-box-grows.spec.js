@@ -271,7 +271,7 @@ test.describe('IR-02, IR-08, IR-05: the edit box', () => {
   });
 
   test.describe('growth', () => {
-    test('the box grows with its text and has no scrollbar', async ({ page }) => {
+    test('the box grows with its text and keeps no scrollbar or its room', async ({ page }) => {
       const [own] = ownRows(await loadModuleJson(page));
       await openModule(page);
       expect(await scrollbarWidth(page)).toBeGreaterThan(0);
@@ -280,14 +280,30 @@ test.describe('IR-02, IR-08, IR-05: the edit box', () => {
       await openByBreyta(page, row);
       await fillBox(row, lines(40), 'line 40');
       const box = await settled(page, () =>
-        boxOf(row).evaluate((ta) => ({
-          height: ta.getBoundingClientRect().height,
-          hidden: ta.scrollHeight - ta.clientHeight,
-          lineHeight: parseFloat(getComputedStyle(ta).lineHeight),
-        }))
+        boxOf(row).evaluate((ta) => {
+          // The room a layer keeps for a scrollbar: its width inside the borders less the width its text gets.
+          const room = (el) => {
+            const cs = getComputedStyle(el);
+            const borders = parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+            return el.offsetWidth - borders - el.clientWidth;
+          };
+          return {
+            height: ta.getBoundingClientRect().height,
+            hidden: ta.scrollHeight - ta.clientHeight,
+            lineHeight: parseFloat(getComputedStyle(ta).lineHeight),
+            fieldSizing: getComputedStyle(ta).fieldSizing,
+            boxRoom: room(ta),
+            backdropRoom: room(ta.parentElement.querySelector('.marker-backdrop')),
+          };
+        })
       );
+      expect(box.fieldSizing).toBe('content'); // control: this browser grows the box with its text
       expect(box.hidden).toBeLessThanOrEqual(1);
       expect(box.height).toBeGreaterThanOrEqual(40 * box.lineHeight);
+      // A box that never scrolls keeps no room for a scrollbar, and its backdrop keeps none either, so both lines
+      // run the box's full width.
+      expect(box.boxRoom).toBeLessThanOrEqual(0.5);
+      expect(box.backdropRoom).toBeLessThanOrEqual(0.5);
     });
 
     test("it shrinks back but never below today's 80 px", async ({ page }) => {
@@ -377,6 +393,18 @@ test.describe('IR-02, IR-08, IR-05: the edit box', () => {
       );
       expect(clicks.length).toBeGreaterThanOrEqual(30);
       expect(wrong).toEqual([]);
+      // Scrolled to the end of its text, the box and its backdrop stand at the same place: they are the same height.
+      await boxOf(row).evaluate((ta) => {
+        ta.scrollTop = ta.scrollHeight;
+      });
+      const ends = await settled(page, () =>
+        boxOf(row).evaluate((ta) => ({
+          box: ta.scrollTop,
+          backdrop: ta.parentElement.querySelector('.marker-backdrop').scrollTop,
+        }))
+      );
+      expect(ends.box).toBeGreaterThan(0); // control: the box scrolled
+      expect(Math.abs(ends.backdrop - ends.box)).toBeLessThanOrEqual(1);
       expect(deleted).toBe(1); // the rule was there to delete
     });
 
@@ -567,6 +595,61 @@ test.describe('IR-02, IR-08, IR-05: the edit box', () => {
       expect(place.top).toBeGreaterThanOrEqual(padding);
       expect(place.vistaBottom).toBeLessThanOrEqual(innerHeight);
       await expect(boxOf(row)).toBeFocused();
+    });
+
+    test('accepting a suggestion group shows the box', async ({ page }) => {
+      const [own] = ownRows(await loadModuleJson(page));
+      // One suggestion group on the row, stubbed into the served module: the chapter suggestion-view.spec.js uses
+      // is served from the Fable layer now and offers no group. Its one change makes the text several lines
+      // longer, so the box grows after the pane has opened.
+      const replace = Array.from({ length: 12 }, (_, i) => `a much longer wording ${i + 1}`).join(
+        ' '
+      );
+      const group = {
+        key: `${own.segmentId}#0|e2e-grow`,
+        rulingId: 'e2e-grow',
+        label: { en: 'short', is: 'longer' },
+        changes: [
+          {
+            opId: `${own.segmentId}#e2e-grow-1`,
+            find: 'short',
+            replace,
+            chainIndex: 0,
+            occurrence: 1,
+            category: 'term',
+            runId: 'e2e',
+          },
+        ],
+      };
+      await rewriteServes(page, (segments) => {
+        for (const seg of segments.filter((s) => s.segmentId === own.segmentId)) {
+          seg.en = SHORT;
+          seg.is = SHORT;
+          seg.suggestions = { groups: [group], tagged: [] };
+        }
+      });
+      await openModule(page);
+      expect(await scrollbarWidth(page)).toBeGreaterThan(0);
+      const padding = await scrollPaddingTop(page);
+      const innerHeight = await page.evaluate(() => window.innerHeight);
+      const row = rowOf(page, own.segmentId);
+      // Breyta near the window's bottom: the pane opens below it and is shown with its Vista at the bottom.
+      await putAt(page, row.locator('.btn-edit'), innerHeight - 60);
+      await openByBreyta(page, row);
+      const nota = row.locator('button.sugg-nota');
+      await expect(nota).toHaveCount(1);
+      const before = await openPlace(page, row);
+      const boxBefore = (await viewRect(boxOf(row))).height;
+      // A click on Breyta pauses the suggestion buttons, and a click while they are paused is swallowed.
+      await page.waitForFunction(() => !document.documentElement.hasAttribute('data-sugg-paused'));
+      await mouseClick(page, nota);
+      await expect(boxOf(row)).toHaveValue(SHORT.replace('short', replace));
+      const place = await openPlace(page, row);
+      // Control: the box alone grew by more than the room below Vista, so Vista would be out without a scroll.
+      const grown = (await viewRect(boxOf(row))).height - boxBefore;
+      expect(before.vistaBottom + grown).toBeGreaterThan(innerHeight);
+      expect(place.top).toBeGreaterThanOrEqual(padding);
+      expect(place.vistaBottom).toBeLessThanOrEqual(innerHeight);
     });
 
     test('a very tall text opens with the box at the padding', async ({ page }) => {

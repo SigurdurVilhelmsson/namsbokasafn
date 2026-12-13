@@ -651,6 +651,9 @@
            stood at 1.2:1 in the dark theme (interface audit 2026-11-13, ED-10). */
         caret-color: var(--text-primary);
         -webkit-text-fill-color: transparent;
+        /* A block, not inline: an inline box leaves a descender's gap below it, so the backdrop (as tall as the
+           wrapper) was taller than the box and stood apart from it at the end of a scrolled text (IR-08). */
+        display: block;
       }
       .editor-overlay-wrap textarea::selection {
         background: rgba(120, 160, 210, 0.35);
@@ -679,19 +682,27 @@
         padding: inherit;
         border: 1px solid transparent;
         box-sizing: border-box;
-        /* Both keep a scrollbar's room, so their lines break at the same width when the box scrolls (IR-08). */
+        /* Where the box scrolls (a browser without field-sizing), both keep a scrollbar's room, so their lines
+           break at the same width (IR-08). */
         scrollbar-gutter: stable;
       }
-      /* IR-02: the box grows and shrinks with its text (min-height still holds), so it has no scrollbar of its own.
-         A drag would set a height and stop the growth. The wrapper's width does not follow its text, so a long
-         link cannot widen the column. */
+      /* IR-02: the box grows and shrinks with its text (min-height still holds), so it never scrolls and shows no
+         scrollbar. A drag would set a height and stop the growth. The wrapper's width does not follow its text, so a
+         long link cannot widen the column. */
       @supports (field-sizing: content) {
         .editor-overlay-wrap {
           contain: inline-size;
         }
         .editor-overlay-wrap textarea {
           field-sizing: content;
+          overflow: hidden;
           resize: none;
+        }
+        /* A box that grows never scrolls, so the room kept for a scrollbar would only narrow both layers' lines:
+           neither keeps it here (IR-08). */
+        .marker-backdrop,
+        .editor-overlay-wrap textarea {
+          scrollbar-gutter: auto;
         }
       }
       .marker-hl {
