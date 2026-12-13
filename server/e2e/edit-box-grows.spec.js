@@ -113,6 +113,43 @@ function shortRows(page, ids) {
   });
 }
 
+/** The one change of GROWING_GROUP: it makes the row's text several lines longer, so the box grows. */
+const GROWING_WORDS = Array.from({ length: 12 }, (_, i) => `a much longer wording ${i + 1}`).join(
+  ' '
+);
+/** SHORT once the group is accepted. */
+const GROWN = SHORT.replace('short', GROWING_WORDS);
+
+/**
+ * Serve the row with SHORT as its text and one suggestion group whose one change grows it. The group is stubbed into
+ * the served module: the chapter suggestion-view.spec.js uses is served from the Fable layer now and offers none.
+ */
+function serveGrowingGroup(page, segmentId) {
+  const group = {
+    key: `${segmentId}#0|e2e-grow`,
+    rulingId: 'e2e-grow',
+    label: { en: 'short', is: 'longer' },
+    changes: [
+      {
+        opId: `${segmentId}#e2e-grow-1`,
+        find: 'short',
+        replace: GROWING_WORDS,
+        chainIndex: 0,
+        occurrence: 1,
+        category: 'term',
+        runId: 'e2e',
+      },
+    ],
+  };
+  return rewriteServes(page, (segments) => {
+    for (const seg of segments.filter((s) => s.segmentId === segmentId)) {
+      seg.en = SHORT;
+      seg.is = SHORT;
+      seg.suggestions = { groups: [group], tagged: [] };
+    }
+  });
+}
+
 async function openModule(page) {
   const background = backgroundLoads(page);
   await page.goto(`/editor?book=${BOOK}&chapter=${CHAPTER}&module=${MODULE}`);
@@ -599,35 +636,7 @@ test.describe('IR-02, IR-08, IR-05: the edit box', () => {
 
     test('accepting a suggestion group shows the box', async ({ page }) => {
       const [own] = ownRows(await loadModuleJson(page));
-      // One suggestion group on the row, stubbed into the served module: the chapter suggestion-view.spec.js uses
-      // is served from the Fable layer now and offers no group. Its one change makes the text several lines
-      // longer, so the box grows after the pane has opened.
-      const replace = Array.from({ length: 12 }, (_, i) => `a much longer wording ${i + 1}`).join(
-        ' '
-      );
-      const group = {
-        key: `${own.segmentId}#0|e2e-grow`,
-        rulingId: 'e2e-grow',
-        label: { en: 'short', is: 'longer' },
-        changes: [
-          {
-            opId: `${own.segmentId}#e2e-grow-1`,
-            find: 'short',
-            replace,
-            chainIndex: 0,
-            occurrence: 1,
-            category: 'term',
-            runId: 'e2e',
-          },
-        ],
-      };
-      await rewriteServes(page, (segments) => {
-        for (const seg of segments.filter((s) => s.segmentId === own.segmentId)) {
-          seg.en = SHORT;
-          seg.is = SHORT;
-          seg.suggestions = { groups: [group], tagged: [] };
-        }
-      });
+      await serveGrowingGroup(page, own.segmentId);
       await openModule(page);
       expect(await scrollbarWidth(page)).toBeGreaterThan(0);
       const padding = await scrollPaddingTop(page);
@@ -643,13 +652,52 @@ test.describe('IR-02, IR-08, IR-05: the edit box', () => {
       // A click on Breyta pauses the suggestion buttons, and a click while they are paused is swallowed.
       await page.waitForFunction(() => !document.documentElement.hasAttribute('data-sugg-paused'));
       await mouseClick(page, nota);
-      await expect(boxOf(row)).toHaveValue(SHORT.replace('short', replace));
+      await expect(boxOf(row)).toHaveValue(GROWN);
       const place = await openPlace(page, row);
       // Control: the box alone grew by more than the room below Vista, so Vista would be out without a scroll.
       const grown = (await viewRect(boxOf(row))).height - boxBefore;
       expect(before.vistaBottom + grown).toBeGreaterThan(innerHeight);
       expect(place.top).toBeGreaterThanOrEqual(padding);
       expect(place.vistaBottom).toBeLessThanOrEqual(innerHeight);
+    });
+
+    test('accepting a suggestion group on a closed row opens it and shows the box', async ({
+      page,
+    }) => {
+      const [own] = ownRows(await loadModuleJson(page));
+      await serveGrowingGroup(page, own.segmentId);
+      // A kept text for the row would ask a question first (confirmDiscardKept); any question is recorded here.
+      const dialogs = [];
+      page.on('dialog', (dialog) => {
+        dialogs.push(dialog.message());
+        return dialog.dismiss();
+      });
+      await openModule(page);
+      expect(await scrollbarWidth(page)).toBeGreaterThan(0);
+      // Control: no stored draft names the row (this browser is fresh), so the row holds no kept text.
+      const stored = await page.evaluate(
+        (id) =>
+          Object.keys(localStorage).filter((k) => (localStorage.getItem(k) || '').includes(id)),
+        own.segmentId
+      );
+      expect(stored).toEqual([]);
+      const padding = await scrollPaddingTop(page);
+      const innerHeight = await page.evaluate(() => window.innerHeight);
+      const row = rowOf(page, own.segmentId);
+      await expect(row.locator('.edit-panel.active')).toHaveCount(0); // the row is closed
+      const nota = row.locator('button.sugg-nota');
+      await expect(nota).toHaveCount(1);
+      // Nota near the window's bottom: the pane opens below it, and the accepted text grows its box.
+      await putAt(page, nota, innerHeight - 60);
+      await page.waitForFunction(() => !document.documentElement.hasAttribute('data-sugg-paused'));
+      await mouseClick(page, nota);
+      await expect(row.locator('.edit-panel.active')).toHaveCount(1);
+      await expect(boxOf(row)).toHaveValue(GROWN);
+      const place = await openPlace(page, row);
+      expect(place.top).toBeGreaterThanOrEqual(padding);
+      expect(place.vistaBottom).toBeLessThanOrEqual(innerHeight);
+      await expect(boxOf(row)).toBeFocused();
+      expect(dialogs).toEqual([]);
     });
 
     test('a very tall text opens with the box at the padding', async ({ page }) => {
