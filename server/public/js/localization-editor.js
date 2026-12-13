@@ -527,6 +527,7 @@
       // alert.
       var now = await userStorage.signedInNow();
       if (signedInChanged(now)) {
+        if (edUnit) edUnit.stops++; // nor does what waits in the open unit's line: it would be saved as theirs
         window.location.reload();
         return;
       }
@@ -732,8 +733,8 @@
    * Approve or reject a held edit, in the unit's line. A save of the same segment puts its text into the same edit, so
    * one that went before it there, or was sent since the list was drawn, may have changed what the edit holds. The
    * person judged the text that the list showed: if it is no longer that one, the list is drawn again and nothing is
-   * sent. An edit that no longer waits was settled by someone else: the server is asked all the same, and its refusal
-   * tells the person.
+   * sent. Nor if the unit has no such edit: the list is of the unit that was open before. An edit that no longer waits
+   * was settled by someone else: the server is asked all the same, and its refusal tells the person.
    * @param {{id: number, edited_content: string}} edit - as the list shows it
    * @param {'approve'|'reject'} action
    */
@@ -741,17 +742,19 @@
     if (action === 'reject' && !window.confirm('Hafna þessari staðfærslu?')) return;
     var unit = edUnit;
     var id = String(edit.id);
+    var done = false;
     edJudging.add(id);
     edShowJudging();
     await edInTurn(unit.url, async function () {
       try {
         var data = await fetchJson(unit.url + '/pending-edits', { credentials: 'include' });
-        var held = edPendingOf(data).find(function (e) {
+        var now = (data.edits || []).find(function (e) {
           return e.id === edit.id;
         });
-        if (!held || held.edited_content !== edit.edited_content) {
+        var waits = now !== undefined && now.status === 'pending';
+        if (!waits || now.edited_content !== edit.edited_content) {
           if (edShowsUnit(unit)) edShowReviewState(data);
-          if (held) return;
+          if (!now || waits) return;
         }
         await fetchJson(ED_API_BASE + '/loc-edit/' + edit.id + '/' + action, {
           method: 'POST',
@@ -759,14 +762,15 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({}),
         });
-        edJudging.delete(id); // done: closing the tab now drops nothing
+        done = true;
+        edJudging.delete(id); // closing the tab now drops nothing
         // Approve writes to 04-localized-content/, so reload the module to reflect it
         if (edShowsUnit(unit)) await edReload();
       } catch (err) {
         alert(UI.common.errorPrefix + err.message);
       } finally {
         edJudging.delete(id);
-        edShowJudging();
+        if (!done) edShowJudging(); // once it is done there is nothing more to press, also if the reload failed
       }
     });
   }
@@ -1686,11 +1690,13 @@
         // So what was unsaved when the person agreed goes; what was typed since is kept, as by any reload. This comes
         // before the drafts are cleared, because the draft timer ticks during the reload and would write it back. The
         // file's new time is left to the reload: should it fail, the rows still hold the old texts, and a save of one
-        // must be refused, not written over the restored version.
+        // must be refused, not written over the restored version. A page that knew of no file has no time to be refused
+        // for, so it gets one that no file has.
         for (const [segmentId, content] of unsaved) {
           if (edPendingChanges[segmentId]?.content === content) delete edPendingChanges[segmentId];
         }
         edClearDraft();
+        if (edLastModified === null) edLastModified = 0;
         await edReload();
       } catch (err) {
         edSetDisabled([button], false);

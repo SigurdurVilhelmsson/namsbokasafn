@@ -81,13 +81,15 @@ code than `main`'s, and 70 more than the branch it replaces.
 - **(build) A version restore drops the text that was unsaved when the person agreed to it,** as today. Text typed after
   that is kept and offered as a draft; today it is lost.
 - **(build) The list of versions closes when its unit is left.** Today it stays open if the unit is left with Escape.
+- **(build) If the sign-in expires while a failed save is to be tried again,** the tries end without a word. The page goes
+  to sign-in. A person who stays on it instead sees the text counted as unsaved. Today the next try is still sent.
 
 **What A does not change:** two tabs or two people in a unit with no localized file; a save the server wrote but whose
 answer was lost, which can still bring a conflict question about one's own save.
 
 **(build) Two more cases of the same kind.** After a version restore or an approval, the unit is loaded again. If that
 load fails, the page says so once and the old rows stay. The next save is then refused with the conflict question (or held
-for review, if the unit had no localized file), and nothing is written over.
+for review, if the unit had no localized file before an approval), and nothing is written over.
 
 And a save that the old page put in the browser's retry queue is still sent by the next page, if that is opened within an
 hour. It goes out 2 or 3 seconds after the page loads. If the person has saved a newer text of the same row by then, the

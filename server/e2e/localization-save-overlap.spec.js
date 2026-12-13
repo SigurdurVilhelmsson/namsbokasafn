@@ -93,6 +93,8 @@ async function stubUnits(page, { localized = false, review = false } = {}) {
   const holds = [];
   /** The review tier's open edits, by segment. @type {Record<string, {content: string, category: string|null}>} */
   const held = {};
+  /** The edits that were settled, by segment: the server still lists them. @type {Record<string, {content: string, status: string}>} */
+  const past = {};
   /** @type {Record<string, {time: number|null, texts: Record<string, string>}>} */
   const files = {};
   for (const [moduleId, ids] of Object.entries(UNITS)) {
@@ -219,12 +221,12 @@ async function stubUnits(page, { localized = false, review = false } = {}) {
     route.fulfill({
       json: {
         enforceLocalizationReview: review,
-        edits: Object.entries(held)
+        edits: Object.entries({ ...past, ...held })
           .filter(([segmentId]) => segmentId.startsWith(`${unitOf(route)}:`))
           .map(([segment_id, edit]) => ({
             id: segment_id,
             segment_id,
-            status: 'pending',
+            status: held[segment_id] ? 'pending' : past[segment_id].status,
             editor_username: 'stub',
             original_content: FAITHFUL,
             edited_content: edit.content,
@@ -240,6 +242,10 @@ async function stubUnits(page, { localized = false, review = false } = {}) {
   function judge(segmentId, action) {
     if (action === 'approve')
       write(segmentId.split(':')[0], [{ segmentId, content: held[segmentId].content }]);
+    past[segmentId] = {
+      content: held[segmentId].content,
+      status: action === 'approve' ? 'approved' : 'rejected',
+    };
     delete held[segmentId];
   }
   await page.route(`**/api/localization-editor/loc-edit/*/*`, async (route) => {
@@ -1915,6 +1921,24 @@ test.describe('a version restore and an approval write the unit too', () => {
     await expect(box(page)).toHaveValue(NEWER);
   });
 
+  test('nor is one that had no file when the page opened it: a colleague has made one since', async ({
+    page,
+  }) => {
+    const { server, questions } = await openUnit(page);
+    server.colleagueSaves(SEG);
+    const held = await restore(page, server);
+    await held.arrived;
+    await page.locator('#ed-vh-close').click();
+    await SENDERS['its own button'](page, OTHER); // a row as it is, waiting
+    const unit = server.holdNextUnit();
+    held.answer();
+    await unit.arrived;
+    unit.answer(503);
+    await expect.poll(() => questions().length).toBe(2); // the restore's, the conflict
+    await expect(box(page, OTHER)).toHaveValue(RESTORED);
+    expect(server.landedTexts(OTHER)).toEqual([RESTORED]);
+  });
+
   test('an approval waits for the save on its way: no conflict comes of it', async ({ page }) => {
     const { server, questions } = await openUnit(page, { localized: true, review: true });
     await box(page, OTHER).fill(OLDER);
@@ -1990,6 +2014,64 @@ test.describe('a version restore and an approval write the unit too', () => {
       await expect(page.locator('#loc-pending-panel')).toBeHidden();
       expect(server.judged).toEqual([]);
       expect(server.held[SEG].content).toBe(NEWER);
+    });
+
+    test(`${action}: an edit of the unit that was left, its list still on the screen, is not judged`, async ({
+      page,
+    }) => {
+      const { server, dialogs } = await listed(page);
+      const list = deferred();
+      let asked = 0;
+      await page.route(`**${API}/${CHAPTER}/${MODULE_2}/pending-edits`, async (route) => {
+        if (++asked === 1) await list.promise;
+        return route.fallback();
+      });
+      await leaveAndOpen(page, MODULE_2);
+      await page.locator(button).click();
+      await expect.poll(() => asked).toBe(2);
+      await expect(page.locator('#loc-pending-panel')).toBeHidden();
+      await settled(page);
+      expect(server.judged).toEqual([]);
+      expect(server.held[SEG].content).toBe(OLDER);
+      expect(dialogs.filter((d) => /^alert:/.test(d))).toEqual([]);
+      list.resolve();
+    });
+
+    test(`${action}: a save that waits is not sent once someone else is signed in (§C218)`, async ({
+      page,
+    }) => {
+      const { server, answers, questions } = await listed(page);
+      const judging = server.holdNextJudge();
+      await page.locator(button).click();
+      await judging.arrived;
+      await box(page, OTHER).fill(NEWER);
+      await SENDERS['its own button'](page, OTHER);
+      await page.route('**/api/auth/me', (route) =>
+        route.fulfill({ json: { authenticated: true, user: { id: 1, role: 'admin' } } })
+      );
+      answers.accept = false; // stays on the page that the browser is told to load again
+      const before = questions().length;
+      judging.answer('ok');
+      await expect.poll(() => questions().slice(before)).toEqual(['beforeunload:']);
+      await settled(page);
+      expect(server.sentTexts(OTHER)).toEqual([]);
+      await expect(statusText(page)).toHaveText(UI.save.unsaved(1));
+      await page.unroute('**/api/auth/me');
+      current = null; // the rows are those from before the press
+    });
+
+    test(`${action}: its buttons stay off once it is done, also if the unit cannot be loaded again`, async ({
+      page,
+    }) => {
+      const { server, dialogs } = await listed(page);
+      const unit = server.holdNextUnit();
+      await page.locator(button).click();
+      await unit.arrived;
+      unit.answer(503);
+      await expect.poll(() => dialogs.at(-1)).toContain(`alert:${UI.common.errorLoading}`);
+      await settled(page);
+      for (const b of ['.loc-approve', '.loc-reject']) await expect(page.locator(b)).toBeDisabled();
+      current = null; // the page still shows the list as it was
     });
 
     test(`${action}: an edit that someone else has settled meanwhile is said to be, and leaves the list`, async ({
