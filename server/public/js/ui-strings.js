@@ -363,6 +363,11 @@ const UI = {
       'Þessi þýðing er þegar birt. Breyting býr til nýja útgáfu sem þarf samþykki og „Vista + Birta“ til að birtast — eldri útgáfan helst í sögunni.',
   },
 
+  // ── Edit row (the plain "Breyta") ───────────────────────────
+  editRow: {
+    tooltip: 'Breyta bútnum (Enter þegar hann er auðkenndur)',
+  },
+
   // ── Segment editor specific ─────────────────────────────────
   // "Yfirlestrar": the units with edits waiting for a decision (interface audit 2026-11-13, ED-08). Read and
   // approved by [USER] on 2026-11-14.

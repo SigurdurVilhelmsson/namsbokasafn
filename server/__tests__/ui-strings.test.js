@@ -305,3 +305,12 @@ describe('the Ctrl+Shift+Enter texts of IR-04 (approved 2026-12-13)', () => {
     );
   });
 });
+
+describe('editRow tooltip (IR-12)', () => {
+  const source = readFileSync(join(publicJs, 'ui-strings.js'), 'utf-8');
+  const UI = new Function(`${source}; return UI;`)();
+
+  it('carries the Icelandic text [USER] approved on 2026-12-13, byte for byte', () => {
+    expect(UI.editRow.tooltip).toBe('Breyta bútnum (Enter þegar hann er auðkenndur)');
+  });
+});

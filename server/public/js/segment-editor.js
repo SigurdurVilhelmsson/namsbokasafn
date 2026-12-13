@@ -2102,6 +2102,25 @@
   }
 
   /**
+   * The row Enter opens (IR-12): the row of a focused text cell, or, with the focus on the page body, the painted
+   * highlight. Only a row that offers a Breyta and holds no open pane. Any other focus (a field, button, link, select)
+   * is the focused thing's own, so it yields none.
+   * @param {Element|null} el the focused element
+   * @returns {string|null} a segmentId
+   */
+  function enterTargetRow(el) {
+    let row = null;
+    if (!el || el === document.body) {
+      row = document.querySelector('#segments-body tr.kbd-cursor');
+    } else if (el.classList && el.classList.contains('segment-content')) {
+      row = el.closest('#segments-body tr');
+    }
+    if (!row || !row.querySelector('.btn-edit') || row.querySelector('.edit-panel.active'))
+      return null;
+    return row.getAttribute('data-segment-id') || null;
+  }
+
+  /**
    * Whether a key pressed with the focus here belongs to something other than the table: a text control (an edit box,
    * a pane's note, the term lookup), a button or link (a row's ✓ among them), anything inside an open pane, or an open
    * dialog. On a focused button the key is the button's whether or not a next approvable row exists, so it never
@@ -2950,7 +2969,7 @@
           ${
             canEdit
               ? `
-            <button class="btn btn-sm btn-secondary btn-edit" data-action="openEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}" style="margin-top: 0.25rem;"${isPublished ? ` title="${UI.editAgain.tooltip}"` : ''}>
+            <button class="btn btn-sm btn-secondary btn-edit" data-action="openEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}" style="margin-top: 0.25rem;" title="${isPublished ? UI.editAgain.tooltip : UI.editRow.tooltip}">
               ${isPublished ? UI.editAgain.button : 'Breyta'}
             </button>
           `
@@ -3008,7 +3027,7 @@
     if (!latestEdit) {
       const precededByAcceptanceUi = !!acceptance || !blockReason;
       actionsHtml += `
-          <button class="btn btn-sm btn-secondary btn-edit" data-action="openEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}"${precededByAcceptanceUi ? ' style="margin-top: 0.25rem;"' : ''}>
+          <button class="btn btn-sm btn-secondary btn-edit" data-action="openEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}"${precededByAcceptanceUi ? ' style="margin-top: 0.25rem;"' : ''} title="${UI.editRow.tooltip}">
             Breyta
           </button>
         `;
@@ -5934,6 +5953,9 @@
           saveDraft(); // a discarded text leaves the draft now, not at the next tick (PR1 review C12)
         }
         pauseSuggestionButtons(); // the rows below moved up, by a key rather than a click (G1.23 guard)
+        // IR-12: the row's Icelandic cell takes the focus, so Enter reopens the same row; nothing scrolls or moves.
+        const cell = segId && document.getElementById('is-' + cssId(segId));
+        if (cell) cell.focus({ preventScroll: true });
       }
     }
 
@@ -5993,6 +6015,27 @@
         // Only when it moved: otherwise the key does what it did before. A focused button or link owns it
         // (focusOwnsKey), and the open version history does too (historyOverlayOpen, §C262).
         e.preventDefault();
+      }
+    }
+
+    // IR-12: a plain Enter opens the row whose text has the focus, or the highlighted row when the focus is the page.
+    if (
+      e.key === 'Enter' &&
+      !e.ctrlKey &&
+      !e.metaKey &&
+      !e.altKey &&
+      !e.shiftKey &&
+      !e.repeat &&
+      !e.isComposing &&
+      !historyOverlayOpen() &&
+      !document.querySelector('dialog[open]')
+    ) {
+      const focused = document.activeElement;
+      const target = focusOwnsKey(focused) ? null : enterTargetRow(focused);
+      if (target) {
+        e.preventDefault();
+        openEditPanel(target);
+        return;
       }
     }
 
