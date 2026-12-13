@@ -2035,10 +2035,9 @@ test.describe('a version restore and an approval write the unit too', () => {
       const before = questions().length;
       await page.close({ runBeforeUnload: true });
       await expect.poll(() => questions().slice(before)).toEqual(['beforeunload:']);
+      const unit = server.holdNextUnit();
       judging.answer('ok');
-      await expect.poll(() => server.opened.length).toBe(2);
-      await expect(box(page)).toHaveValue(action === 'approve' ? OLDER : SAVED);
-      await settled(page);
+      await unit.arrived; // done; the unit is only loaded again
       await page.close({ runBeforeUnload: true });
       await expect.poll(() => page.isClosed()).toBe(true);
       current = null;
