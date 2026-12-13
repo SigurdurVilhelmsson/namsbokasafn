@@ -5875,6 +5875,17 @@
         return;
       }
 
+      // IR-06: the term box closes next, before the pane behind it is touched
+      const termPopup = document.getElementById('term-popup');
+      if (termPopup && termPopup.classList.contains('active')) {
+        closeTermPopup();
+        return;
+      }
+
+      // IR-06: an open window (the version history, a dialog) is the key's to answer. Escape closes a dialog on
+      // its own, so the row behind it is left alone and the default is not prevented.
+      if (historyOverlayOpen() || document.querySelector('dialog[open]')) return;
+
       // If focused in an edit textarea, revert its content to last saved state
       const focused = document.activeElement;
       if (

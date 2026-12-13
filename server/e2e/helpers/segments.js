@@ -69,7 +69,11 @@
  *    and it serves `m68664` to its own page alone as its seven rows, with the edits and acceptances it plants in
  *    place of the server's. It also opens `m68663`, reading only, and owns user id 88640.
  *
- *    Hence: never the first segment, never the last, plus a caller-supplied
+ *    escape-order.spec.js (IR-06) writes nothing to the server: it serves `efnafraedi-2e`'s m68664 (the unit
+    term-popup.spec.js reads, where the seeded glossary terms are) to its own page alone with no edits or
+    acceptances and one planted discuss edit, stubs the version list and the thread, and owns user id 88650.
+
+    Hence: never the first segment, never the last, plus a caller-supplied
  *    `exclude` for id-pinned claims. Uniqueness across runs lives in the
  *    CONTENT (the caller's suffix), never in the id.
  *
