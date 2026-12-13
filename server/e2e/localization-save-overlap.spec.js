@@ -47,6 +47,7 @@ const RESTORED = `${FAITHFUL} Texti eldri útgáfu.`;
 const BLOCKED = `${NEWER} [[i:`; // an open marker: the page's own check refuses to send it
 const CONFLICT =
   'Einingin hefur verið breytt af öðrum notanda. Endurhlaðið til að sjá nýjustu útgáfu.';
+const SETTLED = 'Edit is not pending';
 
 const NOT_SAVED = 'Vista mistókst. Vinsamlegast reyndu aftur.';
 const TRYING_AGAIN = 'Vista mistókst — reyni aftur...';
@@ -233,16 +234,29 @@ async function stubUnits(page, { localized = false, review = false } = {}) {
   );
   /** The approvals and rejections received, each with the text it was about. @type {string[]} */
   const judged = [];
+  /** @type {Array<{arrived: ReturnType<typeof deferred>, answer: ReturnType<typeof deferred>}>} */
+  const judgeHolds = [];
   // A head editor approves a held edit: it is written to the unit's file, which gets a new time. Or rejects it.
-  await page.route(`**/api/localization-editor/loc-edit/*/*`, (route) => {
+  function judge(segmentId, action) {
+    if (action === 'approve')
+      write(segmentId.split(':')[0], [{ segmentId, content: held[segmentId].content }]);
+    delete held[segmentId];
+  }
+  await page.route(`**/api/localization-editor/loc-edit/*/*`, async (route) => {
     const [segmentId, action] = new URL(route.request().url()).pathname
       .split('/')
       .slice(4)
       .map(decodeURIComponent);
+    const hold = judgeHolds.shift();
+    if (hold) {
+      hold.arrived.resolve();
+      const how = await hold.answer.promise;
+      if (how !== 'ok') return route.fulfill({ status: how, json: { error: 'stub' } });
+    }
+    // services/localizationReviewService.js: someone else has settled it
+    if (!held[segmentId]) return route.fulfill({ status: 400, json: { error: SETTLED } });
     judged.push(`${action}: ${held[segmentId].content}`);
-    if (action === 'approve')
-      write(segmentId.split(':')[0], [{ segmentId, content: held[segmentId].content }]);
-    delete held[segmentId];
+    judge(segmentId, action);
     return route.fulfill({ json: { success: true } });
   });
   await page.route(`**${API}/${CHAPTER}/*/versions`, (route) =>
@@ -292,6 +306,14 @@ async function stubUnits(page, { localized = false, review = false } = {}) {
       unitHolds.push(hold);
       return { arrived: hold.arrived.promise, answer: hold.answer.resolve };
     },
+    /** The next approval or rejection waits: `arrived` resolves when it comes in; answer('ok') or answer(status). */
+    holdNextJudge() {
+      const hold = { arrived: deferred(), answer: deferred() };
+      judgeHolds.push(hold);
+      return { arrived: hold.arrived.promise, answer: hold.answer.resolve };
+    },
+    /** Another head editor approves the held edit of `segmentId` in their own browser. */
+    colleagueApproves: (segmentId) => judge(segmentId, 'approve'),
     /** The next version restore waits: `arrived` resolves when it comes in; answer() writes it and answers. */
     holdNextRestore() {
       const hold = { arrived: deferred(), answer: deferred() };
@@ -342,7 +364,10 @@ async function installTickers(page) {
       const realClear = window[clear];
       // @ts-ignore - the page's own timers, wrapped for these callbacks
       window[set] = function (fn, ms, ...rest) {
-        if (typeof fn === 'function' && /^ed(AutoSave|SaveDraft|TryAgain)$/.test(fn.name)) {
+        if (
+          typeof fn === 'function' &&
+          /^ed(AutoSave|SaveDraft|TryAgain|ClearSaid)$/.test(fn.name)
+        ) {
           live.set(nextId, { fn, ms, again });
           return nextId++;
         }
@@ -858,6 +883,51 @@ test.describe('a save that lands leaves what was typed after it was sent unsaved
 });
 
 test.describe('a save that failed is tried again', () => {
+  // The server writes no version of the unit for an autosave (routes/localization-editor.js, I15-R5).
+  for (const sender of Object.keys(SENDERS)) {
+    test(`saved by ${sender}: both tries say whether it is the autosave`, async ({ page }) => {
+      const { server } = await openUnit(page, { localized: true });
+      const first = await sendAndHold(page, server, sender);
+      first.answer(500);
+      await tryAgain(page);
+      await landedAndAnswered(page, server, [OLDER]);
+      const mark = sender === 'the autosave' ? true : undefined;
+      expect(server.sent.map((r) => r.body.autosave)).toEqual([mark, mark]);
+    });
+  }
+
+  test('what "Vista allt" says of the last press is not cleared by the one before it', async ({
+    page,
+  }) => {
+    const { server } = await openUnit(page, { localized: true });
+    const beside = page.locator('#global-save-indicator');
+    const first = await sendAndHold(page, server, '"Vista allt"');
+    first.answer('ok');
+    await expect(beside).toHaveText(UI.localization.savedBulk(1));
+    const second = await sendAndHold(page, server, '"Vista allt"', { text: NEWER });
+    second.answer(400);
+    await expect(beside).toHaveText(UI.save.errorIndicator);
+    expect(await tick(page, 'edClearSaid')).toEqual([3000]); // the first one's
+    await expect(beside).toHaveText(UI.save.errorIndicator);
+  });
+
+  test('"Vista allt" refused: its error stays until nothing is unsaved, whatever saves it', async ({
+    page,
+  }) => {
+    const { server } = await openUnit(page, { localized: true });
+    const beside = page.locator('#global-save-indicator');
+    await box(page, OTHER).fill(OLDER);
+    const first = await sendAndHold(page, server, '"Vista allt"');
+    first.answer(400);
+    await expect(beside).toHaveText(UI.save.errorIndicator);
+    await SENDERS['its own button'](page);
+    await landedAndAnswered(page, server, [OLDER]);
+    await expect(beside).toHaveText(UI.save.errorIndicator);
+    await SENDERS['its own button'](page, OTHER);
+    await landedAndAnswered(page, server, [OLDER], OTHER);
+    await expect(beside).toHaveText('');
+  });
+
   for (const sender of Object.keys(SENDERS)) {
     test(`saved by ${sender}: after 1, 2 and 4 seconds, then the page says it gave up and the text stays unsaved`, async ({
       page,
@@ -1018,6 +1088,20 @@ test.describe('a save that failed is tried again', () => {
     await expect(box(page, OTHER)).toBeFocused();
     await page.keyboard.type('b');
     await expect(box(page, OTHER)).toHaveValue(`${SAVED} ba`);
+  });
+
+  test('a "Vista allt" that lands leaves a selection as it was made: from its end to its start', async ({
+    page,
+  }) => {
+    const { server } = await openUnit(page, { localized: true });
+    const first = await sendAndHold(page, server, '"Vista allt"');
+    await box(page, OTHER).fill('abc');
+    await page.keyboard.press('Shift+ArrowLeft');
+    first.answer('ok');
+    await expect(indicator(page)).toHaveText(UI.save.saved);
+    await page.keyboard.press('Shift+ArrowLeft'); // selects one letter more
+    await page.keyboard.type('d');
+    await expect(box(page, OTHER)).toHaveValue('ad');
   });
 
   test('when the tab is closed, the text is offered as a draft, and the next page sends nothing by itself', async ({
@@ -1438,6 +1522,68 @@ test.describe('a unit that is left', () => {
     await landedAndAnswered(page, server, [FAITHFUL], OTHER);
   });
 
+  test('a row saved as it is and refused: "Til baka" does not ask while the unit is loaded again', async ({
+    page,
+  }) => {
+    const { server, questions } = await openUnit(page, { localized: true });
+    server.colleagueSaves(OTHER);
+    const unit = server.holdNextUnit();
+    await SENDERS['its own button'](page);
+    await unit.arrived;
+    await page.locator('#btn-back').click();
+    await expect(page.locator('#editor-container')).toBeHidden();
+    unit.answer('ok');
+    await settled(page);
+    expect(questions()).toHaveLength(1); // the conflict
+  });
+
+  test('a row saved as it is, waiting behind an approval: "Til baka" asks', async ({ page }) => {
+    const { server, answers, questions } = await openUnit(page, { localized: true, review: true });
+    await box(page).fill(OLDER);
+    await SENDERS['"Vista allt"'](page);
+    await landedAndAnswered(page, server, [OLDER]);
+    const judging = server.holdNextJudge();
+    await page.locator('.loc-approve').click();
+    await judging.arrived;
+    await SENDERS['its own button'](page, OTHER);
+    answers.accept = false;
+    await page.locator('#btn-back').click();
+    expect(questions()).toEqual([`confirm:${UI.confirm.leaveUnsaved}`]);
+    judging.answer('ok');
+    await expect.poll(() => server.judged).toEqual([`approve: ${OLDER}`]);
+    await expect.poll(() => server.opened.length).toBe(2); // the unit is still open: it is loaded again
+  });
+
+  test('an expired sign-in: the page goes to sign-in and asks nothing when no text is unsaved', async ({
+    page,
+  }) => {
+    const { server, questions } = await openUnit(page, { localized: true, review: true });
+    await box(page).fill(OLDER);
+    await SENDERS['"Vista allt"'](page);
+    await landedAndAnswered(page, server, [OLDER]);
+    const judging = server.holdNextJudge();
+    await page.locator('.loc-approve').click();
+    await judging.arrived;
+    await SENDERS['its own button'](page, OTHER); // a row as it is, waiting
+    judging.answer(401);
+    await page.waitForURL('**/login*');
+    current = null;
+    expect(questions()).toEqual([]);
+  });
+
+  test('an expired sign-in, answered to a row saved as it is: the page asks nothing', async ({
+    page,
+  }) => {
+    const { server, questions } = await openUnit(page, { localized: true });
+    const first = server.holdNext();
+    await SENDERS['its own button'](page);
+    await first.arrived;
+    first.answer(401);
+    await page.waitForURL('**/login*');
+    current = null;
+    expect(questions()).toEqual([]);
+  });
+
   test('a no to "Til baka" leaves the next try as it was', async ({ page }) => {
     const { server, answers, questions } = await openUnit(page, { localized: true });
     const first = await sendAndHold(page, server, 'its own button');
@@ -1730,6 +1876,27 @@ test.describe('a version restore and an approval write the unit too', () => {
     await expect(page.locator('#ed-vh-overlay')).toBeHidden();
   });
 
+  test('a save that waited for a restore whose unit cannot be loaded again is refused, and its text kept', async ({
+    page,
+  }) => {
+    const { server, questions, dialogs } = await openUnit(page, { localized: true });
+    const held = await restore(page, server);
+    await held.arrived;
+    await box(page, OTHER).fill(NEWER);
+    await page.locator('#ed-vh-close').click();
+    await SENDERS['its own button'](page, OTHER);
+    const unit = server.holdNextUnit();
+    held.answer();
+    await unit.arrived;
+    unit.answer(503);
+    await expect
+      .poll(() => dialogs)
+      .toContainEqual(expect.stringContaining(UI.common.errorLoading));
+    await expect.poll(() => questions().length).toBe(3); // the restore's, the conflict, the draft
+    expect(server.landedTexts(OTHER)).toEqual([RESTORED]);
+    await expect(box(page, OTHER)).toHaveValue(NEWER);
+  });
+
   test('a restored unit that cannot be loaded again is not written over by the next save', async ({
     page,
   }) => {
@@ -1808,6 +1975,74 @@ test.describe('a version restore and an approval write the unit too', () => {
       expect(server.held[SEG].content).toBe(NEWEST);
       await expect(box(page)).toHaveValue(NEWEST);
       expect(server.opened).toEqual([MODULE]);
+    });
+
+    test(`${action}: nor is its list drawn in another unit, opened meanwhile`, async ({ page }) => {
+      const { server } = await listed(page);
+      const first = await sendAndHold(page, server, 'its own button', { text: NEWER });
+      await page.locator(button).click();
+      await leaveAndOpen(page, MODULE_2);
+      await expect(page.locator('#loc-pending-panel')).toBeHidden();
+      const asked = page.waitForResponse(`**/${MODULE}/pending-edits`);
+      first.answer('ok');
+      await asked;
+      await settled(page);
+      await expect(page.locator('#loc-pending-panel')).toBeHidden();
+      expect(server.judged).toEqual([]);
+      expect(server.held[SEG].content).toBe(NEWER);
+    });
+
+    test(`${action}: an edit that someone else has settled meanwhile is said to be, and leaves the list`, async ({
+      page,
+    }) => {
+      const { server, dialogs } = await listed(page);
+      server.colleagueApproves(SEG);
+      await page.locator(button).click();
+      await expect.poll(() => dialogs.at(-1)).toBe(`alert:${UI.common.errorPrefix}${SETTLED}`);
+      expect(server.judged).toEqual([]);
+      await expect(page.locator('#loc-pending-panel')).toBeHidden();
+    });
+
+    test(`${action}: its buttons are off in a list drawn again before its answer, and on again if it is refused`, async ({
+      page,
+    }) => {
+      const { server, dialogs } = await listed(page);
+      const bulk = await sendAndHold(page, server, '"Vista allt"', { segmentId: OTHER });
+      const judging = server.holdNextJudge();
+      await page.locator(button).click();
+      bulk.answer('ok');
+      await judging.arrived;
+      const rowOf = (text) => page.locator('.loc-pending-row', { hasText: text });
+      await expect(rowOf(OTHER)).toBeVisible(); // the list is drawn again after "Vista allt"
+      for (const b of ['.loc-approve', '.loc-reject']) {
+        await expect(rowOf(SEG).locator(b)).toBeDisabled();
+        await expect(rowOf(OTHER).locator(b)).toBeEnabled();
+      }
+      judging.answer(500);
+      await expect.poll(() => dialogs.at(-1)).toBe(`alert:${UI.common.errorPrefix}stub`);
+      for (const b of ['.loc-approve', '.loc-reject'])
+        await expect(rowOf(SEG).locator(b)).toBeEnabled();
+    });
+
+    test(`${action}: the browser asks before the tab is closed while it is not done, and not after`, async ({
+      page,
+    }) => {
+      const { server, answers, questions } = await listed(page);
+      const judging = server.holdNextJudge();
+      await page.locator(button).click();
+      await judging.arrived;
+      answers.accept = false;
+      const before = questions().length;
+      await page.close({ runBeforeUnload: true });
+      await expect.poll(() => questions().slice(before)).toEqual(['beforeunload:']);
+      judging.answer('ok');
+      await expect.poll(() => server.opened.length).toBe(2);
+      await expect(box(page)).toHaveValue(action === 'approve' ? OLDER : SAVED);
+      await settled(page);
+      await page.close({ runBeforeUnload: true });
+      await expect.poll(() => page.isClosed()).toBe(true);
+      current = null;
+      expect(questions()).toHaveLength(before + 1);
     });
 
     test(`${action}: both buttons are off while it waits, and on again if it is refused`, async ({

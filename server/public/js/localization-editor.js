@@ -55,7 +55,7 @@
   // §C218 (D16): the unit on the screen, from the moment it opens until it is left or loaded again; null while the unit
   // list shows. A save that waits holds the one it was asked for, and is not sent once that is no longer the open one.
   //   url      its address: every request about it goes to one below this
-  //   stops    counts the conflicts and the reloads: a save that was waiting when one came is not sent
+  //   stops    counts the conflicts: a save that was waiting when one came is not sent
   //   waiting  the segments whose own button was pressed and whose save waits for its turn
   //   sending  the segments of the save on its way, or to be tried again
   //   bulk, autosave  one "Vista allt" and one autosave at a time
@@ -68,6 +68,9 @@
   // Each unit's line (edInTurn), by its address: the end of what was last asked for.
   /** @type {Map<string, Promise<void>>} */
   const edLines = new Map();
+  // The edits that wait for review and whose approval or rejection was asked for and is not done (edReviewPending).
+  /** @type {Set<string>} */
+  const edJudging = new Set();
   // §C218 (D16): by segment, the text of a save whose outcome the page does not know: on its way, or with no answer (it
   // may have been written all the same). Until a later save of the segment lands, the server holds that text or the one
   // before it, so a row counts as saved only when its text equals both (edTrackText). null: more than one such text.
@@ -475,10 +478,11 @@
 
   /**
    * Load the open unit again from inside its own turn: after a conflict, a version restore or an approval. The saves
-   * that wait are not sent; their texts are unsaved changes, which the reload keeps.
+   * that wait are not sent, because they were asked for in the unit as it was; their texts are unsaved changes, which
+   * the reload keeps. Should it fail, they are sent with the file time from before. The server then refuses them, or
+   * holds them for review if the page had no file time.
    */
   function edReload() {
-    edUnit.stops++;
     return edOpen(edUnit.moduleId, edUnit.url, edBeginOpening());
   }
 
@@ -706,12 +710,21 @@
       .join('');
 
     list.querySelectorAll('.loc-pending-row').forEach(function (row, i) {
+      row.dataset.editId = pending[i].id;
       row.querySelector('.loc-approve').addEventListener('click', function () {
-        edReviewPending(pending[i], 'approve', row);
+        edReviewPending(pending[i], 'approve');
       });
       row.querySelector('.loc-reject').addEventListener('click', function () {
-        edReviewPending(pending[i], 'reject', row);
+        edReviewPending(pending[i], 'reject');
       });
+    });
+    edShowJudging();
+  }
+
+  /** An edit's buttons are off from the press until its answer, also in a list that is drawn again meanwhile. */
+  function edShowJudging() {
+    document.querySelectorAll('#loc-pending-list .loc-pending-row').forEach(function (row) {
+      edSetDisabled(row.querySelectorAll('button'), edJudging.has(row.dataset.editId));
     });
   }
 
@@ -719,25 +732,26 @@
    * Approve or reject a held edit, in the unit's line. A save of the same segment puts its text into the same edit, so
    * one that went before it there, or was sent since the list was drawn, may have changed what the edit holds. The
    * person judged the text that the list showed: if it is no longer that one, the list is drawn again and nothing is
-   * sent.
+   * sent. An edit that no longer waits was settled by someone else: the server is asked all the same, and its refusal
+   * tells the person.
    * @param {{id: number, edited_content: string}} edit - as the list shows it
    * @param {'approve'|'reject'} action
-   * @param {HTMLElement} row - its row in the list
    */
-  async function edReviewPending(edit, action, row) {
+  async function edReviewPending(edit, action) {
     if (action === 'reject' && !window.confirm('Hafna þessari staðfærslu?')) return;
     var unit = edUnit;
-    var buttons = row.querySelectorAll('button');
-    edSetDisabled(buttons, true); // asked for: it may have to wait
+    var id = String(edit.id);
+    edJudging.add(id);
+    edShowJudging();
     await edInTurn(unit.url, async function () {
       try {
         var data = await fetchJson(unit.url + '/pending-edits', { credentials: 'include' });
-        var asListed = edPendingOf(data).some(function (e) {
-          return e.id === edit.id && e.edited_content === edit.edited_content;
+        var held = edPendingOf(data).find(function (e) {
+          return e.id === edit.id;
         });
-        if (!asListed) {
+        if (!held || held.edited_content !== edit.edited_content) {
           if (edShowsUnit(unit)) edShowReviewState(data);
-          return;
+          if (held) return;
         }
         await fetchJson(ED_API_BASE + '/loc-edit/' + edit.id + '/' + action, {
           method: 'POST',
@@ -745,11 +759,14 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({}),
         });
+        edJudging.delete(id); // done: closing the tab now drops nothing
         // Approve writes to 04-localized-content/, so reload the module to reflect it
         if (edShowsUnit(unit)) await edReload();
       } catch (err) {
-        edSetDisabled(buttons, false);
         alert(UI.common.errorPrefix + err.message);
+      } finally {
+        edJudging.delete(id);
+        edShowJudging();
       }
     });
   }
@@ -1277,6 +1294,7 @@
     if (!mayHaveLanded) edForgetRefused(items, unsettledBefore);
     if (err.status === 409) {
       unit.stops++;
+      unit.sending = []; // it has ended: leaving while the unit is loaded again drops nothing
       // No autosave until the unit is loaded again: it would be refused too, and ask the same question.
       clearInterval(edAutoSaveTimer);
       edAutoSaveTimer = null;
@@ -1446,13 +1464,16 @@
   /** Draw the rows again, and leave the person in the box they type in: a save can land while they do. */
   function edDrawRowsAgain() {
     var at = document.activeElement;
-    var place = /^ta-/.test(at.id) && [at.selectionStart, at.selectionEnd, at.scrollTop];
+    var place = /^ta-/.test(at.id) && {
+      selection: [at.selectionStart, at.selectionEnd, at.selectionDirection],
+      scrollTop: at.scrollTop,
+    };
     edRenderSegments();
     var ta = place && document.getElementById(at.id);
     if (!ta) return; // in no box, or the filter hides its row now
     ta.focus({ preventScroll: true });
-    ta.setSelectionRange(place[0], place[1]);
-    ta.scrollTop = place[2];
+    ta.setSelectionRange(...place.selection);
+    ta.scrollTop = place.scrollTop;
   }
 
   /** What stands beside "Vista allt" (edSave's `show`). */
@@ -1473,7 +1494,7 @@
         : UI.localization.savedBulk(detail.savedSegments);
       globalInd.textContent = saved;
       globalInd.classList.add('saved');
-      setTimeout(function () {
+      setTimeout(function edClearSaid() {
         if (globalInd.textContent === saved) globalInd.textContent = '';
       }, 3000);
 
@@ -1713,7 +1734,8 @@
       clearInterval(edDraftTimer);
       edDraftTimer = null;
     }
-    if (edLeavingDropsWork()) {
+    // Closing the tab also drops an approval or a rejection that waits in the line. "Til baka" does not.
+    if (edLeavingDropsWork() || edJudging.size > 0) {
       edSaveDraft(); // last-chance save to localStorage
       e.preventDefault();
       e.returnValue = '';
@@ -1723,6 +1745,12 @@
   // Save drafts on auth expiry (before 401 redirect)
   window.addEventListener('auth-expired', function () {
     if (Object.keys(edPendingChanges).length > 0) edSaveDraft();
+    // What waits in the line would be refused too. So only unsaved text holds the page back (beforeunload).
+    edJudging.clear();
+    if (edUnit) {
+      edUnit.waiting.clear();
+      edUnit.sending = [];
+    }
   });
 
   /**
