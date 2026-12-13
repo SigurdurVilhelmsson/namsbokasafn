@@ -102,7 +102,7 @@ it on one branch: one review, but nothing can be left out. (3) Only rows 1 to 4:
 reviewing. The rest waits until after the study.
 
 The third design (the other pages, IR-21 to IR-30) comes after all nine rows, because Pass 1 comes first. It asks, as its
-question 1, whether two of its cards (IR-22 and IR-21) may go in before rows 7 to 9.
+question 1, for three exceptions: IR-26 just before row 5 (IR-15), and IR-22 and IR-21 before rows 7 to 9.
 
 ## 6. For [USER]
 
