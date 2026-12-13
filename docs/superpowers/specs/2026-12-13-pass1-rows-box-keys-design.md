@@ -1,6 +1,7 @@
 # Pass 1 editor: the rows, the edit box and the keys (IR-01 to IR-09, and IR-12)
 
-> **Proposed 2026-12-13. Not approved, and nothing in it is built.** Status lives in the register
+> **Proposed 2026-12-13, and approved by [USER] the same day: yes to all five questions in §6, and the five wordings
+> as written.** Status lives in the register
 > (`docs/plans/2026-07-21-post-item17-followup-campaign.md`). [USER] answered "Design it now" to each of these cards on
 > 2026-12-12: one short design, approved before anything is built. The other Pass 1 cards (IR-10, IR-11 and IR-13 to
 > IR-19) come in a second design.
