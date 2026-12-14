@@ -107,8 +107,11 @@
   - Lint, the format check, the full unit suite and the full browser suite with calibration: all clean. The unit suite ran every test file in the tree. The browser run matched its listed tests file by file, with one test that skips itself on `main` too (`concurrent-editing.spec.js:30`). Against the earlier build's list, the note build's spec is absent and #997's `localization-save-overlap.spec.js` is new; nothing else moved.
   - `main` has since gained only #982 and #983, which share no file with the three PRs.
 - **Next, [USER]'s:** the merges of #1003, #1004 and #997, in that order, each as a merge commit (#1003's records cite commits), by 22 December and at the latest 28 December.
+- **Still open, [USER]'s, from the entries on #981 and #983:**
+  - whether #981's test also covers `claude.site` and `claudeusercontent.com`;
+  - whether the frozen READMEs that call files #983 edits "verbatim" or "as run", or say they name the scratch paths they ran in, get a dated note. For the README of the B3 and B9 measurements, [USER] ruled no on 12 December.
 - **[USER], 2026-12-14:** "You record them: on a new register branch from main, add an entry for the #982 and #983 merges and the editor-batch re-test on integrate/editor-batch-on-ba6b9985a, open it as a docs-only PR, and roll the dashboard as di after telling the release session. Don't merge."
-- **Dashboard:** o29 (merge #982 and #983) is done and dropped; o05, s32, s33 and the skerfur card follow this entry, as roll di, built on roll dh.
+- **Dashboard:** o29 records the merges and keeps its two open decisions; o05, s32, s33 and the skerfur card follow this entry too. All as roll di, built on roll dh.
 - **This entry is on `docs/register-2026-12-14-982-983-editor-retest`**, opened from `main` at `9ba5974a5`. It goes where #1008's entries go, so whichever of the two merges second takes both, in date order. ⚠️ It merges as a merge commit, never squashed.
 
 ### ⏭ 2026-12-14, evening, last ([USER] confirms that the 13 December answers on group 5 carry to `d2b20edd3` and rules that the equation audit's scope changes nothing; a superseding decision record; #985 ready for review; the equation audit's header fixed as PR #1007; nothing synced) — RECORDS [USER]'S TWO ANSWERS
