@@ -1,7 +1,7 @@
 # Decision: the paid-AI ceiling CAP_USD rises from USD 100 to USD 150 for chapter 17's 11-segment Fable re-request (decisions 2 and 3), on the run's branch only, and returns to USD 100 after the run
 
 - **Date:** 2026-12-14
-- **Status:** Accepted
+- **Status:** Superseded by `docs/decisions/2026-12-14-cap-usd-back-to-100-after-ch17-rerequest.md` (`CAP_USD` returned to USD 100 after the run)
 - **Context owners:** [USER] (ruled in chat on 2026-12-14: "raise CAP_USD to 150 on the run's branch for the
   chapter 17 run only, and back to 100 afterwards"; then chose route (a) and asked to see the targets before any paid
   call); [CODE] measured the ledger and the arithmetic below
