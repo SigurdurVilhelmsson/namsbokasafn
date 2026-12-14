@@ -93,7 +93,7 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
-### ⏭ 2026-12-14, night (#982 and #983 are merged on [USER]'s word, each as a merge commit at its checked head; the editor batch, #1003, #1004 and #997, passes a re-test on the current `main`, on a local build; nothing deployed) — RECORDS TWO MERGES AND A RE-TEST
+### ⏭ 2026-12-14, night, after #1008's entries (#982 and #983 are merged on [USER]'s word, each as a merge commit at its checked head; the editor batch, #1003, #1004 and #997, passes a re-test on the current `main`, on a local build; nothing deployed) — RECORDS TWO MERGES AND A RE-TEST
 
 - **[USER], 2026-12-14:** "Merge #982 and #983 now with merge commits, each pinned with --match-head-commit, and tell the release session. Don't deploy."
 - **Merged:**
