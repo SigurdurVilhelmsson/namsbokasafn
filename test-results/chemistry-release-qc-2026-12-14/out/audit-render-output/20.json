@@ -1,0 +1,328 @@
+[
+  {
+    "moduleId": "m68845",
+    "htmlFile": "20-0-introduction.html",
+    "issues": [
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "1 ID(s) missing from output",
+        "details": [
+          "fs-idp66277952"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 6,
+        "outputIds": 7,
+        "missingCount": 1
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68846",
+    "htmlFile": "20-1-vetniskolefni.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/29 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/12 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "220 ID(s) missing from output",
+        "details": [
+          "fs-idp49734128",
+          "fs-idp49277072",
+          "fs-idp66819072",
+          "fs-idp71560896",
+          "fs-idp69955360",
+          "fs-idm28778688",
+          "fs-idp28584192",
+          "fs-idp53238032",
+          "fs-idp62611616",
+          "fs-idp52992128"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 10,
+          "tables": 1,
+          "equations": 1,
+          "examples": 7,
+          "exercises": 29,
+          "notes": 9,
+          "sections": 8,
+          "glossaryTerms": 12
+        },
+        "output": {
+          "figures": 10,
+          "tables": 1,
+          "equations": 1,
+          "examples": 7,
+          "exercises": 0,
+          "notes": 9,
+          "sections": 7,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 376,
+        "outputIds": 185,
+        "missingCount": 220
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68847",
+    "htmlFile": "20-2-alkohol-og-eterar.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/10 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/2 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "78 ID(s) missing from output",
+        "details": [
+          "fs-idm37156032",
+          "fs-idm77047728",
+          "fs-idm82374704",
+          "fs-idm8778416",
+          "fs-idm77059568",
+          "fs-idm36106080",
+          "fs-idp518896",
+          "fs-idp14186816",
+          "fs-idm20515632",
+          "fs-idm44099168"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 2,
+          "tables": 0,
+          "equations": 0,
+          "examples": 2,
+          "exercises": 10,
+          "notes": 4,
+          "sections": 5,
+          "glossaryTerms": 2
+        },
+        "output": {
+          "figures": 2,
+          "tables": 0,
+          "equations": 0,
+          "examples": 2,
+          "exercises": 0,
+          "notes": 4,
+          "sections": 4,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 128,
+        "outputIds": 52,
+        "missingCount": 78
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68848",
+    "htmlFile": "20-3-aldehyd-keton-karboxylsyrur-og-estrar.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/14 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "107 ID(s) missing from output",
+        "details": [
+          "fs-idp28632960",
+          "fs-idp75797824",
+          "fs-idp47411856",
+          "fs-idp47391040",
+          "fs-idp6338256",
+          "fs-idp47523392",
+          "fs-idp3066720",
+          "fs-idm5539520",
+          "fs-idp24310864",
+          "fs-idp30803776"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 3,
+          "tables": 0,
+          "equations": 1,
+          "examples": 1,
+          "exercises": 14,
+          "notes": 1,
+          "sections": 4,
+          "glossaryTerms": 5
+        },
+        "output": {
+          "figures": 3,
+          "tables": 0,
+          "equations": 1,
+          "examples": 1,
+          "exercises": 0,
+          "notes": 1,
+          "sections": 2,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 162,
+        "outputIds": 84,
+        "missingCount": 107
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68849",
+    "htmlFile": "20-4-amin-og-amid.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/10 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/2 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "61 ID(s) missing from output",
+        "details": [
+          "fs-idm9726560",
+          "fs-idp72293664",
+          "fs-idp43249008",
+          "fs-idp100382944",
+          "fs-idp108037984",
+          "fs-idp112369440",
+          "fs-idp133237776",
+          "fs-idp39498720",
+          "fs-idp61186848",
+          "fs-idp166596960"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 8,
+          "tables": 0,
+          "equations": 2,
+          "examples": 0,
+          "exercises": 10,
+          "notes": 5,
+          "sections": 2,
+          "glossaryTerms": 2
+        },
+        "output": {
+          "figures": 8,
+          "tables": 0,
+          "equations": 2,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 5,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 110,
+        "outputIds": 83,
+        "missingCount": 61
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  }
+]

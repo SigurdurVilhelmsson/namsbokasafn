@@ -1,0 +1,865 @@
+[
+  {
+    "moduleId": "m68828",
+    "htmlFile": "18-0-introduction.html",
+    "issues": [
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "1 ID(s) missing from output",
+        "details": [
+          "fs-idm340240"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 4,
+        "outputIds": 5,
+        "missingCount": 1
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68829",
+    "htmlFile": "18-1-lotubundnir-eiginleikar.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 tables missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/14 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/8 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "100 ID(s) missing from output",
+        "details": [
+          "fs-idp101665920",
+          "fs-idm680800",
+          "fs-idp57338272",
+          "fs-idp45426000",
+          "fs-idm103949424",
+          "fs-idp54219056",
+          "fs-idp138999744",
+          "fs-idp15478608",
+          "fs-idp21711600",
+          "fs-idp87616528"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 8,
+          "tables": 1,
+          "equations": 7,
+          "examples": 0,
+          "exercises": 14,
+          "notes": 4,
+          "sections": 8,
+          "glossaryTerms": 8
+        },
+        "output": {
+          "figures": 8,
+          "tables": 0,
+          "equations": 7,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 4,
+          "sections": 6,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 181,
+        "outputIds": 218,
+        "missingCount": 100
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68830",
+    "htmlFile": "18-2-tilvist-og-framleidsla-adalflokkamalma.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/13 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/4 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "69 ID(s) missing from output",
+        "details": [
+          "fs-idp98736208",
+          "fs-idp293911136",
+          "fs-idp155164000",
+          "fs-idp270452384",
+          "fs-idp107853456",
+          "fs-idp79750944",
+          "fs-idp47351088",
+          "fs-idp3792624",
+          "fs-idp247360976",
+          "fs-idp75130000"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 2,
+          "tables": 0,
+          "equations": 12,
+          "examples": 0,
+          "exercises": 13,
+          "notes": 0,
+          "sections": 10,
+          "glossaryTerms": 4
+        },
+        "output": {
+          "figures": 2,
+          "tables": 0,
+          "equations": 12,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 8,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 120,
+        "outputIds": 241,
+        "missingCount": 69
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68831",
+    "htmlFile": "18-3-uppbygging-og-almennir-eiginleikar-halfmalma.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/16 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/4 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "139 ID(s) missing from output",
+        "details": [
+          "fs-idm27167568",
+          "fs-idp340430608",
+          "fs-idp87854400",
+          "fs-idp236200768",
+          "fs-idp80715904",
+          "fs-idp89373536",
+          "fs-idp119649632",
+          "fs-idp128607136",
+          "fs-idp222483968",
+          "fs-idp29962656"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 7,
+          "tables": 0,
+          "equations": 11,
+          "examples": 0,
+          "exercises": 16,
+          "notes": 1,
+          "sections": 6,
+          "glossaryTerms": 4
+        },
+        "output": {
+          "figures": 7,
+          "tables": 0,
+          "equations": 11,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 1,
+          "sections": 4,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 209,
+        "outputIds": 268,
+        "missingCount": 139
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68832",
+    "htmlFile": "18-4-bygging-og-almennir-eiginleikar-malmleysingja.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/7 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/2 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "52 ID(s) missing from output",
+        "details": [
+          "fs-idp165773088",
+          "fs-idm142208784",
+          "fs-idm54505824",
+          "fs-idm51418352",
+          "fs-idp35290448",
+          "fs-idm121503472",
+          "fs-idp5064384",
+          "fs-idm158014192",
+          "fs-idm131147120",
+          "fs-idm161057120"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 7,
+          "tables": 0,
+          "equations": 8,
+          "examples": 0,
+          "exercises": 7,
+          "notes": 1,
+          "sections": 6,
+          "glossaryTerms": 2
+        },
+        "output": {
+          "figures": 7,
+          "tables": 0,
+          "equations": 8,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 1,
+          "sections": 4,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 117,
+        "outputIds": 178,
+        "missingCount": 52
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68833",
+    "htmlFile": "18-5-tilvist-framleidsla-og-efnasambond-vetnis.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/3 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "35 ID(s) missing from output",
+        "details": [
+          "fs-idp1458704",
+          "fs-idp110348256",
+          "fs-idp117124896",
+          "fs-idp100427680",
+          "fs-idm8593536",
+          "fs-idp117802464",
+          "fs-idp276731328",
+          "fs-idm24100896",
+          "fs-idp21794416",
+          "fs-idp108021504"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 4,
+          "tables": 1,
+          "equations": 26,
+          "examples": 0,
+          "exercises": 5,
+          "notes": 0,
+          "sections": 15,
+          "glossaryTerms": 3
+        },
+        "output": {
+          "figures": 4,
+          "tables": 1,
+          "equations": 26,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 13,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 132,
+        "outputIds": 644,
+        "missingCount": 35
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68834",
+    "htmlFile": "18-6-tilvist-framleidsla-og-eiginleikar-karbonata.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/3 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/3 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "25 ID(s) missing from output",
+        "details": [
+          "fs-idm72203456",
+          "fs-idm92455936",
+          "fs-idp143233600",
+          "fs-idm122966528",
+          "fs-idp118505152",
+          "fs-idp142161216",
+          "fs-idm144681696",
+          "fs-idm4862400",
+          "fs-idm136160016",
+          "fs-idm96029584"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 2,
+          "tables": 0,
+          "equations": 11,
+          "examples": 0,
+          "exercises": 3,
+          "notes": 0,
+          "sections": 2,
+          "glossaryTerms": 3
+        },
+        "output": {
+          "figures": 2,
+          "tables": 0,
+          "equations": 11,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 58,
+        "outputIds": 198,
+        "missingCount": 25
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68835",
+    "htmlFile": "18-7-tilvist-framleidsla-og-eiginleikar-niturs.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/8 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "74 ID(s) missing from output",
+        "details": [
+          "fs-idp145097616",
+          "fs-idp214051744",
+          "fs-idp29719568",
+          "fs-idm41926784",
+          "fs-idp62797312",
+          "fs-idm34469632",
+          "fs-idp90043792",
+          "fs-idp114244272",
+          "fs-idp67053552",
+          "fs-idp52331728"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 7,
+          "tables": 0,
+          "equations": 8,
+          "examples": 0,
+          "exercises": 8,
+          "notes": 1,
+          "sections": 2,
+          "glossaryTerms": 1
+        },
+        "output": {
+          "figures": 7,
+          "tables": 0,
+          "equations": 8,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 1,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 111,
+        "outputIds": 159,
+        "missingCount": 74
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68836",
+    "htmlFile": "18-8-tilvist-framleidsla-og-eiginleikar-fosfors.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/12 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "92 ID(s) missing from output",
+        "details": [
+          "fs-idm5144976",
+          "fs-idp57250912",
+          "fs-idp189314192",
+          "fs-idp183301136",
+          "fs-idp219295376",
+          "fs-idp185176672",
+          "fs-idp52847792",
+          "fs-idp188554560",
+          "fs-idm63439584",
+          "fs-idp210380672"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 3,
+          "tables": 0,
+          "equations": 2,
+          "examples": 0,
+          "exercises": 12,
+          "notes": 0,
+          "sections": 4,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 3,
+          "tables": 0,
+          "equations": 2,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 2,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 110,
+        "outputIds": 84,
+        "missingCount": 92
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68837",
+    "htmlFile": "18-9-tilvist-framleidsla-og-efnasambond-surefnis.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/11 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/14 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "115 ID(s) missing from output",
+        "details": [
+          "fs-idp48097808",
+          "fs-idp99950736",
+          "fs-idp37228448",
+          "fs-idm5652064",
+          "fs-idm29289888",
+          "fs-idp19907360",
+          "fs-idp55786576",
+          "fs-idm47776480",
+          "fs-idp86575744",
+          "fs-idm53671040"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 16,
+          "tables": 1,
+          "equations": 54,
+          "examples": 0,
+          "exercises": 11,
+          "notes": 2,
+          "sections": 17,
+          "glossaryTerms": 14
+        },
+        "output": {
+          "figures": 16,
+          "tables": 1,
+          "equations": 54,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 2,
+          "sections": 15,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 321,
+        "outputIds": 1153,
+        "missingCount": 115
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68838",
+    "htmlFile": "18-10-tilvist-framleidsla-og-eiginleikar-brennisteins.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/10 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "52 ID(s) missing from output",
+        "details": [
+          "fs-idm247704592",
+          "fs-idm119715872",
+          "fs-idm120146304",
+          "fs-idm179520336",
+          "fs-idm130394160",
+          "fs-idm5069504",
+          "fs-idm129668000",
+          "fs-idm96440544",
+          "fs-idm213191488",
+          "fs-idm206165120"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 2,
+          "tables": 0,
+          "equations": 1,
+          "examples": 0,
+          "exercises": 10,
+          "notes": 0,
+          "sections": 2,
+          "glossaryTerms": 1
+        },
+        "output": {
+          "figures": 2,
+          "tables": 0,
+          "equations": 1,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 64,
+        "outputIds": 30,
+        "missingCount": 52
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68839",
+    "htmlFile": "18-11-tilvist-framleidsla-og-eiginleikar-halogena.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/11 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "74 ID(s) missing from output",
+        "details": [
+          "fs-idm254641200",
+          "fs-idm36383744",
+          "fs-idm53776832",
+          "fs-idm69260048",
+          "fs-idm132315280",
+          "fs-idm74920176",
+          "fs-idm60976288",
+          "fs-idm102561472",
+          "fs-idp137679248",
+          "fs-idm12256864"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 4,
+          "tables": 1,
+          "equations": 16,
+          "examples": 0,
+          "exercises": 11,
+          "notes": 1,
+          "sections": 7,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 4,
+          "tables": 1,
+          "equations": 16,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 1,
+          "sections": 5,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 143,
+        "outputIds": 302,
+        "missingCount": 74
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68840",
+    "htmlFile": "18-12-tilvist-framleidsla-og-eiginleikar-edalgastegunda.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/6 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/2 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "51 ID(s) missing from output",
+        "details": [
+          "fs-idm27001296",
+          "fs-idm143634816",
+          "fs-idp109754128",
+          "fs-idm83460880",
+          "fs-idm70201056",
+          "fs-idp55706368",
+          "fs-idp145778640",
+          "fs-idp34156544",
+          "fs-idm94340928",
+          "fs-idm79499872"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 0,
+          "tables": 0,
+          "equations": 1,
+          "examples": 0,
+          "exercises": 6,
+          "notes": 0,
+          "sections": 2,
+          "glossaryTerms": 2
+        },
+        "output": {
+          "figures": 0,
+          "tables": 0,
+          "equations": 1,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 68,
+        "outputIds": 45,
+        "missingCount": 51
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  }
+]

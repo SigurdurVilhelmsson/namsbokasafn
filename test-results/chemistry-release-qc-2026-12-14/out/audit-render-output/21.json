@@ -1,0 +1,466 @@
+[
+  {
+    "moduleId": "m68850",
+    "htmlFile": "21-0-introduction.html",
+    "issues": [
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "1 ID(s) missing from output",
+        "details": [
+          "fs-idm8172160"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 5,
+        "outputIds": 6,
+        "missingCount": 1
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68851",
+    "htmlFile": "21-1-gerd-og-stodugleiki-kjarna.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/10 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/13 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "106 ID(s) missing from output",
+        "details": [
+          "fs-idm82801808",
+          "fs-idm93760",
+          "fs-idm22567904",
+          "fs-idp104867712",
+          "fs-idp28539744",
+          "fs-idm26476112",
+          "fs-idm84959200",
+          "fs-idp25319184",
+          "fs-idm5227312",
+          "fs-idp78404736"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 2,
+          "tables": 2,
+          "equations": 13,
+          "examples": 3,
+          "exercises": 10,
+          "notes": 4,
+          "sections": 5,
+          "glossaryTerms": 13
+        },
+        "output": {
+          "figures": 2,
+          "tables": 1,
+          "equations": 13,
+          "examples": 3,
+          "exercises": 0,
+          "notes": 4,
+          "sections": 2,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 190,
+        "outputIds": 484,
+        "missingCount": 106
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68852",
+    "htmlFile": "21-2-kjarnajofnur.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/8 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/6 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "70 ID(s) missing from output",
+        "details": [
+          "fs-idp74884384",
+          "fs-idp161138832",
+          "fs-idp3176832",
+          "fs-idp77230864",
+          "fs-idp161987712",
+          "fs-idp35676256",
+          "fs-idp1411168",
+          "fs-idp82665216",
+          "fs-idp101713008",
+          "fs-idp15833856"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 9,
+          "examples": 1,
+          "exercises": 8,
+          "notes": 1,
+          "sections": 4,
+          "glossaryTerms": 6
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 9,
+          "examples": 1,
+          "exercises": 0,
+          "notes": 1,
+          "sections": 2,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 113,
+        "outputIds": 254,
+        "missingCount": 70
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68854",
+    "htmlFile": "21-3-geislasundrun.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/28 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/12 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "194 ID(s) missing from output",
+        "details": [
+          "fs-idp2414480",
+          "fs-idp137790304",
+          "CNX_Chem_21_01_BandStable",
+          "fs-idp47033488",
+          "fs-idp142995312",
+          "fs-idm36645216",
+          "fs-idm8344304",
+          "fs-idp78510352",
+          "fs-idm64119536",
+          "fs-idm64039712"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 8,
+          "tables": 2,
+          "equations": 21,
+          "examples": 3,
+          "exercises": 28,
+          "notes": 6,
+          "sections": 9,
+          "glossaryTerms": 12
+        },
+        "output": {
+          "figures": 8,
+          "tables": 1,
+          "equations": 21,
+          "examples": 3,
+          "exercises": 0,
+          "notes": 6,
+          "sections": 7,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 320,
+        "outputIds": 717,
+        "missingCount": 194
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68856",
+    "htmlFile": "21-4-frumefnabreyting-og-kjarnorka.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/8 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/18 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "88 ID(s) missing from output",
+        "details": [
+          "fs-idm173874464",
+          "CNX_Chem_21_01_BindEnergy",
+          "fs-idm247309120",
+          "fs-idm215700944",
+          "fs-idm32833520",
+          "fs-idm205094672",
+          "fs-idm218899984",
+          "fs-idm35246480",
+          "fs-idm201459040",
+          "fs-idm210185648"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 11,
+          "tables": 1,
+          "equations": 7,
+          "examples": 0,
+          "exercises": 8,
+          "notes": 6,
+          "sections": 11,
+          "glossaryTerms": 18
+        },
+        "output": {
+          "figures": 11,
+          "tables": 1,
+          "equations": 7,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 6,
+          "sections": 9,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 192,
+        "outputIds": 399,
+        "missingCount": 88
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68857",
+    "htmlFile": "21-5-notkun-geislasamsaeta.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/3 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "34 ID(s) missing from output",
+        "details": [
+          "fs-idp42838624",
+          "fs-idp19157312",
+          "fs-idp151344384",
+          "fs-idp82360800",
+          "fs-idp105478400",
+          "fs-idp22507536",
+          "fs-idp11200000",
+          "fs-idp17699024",
+          "fs-idp96492688",
+          "fs-idp257856896"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 6,
+          "tables": 0,
+          "equations": 2,
+          "examples": 0,
+          "exercises": 3,
+          "notes": 0,
+          "sections": 2,
+          "glossaryTerms": 5
+        },
+        "output": {
+          "figures": 6,
+          "tables": 0,
+          "equations": 2,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 62,
+        "outputIds": 117,
+        "missingCount": 34
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68858",
+    "htmlFile": "21-6-liffraedileg-ahrif-geislunar.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/13 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "63 ID(s) missing from output",
+        "details": [
+          "fs-idp82597824",
+          "fs-idp63337488",
+          "fs-idp22664256",
+          "fs-idp234671216",
+          "CNX_Chem_21_03_DecayS",
+          "fs-idp54692192",
+          "fs-idp202105696",
+          "fs-idp239786256",
+          "fs-idp12331776",
+          "fs-idp59107200"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 8,
+          "tables": 3,
+          "equations": 5,
+          "examples": 1,
+          "exercises": 5,
+          "notes": 2,
+          "sections": 8,
+          "glossaryTerms": 13
+        },
+        "output": {
+          "figures": 8,
+          "tables": 2,
+          "equations": 5,
+          "examples": 1,
+          "exercises": 0,
+          "notes": 2,
+          "sections": 6,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 129,
+        "outputIds": 207,
+        "missingCount": 63
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  }
+]

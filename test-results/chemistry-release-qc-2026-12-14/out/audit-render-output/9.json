@@ -1,0 +1,481 @@
+[
+  {
+    "moduleId": "m68748",
+    "htmlFile": "9-0-introduction.html",
+    "issues": [
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "1 ID(s) missing from output",
+        "details": [
+          "fs-idm132595392"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 6,
+        "outputIds": 7,
+        "missingCount": 1
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68750",
+    "htmlFile": "9-1-gasthrystingur.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/17 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/9 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "116 ID(s) missing from output",
+        "details": [
+          "fs-idp16369520",
+          "fs-idp170647376",
+          "fs-idm35593680",
+          "fs-idm5598960",
+          "fs-idm50439776",
+          "fs-idm21149856",
+          "fs-idm76295840",
+          "fs-idm62097440",
+          "fs-idm102779232",
+          "fs-idp68662112"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 7,
+          "tables": 2,
+          "equations": 8,
+          "examples": 4,
+          "exercises": 17,
+          "notes": 7,
+          "sections": 3,
+          "glossaryTerms": 9
+        },
+        "output": {
+          "figures": 7,
+          "tables": 1,
+          "equations": 8,
+          "examples": 4,
+          "exercises": 0,
+          "notes": 7,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 219,
+        "outputIds": 432,
+        "missingCount": 116
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68751",
+    "htmlFile": "9-2-samband-thrystings-rummals-efnismagns-og-hitastigs.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 tables missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/30 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/10 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "168 ID(s) missing from output",
+        "details": [
+          "fs-idm140387808",
+          "fs-idp8042736",
+          "fs-idm113341280",
+          "fs-idm62135472",
+          "fs-idm8799376",
+          "fs-idm137483904",
+          "fs-idm198513808",
+          "fs-idm23330944",
+          "fs-idm71283872",
+          "fs-idp59520544"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 10,
+          "tables": 1,
+          "equations": 16,
+          "examples": 6,
+          "exercises": 30,
+          "notes": 10,
+          "sections": 9,
+          "glossaryTerms": 10
+        },
+        "output": {
+          "figures": 10,
+          "tables": 0,
+          "equations": 16,
+          "examples": 6,
+          "exercises": 0,
+          "notes": 10,
+          "sections": 7,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 313,
+        "outputIds": 524,
+        "missingCount": 168
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68752",
+    "htmlFile": "9-3-hlutfallaefnafraedi-loftkenndra-efna-blanda-og.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/33 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/4 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "168 ID(s) missing from output",
+        "details": [
+          "fs-idp146685296",
+          "fs-idm73431936",
+          "fs-idp114351776",
+          "fs-idm14272784",
+          "fs-idp38546432",
+          "fs-idm7395552",
+          "fs-idp86921200",
+          "fs-idp99125712",
+          "fs-idp104021664",
+          "fs-idp102169424"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 8,
+          "tables": 2,
+          "equations": 34,
+          "examples": 9,
+          "exercises": 33,
+          "notes": 12,
+          "sections": 8,
+          "glossaryTerms": 4
+        },
+        "output": {
+          "figures": 8,
+          "tables": 1,
+          "equations": 34,
+          "examples": 9,
+          "exercises": 0,
+          "notes": 12,
+          "sections": 6,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 335,
+        "outputIds": 816,
+        "missingCount": 168
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68754",
+    "htmlFile": "9-4-utstreymi-og-sveim-gasa.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 tables missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/9 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "55 ID(s) missing from output",
+        "details": [
+          "fs-idp77290704",
+          "fs-idp10109888",
+          "fs-idp1374224",
+          "fs-idp101769760",
+          "fs-idp58337632",
+          "fs-idm7740320",
+          "fs-idp166246928",
+          "fs-idm54662752",
+          "fs-idp190361360",
+          "fs-idp68001824"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 4,
+          "tables": 1,
+          "equations": 13,
+          "examples": 3,
+          "exercises": 9,
+          "notes": 4,
+          "sections": 3,
+          "glossaryTerms": 5
+        },
+        "output": {
+          "figures": 4,
+          "tables": 0,
+          "equations": 13,
+          "examples": 3,
+          "exercises": 0,
+          "notes": 4,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 119,
+        "outputIds": 347,
+        "missingCount": 55
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68758",
+    "htmlFile": "9-5-hreyfiorkukenningin.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 tables missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/9 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/2 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "61 ID(s) missing from output",
+        "details": [
+          "fs-idm82315616",
+          "fs-idm97447152",
+          "fs-idm138828064",
+          "fs-idm50029872",
+          "fs-idp25934352",
+          "fs-idp11491120",
+          "fs-idm188828400",
+          "fs-idm162733696",
+          "fs-idm159823744",
+          "fs-idm150949648"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 4,
+          "tables": 1,
+          "equations": 14,
+          "examples": 1,
+          "exercises": 9,
+          "notes": 2,
+          "sections": 6,
+          "glossaryTerms": 2
+        },
+        "output": {
+          "figures": 4,
+          "tables": 0,
+          "equations": 14,
+          "examples": 1,
+          "exercises": 0,
+          "notes": 2,
+          "sections": 3,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 116,
+        "outputIds": 243,
+        "missingCount": 61
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68759",
+    "htmlFile": "9-6-fravik-fra-kjorgaseiginleikum.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/7 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/2 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "55 ID(s) missing from output",
+        "details": [
+          "fs-idp194949440",
+          "fs-idm161409328",
+          "fs-idp83168080",
+          "fs-idm3555504",
+          "fs-idm24142800",
+          "fs-idp25013184",
+          "fs-idm14870688",
+          "fs-idp141055504",
+          "fs-idm139673280",
+          "fs-idp4796912"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 2,
+          "tables": 2,
+          "equations": 4,
+          "examples": 1,
+          "exercises": 7,
+          "notes": 1,
+          "sections": 3,
+          "glossaryTerms": 2
+        },
+        "output": {
+          "figures": 2,
+          "tables": 1,
+          "equations": 4,
+          "examples": 1,
+          "exercises": 0,
+          "notes": 1,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 93,
+        "outputIds": 139,
+        "missingCount": 55
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  }
+]

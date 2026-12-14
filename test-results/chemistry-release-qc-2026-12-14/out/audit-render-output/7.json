@@ -1,0 +1,471 @@
+[
+  {
+    "moduleId": "m68736",
+    "htmlFile": "7-0-introduction.html",
+    "issues": [
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "1 ID(s) missing from output",
+        "details": [
+          "fs-idm242192"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 5,
+        "outputIds": 6,
+        "missingCount": 1
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68737",
+    "htmlFile": "7-1-jonatengi.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/10 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/2 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "87 ID(s) missing from output",
+        "details": [
+          "fs-idp90678016",
+          "fs-idm160477712",
+          "fs-idm20865904",
+          "fs-idm91340640",
+          "fs-idm7304032",
+          "fs-idm118463568",
+          "fs-idm84537920",
+          "fs-idp109455392",
+          "fs-idm58878480",
+          "fs-idm32049296"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 2,
+          "tables": 0,
+          "equations": 1,
+          "examples": 2,
+          "exercises": 10,
+          "notes": 2,
+          "sections": 5,
+          "glossaryTerms": 2
+        },
+        "output": {
+          "figures": 2,
+          "tables": 0,
+          "equations": 1,
+          "examples": 2,
+          "exercises": 0,
+          "notes": 2,
+          "sections": 3,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 127,
+        "outputIds": 66,
+        "missingCount": 87
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68738",
+    "htmlFile": "7-2-samgild-tengi.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/12 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "120 ID(s) missing from output",
+        "details": [
+          "fs-idp205967824",
+          "fs-idp17725376",
+          "fs-idp15011408",
+          "fs-idp80404176",
+          "fs-idm74573296",
+          "fs-idm4705056",
+          "fs-idp86079584",
+          "fs-idp134316112",
+          "fs-idp49074848",
+          "fs-idp25067072"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 5,
+          "tables": 2,
+          "equations": 3,
+          "examples": 1,
+          "exercises": 12,
+          "notes": 2,
+          "sections": 7,
+          "glossaryTerms": 5
+        },
+        "output": {
+          "figures": 5,
+          "tables": 2,
+          "equations": 3,
+          "examples": 1,
+          "exercises": 0,
+          "notes": 2,
+          "sections": 5,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 169,
+        "outputIds": 155,
+        "missingCount": 120
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68739",
+    "htmlFile": "7-3-lewis-takn-og-lewis-myndir.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/21 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/9 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "226 ID(s) missing from output",
+        "details": [
+          "fs-idm66863840",
+          "fs-idp678720",
+          "fs-idp90944512",
+          "CNX_Chem_07_00_Bucky",
+          "fs-idm11755680",
+          "fs-idm13058144",
+          "fs-idm103622960",
+          "fs-idm18966656",
+          "fs-idm14528032",
+          "fs-idp52580272"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 4,
+          "tables": 0,
+          "equations": 4,
+          "examples": 2,
+          "exercises": 21,
+          "notes": 3,
+          "sections": 11,
+          "glossaryTerms": 9
+        },
+        "output": {
+          "figures": 4,
+          "tables": 0,
+          "equations": 4,
+          "examples": 2,
+          "exercises": 0,
+          "notes": 3,
+          "sections": 9,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 334,
+        "outputIds": 292,
+        "missingCount": 226
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68740",
+    "htmlFile": "7-4-formlegar-hledslur-og-vokmyndir.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 tables missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/20 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "154 ID(s) missing from output",
+        "details": [
+          "fs-idp251046608",
+          "fs-idp34669824",
+          "fs-idm30786384",
+          "fs-idp91470432",
+          "fs-idp77377632",
+          "fs-idp27655616",
+          "fs-idm30094208",
+          "fs-idp135564336",
+          "fs-idm31598368",
+          "fs-idp23454288"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 0,
+          "tables": 1,
+          "equations": 1,
+          "examples": 3,
+          "exercises": 20,
+          "notes": 4,
+          "sections": 6,
+          "glossaryTerms": 5
+        },
+        "output": {
+          "figures": 0,
+          "tables": 0,
+          "equations": 1,
+          "examples": 3,
+          "exercises": 0,
+          "notes": 4,
+          "sections": 3,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 218,
+        "outputIds": 125,
+        "missingCount": 154
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68741",
+    "htmlFile": "7-5-styrkur-jona-og-samgildra-tengja.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/21 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/3 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "147 ID(s) missing from output",
+        "details": [
+          "CNX_Chem_07_02_Morse",
+          "fs-idp9559440",
+          "fs-idp234492208",
+          "fs-idm21693280",
+          "fs-idm37663600",
+          "fs-idp75946800",
+          "fs-idp18527664",
+          "fs-idm31250240",
+          "fs-idp75695024",
+          "fs-idp174181168"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 5,
+          "equations": 13,
+          "examples": 2,
+          "exercises": 21,
+          "notes": 2,
+          "sections": 6,
+          "glossaryTerms": 3
+        },
+        "output": {
+          "figures": 1,
+          "tables": 3,
+          "equations": 13,
+          "examples": 2,
+          "exercises": 0,
+          "notes": 2,
+          "sections": 3,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 219,
+        "outputIds": 552,
+        "missingCount": 147
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68742",
+    "htmlFile": "7-6-sameindabygging-og-skautun.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/32 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/16 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "268 ID(s) missing from output",
+        "details": [
+          "fs-idp55258784",
+          "fs-idp229524848",
+          "fs-idp73717728",
+          "fs-idp102024640",
+          "fs-idp50682928",
+          "fs-idp63301888",
+          "fs-idp53854176",
+          "fs-idp108737552",
+          "fs-idp51778960",
+          "fs-idp67053904"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 15,
+          "tables": 0,
+          "equations": 4,
+          "examples": 8,
+          "exercises": 32,
+          "notes": 10,
+          "sections": 8,
+          "glossaryTerms": 16
+        },
+        "output": {
+          "figures": 15,
+          "tables": 0,
+          "equations": 4,
+          "examples": 8,
+          "exercises": 0,
+          "notes": 10,
+          "sections": 6,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 426,
+        "outputIds": 216,
+        "missingCount": 268
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  }
+]

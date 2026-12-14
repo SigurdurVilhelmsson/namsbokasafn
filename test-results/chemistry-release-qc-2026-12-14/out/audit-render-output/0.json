@@ -1,0 +1,43 @@
+[
+  {
+    "moduleId": "m68662",
+    "htmlFile": "0-1-formali.html",
+    "issues": [],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 0,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 12,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 0,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 12,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 36,
+        "outputIds": 39,
+        "missingCount": 0
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  }
+]

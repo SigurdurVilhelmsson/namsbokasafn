@@ -1,0 +1,26 @@
+=== Equation Notation Audit ===
+Files: 121
+
+--- Source Notation Analysis ---
+Total equations: 5644
+Total numbers in <m:mn>: 15429
+  US format: 1862
+  IS format: 0 (already localized in source)
+  Integers (no conversion needed): 13567
+
+--- Conversion Verification ---
+Equations with US numbers verified: 826
+Passed: 826
+Issues: 0
+
+--- Idempotency Check (double-application safety) ---
+Equations tested: 826
+Idempotent: 826/826 (all safe)
+
+=== Summary ===
+All checks passed. No notation issues found.
+
+Safeguards in place:
+  - Idempotency guard prevents double-conversion
+  - Per-number format detection skips already-localized values
+  - Mixed notation triggers warnings

@@ -1,0 +1,28 @@
+common segments 20734 20734
+old segment-uses 10769 carry ruled word 6743 carry a listed competitor instead 1447
+new segment-uses 10812 carry ruled word 9630 carry a listed competitor instead 90
+rulings used 373 new share higher 278 equal 86 lower 9
+  worse anode → anóða (60, 56, 0) (60, 51, 3) ['forskaut']
+  worse hydroxide → hýdroxíð (197, 197, 0) (197, 195, 0) []
+  worse cathode → katóða (63, 61, 1) (63, 59, 3) ['bakskaut']
+  worse thermal energy → varmaorka (27, 27, 0) (27, 25, 0) ['hitaorka']
+  worse steam → gufa (29, 25, 0) (29, 23, 0) []
+  worse node → nóða (25, 18, 3) (26, 17, 1) ['hnútur', 'núllpunktur']
+  worse heat transfer → varmaflutningur (11, 11, 0) (11, 10, 0) []
+  worse wave-particle duality → tvíeðli bylgju og eindar (7, 7, 0) (7, 6, 0) []
+  worse electronegativity → rafneikvæðni (56, 55, 0) (57, 55, 2) ['rafdrægni']
+  competitor in Fable resonance → vok ['vokmynd'] (51, 4, 29) (50, 13, 33)
+  competitor in Fable valence → gildistala ['gildi', 'girðitala'] (162, 0, 36) (163, 1, 27)
+  competitor in Fable nucleon → kjarnaeind ['kjarneind'] (30, 20, 7) (30, 21, 9)
+  competitor in Fable temperature → hitastig ['hiti'] (697, 625, 10) (705, 638, 4)
+  competitor in Fable anode → anóða ['forskaut'] (60, 56, 0) (60, 51, 3)
+  competitor in Fable cathode → katóða ['bakskaut'] (63, 61, 1) (63, 59, 3)
+  competitor in Fable electronegativity → rafneikvæðni ['rafdrægni'] (56, 55, 0) (57, 55, 2)
+  competitor in Fable standing wave → stæð bylgja ['staðbylgja'] (12, 2, 4) (12, 10, 2)
+  competitor in Fable atom → atóm ['frumeind'] (1266, 165, 943) (1267, 845, 1)
+  competitor in Fable bonding orbital → tengisvigrúm ['bindandi svigrúm'] (24, 5, 18) (24, 23, 1)
+  competitor in Fable electron volt → rafeindarvolt ['rafeindavolt'] (8, 0, 8) (8, 7, 1)
+  competitor in Fable emission → útgeislun ['ljómun', 'útblástur'] (63, 4, 27) (63, 56, 1)
+  competitor in Fable node → nóða ['hnútur', 'núllpunktur'] (25, 18, 3) (26, 17, 1)
+  competitor in Fable suspension → sviflausn ['lausn'] (10, 1, 6) (10, 9, 1)
+  competitor in Fable vapor pressure → gufunarþrýstingur ['eimþrýstingur', 'gufuþrýstingur'] (76, 60, 16) (78, 77, 1)

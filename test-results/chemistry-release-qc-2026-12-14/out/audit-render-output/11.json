@@ -1,0 +1,402 @@
+[
+  {
+    "moduleId": "m68776",
+    "htmlFile": "11-0-introduction.html",
+    "issues": [
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "1 ID(s) missing from output",
+        "details": [
+          "fs-idm147856368"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 5,
+        "outputIds": 6,
+        "missingCount": 1
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68778",
+    "htmlFile": "11-1-upplausnarferlid.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/8 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/4 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "21 ID(s) missing from output",
+        "details": [
+          "fs-idm31373696",
+          "fs-idm50751088",
+          "fs-idm145554960",
+          "CNX_Chem_11_00_coralreef",
+          "fs-idm26849248",
+          "fs-idm54101280",
+          "fs-idm30909248",
+          "fs-idm53013312",
+          "fs-idm55862704",
+          "fs-idm55414080"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 4,
+          "tables": 1,
+          "equations": 2,
+          "examples": 0,
+          "exercises": 8,
+          "notes": 2,
+          "sections": 3,
+          "glossaryTerms": 4
+        },
+        "output": {
+          "figures": 4,
+          "tables": 1,
+          "equations": 2,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 2,
+          "sections": 4,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 100,
+        "outputIds": 113,
+        "missingCount": 21
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68781",
+    "htmlFile": "11-2-rafkleyfar.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/7 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/6 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "58 ID(s) missing from output",
+        "details": [
+          "fs-idm7287312",
+          "fs-idm117781392",
+          "fs-idm11909136",
+          "fs-idp18654544",
+          "fs-idm559200",
+          "fs-idp1366224",
+          "fs-idp15031216",
+          "fs-idm27333072",
+          "fs-idp22937920",
+          "fs-idp840624"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 2,
+          "tables": 0,
+          "equations": 1,
+          "examples": 0,
+          "exercises": 7,
+          "notes": 0,
+          "sections": 4,
+          "glossaryTerms": 6
+        },
+        "output": {
+          "figures": 2,
+          "tables": 0,
+          "equations": 1,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 2,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 81,
+        "outputIds": 36,
+        "missingCount": 58
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68782",
+    "htmlFile": "11-3-leysni.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 tables missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/10 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/8 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "77 ID(s) missing from output",
+        "details": [
+          "CNX_Chem_11_01_solusolv",
+          "fs-idp17757392",
+          "fs-idp18668432",
+          "fs-idp66125536",
+          "fs-idm21151808",
+          "fs-idp108534848",
+          "fs-idp105848592",
+          "fs-idp48883952",
+          "fs-idp40449744",
+          "fs-idp19558160"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 10,
+          "tables": 1,
+          "equations": 6,
+          "examples": 2,
+          "exercises": 10,
+          "notes": 6,
+          "sections": 6,
+          "glossaryTerms": 8
+        },
+        "output": {
+          "figures": 10,
+          "tables": 0,
+          "equations": 6,
+          "examples": 2,
+          "exercises": 0,
+          "notes": 6,
+          "sections": 3,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 153,
+        "outputIds": 194,
+        "missingCount": 77
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68783",
+    "htmlFile": "11-4-samthynningareiginleikar.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/45 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/17 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "270 ID(s) missing from output",
+        "details": [
+          "fs-idp97024192",
+          "fs-idp129114224",
+          "fs-idm45846832",
+          "fs-idm2229600",
+          "fs-idp133082032",
+          "fs-idp105222176",
+          "fs-idm58360672",
+          "fs-idm34643696",
+          "fs-idp117713424",
+          "fs-idp138335360"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 11,
+          "tables": 3,
+          "equations": 41,
+          "examples": 11,
+          "exercises": 45,
+          "notes": 13,
+          "sections": 12,
+          "glossaryTerms": 17
+        },
+        "output": {
+          "figures": 11,
+          "tables": 2,
+          "equations": 41,
+          "examples": 11,
+          "exercises": 0,
+          "notes": 13,
+          "sections": 9,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 491,
+        "outputIds": 976,
+        "missingCount": 270
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68784",
+    "htmlFile": "11-5-svif.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/9 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "51 ID(s) missing from output",
+        "details": [
+          "fs-idm111369104",
+          "fs-idp37353296",
+          "fs-idm247178464",
+          "fs-idp40635280",
+          "fs-idm119986752",
+          "fs-idm61187488",
+          "fs-idm149015440",
+          "fs-idm32480224",
+          "fs-idm200257152",
+          "fs-idm184888480"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 9,
+          "tables": 2,
+          "equations": 2,
+          "examples": 0,
+          "exercises": 5,
+          "notes": 2,
+          "sections": 6,
+          "glossaryTerms": 9
+        },
+        "output": {
+          "figures": 9,
+          "tables": 1,
+          "equations": 2,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 2,
+          "sections": 4,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 103,
+        "outputIds": 94,
+        "missingCount": 51
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  }
+]

@@ -1,0 +1,535 @@
+[
+  {
+    "moduleId": "m68684",
+    "htmlFile": "2-0-introduction.html",
+    "issues": [
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "1 ID(s) missing from output",
+        "details": [
+          "fs-idm221482352"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 5,
+        "outputIds": 6,
+        "missingCount": 1
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68685",
+    "htmlFile": "2-1-fyrstu-hugmyndir-i-atomkenningunni.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/4 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/4 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "34 ID(s) missing from output",
+        "details": [
+          "fs-idm67856816",
+          "fs-idp25149184",
+          "fs-idm75378992",
+          "fs-idp111881472",
+          "fs-idp7570768",
+          "fs-idm8092064",
+          "fs-idm51563888",
+          "fs-idp69222896",
+          "fs-idm56556832",
+          "fs-idm80213408"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 4,
+          "tables": 2,
+          "equations": 4,
+          "examples": 2,
+          "exercises": 4,
+          "notes": 2,
+          "sections": 2,
+          "glossaryTerms": 4
+        },
+        "output": {
+          "figures": 4,
+          "tables": 1,
+          "equations": 4,
+          "examples": 2,
+          "exercises": 0,
+          "notes": 2,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 77,
+        "outputIds": 189,
+        "missingCount": 34
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68687",
+    "htmlFile": "2-2-throun-atomkenningarinnar.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/6 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "48 ID(s) missing from output",
+        "details": [
+          "fs-idp56809232",
+          "fs-idp154705664",
+          "fs-idp145032336",
+          "fs-idp57121104",
+          "fs-idp49461728",
+          "fs-idp11422832",
+          "fs-idp1682080",
+          "fs-idm75605440",
+          "fs-idp107697296",
+          "fs-idm85367136"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 5,
+          "tables": 0,
+          "equations": 1,
+          "examples": 0,
+          "exercises": 5,
+          "notes": 3,
+          "sections": 2,
+          "glossaryTerms": 6
+        },
+        "output": {
+          "figures": 5,
+          "tables": 0,
+          "equations": 1,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 3,
+          "sections": 1,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 90,
+        "outputIds": 74,
+        "missingCount": 48
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68692",
+    "htmlFile": "2-3-atombygging-og-taknmal.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/17 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/11 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "142 ID(s) missing from output",
+        "details": [
+          "fs-idm200317952",
+          "fs-idp203630528",
+          "fs-idm53222912",
+          "CNX_Chem_02_05_PerTable1",
+          "fs-idm379479808",
+          "fs-idm140695888",
+          "fs-idm194071296",
+          "fs-idp221044352",
+          "fs-idm131201632",
+          "fs-idm148166800"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 5,
+          "tables": 4,
+          "equations": 6,
+          "examples": 3,
+          "exercises": 17,
+          "notes": 7,
+          "sections": 6,
+          "glossaryTerms": 11
+        },
+        "output": {
+          "figures": 5,
+          "tables": 3,
+          "equations": 6,
+          "examples": 3,
+          "exercises": 0,
+          "notes": 7,
+          "sections": 3,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 222,
+        "outputIds": 310,
+        "missingCount": 142
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68693",
+    "htmlFile": "2-4-efnaformulur.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/10 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/6 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "99 ID(s) missing from output",
+        "details": [
+          "fs-idp49546352",
+          "fs-idm70420016",
+          "fs-idm66435152",
+          "fs-idp59733696",
+          "fs-idp26487712",
+          "fs-idm44626048",
+          "fs-idm119525728",
+          "fs-idm44447680",
+          "fs-idp204316880",
+          "fs-idm97603328"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 9,
+          "tables": 0,
+          "equations": 0,
+          "examples": 1,
+          "exercises": 10,
+          "notes": 4,
+          "sections": 2,
+          "glossaryTerms": 6
+        },
+        "output": {
+          "figures": 9,
+          "tables": 0,
+          "equations": 0,
+          "examples": 1,
+          "exercises": 0,
+          "notes": 4,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 142,
+        "outputIds": 44,
+        "missingCount": 99
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68695",
+    "htmlFile": "2-5-lotukerfid.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/8 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/22 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "125 ID(s) missing from output",
+        "details": [
+          "fs-idm340660384",
+          "fs-idm413728400",
+          "fs-idm201007936",
+          "fs-idm7568752",
+          "fs-idm431899680",
+          "fs-idm260226672",
+          "fs-idm319896576",
+          "fs-idm396566560",
+          "fs-idm358722608",
+          "fs-idm497533216"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 3,
+          "tables": 0,
+          "equations": 0,
+          "examples": 1,
+          "exercises": 8,
+          "notes": 2,
+          "sections": 2,
+          "glossaryTerms": 22
+        },
+        "output": {
+          "figures": 3,
+          "tables": 0,
+          "equations": 0,
+          "examples": 1,
+          "exercises": 0,
+          "notes": 2,
+          "sections": 1,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 182,
+        "outputIds": 59,
+        "missingCount": 125
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68696",
+    "htmlFile": "2-6-jonaefni-og-sameindaefni.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/6 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/8 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "70 ID(s) missing from output",
+        "details": [
+          "fs-idp93507216",
+          "fs-idp341206448",
+          "fs-idp140154533591136",
+          "fs-idp108680656",
+          "fs-idp184156752",
+          "fs-idp122679888",
+          "fs-idp57422256",
+          "fs-idp22868752",
+          "fs-idp298677568",
+          "fs-idp16592128"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 4,
+          "tables": 1,
+          "equations": 0,
+          "examples": 5,
+          "exercises": 6,
+          "notes": 6,
+          "sections": 4,
+          "glossaryTerms": 8
+        },
+        "output": {
+          "figures": 4,
+          "tables": 1,
+          "equations": 0,
+          "examples": 5,
+          "exercises": 0,
+          "notes": 6,
+          "sections": 2,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 145,
+        "outputIds": 251,
+        "missingCount": 70
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68698",
+    "htmlFile": "2-7-nafnakerfi-efnafraedinnar.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/11 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/4 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "128 ID(s) missing from output",
+        "details": [
+          "CNX_Chem_02_06_IonCharges",
+          "fs-idp282351072",
+          "fs-idp282340144",
+          "fs-idp282340912",
+          "fs-idm121332480",
+          "fs-idp282297472",
+          "fs-idp282297728",
+          "fs-idp282297984",
+          "fs-idp282298368",
+          "fs-idp282298752"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 8,
+          "equations": 2,
+          "examples": 2,
+          "exercises": 11,
+          "notes": 5,
+          "sections": 11,
+          "glossaryTerms": 4
+        },
+        "output": {
+          "figures": 1,
+          "tables": 8,
+          "equations": 2,
+          "examples": 2,
+          "exercises": 0,
+          "notes": 5,
+          "sections": 9,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 221,
+        "outputIds": 165,
+        "missingCount": 128
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  }
+]

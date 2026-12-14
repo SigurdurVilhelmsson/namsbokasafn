@@ -1,0 +1,259 @@
+[
+  {
+    "moduleId": "m68810",
+    "htmlFile": "15-0-introduction.html",
+    "issues": [
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "1 ID(s) missing from output",
+        "details": [
+          "fs-idm215823840"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 4,
+        "outputIds": 5,
+        "missingCount": 1
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68811",
+    "htmlFile": "15-1-utfelling-og-upplausn.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 tables missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/60 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/4 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "361 ID(s) missing from output",
+        "details": [
+          "fs-idp15452416",
+          "fs-idp840928",
+          "fs-idp612896",
+          "fs-idp770240",
+          "fs-idp15174912",
+          "fs-idp500240",
+          "fs-idp1220944",
+          "fs-idp13497520",
+          "fs-idp13498448",
+          "fs-idp13501568"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 5,
+          "tables": 1,
+          "equations": 61,
+          "examples": 13,
+          "exercises": 60,
+          "notes": 16,
+          "sections": 7,
+          "glossaryTerms": 4
+        },
+        "output": {
+          "figures": 5,
+          "tables": 0,
+          "equations": 58,
+          "examples": 13,
+          "exercises": 0,
+          "notes": 16,
+          "sections": 4,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 602,
+        "outputIds": 1371,
+        "missingCount": 361
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68813",
+    "htmlFile": "15-2-lewis-syrur-og-basar.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/24 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/9 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "148 ID(s) missing from output",
+        "details": [
+          "fs-idp45945376",
+          "fs-idm14023472",
+          "fs-idp110000448",
+          "fs-idm212489824",
+          "fs-idm220716944",
+          "fs-idm188551216",
+          "fs-idp46388832",
+          "fs-idm72588944",
+          "fs-idm2808944",
+          "fs-idm49259568"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 0,
+          "tables": 0,
+          "equations": 14,
+          "examples": 1,
+          "exercises": 24,
+          "notes": 1,
+          "sections": 2,
+          "glossaryTerms": 9
+        },
+        "output": {
+          "figures": 0,
+          "tables": 0,
+          "equations": 14,
+          "examples": 1,
+          "exercises": 0,
+          "notes": 1,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 208,
+        "outputIds": 299,
+        "missingCount": 148
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68814",
+    "htmlFile": "15-3-tengd-jafnvaegi.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/22 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "117 ID(s) missing from output",
+        "details": [
+          "fs-idp11078816",
+          "fs-idp482016",
+          "fs-idm726352",
+          "fs-idm305648",
+          "fs-idm304720",
+          "fs-idm302736",
+          "fs-idm301808",
+          "fs-idm301552",
+          "fs-idm301296",
+          "fs-idm299312"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 3,
+          "tables": 0,
+          "equations": 22,
+          "examples": 2,
+          "exercises": 22,
+          "notes": 4,
+          "sections": 2,
+          "glossaryTerms": 1
+        },
+        "output": {
+          "figures": 3,
+          "tables": 0,
+          "equations": 22,
+          "examples": 2,
+          "exercises": 0,
+          "notes": 4,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 191,
+        "outputIds": 711,
+        "missingCount": 117
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  }
+]

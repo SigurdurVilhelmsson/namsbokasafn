@@ -1,0 +1,476 @@
+[
+  {
+    "moduleId": "m68663",
+    "htmlFile": "1-0-introduction.html",
+    "issues": [
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "1 ID(s) missing from output",
+        "details": [
+          "fs-idm52126432"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 5,
+        "outputIds": 6,
+        "missingCount": 1
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68664",
+    "htmlFile": "1-1-efnafraedi-i-samhengi.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/7 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/8 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "66 ID(s) missing from output",
+        "details": [
+          "fs-idp165285520",
+          "fs-idm72326528",
+          "fs-idp22634576",
+          "fs-idp68828304",
+          "fs-idm40478192",
+          "fs-idm14698032",
+          "fs-idp75215696",
+          "fs-idm34987968",
+          "fs-idm4947040",
+          "fs-idm59206592"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 4,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 7,
+          "notes": 0,
+          "sections": 5,
+          "glossaryTerms": 8
+        },
+        "output": {
+          "figures": 4,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 3,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 97,
+        "outputIds": 32,
+        "missingCount": 66
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68667",
+    "htmlFile": "1-2-efnishamir-og-flokkun-efnis.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 equations missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/18 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/16 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "142 ID(s) missing from output",
+        "details": [
+          "fs-idm894896",
+          "fs-idm25079184",
+          "fs-idp18802448",
+          "fs-idm1678528",
+          "fs-idm84857312",
+          "fs-idm6448800",
+          "fs-idp99062768",
+          "fs-idm10849248",
+          "fs-idp95667712",
+          "fs-idm22586448"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 12,
+          "tables": 1,
+          "equations": 1,
+          "examples": 0,
+          "exercises": 18,
+          "notes": 4,
+          "sections": 4,
+          "glossaryTerms": 16
+        },
+        "output": {
+          "figures": 12,
+          "tables": 1,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 4,
+          "sections": 2,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 208,
+        "outputIds": 79,
+        "missingCount": 142
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68670",
+    "htmlFile": "1-3-edlis-og-efnaeiginleikar.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 equations missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/8 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/6 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "70 ID(s) missing from output",
+        "details": [
+          "fs-idp82580544",
+          "fs-idp91834496",
+          "fs-idp96887536",
+          "fs-idp131195760",
+          "fs-idm104246448",
+          "fs-idp74996960",
+          "fs-idp236281408",
+          "fs-idp132347232",
+          "fs-idp111561136",
+          "fs-idp14236032"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 5,
+          "tables": 0,
+          "equations": 1,
+          "examples": 0,
+          "exercises": 8,
+          "notes": 1,
+          "sections": 2,
+          "glossaryTerms": 6
+        },
+        "output": {
+          "figures": 5,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 1,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 93,
+        "outputIds": 23,
+        "missingCount": 70
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68674",
+    "htmlFile": "1-4-maelingar.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/10 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/14 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "113 ID(s) missing from output",
+        "details": [
+          "fs-idm2958720",
+          "fs-idm80189648",
+          "fs-idm75233216",
+          "fs-idm307823136",
+          "fs-idm160286704",
+          "fs-idm333536464",
+          "fs-idm330017088",
+          "fs-idm313032912",
+          "fs-idm357067232",
+          "fs-idm230641408"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 3,
+          "tables": 4,
+          "equations": 6,
+          "examples": 2,
+          "exercises": 10,
+          "notes": 4,
+          "sections": 11,
+          "glossaryTerms": 14
+        },
+        "output": {
+          "figures": 3,
+          "tables": 3,
+          "equations": 6,
+          "examples": 2,
+          "exercises": 0,
+          "notes": 4,
+          "sections": 9,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 191,
+        "outputIds": 210,
+        "missingCount": 113
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68683",
+    "htmlFile": "1-6-staerdfraedileg-medferd-a-nidurstodum-maelinga.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/43 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/4 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "237 ID(s) missing from output",
+        "details": [
+          "fs-idm249665120",
+          "fs-idm288550064",
+          "fs-idm36231872",
+          "fs-idm292051392",
+          "fs-idm126307616",
+          "fs-idm299998176",
+          "fs-idm321708320",
+          "fs-idm287695728",
+          "fs-idm321420560",
+          "fs-idm205828912"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 2,
+          "equations": 31,
+          "examples": 5,
+          "exercises": 43,
+          "notes": 5,
+          "sections": 5,
+          "glossaryTerms": 4
+        },
+        "output": {
+          "figures": 1,
+          "tables": 1,
+          "equations": 31,
+          "examples": 5,
+          "exercises": 0,
+          "notes": 5,
+          "sections": 3,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 347,
+        "outputIds": 668,
+        "missingCount": 237
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68690",
+    "htmlFile": "1-5-ovissa-i-maelingum-hittni-og-nakvaemni.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/13 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/6 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "153 ID(s) missing from output",
+        "details": [
+          "fs-idm262770592",
+          "fs-idm277651872",
+          "fs-idm318303792",
+          "fs-idm209075984",
+          "fs-idm45639696",
+          "fs-idp4898080",
+          "fs-idp223627024",
+          "fs-idp108718096",
+          "fs-idp243777760",
+          "fs-idm29064528"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 2,
+          "tables": 1,
+          "equations": 3,
+          "examples": 5,
+          "exercises": 13,
+          "notes": 5,
+          "sections": 5,
+          "glossaryTerms": 6
+        },
+        "output": {
+          "figures": 2,
+          "tables": 1,
+          "equations": 3,
+          "examples": 5,
+          "exercises": 0,
+          "notes": 5,
+          "sections": 3,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 255,
+        "outputIds": 280,
+        "missingCount": 153
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  }
+]

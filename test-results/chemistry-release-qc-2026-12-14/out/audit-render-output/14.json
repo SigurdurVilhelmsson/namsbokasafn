@@ -1,0 +1,545 @@
+[
+  {
+    "moduleId": "m68802",
+    "htmlFile": "14-0-introduction.html",
+    "issues": [
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "1 ID(s) missing from output",
+        "details": [
+          "fs-idp47373024"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 4,
+        "outputIds": 5,
+        "missingCount": 1
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68803",
+    "htmlFile": "14-1-brnsted-lowry-syrur-og-basar.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 tables missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/14 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/10 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "147 ID(s) missing from output",
+        "details": [
+          "fs-idp108739760",
+          "fs-idm102966944",
+          "fs-idp99871024",
+          "fs-idm41496496",
+          "fs-idp99842048",
+          "fs-idp36036608",
+          "fs-idp54308864",
+          "fs-idm60626080",
+          "fs-idp162036144",
+          "fs-idp39429472"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 0,
+          "tables": 1,
+          "equations": 10,
+          "examples": 3,
+          "exercises": 14,
+          "notes": 3,
+          "sections": 3,
+          "glossaryTerms": 10
+        },
+        "output": {
+          "figures": 0,
+          "tables": 0,
+          "equations": 8,
+          "examples": 3,
+          "exercises": 0,
+          "notes": 3,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 212,
+        "outputIds": 284,
+        "missingCount": 147
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68804",
+    "htmlFile": "14-2-ph-og-poh.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/11 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "72 ID(s) missing from output",
+        "details": [
+          "fs-idm123712192",
+          "fs-idm15160336",
+          "fs-idp11790976",
+          "fs-idp134372032",
+          "fs-idp11928656",
+          "fs-idm51820592",
+          "fs-idp58752272",
+          "fs-idp66998992",
+          "fs-idm61137872",
+          "fs-idp63054032"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 4,
+          "tables": 2,
+          "equations": 29,
+          "examples": 3,
+          "exercises": 11,
+          "notes": 4,
+          "sections": 3,
+          "glossaryTerms": 5
+        },
+        "output": {
+          "figures": 4,
+          "tables": 1,
+          "equations": 29,
+          "examples": 3,
+          "exercises": 0,
+          "notes": 4,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 155,
+        "outputIds": 472,
+        "missingCount": 72
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68805",
+    "htmlFile": "14-3-hlutfallslegur-styrkur-syra-og-basa.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 tables missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/43 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "269 ID(s) missing from output",
+        "details": [
+          "fs-idp3283088",
+          "fs-idm162584688",
+          "fs-idm44354768",
+          "fs-idm137777920",
+          "fs-idm94059808",
+          "fs-idm42704112",
+          "fs-idm115891984",
+          "fs-idm4774976",
+          "fs-idp81301760",
+          "fs-idm10517728"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 7,
+          "tables": 1,
+          "equations": 61,
+          "examples": 8,
+          "exercises": 43,
+          "notes": 9,
+          "sections": 9,
+          "glossaryTerms": 5
+        },
+        "output": {
+          "figures": 7,
+          "tables": 0,
+          "equations": 61,
+          "examples": 8,
+          "exercises": 0,
+          "notes": 9,
+          "sections": 6,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 454,
+        "outputIds": 1377,
+        "missingCount": 269
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68806",
+    "htmlFile": "14-4-vatnsrof-salta.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/3 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "24 ID(s) missing from output",
+        "details": [
+          "fs-idp82299440",
+          "fs-idm136267808",
+          "fs-idm180137840",
+          "fs-idp3314288",
+          "fs-idm46050816",
+          "fs-idm95651552",
+          "fs-idm116458960",
+          "fs-idm280233072",
+          "fs-idm142584336",
+          "fs-idm136682096"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 29,
+          "examples": 4,
+          "exercises": 3,
+          "notes": 4,
+          "sections": 6,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 29,
+          "examples": 4,
+          "exercises": 0,
+          "notes": 4,
+          "sections": 4,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 123,
+        "outputIds": 768,
+        "missingCount": 24
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68807",
+    "htmlFile": "14-5-fjolvirkar-syrur.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "40 ID(s) missing from output",
+        "details": [
+          "fs-idm37059488",
+          "fs-idm40783936",
+          "fs-idm21286928",
+          "fs-idm45487824",
+          "fs-idp94973072",
+          "fs-idp149185520",
+          "fs-idm49321712",
+          "fs-idm55234272",
+          "fs-idm77925872",
+          "fs-idp108710816"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 0,
+          "tables": 0,
+          "equations": 18,
+          "examples": 1,
+          "exercises": 5,
+          "notes": 1,
+          "sections": 2,
+          "glossaryTerms": 5
+        },
+        "output": {
+          "figures": 0,
+          "tables": 0,
+          "equations": 18,
+          "examples": 1,
+          "exercises": 0,
+          "notes": 1,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 87,
+        "outputIds": 550,
+        "missingCount": 40
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68808",
+    "htmlFile": "14-6-studpudar.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 tables missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/15 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/3 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "91 ID(s) missing from output",
+        "details": [
+          "fs-idm104574592",
+          "fs-idp38705984",
+          "fs-idm105719280",
+          "fs-idm195031712",
+          "fs-idm112112448",
+          "fs-idm104045184",
+          "fs-idm115041904",
+          "fs-idm101899904",
+          "fs-idp119412416",
+          "fs-idm2126064"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 4,
+          "tables": 1,
+          "equations": 27,
+          "examples": 1,
+          "exercises": 15,
+          "notes": 4,
+          "sections": 7,
+          "glossaryTerms": 3
+        },
+        "output": {
+          "figures": 4,
+          "tables": 0,
+          "equations": 27,
+          "examples": 1,
+          "exercises": 0,
+          "notes": 4,
+          "sections": 4,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 186,
+        "outputIds": 589,
+        "missingCount": 91
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68809",
+    "htmlFile": "14-7-syru-basa-titranir.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/4 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/3 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "33 ID(s) missing from output",
+        "details": [
+          "fs-idp134166880",
+          "fs-idp112102048",
+          "fs-idm5594336",
+          "fs-idp81138704",
+          "fs-idp77329840",
+          "fs-idp63641264",
+          "fs-idm5595328",
+          "fs-idp5936080",
+          "fs-idp67232528",
+          "fs-idp131233712"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 3,
+          "tables": 1,
+          "equations": 19,
+          "examples": 2,
+          "exercises": 4,
+          "notes": 2,
+          "sections": 4,
+          "glossaryTerms": 3
+        },
+        "output": {
+          "figures": 3,
+          "tables": 1,
+          "equations": 19,
+          "examples": 2,
+          "exercises": 0,
+          "notes": 2,
+          "sections": 3,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 113,
+        "outputIds": 462,
+        "missingCount": 33
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  }
+]

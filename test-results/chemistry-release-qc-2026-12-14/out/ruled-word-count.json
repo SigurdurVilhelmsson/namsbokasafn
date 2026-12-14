@@ -1,0 +1,5906 @@
+[
+{
+"en": "absorption",
+"is": "gleypni",
+"comp": [],
+"old": [
+10,
+6,
+0
+],
+"new": [
+10,
+10,
+0
+]
+},
+{
+"en": "abundance",
+"is": "fjöldahlutfall",
+"comp": [],
+"old": [
+18,
+0,
+0
+],
+"new": [
+18,
+13,
+0
+]
+},
+{
+"en": "accuracy",
+"is": "hittni",
+"comp": [
+"nákvæmni"
+],
+"old": [
+19,
+16,
+3
+],
+"new": [
+19,
+17,
+0
+]
+},
+{
+"en": "acid-base indicator",
+"is": "sýru-basa litvísir",
+"comp": [],
+"old": [
+12,
+11,
+0
+],
+"new": [
+12,
+12,
+0
+]
+},
+{
+"en": "acid-base reaction",
+"is": "sýru-basa efnahvarf",
+"comp": [],
+"old": [
+28,
+27,
+0
+],
+"new": [
+28,
+28,
+0
+]
+},
+{
+"en": "actinide series",
+"is": "aktiníðaröð",
+"comp": [],
+"old": [
+4,
+2,
+0
+],
+"new": [
+4,
+4,
+0
+]
+},
+{
+"en": "active electrode",
+"is": "virkt raftroð",
+"comp": [],
+"old": [
+4,
+4,
+0
+],
+"new": [
+4,
+4,
+0
+]
+},
+{
+"en": "actual yield",
+"is": "raunheimtur",
+"comp": [],
+"old": [
+4,
+4,
+0
+],
+"new": [
+4,
+4,
+0
+]
+},
+{
+"en": "addition reaction",
+"is": "álagningarhvarf",
+"comp": [],
+"old": [
+5,
+4,
+0
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "adhesive force",
+"is": "viðloðunarkraftur",
+"comp": [
+"aðloðunarkraftur"
+],
+"old": [
+8,
+7,
+1
+],
+"new": [
+8,
+8,
+0
+]
+},
+{
+"en": "alcohol",
+"is": "alkóhól",
+"comp": [],
+"old": [
+56,
+52,
+0
+],
+"new": [
+56,
+55,
+0
+]
+},
+{
+"en": "alkaline battery",
+"is": "Alkalínrafhlaða",
+"comp": [],
+"old": [
+4,
+3,
+0
+],
+"new": [
+4,
+4,
+0
+]
+},
+{
+"en": "alloy",
+"is": "melmi",
+"comp": [
+"málmblanda",
+"málmblendi"
+],
+"old": [
+23,
+12,
+8
+],
+"new": [
+23,
+23,
+0
+]
+},
+{
+"en": "alpha (α) decay",
+"is": "alfasundrun",
+"comp": [
+"alfa (α) hrörnun",
+"alfa (α) sundrun",
+"alfahrörnun"
+],
+"old": [
+1,
+0,
+1
+],
+"new": [
+1,
+1,
+0
+]
+},
+{
+"en": "alpha particle",
+"is": "alfaeind",
+"comp": [
+"alfaögn"
+],
+"old": [
+15,
+12,
+2
+],
+"new": [
+15,
+14,
+0
+]
+},
+{
+"en": "amorphous",
+"is": "myndlaus",
+"comp": [],
+"old": [
+18,
+11,
+0
+],
+"new": [
+18,
+18,
+0
+]
+},
+{
+"en": "amorphous solid",
+"is": "myndlaust fastefni",
+"comp": [
+"myndlaust fast efni"
+],
+"old": [
+8,
+7,
+1
+],
+"new": [
+8,
+8,
+0
+]
+},
+{
+"en": "amphiprotic",
+"is": "tvíhegða",
+"comp": [],
+"old": [
+14,
+0,
+0
+],
+"new": [
+14,
+14,
+0
+]
+},
+{
+"en": "amphoteric",
+"is": "tvíhegða",
+"comp": [
+"amfóterísk"
+],
+"old": [
+12,
+0,
+9
+],
+"new": [
+12,
+12,
+0
+]
+},
+{
+"en": "amplitude",
+"is": "útslag",
+"comp": [
+"sveifluvídd"
+],
+"old": [
+15,
+14,
+0
+],
+"new": [
+15,
+15,
+0
+]
+},
+{
+"en": "analyte",
+"is": "greiniefni",
+"comp": [],
+"old": [
+9,
+4,
+0
+],
+"new": [
+9,
+9,
+0
+]
+},
+{
+"en": "anode",
+"is": "anóða",
+"comp": [
+"forskaut"
+],
+"old": [
+60,
+56,
+0
+],
+"new": [
+60,
+53,
+1
+]
+},
+{
+"en": "antibonding orbital",
+"is": "andtengisvigrúm",
+"comp": [],
+"old": [
+13,
+0,
+0
+],
+"new": [
+13,
+12,
+0
+]
+},
+{
+"en": "aromatic hydrocarbon",
+"is": "arómatískt vetniskolefni",
+"comp": [],
+"old": [
+8,
+1,
+0
+],
+"new": [
+8,
+8,
+0
+]
+},
+{
+"en": "Arrhenius equation",
+"is": "Arrheniusar-jafna",
+"comp": [
+"Arrheniusarjöfnun"
+],
+"old": [
+14,
+13,
+0
+],
+"new": [
+14,
+14,
+0
+]
+},
+{
+"en": "atom",
+"is": "atóm",
+"comp": [
+"frumeind"
+],
+"old": [
+1266,
+165,
+943
+],
+"new": [
+1267,
+845,
+1
+]
+},
+{
+"en": "atomic mass",
+"is": "atómmassi",
+"comp": [],
+"old": [
+54,
+45,
+0
+],
+"new": [
+55,
+53,
+0
+]
+},
+{
+"en": "atomic orbital",
+"is": "atómsvigrúm",
+"comp": [
+"frumeindasvigrúm"
+],
+"old": [
+78,
+17,
+60
+],
+"new": [
+78,
+76,
+0
+]
+},
+{
+"en": "beta (β) decay",
+"is": "betasundrun",
+"comp": [
+"beta (β) hrörnun",
+"beta (β) sundrun",
+"betahrörnun"
+],
+"old": [
+2,
+0,
+1
+],
+"new": [
+2,
+2,
+0
+]
+},
+{
+"en": "bidentate ligand",
+"is": "tvítenntur tengill",
+"comp": [],
+"old": [
+4,
+2,
+0
+],
+"new": [
+4,
+4,
+0
+]
+},
+{
+"en": "bimolecular reaction",
+"is": "tvísameinda efnahvarf",
+"comp": [
+"tvísameindahvarf"
+],
+"old": [
+3,
+2,
+1
+],
+"new": [
+3,
+3,
+0
+]
+},
+{
+"en": "binary acid",
+"is": "tvígild sýra",
+"comp": [],
+"old": [
+7,
+0,
+0
+],
+"new": [
+7,
+7,
+0
+]
+},
+{
+"en": "binary compound",
+"is": "tvíefni",
+"comp": [],
+"old": [
+12,
+0,
+0
+],
+"new": [
+12,
+12,
+0
+]
+},
+{
+"en": "binding energy per nucleon",
+"is": "bindiorka á hverja kjarneind",
+"comp": [],
+"old": [
+12,
+1,
+0
+],
+"new": [
+12,
+11,
+0
+]
+},
+{
+"en": "body-centered cubic (BCC) solid",
+"is": "miðlægt teningslaga fast efni",
+"comp": [],
+"old": [
+0,
+0,
+0
+],
+"new": [
+0,
+0,
+0
+]
+},
+{
+"en": "body-centered cubic unit cell",
+"is": "miðlæg teningslaga grindareining",
+"comp": [
+"miðjufyllt rúmfrumugrindareining"
+],
+"old": [
+4,
+4,
+0
+],
+"new": [
+4,
+4,
+0
+]
+},
+{
+"en": "Bohr’s model of the hydrogen atom",
+"is": "Líkan Bohrs af vetnisatóminu",
+"comp": [],
+"old": [
+2,
+0,
+0
+],
+"new": [
+2,
+2,
+0
+]
+},
+{
+"en": "bomb calorimeter",
+"is": "sprengivarmamælir",
+"comp": [
+"brennsluvarmamælir"
+],
+"old": [
+13,
+5,
+0
+],
+"new": [
+13,
+13,
+0
+]
+},
+{
+"en": "bond angle",
+"is": "tengihorn",
+"comp": [],
+"old": [
+31,
+19,
+0
+],
+"new": [
+31,
+31,
+0
+]
+},
+{
+"en": "bond dipole moment",
+"is": "tvískautsvægi efnatengis",
+"comp": [
+"tvískautsvægi tengis"
+],
+"old": [
+6,
+5,
+1
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "bond energy",
+"is": "tengjaorka",
+"comp": [
+"tengiorka"
+],
+"old": [
+20,
+19,
+0
+],
+"new": [
+21,
+21,
+0
+]
+},
+{
+"en": "bond length",
+"is": "tengilengd",
+"comp": [],
+"old": [
+13,
+10,
+0
+],
+"new": [
+13,
+13,
+0
+]
+},
+{
+"en": "bond order",
+"is": "tengigráða",
+"comp": [
+"tengitala"
+],
+"old": [
+24,
+23,
+0
+],
+"new": [
+26,
+25,
+0
+]
+},
+{
+"en": "bonding orbital",
+"is": "tengisvigrúm",
+"comp": [
+"bindandi svigrúm"
+],
+"old": [
+24,
+5,
+18
+],
+"new": [
+24,
+23,
+1
+]
+},
+{
+"en": "Born-Haber cycle",
+"is": "Born-Haber-hringur",
+"comp": [
+"Born-Haber-hringferli"
+],
+"old": [
+8,
+8,
+0
+],
+"new": [
+8,
+8,
+0
+]
+},
+{
+"en": "Bragg equation",
+"is": "Bragg-jafna",
+"comp": [],
+"old": [
+6,
+6,
+0
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "Brønsted-Lowry acid",
+"is": "Brønsted-Lowry sýra",
+"comp": [],
+"old": [
+16,
+16,
+0
+],
+"new": [
+16,
+16,
+0
+]
+},
+{
+"en": "Brønsted-Lowry base",
+"is": "Brønsted-Lowry basi",
+"comp": [],
+"old": [
+10,
+10,
+0
+],
+"new": [
+10,
+10,
+0
+]
+},
+{
+"en": "buffer capacity",
+"is": "stuðpúðageta",
+"comp": [],
+"old": [
+5,
+5,
+0
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "calorie",
+"is": "kaloría",
+"comp": [],
+"old": [
+25,
+21,
+0
+],
+"new": [
+25,
+25,
+0
+]
+},
+{
+"en": "calorimeter",
+"is": "varmamælir",
+"comp": [
+"hitamælir"
+],
+"old": [
+43,
+35,
+2
+],
+"new": [
+43,
+40,
+0
+]
+},
+{
+"en": "calorimetry",
+"is": "varmamæling",
+"comp": [
+"hitamæling"
+],
+"old": [
+16,
+16,
+0
+],
+"new": [
+16,
+16,
+0
+]
+},
+{
+"en": "carbon monoxide",
+"is": "kolmónoxíð",
+"comp": [],
+"old": [
+35,
+32,
+0
+],
+"new": [
+35,
+35,
+0
+]
+},
+{
+"en": "carbonate",
+"is": "karbónat",
+"comp": [],
+"old": [
+116,
+110,
+0
+],
+"new": [
+116,
+111,
+0
+]
+},
+{
+"en": "carbonyl group",
+"is": "karbónýlhópur",
+"comp": [],
+"old": [
+20,
+20,
+0
+],
+"new": [
+20,
+20,
+0
+]
+},
+{
+"en": "carboxylic acid",
+"is": "karboxýlsýra",
+"comp": [],
+"old": [
+25,
+18,
+0
+],
+"new": [
+25,
+25,
+0
+]
+},
+{
+"en": "cathode",
+"is": "katóða",
+"comp": [
+"bakskaut"
+],
+"old": [
+63,
+61,
+1
+],
+"new": [
+63,
+62,
+1
+]
+},
+{
+"en": "cathodic protection",
+"is": "katóðuvörn",
+"comp": [],
+"old": [
+10,
+10,
+0
+],
+"new": [
+10,
+10,
+0
+]
+},
+{
+"en": "cell notation",
+"is": "kerritun",
+"comp": [],
+"old": [
+6,
+0,
+0
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "cell potential",
+"is": "kerspenna",
+"comp": [],
+"old": [
+57,
+46,
+0
+],
+"new": [
+57,
+57,
+0
+]
+},
+{
+"en": "Celsius",
+"is": "Celsíus",
+"comp": [],
+"old": [
+23,
+19,
+0
+],
+"new": [
+23,
+23,
+0
+]
+},
+{
+"en": "central metal",
+"is": "miðjumálmur",
+"comp": [],
+"old": [
+31,
+4,
+0
+],
+"new": [
+31,
+31,
+0
+]
+},
+{
+"en": "chain reaction",
+"is": "keðjuhvarf",
+"comp": [],
+"old": [
+23,
+7,
+0
+],
+"new": [
+23,
+23,
+0
+]
+},
+{
+"en": "chelate",
+"is": "klóefni",
+"comp": [],
+"old": [
+5,
+4,
+0
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "chelating ligand",
+"is": "klótengill",
+"comp": [],
+"old": [
+2,
+1,
+0
+],
+"new": [
+2,
+2,
+0
+]
+},
+{
+"en": "chemical change",
+"is": "efnabreyting",
+"comp": [],
+"old": [
+40,
+40,
+0
+],
+"new": [
+40,
+40,
+0
+]
+},
+{
+"en": "chemical property",
+"is": "efnafræðilegur eiginleiki",
+"comp": [],
+"old": [
+3,
+2,
+0
+],
+"new": [
+3,
+3,
+0
+]
+},
+{
+"en": "chemical reduction",
+"is": "efnafræðileg afoxun",
+"comp": [
+"efnaafoxun"
+],
+"old": [
+9,
+9,
+0
+],
+"new": [
+9,
+9,
+0
+]
+},
+{
+"en": "chemical thermodynamics",
+"is": "efnavarmafræði",
+"comp": [],
+"old": [
+3,
+1,
+0
+],
+"new": [
+3,
+3,
+0
+]
+},
+{
+"en": "collision theory",
+"is": "árekstrakenningin",
+"comp": [
+"árekstrakenning"
+],
+"old": [
+10,
+10,
+0
+],
+"new": [
+10,
+10,
+0
+]
+},
+{
+"en": "colloid",
+"is": "svif",
+"comp": [
+"kollóíð"
+],
+"old": [
+22,
+18,
+0
+],
+"new": [
+22,
+21,
+0
+]
+},
+{
+"en": "color-change interval",
+"is": "litskiptabil",
+"comp": [],
+"old": [
+2,
+1,
+0
+],
+"new": [
+2,
+2,
+0
+]
+},
+{
+"en": "combustion analysis",
+"is": "brunagreining",
+"comp": [],
+"old": [
+7,
+7,
+0
+],
+"new": [
+7,
+7,
+0
+]
+},
+{
+"en": "common ion effect",
+"is": "samjónahrif",
+"comp": [
+"samjónaáhrif"
+],
+"old": [
+6,
+6,
+0
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "complementary color",
+"is": "fyllingarlitur",
+"comp": [],
+"old": [
+2,
+0,
+0
+],
+"new": [
+2,
+2,
+0
+]
+},
+{
+"en": "complete ionic equation",
+"is": "heildarjónajafna",
+"comp": [],
+"old": [
+7,
+7,
+0
+],
+"new": [
+7,
+7,
+0
+]
+},
+{
+"en": "complex ion",
+"is": "flókajón",
+"comp": [
+"fléttujón"
+],
+"old": [
+31,
+31,
+0
+],
+"new": [
+31,
+31,
+0
+]
+},
+{
+"en": "concentrated acid",
+"is": "megn sýra",
+"comp": [],
+"old": [
+1,
+0,
+0
+],
+"new": [
+1,
+1,
+0
+]
+},
+{
+"en": "concentrated base",
+"is": "megn basi",
+"comp": [],
+"old": [
+1,
+1,
+0
+],
+"new": [
+1,
+1,
+0
+]
+},
+{
+"en": "concentration cell",
+"is": "styrksker",
+"comp": [],
+"old": [
+5,
+2,
+0
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "condensed formula",
+"is": "þéttformúla",
+"comp": [],
+"old": [
+14,
+2,
+0
+],
+"new": [
+14,
+12,
+0
+]
+},
+{
+"en": "condensed structure",
+"is": "þéttformúla",
+"comp": [],
+"old": [
+2,
+0,
+0
+],
+"new": [
+2,
+2,
+0
+]
+},
+{
+"en": "containment system",
+"is": "innilokunarkerfi",
+"comp": [],
+"old": [
+5,
+5,
+0
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "control rod",
+"is": "hemilstöng",
+"comp": [
+"stýristöng"
+],
+"old": [
+8,
+0,
+5
+],
+"new": [
+8,
+8,
+0
+]
+},
+{
+"en": "coordination compound",
+"is": "girðisamband",
+"comp": [],
+"old": [
+26,
+14,
+0
+],
+"new": [
+26,
+26,
+0
+]
+},
+{
+"en": "coordination number",
+"is": "girðitala",
+"comp": [
+"hnitsetningartala"
+],
+"old": [
+32,
+18,
+5
+],
+"new": [
+34,
+34,
+0
+]
+},
+{
+"en": "coordination sphere",
+"is": "girðihvolf",
+"comp": [],
+"old": [
+7,
+2,
+0
+],
+"new": [
+7,
+7,
+0
+]
+},
+{
+"en": "covalent compound",
+"is": "samgilt efnasamband",
+"comp": [],
+"old": [
+39,
+37,
+0
+],
+"new": [
+39,
+39,
+0
+]
+},
+{
+"en": "covalent network solid",
+"is": "samgilt fast netefni",
+"comp": [],
+"old": [
+10,
+1,
+0
+],
+"new": [
+10,
+10,
+0
+]
+},
+{
+"en": "critical mass",
+"is": "markmassi",
+"comp": [
+"hleypimassi"
+],
+"old": [
+8,
+7,
+0
+],
+"new": [
+8,
+8,
+0
+]
+},
+{
+"en": "critical point",
+"is": "markpunktur",
+"comp": [],
+"old": [
+6,
+6,
+0
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "crystal field splitting",
+"is": "kristalsviðsklofnun",
+"comp": [],
+"old": [
+13,
+11,
+0
+],
+"new": [
+13,
+13,
+0
+]
+},
+{
+"en": "crystal field theory",
+"is": "kristalsviðskenning",
+"comp": [],
+"old": [
+8,
+7,
+0
+],
+"new": [
+8,
+8,
+0
+]
+},
+{
+"en": "crystalline",
+"is": "kristalkenndur",
+"comp": [],
+"old": [
+55,
+32,
+0
+],
+"new": [
+56,
+47,
+0
+]
+},
+{
+"en": "crystalline solid",
+"is": "kristalkennt fastefni",
+"comp": [],
+"old": [
+32,
+28,
+0
+],
+"new": [
+33,
+32,
+0
+]
+},
+{
+"en": "cubic closest packing",
+"is": "teningslaga þéttpökkun",
+"comp": [],
+"old": [
+4,
+2,
+0
+],
+"new": [
+4,
+4,
+0
+]
+},
+{
+"en": "curie",
+"is": "curie",
+"comp": [],
+"old": [
+7,
+2,
+0
+],
+"new": [
+7,
+7,
+0
+]
+},
+{
+"en": "d orbital",
+"is": "d-svigrúm",
+"comp": [],
+"old": [
+50,
+49,
+0
+],
+"new": [
+50,
+50,
+0
+]
+},
+{
+"en": "Dalton’s atomic theory",
+"is": "Atómkenning Daltons",
+"comp": [],
+"old": [
+12,
+0,
+0
+],
+"new": [
+12,
+12,
+0
+]
+},
+{
+"en": "daughter nuclide",
+"is": "dótturkjarnategund",
+"comp": [],
+"old": [
+8,
+1,
+0
+],
+"new": [
+8,
+8,
+0
+]
+},
+{
+"en": "decay",
+"is": "sundrun",
+"comp": [],
+"old": [
+142,
+11,
+0
+],
+"new": [
+143,
+132,
+0
+]
+},
+{
+"en": "degenerate orbitals",
+"is": "orkujöfn svigrúm",
+"comp": [
+"jafnorkusvigrúm"
+],
+"old": [
+10,
+1,
+0
+],
+"new": [
+10,
+10,
+0
+]
+},
+{
+"en": "degree Celsius",
+"is": "stig á Celsíus",
+"comp": [],
+"old": [
+6,
+0,
+0
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "degree centigrade",
+"is": "stig á Celsíus",
+"comp": [],
+"old": [
+0,
+0,
+0
+],
+"new": [
+0,
+0,
+0
+]
+},
+{
+"en": "deposition",
+"is": "hélun",
+"comp": [
+"útfelling"
+],
+"old": [
+9,
+0,
+4
+],
+"new": [
+9,
+7,
+0
+]
+},
+{
+"en": "diamagnetism",
+"is": "mótseglun",
+"comp": [],
+"old": [
+1,
+1,
+0
+],
+"new": [
+1,
+1,
+0
+]
+},
+{
+"en": "diffract",
+"is": "beygja",
+"comp": [],
+"old": [
+13,
+3,
+0
+],
+"new": [
+13,
+13,
+0
+]
+},
+{
+"en": "diffraction",
+"is": "beygja",
+"comp": [
+"bylgjubeygja",
+"öldubeygja"
+],
+"old": [
+16,
+1,
+0
+],
+"new": [
+16,
+12,
+0
+]
+},
+{
+"en": "dimensional analysis",
+"is": "einingagreining",
+"comp": [],
+"old": [
+10,
+9,
+0
+],
+"new": [
+10,
+10,
+0
+]
+},
+{
+"en": "dipole-dipole attraction",
+"is": "tvískauts-tvískauts aðdráttarkraftur",
+"comp": [],
+"old": [
+17,
+11,
+0
+],
+"new": [
+17,
+17,
+0
+]
+},
+{
+"en": "dipole moment",
+"is": "tvískautsvægi",
+"comp": [
+"tvípólsvægi"
+],
+"old": [
+33,
+24,
+0
+],
+"new": [
+33,
+33,
+0
+]
+},
+{
+"en": "dispersed phase",
+"is": "dreififasi",
+"comp": [
+"dreifður fasi"
+],
+"old": [
+4,
+1,
+3
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "dispersion force",
+"is": "dreifikraftur",
+"comp": [],
+"old": [
+35,
+1,
+0
+],
+"new": [
+35,
+35,
+0
+]
+},
+{
+"en": "disproportionation reaction",
+"is": "misvægishvarf",
+"comp": [],
+"old": [
+5,
+3,
+0
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "dissociation",
+"is": "klofnun",
+"comp": [],
+"old": [
+32,
+19,
+0
+],
+"new": [
+32,
+32,
+0
+]
+},
+{
+"en": "dissociation constant",
+"is": "klofnunarfasti",
+"comp": [
+"rofstuðull"
+],
+"old": [
+9,
+8,
+0
+],
+"new": [
+9,
+9,
+0
+]
+},
+{
+"en": "donor atom",
+"is": "gjafaatóm",
+"comp": [],
+"old": [
+13,
+1,
+0
+],
+"new": [
+13,
+13,
+0
+]
+},
+{
+"en": "dry cell",
+"is": "þurrker",
+"comp": [],
+"old": [
+10,
+1,
+0
+],
+"new": [
+10,
+10,
+0
+]
+},
+{
+"en": "dynamic equilibrium",
+"is": "kvikt jafnvægi",
+"comp": [
+"Kvikjafnvægi"
+],
+"old": [
+5,
+5,
+0
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "effective nuclear charge",
+"is": "virk kjarnhleðsla",
+"comp": [
+"virk kjarnahleðsla"
+],
+"old": [
+9,
+9,
+0
+],
+"new": [
+9,
+9,
+0
+]
+},
+{
+"en": "eg orbitals",
+"is": "eg svigrúm",
+"comp": [],
+"old": [
+1,
+1,
+0
+],
+"new": [
+1,
+1,
+0
+]
+},
+{
+"en": "electrode potential",
+"is": "raftroðsspenna",
+"comp": [
+"troðspenna (EX)"
+],
+"old": [
+16,
+11,
+1
+],
+"new": [
+16,
+16,
+0
+]
+},
+{
+"en": "electrolyte",
+"is": "rafkleyfi",
+"comp": [
+"raflausn"
+],
+"old": [
+44,
+36,
+4
+],
+"new": [
+42,
+41,
+0
+]
+},
+{
+"en": "electrolytic cell",
+"is": "rafker",
+"comp": [],
+"old": [
+9,
+8,
+0
+],
+"new": [
+9,
+9,
+0
+]
+},
+{
+"en": "electron affinity",
+"is": "rafeindasækni",
+"comp": [
+"rafsækni"
+],
+"old": [
+13,
+1,
+12
+],
+"new": [
+13,
+13,
+0
+]
+},
+{
+"en": "electron capture",
+"is": "rafeindarhremming",
+"comp": [
+"rafeindahremming"
+],
+"old": [
+12,
+0,
+12
+],
+"new": [
+11,
+11,
+0
+]
+},
+{
+"en": "electron-pair geometry",
+"is": "rúmfræði rafeindapara",
+"comp": [],
+"old": [
+45,
+37,
+0
+],
+"new": [
+45,
+45,
+0
+]
+},
+{
+"en": "electron volt",
+"is": "rafeindarvolt",
+"comp": [
+"rafeindavolt"
+],
+"old": [
+8,
+0,
+8
+],
+"new": [
+8,
+7,
+1
+]
+},
+{
+"en": "electronegative",
+"is": "rafneikvæður",
+"comp": [],
+"old": [
+41,
+31,
+0
+],
+"new": [
+41,
+41,
+0
+]
+},
+{
+"en": "electronegativity",
+"is": "rafneikvæðni",
+"comp": [
+"rafdrægni"
+],
+"old": [
+56,
+55,
+0
+],
+"new": [
+57,
+55,
+2
+]
+},
+{
+"en": "elementary reaction",
+"is": "grunnhvarf",
+"comp": [],
+"old": [
+35,
+0,
+0
+],
+"new": [
+35,
+35,
+0
+]
+},
+{
+"en": "emission",
+"is": "útgeislun",
+"comp": [
+"ljómun",
+"útblástur"
+],
+"old": [
+63,
+4,
+27
+],
+"new": [
+63,
+56,
+1
+]
+},
+{
+"en": "ether",
+"is": "eter",
+"comp": [],
+"old": [
+35,
+15,
+0
+],
+"new": [
+35,
+22,
+0
+]
+},
+{
+"en": "excess reactant",
+"is": "umframmagn hvarfefnis",
+"comp": [],
+"old": [
+5,
+5,
+0
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "extensive property",
+"is": "magnbundinn eiginleiki",
+"comp": [
+"magnháður eiginleiki"
+],
+"old": [
+13,
+10,
+0
+],
+"new": [
+13,
+13,
+0
+]
+},
+{
+"en": "external beam radiation therapy",
+"is": "ytri geislameðferð",
+"comp": [],
+"old": [
+2,
+2,
+0
+],
+"new": [
+2,
+2,
+0
+]
+},
+{
+"en": "face-centered cubic (FCC) solid",
+"is": "hliðlægt teningslaga fast efni",
+"comp": [],
+"old": [
+1,
+1,
+0
+],
+"new": [
+1,
+1,
+0
+]
+},
+{
+"en": "face-centered cubic unit cell",
+"is": "hliðlæg teningslaga grindareining",
+"comp": [
+"flatarmálfyllt rúmfrumugrindareining"
+],
+"old": [
+5,
+5,
+0
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "first transition series",
+"is": "fyrsta hliðarmálmaröðin",
+"comp": [],
+"old": [
+16,
+16,
+0
+],
+"new": [
+16,
+16,
+0
+]
+},
+{
+"en": "fission",
+"is": "kjarnaklofnun",
+"comp": [],
+"old": [
+45,
+39,
+0
+],
+"new": [
+45,
+43,
+0
+]
+},
+{
+"en": "formal charge",
+"is": "formleg hleðsla",
+"comp": [],
+"old": [
+50,
+50,
+0
+],
+"new": [
+50,
+50,
+0
+]
+},
+{
+"en": "fourth transition series",
+"is": "fjórða hliðarmálmaröðin",
+"comp": [],
+"old": [
+3,
+3,
+0
+],
+"new": [
+3,
+3,
+0
+]
+},
+{
+"en": "free radical",
+"is": "stakeind",
+"comp": [],
+"old": [
+5,
+2,
+0
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "freezing point",
+"is": "Frostmark",
+"comp": [],
+"old": [
+53,
+52,
+0
+],
+"new": [
+53,
+53,
+0
+]
+},
+{
+"en": "freezing point depression",
+"is": "frostmarkslækkun",
+"comp": [],
+"old": [
+16,
+15,
+0
+],
+"new": [
+16,
+16,
+0
+]
+},
+{
+"en": "frequency factor",
+"is": "tíðnistuðull",
+"comp": [
+"forveldisvísisþáttur",
+"tíðnifasti",
+"tíðniþáttur"
+],
+"old": [
+5,
+2,
+3
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "fuel cell",
+"is": "efnarafall",
+"comp": [
+"Efnarafhlaða"
+],
+"old": [
+17,
+14,
+0
+],
+"new": [
+17,
+17,
+0
+]
+},
+{
+"en": "functional group",
+"is": "virknihópur",
+"comp": [],
+"old": [
+29,
+28,
+0
+],
+"new": [
+30,
+29,
+0
+]
+},
+{
+"en": "fusion reactor",
+"is": "samrunaofn",
+"comp": [],
+"old": [
+6,
+5,
+0
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "galvanic (voltaic) cell",
+"is": "galvaníker",
+"comp": [],
+"old": [
+36,
+0,
+0
+],
+"new": [
+36,
+35,
+0
+]
+},
+{
+"en": "gamma (γ) emission",
+"is": "gammaútgeislun",
+"comp": [
+"gamma (γ) útgeislun",
+"gammageislun"
+],
+"old": [
+1,
+0,
+0
+],
+"new": [
+1,
+1,
+0
+]
+},
+{
+"en": "gamma ray",
+"is": "gammageisli",
+"comp": [],
+"old": [
+12,
+12,
+0
+],
+"new": [
+12,
+12,
+0
+]
+},
+{
+"en": "Geiger counter",
+"is": "Geiger-nemi",
+"comp": [
+"Geiger-teljari"
+],
+"old": [
+5,
+1,
+4
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "general anesthetic",
+"is": "svæfingarlyf",
+"comp": [],
+"old": [
+1,
+1,
+0
+],
+"new": [
+1,
+1,
+0
+]
+},
+{
+"en": "geometric isomers",
+"is": "rúmhverfur",
+"comp": [],
+"old": [
+10,
+4,
+0
+],
+"new": [
+10,
+10,
+0
+]
+},
+{
+"en": "Gibbs free energy change",
+"is": "Breyting á Gibbs fríorku",
+"comp": [],
+"old": [
+1,
+1,
+0
+],
+"new": [
+1,
+1,
+0
+]
+},
+{
+"en": "Graham’s law of effusion",
+"is": "Lögmál Grahams um útstreymi",
+"comp": [],
+"old": [
+2,
+2,
+0
+],
+"new": [
+2,
+2,
+0
+]
+},
+{
+"en": "gravimetric analysis",
+"is": "vigtagreining",
+"comp": [],
+"old": [
+8,
+1,
+0
+],
+"new": [
+8,
+8,
+0
+]
+},
+{
+"en": "ground state",
+"is": "grunnástand",
+"comp": [],
+"old": [
+15,
+12,
+0
+],
+"new": [
+15,
+15,
+0
+]
+},
+{
+"en": "half-life of a reaction",
+"is": "helmingunartími efnahvarfs",
+"comp": [],
+"old": [
+5,
+5,
+0
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "half-reaction",
+"is": "hálfhvarf",
+"comp": [
+"hvarfhelmingur"
+],
+"old": [
+81,
+80,
+0
+],
+"new": [
+82,
+82,
+0
+]
+},
+{
+"en": "heat capacity",
+"is": "varmarýmd",
+"comp": [],
+"old": [
+30,
+26,
+0
+],
+"new": [
+30,
+27,
+0
+]
+},
+{
+"en": "heat exchanger",
+"is": "varmaskiptir",
+"comp": [],
+"old": [
+0,
+0,
+0
+],
+"new": [
+0,
+0,
+0
+]
+},
+{
+"en": "heat of combustion",
+"is": "brunavarmi",
+"comp": [],
+"old": [
+8,
+2,
+0
+],
+"new": [
+8,
+8,
+0
+]
+},
+{
+"en": "heat transfer",
+"is": "varmaflutningur",
+"comp": [],
+"old": [
+11,
+11,
+0
+],
+"new": [
+11,
+10,
+0
+]
+},
+{
+"en": "Henderson-Hasselbalch equation",
+"is": "Henderson-Hasselbalch jafnan",
+"comp": [],
+"old": [
+8,
+8,
+0
+],
+"new": [
+8,
+8,
+0
+]
+},
+{
+"en": "heterogeneous catalyst",
+"is": "misleitur hvati",
+"comp": [
+"mismunandi hvatar"
+],
+"old": [
+5,
+5,
+0
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "heterogeneous equilibria",
+"is": "misleitt jafnvægi",
+"comp": [
+"mismunandi jafnvægi"
+],
+"old": [
+4,
+4,
+0
+],
+"new": [
+4,
+4,
+0
+]
+},
+{
+"en": "heterogeneous mixture",
+"is": "misleit efnablanda",
+"comp": [],
+"old": [
+12,
+12,
+0
+],
+"new": [
+12,
+12,
+0
+]
+},
+{
+"en": "hexagonal closest packing",
+"is": "sexhyrnd þéttpökkun",
+"comp": [],
+"old": [
+3,
+1,
+0
+],
+"new": [
+3,
+3,
+0
+]
+},
+{
+"en": "high-spin complex",
+"is": "háspunaflóki",
+"comp": [],
+"old": [
+5,
+4,
+0
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "homogeneous mixture",
+"is": "einsleit efnablanda",
+"comp": [],
+"old": [
+14,
+13,
+0
+],
+"new": [
+14,
+14,
+0
+]
+},
+{
+"en": "homonuclear diatomic molecule",
+"is": "tvíatóma sameind sama frumefnis",
+"comp": [],
+"old": [
+6,
+0,
+0
+],
+"new": [
+7,
+7,
+0
+]
+},
+{
+"en": "hybrid orbital",
+"is": "blendingssvigrúm",
+"comp": [],
+"old": [
+57,
+41,
+0
+],
+"new": [
+57,
+57,
+0
+]
+},
+{
+"en": "hybridization",
+"is": "svigrúmablöndun",
+"comp": [],
+"old": [
+100,
+1,
+0
+],
+"new": [
+100,
+100,
+0
+]
+},
+{
+"en": "hydrocarbon",
+"is": "vetniskolefni",
+"comp": [],
+"old": [
+60,
+3,
+0
+],
+"new": [
+60,
+60,
+0
+]
+},
+{
+"en": "hydrometallurgy",
+"is": "votvinnslumálmfræði",
+"comp": [],
+"old": [
+2,
+0,
+0
+],
+"new": [
+2,
+2,
+0
+]
+},
+{
+"en": "hydroxide",
+"is": "hýdroxíð",
+"comp": [],
+"old": [
+197,
+197,
+0
+],
+"new": [
+197,
+195,
+0
+]
+},
+{
+"en": "hypervalent molecule",
+"is": "ofgild sameind",
+"comp": [],
+"old": [
+6,
+5,
+0
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "ideal gas law",
+"is": "kjörgaslögmálið",
+"comp": [],
+"old": [
+30,
+26,
+0
+],
+"new": [
+30,
+29,
+0
+]
+},
+{
+"en": "indicator",
+"is": "litvísir",
+"comp": [
+"efnaviti"
+],
+"old": [
+30,
+23,
+0
+],
+"new": [
+30,
+25,
+0
+]
+},
+{
+"en": "induced dipole",
+"is": "örvuð tvískautun",
+"comp": [],
+"old": [
+2,
+0,
+0
+],
+"new": [
+2,
+1,
+0
+]
+},
+{
+"en": "inert electrode",
+"is": "óvirkt raftroð",
+"comp": [],
+"old": [
+3,
+3,
+0
+],
+"new": [
+3,
+3,
+0
+]
+},
+{
+"en": "inert pair effect",
+"is": "áhrif óvirkra para",
+"comp": [],
+"old": [
+6,
+0,
+0
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "insoluble",
+"is": "torleystur",
+"comp": [],
+"old": [
+43,
+37,
+0
+],
+"new": [
+41,
+41,
+0
+]
+},
+{
+"en": "instantaneous dipole",
+"is": "augnablikstvískaut",
+"comp": [],
+"old": [
+3,
+2,
+0
+],
+"new": [
+3,
+3,
+0
+]
+},
+{
+"en": "instantaneous rate",
+"is": "augnablikshraði",
+"comp": [],
+"old": [
+19,
+19,
+0
+],
+"new": [
+19,
+19,
+0
+]
+},
+{
+"en": "integrated rate law",
+"is": "heildað hraðalögmál",
+"comp": [],
+"old": [
+27,
+27,
+0
+],
+"new": [
+28,
+28,
+0
+]
+},
+{
+"en": "intensive property",
+"is": "eðlisbundinn eiginleiki",
+"comp": [],
+"old": [
+15,
+1,
+0
+],
+"new": [
+15,
+15,
+0
+]
+},
+{
+"en": "interference pattern",
+"is": "víxlunarmynstur",
+"comp": [],
+"old": [
+9,
+6,
+0
+],
+"new": [
+9,
+9,
+0
+]
+},
+{
+"en": "interhalogen",
+"is": "millihalógen",
+"comp": [
+"milli-halógen"
+],
+"old": [
+11,
+11,
+0
+],
+"new": [
+12,
+12,
+0
+]
+},
+{
+"en": "I M F",
+"is": "millisameindakraftur",
+"comp": [],
+"old": [
+49,
+25,
+0
+],
+"new": [
+48,
+46,
+0
+]
+},
+{
+"en": "ionic compound",
+"is": "jónaefni",
+"comp": [
+"jónaefnasamband"
+],
+"old": [
+148,
+137,
+0
+],
+"new": [
+148,
+147,
+0
+]
+},
+{
+"en": "isoelectronic",
+"is": "samrafeinda",
+"comp": [],
+"old": [
+5,
+1,
+0
+],
+"new": [
+5,
+4,
+0
+]
+},
+{
+"en": "isomers",
+"is": "hverfur",
+"comp": [],
+"old": [
+64,
+51,
+0
+],
+"new": [
+65,
+65,
+0
+]
+},
+{
+"en": "isomorphous",
+"is": "einslaga",
+"comp": [],
+"old": [
+2,
+0,
+0
+],
+"new": [
+2,
+2,
+0
+]
+},
+{
+"en": "joule",
+"is": "júl",
+"comp": [],
+"old": [
+33,
+30,
+0
+],
+"new": [
+33,
+32,
+0
+]
+},
+{
+"en": "ketone",
+"is": "ketón",
+"comp": [],
+"old": [
+19,
+19,
+0
+],
+"new": [
+19,
+19,
+0
+]
+},
+{
+"en": "kinetic molecular theory",
+"is": "kvikfræði sameinda",
+"comp": [],
+"old": [
+16,
+0,
+0
+],
+"new": [
+16,
+16,
+0
+]
+},
+{
+"en": "lanthanide series",
+"is": "lantaníðaröð",
+"comp": [],
+"old": [
+4,
+0,
+0
+],
+"new": [
+4,
+4,
+0
+]
+},
+{
+"en": "laser",
+"is": "leysir",
+"comp": [],
+"old": [
+12,
+2,
+0
+],
+"new": [
+12,
+9,
+0
+]
+},
+{
+"en": "lattice energy",
+"is": "grindarorka",
+"comp": [
+"kristalsgrindarorka (ΔHgrindar)"
+],
+"old": [
+29,
+29,
+0
+],
+"new": [
+29,
+29,
+0
+]
+},
+{
+"en": "law of conservation of matter",
+"is": "lögmálið um varðveislu efnis",
+"comp": [
+"lögmál um varðveislu efnis"
+],
+"old": [
+10,
+10,
+0
+],
+"new": [
+10,
+10,
+0
+]
+},
+{
+"en": "law of constant composition",
+"is": "lögmál um föst massahlutföll",
+"comp": [
+"regla um sömu samsetningu"
+],
+"old": [
+3,
+1,
+0
+],
+"new": [
+3,
+2,
+0
+]
+},
+{
+"en": "law of definite proportions",
+"is": "lögmálið um föst massahlutföll",
+"comp": [],
+"old": [
+6,
+3,
+0
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "law of mass action",
+"is": "massavirknilögmálið",
+"comp": [],
+"old": [
+6,
+3,
+0
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "law of multiple proportions",
+"is": "lögmálið um heiltöluhlutföll",
+"comp": [
+"regla um heiltöluhlutföll"
+],
+"old": [
+7,
+2,
+0
+],
+"new": [
+7,
+7,
+0
+]
+},
+{
+"en": "Lewis",
+"is": "Lewis",
+"comp": [],
+"old": [
+215,
+215,
+0
+],
+"new": [
+215,
+215,
+0
+]
+},
+{
+"en": "Lewis acid-base adduct",
+"is": "Lewis-sýru-basa afleiða",
+"comp": [],
+"old": [
+3,
+0,
+0
+],
+"new": [
+3,
+3,
+0
+]
+},
+{
+"en": "Lewis structure",
+"is": "Lewis-mynd",
+"comp": [
+"Lewis-bygging"
+],
+"old": [
+156,
+137,
+15
+],
+"new": [
+156,
+155,
+0
+]
+},
+{
+"en": "ligand",
+"is": "tengill",
+"comp": [
+"tengihópur"
+],
+"old": [
+81,
+39,
+0
+],
+"new": [
+83,
+48,
+0
+]
+},
+{
+"en": "line-bond structure",
+"is": "strikamynd",
+"comp": [],
+"old": [
+0,
+0,
+0
+],
+"new": [
+0,
+0,
+0
+]
+},
+{
+"en": "line spectrum",
+"is": "línuróf",
+"comp": [],
+"old": [
+4,
+4,
+0
+],
+"new": [
+4,
+4,
+0
+]
+},
+{
+"en": "linear combination of atomic orbitals",
+"is": "línuleg samþætting atómsvigrúma",
+"comp": [],
+"old": [
+3,
+0,
+0
+],
+"new": [
+3,
+3,
+0
+]
+},
+{
+"en": "linkage isomer",
+"is": "tengihverfa",
+"comp": [],
+"old": [
+2,
+0,
+0
+],
+"new": [
+2,
+2,
+0
+]
+},
+{
+"en": "lithium ion battery",
+"is": "Litíumjónarafhlaða",
+"comp": [],
+"old": [
+2,
+1,
+0
+],
+"new": [
+2,
+2,
+0
+]
+},
+{
+"en": "lone pair",
+"is": "rafeindapar",
+"comp": [
+"stakt rafeindapar"
+],
+"old": [
+98,
+96,
+0
+],
+"new": [
+98,
+98,
+0
+]
+},
+{
+"en": "low-spin complex",
+"is": "lágspunaflóki",
+"comp": [
+"lágspinnasamstæða"
+],
+"old": [
+6,
+5,
+0
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "macroscopic domain",
+"is": "stórsæja sviðið",
+"comp": [],
+"old": [
+9,
+9,
+0
+],
+"new": [
+9,
+9,
+0
+]
+},
+{
+"en": "mass defect",
+"is": "massarýrð",
+"comp": [],
+"old": [
+10,
+0,
+0
+],
+"new": [
+10,
+10,
+0
+]
+},
+{
+"en": "metalloid",
+"is": "hálfmálmur",
+"comp": [],
+"old": [
+24,
+20,
+0
+],
+"new": [
+24,
+24,
+0
+]
+},
+{
+"en": "microscopic domain",
+"is": "smásæja sviðið",
+"comp": [],
+"old": [
+15,
+14,
+0
+],
+"new": [
+15,
+15,
+0
+]
+},
+{
+"en": "microstate",
+"is": "örástand",
+"comp": [],
+"old": [
+27,
+1,
+0
+],
+"new": [
+27,
+27,
+0
+]
+},
+{
+"en": "mixture",
+"is": "efnablanda",
+"comp": [],
+"old": [
+249,
+163,
+0
+],
+"new": [
+249,
+189,
+0
+]
+},
+{
+"en": "molality",
+"is": "mólalstyrkur",
+"comp": [],
+"old": [
+29,
+26,
+0
+],
+"new": [
+29,
+29,
+0
+]
+},
+{
+"en": "molar solubility",
+"is": "mólarleysni",
+"comp": [
+"mólleysni"
+],
+"old": [
+33,
+32,
+0
+],
+"new": [
+33,
+33,
+0
+]
+},
+{
+"en": "mole fraction",
+"is": "mólhlutfall",
+"comp": [],
+"old": [
+33,
+27,
+0
+],
+"new": [
+33,
+33,
+0
+]
+},
+{
+"en": "molecular compound",
+"is": "sameindaefni",
+"comp": [
+"sameindaefnasamband"
+],
+"old": [
+17,
+15,
+0
+],
+"new": [
+18,
+18,
+0
+]
+},
+{
+"en": "molecular orbital diagram",
+"is": "sameindasvigrúmarit",
+"comp": [
+"sameindasvigrúmsmynd"
+],
+"old": [
+11,
+9,
+1
+],
+"new": [
+11,
+11,
+0
+]
+},
+{
+"en": "molecular orbital theory",
+"is": "sameindasvigrúmakenningin",
+"comp": [],
+"old": [
+13,
+9,
+0
+],
+"new": [
+13,
+13,
+0
+]
+},
+{
+"en": "molecular solid",
+"is": "fast efni úr sameindum",
+"comp": [],
+"old": [
+10,
+0,
+0
+],
+"new": [
+10,
+10,
+0
+]
+},
+{
+"en": "molecular structure",
+"is": "sameindabygging",
+"comp": [],
+"old": [
+117,
+105,
+0
+],
+"new": [
+117,
+116,
+0
+]
+},
+{
+"en": "monatomic ion",
+"is": "einatóma jón",
+"comp": [
+"einfrumeinda jón"
+],
+"old": [
+19,
+3,
+13
+],
+"new": [
+19,
+19,
+0
+]
+},
+{
+"en": "monodentate",
+"is": "eintenntur",
+"comp": [
+"eintennt"
+],
+"old": [
+5,
+3,
+0
+],
+"new": [
+5,
+4,
+0
+]
+},
+{
+"en": "node",
+"is": "nóða",
+"comp": [
+"hnútur",
+"núllpunktur"
+],
+"old": [
+25,
+18,
+3
+],
+"new": [
+26,
+17,
+1
+]
+},
+{
+"en": "nomenclature",
+"is": "nafnakerfi",
+"comp": [],
+"old": [
+24,
+15,
+0
+],
+"new": [
+24,
+23,
+0
+]
+},
+{
+"en": "nonelectrolyte",
+"is": "órafkleyft efni",
+"comp": [],
+"old": [
+14,
+9,
+0
+],
+"new": [
+15,
+15,
+0
+]
+},
+{
+"en": "nonspontaneous process",
+"is": "ósjálfgengt ferli",
+"comp": [],
+"old": [
+9,
+4,
+0
+],
+"new": [
+9,
+9,
+0
+]
+},
+{
+"en": "normal boiling point",
+"is": "staðalsuðumark",
+"comp": [],
+"old": [
+12,
+5,
+0
+],
+"new": [
+12,
+12,
+0
+]
+},
+{
+"en": "nuclear binding energy",
+"is": "kjarnabindiorka",
+"comp": [],
+"old": [
+7,
+4,
+0
+],
+"new": [
+7,
+7,
+0
+]
+},
+{
+"en": "nuclear moderator",
+"is": "kjarnahemilefni",
+"comp": [],
+"old": [
+4,
+0,
+0
+],
+"new": [
+4,
+4,
+0
+]
+},
+{
+"en": "nuclear transmutation",
+"is": "kjarnafrumefnabreyting",
+"comp": [],
+"old": [
+2,
+0,
+0
+],
+"new": [
+2,
+2,
+0
+]
+},
+{
+"en": "nucleon",
+"is": "kjarnaeind",
+"comp": [
+"kjarneind"
+],
+"old": [
+30,
+20,
+7
+],
+"new": [
+30,
+21,
+9
+]
+},
+{
+"en": "nuclide",
+"is": "kjarnategund",
+"comp": [
+"kirni"
+],
+"old": [
+56,
+29,
+4
+],
+"new": [
+56,
+56,
+0
+]
+},
+{
+"en": "nutritional calorie",
+"is": "næringarkaloría",
+"comp": [],
+"old": [
+5,
+3,
+0
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "octahedral hole",
+"is": "áttflötungshol",
+"comp": [
+"áttflötungshola"
+],
+"old": [
+15,
+14,
+0
+],
+"new": [
+15,
+15,
+0
+]
+},
+{
+"en": "octet rule",
+"is": "átturegla",
+"comp": [],
+"old": [
+11,
+11,
+0
+],
+"new": [
+11,
+11,
+0
+]
+},
+{
+"en": "optical isomer",
+"is": "handhverfa",
+"comp": [],
+"old": [
+10,
+7,
+0
+],
+"new": [
+10,
+10,
+0
+]
+},
+{
+"en": "orbital diagram",
+"is": "svigrúmsmynd",
+"comp": [],
+"old": [
+24,
+10,
+0
+],
+"new": [
+24,
+14,
+0
+]
+},
+{
+"en": "orbital hybridization",
+"is": "svigrúmablöndun",
+"comp": [],
+"old": [
+2,
+1,
+0
+],
+"new": [
+2,
+2,
+0
+]
+},
+{
+"en": "osmosis",
+"is": "himnuflæði",
+"comp": [
+"osmósa"
+],
+"old": [
+14,
+11,
+3
+],
+"new": [
+14,
+14,
+0
+]
+},
+{
+"en": "osmotic pressure",
+"is": "flæðiþrýstingur",
+"comp": [
+"osmósuþrýstingur",
+"osmótískur þrýstingur"
+],
+"old": [
+31,
+17,
+12
+],
+"new": [
+31,
+31,
+0
+]
+},
+{
+"en": "oxidation-reduction reaction",
+"is": "oxunar-afoxunarhvarf",
+"comp": [],
+"old": [
+23,
+16,
+0
+],
+"new": [
+23,
+23,
+0
+]
+},
+{
+"en": "paramagnetism",
+"is": "meðseglun",
+"comp": [],
+"old": [
+6,
+0,
+0
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "parent nuclide",
+"is": "móðurkjarnategund",
+"comp": [],
+"old": [
+8,
+0,
+0
+],
+"new": [
+8,
+8,
+0
+]
+},
+{
+"en": "partially miscible",
+"is": "örlítið blandanlegur",
+"comp": [],
+"old": [
+3,
+2,
+0
+],
+"new": [
+3,
+3,
+0
+]
+},
+{
+"en": "particle accelerator",
+"is": "eindahraðall",
+"comp": [],
+"old": [
+5,
+3,
+0
+],
+"new": [
+5,
+4,
+0
+]
+},
+{
+"en": "parts per billion",
+"is": "milljarðshlutar",
+"comp": [],
+"old": [
+8,
+2,
+0
+],
+"new": [
+8,
+8,
+0
+]
+},
+{
+"en": "parts per million",
+"is": "milljónustu hlutar",
+"comp": [],
+"old": [
+8,
+2,
+0
+],
+"new": [
+8,
+8,
+0
+]
+},
+{
+"en": "Pauli exclusion principle",
+"is": "einsetulögmál Paulis",
+"comp": [
+"einsetulögmál Pauli",
+"útilokunarlögmál Pauli"
+],
+"old": [
+8,
+5,
+0
+],
+"new": [
+8,
+8,
+0
+]
+},
+{
+"en": "percent composition",
+"is": "massaprósenta",
+"comp": [],
+"old": [
+36,
+32,
+0
+],
+"new": [
+36,
+32,
+0
+]
+},
+{
+"en": "percent yield",
+"is": "prósentuheimtur",
+"comp": [
+"heimtur í prósentum"
+],
+"old": [
+23,
+23,
+0
+],
+"new": [
+23,
+23,
+0
+]
+},
+{
+"en": "periodic law",
+"is": "lotulögmál",
+"comp": [],
+"old": [
+3,
+3,
+0
+],
+"new": [
+3,
+3,
+0
+]
+},
+{
+"en": "periodic table",
+"is": "lotukerfið",
+"comp": [
+"lotukerfi"
+],
+"old": [
+121,
+121,
+0
+],
+"new": [
+121,
+121,
+0
+]
+},
+{
+"en": "phase diagram",
+"is": "fasarit",
+"comp": [
+"fasa-línurit"
+],
+"old": [
+31,
+30,
+0
+],
+"new": [
+31,
+31,
+0
+]
+},
+{
+"en": "phase transition",
+"is": "fasabreyting",
+"comp": [],
+"old": [
+30,
+16,
+0
+],
+"new": [
+30,
+30,
+0
+]
+},
+{
+"en": "pi bond",
+"is": "pí tengi",
+"comp": [],
+"old": [
+2,
+2,
+0
+],
+"new": [
+2,
+2,
+0
+]
+},
+{
+"en": "polarizability",
+"is": "skautunarhæfni",
+"comp": [
+"skautunarleiki"
+],
+"old": [
+3,
+2,
+0
+],
+"new": [
+3,
+3,
+0
+]
+},
+{
+"en": "polyatomic ion",
+"is": "fjölatóma jón",
+"comp": [
+"fjölatómajón",
+"fjölfrumeinda jón"
+],
+"old": [
+20,
+0,
+18
+],
+"new": [
+21,
+21,
+0
+]
+},
+{
+"en": "polydentate ligand",
+"is": "fjöltenntur tengill",
+"comp": [],
+"old": [
+7,
+3,
+0
+],
+"new": [
+7,
+5,
+0
+]
+},
+{
+"en": "polymorph",
+"is": "fjölbrigði",
+"comp": [],
+"old": [
+2,
+2,
+0
+],
+"new": [
+2,
+2,
+0
+]
+},
+{
+"en": "porous",
+"is": "gropinn",
+"comp": [],
+"old": [
+11,
+1,
+0
+],
+"new": [
+11,
+11,
+0
+]
+},
+{
+"en": "positron emission",
+"is": "jáeindaútgeislun",
+"comp": [],
+"old": [
+12,
+0,
+0
+],
+"new": [
+12,
+10,
+0
+]
+},
+{
+"en": "precipitation reaction",
+"is": "Útfellingarhvarf",
+"comp": [
+"útfeldi"
+],
+"old": [
+15,
+5,
+0
+],
+"new": [
+15,
+15,
+0
+]
+},
+{
+"en": "precision",
+"is": "nákvæmni",
+"comp": [
+"verkleg nákvæmni"
+],
+"old": [
+10,
+10,
+0
+],
+"new": [
+10,
+10,
+0
+]
+},
+{
+"en": "primary cell",
+"is": "einnota ker",
+"comp": [
+"einnota rafhlaða"
+],
+"old": [
+3,
+1,
+2
+],
+"new": [
+3,
+3,
+0
+]
+},
+{
+"en": "principal quantum number",
+"is": "aðalskammtatala",
+"comp": [
+"höfuðskammtatala"
+],
+"old": [
+19,
+4,
+15
+],
+"new": [
+20,
+20,
+0
+]
+},
+{
+"en": "product",
+"is": "myndefni",
+"comp": [],
+"old": [
+434,
+282,
+0
+],
+"new": [
+436,
+322,
+0
+]
+},
+{
+"en": "radiation absorbed dose",
+"is": "geislaskammtur",
+"comp": [],
+"old": [
+3,
+3,
+0
+],
+"new": [
+3,
+3,
+0
+]
+},
+{
+"en": "radioactive decay",
+"is": "geislasundrun",
+"comp": [],
+"old": [
+44,
+0,
+0
+],
+"new": [
+44,
+44,
+0
+]
+},
+{
+"en": "radioactive decay series",
+"is": "geislasundrunarröð",
+"comp": [
+"geislavirk hrörnunarröð"
+],
+"old": [
+6,
+0,
+6
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "radioactive tracer",
+"is": "geislavirkt sporefni",
+"comp": [],
+"old": [
+4,
+0,
+0
+],
+"new": [
+4,
+4,
+0
+]
+},
+{
+"en": "radiocarbon dating",
+"is": "kolefnisaldursgreining",
+"comp": [],
+"old": [
+3,
+3,
+0
+],
+"new": [
+3,
+3,
+0
+]
+},
+{
+"en": "radiometric dating",
+"is": "geislaaldursgreining",
+"comp": [],
+"old": [
+6,
+1,
+0
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "radius",
+"is": "radíus",
+"comp": [],
+"old": [
+62,
+59,
+0
+],
+"new": [
+63,
+63,
+0
+]
+},
+{
+"en": "rare earth element",
+"is": "sjaldgæfur jarðmálmur",
+"comp": [
+"sjaldgæft jarðfrumefni"
+],
+"old": [
+4,
+4,
+0
+],
+"new": [
+4,
+4,
+0
+]
+},
+{
+"en": "rate-determining step",
+"is": "hraðatakmarkandi skref",
+"comp": [],
+"old": [
+7,
+3,
+0
+],
+"new": [
+7,
+7,
+0
+]
+},
+{
+"en": "rate law",
+"is": "hraðalögmál",
+"comp": [
+"hraðajafna"
+],
+"old": [
+130,
+36,
+94
+],
+"new": [
+133,
+133,
+0
+]
+},
+{
+"en": "rate of diffusion",
+"is": "sveimhraði",
+"comp": [],
+"old": [
+5,
+5,
+0
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "rate of reaction",
+"is": "hvarfhraði",
+"comp": [],
+"old": [
+11,
+9,
+0
+],
+"new": [
+11,
+11,
+0
+]
+},
+{
+"en": "reaction diagram",
+"is": "hvarfrit",
+"comp": [],
+"old": [
+15,
+15,
+0
+],
+"new": [
+15,
+15,
+0
+]
+},
+{
+"en": "reaction mechanism",
+"is": "hvarfgangur",
+"comp": [],
+"old": [
+23,
+20,
+0
+],
+"new": [
+23,
+23,
+0
+]
+},
+{
+"en": "reaction order",
+"is": "stig efnahvarfs",
+"comp": [],
+"old": [
+20,
+15,
+0
+],
+"new": [
+21,
+19,
+0
+]
+},
+{
+"en": "reaction quotient",
+"is": "hvarfstuðull",
+"comp": [],
+"old": [
+45,
+35,
+0
+],
+"new": [
+45,
+37,
+0
+]
+},
+{
+"en": "reactor coolant",
+"is": "kælivökvi kjarnaofns",
+"comp": [],
+"old": [
+4,
+3,
+0
+],
+"new": [
+4,
+4,
+0
+]
+},
+{
+"en": "relative biological effectiveness",
+"is": "hlutfallsleg líffræðileg virkni",
+"comp": [],
+"old": [
+2,
+2,
+0
+],
+"new": [
+2,
+2,
+0
+]
+},
+{
+"en": "representative element",
+"is": "aðalflokkafrumefni",
+"comp": [],
+"old": [
+13,
+6,
+0
+],
+"new": [
+13,
+13,
+0
+]
+},
+{
+"en": "representative metal",
+"is": "aðalflokkamálmur",
+"comp": [],
+"old": [
+34,
+16,
+0
+],
+"new": [
+34,
+34,
+0
+]
+},
+{
+"en": "resonance",
+"is": "vok",
+"comp": [
+"vokmynd"
+],
+"old": [
+51,
+4,
+29
+],
+"new": [
+50,
+13,
+33
+]
+},
+{
+"en": "resonance form",
+"is": "vokmynd",
+"comp": [],
+"old": [
+20,
+16,
+0
+],
+"new": [
+20,
+20,
+0
+]
+},
+{
+"en": "resonance hybrid",
+"is": "vokblendingur",
+"comp": [],
+"old": [
+6,
+0,
+0
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "resonance structure",
+"is": "vokmynd",
+"comp": [],
+"old": [
+17,
+6,
+0
+],
+"new": [
+17,
+17,
+0
+]
+},
+{
+"en": "reversible process",
+"is": "afturkræft ferli",
+"comp": [],
+"old": [
+5,
+3,
+0
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "reversible reaction",
+"is": "afturkræft efnahvarf",
+"comp": [],
+"old": [
+18,
+14,
+0
+],
+"new": [
+18,
+18,
+0
+]
+},
+{
+"en": "roentgen equivalent man",
+"is": "roentgen equivalent man",
+"comp": [],
+"old": [
+1,
+1,
+0
+],
+"new": [
+1,
+1,
+0
+]
+},
+{
+"en": "rounding",
+"is": "námundun",
+"comp": [],
+"old": [
+11,
+10,
+0
+],
+"new": [
+11,
+11,
+0
+]
+},
+{
+"en": "s orbital",
+"is": "s-svigrúm",
+"comp": [],
+"old": [
+30,
+30,
+0
+],
+"new": [
+30,
+30,
+0
+]
+},
+{
+"en": "s-p mixing",
+"is": "s-p blöndun",
+"comp": [],
+"old": [
+6,
+6,
+0
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "sacrificial anode",
+"is": "fórnaranóða",
+"comp": [],
+"old": [
+11,
+11,
+0
+],
+"new": [
+11,
+11,
+0
+]
+},
+{
+"en": "saturated hydrocarbon",
+"is": "mettað vetniskolefni",
+"comp": [],
+"old": [
+6,
+1,
+0
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "second transition series",
+"is": "önnur hliðarmálmaröðin",
+"comp": [],
+"old": [
+3,
+2,
+0
+],
+"new": [
+3,
+2,
+0
+]
+},
+{
+"en": "secondary cell",
+"is": "endurhlaðanlegt ker",
+"comp": [
+"endurhlaðanleg rafhlaða"
+],
+"old": [
+3,
+1,
+2
+],
+"new": [
+3,
+3,
+0
+]
+},
+{
+"en": "series",
+"is": "röð",
+"comp": [
+"raðtenging"
+],
+"old": [
+92,
+48,
+1
+],
+"new": [
+92,
+55,
+0
+]
+},
+{
+"en": "sigma bond",
+"is": "sigma tengi",
+"comp": [],
+"old": [
+2,
+2,
+0
+],
+"new": [
+2,
+2,
+0
+]
+},
+{
+"en": "significant figures",
+"is": "markverðir stafir",
+"comp": [
+"marktækir stafir"
+],
+"old": [
+61,
+60,
+0
+],
+"new": [
+61,
+61,
+0
+]
+},
+{
+"en": "silicate",
+"is": "sílíkat",
+"comp": [],
+"old": [
+14,
+2,
+0
+],
+"new": [
+14,
+14,
+0
+]
+},
+{
+"en": "simple cubic structure",
+"is": "einföld teningslaga bygging",
+"comp": [],
+"old": [
+10,
+6,
+0
+],
+"new": [
+10,
+9,
+0
+]
+},
+{
+"en": "simple cubic unit cell",
+"is": "einföld teningslaga grindareining",
+"comp": [
+"einföld rúmfrumugrindareining"
+],
+"old": [
+5,
+5,
+0
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "single bond",
+"is": "eintengi",
+"comp": [
+"einfalt tengi"
+],
+"old": [
+56,
+50,
+5
+],
+"new": [
+56,
+56,
+0
+]
+},
+{
+"en": "single-displacement reaction",
+"is": "einfalt skiptihvarf",
+"comp": [],
+"old": [
+1,
+0,
+0
+],
+"new": [
+1,
+1,
+0
+]
+},
+{
+"en": "skeletal structure",
+"is": "grindarmynd",
+"comp": [],
+"old": [
+8,
+8,
+0
+],
+"new": [
+8,
+8,
+0
+]
+},
+{
+"en": "smelting",
+"is": "málmbræðsla",
+"comp": [],
+"old": [
+8,
+2,
+0
+],
+"new": [
+8,
+8,
+0
+]
+},
+{
+"en": "solubility",
+"is": "leysni",
+"comp": [
+"leysanleiki"
+],
+"old": [
+182,
+177,
+3
+],
+"new": [
+183,
+183,
+0
+]
+},
+{
+"en": "soluble",
+"is": "auðleystur",
+"comp": [],
+"old": [
+99,
+50,
+0
+],
+"new": [
+99,
+65,
+0
+]
+},
+{
+"en": "solute",
+"is": "leyst efni",
+"comp": [
+"uppleyst efni"
+],
+"old": [
+140,
+131,
+0
+],
+"new": [
+140,
+138,
+0
+]
+},
+{
+"en": "solvation",
+"is": "leysing",
+"comp": [],
+"old": [
+7,
+5,
+0
+],
+"new": [
+7,
+7,
+0
+]
+},
+{
+"en": "sp hybrid orbital",
+"is": "sp-blendingssvigrúm",
+"comp": [],
+"old": [
+6,
+5,
+0
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "spatial isomers",
+"is": "rúmhverfur",
+"comp": [],
+"old": [
+4,
+4,
+0
+],
+"new": [
+4,
+4,
+0
+]
+},
+{
+"en": "specific heat capacity",
+"is": "eðlisvarmi",
+"comp": [],
+"old": [
+4,
+4,
+0
+],
+"new": [
+4,
+4,
+0
+]
+},
+{
+"en": "spontaneous change",
+"is": "sjálfgeng breyting",
+"comp": [],
+"old": [
+4,
+2,
+0
+],
+"new": [
+4,
+4,
+0
+]
+},
+{
+"en": "spontaneous process",
+"is": "sjálfgengt ferli",
+"comp": [],
+"old": [
+20,
+11,
+0
+],
+"new": [
+20,
+20,
+0
+]
+},
+{
+"en": "square planar",
+"is": "ferningslaga flatt",
+"comp": [],
+"old": [
+16,
+8,
+0
+],
+"new": [
+17,
+17,
+0
+]
+},
+{
+"en": "standard conditions of temperature and pressure",
+"is": "staðalaðstæður hitastigs og þrýstings",
+"comp": [],
+"old": [
+2,
+2,
+0
+],
+"new": [
+2,
+2,
+0
+]
+},
+{
+"en": "standard electrode potential",
+"is": "staðalraftroðsspenna",
+"comp": [],
+"old": [
+9,
+6,
+0
+],
+"new": [
+9,
+9,
+0
+]
+},
+{
+"en": "standard free energy change",
+"is": "staðalfríorkubreyting",
+"comp": [],
+"old": [
+30,
+2,
+0
+],
+"new": [
+31,
+31,
+0
+]
+},
+{
+"en": "standard hydrogen electrode",
+"is": "staðalvetnisraftroð",
+"comp": [
+"staðalvetnisskaut (SHE)"
+],
+"old": [
+5,
+4,
+0
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "standing wave",
+"is": "stæð bylgja",
+"comp": [
+"staðbylgja"
+],
+"old": [
+12,
+2,
+4
+],
+"new": [
+12,
+10,
+2
+]
+},
+{
+"en": "steam",
+"is": "gufa",
+"comp": [],
+"old": [
+29,
+25,
+0
+],
+"new": [
+29,
+23,
+0
+]
+},
+{
+"en": "stoichiometric factor",
+"is": "hlutfallaþáttur",
+"comp": [],
+"old": [
+13,
+5,
+0
+],
+"new": [
+13,
+6,
+0
+]
+},
+{
+"en": "strong electrolyte",
+"is": "sterkur rafkleyfi",
+"comp": [
+"sterk raflausn"
+],
+"old": [
+12,
+12,
+0
+],
+"new": [
+10,
+10,
+0
+]
+},
+{
+"en": "structural isomer",
+"is": "byggingarhverfa",
+"comp": [
+"byggingarisómera"
+],
+"old": [
+7,
+7,
+0
+],
+"new": [
+8,
+8,
+0
+]
+},
+{
+"en": "submerged",
+"is": "á kafi",
+"comp": [],
+"old": [
+12,
+7,
+0
+],
+"new": [
+12,
+12,
+0
+]
+},
+{
+"en": "subshell",
+"is": "undirhvolf",
+"comp": [],
+"old": [
+56,
+43,
+0
+],
+"new": [
+56,
+56,
+0
+]
+},
+{
+"en": "substituent",
+"is": "hliðarhópur",
+"comp": [],
+"old": [
+16,
+11,
+0
+],
+"new": [
+16,
+14,
+0
+]
+},
+{
+"en": "substitution reaction",
+"is": "skiptihvarf",
+"comp": [
+"skipthvarf"
+],
+"old": [
+5,
+5,
+0
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "supercritical fluid",
+"is": "yfirmarksvökvi",
+"comp": [],
+"old": [
+8,
+0,
+0
+],
+"new": [
+8,
+8,
+0
+]
+},
+{
+"en": "supersaturated",
+"is": "yfirmettaður",
+"comp": [],
+"old": [
+14,
+10,
+0
+],
+"new": [
+14,
+10,
+0
+]
+},
+{
+"en": "suspension",
+"is": "sviflausn",
+"comp": [
+"lausn"
+],
+"old": [
+10,
+1,
+6
+],
+"new": [
+10,
+9,
+1
+]
+},
+{
+"en": "temperature",
+"is": "hitastig",
+"comp": [
+"hiti"
+],
+"old": [
+697,
+625,
+10
+],
+"new": [
+705,
+638,
+4
+]
+},
+{
+"en": "termolecular reaction",
+"is": "þrísameindahvarf",
+"comp": [],
+"old": [
+3,
+1,
+0
+],
+"new": [
+3,
+2,
+0
+]
+},
+{
+"en": "tetrahedral",
+"is": "ferflötungur",
+"comp": [],
+"old": [
+71,
+66,
+0
+],
+"new": [
+72,
+70,
+0
+]
+},
+{
+"en": "tetrahedral hole",
+"is": "ferflötungshol",
+"comp": [
+"ferflötungshola"
+],
+"old": [
+17,
+16,
+0
+],
+"new": [
+17,
+17,
+0
+]
+},
+{
+"en": "theoretical yield",
+"is": "fræðilegar heimtur",
+"comp": [],
+"old": [
+12,
+12,
+0
+],
+"new": [
+12,
+12,
+0
+]
+},
+{
+"en": "thermal energy",
+"is": "varmaorka",
+"comp": [
+"hitaorka"
+],
+"old": [
+27,
+27,
+0
+],
+"new": [
+27,
+25,
+0
+]
+},
+{
+"en": "thermochemistry",
+"is": "varmaefnafræði",
+"comp": [
+"efnahvörfunarvarmafræði"
+],
+"old": [
+15,
+13,
+0
+],
+"new": [
+15,
+15,
+0
+]
+},
+{
+"en": "third transition series",
+"is": "þriðja hliðarmálmaröðin",
+"comp": [],
+"old": [
+5,
+5,
+0
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "titrant",
+"is": "títrantur",
+"comp": [
+"títrunarefni"
+],
+"old": [
+24,
+22,
+0
+],
+"new": [
+24,
+24,
+0
+]
+},
+{
+"en": "torr",
+"is": "torr",
+"comp": [],
+"old": [
+74,
+74,
+0
+],
+"new": [
+74,
+74,
+0
+]
+},
+{
+"en": "transmutation reaction",
+"is": "frumefnabreytingarhvarf",
+"comp": [],
+"old": [
+5,
+0,
+0
+],
+"new": [
+5,
+5,
+0
+]
+},
+{
+"en": "transuranium element",
+"is": "frumefni handan úrans",
+"comp": [],
+"old": [
+5,
+0,
+0
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "trigonal planar",
+"is": "þríhyrningslaga flatt",
+"comp": [
+"þríhyrnt flatt"
+],
+"old": [
+37,
+33,
+1
+],
+"new": [
+38,
+37,
+0
+]
+},
+{
+"en": "triple bond",
+"is": "þrítengi",
+"comp": [
+"þrefalt tengi"
+],
+"old": [
+38,
+37,
+1
+],
+"new": [
+38,
+38,
+0
+]
+},
+{
+"en": "Tyndall effect",
+"is": "Tyndall-hrif",
+"comp": [],
+"old": [
+2,
+2,
+0
+],
+"new": [
+2,
+2,
+0
+]
+},
+{
+"en": "unimolecular reaction",
+"is": "einsameindahvarf",
+"comp": [],
+"old": [
+6,
+4,
+0
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "unit conversion factor",
+"is": "breytistuðull eininga",
+"comp": [],
+"old": [
+13,
+1,
+0
+],
+"new": [
+13,
+7,
+0
+]
+},
+{
+"en": "vacancy",
+"is": "eyða",
+"comp": [
+"eyðuveila",
+"tóm"
+],
+"old": [
+3,
+0,
+0
+],
+"new": [
+3,
+3,
+0
+]
+},
+{
+"en": "valence",
+"is": "gildistala",
+"comp": [
+"gildi",
+"girðitala"
+],
+"old": [
+162,
+0,
+36
+],
+"new": [
+163,
+1,
+27
+]
+},
+{
+"en": "valence band",
+"is": "gildisborði",
+"comp": [],
+"old": [
+4,
+0,
+0
+],
+"new": [
+4,
+4,
+0
+]
+},
+{
+"en": "valence bond",
+"is": "gildistengi",
+"comp": [],
+"old": [
+23,
+9,
+0
+],
+"new": [
+24,
+24,
+0
+]
+},
+{
+"en": "valence electron",
+"is": "gildisrafeind",
+"comp": [],
+"old": [
+80,
+70,
+0
+],
+"new": [
+80,
+80,
+0
+]
+},
+{
+"en": "valence orbital",
+"is": "gildissvigrúm",
+"comp": [],
+"old": [
+13,
+10,
+0
+],
+"new": [
+13,
+13,
+0
+]
+},
+{
+"en": "valence shell",
+"is": "gildishvolf",
+"comp": [],
+"old": [
+51,
+24,
+0
+],
+"new": [
+51,
+48,
+0
+]
+},
+{
+"en": "valence shell electron-pair repulsion theory",
+"is": "kenningin um fráhrindingu rafeindapara í gildishvolfi",
+"comp": [],
+"old": [
+2,
+2,
+0
+],
+"new": [
+2,
+2,
+0
+]
+},
+{
+"en": "vapor pressure",
+"is": "gufunarþrýstingur",
+"comp": [
+"eimþrýstingur",
+"gufuþrýstingur"
+],
+"old": [
+76,
+60,
+16
+],
+"new": [
+78,
+77,
+1
+]
+},
+{
+"en": "vapor pressure of water",
+"is": "gufunarþrýstingur vatns",
+"comp": [],
+"old": [
+6,
+6,
+0
+],
+"new": [
+6,
+6,
+0
+]
+},
+{
+"en": "wave-particle duality",
+"is": "tvíeðli bylgju og eindar",
+"comp": [],
+"old": [
+7,
+7,
+0
+],
+"new": [
+7,
+6,
+0
+]
+},
+{
+"en": "weak electrolyte",
+"is": "veikur rafkleyfi",
+"comp": [
+"veik raflausn"
+],
+"old": [
+5,
+4,
+0
+],
+"new": [
+5,
+5,
+0
+]
+}
+]
