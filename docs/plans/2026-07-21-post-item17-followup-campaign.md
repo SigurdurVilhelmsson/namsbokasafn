@@ -93,6 +93,23 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-14, evening, last ([USER] confirms that the 13 December answers on group 5 carry to `d2b20edd3` and rules that the equation audit's scope changes nothing; a superseding decision record; #985 ready for review; the equation audit's header fixed as PR #1007; nothing synced) — RECORDS [USER]'S TWO ANSWERS
+
+- **[USER], 2026-12-14:** "Yes: my 13 Dec answers carry to d2b20edd3, and the equation audit's scope changes nothing. Write the superseding decision record on #1006's branch, then mark #985 ready for review and open the small PR fixing the equation audit's header comment."
+- **So group 5 is closed at `d2b20edd3`:** 1.8's quality-check leg and its term condition count as met at the commit the release ships. A change to chemistry's pages, Fable layer or English before the sync asks for the checks again on the new commit.
+- **The record:** `docs/decisions/2026-12-14-chemistry-release-qc-group5-confirmed.md` (`b394a37eb`, on this branch) supersedes `docs/decisions/2026-12-14-chemistry-release-qc-group5.md`, whose `Status:` line is the only line changed in it.
+- **#985 is ready for review** (`gh pr ready`, head `9d73d2215`). The merge is [USER]'s, as a merge commit.
+- **PR #1007, `fix/audit-equation-notation-header` (`6aaf64191`), from `main` at `d2b20edd3`:**
+  - The header of `tools/audit-equation-notation.js` no longer claims it scans rendered pages. It now names the files it reads and the checks that do read pages.
+  - It documents `--book`, which the parser reads, and says `--fix-check` is accepted and changes nothing; no code reads it.
+  - Comment only. The tool's output on `efnafraedi-2e` is byte-identical before and after, and with and without `--fix-check`. eslint, prettier and `docs:check` pass. Nothing cites it by hash, so it may merge any way.
+- **Not done:** nothing synced; #985, #1006 and #1007 are not merged; #982, #983 and the editor batch are not merged.
+- **Next:**
+  - **[USER]'s:** the preview (28); the teachers' message (29), which Claude drafts in Icelandic first; the written lift of the hold; then the sync with the one vefur deploy. #985, #1006 and #1007 whenever [USER] wishes; none holds the release up.
+  - **Apart from the release:** the editor batch, by 22 December and at the latest 28 December, each re-tested on this `main` first.
+- **Dashboard:** o05 and the "other" card follow this entry, as roll de, built on roll dd.
+- **This entry is on `docs/register-2026-12-14-release-batch-deployed`** (#1006). ⚠️ #1006 merges as a merge commit, never squashed.
+
 ### ⏭ 2026-12-14, evening, later (group 5's checks run again at `d2b20edd3`, the commit the release ships: every result equals 13 December's, and the only movement is in chapter 17's terms, towards the ruled words; the evidence is on this branch with its decision record; #985 is up to date with `main` and holds the term count at `d2b20edd3`; nothing new about the release, one thing new about an instrument, and two questions for [USER]; nothing synced) — RECORDS GROUP 5 AND ITS EVIDENCE (26, 27); ANNOTATES FOUR OLDER LINES
 
 - **Asked, [USER], 2026-12-14:** "Yes: run group 5's checks again at d2b20edd3 and prepare the evidence (26, 27), then record them on the release-batch register branch and roll the dashboard."
@@ -118,12 +135,14 @@
 - **The evidence (26, 27):**
   - **On this branch, `c2502a9bf` and `c5fc5a4b2`:** `test-results/chemistry-release-qc-2026-12-14/`, with the helper scripts (`fifth-check.mjs`, `fidelity-control.mjs`, `ruled-word-count.py`, `audit-replica.py`, `link-targets.py`, their paths made arguments), every output above and a README; and the decision record for group 5 that the 13 December rulings asked for, `docs/decisions/2026-12-14-chemistry-release-qc-group5.md`. The fifth check also needs the untracked schema files of `experiments/cnxml-validation-gate/external/`, which the README says.
     - ⚠️ **The decision record runs ahead of this entry.** It was written in `c2502a9bf`, before the equation audit's scope was measured and before [USER] has confirmed anything at `d2b20edd3`. So it is marked Accepted, says the five counted checks read the prepared pages, and says nothing new was found. It is frozen, so it is not edited: once [USER] answers the two questions under Next, a new record that names it in `Supersedes:` records the answers.
+      ✏️ *2026-12-14: superseded by `docs/decisions/2026-12-14-chemistry-release-qc-group5-confirmed.md` (the ⏭ 2026-12-14 entry for [USER]'s answers on group 5, above).*
   - **#985, brought up to date:** `main` merged in (`ec99dde59`, a merge, not a rebase, onto `9a0ab38c5`; the tree is the one `git merge-tree` predicted), then `9d73d2215` adds the term count at `d2b20edd3` (`results/2026-12-14-d2b20edd3/`) and a README section. The 2026-12-12 results stay as the dated run at `75f49acba`. Pushed as a fast-forward; its description says it merges with a merge commit, since the register cites its commits by hash. It is still a draft, and the merge is [USER]'s.
   - Neither touches a page or code the pipeline runs.
 - **Checked:** `npm run docs:check` exits 0 on both branches; the three tests that sweep evidence and docs folders pass (`no-claude-ai-links`, `envExampleCensus`, `removalSetLoader`); the added lines name no private page, path or address.
 - **Not done:** nothing synced; #985 is not merged and is still a draft; #982, #983 and the editor batch are not merged.
 - **Next:**
   - **[USER]'s, first:** to confirm Claude's reading that the 13 December answers carry to `d2b20edd3` because the run found nothing new (the 13 December entry says only that anything new goes to [USER]). And whether the equation audit's scope (above) changes anything.
+    ✏️ *2026-12-14: [USER] answered both: the answers carry, and the scope changes nothing (the ⏭ 2026-12-14 entry for [USER]'s answers on group 5, above).*
   - **[USER]'s:** the preview (28); the teachers' message (29), which Claude drafts in Icelandic first; the written lift of the hold; then the sync with the one vefur deploy. #985's merge, whenever [USER] wishes; it holds nothing up.
   - **Apart from the release:** the editor batch, by 22 December and at the latest 28 December, each re-tested on this `main` first.
 - **Dashboard:** o05 and the "other" card follow this entry, as roll dd, built on roll dc.
