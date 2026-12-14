@@ -1,0 +1,29 @@
+=== Equation Notation Audit ===
+Files: 1
+
+--- Source Notation Analysis ---
+Total equations: 2
+Total numbers in <m:mn>: 3
+  US format: 2
+  IS format: 1 (already localized in source)
+  Integers (no conversion needed): 0
+  MIXED notation equations: 1
+
+--- Conversion Verification ---
+Equations with US numbers verified: 1
+Passed: 1
+Issues: 0
+
+--- Idempotency Check (double-application safety) ---
+Equations tested: 1
+Idempotent: 1/1 (all safe)
+
+--- ISSUES ---
+
+  [MIXED-SOURCE] 02-structure/ch01/m00001-equations.json → eq-planted-mixed
+    Mixed US/IS notation in source MathML
+    - "1.5" (us)
+    - "2,5" (is)
+
+=== Summary ===
+Found 1 issue(s) requiring attention.

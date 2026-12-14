@@ -14,9 +14,12 @@ Everything ran in a throwaway git worktree at `d2b20edd3` with no local change b
 |---|---|---|---|
 | Render fidelity against §C206's baseline | `node tools/cnxml-render-fidelity-check.js --book efnafraedi-2e` | exit 0; 23 of 23 chapters clean, none skipped; 0 findings | `out/fidelity.txt` |
 | Its control | `node scripts/fidelity-control.mjs <checkout>`: one `<img>` removed from a ch15 page in memory | 0 findings as is; 2 with the picture removed (a cross-stage drop and an `img` shape drift) | `out/fidelity-control.txt` |
-| Equation notation | `node tools/audit-equation-notation.js` | exit 0; 0 issues | `out/equation-notation.txt` |
+| Equation notation | `node tools/audit-equation-notation.js` | exit 0; 0 issues in 5,644 equations; all 826 with a US-format number convert and convert idempotently | `out/equation-notation.txt` |
+| Its control | the same tool on a throwaway book holding one planted equation with mixed US/IS numbers (`out/equation-notation-control-book/`), run with that book's parent as the working directory | exit 1; it names the planted equation | `out/equation-notation-control.txt` |
 | Marker census | `grep -a -rl --include='*.html' -F '[[' books/efnafraedi-2e/05-publication/mt-preview` | 0 of 251 pages hold a raw `[[`. Control: the same command on a folder holding a copy of `14-0-introduction.html` with one marker planted finds it | `out/marker-census.txt` |
 | Page audit | `node tools/audit-render-output.js --book efnafraedi-2e --chapter <c> --track mt-preview --json`, for 0 to 21 and `appendices` | exit 0 on ch00 and 1 on the rest, as on 12 December; 391 issues; all 23 outputs byte-identical to 13 December's | `out/audit-render-output/` |
+| The same audit on live, for comparison (decision 25) | `python3 -I scripts/audit-replica.py <book dir> <live copy> <out dir>`: a replica of the audit's two main checks, run on the release and on a copy of the live pages | the release 388 issues, live 388 of the same kinds (140 id errors, 222 count warnings, 26 count errors); control: on the release the replica gives exactly the tool's 388, issue for issue; `repl.json` byte-identical to 13 December's | `out/audit-replica.txt`, `out/repl.json` |
+| Every in-page link finds its target (decision 25) | `python3 -I scripts/link-targets.py <book root> efnafraedi-2e <out json>` | the release: 1,073 links that point to a place on a page (977 on the same page, 95 to another chapter page, 1 to an appendix), every one finds its target; live: 1,072, every one finds its target; control: a planted page with one broken link exits 1 and names it | `out/link-targets-release.json`, `out/link-targets-live.json`, `out/link-targets-control.json` (its page: `out/link-targets-control-page.html`) |
 | The fifth check, the §C82 battery's output tier (R1 to R5) | `node scripts/fifth-check.mjs <checkout> <out dir> <schema tree>` | exit 0; see below | `out/fifth-check.json`, `out/fifth-check.log` |
 
 The term count (decision 23) ran on #985's branch, and its results are there: `experiments/terminology-consistency/results/2026-12-14-d2b20edd3/` and that README's section for 2026-12-14. 401 → 542 of 607 consistent taught terms on common ids, the number [USER] ruled on. The second, rougher count is here:
@@ -25,6 +28,20 @@ The term count (decision 23) ran on #985's branch, and its results are there: `e
 |---|---|---|---|
 | How often the ruled word stands where it should (the 2026-11-02 ruling set, 377 matchable rulings) | `python3 scripts/ruled-word-count.py <checkout of #985's branch> <ruling set> d2b20edd3 <out>` | 89.1% of 10,812 segment uses in the release against 62.6% of 10,769 on live; 86 uses carry a listed competitor instead (90 at `d966748d0`) | `out/ruled-word-count.json`, `out/ruled-word-count.txt` |
 | Its control | the same with `d966748d0` | reproduces 13 December's output byte for byte | `out/ruled-word-count-control-d966748d0.txt` |
+
+## What the equation audit reads
+
+The audit's header says it also scans the rendered pages. It does not: it reads the source MathML that extraction writes into `books/efnafraedi-2e/02-structure/` (121 equation files) and runs it through `localizeNumbersInMathML`, the function `cnxml-render.js` uses to turn US-format numbers into Icelandic ones. It checks that each conversion keeps every value and that applying it twice changes nothing. So it tests the conversion the published equations go through, on the release's own source equations, but not the pages themselves. The marker census and the fidelity check read the pages. It read the same files on 13 December.
+
+## The live comparison (decision 25)
+
+[USER] accepted the page audit's issues partly because live gives the same kinds, and because the missing ids break no link. Both are measured again here, at `d2b20edd3`, so the comparison does not depend on a live site that the sync will replace.
+
+- **The live copy** is vefur's static content for the book, measured byte-identical to the live site in all 256 files on 2026-12-14 (the ⏭ 2026-12-14 entry for the deploy).
+- **`scripts/audit-replica.py`** is 13 December's replica with its paths made arguments. The audit tool reads only the efni tree, so the replica repeats its two main checks (element counts and id preservation) in a form that can read either tree. On the release it reproduces the tool's 388 issues of those two kinds exactly; the tool's other 3 are image warnings in the appendices, which the replica does not repeat.
+- **`scripts/link-targets.py`** is new. It finds every `<a>` whose `href` points to a place on a page and checks that an element with that id is on the target page. It counts `<a>` elements only.
+- The release has one missing id fewer than live (12,690 against 12,691), as on 13 December. Its one extra link is the link from section 2.3 to a place in Appendix A, which live does not have. 13 December counted links on the release only.
+- About 108,000 of the pages' fragment `href`s are MathJax's internal `<use>` references; the link check leaves them out.
 
 ## The fifth check
 
@@ -49,5 +66,6 @@ R5 lists leaves whose whole text is untranslated English: names of authors, form
 ## What these checks cannot see
 
 - They read the prepared pages and the committed CNXML. They do not judge wording; the term counts show only whether a word is used consistently, or as ruled, not whether it is the right word.
-- The page audit's 391 issues are not judged here; [USER] accepted them as one group on 13 December (decision 25). Live gives 388 of the same kinds, and every one of the 1,073 in-page links found its target; both were measured on 13 December at `d966748d0` and not repeated. The audit's output is byte-identical at both commits.
+- The page audit's 391 issues are not judged here; [USER] accepted them as one group on 13 December (decision 25). The comparison with live above shows they are the kinds live has, not what they mean for a reader.
+- The equation audit does not read the pages (above).
 - The fidelity check compares element counts per chapter against the baseline Q4 accepted. A change of text inside existing elements, which is all chapter 17's run made, moves none of them.

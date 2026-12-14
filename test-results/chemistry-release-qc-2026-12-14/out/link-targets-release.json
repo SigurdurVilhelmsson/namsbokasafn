@@ -1,0 +1,11 @@
+{
+ "pages": 251,
+ "links": 1073,
+ "kinds": {
+  "same-page": 977,
+  "book-route": 95,
+  "appendix-route": 1
+ },
+ "missingTarget": [],
+ "unresolved": []
+}
