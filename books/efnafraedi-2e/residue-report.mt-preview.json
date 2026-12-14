@@ -1,11 +1,11 @@
 {
   "track": "mt-preview",
   "generatedBy": "cnxml-inject.js",
-  "generatedAt": "2026-12-07T20:35:41.982Z",
+  "generatedAt": "2026-12-14T14:22:11.298Z",
   "summary": {
     "modulesWithResidue": 7,
     "exactResidues": 90,
-    "ratioWarnings": 74,
+    "ratioWarnings": 75,
     "toleratedResidues": 4
   },
   "modules": {
@@ -740,6 +740,16 @@
         {
           "segmentId": "m68758:solution:fs-idm120199952",
           "ratio": 0.72
+        }
+      ],
+      "tolerated": []
+    },
+    "m68824": {
+      "exact": [],
+      "warnings": [
+        {
+          "segmentId": "m68824:para:fs-idp18466656",
+          "ratio": 0.71
         }
       ],
       "tolerated": []
