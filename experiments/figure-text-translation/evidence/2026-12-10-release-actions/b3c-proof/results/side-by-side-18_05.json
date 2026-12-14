@@ -1,0 +1,21 @@
+{
+ "a": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/render/committed-18_05.png",
+ "b": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/render/k4-18_05.png",
+ "devicePx": [
+  1568,
+  1018
+ ],
+ "pixels": 1596224,
+ "differAny": 6754,
+ "differOver8": 2001,
+ "differOver40": 0,
+ "bboxOver40": null,
+ "detailWindow": [
+  100,
+  240,
+  340,
+  400
+ ],
+ "detailWindowOver8": 946,
+ "maxDelta": 37
+}

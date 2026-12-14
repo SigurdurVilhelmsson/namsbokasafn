@@ -1,0 +1,112 @@
+{
+ "pages": 63,
+ "otherFiles": [
+  "books/efnafraedi-2e/05-publication/mt-preview/chapters/01/images/media/CNX_Chem_01_01_Electrolys_IS.svg",
+  "books/efnafraedi-2e/05-publication/mt-preview/chapters/10/images/media/CNX_Chem_10_03_VapPress1_IS.svg",
+  "books/efnafraedi-2e/05-publication/mt-preview/chapters/18/images/media/CNX_Chem_18_05_Electrolys_IS.svg",
+  "books/efnafraedi-2e/05-publication/mt-preview/chapters/20/images/media/CNX_Chem_20_04_kevpoly_IS.svg"
+ ],
+ "b1b": 355,
+ "b1bMismatch": [],
+ "special": [
+  {
+   "page": "books/efnafraedi-2e/05-publication/mt-preview/chapters/01/1-5-ovissa-i-maelingum-hittni-og-nakvaemni.html",
+   "figure": "fs-idm337865984",
+   "diff": [
+    "data-figure-review"
+   ],
+   "ok": true
+  },
+  {
+   "page": "books/efnafraedi-2e/05-publication/mt-preview/chapters/01/1-5-ovissa-i-maelingum-hittni-og-nakvaemni.html",
+   "img": "CNX_Chem_01_05_Measure_IS.svg",
+   "new_src": "CNX_Chem_01_05_Measure.jpg",
+   "old_wh": [
+    "624",
+    "357"
+   ],
+   "new_wh": [
+    "1300",
+    "743"
+   ],
+   "diff": [
+    "height",
+    "src",
+    "width"
+   ],
+   "ok": true
+  },
+  {
+   "page": "books/efnafraedi-2e/05-publication/mt-preview/chapters/10/10-3-fasabreytingar.html",
+   "figure": "CNX_Chem_10_03_VapPress1",
+   "diff": [
+    "data-figure-review"
+   ],
+   "ok": true
+  },
+  {
+   "page": "books/efnafraedi-2e/05-publication/mt-preview/chapters/10/10-3-fasabreytingar.html",
+   "img": "CNX_Chem_10_03_VapPress1_IS.svg",
+   "new_src": "CNX_Chem_10_03_VapPress1_IS.svg",
+   "old_wh": [
+    "564",
+    "217"
+   ],
+   "new_wh": [
+    "1300",
+    "500"
+   ],
+   "diff": [
+    "height",
+    "width"
+   ],
+   "ok": true
+  },
+  {
+   "page": "books/efnafraedi-2e/05-publication/mt-preview/chapters/12/12-4-heildud-hradalogmal.html",
+   "figure": "CNX_Chem_12_04_HPerDcmp",
+   "diff": [
+    "data-figure-review"
+   ],
+   "ok": true
+  },
+  {
+   "page": "books/efnafraedi-2e/05-publication/mt-preview/chapters/12/12-4-heildud-hradalogmal.html",
+   "img": "CNX_Chem_12_04_HPerDcmp_IS.svg",
+   "new_src": "CNX_Chem_12_04_HPerDcmp.jpg",
+   "old_wh": [
+    "545",
+    "191"
+   ],
+   "new_wh": [
+    "1000",
+    "315"
+   ],
+   "diff": [
+    "height",
+    "src",
+    "width"
+   ],
+   "ok": true
+  },
+  {
+   "page": "books/efnafraedi-2e/05-publication/mt-preview/chapters/20/20-4-amin-og-amid.html",
+   "img": "CNX_Chem_20_04_kevpoly_IS.svg",
+   "new_src": "CNX_Chem_20_04_kevpoly_IS.svg",
+   "old_wh": [
+    "576",
+    "397"
+   ],
+   "new_wh": [
+    "1300",
+    "897"
+   ],
+   "diff": [
+    "height",
+    "width"
+   ],
+   "ok": true
+  }
+ ],
+ "fail": []
+}

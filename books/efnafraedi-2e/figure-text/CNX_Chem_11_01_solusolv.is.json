@@ -1,19 +1,19 @@
 {
  "version": 1,
  "basename": "CNX_Chem_11_01_solusolv",
- "renderHash": "6c7bec1a05758268",
- "composedHash": "6c7bec1a05758268",
+ "renderHash": "54dc42a0fa33031e",
+ "composedHash": "54dc42a0fa33031e",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Step 1": "Skref 1",
   "Step 2": "Skref 2",
   "Step 3": "Skref 3",
   "Direct|formation|of solution": "Bein myndun lausnar",
   "Solvent": "Leysir",
-  "Solute": "Uppleysingur",
+  "Solute": "Leyst efni",
   "Expanded solvent": "Þaninn leysir",
-  "Expanded solute": "Þaninn uppleysingur"
+  "Expanded solute": "Þanið leyst efni"
  },
  "mtAlternatives": {
   "Expanded solvent": {

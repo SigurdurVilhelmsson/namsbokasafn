@@ -41,12 +41,18 @@
   let moduleData = null;
   let termData = null; // Per-segment term matches and issues
   /**
-   * Register §C267, [USER]'s ruling of 2026-11-29 (option A): the term QA issues are NOT SHOWN (the
-   * module's "hugtakavandamál" chip, the "Hugtakavandamál" filter and the per-segment list) until the
+   * Register §C267, [USER]'s ruling of 2026-11-29 (option A): the term QA issues are NOT SHOWN until the
    * QA population is defined. Measured first on the served chemistry text: 1.12 issues per segment,
    * 44.7% of segments flagged, and at least a third of the missing and tie flags on correct text. In a
    * study of editing effort a flag on correct text can prompt an edit the comparison then counts.
-   * The issues are still computed (GET /terms); only their display is off. One switch.
+   *
+   * One switch for all five displays of them: the module's "hugtakavandamál" chip, the "Hugtakavandamál"
+   * filter, the per-segment list, the head editor's "Hugtakafrávik" list (showReviewSummary) and the
+   * "Hugtakaviðvörun" message after a save (the last two: [USER], 2026-12-12). Only the display is off: the
+   * server still computes the issues for GET /terms, GET /terminology-report and a save's termWarnings.
+   *
+   * ⚠️ Before switching them back on: the "Hugtakafrávik" list has no limit on its terms and stands above
+   * the segment rows, which it pushed several screens down. It needs a limit or another place first.
    */
   const TERM_ISSUES_SHOWN = false;
   let repetitionData = {}; // segmentId → { suggestion: {is_text, book, chapter, module_id} }
@@ -144,20 +150,23 @@
   // ================================================================
 
   function draftKey() {
+    return draftPrefix() + tabGuard.tabId;
+  }
+
+  /**
+   * The signed-in person's drafts of the open unit, every tab's (§C218: a draft is offered only to the person who
+   * typed it). userStorage.scope throws until the id is known; loadModule waits for it before a unit opens.
+   */
+  function draftPrefix() {
     return (
-      'seg-draft:' +
+      userStorage.scope('seg-draft:') +
       currentBook +
       '/' +
       currentChapter +
       '/' +
       currentModuleId +
-      ':' +
-      tabGuard.tabId
+      ':'
     );
-  }
-
-  function draftPrefix() {
-    return 'seg-draft:' + currentBook + '/' + currentChapter + '/' + currentModuleId + ':';
   }
 
   /** Writes a draft value (this tab's, of the open unit, unless `key` names another); false when storage refused it. */
@@ -822,6 +831,15 @@
   // ================================================================
   // LOAD MODULE
   // ================================================================
+  /**
+   * §C218: whether `now`, a fresh answer to "who is signed in" (userStorage.signedInNow()), says this page is no
+   * longer its person's: someone else is signed in, or nobody is. `undefined` (the page could not ask) is not a change.
+   * @param {string|null|undefined} now
+   */
+  function signedInChanged(now) {
+    return now === null || (typeof now === 'string' && now !== userStorage.userId());
+  }
+
   async function loadModule(moduleId, { force = false } = {}) {
     if (!force && _loadingModuleId === moduleId) return; // already loading this module
     // Another unit while one is open: after a failed reload the module list is on screen above the open unit.
@@ -847,6 +865,33 @@
     }
 
     try {
+      // §C218: every draft key is the signed-in person's, so nothing opens until the page knows who that is. A page
+      // that cannot learn it goes to sign-in, as checkAuth does, and opens nothing.
+      if ((await userStorage.ready()) === null) {
+        window.location.href =
+          '/api/auth/login?redirect=' +
+          encodeURIComponent(window.location.pathname + window.location.search);
+        return;
+      }
+      // §C218: that id is the one this page learned, and someone else may have signed in since (another tab of the
+      // same browser). So ask who is signed in now. Someone else, or nobody: reload, which learns it again (nobody
+      // then goes to sign-in), and open and restore nothing here; reload() does not stop this script, so return at
+      // once. The reload fires the page's beforeunload, whose saveDraft stores the open pane's unsaved text, as any
+      // reload does. Could not ask (ruling R12c): open nothing. The error takes this function's own failure path, the
+      // catch below, as any failed open does: the module list again, one alert, and on a reload from an open pane the
+      // pane stays. Either way this open itself fetches, claims, renders and restores nothing and starts no timer.
+      // Opened over another open unit, it has already left that unit by the block above (confirmLeaveUnit, clearDraft,
+      // leaveModule), with the editor's consent, as on main for any open that then fails. Opening it with the restores
+      // skipped lost drafts: measured on Back, leaving the unit deleted the segment drafts it had not offered, and a
+      // reload of an open pane dropped its typed figure text; leaving it for another unit takes the same clearDraft
+      // (read from the code, not measured). Read from the code, the draft timer would also have removed this tab's own
+      // draft, which the skipped restore would have written back.
+      const now = await userStorage.signedInNow();
+      if (signedInChanged(now)) {
+        window.location.reload();
+        return;
+      }
+      if (now === undefined) throw new Error(UI.pipeline.connectionLost);
       moduleData = await fetchJson(`${API_BASE}/${currentBook}/${currentChapter}/${moduleId}`, {
         credentials: 'include',
       });
@@ -1032,6 +1077,15 @@
    */
   let figuresModuleId = null;
 
+  /**
+   * The unit (openUnit's key) the fold's open or closed state belongs to. Every unit opens folded; a reload of the same
+   * unit, after a save or a refusal, leaves the fold as the editor had it. leaveModule clears it.
+   */
+  let figureFoldUnit = null;
+
+  /** The role the figures on screen, or on their way, are drawn for: an admin can preview another with a unit open. */
+  let figuresRole = null;
+
   /** What is in the figure inputs right now, keyed the way the payload is. */
   function captureLiveFigureEdits() {
     const live = {};
@@ -1089,16 +1143,24 @@
    *        capturing would file the previous module's text under this one's id.
    * @param {{basename: string, blockKey: string}|null} [opts.justSaved]
    *
-   * A localStorage draft is restored on the NOT-preserve path, i.e. exactly the
-   * module-load one. It cannot live in `loadModule`: the inputs a draft writes
-   * into are created by `renderFigureCards`, which runs here and is not awaited
-   * there. `preserve` therefore selects between the two reasons a rebuild
-   * happens — a fresh module (restore) and a refresh after a save (carry over).
+   * What is typed is stored as a draft first, so it outlives this rebuild however
+   * it ends: fields again, no fields (the read-only list) or no answer. The draft
+   * is restored whenever there were no fields on screen to carry text from: a
+   * fresh module, or fields that come back after the read-only list. It cannot
+   * live in `loadModule`: the inputs a draft writes into are created by
+   * `renderFigureCards`, which runs here and is not awaited there.
    */
   async function loadFigures(moduleId, { preserve = false, justSaved = null } = {}) {
     const requestedModule = currentModuleId; // capture at call time
+    const role = getEffectiveRole();
+    figuresRole = role;
     // Read the inputs BEFORE the clear below destroys them.
-    const live = preserve && figuresModuleId === moduleId ? captureLiveFigureEdits() : {};
+    const carry = preserve && figuresModuleId === moduleId;
+    const live = carry ? captureLiveFigureEdits() : {};
+    figSaveDraft(justSaved);
+    const section = document.getElementById('figure-review-section');
+    if (section && figureFoldUnit !== openUnit()) section.open = false;
+    figureFoldUnit = openUnit();
     // Clear FIRST: a module with no reviewable figures must show none, and a
     // re-load must not stack a second copy of every card.
     figuresModuleId = null;
@@ -1110,11 +1172,17 @@
       if (!res.ok || currentModuleId !== requestedModule) return; // stale
       const data = await res.json();
       if (currentModuleId !== requestedModule) return; // stale after parse
+      if (figuresRole !== role) return; // the role preview changed meanwhile: a newer request draws them
       const figures = data.figures || [];
-      renderFigureCards(figures);
+      // The server names the roles its figure saves refuse (lib/heldBookWrites.js rolesRefused), so this page keeps no
+      // list of its own. For them there is nothing to type in, so nothing to carry, restore or draft either:
+      // figuresModuleId stays null, and a draft stored earlier is left as it is.
+      const readOnly = (data.readOnlyFor || []).includes(role);
+      renderFigureCards(figures, { readOnly });
+      if (readOnly) return;
       figuresModuleId = moduleId;
       applyFigureEdits(figureDrafts.unsavedFigureEdits(figures, live, justSaved));
-      if (!preserve) figRestoreDraft(figures);
+      if (!carry) figRestoreDraft(figures);
       figSaveDraft();
     } catch {
       // Advisory surface: a figure-review outage must never block segment work.
@@ -1126,10 +1194,16 @@
   // FIGURE DRAFTS (localStorage) — survive a reload, a crash, a closed tab
   // ================================================================
 
-  function figSaveDraft() {
+  /**
+   * Store what is typed into the figure fields and not saved; drop the stored draft when that is nothing.
+   * @param {{basename: string, blockKey?: string, note?: boolean}|null} [justSaved] what the server has just taken:
+   *        still on screen, and no longer unsaved
+   */
+  function figSaveDraft(justSaved = null) {
     // Guarded by figuresModuleId, not currentModuleId: see its docstring.
     if (!currentModuleId || figuresModuleId !== currentModuleId) return;
     const key = figureDrafts.figDraftKey(
+      userStorage.userId(),
       currentBook,
       currentChapter,
       currentModuleId,
@@ -1145,14 +1219,17 @@
         const card = row.closest('[data-figure-card]');
         if (!input || !card) continue;
         const basename = card.getAttribute('data-figure-card');
+        const blockKey = input.getAttribute('data-block-key');
+        if (justSaved?.basename === basename && justSaved.blockKey === blockKey) continue;
         unsaved[basename] = unsaved[basename] || { blocks: {} };
-        unsaved[basename].blocks[input.getAttribute('data-block-key')] = input.value;
+        unsaved[basename].blocks[blockKey] = input.value;
       }
       for (const noteInput of container.querySelectorAll('[data-figure-note-input]')) {
         if (!noteInput.value) continue;
         const card = noteInput.closest('[data-figure-card]');
         if (!card) continue;
         const basename = card.getAttribute('data-figure-card');
+        if (justSaved?.basename === basename && justSaved.note) continue;
         unsaved[basename] = unsaved[basename] || { blocks: {} };
         unsaved[basename].note = noteInput.value;
       }
@@ -1171,7 +1248,7 @@
 
   function figStartDraftTimer() {
     if (figDraftTimer) clearInterval(figDraftTimer);
-    figDraftTimer = setInterval(figSaveDraft, 5000);
+    figDraftTimer = setInterval(() => figSaveDraft(), 5000);
   }
 
   /**
@@ -1184,7 +1261,12 @@
    * editor has already dismissed.
    */
   function figRestoreDraft(figures) {
-    const prefix = figureDrafts.figDraftPrefix(currentBook, currentChapter, currentModuleId);
+    const prefix = figureDrafts.figDraftPrefix(
+      userStorage.userId(),
+      currentBook,
+      currentChapter,
+      currentModuleId
+    );
     const found = tabGuard.findNewestDraft(prefix);
     if (!found) return;
     try {
@@ -1196,22 +1278,36 @@
       // Through the same decision the rebuild uses: a draft older than the
       // server's own value must not resurrect text an editor already saved
       // elsewhere, and a figure that has since gone must not come back.
-      applyFigureEdits(figureDrafts.unsavedFigureEdits(figures, draft.figures || {}, null));
+      const edits = figureDrafts.unsavedFigureEdits(figures, draft.figures || {}, null);
+      applyFigureEdits(edits);
+      // The marker on the block is the only notice (see above), so the fold must not cover it.
+      if (Object.keys(edits).length) document.getElementById('figure-review-section').open = true;
       tabGuard.clearDraftsByPrefix(prefix);
     } catch {
       tabGuard.clearDraftsByPrefix(prefix);
     }
   }
 
-  function renderFigureCards(figures) {
+  /**
+   * @param {object[]} figures
+   * @param {{readOnly?: boolean}} [options] readOnly: for a reader whose figure saves the server refuses
+   */
+  function renderFigureCards(figures, { readOnly = false } = {}) {
     const container = figureCardsContainer();
     const section = document.getElementById('figure-review-section');
     if (!container || !section) return;
     container.replaceChildren();
     // A figure with no sidecar is not returned at all (there are ~1,500
     // untranslated OpenStax figures), so an empty list is the ordinary case.
-    section.style.display = figures.length ? 'block' : 'none';
-    for (const fig of figures) container.appendChild(renderFigureCard(fig));
+    // ⚠️ `visibility`, not `display`: the line keeps its space, so the rows below never move when it appears.
+    section.style.visibility = figures.length ? 'visible' : 'hidden';
+    const heading = document.getElementById('figure-review-heading');
+    if (heading && figures.length) {
+      const words = readOnly ? 'Þýddar myndir' : 'Myndatexti til yfirlestrar';
+      heading.textContent = `${words} (${figures.length})`;
+    }
+    const renderCard = readOnly ? renderFigureCardReadOnly : renderFigureCard;
+    for (const fig of figures) container.appendChild(renderCard(fig));
   }
 
   function figureWarning(text) {
@@ -1379,19 +1475,7 @@
     header.append(name, badge);
     card.appendChild(header);
 
-    // The picture the text belongs to. Rendered ONLY when the server offered a
-    // URL: a figure whose image has not been composed yet gets no element at
-    // all, rather than a broken-image icon on a card that is otherwise fine.
-    if (fig.imageUrl) {
-      const img = document.createElement('img');
-      img.className = 'figure-card-image';
-      img.setAttribute('data-figure-image', '');
-      img.alt = `Þýdd mynd: ${basename}`;
-      img.loading = 'lazy';
-      // Through the DOM, never innerHTML — the rule this whole card follows.
-      img.src = fig.imageUrl;
-      card.appendChild(img);
-    }
+    appendFigureImage(card, fig);
 
     // Only ever non-null once a review row exists (a flag or an approval note).
     if (fig.note) {
@@ -1455,6 +1539,59 @@
 
     actions.append(noteInput, approve, flag);
     card.appendChild(actions);
+    return card;
+  }
+
+  /**
+   * The picture the text belongs to. Rendered ONLY when the server offered a
+   * URL: a figure whose image has not been composed yet gets no element at
+   * all, rather than a broken-image icon on a card that is otherwise fine.
+   */
+  function appendFigureImage(card, fig) {
+    if (!fig.imageUrl) return;
+    const img = document.createElement('img');
+    img.className = 'figure-card-image';
+    img.setAttribute('data-figure-image', '');
+    img.alt = `Þýdd mynd: ${fig.basename}`;
+    img.loading = 'lazy';
+    // Through the DOM, never innerHTML — the rule this whole card follows.
+    img.src = fig.imageUrl;
+    card.appendChild(img);
+  }
+
+  /**
+   * A figure for reading: its name, its picture and its labels, English beside Icelandic. No field, button, review
+   * state, note or warning: those belong to a review this reader cannot do (the server refuses it).
+   */
+  function renderFigureCardReadOnly(fig) {
+    const card = document.createElement('section');
+    card.className = 'figure-card';
+    card.setAttribute('data-figure-card', fig.basename);
+
+    const header = document.createElement('header');
+    header.className = 'figure-card-header';
+    const name = document.createElement('code');
+    name.textContent = fig.basename;
+    header.appendChild(name);
+    card.appendChild(header);
+    appendFigureImage(card, fig);
+
+    const list = document.createElement('ul');
+    list.className = 'figure-blocks';
+    list.setAttribute('data-figure-blocks', '');
+    for (const [key, text] of Object.entries(fig.blocks || {})) {
+      const li = document.createElement('li');
+      li.className = 'figure-block';
+      const label = document.createElement('code');
+      label.className = 'figure-block-key';
+      label.textContent = key.replaceAll('|', ' '); // '|' is a line break in the picture
+      const is = document.createElement('span');
+      is.className = 'figure-block-text';
+      is.textContent = text == null ? '' : String(text);
+      li.append(label, is);
+      list.appendChild(li);
+    }
+    card.appendChild(list);
     return card;
   }
 
@@ -1602,7 +1739,7 @@
     const panel = document.getElementById('review-summary-panel');
     if (!panel) return;
     panel.style.display = isHeadEditor ? 'block' : 'none';
-    if (isHeadEditor) loadTerminologyReport();
+    if (isHeadEditor && TERM_ISSUES_SHOWN) loadTerminologyReport(); // §C267
   }
 
   /** Most ids to list per violation before collapsing the rest into a count. */
@@ -2886,10 +3023,10 @@
             ${conflictHtml}
           </td>
           <td class="col-en">
-            <div class="segment-content">${enHtml || '<em class="text-muted">' + UI.segmentEditor.noEnglish + '</em>'}</div>
+            <div class="segment-content" tabindex="0">${enHtml || '<em class="text-muted">' + UI.segmentEditor.noEnglish + '</em>'}</div>
           </td>
           <td class="col-is">
-            <div class="segment-content" id="is-${cssId(seg.segmentId)}">${isHtml || '<em class="text-muted">Engin þýðing</em>'}</div>${seg.suggestions ? `<div class="sugg-rulings" id="sugg-${cssId(seg.segmentId)}">${suggestionView.rulingsHtml}</div>` : ''}
+            <div class="segment-content" id="is-${cssId(seg.segmentId)}" tabindex="0">${isHtml || '<em class="text-muted">Engin þýðing</em>'}</div>${seg.suggestions ? `<div class="sugg-rulings" id="sugg-${cssId(seg.segmentId)}">${suggestionView.rulingsHtml}</div>` : ''}
             ${originalHint}
             ${mtFindingHtml}
             ${fableFlagHtml}
@@ -3476,8 +3613,14 @@
       const saveResult = await saveRetry.attempt(retryKey, saveUrl, saveOptions);
 
       // Live terminology QA (non-blocking): warn if the edit contradicts an
-      // approved term. Advisory only — the save already succeeded.
-      if (saveResult && Array.isArray(saveResult.termWarnings) && saveResult.termWarnings.length) {
+      // approved term. Advisory only — the save already succeeded. Not shown while
+      // TERM_ISSUES_SHOWN is off (§C267).
+      if (
+        TERM_ISSUES_SHOWN &&
+        saveResult &&
+        Array.isArray(saveResult.termWarnings) &&
+        saveResult.termWarnings.length
+      ) {
         // ⚠️ THE SERVER'S OWN `message`, NOT A RECONSTRUCTION — whole-branch
         // review, 2026-08-11. This used to rebuild the text from `english` and
         // `expected` and append a hardcoded "fannst ekki í þýðingunni", which is
@@ -4203,6 +4346,7 @@
     document.getElementById('editor-container').style.display = 'none';
     document.getElementById('module-selector').style.display = 'block';
     document.getElementById('save-status-bar').style.display = 'none';
+    figureFoldUnit = null; // opened again, the unit starts with its figures folded
     moduleData = null;
     termData = null;
     repetitionData = {};
@@ -4867,6 +5011,10 @@
     if (currentModuleId) {
       showPipelinePanel();
       showApplyPanel();
+    }
+    // layout.js also sends this event when nothing changed, and an open unit's figures are then left alone.
+    if (openUnit() && getEffectiveRole() !== figuresRole) {
+      loadFigures(currentModuleId, { preserve: true });
     }
   });
 
@@ -5712,6 +5860,21 @@
     storeUnwritten();
     if (dirtyEdits.size > 0 || heldDrafts.size > 0) saveDraft();
   });
+
+  /**
+   * §C218: a page restored from the back-forward cache keeps the person it learned and the unit it had open, while
+   * someone else may have signed in meanwhile in this same tab. So it asks again who is signed in: someone else, or
+   * nobody, and it reloads, which learns it again. Could not ask: it stays as it is. A page that never learned
+   * anyone has nothing of anyone's to protect. Returns the ask, for a test to wait on.
+   * @param {PageTransitionEvent} event
+   */
+  function askAgainOnRestore(event) {
+    if (!event.persisted || typeof userStorage.userId() !== 'string') return undefined;
+    return userStorage.signedInNow().then((now) => {
+      if (signedInChanged(now)) window.location.reload();
+    });
+  }
+  window.addEventListener('pageshow', askAgainOnRestore);
 
   // ================================================================
   // INIT

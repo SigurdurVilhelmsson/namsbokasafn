@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_21_04_Fission2",
- "renderHash": "de658578ebe1d8e0",
- "composedHash": "de658578ebe1d8e0",
+ "renderHash": "63e5094201a14266",
+ "composedHash": "63e5094201a14266",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Mass number": "Massatala",
-  "Fission yield (%)": "Klofningsafrakstur (%)"
+  "Fission yield (%)": "Klofnunarheimtur (%)"
  },
  "mtAlternatives": {
   "Fission yield (%)": {

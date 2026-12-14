@@ -42,12 +42,22 @@ the RGB an SVG renders them as: the operands are exact, the RGB is a conversion.
         dx-only move of a slanted line would change its angle). Only that end's x operand is rewritten,
         so the other end and the line's `cm` stay as they are. The geometric endpoint moves; the cap
         style is unchanged. `dx` only - an absolute `to` is an unknown field here.
+    {"op": "drop-form", "select": [<form>, ...]}
+        stop drawing each selected form XObject: its `Do` is removed, and nothing else. For English that is
+        OUTLINES inside a form (a label's drop shadow), which strip-text.py cannot remove because it is not
+        text ([USER] 2026-12-12, figure register ㉓).
+    {"op": "outline-text", "select": [<line>, ...]}
+        turn each selected ONE-GLYPH line into a filled path: the outline the PDF's own embedded font has for
+        it, at the same place and in the same colour. For a symbol that belongs to the drawing and that no web
+        font draws (a brace joining two lines): as text the composer would hand it to the reader's fallback
+        font, at that font's size and height. Never for a word: an outline cannot be searched or translated.
 
     <path> = {"paint": "fill"|"stroke", "colour": [op, n...], "bbox": [x0, y0, x1, y1]}
              bbox = the path's points INCLUDING Bezier control points, in page space (no line width).
     <line> = {"text": "<the line's string bytes, latin-1 decoded>", "origin": [x, y]}
+    <form> = {"name": "/Fm4", "bbox": [x0, y0, x1, y1]}   bbox = the form's /BBox where this `Do` places it
 
-`python3 artworkedits.py --inventory <staged pdf>` prints every painted path and text line of page 1
+`python3 artworkedits.py --inventory <staged pdf>` prints every painted path, text line and form of page 1
 with its selector in exactly this shape, so an entry is authored from repo tooling.
 
 REFUSALS - `ArtworkEditError.reason` is a CONTRACT (figure-prepare.py reports `artworkEdits refused:
@@ -61,6 +71,9 @@ REFUSALS - `ArtworkEditError.reason` is a CONTRACT (figure-prepare.py reports `a
   the rewrite  not-a-rect, not-a-line, not-horizontal, not-axis-aligned (a rotated, skewed or flipped
                CTM or text matrix), malformed-operator (a `'` or `"` this edit must rewrite whose operands
                are not (string) / (aw, ac, string)),
+               not-one-glyph (outline-text on a line that is not one show operator with one character),
+               no-outline (its font is not an embedded Type1C whose /Differences names the character, or the
+               text state has spacing, scaling, rise or a render mode the path would not repeat),
                no-positioning-op, edge-inverts (an edge or line end reaching or crossing the other one),
                clip-path (move-paths on a path that also sets the clip: `W`/`W*` before its paint)
   the check    verify-failed
@@ -76,7 +89,7 @@ bytes stage_artwork wrote, and its prepare.json carries no `artworkEdits` key.
 
 LIMITS, STATED:
   - Only the page's own content stream is read: a path or line inside a form XObject matches nothing
-    and refuses `select-none`.
+    and refuses `select-none`. A whole form can only be dropped (`drop-form`).
   - A fill+stroke paint (`B`, `b`, ...) is not selectable, nor is a path painted with no colour
     operator in force, nor one whose colour operands are names (a pattern).
   - Selectors are matched against the STAGED PDF: for a `.pdf` artwork that is the source, byte for
@@ -113,9 +126,12 @@ OPS = {
     'move-edge': ({'op', 'edge', 'select'}, {'note', 'to', 'dx'}),
     'move-text': ({'op', 'select'}, {'note', 'dx', 'dy'}),
     'move-line-end': ({'op', 'edge', 'dx', 'select'}, {'note'}),
+    'drop-form': ({'op', 'select'}, {'note'}),
+    'outline-text': ({'op', 'select'}, {'note'}),
 }
 PATH_FIELDS = {'paint', 'colour', 'bbox'}
 LINE_FIELDS = {'text', 'origin'}
+FORM_FIELDS = {'name', 'bbox'}
 
 PATH_CONSTRUCT = {'m', 'l', 'c', 'v', 'y', 'h', 're'}
 PAINT = {'S': 'stroke', 's': 'stroke', 'f': 'fill', 'F': 'fill', 'f*': 'fill',
@@ -204,7 +220,7 @@ def for_figure(table, basename):
             for axis in ('dx', 'dy'):
                 if axis in op and not _num(op[axis]):
                     raise ArtworkEditError('bad-field', f'{w}.{axis} must be a number')
-        elif not _num(op['dx']):
+        elif 'dx' in required and not _num(op['dx']):
             raise ArtworkEditError('bad-field', f'{w}.dx must be a number')
         sel = op['select']
         if not isinstance(sel, list) or not sel:
@@ -213,16 +229,21 @@ def for_figure(table, basename):
             ws = f'{w}.select[{j}]'
             if not isinstance(s, dict):
                 raise ArtworkEditError('bad-field', f'{ws} is {_kind(s)}')
-            fields = LINE_FIELDS if name == 'move-text' else PATH_FIELDS
+            fields = {'move-text': LINE_FIELDS, 'outline-text': LINE_FIELDS,
+                      'drop-form': FORM_FIELDS}.get(name, PATH_FIELDS)
             if set(s) != fields:
                 raise ArtworkEditError('unknown-field' if set(s) - fields else 'missing-field',
                                        f'{ws} must have exactly {sorted(fields)}, has {sorted(s)}')
-            if name == 'move-text':
+            if name in ('move-text', 'outline-text'):
                 if not isinstance(s['text'], str) or not s['text']:
                     raise ArtworkEditError('bad-field', f'{ws}.text must be a non-empty string')
                 o = s['origin']
                 if not (isinstance(o, list) and len(o) == 2 and all(_num(x) for x in o)):
                     raise ArtworkEditError('bad-field', f'{ws}.origin must be [x, y]')
+            elif name == 'drop-form':
+                if not isinstance(s['name'], str) or not s['name'].startswith('/'):
+                    raise ArtworkEditError('bad-field', f'{ws}.name must be a form name such as /Fm4')
+                _check_bbox(s['bbox'], ws)
             else:
                 if s['paint'] not in ('fill', 'stroke'):
                     raise ArtworkEditError('bad-field', f'{ws}.paint must be fill or stroke')
@@ -390,6 +411,8 @@ def plan(pikepdf, instructions, ops, where):
     paths, lines = inventory(pikepdf, instructions)
     path_dx, edges, text_d, line_ends, taken, summary = {}, {}, {}, {}, {}, []
     for k, op in enumerate(ops):
+        if op['op'] in ('drop-form', 'outline-text'):
+            continue                                    # done before this walk: drop_forms, outline_text
         w = f'{where}[{k}]'
         done = []
         for j, s in enumerate(op['select']):
@@ -635,6 +658,161 @@ def _verify(pikepdf, old_paths, old_lines, new_instr, path_dx, edges, text_d, ol
                                                     f'{new_t[k] if k < len(new_t) else None}')
 
 
+def forms(pikepdf, page, instructions):
+    """-> [{at: instruction index, name, bbox}] for every form XObject the page draws: /BBox through the
+    form's /Matrix and the CTM in force at its `Do`, in page space."""
+    xobjects = page.get('/Resources', {}).get('/XObject', {})
+    ctm, stack, out = IDENT, [], []
+    for i, ins in enumerate(instructions):
+        if isinstance(ins, pikepdf.ContentStreamInlineImage):
+            continue
+        op = str(ins.operator)
+        if op == 'q':
+            stack.append(ctm)
+        elif op == 'Q':
+            ctm = stack.pop() if stack else ctm
+        elif op == 'cm':
+            ctm = _mul(tuple(_D(x) for x in ins.operands), ctm)
+        elif op == 'Do':
+            name = str(ins.operands[0])
+            form = xobjects.get(name)
+            if form is None or form.get('/Subtype') != '/Form':
+                continue
+            m = _mul(tuple(_D(x) for x in form.get('/Matrix', [1, 0, 0, 1, 0, 0])), ctm)
+            x0, y0, x1, y1 = (_D(x) for x in form['/BBox'])
+            pts = [_apply(m, x, y) for x in (x0, x1) for y in (y0, y1)]
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            out.append(dict(at=i, name=name, bbox=(min(xs), min(ys), max(xs), max(ys))))
+    return out
+
+
+def drop_forms(pikepdf, page, instructions, ops, where):
+    """The `drop-form` ops. -> (the instructions without the selected `Do`s, the summary entries). Each
+    selector must match exactly one drawn form, and no form may be selected twice."""
+    have, taken, summary = forms(pikepdf, page, instructions), {}, []
+    for k, op in enumerate(ops):
+        if op['op'] != 'drop-form':
+            continue
+        done = []
+        for j, s in enumerate(op['select']):
+            w = f'{where}[{k}].select[{j}]'
+            hits = [f for f in have
+                    if f['name'] == s['name'] and all(_close(a, b, TOL) for a, b in zip(f['bbox'], s['bbox']))]
+            if len(hits) != 1:
+                raise ArtworkEditError('select-ambiguous' if hits else 'select-none',
+                                       f'{w} {s!r} matches {len(hits)} drawn forms on page 1')
+            if hits[0]['at'] in taken:
+                raise ArtworkEditError('select-overlap', f'{w} selects the form {taken[hits[0]["at"]]} already selected')
+            taken[hits[0]['at']] = w
+            done.append(dict(name=s['name'], bbox=_fmt(hits[0]['bbox'])))
+        summary.append(dict(op='drop-form', selected=len(done), objects=done))
+    return [ins for i, ins in enumerate(instructions) if i not in taken], summary
+
+
+def _glyph_outline(pikepdf, page, font_name, code, w):
+    """-> the PDF path operators [(operands, operator)] of the glyph `code` draws in the page font
+    `font_name`, in the font's own 1000-unit space. `no-outline` unless the embedded program can say."""
+    from fontTools.cffLib import CFFFontSet          # pylibs, like pikepdf: imported by a run that needs it
+    from fontTools.pens.recordingPen import RecordingPen
+    import io
+    font = page.get('/Resources', {}).get('/Font', {}).get(font_name)
+    encoding = font.get('/Encoding') if font is not None else None
+    name, at = None, None
+    for x in encoding.get('/Differences', []) if isinstance(encoding, pikepdf.Dictionary) else []:
+        if not isinstance(x, pikepdf.Name):
+            at = int(x)                     # `<code> /name /name ...`: the names take the codes from here on
+            continue
+        if at == code:
+            name = str(x)[1:]
+        at += 1
+    program = (font.get('/FontDescriptor') or {}).get('/FontFile3') if font is not None else None
+    if name is None or program is None or str(program.get('/Subtype')) != '/Type1C':
+        raise ArtworkEditError('no-outline', f'{w}: font {font_name} gives character {code} no embedded Type1C outline')
+    fonts = CFFFontSet()
+    fonts.decompile(io.BytesIO(program.read_bytes()), None)
+    top = fonts[fonts.fontNames[0]]
+    if name not in top.CharStrings or list(top.FontMatrix) != [0.001, 0, 0, 0.001, 0, 0]:
+        raise ArtworkEditError('no-outline', f'{w}: the embedded font of {font_name} has no plain glyph {name!r}')
+    pen = RecordingPen()
+    top.CharStrings[name].draw(pen)
+    out = []
+    for verb, pts in pen.value:
+        if verb not in ('moveTo', 'lineTo', 'curveTo', 'closePath', 'endPath'):
+            raise ArtworkEditError('no-outline', f'{w}: glyph {name!r} uses {verb}')
+        if verb != 'endPath':
+            out.append(([_D(round(v, 3)) for p in pts for v in p],
+                        {'moveTo': 'm', 'lineTo': 'l', 'curveTo': 'c', 'closePath': 'h'}[verb]))
+    if not out:
+        raise ArtworkEditError('no-outline', f'{w}: glyph {name!r} draws nothing')
+    return out
+
+
+def outline_text(pikepdf, page, instructions, ops, where):
+    """The `outline-text` ops. -> (the instructions with each selected glyph's show operator gone and its
+    outline filled straight after that text object's `ET`, the summary entries)."""
+    wanted = [(k, op) for k, op in enumerate(ops) if op['op'] == 'outline-text']
+    if not wanted:
+        return instructions, []
+    CSI, O = pikepdf.ContentStreamInstruction, pikepdf.Operator
+    _, lines = inventory(pikepdf, instructions)
+    # The text state at every show operator: what the outline needs, or what makes it refuse.
+    state, stack, shows = dict(font=None, size=None, fill=None, plain={}), [], {}
+    for i, ins in enumerate(instructions):
+        if isinstance(ins, pikepdf.ContentStreamInlineImage):
+            continue
+        op, args = str(ins.operator), list(ins.operands)
+        if op == 'q':
+            stack.append(dict(state))
+        elif op == 'Q' and stack:
+            state = stack.pop()
+        elif op == 'Tf':
+            state = dict(state, font=str(args[0]), size=_D(args[1]))
+        elif op in ('Tc', 'Tw', 'Tz', 'Ts', 'Tr'):
+            state = dict(state, plain={**state['plain'], op: _D(args[0]) == (100 if op == 'Tz' else 0)})
+        elif op in FILL_COLOUR_OPS:
+            state = dict(state, fill=ins)
+        elif op in SHOW_OPS:
+            shows[i] = state
+    gone, after, taken, summary = set(), {}, {}, []
+    for k, op in wanted:
+        done = []
+        for j, s in enumerate(op['select']):
+            w = f'{where}[{k}].select[{j}]'
+            hits = [n for n, l in enumerate(lines) if _match_line(l, s)]
+            if len(hits) != 1:
+                raise ArtworkEditError('select-ambiguous' if hits else 'select-none',
+                                       f'{w} {s!r} matches {len(hits)} lines on page 1')
+            n = hits[0]
+            if n in taken:
+                raise ArtworkEditError('select-overlap', f'{w} selects the line {taken[n]} already selected')
+            taken[n] = w
+            l = lines[n]
+            stop = next(i for i in range((l['pos'] or 0) + 1, len(instructions))
+                        if str(getattr(instructions[i], 'operator', '')) in {*POS_OPS, *QUOTE_OPS, 'ET'})
+            here = [i for i in shows if l['pos'] is not None and l['pos'] < i < stop]
+            # A TJ may also hold numbers, and one before the string moves the glyph off the line's origin.
+            shown = list(instructions[here[0]].operands)[-1] if len(here) == 1 else None
+            if l['quote'] or len(here) != 1 or len(l['text']) != 1 or (isinstance(shown, pikepdf.Array) and len(shown) != 1):
+                raise ArtworkEditError('not-one-glyph', f'{w} {s["text"]!r} is not one show operator with one character')
+            at = here[0]
+            st = shows[at]
+            # sc / scn name a colour only together with the colour space in force, which `fill` does not hold.
+            if (not all(st['plain'].values()) or st['fill'] is None or st['font'] is None
+                    or str(st['fill'].operator) in ('sc', 'scn')):
+                raise ArtworkEditError('no-outline', f'{w}: the text state in force is not plain')
+            scale = st['size'] / 1000
+            et = next(i for i in range(at, len(instructions)) if str(getattr(instructions[i], 'operator', '')) == 'ET')
+            glyph = _glyph_outline(pikepdf, page, st['font'], ord(l['text']), w)
+            after.setdefault(et, []).extend(
+                [CSI([], O('q')), st['fill'],
+                 CSI(list(_mul((scale, Decimal(0), Decimal(0), scale, Decimal(0), Decimal(0)), l['tlm'])), O('cm')),
+                 *[CSI(a, O(o)) for a, o in glyph], CSI([], O('f')), CSI([], O('Q'))])
+            gone.add(at)
+            done.append(dict(text=l['text'], origin=_fmt(l['origin'])))
+        summary.append(dict(op='outline-text', selected=len(done), objects=done))
+    return [x for i, ins in enumerate(instructions) for x in ([] if i in gone else [ins]) + after.get(i, [])], summary
+
+
 def apply_to_pdf(pdf_path, ops, where):
     """Rewrite page 1 of `pdf_path` IN PLACE (via a .tmp + rename) under `ops`. -> the summary list."""
     import pikepdf
@@ -642,14 +820,15 @@ def apply_to_pdf(pdf_path, ops, where):
     tmp = pdf_path.with_name(pdf_path.name + '.edit.tmp')
     with pikepdf.open(str(pdf_path)) as pdf:
         page = pdf.pages[0]
-        instr = list(pikepdf.parse_content_stream(page))
+        instr, dropped = drop_forms(pikepdf, page, list(pikepdf.parse_content_stream(page)), ops, where)
+        instr, outlined = outline_text(pikepdf, page, instr, ops, where)
         paths, lines, path_dx, edges, text_d, line_ends, summary = plan(pikepdf, instr, ops, where)
         new = rewrite(pikepdf, instr, paths, lines, path_dx, edges, text_d, line_ends)
         _verify(pikepdf, paths, lines, new, path_dx, edges, text_d, instr)
         page.Contents = pdf.make_stream(pikepdf.unparse_content_stream(new))
         pdf.save(str(tmp), deterministic_id=True)
     os.replace(tmp, pdf_path)
-    return summary
+    return dropped + outlined + summary
 
 
 def apply_for_figure(pdf_path, basename, config_path=CONFIG_PATH):
@@ -685,11 +864,13 @@ def _selector_of(p):
 
 
 def inventory_report(pdf_path):
-    """-> {pdf, paths, lines}: every painted path and text line of page 1, each with the selector an
+    """-> {pdf, paths, lines, forms}: every painted path, text line and form of page 1, each with the selector an
     `artworkEdits` op would use to pick it (null and a `why` when it cannot be selected)."""
     import pikepdf
     with pikepdf.open(str(pdf_path)) as pdf:
         instr = list(pikepdf.parse_content_stream(pdf.pages[0]))
+        out_forms = [{'index': n, 'select': {'name': f['name'], 'bbox': _fmt(f['bbox'])}}
+                     for n, f in enumerate(forms(pikepdf, pdf.pages[0], instr))]
     paths, lines = inventory(pikepdf, instr)
     out_paths = []
     for n, p in enumerate(paths):
@@ -702,12 +883,12 @@ def inventory_report(pdf_path):
     out_lines = [{'index': n, 'bt': ln['bt'], 'positioning': ln['posop'], 'quote': ln['quote'],
                   'select': {'text': ln['text'], 'origin': _fmt(ln['origin'])}}
                  for n, ln in enumerate(lines)]
-    return {'pdf': str(pdf_path), 'paths': out_paths, 'lines': out_lines}
+    return {'pdf': str(pdf_path), 'paths': out_paths, 'lines': out_lines, 'forms': out_forms}
 
 
 def main(argv):
     parser = argparse.ArgumentParser(
-        description='Print every painted path and text line of a STAGED artwork PDF with its '
+        description='Print every painted path, text line and form of a STAGED artwork PDF with its '
                     'artworkEdits selector (PDF page space, pt, y up).')
     parser.add_argument('--inventory', required=True, metavar='PDF',
                         help="the staged artwork, i.e. figure-prepare.py's <out>/<basename>.pdf")

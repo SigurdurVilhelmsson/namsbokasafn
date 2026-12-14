@@ -1,12 +1,12 @@
 {
  "version": 1,
  "basename": "CNX_Chem_00_BB_Dependence_img",
- "renderHash": "d16716237cd5e71b",
- "composedHash": "d16716237cd5e71b",
+ "renderHash": "02ec603974bf4109",
+ "composedHash": "02ec603974bf4109",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Dependence of y on x": "Fylgni y við x"
+  "Dependence of y on x": "Hvernig y er háð x"
  },
  "mtJoined": {
   "status": "single-label",

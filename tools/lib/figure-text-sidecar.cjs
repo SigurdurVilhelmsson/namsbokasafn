@@ -68,7 +68,10 @@ const SIDECAR_VERSION = 1;
  * applied at prepare), `anchorExclusions` (R-20: M1 turned off for named block keys) and
  * `sourceAlignedBoxes` (R-5c2: a figure's boxes keep the source's alignment;
  * docs/decisions/2026-10-07-hazdiamond-keeps-source-box-alignment.md). PR-B filled them for
- * FoodLabel, HazDiamond and PentIso, and added FoodLabel's two held bullets.
+ * FoodLabel, HazDiamond and PentIso, and added FoodLabel's two held bullets. Two tables came later,
+ * each EMPTY when it was added: `maskSupersample` (B3) and `labelPlacements` (㉓). `artworkPins` is
+ * older than '6' and joined the pinned tables on 2026-12-12 with four entries. Which entries the pixel
+ * tables carry under this version, and by which route, is COMPOSER_TABLES_PIN's comment.
  *
  * THE RULE FROM HERE: skip a bump only if no sidecar carries `state` AND prod holds no figure
  * approval up to the deploy that carries the change (editors approve against prod's own checkout of

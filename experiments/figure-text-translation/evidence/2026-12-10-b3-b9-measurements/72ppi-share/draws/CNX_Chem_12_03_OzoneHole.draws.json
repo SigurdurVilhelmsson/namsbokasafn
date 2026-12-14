@@ -1,0 +1,34 @@
+{
+ "name": "CNX_Chem_12_03_OzoneHole",
+ "draws": [
+  {
+   "use": 0,
+   "image": "source-5",
+   "px": [
+    716.0,
+    716.0
+   ],
+   "in_mask": false,
+   "ppi": [
+    163.13
+   ]
+  },
+  {
+   "use": 1,
+   "image": "source-5",
+   "px": [
+    716.0,
+    716.0
+   ],
+   "in_mask": false,
+   "ppi": [
+    71.99
+   ]
+  }
+ ],
+ "hide_below": 100.0,
+ "hidden_uses": [
+  1
+ ],
+ "mixed_uses": []
+}

@@ -1,0 +1,21 @@
+{
+ "before": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/inert-final2/CNX_Chem_01_01_Electrolys/artwork.svg",
+ "k3": {
+  "after": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/smoke-final/e01_01-k3/artwork.svg",
+  "grown": 511,
+  "maxOutwardPt": 0.333333,
+  "imagesWithOutward": 25,
+  "maxInwardPt": 0.666667,
+  "imagesInwardOver1/k": 399,
+  "imagesInwardOver1-1/k": 0
+ },
+ "k4": {
+  "after": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/smoke-final/e01_01-k4/artwork.svg",
+  "grown": 511,
+  "maxOutwardPt": 0.25,
+  "imagesWithOutward": 5,
+  "maxInwardPt": 0.75,
+  "imagesInwardOver1/k": 468,
+  "imagesInwardOver1-1/k": 0
+ }
+}

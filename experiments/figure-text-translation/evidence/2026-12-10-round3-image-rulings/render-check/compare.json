@@ -1,0 +1,939 @@
+{
+ "pages": 20,
+ "otherFiles": [],
+ "untracked": [],
+ "actual": [
+  {
+   "page": "07/7-3-lewis-takn-og-lewis-myndir.html",
+   "srcOld": "CNX_Chem_07_03_XY4struc_img.jpg",
+   "srcNew": "CNX_Chem_07_03_XY4struc_img.jpg",
+   "old": [
+    726,
+    215
+   ],
+   "new": [
+    436,
+    129
+   ]
+  },
+  {
+   "page": "07/7-3-lewis-takn-og-lewis-myndir.html",
+   "srcOld": "CNX_Chem_07_03_numbonds_img.jpg",
+   "srcNew": "CNX_Chem_07_03_numbonds_img.jpg",
+   "old": [
+    514,
+    179
+   ],
+   "new": [
+    308,
+    107
+   ]
+  },
+  {
+   "page": "07/7-3-lewis-takn-og-lewis-myndir.html",
+   "srcOld": "CNX_Chem_07_03_COCN_img.jpg",
+   "srcNew": "CNX_Chem_07_03_COCN_img.jpg",
+   "old": [
+    729,
+    97
+   ],
+   "new": [
+    437,
+    58
+   ]
+  },
+  {
+   "page": "07/7-3-lewis-takn-og-lewis-myndir.html",
+   "srcOld": "CNX_Chem_07_03_oxydiflor2_img.jpg",
+   "srcNew": "CNX_Chem_07_03_oxydiflor2_img.jpg",
+   "old": [
+    167,
+    61
+   ],
+   "new": [
+    100,
+    37
+   ]
+  },
+  {
+   "page": "07/7-3-lewis-takn-og-lewis-myndir.html",
+   "srcOld": "CNX_Chem_07_03_NOsingle_img.jpg",
+   "srcNew": "CNX_Chem_07_03_NOsingle_img.jpg",
+   "old": [
+    114,
+    61
+   ],
+   "new": [
+    68,
+    36
+   ]
+  },
+  {
+   "page": "07/7-3-lewis-takn-og-lewis-myndir.html",
+   "srcOld": "CNX_Chem_07_03_NODouble_img.jpg",
+   "srcNew": "CNX_Chem_07_03_NODouble_img.jpg",
+   "old": [
+    114,
+    50
+   ],
+   "new": [
+    68,
+    30
+   ]
+  },
+  {
+   "page": "07/7-3-lewis-takn-og-lewis-myndir.html",
+   "srcOld": "CNX_Chem_07_03_edeficient_img.jpg",
+   "srcNew": "CNX_Chem_07_03_edeficient_img.jpg",
+   "old": [
+    361,
+    139
+   ],
+   "new": [
+    217,
+    84
+   ]
+  },
+  {
+   "page": "07/7-3-lewis-takn-og-lewis-myndir.html",
+   "srcOld": "CNX_Chem_07_03_Xeskeleton_img.jpg",
+   "srcNew": "CNX_Chem_07_03_Xeskeleton_img.jpg",
+   "old": [
+    335,
+    137
+   ],
+   "new": [
+    201,
+    82
+   ]
+  },
+  {
+   "page": "07/7-3-lewis-takn-og-lewis-myndir.html",
+   "srcOld": "CNX_Chem_07_03_XeF2_img.jpg",
+   "srcNew": "CNX_Chem_07_03_XeF2_img.jpg",
+   "old": [
+    167,
+    61
+   ],
+   "new": [
+    100,
+    37
+   ]
+  },
+  {
+   "page": "07/7-4-formlegar-hledslur-og-vokmyndir.html",
+   "srcOld": "CNX_Chem_07_04_ICL4_img.jpg",
+   "srcNew": "CNX_Chem_07_04_ICL4_img.jpg",
+   "old": [
+    232,
+    171
+   ],
+   "new": [
+    139,
+    102
+   ]
+  },
+  {
+   "page": "07/7-4-formlegar-hledslur-og-vokmyndir.html",
+   "srcOld": "CNX_Chem_07_04_CO_img.jpg",
+   "srcNew": "CNX_Chem_07_04_CO_img.jpg",
+   "old": [
+    116,
+    38
+   ],
+   "new": [
+    70,
+    23
+   ]
+  },
+  {
+   "page": "07/7-4-formlegar-hledslur-og-vokmyndir.html",
+   "srcOld": "CNX_Chem_07_04_BRCL3_img.jpg",
+   "srcNew": "CNX_Chem_07_04_BRCL3_img.jpg",
+   "old": [
+    177,
+    117
+   ],
+   "new": [
+    106,
+    70
+   ]
+  },
+  {
+   "page": "07/7-4-formlegar-hledslur-og-vokmyndir.html",
+   "srcOld": "CNX_Chem_07_04_CO2pos_img.jpg",
+   "srcNew": "CNX_Chem_07_04_CO2pos_img.jpg",
+   "old": [
+    775,
+    112
+   ],
+   "new": [
+    465,
+    67
+   ]
+  },
+  {
+   "page": "07/7-4-formlegar-hledslur-og-vokmyndir.html",
+   "srcOld": "CNX_Chem_07_04_N2O_img.jpg",
+   "srcNew": "CNX_Chem_07_04_N2O_img.jpg",
+   "old": [
+    373,
+    63
+   ],
+   "new": [
+    224,
+    38
+   ]
+  },
+  {
+   "page": "07/7-4-formlegar-hledslur-og-vokmyndir.html",
+   "srcOld": "CNX_Chem_07_04_N2Ofc_img.jpg",
+   "srcNew": "CNX_Chem_07_04_N2Ofc_img.jpg",
+   "old": [
+    405,
+    91
+   ],
+   "new": [
+    243,
+    55
+   ]
+  },
+  {
+   "page": "07/7-4-formlegar-hledslur-og-vokmyndir.html",
+   "srcOld": "CNX_Chem_07_04_NNO_img.jpg",
+   "srcNew": "CNX_Chem_07_04_NNO_img.jpg",
+   "old": [
+    173,
+    67
+   ],
+   "new": [
+    104,
+    40
+   ]
+  },
+  {
+   "page": "07/7-4-formlegar-hledslur-og-vokmyndir.html",
+   "srcOld": "CNX_Chem_07_04_NO2ion_img.jpg",
+   "srcNew": "CNX_Chem_07_04_NO2ion_img.jpg",
+   "old": [
+    517,
+    94
+   ],
+   "new": [
+    310,
+    56
+   ]
+  },
+  {
+   "page": "07/7-4-formlegar-hledslur-og-vokmyndir.html",
+   "srcOld": "CNX_Chem_07_04_NO2res_img.jpg",
+   "srcNew": "CNX_Chem_07_04_NO2res_img.jpg",
+   "old": [
+    495,
+    94
+   ],
+   "new": [
+    297,
+    56
+   ]
+  },
+  {
+   "page": "07/7-4-formlegar-hledslur-og-vokmyndir.html",
+   "srcOld": "CNX_Chem_07_04_NO2resarr_img.jpg",
+   "srcNew": "CNX_Chem_07_04_NO2resarr_img.jpg",
+   "old": [
+    567,
+    89
+   ],
+   "new": [
+    340,
+    53
+   ]
+  },
+  {
+   "page": "07/7-4-formlegar-hledslur-og-vokmyndir.html",
+   "srcOld": "CNX_Chem_07_04_CO3res_img.jpg",
+   "srcNew": "CNX_Chem_07_04_CO3res_img.jpg",
+   "old": [
+    768,
+    187
+   ],
+   "new": [
+    461,
+    112
+   ]
+  },
+  {
+   "page": "07/7-6-sameindabygging-og-skautun.html",
+   "srcOld": "CNX_Chem_07_06_CO2_img.jpg",
+   "srcNew": "CNX_Chem_07_06_CO2_img.jpg",
+   "old": [
+    147,
+    64
+   ],
+   "new": [
+    88,
+    38
+   ]
+  },
+  {
+   "page": "07/7-6-sameindabygging-og-skautun.html",
+   "srcOld": "CNX_Chem_07_06_BCl3_img.jpg",
+   "srcNew": "CNX_Chem_07_06_BCl3_img.jpg",
+   "old": [
+    177,
+    118
+   ],
+   "new": [
+    106,
+    71
+   ]
+  },
+  {
+   "page": "07/7-6-sameindabygging-og-skautun.html",
+   "srcOld": "CNX_Chem_07_06_NH4_img.jpg",
+   "srcNew": "CNX_Chem_07_06_NH4_img.jpg",
+   "old": [
+    199,
+    178
+   ],
+   "new": [
+    119,
+    106
+   ]
+  },
+  {
+   "page": "07/7-6-sameindabygging-og-skautun.html",
+   "srcOld": "CNX_Chem_07_06_H2O_img.jpg",
+   "srcNew": "CNX_Chem_07_06_H2O_img.jpg",
+   "old": [
+    102,
+    106
+   ],
+   "new": [
+    61,
+    63
+   ]
+  },
+  {
+   "page": "07/7-6-sameindabygging-og-skautun.html",
+   "srcOld": "CNX_Chem_07_06_SF4_img.jpg",
+   "srcNew": "CNX_Chem_07_06_SF4_img.jpg",
+   "old": [
+    106,
+    173
+   ],
+   "new": [
+    64,
+    104
+   ]
+  },
+  {
+   "page": "07/7-6-sameindabygging-og-skautun.html",
+   "srcOld": "CNX_Chem_07_06_XeF4_img.jpg",
+   "srcNew": "CNX_Chem_07_06_XeF4_img.jpg",
+   "old": [
+    168,
+    162
+   ],
+   "new": [
+    101,
+    97
+   ]
+  },
+  {
+   "page": "07/7-6-sameindabygging-og-skautun.html",
+   "srcOld": "CNX_Chem_07_06_gly_img.jpg",
+   "srcNew": "CNX_Chem_07_06_gly_img.jpg",
+   "old": [
+    310,
+    146
+   ],
+   "new": [
+    186,
+    88
+   ]
+  },
+  {
+   "page": "07/7-6-sameindabygging-og-skautun.html",
+   "srcOld": "CNX_Chem_07_06_CHCl3_img_IS.svg",
+   "srcNew": "CNX_Chem_07_06_CHCl3_img.jpg",
+   "old": [
+    195,
+    223
+   ],
+   "new": [
+    195,
+    83
+   ]
+  },
+  {
+   "page": "08/8-1-kenning-um-gildistengi.html",
+   "srcOld": "CNX_Chem_08_01_Exover_img.jpg",
+   "srcNew": "CNX_Chem_08_01_Exover_img.jpg",
+   "old": [
+    975,
+    153
+   ],
+   "new": [
+    585,
+    92
+   ]
+  },
+  {
+   "page": "08/8-2-blendingssvigrum-atoma.html",
+   "srcOld": "CNX_Chem_08_02_sulfate_img.jpg",
+   "srcNew": "CNX_Chem_08_02_sulfate_img.jpg",
+   "old": [
+    650,
+    379
+   ],
+   "new": [
+    390,
+    227
+   ]
+  },
+  {
+   "page": "09/9-1-gasthrystingur.html",
+   "srcOld": "CNX_Chem_09_01_Manometer1_img.jpg",
+   "srcNew": "CNX_Chem_09_01_Manometer1_img.jpg",
+   "old": [
+    1000,
+    393
+   ],
+   "new": [
+    600,
+    236
+   ]
+  },
+  {
+   "page": "09/9-1-gasthrystingur.html",
+   "srcOld": "CNX_Chem_09_01_Manometer2_img.jpg",
+   "srcNew": "CNX_Chem_09_01_Manometer2_img.jpg",
+   "old": [
+    1000,
+    393
+   ],
+   "new": [
+    600,
+    236
+   ]
+  },
+  {
+   "page": "09/9-1-gasthrystingur.html",
+   "srcOld": "CNX_Chem_09_01_Manometer3_img.jpg",
+   "srcNew": "CNX_Chem_09_01_Manometer3_img.jpg",
+   "old": [
+    1000,
+    393
+   ],
+   "new": [
+    600,
+    236
+   ]
+  },
+  {
+   "page": "09/9-1-gasthrystingur.html",
+   "srcOld": "CNX_Chem_09_01_manometer4_img.jpg",
+   "srcNew": "CNX_Chem_09_01_manometer4_img.jpg",
+   "old": [
+    1000,
+    393
+   ],
+   "new": [
+    600,
+    236
+   ]
+  },
+  {
+   "page": "09/9-6-fravik-fra-kjorgaseiginleikum.html",
+   "srcOld": "CNX_Chem_09_06_vanderWaals_img.jpg",
+   "srcNew": "CNX_Chem_09_06_vanderWaals_img.jpg",
+   "old": [
+    975,
+    194
+   ],
+   "new": [
+    585,
+    116
+   ]
+  },
+  {
+   "page": "09/9-exercises.html",
+   "srcOld": "CNX_Chem_09_01_Manometer5_img.jpg",
+   "srcNew": "CNX_Chem_09_01_Manometer5_img.jpg",
+   "old": [
+    1000,
+    393
+   ],
+   "new": [
+    600,
+    236
+   ]
+  },
+  {
+   "page": "09/9-exercises.html",
+   "srcOld": "CNX_Chem_09_02_WeatherBall_img.jpg",
+   "srcNew": "CNX_Chem_09_02_WeatherBall_img.jpg",
+   "old": [
+    325,
+    244
+   ],
+   "new": [
+    195,
+    146
+   ]
+  },
+  {
+   "page": "09/9-exercises.html",
+   "srcOld": "CNX_Chem_09_06_RealGases.jpg",
+   "srcNew": "CNX_Chem_09_06_RealGases.jpg",
+   "old": [
+    650,
+    544
+   ],
+   "new": [
+    390,
+    326
+   ]
+  },
+  {
+   "page": "10/10-1-millisameindakraftar.html",
+   "srcOld": "CNX_Chem_10_01_BoilPoints_img.jpg",
+   "srcNew": "CNX_Chem_10_01_BoilPoints_img.jpg",
+   "old": [
+    1000,
+    648
+   ],
+   "new": [
+    600,
+    389
+   ]
+  },
+  {
+   "page": "10/10-6-grindargerdir-i-kristalkenndum-fastefnum.html",
+   "srcOld": "CNX_Chem_10_06_SimpCube_img.jpg",
+   "srcNew": "CNX_Chem_10_06_SimpCube_img.jpg",
+   "old": [
+    325,
+    340
+   ],
+   "new": [
+    195,
+    204
+   ]
+  },
+  {
+   "page": "10/10-6-grindargerdir-i-kristalkenndum-fastefnum.html",
+   "srcOld": "CNX_Chem_10_06_LiClstrctr.jpg",
+   "srcNew": "CNX_Chem_10_06_LiClstrctr.jpg",
+   "old": [
+    907,
+    336
+   ],
+   "new": [
+    544,
+    202
+   ]
+  },
+  {
+   "page": "10/10-exercises.html",
+   "srcOld": "CNX_Chem_10_04_CPhaseDi_img.jpg",
+   "srcNew": "CNX_Chem_10_04_CPhaseDi_img.jpg",
+   "old": [
+    650,
+    733
+   ],
+   "new": [
+    390,
+    440
+   ]
+  },
+  {
+   "page": "11/11-2-rafkleyfar.html",
+   "srcOld": "CNX_Chem_11_02_H3O_CL_img.jpg",
+   "srcNew": "CNX_Chem_11_02_H3O_CL_img.jpg",
+   "old": [
+    975,
+    132
+   ],
+   "new": [
+    585,
+    79
+   ]
+  },
+  {
+   "page": "13/13-4-jafnvaegisutreikningar.html",
+   "srcOld": "CNX_Chem_13_04_ICETable1_img.jpg",
+   "srcNew": "CNX_Chem_13_04_ICETable1_img.jpg",
+   "old": [
+    975,
+    321
+   ],
+   "new": [
+    585,
+    193
+   ]
+  },
+  {
+   "page": "14/14-3-hlutfallslegur-styrkur-syra-og-basa.html",
+   "srcOld": "CNX_Chem_14_03_acetate_img.jpg",
+   "srcNew": "CNX_Chem_14_03_acetate_img.jpg",
+   "old": [
+    975,
+    741
+   ],
+   "new": [
+    585,
+    445
+   ]
+  },
+  {
+   "page": "14/14-3-hlutfallslegur-styrkur-syra-og-basa.html",
+   "srcOld": "CNX_Chem_14_03_ammonia.jpg",
+   "srcNew": "CNX_Chem_14_03_ammonia.jpg",
+   "old": [
+    650,
+    372
+   ],
+   "new": [
+    390,
+    223
+   ]
+  },
+  {
+   "page": "14/14-3-hlutfallslegur-styrkur-syra-og-basa.html",
+   "srcOld": "CNX_Chem_14_03_ICETable4_img.jpg",
+   "srcNew": "CNX_Chem_14_03_ICETable4_img.jpg",
+   "old": [
+    1000,
+    262
+   ],
+   "new": [
+    600,
+    157
+   ]
+  },
+  {
+   "page": "15/15-2-lewis-syrur-og-basar.html",
+   "srcOld": "CNX_Chem_15_03_hydronium_img_IS.svg",
+   "srcNew": "CNX_Chem_15_03_hydronium_img.jpg",
+   "old": [
+    585,
+    286
+   ],
+   "new": [
+    585,
+    206
+   ]
+  },
+  {
+   "page": "18/18-5-tilvist-framleidsla-og-efnasambond-vetnis.html",
+   "srcOld": "CNX_Chem_18_05_AmmonDeriv_img_IS.svg",
+   "srcNew": "CNX_Chem_18_05_AmmonDeriv_img.jpg",
+   "old": [
+    337,
+    179
+   ],
+   "new": [
+    337,
+    114
+   ]
+  },
+  {
+   "page": "20/20-exercises.html",
+   "srcOld": "CNX_Chem_20_01_ex1_11_d_img.jpg",
+   "srcNew": "CNX_Chem_20_01_ex1_11_d_img.jpg",
+   "old": [
+    625,
+    44
+   ],
+   "new": [
+    375,
+    26
+   ]
+  },
+  {
+   "page": "appendices/appendices-2-grundvallaratridi-i-staerdfraedi.html",
+   "srcOld": "CNX_Chem_00_BB_Function_img.jpg",
+   "srcNew": "CNX_Chem_00_BB_Function_img.jpg",
+   "old": [
+    1000,
+    786
+   ],
+   "new": [
+    600,
+    472
+   ]
+  },
+  {
+   "page": "appendices/appendices-8-jonunarfastar-veikra-syra.html",
+   "srcOld": "CNX_Chem_00_HH_1sacetic_img.jpg",
+   "srcNew": "CNX_Chem_00_HH_1sacetic_img.jpg",
+   "old": [
+    211,
+    156
+   ],
+   "new": [
+    127,
+    94
+   ]
+  },
+  {
+   "page": "appendices/appendices-8-jonunarfastar-veikra-syra.html",
+   "srcOld": "CNX_Chem_00_HH_1sarsenic_img.jpg",
+   "srcNew": "CNX_Chem_00_HH_1sarsenic_img.jpg",
+   "old": [
+    178,
+    167
+   ],
+   "new": [
+    107,
+    100
+   ]
+  },
+  {
+   "page": "appendices/appendices-8-jonunarfastar-veikra-syra.html",
+   "srcOld": "CNX_Chem_00_HH_1sarsenous_img.jpg",
+   "srcNew": "CNX_Chem_00_HH_1sarsenous_img.jpg",
+   "old": [
+    169,
+    158
+   ],
+   "new": [
+    101,
+    94
+   ]
+  },
+  {
+   "page": "appendices/appendices-8-jonunarfastar-veikra-syra.html",
+   "srcOld": "CNX_Chem_00_HH_1sboric_img.jpg",
+   "srcNew": "CNX_Chem_00_HH_1sboric_img.jpg",
+   "old": [
+    178,
+    200
+   ],
+   "new": [
+    107,
+    120
+   ]
+  },
+  {
+   "page": "appendices/appendices-8-jonunarfastar-veikra-syra.html",
+   "srcOld": "CNX_Chem_00_HH_1scarbonic_img.jpg",
+   "srcNew": "CNX_Chem_00_HH_1scarbonic_img.jpg",
+   "old": [
+    156,
+    119
+   ],
+   "new": [
+    94,
+    72
+   ]
+  },
+  {
+   "page": "appendices/appendices-8-jonunarfastar-veikra-syra.html",
+   "srcOld": "CNX_Chem_00_HH_1sformic_img.jpg",
+   "srcNew": "CNX_Chem_00_HH_1sformic_img.jpg",
+   "old": [
+    108,
+    67
+   ],
+   "new": [
+    65,
+    40
+   ]
+  },
+  {
+   "page": "appendices/appendices-8-jonunarfastar-veikra-syra.html",
+   "srcOld": "CNX_Chem_00_HH_1shydrazoi_img.jpg",
+   "srcNew": "CNX_Chem_00_HH_1shydrazoi_img.jpg",
+   "old": [
+    504,
+    114
+   ],
+   "new": [
+    302,
+    68
+   ]
+  },
+  {
+   "page": "appendices/appendices-8-jonunarfastar-veikra-syra.html",
+   "srcOld": "CNX_Chem_00_HH_1shydroper_img.jpg",
+   "srcNew": "CNX_Chem_00_HH_1shydroper_img.jpg",
+   "old": [
+    197,
+    61
+   ],
+   "new": [
+    118,
+    37
+   ]
+  },
+  {
+   "page": "appendices/appendices-8-jonunarfastar-veikra-syra.html",
+   "srcOld": "CNX_Chem_00_HH_1shydrosul_img.jpg",
+   "srcNew": "CNX_Chem_00_HH_1shydrosul_img.jpg",
+   "old": [
+    167,
+    156
+   ],
+   "new": [
+    100,
+    93
+   ]
+  },
+  {
+   "page": "appendices/appendices-8-jonunarfastar-veikra-syra.html",
+   "srcOld": "CNX_Chem_00_HH_1scyanic_img.jpg",
+   "srcNew": "CNX_Chem_00_HH_1scyanic_img.jpg",
+   "old": [
+    178,
+    92
+   ],
+   "new": [
+    107,
+    55
+   ]
+  },
+  {
+   "page": "appendices/appendices-8-jonunarfastar-veikra-syra.html",
+   "srcOld": "CNX_Chem_00_HH_1snitrous_img.jpg",
+   "srcNew": "CNX_Chem_00_HH_1snitrous_img.jpg",
+   "old": [
+    158,
+    89
+   ],
+   "new": [
+    95,
+    54
+   ]
+  },
+  {
+   "page": "appendices/appendices-8-jonunarfastar-veikra-syra.html",
+   "srcOld": "CNX_Chem_00_HH_1soxalic_img.jpg",
+   "srcNew": "CNX_Chem_00_HH_1soxalic_img.jpg",
+   "old": [
+    308,
+    103
+   ],
+   "new": [
+    185,
+    62
+   ]
+  },
+  {
+   "page": "appendices/appendices-8-jonunarfastar-veikra-syra.html",
+   "srcOld": "CNX_Chem_00_HH_1sphosphor_img.jpg",
+   "srcNew": "CNX_Chem_00_HH_1sphosphor_img.jpg",
+   "old": [
+    197,
+    203
+   ],
+   "new": [
+    118,
+    122
+   ]
+  },
+  {
+   "page": "appendices/appendices-8-jonunarfastar-veikra-syra.html",
+   "srcOld": "CNX_Chem_00_HH_1sphospho2_img.jpg",
+   "srcNew": "CNX_Chem_00_HH_1sphospho2_img.jpg",
+   "old": [
+    178,
+    117
+   ],
+   "new": [
+    107,
+    70
+   ]
+  },
+  {
+   "page": "appendices/appendices-8-jonunarfastar-veikra-syra.html",
+   "srcOld": "CNX_Chem_00_HH_1ssulfurou_img.jpg",
+   "srcNew": "CNX_Chem_00_HH_1ssulfurou_img.jpg",
+   "old": [
+    172,
+    119
+   ],
+   "new": [
+    103,
+    71
+   ]
+  },
+  {
+   "page": "appendices/appendices-9-jonunarfastar-veikra-basa.html",
+   "srcOld": "CNX_Chem_00_II_lsammonia_img.jpg",
+   "srcNew": "CNX_Chem_00_II_lsammonia_img.jpg",
+   "old": [
+    142,
+    103
+   ],
+   "new": [
+    85,
+    62
+   ]
+  },
+  {
+   "page": "appendices/appendices-9-jonunarfastar-veikra-basa.html",
+   "srcOld": "CNX_Chem_00_II_lsdimethyl_img.jpg",
+   "srcNew": "CNX_Chem_00_II_lsdimethyl_img.jpg",
+   "old": [
+    253,
+    144
+   ],
+   "new": [
+    152,
+    87
+   ]
+  },
+  {
+   "page": "appendices/appendices-9-jonunarfastar-veikra-basa.html",
+   "srcOld": "CNX_Chem_00_II_lsmethylam_img.jpg",
+   "srcNew": "CNX_Chem_00_II_lsmethylam_img.jpg",
+   "old": [
+    197,
+    144
+   ],
+   "new": [
+    118,
+    86
+   ]
+  },
+  {
+   "page": "appendices/appendices-9-jonunarfastar-veikra-basa.html",
+   "srcOld": "CNX_Chem_00_II_lsphenylam_img.jpg",
+   "srcNew": "CNX_Chem_00_II_lsphenylam_img.jpg",
+   "old": [
+    239,
+    283
+   ],
+   "new": [
+    143,
+    169
+   ]
+  },
+  {
+   "page": "appendices/appendices-9-jonunarfastar-veikra-basa.html",
+   "srcOld": "CNX_Chem_00_II_lstrimethy_img.jpg",
+   "srcNew": "CNX_Chem_00_II_lstrimethy_img.jpg",
+   "old": [
+    239,
+    228
+   ],
+   "new": [
+    143,
+    136
+   ]
+  }
+ ],
+ "fail": [],
+ "summary": {
+  "pagesChanged": 20,
+  "imgChanges": 71,
+  "srcChanges": 3,
+  "predictedCnxml": 71,
+  "predictedPages": 71,
+  "fail": 0
+ }
+}

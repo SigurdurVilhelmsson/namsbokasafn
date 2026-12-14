@@ -1,14 +1,14 @@
 {
  "version": 1,
  "basename": "CNX_Chem_10_06_CbcCltPckd",
- "renderHash": "ddf338847bd2aed1",
- "composedHash": "ddf338847bd2aed1",
+ "renderHash": "08ecd690a67889c1",
+ "composedHash": "08ecd690a67889c1",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Side view": "Hliðarsýn",
   "Top view": "Sýn ofan frá",
-  "Cubic closest packed structure": "Kúbísk þéttpökkuð bygging",
+  "Cubic closest packed structure": "Teningslaga þéttpökkuð bygging",
   "Rotated view": "Snúin sýn"
  },
  "mtJoined": {

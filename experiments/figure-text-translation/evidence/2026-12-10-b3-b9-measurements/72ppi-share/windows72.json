@@ -1,0 +1,154 @@
+{
+ "CNX_Chem_01_04_CylGold": {
+  "standalone_vs_reader_dy": [
+   0,
+   0.24,
+   0.24
+  ],
+  "standalone_vs_live_dy": [
+   0,
+   4.3,
+   4.3
+  ],
+  "window72": null
+ },
+ "CNX_Chem_01_04_CylRebar": {
+  "standalone_vs_reader_dy": [
+   0,
+   0.3,
+   0.3
+  ],
+  "standalone_vs_live_dy": [
+   0,
+   4.59,
+   4.59
+  ],
+  "window72": null
+ },
+ "CNX_Chem_01_05_Measure": {
+  "standalone_vs_reader_dy": [
+   0,
+   0.02,
+   0.02
+  ],
+  "standalone_vs_live_dy": [
+   0,
+   4.34,
+   4.34
+  ],
+  "window72": {
+   "box": [
+    1116,
+    152,
+    1416,
+    352
+   ],
+   "share72_in_window": 0.433
+  }
+ },
+ "CNX_Chem_02_01_Dalton3": {
+  "standalone_vs_reader_dy": [
+   2,
+   0.07,
+   4.79
+  ],
+  "standalone_vs_live_dy": [
+   2,
+   3.81,
+   5.85
+  ],
+  "window72": {
+   "box": [
+    888,
+    400,
+    1188,
+    600
+   ],
+   "share72_in_window": 0.767
+  }
+ },
+ "CNX_Chem_04_05_combustion": {
+  "standalone_vs_reader_dy": [
+   1,
+   1.36,
+   4.51
+  ],
+  "standalone_vs_live_dy": [
+   2,
+   6.32,
+   10.58
+  ],
+  "window72": {
+   "box": [
+    1000,
+    56,
+    1300,
+    256
+   ],
+   "share72_in_window": 0.272
+  }
+ },
+ "CNX_Chem_09_01_Barometer": {
+  "standalone_vs_reader_dy": [
+   2,
+   0.82,
+   1.42
+  ],
+  "standalone_vs_live_dy": [
+   3,
+   10.45,
+   11.86
+  ],
+  "window72": {
+   "box": [
+    280,
+    1224,
+    580,
+    1424
+   ],
+   "share72_in_window": 0.272
+  }
+ },
+ "CNX_Chem_09_03_BoylesLaw1": {
+  "standalone_vs_reader_dy": [
+   1,
+   3.29,
+   6.36
+  ],
+  "standalone_vs_live_dy": [
+   0,
+   11.94,
+   11.94
+  ],
+  "window72": {
+   "box": [
+    96,
+    664,
+    396,
+    864
+   ],
+   "share72_in_window": 0.033
+  }
+ },
+ "CNX_Chem_12_03_OzoneHole": {
+  "standalone_vs_reader_dy": [
+   1,
+   0.71,
+   0.83
+  ],
+  "standalone_vs_live_dy": [
+   0,
+   53.81,
+   53.81
+  ],
+  "window72": {
+   "box": [
+    704,
+    1256,
+    1004,
+    1456
+   ],
+   "share72_in_window": 0.235
+  }
+ }
+}

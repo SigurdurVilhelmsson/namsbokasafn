@@ -1,0 +1,454 @@
+{
+ "preview_pages": 251,
+ "live_pages": 251,
+ "preview_inline_imgs": 522,
+ "preview_inline_translated": 390,
+ "preview_inline_untranslated": 132,
+ "is_named_not_in_mapping_on_pages": [],
+ "mapping_rows": 711,
+ "mapping_output_names": 711,
+ "mapping_outputs_with_multiple_originals": {},
+ "verdicts": {
+  "disagree": 344,
+  "agree": 33,
+  "B7-excluded": 13
+ },
+ "live_shows": {
+  "same translated file name": 376,
+  "original English raster": 14
+ },
+ "live_intrinsic_widths": {
+  "1300.0": 377,
+  "650.0": 3,
+  "1000.0": 1,
+  "975.0": 3,
+  "121.0": 2,
+  "98.0": 2,
+  "107.0": 1,
+  "97.0": 1
+ },
+ "display_split": [
+  [
+   [
+    "disagree",
+    "live fills its box; OpenStax draws the natural width"
+   ],
+   110
+  ],
+  [
+   [
+    "disagree",
+    "scaled-down: live draws 60% of its box; OpenStax 60% of the natural width"
+   ],
+   74
+  ],
+  [
+   [
+    "disagree",
+    "both fill their own box at 1280 (live 1300 px; OpenStax natural >= 761)"
+   ],
+   62
+  ],
+  [
+   [
+    "disagree",
+    "scaled-down: both draw 60% of their own box (live 1300 px; OpenStax natural >= 761)"
+   ],
+   48
+  ],
+  [
+   [
+    "disagree",
+    "span.scaled-down: live fills its box (no reader rule); OpenStax not measured (if its scaled-down rule applies: 0.6 x min(natural, box))"
+   ],
+   47
+  ],
+  [
+   [
+    "agree",
+    "live SVG declares 1300 px and the original is 1300 px wide"
+   ],
+   21
+  ],
+  [
+   [
+    "agree",
+    "identity: live serves the raster the model measures"
+   ],
+   12
+  ],
+  [
+   [
+    "disagree",
+    "scaled-down, between: depends on the OpenStax box (natural 698-760)"
+   ],
+   2
+  ],
+  [
+   [
+    "disagree",
+    "between: OpenStax fills its box or not, depending on the box (natural 698-760)"
+   ],
+   1
+  ]
+ ],
+ "disagree_by_class_and_band": [
+  [
+   [
+    "div.media-inline",
+    "model<=697: narrower than every measured OpenStax box"
+   ],
+   106
+  ],
+  [
+   [
+    "div.media-inline.scaled-down",
+    "model<=697: narrower than every measured OpenStax box"
+   ],
+   74
+  ],
+  [
+   [
+    "div.media-inline",
+    "model>=761: wider than every measured OpenStax box (OpenStax fills its box)"
+   ],
+   55
+  ],
+  [
+   [
+    "div.media-inline.scaled-down",
+    "model>=761: wider than every measured OpenStax box (OpenStax fills its box)"
+   ],
+   48
+  ],
+  [
+   [
+    "span.scaled-down",
+    "model<=697: narrower than every measured OpenStax box"
+   ],
+   44
+  ],
+  [
+   [
+    "p",
+    "model>=761: wider than every measured OpenStax box (OpenStax fills its box)"
+   ],
+   7
+  ],
+  [
+   [
+    "p",
+    "model<=697: narrower than every measured OpenStax box"
+   ],
+   4
+  ],
+  [
+   [
+    "span.scaled-down",
+    "model>=761: wider than every measured OpenStax box (OpenStax fills its box)"
+   ],
+   3
+  ],
+  [
+   [
+    "div.media-inline.scaled-down",
+    "model 698-760: capped or not depending on the OpenStax box"
+   ],
+   2
+  ],
+  [
+   [
+    "div.media-inline",
+    "model 698-760: capped or not depending on the OpenStax box"
+   ],
+   1
+  ]
+ ],
+ "agree_with_scaled_down": 4,
+ "scaled_down_rows_total": 175,
+ "page_renamed_live_vs_preview": 48,
+ "validation": {
+  "natural_width_os_scaled30": {
+   "n": 44,
+   "match": 44
+  },
+  "strata": {
+   "capped:translated:eager": {
+    "n": 9,
+    "match_within_2px": 0
+   },
+   "capped:translated:lazy": {
+    "n": 1,
+    "match_within_2px": 0
+   },
+   "drawn_unclassed_narrower_than_box:translated:eager": {
+    "n": 26,
+    "match_within_2px": 26
+   },
+   "drawn_unclassed_narrower_than_box:translated:lazy": {
+    "n": 7,
+    "match_within_2px": 7
+   },
+   "drawn_unclassed_narrower_than_box:untranslated:eager": {
+    "n": 19,
+    "match_within_2px": 19
+   },
+   "scaled_down:translated:eager": {
+    "n": 5,
+    "match_within_2px": 0
+   }
+  },
+  "mismatches_reproduced_by_min_natural_box_x0.6_if_scaled": 15,
+  "lazy_file": {
+   "rows": 99,
+   "repeat_eager": 59,
+   "repeat_eager_with_w0": 3,
+   "no_img": 32,
+   "new_usable": 8
+  }
+ },
+ "controls": {
+  "made_up_id_match": {
+   "pick": false,
+   "candidates": 0
+  },
+  "all_preview_inline_unmatched": {
+   "n_checked": 522,
+   "unmatched": 2,
+   "rows": [
+    {
+     "page": "07/7-4-formlegar-hledslur-og-vokmyndir.html",
+     "element_id": "fs-idm8015440",
+     "file": "CNX_Chem_07_04_ICL4_img.jpg",
+     "candidates": 0
+    },
+    {
+     "page": "07/7-4-formlegar-hledslur-og-vokmyndir.html",
+     "element_id": "fs-idm34880288",
+     "file": "CNX_Chem_07_04_BRCL3_img.jpg",
+     "candidates": 0
+    }
+   ]
+  },
+  "shared_id_rows_position_check": {
+   "n": 15,
+   "agree": 15,
+   "rows": [
+    [
+     "02/2-exercises.html",
+     "fs-idm177730944",
+     "CNX_Chem_02_04_Question3b_img_IS.svg",
+     {
+      "preview_ordinal": 1,
+      "preview_count": 4,
+      "live_ordinal": 1,
+      "live_count": 4,
+      "agrees": true
+     }
+    ],
+    [
+     "02/2-exercises.html",
+     "fs-idm177730944",
+     "CNX_Chem_02_04_Question3c_img_IS.svg",
+     {
+      "preview_ordinal": 2,
+      "preview_count": 4,
+      "live_ordinal": 2,
+      "live_count": 4,
+      "agrees": true
+     }
+    ],
+    [
+     "02/2-exercises.html",
+     "fs-idm177730944",
+     "CNX_Chem_02_04_Question3d_img_IS.svg",
+     {
+      "preview_ordinal": 3,
+      "preview_count": 4,
+      "live_ordinal": 3,
+      "live_count": 4,
+      "agrees": true
+     }
+    ],
+    [
+     "02/2-exercises.html",
+     "fs-idm171785904",
+     "CNX_Chem_02_04_Question4a_img_IS.svg",
+     {
+      "preview_ordinal": 0,
+      "preview_count": 4,
+      "live_ordinal": 0,
+      "live_count": 4,
+      "agrees": true
+     }
+    ],
+    [
+     "02/2-exercises.html",
+     "fs-idm171785904",
+     "CNX_Chem_02_04_Question4b_img_IS.svg",
+     {
+      "preview_ordinal": 1,
+      "preview_count": 4,
+      "live_ordinal": 1,
+      "live_count": 4,
+      "agrees": true
+     }
+    ],
+    [
+     "02/2-exercises.html",
+     "fs-idm171785904",
+     "CNX_Chem_02_04_Question4c_img_IS.svg",
+     {
+      "preview_ordinal": 2,
+      "preview_count": 4,
+      "live_ordinal": 2,
+      "live_count": 4,
+      "agrees": true
+     }
+    ],
+    [
+     "02/2-exercises.html",
+     "fs-idm171785904",
+     "CNX_Chem_02_04_Question4d_img_IS.svg",
+     {
+      "preview_ordinal": 3,
+      "preview_count": 4,
+      "live_ordinal": 3,
+      "live_count": 4,
+      "agrees": true
+     }
+    ],
+    [
+     "02/2-exercises.html",
+     "fs-idm121078656",
+     "CNX_Chem_02_04_Question7a_img_IS.svg",
+     {
+      "preview_ordinal": 0,
+      "preview_count": 2,
+      "live_ordinal": 0,
+      "live_count": 2,
+      "agrees": true
+     }
+    ],
+    [
+     "02/2-exercises.html",
+     "fs-idm121078656",
+     "CNX_Chem_02_04_Question7b_img_IS.svg",
+     {
+      "preview_ordinal": 1,
+      "preview_count": 2,
+      "live_ordinal": 1,
+      "live_count": 2,
+      "agrees": true
+     }
+    ],
+    [
+     "appendices/appendices-8-jonunarfastar-veikra-syra.html",
+     "fs-idp188411712",
+     "CNX_Chem_00_HH_chemform1_img_IS.svg",
+     {
+      "preview_ordinal": 2,
+      "preview_count": 24,
+      "live_ordinal": 2,
+      "live_count": 24,
+      "agrees": true
+     }
+    ],
+    [
+     "appendices/appendices-8-jonunarfastar-veikra-syra.html",
+     "fs-idp188411712",
+     "CNX_Chem_00_HH_chemform2_img_IS.svg",
+     {
+      "preview_ordinal": 3,
+      "preview_count": 24,
+      "live_ordinal": 3,
+      "live_count": 24,
+      "agrees": true
+     }
+    ],
+    [
+     "appendices/appendices-8-jonunarfastar-veikra-syra.html",
+     "fs-idp188411712",
+     "CNX_Chem_00_HH_chemform3_img_IS.svg",
+     {
+      "preview_ordinal": 7,
+      "preview_count": 24,
+      "live_ordinal": 7,
+      "live_count": 24,
+      "agrees": true
+     }
+    ],
+    [
+     "appendices/appendices-8-jonunarfastar-veikra-syra.html",
+     "fs-idp188411712",
+     "CNX_Chem_00_HH_chemform4_img_IS.svg",
+     {
+      "preview_ordinal": 11,
+      "preview_count": 24,
+      "live_ordinal": 11,
+      "live_count": 24,
+      "agrees": true
+     }
+    ],
+    [
+     "appendices/appendices-8-jonunarfastar-veikra-syra.html",
+     "fs-idp188411712",
+     "CNX_Chem_00_HH_chemform7_img_IS.svg",
+     {
+      "preview_ordinal": 19,
+      "preview_count": 24,
+      "live_ordinal": 19,
+      "live_count": 24,
+      "agrees": true
+     }
+    ],
+    [
+     "appendices/appendices-8-jonunarfastar-veikra-syra.html",
+     "fs-idp188411712",
+     "CNX_Chem_00_HH_chemform9_img_IS.svg",
+     {
+      "preview_ordinal": 23,
+      "preview_count": 24,
+      "live_ordinal": 23,
+      "live_count": 24,
+      "agrees": true
+     }
+    ]
+   ]
+  },
+  "live_imgs_parsed": {
+   "total": 1148,
+   "in_figure": 626,
+   "inline": 522
+  },
+  "translated_rows_whose_live_match_is_in_a_figure": 0,
+  "preview_svg_widths_read": [
+   [
+    "117pt",
+    110
+   ],
+   [
+    "234pt",
+    73
+   ],
+   [
+    "351pt",
+    53
+   ],
+   [
+    "225pt",
+    27
+   ],
+   [
+    "468pt",
+    23
+   ],
+   [
+    "360pt",
+    16
+   ]
+  ],
+  "preview_file_width_equals_width_attr": 390,
+  "translated_rows_matching_IS_regex": 390
+ }
+}

@@ -1,20 +1,20 @@
 {
  "version": 1,
  "basename": "CNX_Chem_18_02_DownsCell",
- "renderHash": "f605ee9a134d51dd",
- "composedHash": "f605ee9a134d51dd",
+ "renderHash": "9401aa2cabf37014",
+ "composedHash": "9401aa2cabf37014",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Liquid|Na metal ": "Fljótandi Na málmur",
   "Inlet for|NaCl": "Inntak fyrir NaCl",
   "Cl2 outlet": "Úttak fyrir Cl2",
   "Molten|NaCl": "Bráðið NaCl",
-  "Iron|screen": "Járnskermur",
+  "Iron|screen": "Járnnet",
   "Na outlet": "Úttak fyrir Na",
   "Anode (+)": "Anóða (+)",
-  "Voltage|source": "Spennugjafi",
-  "Cathode (–)": "Katþóða (–)"
+  "Voltage|source": "Spennu‐\ngjafi",
+  "Cathode (–)": "Katóða (–)"
  },
  "mtAlternatives": {
   "Liquid|Na metal ": {

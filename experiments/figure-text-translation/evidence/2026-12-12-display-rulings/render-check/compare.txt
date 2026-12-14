@@ -1,0 +1,14 @@
+files added [] 0 | removed [] 0
+changed files Counter({'.svg': 153, '.html': 50})
+{'img height as predicted': 178, 'OTHER': 4, 'retired img': 2}
+predicted but unchanged: []
+of the 12 either-way tags, moved: []
+OTHER ('chapters/06/6-3-throun-skammtakenningarinnar.html', '<figure id="CNX_Chem_06_03_Oshapes" data-figure-number="6.21" data-figure-review="mt-preview">', '<figure id="CNX_Chem_06_03_Oshapes" data-figure-number="6.21">')
+OTHER ('chapters/14/14-1-brnsted-lowry-syrur-og-basar.html', 'tvíhegða (e. amphiprotic)', 'tvíhegða')
+OTHER ('chapters/14/14-1-brnsted-lowry-syrur-og-basar.html', 'tvíhegða (e. amphoteric)', 'tvíhegða')
+OTHER ('chapters/19/19-2-girdiefnafraedi-hlidarmalma.html', 'klóefni (e. chelate)', 'klóefni')
+RETIRED ('chapters/06/6-3-throun-skammtakenningarinnar.html', '<img src="/content/efnafraedi-2e/chapters/06/images/media/CN … volfin sjö eru mun flóknari." width="624" height="768" loading="lazy">', '<img src="/content/efnafraedi-2e/chapters/06/images/media/CN … lfin sjö eru mun flóknari." width="1300" height="1600" loading="lazy">')
+RETIRED ('chapters/12/12-answer-key.html', '<img src="/content/efnafraedi-2e/chapters/12/images/media/CN … um 10 í veldi 4, mínus 3,2)." width="904" height="656" loading="lazy">', '<img src="/content/efnafraedi-2e/chapters/12/images/media/CN … um 10 í veldi 4, mínus 3,2)." width="904" height="706" loading="lazy">')
+published translated pictures equal to media/: 701 of 701 []
+raw [[ in new pages 0 | in the changed pages before 0
+changed published svg 153

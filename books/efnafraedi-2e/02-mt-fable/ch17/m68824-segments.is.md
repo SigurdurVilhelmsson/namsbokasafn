@@ -170,10 +170,10 @@ Kerspennan er áfram neikvæð (lítillega) við tilgreindar aðstæður og þv�
 Kannaðu þekkingu þína
 
 <!-- SEG:m68824:para:fs-idp72968608 -->
-Fyrir kersteikninguna hér að neðan, finndu gildi fyrir [[i:n]] og [[i:Q]] og reiknaðu kerspennuna, [[i:E]][[sub:ker]].
+Finndu gildi [[i:n]] og [[i:Q]] fyrir kersteikninguna hér að neðan og reiknaðu kerspennuna, [[i:E]][[sub:cell]].
 
 <!-- SEG:m68824:para:fs-idp34686320 -->
-[[i:n]] = 6; [[i:Q]] = 1440; [[i:E]][[sub:ker]] = +1,97 V, sjálfsprottið.
+[[i:n]] = 6; [[i:Q]] = 1440; [[i:E]][[sub:cell]] = +1,97 V, sjálfsprottið.
 
 <!-- SEG:m68824:note-title:fs-idp84594464-title -->
 Svar:
@@ -200,7 +200,7 @@ Lausn
 Með innsetningu í Nernst-jöfnuna fæst:
 
 <!-- SEG:m68824:para:fs-idp47526144 -->
-Jákvætt gildi kerspennunnar gefur til kynna að heildarhvarf kersins (sjá hér að ofan) sé sjálfsprottið. Þetta sjálfsprotta hvarf er þannig að styrkur sinkjóna í bakskautinu minnkar (hún afoxast í frumefnið sink) á meðan hann eykst í forskautinu (hún myndast við oxun á sinkforskautinu). Meiri drifkraftur fyrir afoxun sinks er til staðar í bakskautinu, þar sem styrkur sink(II)jónarinnar er meiri ([[i:E]][[sub:bakskaut]] > [[i:E]][[sub:forskaut]]).
+Jákvætt gildi kerspennunnar gefur til kynna að heildarhvarf kersins (sjá hér að ofan) sé sjálfsprottið. Þetta sjálfsprotta hvarf er þannig að styrkur sinkjóna í katóðunni minnkar (þær afoxast í frumefnið sink) á meðan hann eykst í anóðunni (þær myndast við oxun á sinkanóðunni). Meiri drifkraftur fyrir afoxun sinks er til staðar í katóðunni, þar sem styrkur sink(II)jónarinnar er meiri ([[i:E]][[sub:katóða]] > [[i:E]][[sub:anóða]]).
 
 <!-- SEG:m68824:para-title:fs-idm11024080-title -->
 Kannaðu þekkingu þína
@@ -209,7 +209,7 @@ Kannaðu þekkingu þína
 Styrkskerið hér að ofan var látið ganga þar til kerhvarfið náði jafnvægi. Hver eru kerspennan og styrkur sink(II)jóna í hvoru hálfkeri fyrir sig núna?
 
 <!-- SEG:m68824:para:fs-idp18466656 -->
-[[i:E]][[sub:ker]] = 0,000 V; [Zn[[sup:2+]]][[sub:bakskaut]] = [Zn[[sup:2+]]][[sub:forskaut]] = 0,30 [[i:M]]
+[[i:E]][[sub:cell]] = 0,000 V; [Zn[[sup:2+]]][[sub:katóða]] = [Zn[[sup:2+]]][[sub:anóða]] = 0,30 [[i:M]]
 
 <!-- SEG:m68824:note-title:fs-idm1444240-title -->
 Svar:
@@ -242,7 +242,7 @@ lykiljöfnutafla
 [[MATH:10]]
 
 <!-- SEG:m68824:entry:auto-80 -->
-Δ[[i:G]] = −[[i:nFE]][[sub:ker]]
+Δ[[i:G]] = −[[i:nFE]][[sub:cell]]
 
 <!-- SEG:m68824:entry:auto-81 -->
 [[MATH:11]]

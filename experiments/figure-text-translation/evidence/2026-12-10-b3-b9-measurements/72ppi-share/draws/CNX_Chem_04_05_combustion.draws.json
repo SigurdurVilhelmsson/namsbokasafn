@@ -1,0 +1,269 @@
+{
+ "name": "CNX_Chem_04_05_combustion",
+ "draws": [
+  {
+   "use": 0,
+   "image": "source-16",
+   "px": [
+    149.0,
+    84.0
+   ],
+   "in_mask": true,
+   "ppi": [
+    72.0
+   ]
+  },
+  {
+   "use": 1,
+   "image": "source-15",
+   "px": [
+    149.0,
+    84.0
+   ],
+   "in_mask": false,
+   "ppi": [
+    72.0
+   ]
+  },
+  {
+   "use": 2,
+   "image": "source-33",
+   "px": [
+    112.0,
+    76.0
+   ],
+   "in_mask": true,
+   "ppi": [
+    72.0
+   ]
+  },
+  {
+   "use": 3,
+   "image": "source-32",
+   "px": [
+    112.0,
+    76.0
+   ],
+   "in_mask": false,
+   "ppi": [
+    72.0
+   ]
+  },
+  {
+   "use": 4,
+   "image": "source-50",
+   "px": [
+    149.0,
+    84.0
+   ],
+   "in_mask": true,
+   "ppi": [
+    72.0
+   ]
+  },
+  {
+   "use": 5,
+   "image": "source-49",
+   "px": [
+    149.0,
+    84.0
+   ],
+   "in_mask": false,
+   "ppi": [
+    72.0
+   ]
+  },
+  {
+   "use": 6,
+   "image": "source-67",
+   "px": [
+    150.0,
+    84.0
+   ],
+   "in_mask": true,
+   "ppi": [
+    72.0
+   ]
+  },
+  {
+   "use": 7,
+   "image": "source-66",
+   "px": [
+    150.0,
+    84.0
+   ],
+   "in_mask": false,
+   "ppi": [
+    72.0
+   ]
+  },
+  {
+   "use": 8,
+   "image": "source-84",
+   "px": [
+    107.0,
+    76.0
+   ],
+   "in_mask": true,
+   "ppi": [
+    72.0
+   ]
+  },
+  {
+   "use": 9,
+   "image": "source-83",
+   "px": [
+    107.0,
+    76.0
+   ],
+   "in_mask": false,
+   "ppi": [
+    72.0
+   ]
+  },
+  {
+   "use": 10,
+   "image": "source-101",
+   "px": [
+    149.0,
+    84.0
+   ],
+   "in_mask": true,
+   "ppi": [
+    72.0
+   ]
+  },
+  {
+   "use": 11,
+   "image": "source-100",
+   "px": [
+    149.0,
+    84.0
+   ],
+   "in_mask": false,
+   "ppi": [
+    72.0
+   ]
+  },
+  {
+   "use": 12,
+   "image": "source-118",
+   "px": [
+    150.0,
+    84.0
+   ],
+   "in_mask": true,
+   "ppi": [
+    72.0
+   ]
+  },
+  {
+   "use": 13,
+   "image": "source-117",
+   "px": [
+    150.0,
+    84.0
+   ],
+   "in_mask": false,
+   "ppi": [
+    72.0
+   ]
+  },
+  {
+   "use": 14,
+   "image": "source-135",
+   "px": [
+    108.0,
+    76.0
+   ],
+   "in_mask": true,
+   "ppi": [
+    72.0
+   ]
+  },
+  {
+   "use": 15,
+   "image": "source-134",
+   "px": [
+    108.0,
+    76.0
+   ],
+   "in_mask": false,
+   "ppi": [
+    72.0
+   ]
+  },
+  {
+   "use": 16,
+   "image": "source-152",
+   "px": [
+    149.0,
+    84.0
+   ],
+   "in_mask": true,
+   "ppi": [
+    72.0
+   ]
+  },
+  {
+   "use": 17,
+   "image": "source-151",
+   "px": [
+    149.0,
+    84.0
+   ],
+   "in_mask": false,
+   "ppi": [
+    72.0
+   ]
+  },
+  {
+   "use": 18,
+   "image": "source-169",
+   "px": [
+    108.0,
+    76.0
+   ],
+   "in_mask": true,
+   "ppi": [
+    72.0
+   ]
+  },
+  {
+   "use": 19,
+   "image": "source-168",
+   "px": [
+    108.0,
+    76.0
+   ],
+   "in_mask": false,
+   "ppi": [
+    72.0
+   ]
+  }
+ ],
+ "hide_below": 100.0,
+ "hidden_uses": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "mixed_uses": []
+}

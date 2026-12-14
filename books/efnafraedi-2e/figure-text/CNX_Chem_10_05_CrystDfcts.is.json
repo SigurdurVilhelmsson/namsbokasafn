@@ -1,14 +1,14 @@
 {
  "version": 1,
  "basename": "CNX_Chem_10_05_CrystDfcts",
- "renderHash": "2fef5827deefa980",
- "composedHash": "2fef5827deefa980",
+ "renderHash": "b78fce2813f7118b",
+ "composedHash": "b78fce2813f7118b",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Vacancy": "Lausastaða",
+  "Vacancy": "Eyða",
   "Substitution|impurity atom": "Skiptióhreinindaatóm",
-  "Interstitial|impurity": "Millirýmisóhreinindi"
+  "Interstitial|impurity": "Millirýmis‐\nóhreinindi"
  },
  "mtAlternatives": {
   "Vacancy": {

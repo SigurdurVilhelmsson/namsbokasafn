@@ -1,0 +1,25 @@
+Cleaned 8 existing HTML file(s) from 19/
+m68841: Rendered to HTML
+  → books/efnafraedi-2e/05-publication/mt-preview/chapters/19/19-0-introduction.html
+  terms: 17/17 <dfn id> carry data-en
+m68842: Rendered to HTML
+  → books/efnafraedi-2e/05-publication/mt-preview/chapters/19/19-1-tilvist-framleidsla-og-eiginleikar-hlidarmalma-og.html
+  terms: 18/18 <dfn id> carry data-en
+m68843: Rendered to HTML
+  → books/efnafraedi-2e/05-publication/mt-preview/chapters/19/19-2-girdiefnafraedi-hlidarmalma.html
+  terms: 11/11 <dfn id> carry data-en
+m68844: Rendered to HTML
+  → books/efnafraedi-2e/05-publication/mt-preview/chapters/19/19-3-litrofs-og-seguleiginleikar-girdisambanda.html
+Samantekt: Rendered to HTML
+  → books/efnafraedi-2e/05-publication/mt-preview/chapters/19/19-summary.html
+  key-terms: 42/42 <dt id> carry data-en
+Lykilhugtök: Rendered 42 definitions to HTML
+  → books/efnafraedi-2e/05-publication/mt-preview/chapters/19/19-key-terms.html
+Warning: failed to log backup: no such table: chapter_generation_log
+Samantekt: Rendered compiled summary to HTML
+  → books/efnafraedi-2e/05-publication/mt-preview/chapters/19/19-summary.html
+Svör við æfingum: Rendered to HTML
+  → books/efnafraedi-2e/05-publication/mt-preview/chapters/19/19-answer-key.html
+Æfingar í lok kafla: Rendered 3 exercise section(s) to HTML
+  → books/efnafraedi-2e/05-publication/mt-preview/chapters/19/19-exercises.html
+Images: Copied 51 files to books/efnafraedi-2e/05-publication/mt-preview/chapters/19/images/media

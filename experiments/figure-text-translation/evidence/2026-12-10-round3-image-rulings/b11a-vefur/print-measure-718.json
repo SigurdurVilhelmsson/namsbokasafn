@@ -1,0 +1,1682 @@
+[
+ {
+  "where": "print 02",
+  "arm": "cap",
+  "i": 0,
+  "src": "CNX_Chem_02_04_Question3a_img.jpg",
+  "attr": 325,
+  "w": 325,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 02",
+  "arm": "cap",
+  "i": 1,
+  "src": "CNX_Chem_02_04_Question3b_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 02",
+  "arm": "cap",
+  "i": 2,
+  "src": "CNX_Chem_02_04_Question3c_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 02",
+  "arm": "cap",
+  "i": 3,
+  "src": "CNX_Chem_02_04_Question3d_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 02",
+  "arm": "cap",
+  "i": 4,
+  "src": "CNX_Chem_02_04_Question4a_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 02",
+  "arm": "cap",
+  "i": 5,
+  "src": "CNX_Chem_02_04_Question4b_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 02",
+  "arm": "cap",
+  "i": 6,
+  "src": "CNX_Chem_02_04_Question4c_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 02",
+  "arm": "cap",
+  "i": 7,
+  "src": "CNX_Chem_02_04_Question4d_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 02",
+  "arm": "cap",
+  "i": 8,
+  "src": "CNX_Chem_02_04_Question7a_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 02",
+  "arm": "cap",
+  "i": 9,
+  "src": "CNX_Chem_02_04_Question7b_img_IS.svg",
+  "attr": 390,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 02",
+  "arm": "nocap",
+  "i": 0,
+  "src": "CNX_Chem_02_04_Question3a_img.jpg",
+  "attr": 325,
+  "w": 325,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 02",
+  "arm": "nocap",
+  "i": 1,
+  "src": "CNX_Chem_02_04_Question3b_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 02",
+  "arm": "nocap",
+  "i": 2,
+  "src": "CNX_Chem_02_04_Question3c_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 02",
+  "arm": "nocap",
+  "i": 3,
+  "src": "CNX_Chem_02_04_Question3d_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 02",
+  "arm": "nocap",
+  "i": 4,
+  "src": "CNX_Chem_02_04_Question4a_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 02",
+  "arm": "nocap",
+  "i": 5,
+  "src": "CNX_Chem_02_04_Question4b_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 02",
+  "arm": "nocap",
+  "i": 6,
+  "src": "CNX_Chem_02_04_Question4c_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 02",
+  "arm": "nocap",
+  "i": 7,
+  "src": "CNX_Chem_02_04_Question4d_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 02",
+  "arm": "nocap",
+  "i": 8,
+  "src": "CNX_Chem_02_04_Question7a_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 02",
+  "arm": "nocap",
+  "i": 9,
+  "src": "CNX_Chem_02_04_Question7b_img_IS.svg",
+  "attr": 390,
+  "w": 390,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "cap",
+  "i": 0,
+  "src": "CNX_Chem_03_01_Ex01_05a_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "cap",
+  "i": 1,
+  "src": "CNX_Chem_03_01_Ex01_05b_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "cap",
+  "i": 2,
+  "src": "CNX_Chem_03_01_Ex01_05c_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "cap",
+  "i": 3,
+  "src": "CNX_Chem_03_01_Ex01_05d_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "cap",
+  "i": 4,
+  "src": "CNX_Chem_03_01_Ex01_06a_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "cap",
+  "i": 5,
+  "src": "CNX_Chem_03_01_Ex01_06b_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "cap",
+  "i": 6,
+  "src": "CNX_Chem_03_01_Ex01_06c_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "cap",
+  "i": 7,
+  "src": "CNX_Chem_03_01_Ex01_06d_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "cap",
+  "i": 8,
+  "src": "CNX_Chem_03_01_Ex01_07a_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "cap",
+  "i": 9,
+  "src": "CNX_Chem_03_01_Ex01_07b_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "cap",
+  "i": 10,
+  "src": "CNX_Chem_03_01_Ex01_07c_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "nocap",
+  "i": 0,
+  "src": "CNX_Chem_03_01_Ex01_05a_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "nocap",
+  "i": 1,
+  "src": "CNX_Chem_03_01_Ex01_05b_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "nocap",
+  "i": 2,
+  "src": "CNX_Chem_03_01_Ex01_05c_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "nocap",
+  "i": 3,
+  "src": "CNX_Chem_03_01_Ex01_05d_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "nocap",
+  "i": 4,
+  "src": "CNX_Chem_03_01_Ex01_06a_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "nocap",
+  "i": 5,
+  "src": "CNX_Chem_03_01_Ex01_06b_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "nocap",
+  "i": 6,
+  "src": "CNX_Chem_03_01_Ex01_06c_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "nocap",
+  "i": 7,
+  "src": "CNX_Chem_03_01_Ex01_06d_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "nocap",
+  "i": 8,
+  "src": "CNX_Chem_03_01_Ex01_07a_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "nocap",
+  "i": 9,
+  "src": "CNX_Chem_03_01_Ex01_07b_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 03",
+  "arm": "nocap",
+  "i": 10,
+  "src": "CNX_Chem_03_01_Ex01_07c_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 12",
+  "arm": "cap",
+  "i": 0,
+  "src": "CNX_Chem_12_07_Exercise6a_img_IS.svg",
+  "attr": 390,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 12",
+  "arm": "cap",
+  "i": 1,
+  "src": "CNX_Chem_12_07_Exercise6b_img_IS.svg",
+  "attr": 390,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 12",
+  "arm": "cap",
+  "i": 2,
+  "src": "CNX_Chem_12_07_Exercise7a_img_IS.svg",
+  "attr": 390,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 12",
+  "arm": "cap",
+  "i": 3,
+  "src": "CNX_Chem_12_07_Exercise7b_img_IS.svg",
+  "attr": 390,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 12",
+  "arm": "nocap",
+  "i": 0,
+  "src": "CNX_Chem_12_07_Exercise6a_img_IS.svg",
+  "attr": 390,
+  "w": 390,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 12",
+  "arm": "nocap",
+  "i": 1,
+  "src": "CNX_Chem_12_07_Exercise6b_img_IS.svg",
+  "attr": 390,
+  "w": 390,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 12",
+  "arm": "nocap",
+  "i": 2,
+  "src": "CNX_Chem_12_07_Exercise7a_img_IS.svg",
+  "attr": 390,
+  "w": 390,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 12",
+  "arm": "nocap",
+  "i": 3,
+  "src": "CNX_Chem_12_07_Exercise7b_img_IS.svg",
+  "attr": 390,
+  "w": 390,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 14",
+  "arm": "cap",
+  "i": 0,
+  "src": "CNX_Chem_14_03_ICETable4_img.jpg",
+  "attr": 600,
+  "w": 360,
+  "box": 600,
+  "inTd": false
+ },
+ {
+  "where": "print 14",
+  "arm": "cap",
+  "i": 1,
+  "src": "CNX_Chem_14_03_ICETable5_img_IS.svg",
+  "attr": 602,
+  "w": 360,
+  "box": 600,
+  "inTd": false
+ },
+ {
+  "where": "print 14",
+  "arm": "nocap",
+  "i": 0,
+  "src": "CNX_Chem_14_03_ICETable4_img.jpg",
+  "attr": 600,
+  "w": 600,
+  "box": 600,
+  "inTd": false
+ },
+ {
+  "where": "print 14",
+  "arm": "nocap",
+  "i": 1,
+  "src": "CNX_Chem_14_03_ICETable5_img_IS.svg",
+  "attr": 602,
+  "w": 600,
+  "box": 600,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "cap",
+  "i": 0,
+  "src": "CNX_Chem_20_01_notiso1_img_IS.svg",
+  "attr": 600,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "cap",
+  "i": 1,
+  "src": "CNX_Chem_20_01_notiso2_img_IS.svg",
+  "attr": 600,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "cap",
+  "i": 2,
+  "src": "CNX_Chem_20_01_ex1_11_c_img_IS.svg",
+  "attr": 375,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "cap",
+  "i": 3,
+  "src": "CNX_Chem_20_01_ex1_11_d_img.jpg",
+  "attr": 375,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "cap",
+  "i": 4,
+  "src": "CNX_Chem_20_01_ex1_11_e_img_IS.svg",
+  "attr": 375,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "cap",
+  "i": 5,
+  "src": "CNX_Chem_20_01_ex1_11_f_img_IS.svg",
+  "attr": 375,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "cap",
+  "i": 6,
+  "src": "CNX_Chem_20_01_ex1_12_c_img_IS.svg",
+  "attr": 375,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "cap",
+  "i": 7,
+  "src": "CNX_Chem_20_01_ex1_12_e_img_IS.svg",
+  "attr": 375,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "cap",
+  "i": 8,
+  "src": "CNX_Chem_20_01_ex1_18a_img_IS.svg",
+  "attr": 375,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "cap",
+  "i": 9,
+  "src": "CNX_Chem_20_02_Exercise3a_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "cap",
+  "i": 10,
+  "src": "CNX_Chem_20_02_Exercise3b_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "cap",
+  "i": 11,
+  "src": "CNX_Chem_20_02_Exercise3c_img_IS.svg",
+  "attr": 390,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "cap",
+  "i": 12,
+  "src": "CNX_Chem_20_02_Exercise4a_img_IS.svg",
+  "attr": 390,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "cap",
+  "i": 13,
+  "src": "CNX_Chem_20_02_Exercise4b_img_IS.svg",
+  "attr": 390,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "cap",
+  "i": 14,
+  "src": "CNX_Chem_20_02_Exercise4c_img_IS.svg",
+  "attr": 390,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "cap",
+  "i": 15,
+  "src": "CNX_Chem_20_03_OxiProd1a_a_img_IS.svg",
+  "attr": 375,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "cap",
+  "i": 16,
+  "src": "CNX_Chem_20_03_OxiProd1a_b_img_IS.svg",
+  "attr": 375,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "cap",
+  "i": 17,
+  "src": "CNX_Chem_20_03_OxiProd1a_c_img_IS.svg",
+  "attr": 375,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "cap",
+  "i": 18,
+  "src": "CNX_Chem_20_03_ReduProd1a_a_img_IS.svg",
+  "attr": 375,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "cap",
+  "i": 19,
+  "src": "CNX_Chem_20_03_ReduProd1a_b_img_IS.svg",
+  "attr": 375,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "cap",
+  "i": 20,
+  "src": "CNX_Chem_20_03_ReduProd1a_c_img_IS.svg",
+  "attr": 375,
+  "w": 351,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "nocap",
+  "i": 0,
+  "src": "CNX_Chem_20_01_notiso1_img_IS.svg",
+  "attr": 600,
+  "w": 585,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "nocap",
+  "i": 1,
+  "src": "CNX_Chem_20_01_notiso2_img_IS.svg",
+  "attr": 600,
+  "w": 585,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "nocap",
+  "i": 2,
+  "src": "CNX_Chem_20_01_ex1_11_c_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "nocap",
+  "i": 3,
+  "src": "CNX_Chem_20_01_ex1_11_d_img.jpg",
+  "attr": 375,
+  "w": 375,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "nocap",
+  "i": 4,
+  "src": "CNX_Chem_20_01_ex1_11_e_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "nocap",
+  "i": 5,
+  "src": "CNX_Chem_20_01_ex1_11_f_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "nocap",
+  "i": 6,
+  "src": "CNX_Chem_20_01_ex1_12_c_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "nocap",
+  "i": 7,
+  "src": "CNX_Chem_20_01_ex1_12_e_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "nocap",
+  "i": 8,
+  "src": "CNX_Chem_20_01_ex1_18a_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "nocap",
+  "i": 9,
+  "src": "CNX_Chem_20_02_Exercise3a_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "nocap",
+  "i": 10,
+  "src": "CNX_Chem_20_02_Exercise3b_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "nocap",
+  "i": 11,
+  "src": "CNX_Chem_20_02_Exercise3c_img_IS.svg",
+  "attr": 390,
+  "w": 390,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "nocap",
+  "i": 12,
+  "src": "CNX_Chem_20_02_Exercise4a_img_IS.svg",
+  "attr": 390,
+  "w": 390,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "nocap",
+  "i": 13,
+  "src": "CNX_Chem_20_02_Exercise4b_img_IS.svg",
+  "attr": 390,
+  "w": 390,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "nocap",
+  "i": 14,
+  "src": "CNX_Chem_20_02_Exercise4c_img_IS.svg",
+  "attr": 390,
+  "w": 390,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "nocap",
+  "i": 15,
+  "src": "CNX_Chem_20_03_OxiProd1a_a_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "nocap",
+  "i": 16,
+  "src": "CNX_Chem_20_03_OxiProd1a_b_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "nocap",
+  "i": 17,
+  "src": "CNX_Chem_20_03_OxiProd1a_c_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "nocap",
+  "i": 18,
+  "src": "CNX_Chem_20_03_ReduProd1a_a_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "nocap",
+  "i": 19,
+  "src": "CNX_Chem_20_03_ReduProd1a_b_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "print 20",
+  "arm": "nocap",
+  "i": 20,
+  "src": "CNX_Chem_20_03_ReduProd1a_c_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 585,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "cap",
+  "i": 0,
+  "src": "CNX_Chem_20_01_notiso1_img_IS.svg",
+  "attr": 600,
+  "w": 600,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "cap",
+  "i": 1,
+  "src": "CNX_Chem_20_01_notiso2_img_IS.svg",
+  "attr": 600,
+  "w": 600,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "cap",
+  "i": 2,
+  "src": "CNX_Chem_20_01_ex1_11_c_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "cap",
+  "i": 3,
+  "src": "CNX_Chem_20_01_ex1_11_d_img.jpg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "cap",
+  "i": 4,
+  "src": "CNX_Chem_20_01_ex1_11_e_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "cap",
+  "i": 5,
+  "src": "CNX_Chem_20_01_ex1_11_f_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "cap",
+  "i": 6,
+  "src": "CNX_Chem_20_01_ex1_12_c_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "cap",
+  "i": 7,
+  "src": "CNX_Chem_20_01_ex1_12_e_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "cap",
+  "i": 8,
+  "src": "CNX_Chem_20_01_ex1_18a_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "cap",
+  "i": 9,
+  "src": "CNX_Chem_20_02_Exercise3a_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "cap",
+  "i": 10,
+  "src": "CNX_Chem_20_02_Exercise3b_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "cap",
+  "i": 11,
+  "src": "CNX_Chem_20_02_Exercise3c_img_IS.svg",
+  "attr": 390,
+  "w": 390,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "cap",
+  "i": 12,
+  "src": "CNX_Chem_20_02_Exercise4a_img_IS.svg",
+  "attr": 390,
+  "w": 390,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "cap",
+  "i": 13,
+  "src": "CNX_Chem_20_02_Exercise4b_img_IS.svg",
+  "attr": 390,
+  "w": 390,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "cap",
+  "i": 14,
+  "src": "CNX_Chem_20_02_Exercise4c_img_IS.svg",
+  "attr": 390,
+  "w": 390,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "cap",
+  "i": 15,
+  "src": "CNX_Chem_20_03_OxiProd1a_a_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "cap",
+  "i": 16,
+  "src": "CNX_Chem_20_03_OxiProd1a_b_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "cap",
+  "i": 17,
+  "src": "CNX_Chem_20_03_OxiProd1a_c_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "cap",
+  "i": 18,
+  "src": "CNX_Chem_20_03_ReduProd1a_a_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "cap",
+  "i": 19,
+  "src": "CNX_Chem_20_03_ReduProd1a_b_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "cap",
+  "i": 20,
+  "src": "CNX_Chem_20_03_ReduProd1a_c_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "nocap",
+  "i": 0,
+  "src": "CNX_Chem_20_01_notiso1_img_IS.svg",
+  "attr": 600,
+  "w": 600,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "nocap",
+  "i": 1,
+  "src": "CNX_Chem_20_01_notiso2_img_IS.svg",
+  "attr": 600,
+  "w": 600,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "nocap",
+  "i": 2,
+  "src": "CNX_Chem_20_01_ex1_11_c_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "nocap",
+  "i": 3,
+  "src": "CNX_Chem_20_01_ex1_11_d_img.jpg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "nocap",
+  "i": 4,
+  "src": "CNX_Chem_20_01_ex1_11_e_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "nocap",
+  "i": 5,
+  "src": "CNX_Chem_20_01_ex1_11_f_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "nocap",
+  "i": 6,
+  "src": "CNX_Chem_20_01_ex1_12_c_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "nocap",
+  "i": 7,
+  "src": "CNX_Chem_20_01_ex1_12_e_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "nocap",
+  "i": 8,
+  "src": "CNX_Chem_20_01_ex1_18a_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "nocap",
+  "i": 9,
+  "src": "CNX_Chem_20_02_Exercise3a_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "nocap",
+  "i": 10,
+  "src": "CNX_Chem_20_02_Exercise3b_img_IS.svg",
+  "attr": 156,
+  "w": 156,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "nocap",
+  "i": 11,
+  "src": "CNX_Chem_20_02_Exercise3c_img_IS.svg",
+  "attr": 390,
+  "w": 390,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "nocap",
+  "i": 12,
+  "src": "CNX_Chem_20_02_Exercise4a_img_IS.svg",
+  "attr": 390,
+  "w": 390,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "nocap",
+  "i": 13,
+  "src": "CNX_Chem_20_02_Exercise4b_img_IS.svg",
+  "attr": 390,
+  "w": 390,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "nocap",
+  "i": 14,
+  "src": "CNX_Chem_20_02_Exercise4c_img_IS.svg",
+  "attr": 390,
+  "w": 390,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "nocap",
+  "i": 15,
+  "src": "CNX_Chem_20_03_OxiProd1a_a_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "nocap",
+  "i": 16,
+  "src": "CNX_Chem_20_03_OxiProd1a_b_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "nocap",
+  "i": 17,
+  "src": "CNX_Chem_20_03_OxiProd1a_c_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "nocap",
+  "i": 18,
+  "src": "CNX_Chem_20_03_ReduProd1a_a_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "nocap",
+  "i": 19,
+  "src": "CNX_Chem_20_03_ReduProd1a_b_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/kafli/20/20-exercises",
+  "arm": "nocap",
+  "i": 20,
+  "src": "CNX_Chem_20_03_ReduProd1a_c_img_IS.svg",
+  "attr": 375,
+  "w": 375,
+  "box": 638,
+  "inTd": false
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "cap",
+  "i": 0,
+  "src": "CNX_Chem_00_HH_1sacetic_img.jpg",
+  "attr": 127,
+  "w": 127,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "cap",
+  "i": 1,
+  "src": "CNX_Chem_00_HH_1sarsenic_img.jpg",
+  "attr": 107,
+  "w": 107,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "cap",
+  "i": 2,
+  "src": "CNX_Chem_00_HH_1sarsenous_img.jpg",
+  "attr": 101,
+  "w": 101,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "cap",
+  "i": 3,
+  "src": "CNX_Chem_00_HH_1sboric_img.jpg",
+  "attr": 107,
+  "w": 107,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "cap",
+  "i": 4,
+  "src": "CNX_Chem_00_HH_1scarbonic_img.jpg",
+  "attr": 94,
+  "w": 94,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "cap",
+  "i": 5,
+  "src": "CNX_Chem_00_HH_1sformic_img.jpg",
+  "attr": 65,
+  "w": 65,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "cap",
+  "i": 6,
+  "src": "CNX_Chem_00_HH_1shydrazoi_img.jpg",
+  "attr": 302,
+  "w": 293.7,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "cap",
+  "i": 7,
+  "src": "CNX_Chem_00_HH_1shydroper_img.jpg",
+  "attr": 118,
+  "w": 118,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "cap",
+  "i": 8,
+  "src": "CNX_Chem_00_HH_1shydrosul_img.jpg",
+  "attr": 100,
+  "w": 100,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "cap",
+  "i": 9,
+  "src": "CNX_Chem_00_HH_1scyanic_img.jpg",
+  "attr": 107,
+  "w": 107,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "cap",
+  "i": 10,
+  "src": "CNX_Chem_00_HH_1snitrous_img.jpg",
+  "attr": 95,
+  "w": 95,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "cap",
+  "i": 11,
+  "src": "CNX_Chem_00_HH_1soxalic_img.jpg",
+  "attr": 185,
+  "w": 185,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "cap",
+  "i": 12,
+  "src": "CNX_Chem_00_HH_1sphosphor_img.jpg",
+  "attr": 118,
+  "w": 118,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "cap",
+  "i": 13,
+  "src": "CNX_Chem_00_HH_1sphospho2_img.jpg",
+  "attr": 107,
+  "w": 107,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "cap",
+  "i": 14,
+  "src": "CNX_Chem_00_HH_1ssulfurou_img.jpg",
+  "attr": 103,
+  "w": 103,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "nocap",
+  "i": 0,
+  "src": "CNX_Chem_00_HH_1sacetic_img.jpg",
+  "attr": 127,
+  "w": 127,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "nocap",
+  "i": 1,
+  "src": "CNX_Chem_00_HH_1sarsenic_img.jpg",
+  "attr": 107,
+  "w": 107,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "nocap",
+  "i": 2,
+  "src": "CNX_Chem_00_HH_1sarsenous_img.jpg",
+  "attr": 101,
+  "w": 101,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "nocap",
+  "i": 3,
+  "src": "CNX_Chem_00_HH_1sboric_img.jpg",
+  "attr": 107,
+  "w": 107,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "nocap",
+  "i": 4,
+  "src": "CNX_Chem_00_HH_1scarbonic_img.jpg",
+  "attr": 94,
+  "w": 94,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "nocap",
+  "i": 5,
+  "src": "CNX_Chem_00_HH_1sformic_img.jpg",
+  "attr": 65,
+  "w": 65,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "nocap",
+  "i": 6,
+  "src": "CNX_Chem_00_HH_1shydrazoi_img.jpg",
+  "attr": 302,
+  "w": 293.7,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "nocap",
+  "i": 7,
+  "src": "CNX_Chem_00_HH_1shydroper_img.jpg",
+  "attr": 118,
+  "w": 118,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "nocap",
+  "i": 8,
+  "src": "CNX_Chem_00_HH_1shydrosul_img.jpg",
+  "attr": 100,
+  "w": 100,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "nocap",
+  "i": 9,
+  "src": "CNX_Chem_00_HH_1scyanic_img.jpg",
+  "attr": 107,
+  "w": 107,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "nocap",
+  "i": 10,
+  "src": "CNX_Chem_00_HH_1snitrous_img.jpg",
+  "attr": 95,
+  "w": 95,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "nocap",
+  "i": 11,
+  "src": "CNX_Chem_00_HH_1soxalic_img.jpg",
+  "attr": 185,
+  "w": 185,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "nocap",
+  "i": 12,
+  "src": "CNX_Chem_00_HH_1sphosphor_img.jpg",
+  "attr": 118,
+  "w": 118,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "nocap",
+  "i": 13,
+  "src": "CNX_Chem_00_HH_1sphospho2_img.jpg",
+  "attr": 107,
+  "w": 107,
+  "box": 293.3,
+  "inTd": true
+ },
+ {
+  "where": "ctrl+p /efnafraedi-2e/vidauki/H",
+  "arm": "nocap",
+  "i": 14,
+  "src": "CNX_Chem_00_HH_1ssulfurou_img.jpg",
+  "attr": 103,
+  "w": 103,
+  "box": 293.3,
+  "inTd": true
+ }
+]

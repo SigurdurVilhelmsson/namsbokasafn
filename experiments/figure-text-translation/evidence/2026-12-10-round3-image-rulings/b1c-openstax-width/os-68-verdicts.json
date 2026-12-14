@@ -1,0 +1,2614 @@
+[
+ {
+  "vp": "desktop",
+  "slug": "b-essential-mathematics",
+  "mediaId": "fs-idp112843584",
+  "file": "CNX_Chem_00_BB_Function_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   1000,
+   786
+  ],
+  "w": 418.2,
+  "nw": 1000,
+  "box": 697,
+  "pred": 418.2,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "b-essential-mathematics",
+  "mediaId": "fs-idp112843584",
+  "file": "CNX_Chem_00_BB_Function_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   1000,
+   786
+  ],
+  "w": 176.4,
+  "nw": 1000,
+  "box": 294,
+  "pred": 176.4,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp39359664",
+  "file": "CNX_Chem_00_HH_1sacetic_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   211,
+   156
+  ],
+  "w": 126.6,
+  "nw": 211,
+  "box": 330,
+  "pred": 126.6,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp39359664",
+  "file": "CNX_Chem_00_HH_1sacetic_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   211,
+   156
+  ],
+  "w": 42.6,
+  "nw": 211,
+  "box": 70,
+  "pred": 42.0,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp70710144",
+  "file": "CNX_Chem_00_HH_1sarsenic_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   178,
+   167
+  ],
+  "w": 106.8,
+  "nw": 178,
+  "box": 330,
+  "pred": 106.8,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp70710144",
+  "file": "CNX_Chem_00_HH_1sarsenic_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   178,
+   167
+  ],
+  "w": 42.6,
+  "nw": 178,
+  "box": 70,
+  "pred": 42.0,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp239313744",
+  "file": "CNX_Chem_00_HH_1sarsenous_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   169,
+   158
+  ],
+  "w": 101.4,
+  "nw": 169,
+  "box": 330,
+  "pred": 101.4,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp239313744",
+  "file": "CNX_Chem_00_HH_1sarsenous_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   169,
+   158
+  ],
+  "w": 42.6,
+  "nw": 169,
+  "box": 70,
+  "pred": 42.0,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp263282816",
+  "file": "CNX_Chem_00_HH_1sboric_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   178,
+   200
+  ],
+  "w": 106.8,
+  "nw": 178,
+  "box": 330,
+  "pred": 106.8,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp263282816",
+  "file": "CNX_Chem_00_HH_1sboric_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   178,
+   200
+  ],
+  "w": 42.6,
+  "nw": 178,
+  "box": 70,
+  "pred": 42.0,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp248805232",
+  "file": "CNX_Chem_00_HH_1scarbonic_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   156,
+   119
+  ],
+  "w": 93.6,
+  "nw": 156,
+  "box": 330,
+  "pred": 93.6,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp248805232",
+  "file": "CNX_Chem_00_HH_1scarbonic_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   156,
+   119
+  ],
+  "w": 42.6,
+  "nw": 156,
+  "box": 70,
+  "pred": 42.0,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp228303184",
+  "file": "CNX_Chem_00_HH_1sformic_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   108,
+   67
+  ],
+  "w": 64.8,
+  "nw": 108,
+  "box": 330,
+  "pred": 64.8,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp228303184",
+  "file": "CNX_Chem_00_HH_1sformic_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   108,
+   67
+  ],
+  "w": 42.6,
+  "nw": 108,
+  "box": 70,
+  "pred": 42.0,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp263356416",
+  "file": "CNX_Chem_00_HH_1shydrazoi_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   504,
+   114
+  ],
+  "w": 198.6,
+  "nw": 504,
+  "box": 330,
+  "pred": 198.0,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp263356416",
+  "file": "CNX_Chem_00_HH_1shydrazoi_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   504,
+   114
+  ],
+  "w": 42.6,
+  "nw": 504,
+  "box": 70,
+  "pred": 42.0,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp97395280",
+  "file": "CNX_Chem_00_HH_1shydroper_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   197,
+   61
+  ],
+  "w": 118.2,
+  "nw": 197,
+  "box": 330,
+  "pred": 118.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp97395280",
+  "file": "CNX_Chem_00_HH_1shydroper_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   197,
+   61
+  ],
+  "w": 42.6,
+  "nw": 197,
+  "box": 70,
+  "pred": 42.0,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp101833664",
+  "file": "CNX_Chem_00_HH_1shydrosul_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   167,
+   156
+  ],
+  "w": 100.2,
+  "nw": 167,
+  "box": 330,
+  "pred": 100.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp101833664",
+  "file": "CNX_Chem_00_HH_1shydrosul_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   167,
+   156
+  ],
+  "w": 42.6,
+  "nw": 167,
+  "box": 70,
+  "pred": 42.0,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp104543264",
+  "file": "CNX_Chem_00_HH_1scyanic_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   178,
+   92
+  ],
+  "w": 106.8,
+  "nw": 178,
+  "box": 330,
+  "pred": 106.8,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp104543264",
+  "file": "CNX_Chem_00_HH_1scyanic_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   178,
+   92
+  ],
+  "w": 42.6,
+  "nw": 178,
+  "box": 70,
+  "pred": 42.0,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp17547328",
+  "file": "CNX_Chem_00_HH_1snitrous_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   158,
+   89
+  ],
+  "w": 94.8,
+  "nw": 158,
+  "box": 330,
+  "pred": 94.8,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp17547328",
+  "file": "CNX_Chem_00_HH_1snitrous_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   158,
+   89
+  ],
+  "w": 42.6,
+  "nw": 158,
+  "box": 70,
+  "pred": 42.0,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp130935984",
+  "file": "CNX_Chem_00_HH_1soxalic_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   308,
+   103
+  ],
+  "w": 184.8,
+  "nw": 308,
+  "box": 330,
+  "pred": 184.8,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp130935984",
+  "file": "CNX_Chem_00_HH_1soxalic_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   308,
+   103
+  ],
+  "w": 42.6,
+  "nw": 308,
+  "box": 70,
+  "pred": 42.0,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp124453136",
+  "file": "CNX_Chem_00_HH_1sphosphor_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   197,
+   203
+  ],
+  "w": 118.2,
+  "nw": 197,
+  "box": 330,
+  "pred": 118.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp124453136",
+  "file": "CNX_Chem_00_HH_1sphosphor_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   197,
+   203
+  ],
+  "w": 42.6,
+  "nw": 197,
+  "box": 70,
+  "pred": 42.0,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp15659296",
+  "file": "CNX_Chem_00_HH_1sphospho2_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   178,
+   117
+  ],
+  "w": 106.8,
+  "nw": 178,
+  "box": 330,
+  "pred": 106.8,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp15659296",
+  "file": "CNX_Chem_00_HH_1sphospho2_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   178,
+   117
+  ],
+  "w": 42.6,
+  "nw": 178,
+  "box": 70,
+  "pred": 42.0,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp138875280",
+  "file": "CNX_Chem_00_HH_1ssulfurou_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   172,
+   119
+  ],
+  "w": 103.2,
+  "nw": 172,
+  "box": 330,
+  "pred": 103.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp138875280",
+  "file": "CNX_Chem_00_HH_1ssulfurou_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   172,
+   119
+  ],
+  "w": 42.6,
+  "nw": 172,
+  "box": 70,
+  "pred": 42.0,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "i-ionization-constants-of-weak-bases",
+  "mediaId": "fs-idp166511952",
+  "file": "CNX_Chem_00_II_lsammonia_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   142,
+   103
+  ],
+  "w": 85.2,
+  "nw": 142,
+  "box": 334.8,
+  "pred": 85.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "i-ionization-constants-of-weak-bases",
+  "mediaId": "fs-idp166511952",
+  "file": "CNX_Chem_00_II_lsammonia_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   142,
+   103
+  ],
+  "w": 58.3,
+  "nw": 142,
+  "box": 96.1,
+  "pred": 57.66,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "i-ionization-constants-of-weak-bases",
+  "mediaId": "fs-idp219179584",
+  "file": "CNX_Chem_00_II_lsdimethyl_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   253,
+   144
+  ],
+  "w": 151.8,
+  "nw": 253,
+  "box": 334.8,
+  "pred": 151.8,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "i-ionization-constants-of-weak-bases",
+  "mediaId": "fs-idp219179584",
+  "file": "CNX_Chem_00_II_lsdimethyl_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   253,
+   144
+  ],
+  "w": 58.3,
+  "nw": 253,
+  "box": 96.1,
+  "pred": 57.66,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "i-ionization-constants-of-weak-bases",
+  "mediaId": "fs-idp47327760",
+  "file": "CNX_Chem_00_II_lsmethylam_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   197,
+   144
+  ],
+  "w": 118.2,
+  "nw": 197,
+  "box": 334.8,
+  "pred": 118.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "i-ionization-constants-of-weak-bases",
+  "mediaId": "fs-idp47327760",
+  "file": "CNX_Chem_00_II_lsmethylam_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   197,
+   144
+  ],
+  "w": 58.3,
+  "nw": 197,
+  "box": 96.1,
+  "pred": 57.66,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "i-ionization-constants-of-weak-bases",
+  "mediaId": "fs-idp95503040",
+  "file": "CNX_Chem_00_II_lsphenylam_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   239,
+   283
+  ],
+  "w": 143.4,
+  "nw": 239,
+  "box": 334.8,
+  "pred": 143.4,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "i-ionization-constants-of-weak-bases",
+  "mediaId": "fs-idp95503040",
+  "file": "CNX_Chem_00_II_lsphenylam_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   239,
+   283
+  ],
+  "w": 58.3,
+  "nw": 239,
+  "box": 96.1,
+  "pred": 57.66,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "i-ionization-constants-of-weak-bases",
+  "mediaId": "fs-idm31160096",
+  "file": "CNX_Chem_00_II_lstrimethy_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   239,
+   228
+  ],
+  "w": 143.4,
+  "nw": 239,
+  "box": 334.8,
+  "pred": 143.4,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "i-ionization-constants-of-weak-bases",
+  "mediaId": "fs-idm31160096",
+  "file": "CNX_Chem_00_II_lstrimethy_img.jpg",
+  "placement": "in-entry",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   239,
+   228
+  ],
+  "w": 58.3,
+  "nw": 239,
+  "box": 96.1,
+  "pred": 57.66,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idm75466464",
+  "file": "CNX_Chem_07_03_XY4struc_img.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   726,
+   215
+  ],
+  "w": 435.6,
+  "nw": 726,
+  "box": 761,
+  "pred": 435.6,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idm75466464",
+  "file": "CNX_Chem_07_03_XY4struc_img.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   726,
+   215
+  ],
+  "w": 214.8,
+  "nw": 726,
+  "box": 358,
+  "pred": 214.8,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idp15654864",
+  "file": "CNX_Chem_07_03_numbonds_img.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   514,
+   179
+  ],
+  "w": 308.4,
+  "nw": 514,
+  "box": 761,
+  "pred": 308.4,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idp15654864",
+  "file": "CNX_Chem_07_03_numbonds_img.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   514,
+   179
+  ],
+  "w": 214.8,
+  "nw": 514,
+  "box": 358,
+  "pred": 214.8,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idm111669744",
+  "file": "CNX_Chem_07_03_COCN_img.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   729,
+   97
+  ],
+  "w": 437.4,
+  "nw": 729,
+  "box": 761,
+  "pred": 437.4,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idm111669744",
+  "file": "CNX_Chem_07_03_COCN_img.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   729,
+   97
+  ],
+  "w": 214.8,
+  "nw": 729,
+  "box": 358,
+  "pred": 214.8,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idp88444896",
+  "file": "CNX_Chem_07_03_oxydiflor2_img.jpg",
+  "placement": "in-item",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   167,
+   61
+  ],
+  "w": 100.2,
+  "nw": 167,
+  "box": 681,
+  "pred": 100.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idp88444896",
+  "file": "CNX_Chem_07_03_oxydiflor2_img.jpg",
+  "placement": "in-item",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   167,
+   61
+  ],
+  "w": 100.2,
+  "nw": 167,
+  "box": 278,
+  "pred": 100.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idp41904592",
+  "file": "CNX_Chem_07_03_NOsingle_img.jpg",
+  "placement": "in-item",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   114,
+   61
+  ],
+  "w": 68.4,
+  "nw": 114,
+  "box": 721,
+  "pred": 68.4,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idp41904592",
+  "file": "CNX_Chem_07_03_NOsingle_img.jpg",
+  "placement": "in-item",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   114,
+   61
+  ],
+  "w": 68.4,
+  "nw": 114,
+  "box": 318,
+  "pred": 68.4,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idp21078896",
+  "file": "CNX_Chem_07_03_NODouble_img.jpg",
+  "placement": "in-item",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   114,
+   50
+  ],
+  "w": 68.4,
+  "nw": 114,
+  "box": 721,
+  "pred": 68.4,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idp21078896",
+  "file": "CNX_Chem_07_03_NODouble_img.jpg",
+  "placement": "in-item",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   114,
+   50
+  ],
+  "w": 68.4,
+  "nw": 114,
+  "box": 318,
+  "pred": 68.4,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idm19104608",
+  "file": "CNX_Chem_07_03_edeficient_img.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   361,
+   139
+  ],
+  "w": 216.6,
+  "nw": 361,
+  "box": 761,
+  "pred": 216.6,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idm19104608",
+  "file": "CNX_Chem_07_03_edeficient_img.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   361,
+   139
+  ],
+  "w": 214.8,
+  "nw": 361,
+  "box": 358,
+  "pred": 214.8,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idm28566624",
+  "file": "CNX_Chem_07_03_Xeskeleton_img.jpg",
+  "placement": "in-item",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   335,
+   137
+  ],
+  "w": 201,
+  "nw": 335,
+  "box": 697,
+  "pred": 201.0,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idm28566624",
+  "file": "CNX_Chem_07_03_Xeskeleton_img.jpg",
+  "placement": "in-item",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   335,
+   137
+  ],
+  "w": 176.4,
+  "nw": 335,
+  "box": 294,
+  "pred": 176.4,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idp89463984",
+  "file": "CNX_Chem_07_03_XeF2_img.jpg",
+  "placement": "in-item",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   167,
+   61
+  ],
+  "w": 100.2,
+  "nw": 167,
+  "box": 697,
+  "pred": 100.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idp89463984",
+  "file": "CNX_Chem_07_03_XeF2_img.jpg",
+  "placement": "in-item",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   167,
+   61
+  ],
+  "w": 100.2,
+  "nw": 167,
+  "box": 294,
+  "pred": 100.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idm8015440",
+  "file": "CNX_Chem_07_04_ICL4_img.jpg",
+  "placement": "in-item",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   232,
+   171
+  ],
+  "w": 139.2,
+  "nw": 232,
+  "box": 697,
+  "pred": 139.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idm8015440",
+  "file": "CNX_Chem_07_04_ICL4_img.jpg",
+  "placement": "in-item",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   232,
+   171
+  ],
+  "w": 139.2,
+  "nw": 232,
+  "box": 294,
+  "pred": 139.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp11533504",
+  "file": "CNX_Chem_07_04_CO_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   116,
+   38
+  ],
+  "w": 69.6,
+  "nw": 116,
+  "box": 697,
+  "pred": 69.6,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp11533504",
+  "file": "CNX_Chem_07_04_CO_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   116,
+   38
+  ],
+  "w": 69.6,
+  "nw": 116,
+  "box": 294,
+  "pred": 69.6,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idm34880288",
+  "file": "CNX_Chem_07_04_BRCL3_img.jpg",
+  "placement": "in-item",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   177,
+   117
+  ],
+  "w": 106.2,
+  "nw": 177,
+  "box": 697,
+  "pred": 106.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idm34880288",
+  "file": "CNX_Chem_07_04_BRCL3_img.jpg",
+  "placement": "in-item",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   177,
+   117
+  ],
+  "w": 106.2,
+  "nw": 177,
+  "box": 294,
+  "pred": 106.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp21768928",
+  "file": "CNX_Chem_07_04_CO2pos_img.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   775,
+   112
+  ],
+  "w": 456.6,
+  "nw": 775,
+  "box": 761,
+  "pred": 456.6,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp21768928",
+  "file": "CNX_Chem_07_04_CO2pos_img.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   775,
+   112
+  ],
+  "w": 214.8,
+  "nw": 775,
+  "box": 358,
+  "pred": 214.8,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp27289968",
+  "file": "CNX_Chem_07_04_N2O_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   373,
+   63
+  ],
+  "w": 223.8,
+  "nw": 373,
+  "box": 697,
+  "pred": 223.8,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp27289968",
+  "file": "CNX_Chem_07_04_N2O_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   373,
+   63
+  ],
+  "w": 176.4,
+  "nw": 373,
+  "box": 294,
+  "pred": 176.4,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp30477296",
+  "file": "CNX_Chem_07_04_N2Ofc_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   405,
+   91
+  ],
+  "w": 243,
+  "nw": 405,
+  "box": 697,
+  "pred": 243.0,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp30477296",
+  "file": "CNX_Chem_07_04_N2Ofc_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   405,
+   91
+  ],
+  "w": 176.4,
+  "nw": 405,
+  "box": 294,
+  "pred": 176.4,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp61736672",
+  "file": "CNX_Chem_07_04_NNO_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   173,
+   67
+  ],
+  "w": 103.8,
+  "nw": 173,
+  "box": 697,
+  "pred": 103.8,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp61736672",
+  "file": "CNX_Chem_07_04_NNO_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   173,
+   67
+  ],
+  "w": 103.8,
+  "nw": 173,
+  "box": 294,
+  "pred": 103.8,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp250861152",
+  "file": "CNX_Chem_07_04_NO2ion_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   517,
+   94
+  ],
+  "w": 310.2,
+  "nw": 517,
+  "box": 697,
+  "pred": 310.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp250861152",
+  "file": "CNX_Chem_07_04_NO2ion_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   517,
+   94
+  ],
+  "w": 176.4,
+  "nw": 517,
+  "box": 294,
+  "pred": 176.4,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp25860608",
+  "file": "CNX_Chem_07_04_NO2res_img.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   495,
+   94
+  ],
+  "w": 297,
+  "nw": 495,
+  "box": 761,
+  "pred": 297.0,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp25860608",
+  "file": "CNX_Chem_07_04_NO2res_img.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   495,
+   94
+  ],
+  "w": 214.8,
+  "nw": 495,
+  "box": 358,
+  "pred": 214.8,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp40211808",
+  "file": "CNX_Chem_07_04_NO2resarr_img.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   567,
+   89
+  ],
+  "w": 340.2,
+  "nw": 567,
+  "box": 761,
+  "pred": 340.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp40211808",
+  "file": "CNX_Chem_07_04_NO2resarr_img.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   567,
+   89
+  ],
+  "w": 214.8,
+  "nw": 567,
+  "box": 358,
+  "pred": 214.8,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idm34742304",
+  "file": "CNX_Chem_07_04_CO3res_img.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   768,
+   187
+  ],
+  "w": 456.6,
+  "nw": 768,
+  "box": 761,
+  "pred": 456.6,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idm34742304",
+  "file": "CNX_Chem_07_04_CO3res_img.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   768,
+   187
+  ],
+  "w": 214.8,
+  "nw": 768,
+  "box": 358,
+  "pred": 214.8,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-6-molecular-structure-and-polarity",
+  "mediaId": "fs-idp65356192",
+  "file": "CNX_Chem_07_06_CO2_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   147,
+   64
+  ],
+  "w": 88.2,
+  "nw": 147,
+  "box": 697,
+  "pred": 88.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-6-molecular-structure-and-polarity",
+  "mediaId": "fs-idp65356192",
+  "file": "CNX_Chem_07_06_CO2_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   147,
+   64
+  ],
+  "w": 88.2,
+  "nw": 147,
+  "box": 294,
+  "pred": 88.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-6-molecular-structure-and-polarity",
+  "mediaId": "fs-idp62627904",
+  "file": "CNX_Chem_07_06_BCl3_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   177,
+   118
+  ],
+  "w": 106.2,
+  "nw": 177,
+  "box": 697,
+  "pred": 106.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-6-molecular-structure-and-polarity",
+  "mediaId": "fs-idp62627904",
+  "file": "CNX_Chem_07_06_BCl3_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   177,
+   118
+  ],
+  "w": 106.2,
+  "nw": 177,
+  "box": 294,
+  "pred": 106.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-6-molecular-structure-and-polarity",
+  "mediaId": "fs-idp83671296",
+  "file": "CNX_Chem_07_06_NH4_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   199,
+   178
+  ],
+  "w": 119.4,
+  "nw": 199,
+  "box": 697,
+  "pred": 119.4,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-6-molecular-structure-and-polarity",
+  "mediaId": "fs-idp83671296",
+  "file": "CNX_Chem_07_06_NH4_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   199,
+   178
+  ],
+  "w": 119.4,
+  "nw": 199,
+  "box": 294,
+  "pred": 119.4,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-6-molecular-structure-and-polarity",
+  "mediaId": "fs-idp166304416",
+  "file": "CNX_Chem_07_06_H2O_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   102,
+   106
+  ],
+  "w": 61.2,
+  "nw": 102,
+  "box": 697,
+  "pred": 61.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-6-molecular-structure-and-polarity",
+  "mediaId": "fs-idp166304416",
+  "file": "CNX_Chem_07_06_H2O_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   102,
+   106
+  ],
+  "w": 61.2,
+  "nw": 102,
+  "box": 294,
+  "pred": 61.2,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-6-molecular-structure-and-polarity",
+  "mediaId": "fs-idp33968176",
+  "file": "CNX_Chem_07_06_SF4_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   106,
+   173
+  ],
+  "w": 63.6,
+  "nw": 106,
+  "box": 697,
+  "pred": 63.6,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-6-molecular-structure-and-polarity",
+  "mediaId": "fs-idp33968176",
+  "file": "CNX_Chem_07_06_SF4_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   106,
+   173
+  ],
+  "w": 63.6,
+  "nw": 106,
+  "box": 294,
+  "pred": 63.6,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-6-molecular-structure-and-polarity",
+  "mediaId": "fs-idp19835824",
+  "file": "CNX_Chem_07_06_XeF4_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   168,
+   162
+  ],
+  "w": 100.8,
+  "nw": 168,
+  "box": 697,
+  "pred": 100.8,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-6-molecular-structure-and-polarity",
+  "mediaId": "fs-idp19835824",
+  "file": "CNX_Chem_07_06_XeF4_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   168,
+   162
+  ],
+  "w": 100.8,
+  "nw": 168,
+  "box": 294,
+  "pred": 100.8,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "7-6-molecular-structure-and-polarity",
+  "mediaId": "fs-idp113615744",
+  "file": "CNX_Chem_07_06_gly_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   310,
+   146
+  ],
+  "w": 186,
+  "nw": 310,
+  "box": 697,
+  "pred": 186.0,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "7-6-molecular-structure-and-polarity",
+  "mediaId": "fs-idp113615744",
+  "file": "CNX_Chem_07_06_gly_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   310,
+   146
+  ],
+  "w": 176.4,
+  "nw": 310,
+  "box": 294,
+  "pred": 176.4,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "8-1-valence-bond-theory",
+  "mediaId": "fs-idm5769888",
+  "file": "CNX_Chem_08_01_Exover_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   975,
+   153
+  ],
+  "w": 418.2,
+  "nw": 975,
+  "box": 697,
+  "pred": 418.2,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "8-1-valence-bond-theory",
+  "mediaId": "fs-idm5769888",
+  "file": "CNX_Chem_08_01_Exover_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   975,
+   153
+  ],
+  "w": 176.4,
+  "nw": 975,
+  "box": 294,
+  "pred": 176.4,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "8-2-hybrid-atomic-orbitals",
+  "mediaId": "fs-idp193912528",
+  "file": "CNX_Chem_08_02_sulfate_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   650,
+   379
+  ],
+  "w": 390,
+  "nw": 650,
+  "box": 697,
+  "pred": 390.0,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "8-2-hybrid-atomic-orbitals",
+  "mediaId": "fs-idp193912528",
+  "file": "CNX_Chem_08_02_sulfate_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   650,
+   379
+  ],
+  "w": 176.4,
+  "nw": 650,
+  "box": 294,
+  "pred": 176.4,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "9-1-gas-pressure",
+  "mediaId": "fs-idp141827632",
+  "file": "CNX_Chem_09_01_Manometer1_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   1000,
+   393
+  ],
+  "w": 418.2,
+  "nw": 1000,
+  "box": 697,
+  "pred": 418.2,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "9-1-gas-pressure",
+  "mediaId": "fs-idp141827632",
+  "file": "CNX_Chem_09_01_Manometer1_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   1000,
+   393
+  ],
+  "w": 176.4,
+  "nw": 1000,
+  "box": 294,
+  "pred": 176.4,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "9-1-gas-pressure",
+  "mediaId": "fs-idp26163024",
+  "file": "CNX_Chem_09_01_Manometer2_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   1000,
+   393
+  ],
+  "w": 418.2,
+  "nw": 1000,
+  "box": 697,
+  "pred": 418.2,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "9-1-gas-pressure",
+  "mediaId": "fs-idp26163024",
+  "file": "CNX_Chem_09_01_Manometer2_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   1000,
+   393
+  ],
+  "w": 176.4,
+  "nw": 1000,
+  "box": 294,
+  "pred": 176.4,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "9-1-gas-pressure",
+  "mediaId": "fs-idp16540528",
+  "file": "CNX_Chem_09_01_Manometer3_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   1000,
+   393
+  ],
+  "w": 418.2,
+  "nw": 1000,
+  "box": 697,
+  "pred": 418.2,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "9-1-gas-pressure",
+  "mediaId": "fs-idp16540528",
+  "file": "CNX_Chem_09_01_Manometer3_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   1000,
+   393
+  ],
+  "w": 176.4,
+  "nw": 1000,
+  "box": 294,
+  "pred": 176.4,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "9-1-gas-pressure",
+  "mediaId": "fs-idm34584432",
+  "file": "CNX_Chem_09_01_manometer4_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   1000,
+   393
+  ],
+  "w": 418.2,
+  "nw": 1000,
+  "box": 697,
+  "pred": 418.2,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "9-1-gas-pressure",
+  "mediaId": "fs-idm34584432",
+  "file": "CNX_Chem_09_01_manometer4_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   1000,
+   393
+  ],
+  "w": 176.4,
+  "nw": 1000,
+  "box": 294,
+  "pred": 176.4,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "9-exercises",
+  "mediaId": "fs-idm92729728",
+  "file": "CNX_Chem_09_01_Manometer5_img.jpg",
+  "placement": "in-problem",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   1000,
+   393
+  ],
+  "w": 419.4,
+  "nw": 1000,
+  "box": 699,
+  "pred": 419.4,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "9-exercises",
+  "mediaId": "fs-idm92729728",
+  "file": "CNX_Chem_09_01_Manometer5_img.jpg",
+  "placement": "in-problem",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   1000,
+   393
+  ],
+  "w": 177.6,
+  "nw": 1000,
+  "box": 296,
+  "pred": 177.6,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "9-exercises",
+  "mediaId": "fs-idm227684464",
+  "file": "CNX_Chem_09_02_WeatherBall_img.jpg",
+  "placement": "in-problem",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   325,
+   244
+  ],
+  "w": 195,
+  "nw": 325,
+  "box": 699,
+  "pred": 195.0,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "9-exercises",
+  "mediaId": "fs-idm227684464",
+  "file": "CNX_Chem_09_02_WeatherBall_img.jpg",
+  "placement": "in-problem",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   325,
+   244
+  ],
+  "w": 177.6,
+  "nw": 325,
+  "box": 296,
+  "pred": 177.6,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "9-6-non-ideal-gas-behavior",
+  "mediaId": "fs-idm139964416",
+  "file": "CNX_Chem_09_06_vanderWaals_img.jpg",
+  "placement": "in-content",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   975,
+   194
+  ],
+  "w": 456.6,
+  "nw": 975,
+  "box": 761,
+  "pred": 456.6,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "9-6-non-ideal-gas-behavior",
+  "mediaId": "fs-idm139964416",
+  "file": "CNX_Chem_09_06_vanderWaals_img.jpg",
+  "placement": "in-content",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   975,
+   194
+  ],
+  "w": 214.8,
+  "nw": 975,
+  "box": 358,
+  "pred": 214.8,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "9-exercises",
+  "mediaId": "fs-idp12016592",
+  "file": "CNX_Chem_09_06_RealGases.jpg",
+  "placement": "in-problem",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   650,
+   544
+  ],
+  "w": 390,
+  "nw": 650,
+  "box": 690,
+  "pred": 390.0,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "9-exercises",
+  "mediaId": "fs-idp12016592",
+  "file": "CNX_Chem_09_06_RealGases.jpg",
+  "placement": "in-problem",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   650,
+   544
+  ],
+  "w": 172.2,
+  "nw": 650,
+  "box": 287,
+  "pred": 172.2,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "10-1-intermolecular-forces",
+  "mediaId": "fs-idp63841152",
+  "file": "CNX_Chem_10_01_BoilPoints_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   1000,
+   648
+  ],
+  "w": 418.2,
+  "nw": 1000,
+  "box": 697,
+  "pred": 418.2,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "10-1-intermolecular-forces",
+  "mediaId": "fs-idp63841152",
+  "file": "CNX_Chem_10_01_BoilPoints_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   1000,
+   648
+  ],
+  "w": 176.4,
+  "nw": 1000,
+  "box": 294,
+  "pred": 176.4,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "10-exercises",
+  "mediaId": "fs-idm159452496",
+  "file": "CNX_Chem_10_04_CPhaseDi_img.jpg",
+  "placement": "in-problem",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   650,
+   733
+  ],
+  "w": 390,
+  "nw": 650,
+  "box": 699,
+  "pred": 390.0,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "10-exercises",
+  "mediaId": "fs-idm159452496",
+  "file": "CNX_Chem_10_04_CPhaseDi_img.jpg",
+  "placement": "in-problem",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   650,
+   733
+  ],
+  "w": 177.6,
+  "nw": 650,
+  "box": 296,
+  "pred": 177.6,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "10-6-lattice-structures-in-crystalline-solids",
+  "mediaId": "fs-idp27312864",
+  "file": "CNX_Chem_10_06_SimpCube_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   325,
+   340
+  ],
+  "w": 195,
+  "nw": 325,
+  "box": 697,
+  "pred": 195.0,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "10-6-lattice-structures-in-crystalline-solids",
+  "mediaId": "fs-idp27312864",
+  "file": "CNX_Chem_10_06_SimpCube_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   325,
+   340
+  ],
+  "w": 176.4,
+  "nw": 325,
+  "box": 294,
+  "pred": 176.4,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "10-6-lattice-structures-in-crystalline-solids",
+  "mediaId": "fs-idp111782608",
+  "file": "CNX_Chem_10_06_LiClstrctr.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   907,
+   336
+  ],
+  "w": 418.2,
+  "nw": 907,
+  "box": 697,
+  "pred": 418.2,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "10-6-lattice-structures-in-crystalline-solids",
+  "mediaId": "fs-idp111782608",
+  "file": "CNX_Chem_10_06_LiClstrctr.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   907,
+   336
+  ],
+  "w": 176.4,
+  "nw": 907,
+  "box": 294,
+  "pred": 176.4,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "11-2-electrolytes",
+  "mediaId": "fs-idp29456368",
+  "file": "CNX_Chem_11_02_H3O_CL_img.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   975,
+   132
+  ],
+  "w": 456.6,
+  "nw": 975,
+  "box": 761,
+  "pred": 456.6,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "11-2-electrolytes",
+  "mediaId": "fs-idp29456368",
+  "file": "CNX_Chem_11_02_H3O_CL_img.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   975,
+   132
+  ],
+  "w": 214.8,
+  "nw": 975,
+  "box": 358,
+  "pred": 214.8,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "13-4-equilibrium-calculations",
+  "mediaId": "fs-idp68301536",
+  "file": "CNX_Chem_13_04_ICETable1_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   975,
+   321
+  ],
+  "w": 418.2,
+  "nw": 975,
+  "box": 697,
+  "pred": 418.2,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "13-4-equilibrium-calculations",
+  "mediaId": "fs-idp68301536",
+  "file": "CNX_Chem_13_04_ICETable1_img.jpg",
+  "placement": "in-example",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   975,
+   321
+  ],
+  "w": 176.4,
+  "nw": 975,
+  "box": 294,
+  "pred": 176.4,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "14-3-relative-strengths-of-acids-and-bases",
+  "mediaId": "fs-idp23785056",
+  "file": "CNX_Chem_14_03_acetate_img.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   975,
+   741
+  ],
+  "w": 456.6,
+  "nw": 975,
+  "box": 761,
+  "pred": 456.6,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "14-3-relative-strengths-of-acids-and-bases",
+  "mediaId": "fs-idp23785056",
+  "file": "CNX_Chem_14_03_acetate_img.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   975,
+   741
+  ],
+  "w": 214.8,
+  "nw": 975,
+  "box": 358,
+  "pred": 214.8,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "14-3-relative-strengths-of-acids-and-bases",
+  "mediaId": "fs-idm134302736",
+  "file": "CNX_Chem_14_03_ammonia.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   650,
+   372
+  ],
+  "w": 390,
+  "nw": 650,
+  "box": 761,
+  "pred": 390.0,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "14-3-relative-strengths-of-acids-and-bases",
+  "mediaId": "fs-idm134302736",
+  "file": "CNX_Chem_14_03_ammonia.jpg",
+  "placement": "in-section",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   650,
+   372
+  ],
+  "w": 214.8,
+  "nw": 650,
+  "box": 358,
+  "pred": 214.8,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "14-3-relative-strengths-of-acids-and-bases",
+  "mediaId": "fs-idm115891984",
+  "file": "CNX_Chem_14_03_ICETable4_img.jpg",
+  "placement": "in-para",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   1000,
+   262
+  ],
+  "w": 418.2,
+  "nw": 1000,
+  "box": 697,
+  "pred": 418.2,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "14-3-relative-strengths-of-acids-and-bases",
+  "mediaId": "fs-idm115891984",
+  "file": "CNX_Chem_14_03_ICETable4_img.jpg",
+  "placement": "in-para",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   1000,
+   262
+  ],
+  "w": 176.4,
+  "nw": 1000,
+  "box": 294,
+  "pred": 176.4,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "desktop",
+  "slug": "20-1-hydrocarbons",
+  "mediaId": "fs-newsolutiond",
+  "file": "CNX_Chem_20_01_ex1_11_d_img.jpg",
+  "placement": "in-para",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   625,
+   44
+  ],
+  "verdict": "not-found",
+  "error": "no element"
+ },
+ {
+  "vp": "phone",
+  "slug": "20-1-hydrocarbons",
+  "mediaId": "fs-newsolutiond",
+  "file": "CNX_Chem_20_01_ex1_11_d_img.jpg",
+  "placement": "in-para",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   625,
+   44
+  ],
+  "verdict": "not-found",
+  "error": "no element"
+ },
+ {
+  "vp": "desktop",
+  "slug": "2-exercises",
+  "mediaId": "fs-idm179141440",
+  "file": "CNX_Chem_02_04_Question7b_img_IS.svg",
+  "placement": "control",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   650,
+   140
+  ],
+  "w": 390,
+  "nw": 650,
+  "box": 699,
+  "pred": 390.0,
+  "boxCapped": false,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ },
+ {
+  "vp": "phone",
+  "slug": "2-exercises",
+  "mediaId": "fs-idm179141440",
+  "file": "CNX_Chem_02_04_Question7b_img_IS.svg",
+  "placement": "control",
+  "cnxmlClass": "scaled-down",
+  "localNatural": [
+   650,
+   140
+  ],
+  "w": 177.6,
+  "nw": 650,
+  "box": 296,
+  "pred": 177.6,
+  "boxCapped": true,
+  "nwMatchesLocal": true,
+  "verdict": "match"
+ }
+]

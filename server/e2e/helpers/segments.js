@@ -29,6 +29,7 @@
  *      |-----------------------------|------------------------------|-----------------|
  *      | concurrent-editing.spec.js  | `pickPastReservedBlock(…, 'concurrent-editing')` | first row past MTA-R3's block |
  *      | editor-lifecycle.spec.js    | `pickPastReservedBlock(…, 'editor-lifecycle')`, every test | second row past MTA-R3's block |
+ *      | drafts-per-person.spec.js   | `pickPastReservedBlock(…, 'drafts-per-person')`, every test | third row past MTA-R3's block |
  *      | acceptance.spec.js          | `.btn-accept` `.last()`      | last segment    |
  *      | acceptance.spec.js (:50)    | Ctrl+Shift+Enter: the first virgin row | the first unhandled row, never past `MTA_R3_ROWS.before` |
  *      | segment-editor.spec.js      | literal id                   | `…:abstract:auto-2` |
@@ -55,6 +56,10 @@
  *    block. The specs that write there take their rows by named claim (`PAST_BLOCK_CLAIMS`,
  *    `pickPastReservedBlock`), so no two share one: every admin login is `test-admin`, concurrent-editing's two
  *    users included, and editor-lifecycle's last test reads and deletes the test-admin edits on its row.
+ *
+ *    ✏️ 2026-12-11 (§C218): drafts-per-person.spec.js takes the third claim. Its queue test's control saves a real
+ *    edit there as its own person A (ids 30000-31999, `e2e-drafts-a-…`), and an afterEach deletes it (asserted);
+ *    its other tests write nothing to the server.
  *
  *    unsaved-text.spec.js also owns user ids 88710 and 88711. It writes real rows in two tests
  *    only and deletes them in an afterEach; everything else it does is a stub.
@@ -243,7 +248,11 @@ async function pickEditableSegment(request, options) {
  * The specs that write to a row past MTA-R3's reserved block on the E2E fixture's m68664, in claim order (register
  * §C153, 2026-12-06). Each gets its own row; see pickPastReservedBlock.
  */
-const PAST_BLOCK_CLAIMS = Object.freeze(['concurrent-editing', 'editor-lifecycle']);
+const PAST_BLOCK_CLAIMS = Object.freeze([
+  'concurrent-editing',
+  'editor-lifecycle',
+  'drafts-per-person',
+]);
 
 /**
  * The row a spec owns past MTA-R3's reserved block, out of acceptance.spec.js:50's reach: claim k gets the

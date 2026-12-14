@@ -2,6 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
 const segmentValidation = require('../public/js/segment-validation');
+const { scopedNamespace } = require('../public/js/user-storage');
 const { REFUSAL_MESSAGES } = require('../services/servedEdit');
 
 /**
@@ -29,6 +30,13 @@ const USER_ID = 88600;
 const FAKE_SHA = 'f'.repeat(64);
 const SUFFIX = ' g11-client';
 const STUB_SAVED = { success: true, editId: 1, updated: false, termWarnings: [], qaFindings: [] };
+
+/** saveRetry's parked list for the signed-in person (saveRetryParked:u=<id>:, §C218), under the key the page builds. */
+const parkedStored = (page) =>
+  page.evaluate(async () => {
+    await window.userStorage.ready();
+    return localStorage.getItem(window.userStorage.scope('saveRetryParked:'));
+  });
 
 async function loadModuleJson(page) {
   const res = await page.request.get(MODULE_URL);
@@ -816,7 +824,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     expect(bodies[1].replayed).toBe(true);
     expect(bodies[1].clientActionId).toBe(bodies[0].clientActionId);
     expect(bodies[1].baseSha256).toBe(bodies[0].baseSha256);
-    expect(await page.evaluate(() => localStorage.getItem('saveRetryParked'))).toBeNull(); // taken
+    expect(await parkedStored(page)).toBeNull(); // taken
   });
 
   // PR1 review C5: the live save gets a 5xx, so saveEdit writes no echo and leaves the pane open and dirty; its replay
@@ -1075,7 +1083,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     expect([stored.text, stored.refused]).toEqual([newer, 'STALE_BASE']);
     expect(stored.baseSha256).toBe(target.baseSha256);
     expect(stored.assists.map((a) => a.itemType)).toEqual(['markup-wrap', 'draft-restore']);
-    expect(await page.evaluate(() => localStorage.getItem('saveRetryParked'))).toBeNull(); // taken
+    expect(await parkedStored(page)).toBeNull(); // taken
   });
 
   test('a replay whose 5xx answers exhaust the retries keeps the typed text, with the generic notice (decision 28)', async ({
@@ -1108,7 +1116,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     expect(bodies.slice(1).every((b) => b.replayed === true)).toBe(true);
     expect(new Set(bodies.map((b) => b.clientActionId)).size).toBe(1);
     await expect(page.locator('.toast-error', { hasText: 'geymdur' })).toBeVisible();
-    expect(await page.evaluate(() => localStorage.getItem('saveRetryParked'))).toBeNull(); // taken
+    expect(await parkedStored(page)).toBeNull(); // taken
   });
 
   test('a replay whose network failures exhaust the retries keeps the typed text, with the generic notice (decision 28)', async ({
@@ -1139,7 +1147,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     expect(bodies.slice(1).every((b) => b.replayed === true)).toBe(true);
     expect(new Set(bodies.map((b) => b.clientActionId)).size).toBe(1);
     await expect(page.locator('.toast-error', { hasText: 'geymdur' })).toBeVisible();
-    expect(await page.evaluate(() => localStorage.getItem('saveRetryParked'))).toBeNull(); // taken
+    expect(await parkedStored(page)).toBeNull(); // taken
   });
 
   test('a replay parked before this page loaded comes back at the module load, with no draft stored (decision 28)', async ({
@@ -1170,18 +1178,24 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
         parkedAt: Date.now(),
       },
     ];
-    await page.addInitScript((value) => {
-      if (sessionStorage.getItem('g11-planted')) return;
-      localStorage.setItem('saveRetryParked', value);
-      sessionStorage.setItem('g11-planted', '1');
-    }, JSON.stringify(parked));
+    // §C218: the parked list is the signed-in person's. An init script runs before user-storage.js, so the key is
+    // built here with the same builder; the read-back below uses the page's own key, which cross-checks it.
+    const parkedKey = scopedNamespace('saveRetryParked:', String(USER_ID));
+    await page.addInitScript(
+      ({ key, value }) => {
+        if (sessionStorage.getItem('g11-planted')) return;
+        localStorage.setItem(key, value);
+        sessionStorage.setItem('g11-planted', '1');
+      },
+      { key: parkedKey, value: JSON.stringify(parked) }
+    );
     page.on('dialog', (d) => d.accept().catch(() => {}));
     await openModule(page);
     const row = rowOf(page, target.segmentId);
     await expect(row.locator('.draft-notice[data-notice="BASE_MISSING"]')).toBeVisible();
     await expect(row.locator('textarea')).toHaveValue(typed);
     // Control: only this module's prefix is taken; another module's parked replay waits for that module.
-    const left = JSON.parse(await page.evaluate(() => localStorage.getItem('saveRetryParked')));
+    const left = JSON.parse(await parkedStored(page));
     expect(left.map((p) => p.key)).toEqual([other]);
   });
 });

@@ -1,12 +1,12 @@
 {
  "version": 1,
  "basename": "CNX_Chem_12_06_BimoElRe",
- "renderHash": "04cf2b7ab06c61a9",
- "composedHash": "04cf2b7ab06c61a9",
+ "renderHash": "ab1609bfa570d60b",
+ "composedHash": "ab1609bfa570d60b",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Transition state": "Umbreytingarástand"
+  "Transition state": "Virkniástand"
  },
  "mtJoined": {
   "status": "single-label",

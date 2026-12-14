@@ -32,6 +32,15 @@
     }
   },
   "segments": {
+    "ch07/m68741": {
+      "run": "20261212T073524Z-d76202fc",
+      "segments": ["m68741:glossary-term:fs-idp29295648-term"],
+      "expect": {
+        "m68741:glossary-term:fs-idp29295648-term": "grindarorka (Δ[[i:H]][[sub:grindar]])"
+      },
+      "reason": "Chapter 7's key-terms entry for lattice energy takes the ruled word grindarorka (docs/decisions/2026-10-29-glossary-ruling-conflicts-resolved.md), re-requested 2026-12-12 on [USER]'s word. The chapter run's own answer also changed the subscript and was refused by the marker check, so the subscript stays as the MT has it",
+      "reviewStatus": "provisional"
+    },
     "ch10/m68760": {
       "run": "20261207T193253Z-b5df64a2",
       "segments": ["m68760:abstract-item:abstract-item-6"],
@@ -57,6 +66,79 @@
         "chapter:title:ch11": "Lausnir og svif"
       },
       "reason": "§C292: the chapter 11 title takes the ruled wording ([USER]'s title rulings of 2026-09-27, docs/decisions/2026-09-27-chemistry-terms-and-titles-ruling-sheet.md; amendments-2026-12-05.json), re-requested 2026-12-07 with the ruling in the request",
+      "reviewStatus": "provisional"
+    },
+    "ch17/m68822": {
+      "run": "20261214T111117Z-3c7986d4",
+      "segments": ["m68822:glossary-term:fs-idm153779040-term"],
+      "expect": {
+        "m68822:glossary-term:fs-idm153779040-term": "kerspenna ([[i:E]][[sub:cell]])"
+      },
+      "reason": "Chapter 17's subscript re-request (route a): the key-terms entry for cell potential writes the index of E as cell, as the equations do, by [USER]'s sync rulings of 2026-12-13 (decisions 2 and 3; test-results/chemistry-sync-decisions-2026-12-13/). Try 1 of 2026-12-14; its answer equals the approved target. Re-cut on [USER]'s word, after their count on production of 2026-12-14 (0 rows for m68822, m68823 and m68824)",
+      "reviewStatus": "provisional"
+    },
+    "ch17/m68823": {
+      "run": "20261214T114255Z-192f83b4",
+      "segments": [
+        "m68823:para:fs-idm173091280",
+        "m68823:para:fs-idm172543920",
+        "m68823:para:fs-idm225182656",
+        "m68823:para:fs-idm223903632",
+        "m68823:para:fs-idp43740416"
+      ],
+      "expect": {
+        "m68823:para:fs-idm173091280": "Þegar spenna er mæld í rafefnafræði endurspeglar hún drifkraftinn fyrir ákveðna tegund hleðsluflutningsferlis, nefnilega flutning rafeinda milli hvarfefna í oxunar-afoxunarhvarfi. Þegar litið er á eðli spennu í þessu samhengi er ljóst að ekki er hægt að mæla spennu eins hálfkers eða eins rafskauts; „flutningur“ rafeinda krefst bæði gjafa og viðtakanda, í þessu tilviki afoxara og oxara. Þess í stað er aðeins hægt að meta spennu hálfkers í samanburði við annað hálfker. Það er aðeins [[i:spennumunurinn]] milli tveggja hálfkera sem hægt er að mæla og þessi mælda spenna er kölluð [[term:kerspenna, E[[sub:cell]]|term-00001]], og er skilgreind sem",
+        "m68823:para:fs-idm172543920": "þar sem E[[sub:katóða]] og E[[sub:anóða]] eru spennur tveggja mismunandi hálfkera sem virka eins og tilgreint er í lágvísunum. Líkt og á við um aðrar varmafræðilegar stærðir er [[term:staðalkerspenna, E°[[sub:cell]]|term-00002]] kerspenna sem er mæld þegar bæði hálfkerin eru við staðalaðstæður (1 [[i:M]] styrkur, 1 bar þrýstingur, 298 K):",
+        "m68823:para:fs-idm225182656": "Ef þessari röksemdafærslu er beitt á tölulega raðaða listann yfir staðalraftroðsspennur í [[xref:fs-idm42585168]] sést að listanum er einnig raðað eftir oxunarstyrk hvarfefnis hálfhvarfsins, sem minnkar frá sterkasta oxara (jákvæðasta [[i:E]]°) til veikasta oxara (neikvæðasta [[i:E]]°). Þá er auðvelt að spá fyrir um sjálfgengni oxunar-afoxunarhvarfa við staðalaðstæður með því einfaldlega að bera saman innbyrðis stöðu færslna þeirra í töflunni. Samkvæmt skilgreiningu er [[i:E]]°[[sub:cell]] jákvætt þegar [[i:E]]°[[sub:katóða]] > [[i:E]]°[[sub:anóða]], og því er spáð að öll oxunar-afoxunarhvörf þar sem færsla oxarans er fyrir ofan færslu afoxarans séu sjálfgeng.",
+        "m68823:para:fs-idm223903632": "Þegar oxunar-afoxunarhvörfin tvö í [[xref:fs-idm10620896]] eru skoðuð aftur styður það þessa staðreynd. Færslan fyrir silfur(I)/silfur(0)-hálfhvarfið er fyrir ofan færsluna fyrir kopar(II)/kopar(0)-hálfhvarfið og því er spáð að oxun Cu með Ag[[sup:+]] sé sjálfgeng ([[i:E]]°[[sub:katóða]] > [[i:E]]°[[sub:anóða]] og því [[i:E]]°[[sub:cell]] > 0). Aftur á móti er færslan fyrir blý(II)/blý(0)-hálfkerið fyrir neðan færsluna fyrir kopar(II)/kopar(0) og oxun Cu með Pb[[sup:2+]] er ekki sjálfgeng ([[i:E]]°[[sub:katóða]] < [[i:E]]°[[sub:anóða]] og því [[i:E]]°[[sub:cell]] < 0).",
+        "m68823:para:fs-idp43740416": "Eiginleikinn spenna, [[i:E]], er orkan sem tengist aðskilnaði/flutningi hleðslu. Í rafefnafræði er spenna kera og hálfkera varmafræðileg stærð sem endurspeglar drifkraft eða sjálfgengni oxunar-afoxunarferla þeirra. Kerspenna rafefnafræðilegs kers er mismunurinn á milli katóðu þess og anóðu. Til að auðvelda miðlun gagna um hálfkersspennu er staðalvetnisraftroðinu (SHE) gefin spenna sem er nákvæmlega 0 V og það er notað til að skilgreina staka raftroðsspennu fyrir hvaða hálfker sem er. Raftroðsspenna hálfkers, [[i:E[[sub:X]]]], er kerspenna þessa hálfkers þegar það virkar sem katóða og er tengt við SHE sem virkar sem anóða. Þegar hálfkerið starfar við staðalaðstæður er spenna þess staðalraftroðsspennan, [[i:E]]°[[sub:X]]. Staðalraftroðsspennur endurspegla hlutfallslegan oxunarstyrk hvarfefnis hálfhvarfsins og sterkari oxarar hafa hærri (jákvæðari) [[i:E°[[sub:X]]]]-gildi. Hægt er að nota töflur yfir staðalraftroðsspennur til að reikna út staðalkerspennur, [[i:E°[[sub:cell]]]], fyrir mörg oxunar-afoxunarhvörf. Formerki kerspennu gefur til kynna sjálfgengni kerhvarfsins: jákvæð gildi eiga við sjálfgeng hvörf og neikvæð gildi við hvörf sem eru ekki sjálfgeng (sjálfgeng í öfuga átt)."
+      },
+      "reason": "Chapter 17's subscript re-request (route a): 17.3 writes the indexes of E as cell, katóða and anóða, as the equations do, by [USER]'s sync rulings of 2026-12-13 (decisions 2 and 3; test-results/chemistry-sync-decisions-2026-12-13/), with the ruling set of 2026-12-14 (cell's gloss keeps the index cell). Try 2 of 2026-12-14; [USER] accepted its five answers as Fable wrote them. Re-cut on [USER]'s word, after their count on production of 2026-12-14 (0 rows for m68822, m68823 and m68824)",
+      "history": [
+        {
+          "run": "20261214T111117Z-3c7986d4",
+          "segments": [
+            "m68823:para:fs-idm173091280",
+            "m68823:para:fs-idm172543920",
+            "m68823:para:fs-idm225182656",
+            "m68823:para:fs-idm223903632",
+            "m68823:para:fs-idp43740416"
+          ],
+          "reason": "Try 1 of 2026-12-14, not used: under the earlier ruling set every answer of this unit with the cell index kept ker (refused by the marker check, or missing the ruling), so the unit was re-requested whole as try 2"
+        }
+      ],
+      "reviewStatus": "provisional"
+    },
+    "ch17/m68824": {
+      "run": "20261214T113732Z-02df9169",
+      "segments": [
+        "m68824:para:fs-idp72968608",
+        "m68824:para:fs-idp34686320",
+        "m68824:para:fs-idp47526144",
+        "m68824:para:fs-idp18466656",
+        "m68824:entry:auto-80"
+      ],
+      "expect": {
+        "m68824:para:fs-idp72968608": "Finndu gildi [[i:n]] og [[i:Q]] fyrir kersteikninguna hér að neðan og reiknaðu kerspennuna, [[i:E]][[sub:cell]].",
+        "m68824:para:fs-idp34686320": "[[i:n]] = 6; [[i:Q]] = 1440; [[i:E]][[sub:cell]] = +1,97 V, sjálfsprottið.",
+        "m68824:para:fs-idp47526144": "Jákvætt gildi kerspennunnar gefur til kynna að heildarhvarf kersins (sjá hér að ofan) sé sjálfsprottið. Þetta sjálfsprotta hvarf er þannig að styrkur sinkjóna í katóðunni minnkar (þær afoxast í frumefnið sink) á meðan hann eykst í anóðunni (þær myndast við oxun á sinkanóðunni). Meiri drifkraftur fyrir afoxun sinks er til staðar í katóðunni, þar sem styrkur sink(II)jónarinnar er meiri ([[i:E]][[sub:katóða]] > [[i:E]][[sub:anóða]]).",
+        "m68824:para:fs-idp18466656": "[[i:E]][[sub:cell]] = 0,000 V; [Zn[[sup:2+]]][[sub:katóða]] = [Zn[[sup:2+]]][[sub:anóða]] = 0,30 [[i:M]]",
+        "m68824:entry:auto-80": "Δ[[i:G]] = −[[i:nFE]][[sub:cell]]"
+      },
+      "reason": "Chapter 17's subscript re-request (route a): 17.4 writes the indexes of E as cell, katóða and anóða, as the equations do, by [USER]'s sync rulings of 2026-12-13 (decisions 2 and 3; test-results/chemistry-sync-decisions-2026-12-13/), with the ruling set of 2026-12-14 (cell's gloss keeps the index cell). Try 2 of 2026-12-14; [USER] accepted its five answers as Fable wrote them. Re-cut on [USER]'s word, after their count on production of 2026-12-14 (0 rows for m68822, m68823 and m68824)",
+      "history": [
+        {
+          "run": "20261214T111117Z-3c7986d4",
+          "segments": [
+            "m68824:para:fs-idp72968608",
+            "m68824:para:fs-idp34686320",
+            "m68824:para:fs-idp47526144",
+            "m68824:para:fs-idp18466656",
+            "m68824:entry:auto-80"
+          ],
+          "reason": "Try 1 of 2026-12-14, not used: under the earlier ruling set every answer of this unit with the cell index kept ker (refused by the marker check, or missing the ruling), so the unit was re-requested whole as try 2"
+        }
+      ],
       "reviewStatus": "provisional"
     },
     "ch18/m68828": {

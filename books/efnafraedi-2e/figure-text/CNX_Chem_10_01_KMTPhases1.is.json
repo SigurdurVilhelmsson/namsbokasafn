@@ -1,15 +1,15 @@
 {
  "version": 1,
  "basename": "CNX_Chem_10_01_KMTPhases1",
- "renderHash": "c9a7537d82c26fe2",
- "composedHash": "c9a7537d82c26fe2",
+ "renderHash": "64ecd4652848cbcf",
+ "composedHash": "64ecd4652848cbcf",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Gas": "Gas",
   "Crystalline solid": "Kristallað fast efni",
   "Increasing KE (temperature)": "Aukin hreyfiorka (hiti)",
-  "Increasing IMF": "Aukning AGS",
+  "Increasing IMF": "Vaxandi millisameindakraftar",
   "Liquid": "Vökvi"
  },
  "mtAlternatives": {

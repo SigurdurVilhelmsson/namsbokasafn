@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_19_02_structures",
- "renderHash": "e3fe0698621ce8f3",
- "composedHash": "e3fe0698621ce8f3",
+ "renderHash": "3c1a0fd65790ce1a",
+ "composedHash": "3c1a0fd65790ce1a",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Pentagonal bipyramid": "Fimmhyrndur tvípíramídi",
-  "Square antiprism": "Ferhyrndur andstæðingur",
+  "Square antiprism": "Ferningslaga andstrendingur",
   "Dodecahedral": "Tólfflötungur"
  },
  "mtAlternatives": {

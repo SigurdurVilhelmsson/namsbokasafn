@@ -1,0 +1,27 @@
+ok   rename m68667: 01/1-2-efnishamur-og-flokkun-efnis -> 01/1-2-efnishamir-og-flokkun-efnis
+ok   rename m68683: 01/1-6-staerdfraedileg-medferd-nidurstadna-maelinga -> 01/1-6-staerdfraedileg-medferd-a-nidurstodum-maelinga
+ok   rename m68692: 02/2-3-bygging-atoms-og-taknmal -> 02/2-3-atombygging-og-taknmal
+ok   rename m68696: 02/2-6-jona-og-sameindaefnasambond -> 02/2-6-jonaefni-og-sameindaefni
+ok   rename m68698: 02/2-7-nafnakerfi-efna -> 02/2-7-nafnakerfi-efnafraedinnar
+ok   rename m68724: 05/5-1-grunnatridi-orku -> 05/5-1-grundvallaratridi-orku
+ok   rename m68732: 06/6-2-likan-bors -> 06/6-2-likan-bohrs
+ok   rename m68745: 08/8-2-blendingssvigrum-frumeinda -> 08/8-2-blendingssvigrum-atoma
+ok   rename m68746: 08/8-3-fjolfold-tengi -> 08/8-3-margfold-tengi
+ok   rename m68761: 10/10-1-addrattarkraftar-milli-sameinda -> 10/10-1-millisameindakraftar
+ok   rename m68789: 12/12-3-hradajofnur -> 12/12-3-hradalogmal
+ok   rename m68794: 12/12-6-hvarfgangar-efnahvarfa -> 12/12-6-hvarfgangar
+ok   rename m68816: 16/16-1-sjalfsprotti -> 16/16-1-sjalfgengi
+ok   rename m68822: 17/17-2-rafefnafrumur -> 17/17-2-galvaniker
+ok   rename m68830: 18/18-2-tilvist-og-framleidsla-daemigerdra-malma -> 18/18-2-tilvist-og-framleidsla-adalflokkamalma
+ok   rename m68844: 19/19-3-litrofs-og-segulfraedilegir-eiginleikar-hnitfloka -> 19/19-3-litrofs-og-seguleiginleikar-girdisambanda
+ok   rename m68846: 20/20-1-kolvetni -> 20/20-1-vetniskolefni
+ok   rename m68847: 20/20-2-alkohol-og-etrar -> 20/20-2-alkohol-og-eterar
+ok   rename m68854: 21/21-3-geislavirk-hrornun -> 21/21-3-geislasundrun
+ok   rename m68856: 21/21-4-umskipting-og-kjarnorka -> 21/21-4-frumefnabreyting-og-kjarnorka
+ok   rename m68869: appendices/appendices-11-myndunarfastar-fyrir-flokajonir -> appendices/appendices-11-myndunarfastar-fyrir-samjonir  (appendix K: its address stays)
+ok   rename m68870: appendices/appendices-12-stodlud-rafskautsspenna-halfkerfisspenna -> appendices/appendices-12-stodurafspenna-halffrumuspennur  (appendix L: its address stays)
+ok   rename m68861: appendices/appendices-3-einingar-og-umreiknistudlar -> appendices/appendices-3-einingar-og-umreikningsstudlar  (appendix C: its address stays)
+ok   rename m68862: appendices/appendices-4-grundvallarfastar-i-edlisfraedi -> appendices/appendices-4-grundvallar-edlisfraedifastar  (appendix D: its address stays)
+ok   rename m68864: appendices/appendices-6-efnasamsetning-verslunarsyra-og-basa -> appendices/appendices-6-samsetning-algengra-syra-og-basa  (appendix F: its address stays)
+ok   rename m68865: appendices/appendices-7-stadalvarmafraedilegir-eiginleikar-fyrir-valin -> appendices/appendices-7-stadladir-varmafraedilegir-eiginleikar-fyrir-valin  (appendix G: its address stays)
+188 modules before, 188 after; 26 renamed, 0 deleted; 22 rows checked, 0 stale; every removed page has its redirect

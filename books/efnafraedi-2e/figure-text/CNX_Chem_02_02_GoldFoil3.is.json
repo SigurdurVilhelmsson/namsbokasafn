@@ -1,15 +1,15 @@
 {
  "version": 1,
  "basename": "CNX_Chem_02_02_GoldFoil3",
- "renderHash": "248e3a30dbb44729",
- "composedHash": "248e3a30dbb44729",
+ "renderHash": "6b107e8972bfe8c9",
+ "composedHash": "6b107e8972bfe8c9",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "A very small number|of α particles are|significantly deflected": "Afar fáar α-agnir beygja verulega frá",
-  "A few α|particles are|slightly deflected": "Nokkrar α-agnir beygja lítillega frá",
+  "A very small number|of α particles are|significantly deflected": "Örfáar α-eindir\nsveigja verulega\naf leið",
+  "A few α|particles are|slightly deflected": "Nokkrar α-eindir sveigja lítillega af leið",
   "Nucleus of|gold atom": "Kjarni gullatóms",
-  "Most α|particles|are not|deflected": "Flestar α-agnir beygja ekki frá",
+  "Most α|particles|are not|deflected": "Flestar α-eindir sveigja ekki af leið",
   "Gold foil": "Gullþynna",
   "Enlarged cross-section": "Stækkuð þversniðsmynd"
  },

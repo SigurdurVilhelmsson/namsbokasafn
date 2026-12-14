@@ -1,12 +1,12 @@
 {
  "version": 1,
  "basename": "CNX_Chem_12_07_Exercise5a_img",
- "renderHash": "60aa02dcde9102a3",
- "composedHash": "60aa02dcde9102a3",
+ "renderHash": "b381a153896d559f",
+ "composedHash": "b381a153896d559f",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "5|0|Extent of reaction": "5 0 Framvinda efnahvarfs",
+  "5|0|Extent of reaction": "5\n0\nFramvinda efnahvarfs",
   "Energy (kJ)": "Orka (kJ)"
  },
  "mtAlternatives": {

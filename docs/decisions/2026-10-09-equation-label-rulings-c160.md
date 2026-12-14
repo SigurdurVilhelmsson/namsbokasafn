@@ -24,7 +24,7 @@ worked example that carries a labelled calculation.
 ## Decision
 
 [USER] ruled every one of the 250 labels on a review page (2026-10-09; the answers are saved in
-the page's database at https://claude.ai/artifact/2FbttsdJLJ5nQDNUxAuthA). Each value is stored
+the page's database). Each value is stored
 as an exact whole-leaf key in `math-label-map.json` and applied at inject. Three word families
 were settled once for every equation that uses them:
 

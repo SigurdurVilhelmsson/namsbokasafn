@@ -1,12 +1,12 @@
 {
  "version": 1,
  "basename": "CNX_Chem_10_07_NaClStrctr",
- "renderHash": "4ff3869458af1651",
- "composedHash": "4ff3869458af1651",
+ "renderHash": "8c9db8a2f41f914e",
+ "composedHash": "8c9db8a2f41f914e",
  "composedVersion": "6",
- "composerVersion": "5",
+ "composerVersion": "6",
  "blocks": {
-  "Face-centered simple cubic structure": "Hliðarsetinn, einfaldur teningur"
+  "Face-centered simple cubic structure": "Hliðlæg einföld teningslaga bygging"
  },
  "mtJoined": {
   "status": "single-label",

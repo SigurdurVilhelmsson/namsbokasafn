@@ -1,0 +1,10 @@
+DRY RUN — nothing bought, nothing written under books/
+efnafraedi-2e ch18: 1 figure(s) across 13 module(s)
+
+     1  translated
+     1  = enumerated
+
+  figure-prepare.py warnings — 3 across 1 figure(s), its own !! lines:
+    CNX_Chem_18_05_Electrolys: subset font PAGE/TT0; subset font PAGE/TT1; subset font PAGE/TT2
+
+VERDICT ok

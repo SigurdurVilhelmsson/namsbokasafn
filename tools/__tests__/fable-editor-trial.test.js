@@ -93,6 +93,51 @@ describe('markers', () => {
   });
 });
 
+// A dated allowance names exact subscript substitutions for one re-request's segments. The values
+// here are made up: this block tests the mechanism, never a ruled word.
+describe('markers, with a subscript allowance', () => {
+  const subs = { foo: 'bar', baz: 'qux' };
+  it('admits an answer whose subscripts are exactly the allowance applied', () => {
+    expect(
+      markerProblem(
+        'E[[sub:foo]] og E[[sub:baz]] H[[sub:2]]',
+        'H[[sub:2]] E[[sub:bar]] og E[[sub:qux]]',
+        subs
+      )
+    ).toBeNull();
+    expect(
+      markerProblem('[[term:a E[[sub:foo]]|term-1]]', '[[term:b E[[sub:bar]]|term-1]]', subs)
+    ).toBeNull();
+  });
+  it('still admits an answer that leaves every subscript as it was sent', () => {
+    expect(markerProblem('E[[sub:foo]] a', 'E[[sub:foo]] b', subs)).toBeNull();
+  });
+  it('refuses a partial substitution', () => {
+    expect(
+      markerProblem('E[[sub:foo]] og E[[sub:baz]]', 'E[[sub:bar]] og E[[sub:baz]]', subs)
+    ).toBe('sub:foo -1, sub:bar +1');
+    expect(
+      markerProblem('[[sub:foo]] [[sub:foo]]', '[[sub:bar]] [[sub:foo]]', subs)
+    ).not.toBeNull();
+  });
+  it('refuses every change the allowance does not name', () => {
+    for (const [a, b] of [
+      ['H[[sub:2]]', 'H[[sub:3]]'], // a subscript it does not name
+      ['E[[sub:foo]]', 'E[[sub:qux]]'], // a substitution it does not name
+      ['E[[sub:bar]]', 'E[[sub:foo]]'], // the reverse direction
+      ['x[[sup:foo]]', 'x[[sup:bar]]'], // a superscript
+      ['[[xref:foo]]', '[[xref:bar]]'], // another frozen type
+      ['E[[sub:foo]] [[i:a]]', 'E[[sub:bar]] a'], // a dropped marker beside an allowed change
+    ]) {
+      expect(markerProblem(a, b, subs), `${a} → ${b}`).not.toBeNull();
+    }
+  });
+  it('control: without an allowance the same substitution is refused', () => {
+    expect(markerProblem('E[[sub:foo]]', 'E[[sub:bar]]')).toBe('sub:foo -1, sub:bar +1');
+    expect(markerProblem('E[[sub:foo]]', 'E[[sub:bar]]', null)).toBe('sub:foo -1, sub:bar +1');
+  });
+});
+
 describe('parseAnswer', () => {
   it('keeps known keys once, trims, filters unknown tags', () => {
     const a = parseAnswer(

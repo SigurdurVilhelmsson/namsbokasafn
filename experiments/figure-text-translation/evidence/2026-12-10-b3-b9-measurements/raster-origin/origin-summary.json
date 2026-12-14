@@ -1,0 +1,149 @@
+{
+ "_about": "Per figure: <image> elements in the composed SVG (control output, byte-identical to the committed media) by origin. \"source\" = same pixel size and decoded content as an image embedded in the staged source PDF (pdfimages); \"generated\" = no such image (the converter drew it). Draws walk the render tree; ppu = image pixels per user unit (pt) as drawn. Summarised from origin.json (956 KB, off-repo) by the commit that added this file.",
+ "figures": {
+  "CNX_Chem_01_01_Electrolys": {
+   "image_elements": {
+    "generated": 511,
+    "source": 13
+   },
+   "draws_by_origin": {
+    "generated": {
+     "draws": 511,
+     "in_mask": 511,
+     "ppu_min": 1.0,
+     "ppu_max": 1.0
+    },
+    "source": {
+     "draws": 13,
+     "in_mask": 5,
+     "ppu_min": 1.0,
+     "ppu_max": 4.174
+    }
+   }
+  },
+  "CNX_Chem_01_04_CylGold": {
+   "image_elements": {
+    "source": 302
+   },
+   "draws_by_origin": {
+    "source": {
+     "draws": 323,
+     "in_mask": 0,
+     "ppu_min": 0.993,
+     "ppu_max": 4.163
+    }
+   }
+  },
+  "CNX_Chem_01_04_CylRebar": {
+   "image_elements": {
+    "source": 372
+   },
+   "draws_by_origin": {
+    "source": {
+     "draws": 394,
+     "in_mask": 0,
+     "ppu_min": 0.993,
+     "ppu_max": 4.165
+    }
+   }
+  },
+  "CNX_Chem_01_05_Measure": {
+   "image_elements": {
+    "source": 56
+   },
+   "draws_by_origin": {
+    "source": {
+     "draws": 56,
+     "in_mask": 28,
+     "ppu_min": 1.0,
+     "ppu_max": 1.0
+    }
+   }
+  },
+  "CNX_Chem_02_01_Dalton3": {
+   "image_elements": {
+    "source": 49
+   },
+   "draws_by_origin": {
+    "source": {
+     "draws": 58,
+     "in_mask": 28,
+     "ppu_min": 1.0,
+     "ppu_max": 5.573
+    }
+   }
+  },
+  "CNX_Chem_04_05_combustion": {
+   "image_elements": {
+    "source": 20
+   },
+   "draws_by_origin": {
+    "source": {
+     "draws": 20,
+     "in_mask": 10,
+     "ppu_min": 1.0,
+     "ppu_max": 1.0
+    }
+   }
+  },
+  "CNX_Chem_09_01_Barometer": {
+   "image_elements": {
+    "source": 94
+   },
+   "draws_by_origin": {
+    "source": {
+     "draws": 96,
+     "in_mask": 0,
+     "ppu_min": 0.962,
+     "ppu_max": 4.162
+    }
+   }
+  },
+  "CNX_Chem_09_03_BoylesLaw1": {
+   "image_elements": {
+    "source": 298
+   },
+   "draws_by_origin": {
+    "source": {
+     "draws": 299,
+     "in_mask": 0,
+     "ppu_min": 0.971,
+     "ppu_max": 4.166
+    }
+   }
+  },
+  "CNX_Chem_12_03_OzoneHole": {
+   "image_elements": {
+    "source": 1
+   },
+   "draws_by_origin": {
+    "source": {
+     "draws": 2,
+     "in_mask": 0,
+     "ppu_min": 1.0,
+     "ppu_max": 2.266
+    }
+   }
+  },
+  "CNX_Chem_18_05_Electrolys": {
+   "image_elements": {
+    "generated": 511,
+    "source": 13
+   },
+   "draws_by_origin": {
+    "generated": {
+     "draws": 511,
+     "in_mask": 511,
+     "ppu_min": 1.0,
+     "ppu_max": 1.0
+    },
+    "source": {
+     "draws": 13,
+     "in_mask": 5,
+     "ppu_min": 1.0,
+     "ppu_max": 4.174
+    }
+   }
+  }
+ }
+}

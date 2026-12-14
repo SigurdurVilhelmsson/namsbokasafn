@@ -1,0 +1,36 @@
+{
+  "schema": "ai-review-run/1",
+  "runId": "20261212T073524Z-d76202fc",
+  "use": "fable-editor",
+  "mode": "interactive",
+  "model": "claude-fable-5-2",
+  "effort": "high",
+  "max_tokens": 64000,
+  "prompts": [
+    {
+      "path": "experiments/fable-editor-trial/prompt-v1.md",
+      "sha256": "095c966d99dacfb39eb929a6e35efdf275cffa2ddbdbf58016af89b4172128f9"
+    }
+  ],
+  "rulingSet": {
+    "path": "experiments/terminology-consistency/results/2026-12-05/ruling-set-2026-12-05.json",
+    "sha256": "668c17890976150a6851663bda50be8fdd21a49b41ad5339ddfbf3225d26c1ad"
+  },
+  "sdk": {
+    "name": "@anthropic-ai/sdk",
+    "version": "1.3.0"
+  },
+  "anthropicVersion": "2026-10-21",
+  "harnessCommit": "ec240a165671488e6a664ab8c0bd632a9fed99ab",
+  "harnessDirty": false,
+  "cap": {
+    "usd": 150,
+    "ledger": "ledger.jsonl"
+  },
+  "pricing": {
+    "source": "claude-api skill reference, model table (USD per million tokens)",
+    "cachedOn": "2026-11-14"
+  },
+  "startedAt": "2026-12-12T07:35:24.762Z",
+  "requestCount": 1
+}

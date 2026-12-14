@@ -1,0 +1,6 @@
+vefur run	checked out	head	failed	passed	skipped	the test that failed
+48988885945	main	6e3112d7d	1	469	21	e2e/pagination.spec.ts:341, the page count does not change while a page is read
+48988891888	#470	eb1913a9b	1	483	21	e2e/pagination.spec.ts:341, the page count does not change while a page is read
+48988895121	#471	f713710a9	1	496	21	e2e/pagination.spec.ts:341, the page count does not change while a page is read
+48988898337	#472	7c22e3204	1	503	21	e2e/pagination.spec.ts:341, the page count does not change while a page is read
+48989179152	#468	00c7264a0	1	469	21	e2e/pagination.spec.ts:341, the page count does not change while a page is read

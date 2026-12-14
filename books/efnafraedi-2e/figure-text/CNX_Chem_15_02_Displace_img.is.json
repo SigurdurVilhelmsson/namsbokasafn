@@ -1,14 +1,14 @@
 {
  "version": 1,
  "basename": "CNX_Chem_15_02_Displace_img",
- "renderHash": "b622d522f31ae6a5",
- "composedHash": "b622d522f31ae6a5",
+ "renderHash": "ffb381167c4c7f89",
+ "composedHash": "ffb381167c4c7f89",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "New adduct": "Nýtt aðdukt",
+  "New adduct": "Ný afleiða",
   "Acid": "Sýra",
-  "Acid-base|adduct": "Sýru-basa aðdukt",
+  "Acid-base|adduct": "Sýru-basa afleiða",
   "New acid": "Ný sýra",
   "Base": "Basi",
   "New base": "Nýr basi"

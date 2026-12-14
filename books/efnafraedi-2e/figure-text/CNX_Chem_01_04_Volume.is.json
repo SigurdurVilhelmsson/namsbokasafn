@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_01_04_Volume",
- "renderHash": "37feac3449a3a66e",
- "composedHash": "37feac3449a3a66e",
+ "renderHash": "c05392a2c48ec8fd",
+ "composedHash": "c05392a2c48ec8fd",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "1 cubic centimeter|= 1 milliliter": "1 rúmsentimetri = 1 millilítri",
-  "1.8 cm|Dime": "1,8 cm tíkall"
+  "1.8 cm|Dime": "1,8 cm\ntíu senta peningur"
  },
  "mtAlternatives": {
   "1.8 cm|Dime": {

@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_20_04_pyridinium_img",
- "renderHash": "7be124f6d39ecf6a",
- "composedHash": "7be124f6d39ecf6a",
+ "renderHash": "626e7be8f1a8531d",
+ "composedHash": "626e7be8f1a8531d",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "pyridine,|trigonal planar, sp2": "pýridín, þríhyrningslaga, sp2",
-  "pyridinium ion,|trigonal planar, sp2": "pýridínjón, þríhyrningslaga, sp2"
+  "pyridine,|trigonal planar, sp2": "pýridín, þríhyrningslaga flatt, sp2",
+  "pyridinium ion,|trigonal planar, sp2": "pýridíníumjón, þríhyrningslaga flöt, sp2"
  },
  "mtAlternatives": {
   "pyridine,|trigonal planar, sp2": {

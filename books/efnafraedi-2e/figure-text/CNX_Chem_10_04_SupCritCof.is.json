@@ -1,19 +1,19 @@
 {
  "version": 1,
  "basename": "CNX_Chem_10_04_SupCritCof",
- "renderHash": "d5debf0bf05ef830",
- "composedHash": "d5debf0bf05ef830",
+ "renderHash": "c6a59d02b26cdde1",
+ "composedHash": "c6a59d02b26cdde1",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Supercritical CO2": "Yfirgagnrýnt CO2",
-  "Supercritical CO2 + caffeine": "Yfirgagnrýnt CO2 + koffín",
+  "Supercritical CO2": "Yfirmarks-CO2",
+  "Supercritical CO2 + caffeine": "Yfirmarks-CO2 + koffín",
   "Extraction|vessel": "Útdráttarílát",
   "Decaffeinated|beans": "Koffínlausar baunir",
   "Soaked|beans": "Bleyttar baunir",
   "Water": "Vatn",
   "Caffeine and|water": "Koffín og vatn",
-  "Absorption|vessel": "Ídælingarílát"
+  "Absorption|vessel": "Gleypniílát"
  },
  "mtAlternatives": {
   "Supercritical CO2": {

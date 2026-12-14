@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Freeze [USER]'s stage 1 page answers into one dated, citable file (plan 2026-10-10 rev. 5, Stage 1).
 
-The page (https://claude.ai/artifact/DgVvKPCVcWMaHsM9NVtF3w) keeps its answers in its own database,
+The page keeps its answers in its own database,
 which is not durable enough to cite. This script reads a dump of that database plus the page's
 embedded DATA, and writes what was answered, what stood as a default, what is still open, and
 three checks a ruling needs before it is applied:

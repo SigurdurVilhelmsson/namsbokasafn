@@ -1,14 +1,14 @@
 {
  "version": 1,
  "basename": "CNX_Chem_01_05_SigDigits5_img",
- "renderHash": "3708031694182929",
- "composedHash": "3708031694182929",
+ "renderHash": "098fd144ab985f52",
+ "composedHash": "098fd144ab985f52",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Captive": "Fangi",
-  "Trailing": "Eftirbátur",
-  "Leading": "Leiðtogi"
+  "Captive": "Innilokað",
+  "Trailing": "Aftast",
+  "Leading": "Fremst"
  },
  "mtAlternatives": {
   "Trailing": {

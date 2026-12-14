@@ -31,7 +31,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -103,6 +103,27 @@ function runReadout(healthBodyJson) {
     encoding: 'utf8',
   });
 }
+
+/**
+ * The readout's JavaScript sits inside bash double quotes, where bash still runs `…` and $(…) and replaces $name,
+ * JavaScript comments included. Until 2026-12-12 one comment held three words in backticks, so every deploy ran them
+ * as commands and printed `terms:: command not found`. runReadout above reads stdout only, so it never failed on that.
+ */
+describe('scripts/deploy.sh health readout — bash runs nothing inside the JavaScript', () => {
+  it('prints nothing on stderr', () => {
+    const r = spawnSync('bash', ['-c', extractHealthBlock()], {
+      env: { ...process.env, HEALTH_BODY: JSON.stringify({ status: 'ok', checks: {} }) },
+      encoding: 'utf8',
+    });
+    expect({ stdout: r.stdout, stderr: r.stderr }).toEqual({ stdout: 'Health: ok\n', stderr: '' });
+  });
+
+  // The stderr check cannot see a backticked word that IS a command (`date` runs and prints nothing there).
+  it('holds no backtick and no $, in code or in a comment', () => {
+    const program = extractHealthBlock().split('node -e "')[1];
+    expect(program.split('\n').filter((line) => /[`$]/.test(line))).toEqual([]);
+  });
+});
 
 const iso = (msAgo) => new Date(Date.now() - msAgo).toISOString();
 const H = 3600 * 1000;

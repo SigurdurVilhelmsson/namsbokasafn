@@ -31,7 +31,7 @@ afterEach(() => {
 });
 
 describe('CAP_USD', () => {
-  it('is USD 100 again after §C292’s re-request (100 from 2026-10-26; 250 on 2026-11-24 and 150 on 2026-12-07, each for one run)', () => {
+  it('is USD 100 again after chapter 17’s re-request (100 from 2026-10-26; 250 on 2026-11-24, 150 on 2026-12-07, 2026-12-12 and 2026-12-14, each for one run)', () => {
     expect(CAP_USD).toBe(100);
   });
 });

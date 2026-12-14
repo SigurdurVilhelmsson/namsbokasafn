@@ -1,0 +1,4 @@
+{"old_tokens": 4561, "new_tokens": 4561, "differing_runs": 1}
+--- replace
+  - ('start', 'img', (('src', '/content/efnafraedi-2e/chapters/15/images/media/CNX_Chem_15_02_CuCN2-_img_IS.svg'), ('alt', 'Cu-atóm er tengt við tvö C-atóm. Hvert þessara C-atóma er þrítengt við N-atóm. Hvert N-atóm hefur tvo punkta á hliðinni.'), ('width', '325'), ('height', '44'), ('loading', 'lazy')))
+  + ('start', 'img', (('src', '/content/efnafraedi-2e/chapters/15/images/media/CNX_Chem_15_02_CuCN2-_img.jpg'), ('alt', 'Cu-atóm er tengt við tvö C-atóm. Hvert þessara C-atóma er þrítengt við N-atóm. Hvert N-atóm hefur tvo punkta á hliðinni.'), ('width', '325'), ('height', '43'), ('loading', 'lazy')))

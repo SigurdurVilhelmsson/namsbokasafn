@@ -1,8 +1,8 @@
 {
  "version": 1,
  "basename": "CNX_Chem_21_06_RadonExpos",
- "renderHash": "9d67bc5d84a7e50d",
- "composedHash": "9d67bc5d84a7e50d",
+ "renderHash": "a3c4ab2b618bd4b7",
+ "composedHash": "a3c4ab2b618bd4b7",
  "composedVersion": "6",
  "composerVersion": "6",
  "blocks": {
@@ -14,7 +14,7 @@
   "radium-226": "radíum-226",
   "radium-222": "radon-222",
   "soil": "jörð",
-  "Alpha|particle": "Alfa-ögn",
+  "Alpha|particle": "Alfaeind",
   "Inhalation of|radon decay|products": "Innöndun\nhrörnunarafurða\nradons",
   "Radiation|damage|to DNA": "Geislaskemmdir á DNA"
  },

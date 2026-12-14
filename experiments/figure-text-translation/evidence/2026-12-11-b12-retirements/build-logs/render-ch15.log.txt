@@ -1,0 +1,26 @@
+Cleaned 9 existing HTML file(s) from 15/
+m68810: Rendered to HTML
+  → books/efnafraedi-2e/05-publication/mt-preview/chapters/15/15-0-introduction.html
+  terms: 1/1 <dfn id> carry data-en
+m68811: Rendered to HTML
+  → books/efnafraedi-2e/05-publication/mt-preview/chapters/15/15-1-utfelling-og-upplausn.html
+  terms: 9/9 <dfn id> carry data-en
+m68813: Rendered to HTML
+  → books/efnafraedi-2e/05-publication/mt-preview/chapters/15/15-2-lewis-syrur-og-basar.html
+m68814: Rendered to HTML
+  → books/efnafraedi-2e/05-publication/mt-preview/chapters/15/15-3-tengd-jafnvaegi.html
+Samantekt: Rendered to HTML
+  → books/efnafraedi-2e/05-publication/mt-preview/chapters/15/15-summary.html
+  key-terms: 14/14 <dt id> carry data-en
+Lykilhugtök: Rendered 14 definitions to HTML
+  → books/efnafraedi-2e/05-publication/mt-preview/chapters/15/15-key-terms.html
+Warning: failed to log backup: no such table: chapter_generation_log
+Samantekt: Rendered compiled summary to HTML
+  → books/efnafraedi-2e/05-publication/mt-preview/chapters/15/15-summary.html
+Svör við æfingum: Rendered to HTML
+  → books/efnafraedi-2e/05-publication/mt-preview/chapters/15/15-answer-key.html
+Æfingar í lok kafla: Rendered 3 exercise section(s) to HTML
+  → books/efnafraedi-2e/05-publication/mt-preview/chapters/15/15-exercises.html
+Lykiljöfnur: Rendered key equations to HTML
+  → books/efnafraedi-2e/05-publication/mt-preview/chapters/15/15-key-equations.html
+Images: Copied 32 files to books/efnafraedi-2e/05-publication/mt-preview/chapters/15/images/media

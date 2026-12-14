@@ -1,14 +1,14 @@
 {
  "version": 1,
  "basename": "CNX_Chem_10_05_Carbon",
- "renderHash": "5966440c06a56a9e",
- "composedHash": "5966440c06a56a9e",
+ "renderHash": "f99d60ff4490e5c9",
+ "composedHash": "f99d60ff4490e5c9",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "graphite": "grafít",
   "Graphite surface": "Yfirborð grafíts",
-  "1.4 × 10–10 m|Distance between|center of atoms": "1,4 × 10–10 m Fjarlægð milli miðju atóma",
+  "1.4 × 10–10 m|Distance between|center of atoms": "1,4 × 10–10 m\nFjarlægð milli\nmiðju atóma",
   "diamond": "demantur"
  },
  "mtAlternatives": {

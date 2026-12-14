@@ -726,16 +726,19 @@ if AE is not None:
     # 🔴 THE SAME LITERAL AS tools/__tests__/figure-config-validate.test.js (AE-10): the op table
     # {op: [required, optional]} and the selector field sets. Two implementations of one shape rule.
     OPS_LITERAL = {
+        'drop-form': (['op', 'select'], ['note']),
         'move-edge': (['edge', 'op', 'select'], ['dx', 'note', 'to']),
         'move-line-end': (['dx', 'edge', 'op', 'select'], ['note']),
         'move-paths': (['dx', 'op', 'select'], ['note']),
         'move-text': (['op', 'select'], ['dx', 'dy', 'note']),
+        'outline-text': (['op', 'select'], ['note']),
     }
-    SELECT_LITERAL = {'path': ['bbox', 'colour', 'paint'], 'line': ['origin', 'text']}
+    SELECT_LITERAL = {'path': ['bbox', 'colour', 'paint'], 'line': ['origin', 'text'], 'form': ['bbox', 'name']}
     check('AE-10 OPS is the literal the JS validator\'s AE_OPS is pinned to',
           {k: (sorted(r), sorted(o)) for k, (r, o) in AE.OPS.items()} == OPS_LITERAL, f'{AE.OPS!r}')
     check('AE-10b the selector field sets are the literal AE_SELECT_FIELDS is pinned to',
-          {'path': sorted(AE.PATH_FIELDS), 'line': sorted(AE.LINE_FIELDS)} == SELECT_LITERAL)
+          {'path': sorted(AE.PATH_FIELDS), 'line': sorted(AE.LINE_FIELDS), 'form': sorted(AE.FORM_FIELDS)}
+          == SELECT_LITERAL)
 
     # ── 11. --inventory: selectors authored from repo tooling ────────────────────────────
     r = run_py(AE_PATH, '--inventory', MAIN_PDF)
@@ -1148,6 +1151,141 @@ if AE is not None:
         reason, got = raises(lambda: AE.for_figure({B: [entry]}, B))
         check(f'AE-14w CONTROL a move-text with {label} validates', reason is None and len(got) == 1,
               f'{reason}: {got!r}'[:200])
+
+# ── 16. drop-form and outline-text (figure register ㉓, [USER] 2026-12-12) ──────────────────────────
+# drop-form: one form /Fx drawn TWICE under two CTMs, so a selector must name the drawing, not the resource.
+FORM_PAGE = b'''q 0.5 0 0 0.5 10 20 cm /Fx Do Q
+q 1 0 0 1 100 0 cm /Fx Do Q
+0.2 0.04 0.4 0 k
+200 50 -80 20 re f
+BT /F1 8 Tf 1 0 0 1 30 90 Tm (Alpha) Tj ET
+'''
+FORM_PDF = synth(TD / 'form.pdf', FORM_PAGE, form=b'0 0 0 1 k 0 0 40 10 re f')
+SMALL, LARGE = {'name': '/Fx', 'bbox': [10, 20, 160, 120]}, {'name': '/Fx', 'bbox': [100, 0, 400, 200]}
+
+
+def dos(pdf_path):
+    return [a for o, a in instructions(pdf_path) if o == 'Do']
+
+
+def glyph_font():
+    """A CFF font program with two glyphs: `brace` (a 600 x 100 bar at y 700) and `blank` (no outline)."""
+    from fontTools.fontBuilder import FontBuilder
+    from fontTools.pens.t2CharStringPen import T2CharStringPen
+    pen = T2CharStringPen(600, None)
+    pen.moveTo((0, 700)); pen.lineTo((600, 700)); pen.lineTo((600, 800)); pen.lineTo((0, 800)); pen.closePath()
+    empty = T2CharStringPen(600, None).getCharString()
+    fb = FontBuilder(1000, isTTF=False)
+    fb.setupGlyphOrder(['.notdef', 'brace', 'blank'])
+    fb.setupCharacterMap({})
+    fb.setupCFF('Planted', {}, {'.notdef': empty, 'brace': pen.getCharString(), 'blank': empty}, {})
+    return fb.font.getTableData('CFF ')
+
+
+def glyph_pdf(name, content, subtype='/Type1C'):
+    """A page whose /G1 encodes code 65 as `brace` and 66 as `blank`; /F1 is the plain Helvetica."""
+    pdf = pikepdf.new()
+    page = pdf.add_blank_page(page_size=(300, 200))
+    program = pdf.make_stream(glyph_font())
+    program.Subtype = N(subtype)
+    g1 = pdf.make_indirect(pikepdf.Dictionary(
+        Type=N('/Font'), Subtype=N('/Type1'), BaseFont=N('/Planted'), FirstChar=65, LastChar=66,
+        Widths=pikepdf.Array([600, 600]),
+        FontDescriptor=pdf.make_indirect(pikepdf.Dictionary(Type=N('/FontDescriptor'), FontName=N('/Planted'),
+                                                            Flags=4, FontFile3=program)),
+        Encoding=pikepdf.Dictionary(Type=N('/Encoding'), Differences=pikepdf.Array([65, N('/brace'), N('/blank')]))))
+    page.Resources = pikepdf.Dictionary(Font=pikepdf.Dictionary(F1=_font(pdf), G1=g1))
+    page.Contents = pdf.make_stream(content)
+    pdf.save(str(TD / name), deterministic_id=True)
+    return TD / name
+
+
+def outline(*lines_):
+    return [{'op': 'outline-text', 'select': list(lines_)}]
+
+
+if AE is not None:
+    p, s16 = edited([{'op': 'drop-form', 'select': [SMALL]}], FORM_PDF)
+    check('AE-16 drop-form removes exactly the selected drawing of a form drawn twice',
+          isinstance(s16, list) and len(dos(FORM_PDF)) == 2 and len(dos(p)) == 1
+          and [i for i in instructions(p) if i[0] != 'Do'] == [i for i in instructions(FORM_PDF) if i[0] != 'Do'],
+          f'{s16!r}'[:300])
+    check('AE-16a ... and it is the one the bbox names: pdfplumber still reads the band and the word, and only the '
+          'LARGE drawing of the form',
+          plumb(p)['words'] == plumb(FORM_PDF)['words']
+          and [r_ for r_ in plumb(p)['rects'] if r_[1] == 100.0] and not [r_ for r_ in plumb(p)['rects'] if r_[1] == 10.0],
+          f"{plumb(p)['rects']!r}")
+    check('AE-16b the summary names the op, the form and its box',
+          s16 == [{'op': 'drop-form', 'selected': 1, 'objects': [{'name': '/Fx', 'bbox': [10.0, 20.0, 160.0, 120.0]}]}],
+          f'{s16!r}'[:300])
+    for label, sel, want in [
+        ('AE-16c a form no `Do` places there', [dict(SMALL, bbox=[11, 20, 161, 120])], 'select-none'),
+        ('AE-16c2 the right box under another name', [dict(SMALL, name='/Fy')], 'select-none'),
+        ('AE-16c3 the same form twice', [SMALL, SMALL], 'select-overlap'),
+    ]:
+        reason, msg = refusal([{'op': 'drop-form', 'select': sel}], FORM_PDF)[:2]
+        check(f'{label} refuses `{want}`', reason == want, f'{reason}: {msg}'[:200])
+    inv = AE.inventory_report(FORM_PDF)
+    check('AE-16d --inventory prints each drawn form as a ready selector',
+          [f_['select'] for f_ in inv['forms']] == [{k: ([float(x) for x in v] if k == 'bbox' else v)
+                                                    for k, v in f_.items()} for f_ in (SMALL, LARGE)],
+          f"{inv['forms']!r}")
+
+    # outline-text. At 20 pt on a Tm at (50, 60): the bar is 12 wide and 2 high, at y 60 + 14.
+    GLYPH = b'0 1 0 0 k BT /G1 20 Tf 1 0 0 1 50 60 Tm (A) Tj 1 0 0 1 50 30 Tm /F1 8 Tf (Alpha) Tj ET\n'
+    gp = glyph_pdf('glyph.pdf', GLYPH)
+    p, s16 = edited(outline(line('A', 50, 60)), gp)
+    bars = [r_ for r_ in plumb(p)['rects'] + plumb(p)['curves'] if near(r_[1:3] if isinstance(r_[0], str) else r_[:2],
+                                                                       (50, 62), 0.01)] if isinstance(s16, list) else []
+    check('AE-16e PRECONDITION the glyph is text before the edit and no path', plumb(gp)['words'].keys() >= {'Alpha'}
+          and not plumb(gp)['rects'] and any(o == 'Tj' and a == ['A'] for o, a in instructions(gp)),
+          f'{plumb(gp)!r}'[:200])
+    check('AE-16e outline-text draws the embedded glyph as a path where the text stood (x 50..62)', len(bars) == 1,
+          f'{s16!r} {plumb(p) if isinstance(s16, list) else None!r}'[:400])
+    ins16 = instructions(p) if isinstance(s16, list) else []
+    check('AE-16f ... its show operator is gone, every other one kept, and the fill is the text\'s own colour',
+          [a for o, a in ins16 if o == 'Tj'] == [['Alpha']]
+          and [a for o, a in ins16 if o == 'k'] == [['0', '1', '0', '0']] * 2, f'{ins16!r}'[:500])
+    check('AE-16g ... drawn after the text object, on the glyph\'s own matrix',
+          [o for o, _ in ins16].index('ET') < [o for o, _ in ins16].index('cm')
+          and [float(x) for x in dict(ins16).get('cm', [])] == [0.02, 0, 0, 0.02, 50, 60], f'{dict(ins16).get("cm")!r}')
+    check('AE-16h the summary names the op and the line',
+          s16 == [{'op': 'outline-text', 'selected': 1, 'objects': [{'text': 'A', 'origin': [50.0, 60.0]}]}], f'{s16!r}')
+    for label, content, sel, want, kw in [
+        ('AE-16i a word', GLYPH, line('Alpha', 50, 30), 'not-one-glyph', {}),
+        ('AE-16i2 a line shown by two operators', b'0 g BT /G1 20 Tf 50 60 Td (A) Tj (A) Tj ET', line('AA', 50, 60),
+         'not-one-glyph', {}),
+        ('AE-16i4 a TJ whose number moves the glyph off the line origin',
+         b'0 g BT /G1 20 Tf 50 60 Td [-3000 (A)] TJ ET', line('A', 50, 60), 'not-one-glyph', {}),
+        ('AE-16i3 a line that is not there', GLYPH, line('A', 51, 60), 'select-none', {}),
+        ('AE-16j a glyph with no outline', b'0 g BT /G1 20 Tf 50 60 Td (B) Tj ET', line('B', 50, 60), 'no-outline', {}),
+        ('AE-16j2 a code the font does not name', b'0 g BT /G1 20 Tf 50 60 Td (C) Tj ET', line('C', 50, 60),
+         'no-outline', {}),
+        ('AE-16j3 a font with no embedded program', b'0 g BT /F1 20 Tf 50 60 Td (A) Tj ET', line('A', 50, 60),
+         'no-outline', {}),
+        ('AE-16j4 a program that is not Type1C', GLYPH, line('A', 50, 60), 'no-outline', {'subtype': '/OpenType'}),
+        ('AE-16k text raised by Ts', b'0 g BT /G1 20 Tf 3 Ts 50 60 Td (A) Tj ET', line('A', 50, 60), 'no-outline', {}),
+        ('AE-16k2 text drawn as a stroke (Tr 1)', b'0 g BT /G1 20 Tf 1 Tr 50 60 Td (A) Tj ET', line('A', 50, 60),
+         'no-outline', {}),
+        ('AE-16k4 a colour that only means something in the colour space then in force (sc)',
+         b'/DeviceRGB cs 1 0 0 sc BT /G1 20 Tf 50 60 Td (A) Tj 0 0 0 0.2 k ET', line('A', 50, 60), 'no-outline', {}),
+        ('AE-16k3 text with no colour operator in force', b'BT /G1 20 Tf 50 60 Td (A) Tj ET', line('A', 50, 60),
+         'no-outline', {}),
+    ]:
+        src16 = glyph_pdf('glyph-refused.pdf', content, **kw)
+        reason, msg = refusal(outline(sel), src16)[:2]
+        check(f'{label} refuses `{want}`', reason == want, f'{reason}: {msg}'[:200])
+    reason, msg = refusal(outline(line('A', 50, 60), line('A', 50, 60)), gp)[:2]
+    check('AE-16l the same glyph twice refuses `select-overlap`', reason == 'select-overlap', f'{reason}: {msg}'[:200])
+    p, s16 = edited(outline(line('A', 50, 60)), glyph_pdf('glyph-z.pdf', GLYPH.replace(b' Tf 1 0', b' Tf 100 Tz 0 Ts 1 0', 1)))
+    check('AE-16m CONTROL a text state that SAYS the defaults (100 Tz, 0 Ts) applies', isinstance(s16, list), f'{s16!r}')
+    p, s16 = edited(outline(line('A', 50, 60)), glyph_pdf('glyph-tj.pdf', GLYPH.replace(b'(A) Tj', b'[(A)] TJ', 1)))
+    check('AE-16m2 CONTROL a TJ that holds the one string and no number applies', isinstance(s16, list), f'{s16!r}')
+    # The order inside one entry: both new ops run before the moves, and the moves still see every other line.
+    p, s16 = edited([{'op': 'move-text', 'dx': 5, 'select': [line('Alpha', 50, 30)]}, *outline(line('A', 50, 60))], gp)
+    check('AE-16n outline-text beside a move-text in one entry: the summary names both, the word moved 5',
+          isinstance(s16, list) and [e['op'] for e in s16] == ['outline-text', 'move-text']
+          and plumb(p)['words'].get('Alpha') == 55.0, f"{s16!r} {plumb(p)['words'] if isinstance(s16, list) else ''}"[:300])
 
 # ── 9. END TO END through figure-prepare.py ───────────────────────────────────────────
 # A1 of the brief in miniature, on the generated page: the edit reaches runs.json, and prepare.json

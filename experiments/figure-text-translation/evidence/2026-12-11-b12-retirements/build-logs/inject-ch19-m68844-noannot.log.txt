@@ -1,0 +1,7 @@
+  Note: 3 duplicate segment(s) skipped (first-match-wins)
+Warning: failed to log backup: no such table: chapter_generation_log
+m68844: Translated CNXML written [COMPLETE] [PERFECT fidelity]
+  → books/efnafraedi-2e/03-translated/mt-preview/ch19/m68844.cnxml
+Residue: 90 untranslated-EN segment(s) across 7 module(s), 74 warning(s) → books/efnafraedi-2e/residue-report.mt-preview.json
+
+Fidelity summary: 133 PERFECT, 16 with discrepancies (28 total)

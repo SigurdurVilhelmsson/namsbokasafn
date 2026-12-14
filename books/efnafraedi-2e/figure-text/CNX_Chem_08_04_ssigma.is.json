@@ -1,15 +1,15 @@
 {
  "version": 1,
  "basename": "CNX_Chem_08_04_ssigma",
- "renderHash": "1dcf612fa6bac6d5",
- "composedHash": "1dcf612fa6bac6d5",
+ "renderHash": "4fe53485eac6fabe",
+ "composedHash": "4fe53485eac6fabe",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Atomic orbitals": "Atómsvigrúm",
   "Combine|atomic orbitals": "Sameina atómsvigrúm",
   "Molecular orbitals": "Sameindasvigrúm",
-  "Antibonding|orbital, σs": "Andtengisvigrúm, σs",
+  "Antibonding|orbital, σs": "Andtengi‐\nsvigrúm, σs",
   "Bonding|orbital, σs": "Tengisvigrúm, σs",
   "Subtract": "Draga frá",
   "Add": "Leggja saman"

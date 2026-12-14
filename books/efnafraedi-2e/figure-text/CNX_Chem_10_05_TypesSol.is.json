@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_10_05_TypesSol",
- "renderHash": "820baa97bd8310db",
- "composedHash": "820baa97bd8310db",
+ "renderHash": "458315ae45d3a611",
+ "composedHash": "458315ae45d3a611",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Crystalline": "Kristallað",
-  "Amorphous": "Formlaust"
+  "Amorphous": "Myndlaust"
  },
  "mtAlternatives": {
   "Crystalline": {

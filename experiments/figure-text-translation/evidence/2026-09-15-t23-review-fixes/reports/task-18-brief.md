@@ -101,7 +101,7 @@ overhangs at 7 scales; etheneBr's bond back at the source's pixel columns.
 Not rendered or synced - publication is [USER]'s call.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 - [ ] **Step 9: Write the frozen VERIFICATION.md and commit**
@@ -122,7 +122,7 @@ git add experiments/figure-text-translation/evidence/2026-09-15-t23-review-fixes
 git commit -m "docs(figures): [USER]'s review fixes verified on the recomposed 34 at 0 ISK
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 ---

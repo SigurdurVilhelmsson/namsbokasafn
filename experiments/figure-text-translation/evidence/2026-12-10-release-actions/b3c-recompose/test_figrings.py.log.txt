@@ -1,0 +1,72 @@
+1. detector — planted positive and its control
+  ok   planted ring is found
+  ok   ring excess is large on every side
+  ok   geometry lands on the clip rect in root user units
+  ok   all four sides are cut by the clip
+  ok   nothing is refused
+  ok   CONTROL: no ring -> no candidate
+2. reachability — a masked group reachable ONLY through <filter><feImage>
+  ok   premise: nothing outside defs references the masked group
+  ok   candidate is still found
+  ok   and with the same geometry as the direct placement
+3. refusals — untested branches fail closed
+  ok   an image referenced more than once is REFUSED
+  ok   a clip that cuts no side is REFUSED
+  ok   heal refuses an approved-but-shared image
+  ok   heal with an empty approval set is a byte-identical no-op
+4. heal — only the approved mask's payload moves
+  ok   it healed one mask on four sides
+  ok   the document changed
+  ok   every byte outside the base64 payloads is identical
+  ok   the ring row is replaced by its inner neighbour
+  ok   a corner takes its DIAGONAL inner neighbour
+  ok   and the interior is untouched
+  ok   CONTROL: the ring differed from its neighbour before the heal
+5. edgeline — a light line scores, a dark boundary does not
+  ok   a light line scores high
+  ok   a dark line does NOT score high
+  ok   off the end of the profile returns None
+6. gate — the same `before` decides differently on what the heal does
+  ok   healing removes the line -> APPROVED
+  ok   identical `before`, healing changes nothing -> refused
+  ok   and the refusal names the rule it failed
+  ok   a refused candidate is never approved, on the very picture that would approve it
+6b. the walk is linear in states, not paths (§C140 ㊸)
+  ok   CONTROL: the original walk makes over 2**LEVELS calls on this fixture
+  ok   the memoised walk is used, and makes a number of calls linear in the levels
+  ok   and it finds exactly what the original walk finds
+  ok   which is the one candidate of the direct placement
+  ok   one group under two different ctms yields two candidates
+  ok   and the original walk agrees
+  ok   a cyclic document takes the original walk
+  ok   and still finds the candidate
+7a. source anchors — the artwork the ring gate censuses, which no recompose rewrites
+  ok   brain source carries one candidate, mask-2 (source-29, 90x24, nothing refused)
+  ok   exocytosis source carries eight candidates — reachable only through feImage
+  ok   and mask-491 is among the source candidates (the measured false positive)
+  ok   HeatMeas source carries the two gate-refused candidates, mask-9 and mask-11
+  ok   Econfig source finishes in the memoised walk, in under 5,000 calls
+  ok   and Econfig source carries no candidate
+7b. corpus anchors — the PUBLISHED bytes, after the step-2 recompose pass
+  ok   brain carries no candidate — its ring was healed
+  ok   WITNESS: the walker still reaches brain mask-2 (source-29, 90x24, nothing refused)
+  ok   and every side of mask-2 is now below the byte threshold
+  ok   CNX_Chem_03_01_exocytosis-88f6_IS.svg is published as a raster shell (§C140 ⑭)
+  ok   and CNX_Chem_03_01_exocytosis-88f6_IS.svg carries no candidate
+  ok   CNX_Chem_05_02_HeatMeas_IS.svg is published as a raster shell (§C140 ⑭)
+  ok   and CNX_Chem_05_02_HeatMeas_IS.svg carries no candidate
+  ok   CNX_Chem_06_04_Econfig_IS.svg is published as a raster shell (§C140 ⑭)
+  ok   and CNX_Chem_06_04_Econfig_IS.svg carries no candidate
+  ok   CONTROL: the shell fingerprint recognises a pre-pass shell (SHE, ch17)
+  ok   CONTROL: and does not call the vector brain a shell
+  ok   CONTROL: the sweep covered a non-trivial population
+  ok   no published carrier beyond the known ones exists in this corpus today
+8. the separation the gate rests on is recorded where a reader will find it
+  ok   the module names the false-positive carrier
+  ok   RING_BYTES is justified in the lines above it
+  ok   SIDE_FLOOR is justified in the lines above it
+  ok   SIDE_DROP is justified in the lines above it
+  ok   MASK_MIN_SIDES is justified in the lines above it
+  ok   MASK_MIN_DELTA is justified in the lines above it
+
+ALL PASS

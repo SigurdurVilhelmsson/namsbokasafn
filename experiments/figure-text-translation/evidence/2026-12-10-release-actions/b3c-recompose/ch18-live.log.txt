@@ -1,0 +1,13 @@
+LIVE RUN
+efnafraedi-2e ch18: 1 figure(s) across 13 module(s)
+
+     1  translated
+     1  = enumerated
+
+  figure-prepare.py warnings — 3 across 1 figure(s), its own !! lines:
+    CNX_Chem_18_05_Electrolys: subset font PAGE/TT0; subset font PAGE/TT1; subset font PAGE/TT2
+
+  MT spawned for 0 figure(s), 0 billable characters — only a figure with NO sidecar is spendable
+  published 1 figure(s) into /home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/wt-release/books/efnafraedi-2e/media/
+
+VERDICT ok

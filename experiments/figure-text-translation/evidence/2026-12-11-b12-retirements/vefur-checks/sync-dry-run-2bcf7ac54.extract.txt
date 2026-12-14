@@ -1,0 +1,31 @@
+deleting toc.json
+deleting offline-manifest.json
+deleting chapters/01/1-6-staerdfraedileg-medferd-nidurstadna-maelinga.html
+deleting chapters/01/1-2-efnishamur-og-flokkun-efnis.html
+deleting chapters/02/2-7-nafnakerfi-efna.html
+deleting chapters/02/2-6-jona-og-sameindaefnasambond.html
+deleting chapters/02/2-3-bygging-atoms-og-taknmal.html
+deleting chapters/05/5-1-grunnatridi-orku.html
+deleting chapters/06/6-2-likan-bors.html
+deleting chapters/07/images/media/CNX_Chem_07_04_Ques11ans_img_IS.svg
+deleting chapters/08/8-3-fjolfold-tengi.html
+deleting chapters/08/8-2-blendingssvigrum-frumeinda.html
+deleting chapters/10/10-1-addrattarkraftar-milli-sameinda.html
+deleting chapters/12/12-6-hvarfgangar-efnahvarfa.html
+deleting chapters/12/12-3-hradajofnur.html
+deleting chapters/16/16-1-sjalfsprotti.html
+deleting chapters/17/17-2-rafefnafrumur.html
+deleting chapters/18/18-2-tilvist-og-framleidsla-daemigerdra-malma.html
+deleting chapters/19/19-3-litrofs-og-segulfraedilegir-eiginleikar-hnitfloka.html
+deleting chapters/20/20-2-alkohol-og-etrar.html
+deleting chapters/20/20-1-kolvetni.html
+deleting chapters/21/21-4-umskipting-og-kjarnorka.html
+deleting chapters/21/21-3-geislavirk-hrornun.html
+deleting chapters/appendices/appendices-7-stadalvarmafraedilegir-eiginleikar-fyrir-valin.html
+deleting chapters/appendices/appendices-6-efnasamsetning-verslunarsyra-og-basa.html
+deleting chapters/appendices/appendices-4-grundvallarfastar-i-edlisfraedi.html
+deleting chapters/appendices/appendices-3-einingar-og-umreiknistudlar.html
+deleting chapters/appendices/appendices-12-stodlud-rafskautsspenna-halfkerfisspenna.html
+deleting chapters/appendices/appendices-11-myndunarfastar-fyrir-flokajonir.html
+sent 87,651 bytes  received 9,349 bytes  194,000.00 bytes/sec
+total size is 619,030,307  speedup is 6,381.76 (DRY RUN)

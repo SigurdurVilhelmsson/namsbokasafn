@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T20:36:30.753Z",
+  "generated": "2026-12-14T14:22:13.396Z",
   "termCount": 763,
   "entries": [
     {
@@ -2203,6 +2203,17 @@
       "termId": "fs-idp39277120"
     },
     {
+      "termIs": "grindarorka (ΔHgrindar)",
+      "termEn": "lattice energy (ΔHlattice)",
+      "termFull": "grindarorka (ΔHgrindar) (e. lattice energy (ΔHlattice))",
+      "definition": "orka sem þarf til að aðskilja eitt mól af jónaefni í föstu formi í jónir þess í gasfasa",
+      "chapter": 7,
+      "section": "7.5",
+      "sectionTitle": "Styrkur jónatengja og samgildra tengja",
+      "sectionSlug": "7-5-styrkur-jona-og-samgildra-tengja",
+      "termId": "fs-idp29295648"
+    },
+    {
       "termIs": "grunnástand",
       "termEn": "ground state",
       "termFull": "grunnástand (e. ground state)",
@@ -3369,9 +3380,9 @@
       "termId": "fs-idm139905600"
     },
     {
-      "termIs": "kerspenna (Eker)",
+      "termIs": "kerspenna (Ecell)",
       "termEn": "cell potential (Ecell)",
-      "termFull": "kerspenna (Eker) (e. cell potential (Ecell))",
+      "termFull": "kerspenna (Ecell) (e. cell potential (Ecell))",
       "definition": "spennumunur katóðu- og anóðuhálfkeranna",
       "chapter": 17,
       "section": "17.2",
@@ -3664,17 +3675,6 @@
       "sectionTitle": "Fastur efnishamur",
       "sectionSlug": "10-5-fastur-efnishamur",
       "termId": "fs-idp141680624"
-    },
-    {
-      "termIs": "kristalsgrindarorka (ΔHgrindar)",
-      "termEn": "lattice energy (ΔHlattice)",
-      "termFull": "kristalsgrindarorka (ΔHgrindar) (e. lattice energy (ΔHlattice))",
-      "definition": "orka sem þarf til að aðskilja eitt mól af jónaefni í föstu formi í jónir þess í gasfasa",
-      "chapter": 7,
-      "section": "7.5",
-      "sectionTitle": "Styrkur jónatengja og samgildra tengja",
-      "sectionSlug": "7-5-styrkur-jona-og-samgildra-tengja",
-      "termId": "fs-idp29295648"
     },
     {
       "termIs": "kristalsviðskenning",

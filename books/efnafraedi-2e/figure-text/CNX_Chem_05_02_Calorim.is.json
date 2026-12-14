@@ -1,15 +1,15 @@
 {
  "version": 1,
  "basename": "CNX_Chem_05_02_Calorim",
- "renderHash": "0a354c64875300cd",
- "composedHash": "0a354c64875300cd",
+ "renderHash": "37e0bcc826462f1f",
+ "composedHash": "37e0bcc826462f1f",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Thermometer": "Hitamælir",
   "Stirrer": "Hrærari",
   "Cover": "Lok",
-  "Reaction|mixture": "Efnahvarfsblanda",
+  "Reaction|mixture": "Hvarfblanda",
   "Styrofoam|cups": "Frauðplastsmál"
  },
  "mtAlternatives": {

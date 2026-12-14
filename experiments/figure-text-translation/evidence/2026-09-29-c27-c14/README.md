@@ -142,7 +142,7 @@ Summary: [`reports/sweep-notext-webkit-summary.json`](reports/sweep-notext-webki
 - Caveat: this is WebKit on Linux. The iPad's WebKit uses a different graphics backend, so the real-device look stays
   owed. The private test page for it (published 2026-09-29): the four controls with Chromium references, the four
   feImage figures today vs after ⑭, two ordinary figures after ㉗, and a copyable result summary —
-  <https://claude.ai/artifact/K6ttycf2mP4FqNyo8EM5Yq>.
+  (link removed).
 
 ## 4. The June figures (live defects confirmed in both engines)
 

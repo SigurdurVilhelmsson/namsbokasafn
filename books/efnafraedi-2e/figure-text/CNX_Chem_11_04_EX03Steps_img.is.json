@@ -1,15 +1,15 @@
 {
  "version": 1,
  "basename": "CNX_Chem_11_04_EX03Steps_img",
- "renderHash": "e01e7ca16741bf4b",
- "composedHash": "e01e7ca16741bf4b",
+ "renderHash": "32476539e5bee507",
+ "composedHash": "32476539e5bee507",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Mass of|iodine": "Massi joðs",
   "Moles of|iodine": "Mólfjöldi joðs",
   "Molality|of solution": "Mólalstyrkur lausnar",
-  "Change in|boiling|point": "Suðumarksbreyting",
+  "Change in|boiling|point": "Breyting á\nsuðumarki",
   "New|boiling|point": "Nýtt suðumark"
  },
  "mtAlternatives": {

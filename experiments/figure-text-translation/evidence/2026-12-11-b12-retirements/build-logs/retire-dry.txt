@@ -1,0 +1,12 @@
+CNX_Chem_15_02_CuCN2-_img
+  would remove: 1 mapping row(s); media/CNX_Chem_15_02_CuCN2-_img_IS.svg
+  still referenced by 2 file(s) — pages change only in the whole-book re-inject and re-render (②):
+    03-translated · mt-preview · ch15 · m68813.cnxml
+    05-publication · mt-preview · 15 · 15-2-lewis-syrur-og-basar.html
+CNX_Chem_19_01_Oxistatra
+  would remove: 1 mapping row(s); media/CNX_Chem_19_01_Oxistatra_IS.svg
+  still referenced by 2 file(s) — pages change only in the whole-book re-inject and re-render (②):
+    03-translated · mt-preview · ch19 · m68842.cnxml
+    05-publication · mt-preview · 19 · 19-1-tilvist-framleidsla-og-eiginleikar-hlidarmalma-og.html
+
+Dry run — nothing was written. Add --apply to retire.

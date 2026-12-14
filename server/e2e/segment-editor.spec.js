@@ -516,3 +516,108 @@ test.describe('§0.1 live-preview guards', () => {
     expect(resp.status()).toBe(400); // fails ^(m\d{5}|chapter-metadata)$
   });
 });
+
+// IA-10 (editor part, §C218 Task 6): the filter selects and the publication-track select have accessible names, and a
+// row's two text boxes (.segment-content, which scroll past 200px) are reachable by keyboard. The static pin is
+// server/__tests__/editorA11yNames.test.js.
+test.describe('IA-10 accessible names and keyboard reach', () => {
+  test.beforeEach(async ({ page }) => {
+    await loginAs(page, 'admin');
+    // A section module with many rows (the chapter's first card, its metadata, has too few for a next row). Read only.
+    await page.goto('/editor?book=efnafraedi-2e&chapter=1&module=m68664');
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('.segment-row').nth(1)).toBeVisible({ timeout: 10000 });
+  });
+
+  /**
+   * The id suffix (cssId) of the first row whose last control is its Breyta button, whose Icelandic text holds no
+   * clickable control, and which has a row after it; and that next row's suffix.
+   * @returns {Promise<{seg: string, next: string}>}
+   */
+  async function pickRow(page) {
+    const found = await page.evaluate(() => {
+      const rows = [...document.querySelectorAll('#segments-body tr.segment-row')];
+      const tr = rows.find((r) => {
+        const is = r.querySelector('.col-is .segment-content');
+        const controls = [
+          ...r.querySelectorAll(
+            '.col-actions button, .col-actions a[href], .col-actions [tabindex]'
+          ),
+        ];
+        return (
+          controls.length > 0 &&
+          controls[controls.length - 1].matches('.btn-edit') &&
+          is &&
+          is.textContent.trim() &&
+          !is.querySelector('[data-action]') &&
+          r.nextElementSibling &&
+          r.nextElementSibling.matches('tr.segment-row')
+        );
+      });
+      return tr
+        ? { seg: tr.id.slice('row-'.length), next: tr.nextElementSibling.id.slice('row-'.length) }
+        : null;
+    });
+    expect(found).toBeTruthy();
+    return /** @type {{seg: string, next: string}} */ (found);
+  }
+
+  test('the three filter selects are named by their visible labels', async ({ page }) => {
+    await expect(page.getByLabel('Sýna:', { exact: true })).toHaveAttribute('id', 'filter-type');
+    await expect(page.getByLabel('Staða:', { exact: true })).toHaveAttribute('id', 'filter-status');
+    await expect(page.getByLabel('Flokkur:', { exact: true })).toHaveAttribute(
+      'id',
+      'filter-category'
+    );
+  });
+
+  test('the publication-track select is named "Útgáfa til forskoðunar"', async ({ page }) => {
+    await expect(page.getByLabel('Útgáfa til forskoðunar', { exact: true })).toHaveAttribute(
+      'id',
+      'preview-track'
+    );
+  });
+
+  test("Tab from a row's English text reaches its Icelandic text", async ({ page }) => {
+    const { seg } = await pickRow(page);
+    const en = page.locator(`[id="row-${seg}"] .col-en .segment-content`);
+    await en.focus();
+    await expect(en).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator(`[id="is-${seg}"]`)).toBeFocused();
+  });
+
+  test("Tab from a row's last control reaches the next row's English text", async ({ page }) => {
+    const { seg, next } = await pickRow(page);
+    const breyta = page.locator(`[id="row-${seg}"] .col-actions .btn-edit`);
+    await breyta.focus();
+    await expect(breyta).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator(`[id="row-${next}"] .col-en .segment-content`)).toBeFocused();
+  });
+
+  // Review Focus 1 (ruling R13): a "behaviour unchanged" pin, not a RED test. Clicking a row's Icelandic text has
+  // never opened its edit box (measured on main before this change: no pane opens and the focus goes to the page);
+  // only Breyta does. With tabindex="0" the click now focuses the text box itself. This pin is expected to pass
+  // before and after that change: it is here so that a future click-to-edit, or a focus side effect that lands in a
+  // text area, cannot slip in unnoticed. Click-to-edit would be new behaviour and needs the lead's ruling.
+  test("clicking a row's Icelandic text opens no edit box; its Breyta does (control)", async ({
+    page,
+  }) => {
+    const { seg } = await pickRow(page);
+    const panes = page.locator('#segments-body .edit-panel.active');
+    await expect(panes).toHaveCount(0);
+    await page.locator(`[id="is-${seg}"]`).click({ position: { x: 3, y: 3 } });
+    // This null catches an opener that runs synchronously in the click: toHaveCount(0) passes at its first poll, so
+    // an edit box opened later (after a fetch, a timer) would slip past it.
+    await expect(panes).toHaveCount(0);
+    expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe('TEXTAREA');
+
+    // Control: on the same page, the same row's Breyta opens its edit box with the focus in its textarea, and the
+    // locator the null above used counts it.
+    await page.locator(`[id="row-${seg}"] .col-actions .btn-edit`).click();
+    await expect(panes).toHaveCount(1);
+    await expect(page.locator(`[id="edit-${seg}"]`)).toHaveClass(/\bactive\b/);
+    await expect(page.locator(`[id="textarea-${seg}"]`)).toBeFocused();
+  });
+});

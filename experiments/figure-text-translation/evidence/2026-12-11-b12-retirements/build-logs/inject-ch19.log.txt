@@ -1,0 +1,21 @@
+Warning: failed to log backup: no such table: chapter_generation_log
+m68841: Translated CNXML written [COMPLETE] [PERFECT fidelity]
+  → books/efnafraedi-2e/03-translated/mt-preview/ch19/m68841.cnxml
+  Note: 3 duplicate segment(s) skipped (first-match-wins)
+Warning: failed to log backup: no such table: chapter_generation_log
+m68842: Translated CNXML written [COMPLETE] [PERFECT fidelity]
+  → books/efnafraedi-2e/03-translated/mt-preview/ch19/m68842.cnxml
+  Note: 2 duplicate segment(s) skipped (first-match-wins)
+  NOTE: 1 "mostly English" segment(s) (warn-only)
+Warning: failed to log backup: no such table: chapter_generation_log
+m68843: Translated CNXML written [COMPLETE] [PERFECT fidelity]
+  → books/efnafraedi-2e/03-translated/mt-preview/ch19/m68843.cnxml
+  Note: 3 duplicate segment(s) skipped (first-match-wins)
+m68844: FAILED — Marker residue in injected output for m68844: 2 marker(s) survived — a [[TYPE:…]] placeholder was not converted. Fix the inject path before publishing.
+  [[term: @7776 TRUNCATED (no closing ]]) — …="CNX_Chem_19_03_Dorbital"/>). Þessi tvö svigrúm eru kölluð [[term:<emphasis effect="italics">e</emphasis><sub><emphasis…
+  [[term: @8311 TRUNCATED (no closing ]]) — …grúmin, hafa flipa sem vísa á milli tenglanna og eru kölluð [[term:<emphasis effect="italics">t</emphasis><sub>2<emphasi…
+
+1/4 module(s) FAILED: m68844
+Residue: 90 untranslated-EN segment(s) across 7 module(s), 74 warning(s) → books/efnafraedi-2e/residue-report.mt-preview.json
+
+Fidelity summary: 133 PERFECT, 16 with discrepancies (28 total); 1 refused this run, judged from the file already on disk

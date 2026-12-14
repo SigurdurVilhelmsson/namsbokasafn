@@ -1,0 +1,485 @@
+[
+ {
+  "src": "CNX_Chem_03_02_glycine_img-7c96_IS.svg",
+  "cls": "",
+  "file": "ch03/m68700.cnxml",
+  "inkRatio": 0.5410958904109588,
+  "aspectRatio": 0.5911044973544973,
+  "origNat": [
+   650,
+   147
+  ],
+  "copyNat": [
+   576,
+   77
+  ],
+  "pred": [
+   650,
+   87
+  ],
+  "print": [
+   576,
+   77
+  ]
+ },
+ {
+  "src": "CNX_Chem_03_02_potassium_img-f1d1_IS.svg",
+  "cls": "scaled-down",
+  "file": "ch03/m68700.cnxml",
+  "inkRatio": 0.5418118466898955,
+  "aspectRatio": 0.5450444066515495,
+  "origNat": [
+   650,
+   147
+  ],
+  "copyNat": [
+   576,
+   71
+  ],
+  "pred": [
+   390,
+   48
+  ],
+  "print": [
+   576,
+   71
+  ]
+ },
+ {
+  "src": "CNX_Chem_03_02_argon_img-9025_IS.svg",
+  "cls": "scaled-down",
+  "file": "ch03/m68700.cnxml",
+  "inkRatio": 0.5422297297297297,
+  "aspectRatio": 0.5603977702191988,
+  "origNat": [
+   650,
+   147
+  ],
+  "copyNat": [
+   576,
+   73
+  ],
+  "pred": [
+   390,
+   49
+  ],
+  "print": [
+   576,
+   73
+  ]
+ },
+ {
+  "src": "CNX_Chem_07_06_OSC_img_IS.svg",
+  "cls": "scaled-down",
+  "file": "ch07/m68742.cnxml",
+  "inkRatio": 0.6557734204793029,
+  "aspectRatio": 0.9996263079222721,
+  "origNat": [
+   325,
+   223
+  ],
+  "copyNat": [
+   156,
+   107
+  ],
+  "pred": [
+   195,
+   134
+  ],
+  "print": [
+   156,
+   107
+  ]
+ },
+ {
+  "src": "CNX_Chem_21_06_Hydroxyrad_img_IS.svg",
+  "cls": "",
+  "file": "ch21/m68858.cnxml",
+  "inkRatio": 0.7403685092127303,
+  "aspectRatio": 0.77991452991453,
+  "origNat": [
+   730,
+   90
+  ],
+  "copyNat": [
+   468,
+   45
+  ],
+  "pred": [
+   730,
+   70
+  ],
+  "print": [
+   468,
+   45
+  ]
+ },
+ {
+  "src": "CNX_Chem_10_02_Testtubeoi_img_IS.svg",
+  "cls": "scaled-down",
+  "file": "ch10/m68764.cnxml",
+  "inkRatio": 0.7482993197278911,
+  "aspectRatio": 1.091609589041096,
+  "origNat": [
+   975,
+   511
+  ],
+  "copyNat": [
+   624,
+   357
+  ],
+  "pred": [
+   585,
+   335
+  ],
+  "print": [
+   624,
+   357
+  ]
+ },
+ {
+  "src": "CNX_Chem_00_BB_Dependence_img_IS.svg",
+  "cls": "scaled-down",
+  "file": "appendices/m68860.cnxml",
+  "inkRatio": 0.7487001733102253,
+  "aspectRatio": 0.8753765060240964,
+  "origNat": [
+   1000,
+   664
+  ],
+  "copyNat": [
+   640,
+   372
+  ],
+  "pred": [
+   600,
+   349
+  ],
+  "print": [
+   640,
+   372
+  ]
+ },
+ {
+  "src": "CNX_Chem_11_04_EX03Steps_img_IS.svg",
+  "cls": "scaled-down",
+  "file": "ch11/m68783.cnxml",
+  "inkRatio": 0.7684563758389262,
+  "aspectRatio": 1.0893834629789687,
+  "origNat": [
+   1000,
+   178
+  ],
+  "copyNat": [
+   624,
+   121
+  ],
+  "pred": [
+   600,
+   116
+  ],
+  "print": [
+   624,
+   121
+  ]
+ },
+ {
+  "src": "CNX_Chem_11_04_Ex08Steps_img_IS.svg",
+  "cls": "scaled-down",
+  "file": "ch11/m68783.cnxml",
+  "inkRatio": 0.769100169779287,
+  "aspectRatio": 0.9093200806683953,
+  "origNat": [
+   1000,
+   178
+  ],
+  "copyNat": [
+   624,
+   101
+  ],
+  "pred": [
+   600,
+   97
+  ],
+  "print": [
+   624,
+   101
+  ]
+ },
+ {
+  "src": "CNX_Chem_11_04_Ex07Steps_img_IS.svg",
+  "cls": "scaled-down",
+  "file": "ch11/m68783.cnxml",
+  "inkRatio": 0.7692307692307693,
+  "aspectRatio": 0.9236453201970443,
+  "origNat": [
+   1000,
+   406
+  ],
+  "copyNat": [
+   624,
+   234
+  ],
+  "pred": [
+   600,
+   225
+  ],
+  "print": [
+   624,
+   234
+  ]
+ },
+ {
+  "src": "CNX_Chem_11_04_Ex09Steps_img_IS.svg",
+  "cls": "scaled-down",
+  "file": "ch11/m68783.cnxml",
+  "inkRatio": 0.7710843373493976,
+  "aspectRatio": 0.8642554374261691,
+  "origNat": [
+   1000,
+   369
+  ],
+  "copyNat": [
+   624,
+   199
+  ],
+  "pred": [
+   600,
+   191
+  ],
+  "print": [
+   624,
+   199
+  ]
+ },
+ {
+  "src": "CNX_Chem_03_02_vitC_img-e537_IS.svg",
+  "cls": "scaled-down",
+  "file": "ch03/m68700.cnxml",
+  "inkRatio": 0.8,
+  "aspectRatio": 0.9410430839002267,
+  "origNat": [
+   975,
+   147
+  ],
+  "copyNat": [
+   585,
+   83
+  ],
+  "pred": [
+   585,
+   83
+  ],
+  "print": [
+   585,
+   83
+  ]
+ },
+ {
+  "src": "CNX_Chem_07_06_Ques23ans_img_IS.svg",
+  "cls": "",
+  "file": "ch07/m68742.cnxml",
+  "inkRatio": 0.8025594149908593,
+  "aspectRatio": 0.9984276729559749,
+  "origNat": [
+   650,
+   265
+  ],
+  "copyNat": [
+   312,
+   127
+  ],
+  "pred": [
+   650,
+   265
+  ],
+  "print": [
+   312,
+   127
+  ]
+ },
+ {
+  "src": "CNX_Chem_04_03_moleratio2_img_IS.svg",
+  "cls": "",
+  "file": "ch04/m68713.cnxml",
+  "inkRatio": 0.9077181208053691,
+  "aspectRatio": 3.119429590017825,
+  "origNat": [
+   1000,
+   136
+  ],
+  "copyNat": [
+   528,
+   224
+  ],
+  "pred": [
+   1000,
+   424
+  ],
+  "print": [
+   528,
+   224
+  ]
+ },
+ {
+  "src": "CNX_Chem_04_03_ethene_img_IS.svg",
+  "cls": "",
+  "file": "ch04/m68713.cnxml",
+  "inkRatio": 0.91,
+  "aspectRatio": 4.958920187793427,
+  "origNat": [
+   1300,
+   142
+  ],
+  "copyNat": [
+   312,
+   169
+  ],
+  "pred": [
+   1300,
+   704
+  ],
+  "print": [
+   312,
+   169
+  ]
+ },
+ {
+  "src": "CNX_Chem_04_03_moleratio1_img_IS.svg",
+  "cls": "",
+  "file": "ch04/m68713.cnxml",
+  "inkRatio": 1.0,
+  "aspectRatio": 1.5873015873015874,
+  "origNat": [
+   650,
+   126
+  ],
+  "copyNat": [
+   312,
+   96
+  ],
+  "pred": [
+   650,
+   200
+  ],
+  "print": [
+   312,
+   96
+  ]
+ },
+ {
+  "src": "CNX_Chem_18_05_AmmonDeriv_img_IS.svg",
+  "cls": "scaled-down",
+  "file": "ch18/m68833.cnxml",
+  "inkRatio": 1.0118243243243243,
+  "aspectRatio": 1.5743225466982371,
+  "origNat": [
+   561,
+   189
+  ],
+  "copyNat": [
+   543,
+   288
+  ],
+  "pred": [
+   337,
+   179
+  ],
+  "print": [
+   543,
+   288
+  ]
+ },
+ {
+  "src": "CNX_Chem_00_HH_chemform4_img_IS.svg",
+  "cls": "",
+  "file": "appendices/m68866.cnxml",
+  "inkRatio": 1.2045454545454546,
+  "aspectRatio": 1.111439842209073,
+  "origNat": [
+   98,
+   52
+  ],
+  "copyNat": [
+   39,
+   23
+  ],
+  "pred": [
+   98,
+   58
+  ],
+  "print": [
+   39,
+   23
+  ]
+ },
+ {
+  "src": "CNX_Chem_18_11_Exercise4a_img_IS.svg",
+  "cls": "",
+  "file": "ch18/m68839.cnxml",
+  "inkRatio": 1.2106741573033708,
+  "aspectRatio": 0.9988584474885845,
+  "origNat": [
+   325,
+   219
+  ],
+  "copyNat": [
+   156,
+   105
+  ],
+  "pred": [
+   325,
+   219
+  ],
+  "print": [
+   156,
+   105
+  ]
+ },
+ {
+  "src": "CNX_Chem_15_03_hydronium_img_IS.svg",
+  "cls": "scaled-down",
+  "file": "ch15/m68813.cnxml",
+  "inkRatio": 1.3981264637002342,
+  "aspectRatio": 1.391584352291023,
+  "origNat": [
+   975,
+   343
+  ],
+  "copyNat": [
+   335,
+   164
+  ],
+  "pred": [
+   585,
+   286
+  ],
+  "print": [
+   335,
+   164
+  ]
+ },
+ {
+  "src": "CNX_Chem_07_06_CHCl3_img_IS.svg",
+  "cls": "scaled-down",
+  "file": "ch07/m68742.cnxml",
+  "inkRatio": 2.847290640394089,
+  "aspectRatio": 2.6782210595160234,
+  "origNat": [
+   325,
+   139
+  ],
+  "copyNat": [
+   55,
+   63
+  ],
+  "pred": [
+   195,
+   223
+  ],
+  "print": [
+   55,
+   63
+  ]
+ }
+]

@@ -1,0 +1,15 @@
+figure	label	kind	confirmed	live has it	severity	outcome
+18_02_DownsCell	Inntak fyrir NaCl	overlap	yes	yes	reader-would-notice	live has it too (fault 84)
+18_02_DownsCell	Járnnet	misplaced	yes	no	minor	accepted (fault 86)
+18_02_DownsCell	Úttak fyrir Cl2	cut-off	yes	no	trivial	accepted (fault 87)
+11_04_LabDistill	Suðumarkshiti	misplaced	yes	no	minor	accepted (fault 57)
+11_04_LabDistill	Sýnisblanda	misplaced	yes	no	trivial	new here, there before this branch, accepted as it is by [USER] 2026-12-12
+21_01_BindEnergy	Kjarnaklofnun	overlap	yes	no	minor	accepted (fault 95)
+21_01_BindEnergy	Kjarnasamruni, Kjarnaklofnun	too-small	yes	no	trivial	new here, there before this branch, accepted as it is by [USER] 2026-12-12
+10_07_XRyDiff2	Röntgengeislagjafi, að beina geisla	misplaced	yes	no	minor	fixed after the look: the gap is 4 pt wider, judged again by a fresh agent
+10_07_XRyDiff2	the lower rays on the green surface	drawing-damaged	yes	yes	trivial	live has it too
+10_07_XRyDiff2	Röntgengeisli	other	no	no		not confirmed
+04_03_moleratio2_img	the lines of the boxes and arrows	other	yes	yes	trivial	live has it too; from the change of source file, accepted by [USER] 2026-12-12
+10_07_XRyDiff2	Geislasafnari til að beina geisla	misplaced	one look	no	trivial	new here, from the move of the label, accepted as it is by [USER] 2026-12-12
+10_07_XRyDiff2	Kristallað efni	misplaced	one look	no	trivial	new here, accepted as it is by [USER] 2026-12-12
+10_07_XRyDiff2	the frame of the green square	other	one look	no	trivial	new here, accepted as it is by [USER] 2026-12-12

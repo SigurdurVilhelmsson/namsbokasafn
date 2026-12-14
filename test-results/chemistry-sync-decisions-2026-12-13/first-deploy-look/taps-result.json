@@ -1,0 +1,905 @@
+{
+ "note": "45 taps, clicked in each build: before = live code (6e3112d), first = #470+#471+#474; class = what the census predicted",
+ "taps": [
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-problems-exercises/",
+   "setting": "1280",
+   "key": "#import-auto-id1436345>img:0",
+   "class": "newly open: 36-100 px high",
+   "src": "Figure_04_06_09-f3ba.jpg",
+   "w": 338,
+   "h": 56,
+   "nw": 338,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-1-throun-krafthugtaksins/",
+   "setting": "1280",
+   "key": "#import-auto-id2608835>img:0",
+   "class": "opened before too (control)",
+   "src": "Figure_04_01_02.jpg",
+   "w": 784,
+   "h": 287,
+   "nw": 1000,
+   "before": {
+    "open": true,
+    "ground": "rgba(0, 0, 0, 0)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-8-itarefni-inngangur-ad-grunnkroftunum-fjorum/",
+   "setting": "1280",
+   "key": "#import-auto-id1577565>img:0",
+   "class": "opened before too (control)",
+   "src": "Figure_04_08_01.jpg",
+   "w": 450,
+   "h": 359,
+   "nw": 450,
+   "before": {
+    "open": true,
+    "ground": "rgba(0, 0, 0, 0)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-8-itarefni-inngangur-ad-grunnkroftunum-fjorum/",
+   "setting": "390",
+   "key": "#import-auto-id2658974>img:0",
+   "class": "newly open: 36-100 px high",
+   "src": "Figure_04_08_03.jpg",
+   "w": 318,
+   "h": 97,
+   "nw": 400,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-ap-test-prep/",
+   "setting": "390",
+   "key": "#fs-id1401005>img:0",
+   "class": "newly open: 36-100 px high",
+   "src": "Figure_04_01_04.jpg",
+   "w": 318,
+   "h": 82,
+   "nw": 450,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-problems-exercises/",
+   "setting": "390",
+   "key": "#import-auto-id1436345>img:0",
+   "class": "newly open: 36-100 px high",
+   "src": "Figure_04_06_09-f3ba.jpg",
+   "w": 318,
+   "h": 53,
+   "nw": 338,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-7-frekari-notkun-a-logmalum-newtons-um-hreyfingu/",
+   "setting": "390",
+   "key": "#import-auto-id3051538>img:0",
+   "class": "opened before too (control)",
+   "src": "Figure_04_07_02.jpg",
+   "w": 318,
+   "h": 427,
+   "nw": 875,
+   "before": {
+    "open": true,
+    "ground": "rgba(0, 0, 0, 0)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-5-thverkraftur-spenna-og-onnur-daemi-um-krafta/",
+   "setting": "390",
+   "key": "#import-auto-id2672874>img:0",
+   "class": "opened before too (control)",
+   "src": "Figure_04_05_01.jpg",
+   "w": 318,
+   "h": 318,
+   "nw": 400,
+   "before": {
+    "open": true,
+    "ground": "rgba(0, 0, 0, 0)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/07/7-3-lewis-takn-og-lewis-myndir/",
+   "setting": "1280",
+   "key": "#fs-idm35910432>img:0",
+   "class": "newly open: 36-100 px high",
+   "src": "CNX_Chem_07_03_formate2_img_IS.svg",
+   "w": 434,
+   "h": 94,
+   "nw": 1300,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/03/3-exercises/",
+   "setting": "1280",
+   "key": "#fs-idp16510560>img:0",
+   "class": "newly open: 36-100 px high",
+   "src": "CNX_Chem_03_01_Ex01_05b_img_IS.svg",
+   "w": 736,
+   "h": 85,
+   "nw": 1300,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/08/8-1-kenning-um-gildistengi/",
+   "setting": "1280",
+   "key": "#fs-idm5769888>img:0",
+   "class": "newly open: 36-100 px high",
+   "src": "CNX_Chem_08_01_Exover_img.jpg",
+   "w": 468,
+   "h": 73,
+   "nw": 975,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/vidauki/H/",
+   "setting": "1280",
+   "key": "#fs-idp188411712>img:3",
+   "class": "newly open: drawn smaller than own picture",
+   "src": "CNX_Chem_00_HH_chemform2_img.jpg",
+   "w": 98,
+   "h": 42,
+   "nw": 121,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/vidauki/H/",
+   "setting": "1280",
+   "key": "#fs-idp188411712>img:21",
+   "class": "newly open: drawn smaller than own picture",
+   "src": "CNX_Chem_00_HH_chemform8_img.jpg",
+   "w": 98,
+   "h": 48,
+   "nw": 107,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/vidauki/H/",
+   "setting": "1280",
+   "key": "#fs-idp188411712>img:2",
+   "class": "newly open: drawn smaller than own picture",
+   "src": "CNX_Chem_00_HH_chemform1_img.jpg",
+   "w": 98,
+   "h": 42,
+   "nw": 121,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/vidauki/H/",
+   "setting": "1280",
+   "key": "#fs-idp188411712>img:7",
+   "class": "stays shut",
+   "src": "CNX_Chem_00_HH_chemform3_img.jpg",
+   "w": 98,
+   "h": 52,
+   "nw": 98,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/vidauki/H/",
+   "setting": "1280",
+   "key": "#fs-idp188411712>img:11",
+   "class": "stays shut",
+   "src": "CNX_Chem_00_HH_chemform4_img.jpg",
+   "w": 98,
+   "h": 52,
+   "nw": 98,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/02/2-exercises/",
+   "setting": "1280",
+   "key": "#fs-idm177730944>img:0",
+   "class": "stays shut",
+   "src": "CNX_Chem_02_04_Question3a_img.jpg",
+   "w": 325,
+   "h": 24,
+   "nw": 325,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/02/2-6-jona-og-sameindaefnasambond/",
+   "setting": "1280",
+   "key": "#CNX_Chem_02_06_IonCharges>img:0",
+   "class": "opened before too (control)",
+   "src": "CNX_Chem_02_06_IonCharges_IS.svg",
+   "w": 784,
+   "h": 477,
+   "nw": 1300,
+   "before": {
+    "open": true,
+    "ground": "rgba(0, 0, 0, 0)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/21/21-3-geislavirk-hrornun/",
+   "setting": "1280",
+   "key": "#CNX_Chem_21_03_HalfLife>img:0",
+   "class": "opened before too (control)",
+   "src": "CNX_Chem_21_03_HalfLife_IS.svg",
+   "w": 784,
+   "h": 478,
+   "nw": 1300,
+   "before": {
+    "open": true,
+    "ground": "rgba(0, 0, 0, 0)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/vidauki/H/",
+   "setting": "390",
+   "key": "#fs-idp188411712>img:20",
+   "class": "newly open: 36-100 px high",
+   "src": "CNX_Chem_00_HH_1sphospho2_img.jpg",
+   "w": 134,
+   "h": 88,
+   "nw": 178,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/19/19-2-girdiefnafraedi-hlidarmalma/",
+   "setting": "390",
+   "key": "#CNX_Chem_19_02_transplatin>img:0",
+   "class": "newly open: 36-100 px high",
+   "src": "CNX_Chem_19_02_transplatin_IS.svg",
+   "w": 314,
+   "h": 97,
+   "nw": 1300,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/20/20-1-kolvetni/",
+   "setting": "390",
+   "key": "#fs-idp69579584>img:0",
+   "class": "newly open: 36-100 px high",
+   "src": "CNX_Chem_20_01_octane1_img_IS.svg",
+   "w": 188,
+   "h": 98,
+   "nw": 1300,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/20/20-1-kolvetni/",
+   "setting": "390",
+   "key": "#fs-idp11889184>img:0",
+   "class": "newly open: drawn smaller than own picture",
+   "src": "CNX_Chem_20_01_ReactProd1_img_IS.svg",
+   "w": 188,
+   "h": 29,
+   "nw": 1300,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/07/7-3-lewis-takn-og-lewis-myndir/",
+   "setting": "390",
+   "key": "#fs-idm31781520>img:0",
+   "class": "newly open: drawn smaller than own picture",
+   "src": "CNX_Chem_07_03_ex070301_1_img_IS.svg",
+   "w": 167,
+   "h": 27,
+   "nw": 1300,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/svarlykill/7/",
+   "setting": "390",
+   "key": "#fs-idp255926848>img:0",
+   "class": "newly open: drawn smaller than own picture",
+   "src": "CNX_Chem_07_04_Ques2anse_img_IS.svg",
+   "w": 257,
+   "h": 35,
+   "nw": 1300,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/vidauki/H/",
+   "setting": "390",
+   "key": "#fs-idp188411712>img:7",
+   "class": "stays shut",
+   "src": "CNX_Chem_00_HH_chemform3_img.jpg",
+   "w": 77,
+   "h": 41,
+   "nw": 98,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/vidauki/H/",
+   "setting": "390",
+   "key": "#fs-idp188411712>img:11",
+   "class": "stays shut",
+   "src": "CNX_Chem_00_HH_chemform4_img.jpg",
+   "w": 77,
+   "h": 41,
+   "nw": 98,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/vidauki/H/",
+   "setting": "390",
+   "key": "#fs-idp188411712>img:23",
+   "class": "stays shut",
+   "src": "CNX_Chem_00_HH_chemform9_img.jpg",
+   "w": 77,
+   "h": 42,
+   "nw": 97,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/svarlykill/18/",
+   "setting": "390",
+   "key": "#fs-idp41412448>img:0",
+   "class": "opened before too (control)",
+   "src": "CNX_Chem_18_08_Exercise8c_img_IS.svg",
+   "w": 257,
+   "h": 184,
+   "nw": 1300,
+   "before": {
+    "open": true,
+    "ground": "rgba(0, 0, 0, 0)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/19/19-2-girdiefnafraedi-hlidarmalma/",
+   "setting": "390",
+   "key": "#CNX_Chem_19_02_heme>img:0",
+   "class": "opened before too (control)",
+   "src": "CNX_Chem_19_02_heme_IS.svg",
+   "w": 318,
+   "h": 262,
+   "nw": 1300,
+   "before": {
+    "open": true,
+    "ground": "rgba(0, 0, 0, 0)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-3-virkar-flutningar/",
+   "setting": "1280",
+   "key": "#fig-ch05_03_02>img:0",
+   "class": "opened before too (control)",
+   "src": "Figure_05_03_02-3f77.jpg",
+   "w": 544,
+   "h": 232,
+   "nw": 544,
+   "before": {
+    "open": true,
+    "ground": "rgba(0, 0, 0, 0)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-3-lipid/",
+   "setting": "1280",
+   "key": "#fig-ch03_03_03>img:0",
+   "class": "opened before too (control)",
+   "src": "Figure_03_03_03_is.jpg",
+   "w": 550,
+   "h": 392,
+   "nw": 550,
+   "before": {
+    "open": true,
+    "ground": "rgba(0, 0, 0, 0)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-2-kolvetni/",
+   "setting": "390",
+   "key": "#fig-ch03_02_03>img:0",
+   "class": "newly open: 36-100 px high",
+   "src": "Figure_03_02_03_is.jpg",
+   "w": 318,
+   "h": 50,
+   "nw": 800,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-3-lipid/",
+   "setting": "390",
+   "key": "#fig-ch03_03_01>img:0",
+   "class": "newly open: 36-100 px high",
+   "src": "Figure_03_03_01_is.png",
+   "w": 318,
+   "h": 72,
+   "nw": 800,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-2-kolvetni/",
+   "setting": "390",
+   "key": "#fig-ch03_02_04>img:0",
+   "class": "newly open: 36-100 px high",
+   "src": "Figure_03_02_04_is.jpg",
+   "w": 318,
+   "h": 50,
+   "nw": 800,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-4-magnflutningur/",
+   "setting": "390",
+   "key": "#fig-ch05_04_02>img:0",
+   "class": "opened before too (control)",
+   "src": "Figure_05_04_02.png",
+   "w": 318,
+   "h": 379,
+   "nw": 1088,
+   "before": {
+    "open": true,
+    "ground": "rgba(0, 0, 0, 0)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-1-nymyndun-lifraenna-storsameinda/",
+   "setting": "390",
+   "key": "#fig-ch03_01_02>img:0",
+   "class": "opened before too (control)",
+   "src": "Figure_03_01_02_is.jpeg",
+   "w": 318,
+   "h": 273,
+   "nw": 544,
+   "before": {
+    "open": true,
+    "ground": "rgba(0, 0, 0, 0)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-3-tegundir-orvera/",
+   "setting": "1280",
+   "key": "#OSC_Microbio_01_03_yeast>img:0",
+   "class": "opened before too (control)",
+   "src": "OSC_Microbio_01_03_yeast.jpg",
+   "w": 700,
+   "h": 483,
+   "nw": 700,
+   "before": {
+    "open": true,
+    "ground": "rgba(0, 0, 0, 0)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-4-thorungar/",
+   "setting": "1280",
+   "key": "#OSC_Microbio_05_04_algae>img:0",
+   "class": "opened before too (control)",
+   "src": "OSC_Microbio_05_04_algae.jpg",
+   "w": 784,
+   "h": 827,
+   "nw": 1287,
+   "before": {
+    "open": true,
+    "ground": "rgba(0, 0, 0, 0)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-3-sveppir/",
+   "setting": "390",
+   "key": "#OSC_Microbio_05_03_hyphae>img:0",
+   "class": "newly open: 36-100 px high",
+   "src": "OSC_Microbio_05_03_hyphae.jpg",
+   "w": 318,
+   "h": 88,
+   "nw": 1301,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-1-thad-sem-forfedur-okkar-vissu/",
+   "setting": "390",
+   "key": "#OSC_Microbio_01_01_ferment>img:0",
+   "class": "newly open: 36-100 px high",
+   "src": "OSC_Microbio_01_01_ferment.jpg",
+   "w": 318,
+   "h": 97,
+   "nw": 1200,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-3-tegundir-orvera/",
+   "setting": "390",
+   "key": "#OSC_Microbio_01_03_bacteria>img:0",
+   "class": "newly open: 36-100 px high",
+   "src": "OSC_Microbio_01_03_bacteria.jpg",
+   "w": 318,
+   "h": 78,
+   "nw": 1200,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-1-einfruma-heilkjarna-snikjudyr/",
+   "setting": "390",
+   "key": "#OSC_Microbio_05_01_CellularLC>img:0",
+   "class": "opened before too (control)",
+   "src": "OSC_Microbio_05_01_CellularLC.jpg",
+   "w": 318,
+   "h": 315,
+   "nw": 1200,
+   "before": {
+    "open": true,
+    "ground": "rgba(0, 0, 0, 0)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-2-snikjusveppir/",
+   "setting": "390",
+   "key": "#OSC_Microbio_05_02_mouth>img:0",
+   "class": "opened before too (control)",
+   "src": "OSC_Microbio_05_02_mouth.jpg",
+   "w": 318,
+   "h": 184,
+   "nw": 1088,
+   "before": {
+    "open": true,
+    "ground": "rgba(0, 0, 0, 0)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-0-introduction/",
+   "setting": "390",
+   "key": "#concept-trailer-newtons-laws>img:0",
+   "class": "empty src (broken picture, alt text drawn)",
+   "src": "",
+   "w": 318,
+   "h": 46,
+   "nw": 0,
+   "before": {
+    "open": false,
+    "ground": null,
+    "backdrop": null
+   },
+   "first": {
+    "open": true,
+    "ground": "rgb(255, 255, 255)",
+    "backdrop": "rgba(0, 0, 0, 0.95)"
+   }
+  }
+ ]
+}

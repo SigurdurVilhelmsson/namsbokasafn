@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_06_03_spin",
- "renderHash": "c206cec1b3f517d7",
- "composedHash": "c206cec1b3f517d7",
+ "renderHash": "3ebd742ef3e4d4bc",
+ "composedHash": "3ebd742ef3e4d4bc",
  "composedVersion": "6",
  "composerVersion": "6",
  "blocks": {
-  "Spin +   ,|spin-up": "Spuni + , spuni upp",
-  "Spin –   ,|spin-down": "Spuni – , spuni niður"
+  "Spin +   ,|spin-up": "Spuni +   ,\nspuni upp",
+  "Spin –   ,|spin-down": "Spuni –   ,\nspuni niður"
  },
  "mtAlternatives": {
   "Spin +   ,|spin-up": {

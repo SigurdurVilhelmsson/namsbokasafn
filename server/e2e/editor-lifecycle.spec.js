@@ -407,10 +407,12 @@ test.describe('Editor lifecycle', () => {
     await expect(page.locator('#module-selector')).toBeVisible({ timeout: 5000 });
     // The draft is written AFTER Back: the Back handler's clearDraft() removes every draft under the
     // module's prefix, so one written before it never reaches restoreDraft (measured: no pane opened).
+    // §C218: under the signed-in person's key, as the page builds it.
     await page.evaluate(
-      ({ book, chapter, mid, sid, marker }) => {
+      async ({ book, chapter, mid, sid, marker }) => {
+        await window.userStorage.ready();
         localStorage.setItem(
-          `seg-draft:${book}/${chapter}/${mid}:fake-e2e-tab`,
+          `${window.userStorage.scope('seg-draft:')}${book}/${chapter}/${mid}:fake-e2e-tab`,
           JSON.stringify({ ts: Date.now(), drafts: { [sid]: marker } })
         );
       },
@@ -526,11 +528,13 @@ test.describe('Editor lifecycle', () => {
   test('verify test edits exist and clean up', async ({ page }) => {
     // Navigate to editor and immediately kill the saveRetry queue
     await page.goto('/editor');
+    // §C218: every person's queue (saveRetryQueue:u=<id>:), and the pre-change bare key.
     await page.evaluate(() => {
-      localStorage.removeItem('saveRetryQueue');
       for (let i = localStorage.length - 1; i >= 0; i--) {
         const key = localStorage.key(i);
-        if (key && key.startsWith('seg-draft:')) localStorage.removeItem(key);
+        if (key && (key.startsWith('saveRetryQueue') || key.startsWith('seg-draft:'))) {
+          localStorage.removeItem(key);
+        }
       }
     });
 

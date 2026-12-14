@@ -1,12 +1,12 @@
 {
  "version": 1,
  "basename": "CNX_Chem_10_03_HeatCurve",
- "renderHash": "5f38b30d4a36a76d",
- "composedHash": "5f38b30d4a36a76d",
+ "renderHash": "356cf0678d891616",
+ "composedHash": "356cf0678d891616",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Amount of heat added": "Magn viðbætts hita",
+  "Amount of heat added": "Viðbætt varmamagn",
   "Solid begins to melt": "Fast efni byrjar að bráðna",
   "Liquid begins to boil": "Vökvi byrjar að sjóða",
   "All liquid evaporated": "Allur vökvi gufaður upp",

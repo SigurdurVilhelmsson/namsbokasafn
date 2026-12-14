@@ -1,0 +1,1767 @@
+{
+ "pairs_measured": 280,
+ "pairs_expected": 280,
+ "not_covered": [],
+ "per_setting": {
+  "1280": {
+   "pages": 56,
+   "cuts_before": 0,
+   "cuts_after": 0,
+   "pages_cut_before": 0,
+   "pages_cut_after": 0,
+   "new_cuts": 0,
+   "fixed_cuts": 0,
+   "pages_with_changed_boxes": 16,
+   "changed_boxes": 169,
+   "moved_only": 647
+  },
+  "1280-narrow-xl-dys": {
+   "pages": 56,
+   "cuts_before": 2,
+   "cuts_after": 0,
+   "pages_cut_before": 2,
+   "pages_cut_after": 0,
+   "new_cuts": 0,
+   "fixed_cuts": 2,
+   "pages_with_changed_boxes": 48,
+   "changed_boxes": 550,
+   "moved_only": 1901
+  },
+  "390": {
+   "pages": 56,
+   "cuts_before": 16,
+   "cuts_after": 0,
+   "pages_cut_before": 9,
+   "pages_cut_after": 0,
+   "new_cuts": 0,
+   "fixed_cuts": 16,
+   "pages_with_changed_boxes": 23,
+   "changed_boxes": 336,
+   "moved_only": 650
+  },
+  "390-dark": {
+   "pages": 56,
+   "cuts_before": 16,
+   "cuts_after": 0,
+   "pages_cut_before": 9,
+   "pages_cut_after": 0,
+   "new_cuts": 0,
+   "fixed_cuts": 16,
+   "pages_with_changed_boxes": 29,
+   "changed_boxes": 356,
+   "moved_only": 790
+  },
+  "390-xl-dys": {
+   "pages": 56,
+   "cuts_before": 41,
+   "cuts_after": 0,
+   "pages_cut_before": 10,
+   "pages_cut_after": 0,
+   "new_cuts": 0,
+   "fixed_cuts": 41,
+   "pages_with_changed_boxes": 50,
+   "changed_boxes": 657,
+   "moved_only": 1854
+  }
+ },
+ "per_book": {
+  "edlisfraedi-2e": {
+   "1280": {
+    "pages": 15,
+    "cuts_before": 0,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 4,
+    "changed_boxes": 120
+   },
+   "1280-narrow-xl-dys": {
+    "pages": 15,
+    "cuts_before": 1,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 12,
+    "changed_boxes": 269
+   },
+   "390": {
+    "pages": 15,
+    "cuts_before": 7,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 4,
+    "changed_boxes": 192
+   },
+   "390-dark": {
+    "pages": 15,
+    "cuts_before": 7,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 5,
+    "changed_boxes": 194
+   },
+   "390-xl-dys": {
+    "pages": 15,
+    "cuts_before": 23,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 12,
+    "changed_boxes": 307
+   }
+  },
+  "liffraedi-2e": {
+   "1280": {
+    "pages": 19,
+    "cuts_before": 0,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 6,
+    "changed_boxes": 36
+   },
+   "1280-narrow-xl-dys": {
+    "pages": 19,
+    "cuts_before": 0,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 17,
+    "changed_boxes": 141
+   },
+   "390": {
+    "pages": 19,
+    "cuts_before": 0,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 6,
+    "changed_boxes": 90
+   },
+   "390-dark": {
+    "pages": 19,
+    "cuts_before": 0,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 11,
+    "changed_boxes": 105
+   },
+   "390-xl-dys": {
+    "pages": 19,
+    "cuts_before": 0,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 17,
+    "changed_boxes": 169
+   }
+  },
+  "orverufraedi": {
+   "1280": {
+    "pages": 22,
+    "cuts_before": 0,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 6,
+    "changed_boxes": 13
+   },
+   "1280-narrow-xl-dys": {
+    "pages": 22,
+    "cuts_before": 1,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 19,
+    "changed_boxes": 140
+   },
+   "390": {
+    "pages": 22,
+    "cuts_before": 9,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 13,
+    "changed_boxes": 54
+   },
+   "390-dark": {
+    "pages": 22,
+    "cuts_before": 9,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 13,
+    "changed_boxes": 57
+   },
+   "390-xl-dys": {
+    "pages": 22,
+    "cuts_before": 18,
+    "cuts_after": 0,
+    "new_cuts": 0,
+    "pages_with_changed_boxes": 21,
+    "changed_boxes": 181
+   }
+  }
+ },
+ "new_cuts": [],
+ "new_console": {},
+ "reading_areas": {
+  "1->1": 255,
+  "2->2": 25
+ },
+ "img_white_light": {
+  "before": 0,
+  "after": 56,
+  "gained": {
+   "1280|edlisfraedi-2e": 2,
+   "1280-narrow-xl-dys|edlisfraedi-2e": 2,
+   "390|edlisfraedi-2e": 2,
+   "390-xl-dys|edlisfraedi-2e": 2,
+   "1280|liffraedi-2e": 9,
+   "1280-narrow-xl-dys|liffraedi-2e": 9,
+   "390|liffraedi-2e": 9,
+   "390-xl-dys|liffraedi-2e": 9,
+   "1280|orverufraedi": 3,
+   "1280-narrow-xl-dys|orverufraedi": 3,
+   "390|orverufraedi": 3,
+   "390-xl-dys|orverufraedi": 3
+  }
+ },
+ "img_dark": {
+  "before_card": 0,
+  "after_card": 14,
+  "total": 179
+ },
+ "dark_no_card_after": [
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-0-introduction/",
+   "key": "#import-auto-id2351295>img:0",
+   "src": "Figure_04_00_01-eeb3.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-0-introduction/",
+   "key": "#import-auto-id2054696>img:0",
+   "src": "Figure_04_00_02.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-1-throun-krafthugtaksins/",
+   "key": "#import-auto-id2379809>img:0",
+   "src": "Figure 04_01_01a-e066.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-1-throun-krafthugtaksins/",
+   "key": "#import-auto-id2608835>img:0",
+   "src": "Figure_04_01_02.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-3-annad-logmal-newtons-um-hreyfingu-hugtakid-kerfi/",
+   "key": "#import-auto-id1993910>img:0",
+   "src": "Figure 04_03_01.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-3-annad-logmal-newtons-um-hreyfingu-hugtakid-kerfi/",
+   "key": "#import-auto-id1375143>img:0",
+   "src": "Figure_04_03_02.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-3-annad-logmal-newtons-um-hreyfingu-hugtakid-kerfi/",
+   "key": "#fs-id2992955>img:0",
+   "src": "Figure_04_03_07-c153.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-3-annad-logmal-newtons-um-hreyfingu-hugtakid-kerfi/",
+   "key": "#fs-id1870792>img:0",
+   "src": "Figure_04_03_05-1144.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-3-annad-logmal-newtons-um-hreyfingu-hugtakid-kerfi/",
+   "key": "#fs-id1926895>img:0",
+   "src": "Figure_04_03_07-c153.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-3-annad-logmal-newtons-um-hreyfingu-hugtakid-kerfi/",
+   "key": "#fs-id2602810>img:0",
+   "src": "Figure 04_03_03.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-3-annad-logmal-newtons-um-hreyfingu-hugtakid-kerfi/",
+   "key": "#fs-id2407992>img:0",
+   "src": "Figure_04_03_04.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-4-thridja-logmal-newtons-um-hreyfingu-samhverfa-i/",
+   "key": "#import-auto-id2338100>img:0",
+   "src": "Figure_04_04_01.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-4-thridja-logmal-newtons-um-hreyfingu-samhverfa-i/",
+   "key": "#import-auto-id2324690>img:0",
+   "src": "Figure_04_04_02.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-5-thverkraftur-spenna-og-onnur-daemi-um-krafta/",
+   "key": "#import-auto-id2672874>img:0",
+   "src": "Figure_04_05_01.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-5-thverkraftur-spenna-og-onnur-daemi-um-krafta/",
+   "key": "#import-auto-id2149297>img:0",
+   "src": "Figure_04_05_02.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-5-thverkraftur-spenna-og-onnur-daemi-um-krafta/",
+   "key": "#import-auto-id1795220>img:0",
+   "src": "Figure_04_05_03.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-5-thverkraftur-spenna-og-onnur-daemi-um-krafta/",
+   "key": "#import-auto-id2715102>img:0",
+   "src": "Figure 04_05_04.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-5-thverkraftur-spenna-og-onnur-daemi-um-krafta/",
+   "key": "#import-auto-id1318288>img:0",
+   "src": "Figure_04_05_05.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-5-thverkraftur-spenna-og-onnur-daemi-um-krafta/",
+   "key": "#import-auto-id2091042>img:0",
+   "src": "Figure_04_05_06.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-5-thverkraftur-spenna-og-onnur-daemi-um-krafta/",
+   "key": "#import-auto-id1561864>img:0",
+   "src": "Figure_04_05_07.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-5-thverkraftur-spenna-og-onnur-daemi-um-krafta/",
+   "key": "#import-auto-id2847184>img:0",
+   "src": "Figure_04_05_08.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-5-thverkraftur-spenna-og-onnur-daemi-um-krafta/",
+   "key": "#import-auto-id1545449>img:0",
+   "src": "Figure_04_05_09.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-6-lausn-vandamala/",
+   "key": "#import-auto-id1669409>img:0",
+   "src": "Figure 04_06_01.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-7-frekari-notkun-a-logmalum-newtons-um-hreyfingu/",
+   "key": "#import-auto-id1221020>img:0",
+   "src": "Figure_04_07_01-386e.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-7-frekari-notkun-a-logmalum-newtons-um-hreyfingu/",
+   "key": "#import-auto-id3051538>img:0",
+   "src": "Figure_04_07_02.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-7-frekari-notkun-a-logmalum-newtons-um-hreyfingu/",
+   "key": "#import-auto-id347645>img:0",
+   "src": "Figure 04_07_03a.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-8-itarefni-inngangur-ad-grunnkroftunum-fjorum/",
+   "key": "#import-auto-id1577565>img:0",
+   "src": "Figure_04_08_01.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-8-itarefni-inngangur-ad-grunnkroftunum-fjorum/",
+   "key": "#import-auto-id2011579>img:0",
+   "src": "Figure_04_08_02.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-8-itarefni-inngangur-ad-grunnkroftunum-fjorum/",
+   "key": "#import-auto-id2658974>img:0",
+   "src": "Figure_04_08_03.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-8-itarefni-inngangur-ad-grunnkroftunum-fjorum/",
+   "key": "#import-auto-id3032532>img:0",
+   "src": "Figure_04_08_04.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-8-itarefni-inngangur-ad-grunnkroftunum-fjorum/",
+   "key": "#figure-14181>img:0",
+   "src": "OSX_CP2e_Figure_04_08_05.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-ap-test-prep/",
+   "key": "#fs-id1618777>img:0",
+   "src": "Figure_04_01_03.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-ap-test-prep/",
+   "key": "#fs-id1401005>img:0",
+   "src": "Figure_04_01_04.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-ap-test-prep/",
+   "key": "#fs-id1891397>img:0",
+   "src": "Figure_04_01_05.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-ap-test-prep/",
+   "key": "#fs-id1335530>img:0",
+   "src": "Figure_04_04_03.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-ap-test-prep/",
+   "key": "#fs-id1894396>img:0",
+   "src": "CNX_APPhysics_04_M5_Q20_img.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-ap-test-prep/",
+   "key": "#fs-id1694548>img:0",
+   "src": "Figure_04_05_13.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-ap-test-prep/",
+   "key": "#fs-id2195188>img:0",
+   "src": "Figure_04_05_15.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-ap-test-prep/",
+   "key": "#fs-id1437542>img:0",
+   "src": "Figure_04_07_09.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-conceptual-questions/",
+   "key": "#import-auto-id1436486>img:0",
+   "src": "Figure_04_05_10.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-problems-exercises/",
+   "key": "#fs-id2992955>img:0",
+   "src": "Figure_04_03_07-c153.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-problems-exercises/",
+   "key": "#fs-id1870792>img:0",
+   "src": "Figure_04_03_05-1144.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-problems-exercises/",
+   "key": "#fs-id1926895>img:0",
+   "src": "Figure_04_03_07-c153.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-problems-exercises/",
+   "key": "#import-auto-id2140140>img:0",
+   "src": "Figure_04_05_14a.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-problems-exercises/",
+   "key": "#import-auto-id2639094>img:0",
+   "src": "Figure_04_06_04-4292.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-problems-exercises/",
+   "key": "#import-auto-id1789737>img:0",
+   "src": "Figure_04_06_05-5e7d.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-problems-exercises/",
+   "key": "#import-auto-id1436345>img:0",
+   "src": "Figure_04_06_09-f3ba.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-problems-exercises/",
+   "key": "#import-auto-id1569692>img:0",
+   "src": "Figure_04_06_07.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-problems-exercises/",
+   "key": "#import-auto-id1655793>img:0",
+   "src": "Figure_04_06_08.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-problems-exercises/",
+   "key": "#import-auto-id2667995>img:0",
+   "src": "Figure_04_07_04.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-problems-exercises/",
+   "key": "#import-auto-id2677556>img:0",
+   "src": "Figure 04_07_08a.jpg"
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-problems-exercises/",
+   "key": "#fig-00001>img:0",
+   "src": "OSX_CP2e_Figure_04_08Sol_CTQ01c.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-0-introduction/",
+   "key": "#fig-ch03_00_01>img:0",
+   "src": "Figure_03_00_01_is.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-1-nymyndun-lifraenna-storsameinda/",
+   "key": "#fig-ch03_01_01>img:0",
+   "src": "Figure_03_01_01_is.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-1-nymyndun-lifraenna-storsameinda/",
+   "key": "#fig-ch03_01_02>img:0",
+   "src": "Figure_03_01_02_is.jpeg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-2-kolvetni/",
+   "key": "#fig-ch03_02_01>img:0",
+   "src": "Figure_03_02_01_is.jpeg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-2-kolvetni/",
+   "key": "#fig-ch03_02_03>img:0",
+   "src": "Figure_03_02_03_is.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-2-kolvetni/",
+   "key": "#fig-ch03_02_04>img:0",
+   "src": "Figure_03_02_04_is.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-2-kolvetni/",
+   "key": "#fig-ch03_02_05>img:0",
+   "src": "Figure_03_02_05_is.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-2-kolvetni/",
+   "key": "#fig-ch03_02_06>img:0",
+   "src": "Figure_03_02_06_is.jpeg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-2-kolvetni/",
+   "key": "#fig-ch03_02_07>img:0",
+   "src": "Figure_03_02_07_is.jpeg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-2-kolvetni/",
+   "key": "#fig-ch03_02_08>img:0",
+   "src": "Figure_03_02_08_is.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-3-lipid/",
+   "key": "#fig-ch03_03_01>img:0",
+   "src": "Figure_03_03_01_is.png"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-3-lipid/",
+   "key": "#fig-ch03_03_02>img:0",
+   "src": "Figure_03_03_02_is.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-3-lipid/",
+   "key": "#fig-ch03_03_03>img:0",
+   "src": "Figure_03_03_03_is.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-3-lipid/",
+   "key": "#fig-ch03_03_04>img:0",
+   "src": "Figure_03_03_04_is.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-3-lipid/",
+   "key": "#fig-ch03_03_05>img:0",
+   "src": "Figure_03_03_05_is.jpeg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-3-lipid/",
+   "key": "#fig-ch03_03_06>img:0",
+   "src": "Figure_03_03_06_is.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-3-lipid/",
+   "key": "#fig-ch03_03_07>img:0",
+   "src": "Figure_03_03_07_is.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-3-lipid/",
+   "key": "#fig-ch03_03_08>img:0",
+   "src": "Figure_03_03_08_is.jpeg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-3-lipid/",
+   "key": "#fig-ch03_03_09>img:0",
+   "src": "Figure_03_03_09_is.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-3-lipid/",
+   "key": "#fig-ch03_03_10>img:0",
+   "src": "Figure_03_03_10_is.jpeg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-4-protin/",
+   "key": "#fig-ch03_04_01>img:0",
+   "src": "Figure_03_04_01_is.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-4-protin/",
+   "key": "#fig-ch03_04_03>img:0",
+   "src": "Figure_03_04_03_is.jpeg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-4-protin/",
+   "key": "#fig-ch03_04_04>img:0",
+   "src": "Figure_03_04_04_is.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-4-protin/",
+   "key": "#fig-ch03_04_05>img:0",
+   "src": "Figure_03_04_05_is.jpeg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-4-protin/",
+   "key": "#fig-ch03_04_06>img:0",
+   "src": "Figure_03_04_06_is.png"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-4-protin/",
+   "key": "#fig-ch03_04_07>img:0",
+   "src": "Figure_03_04_07_is.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-4-protin/",
+   "key": "#fig-ch03_04_08>img:0",
+   "src": "Figure_03_04_08_is.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-4-protin/",
+   "key": "#fig-ch03_04_09>img:0",
+   "src": "Figure_03_04_09_is.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-5-kjarnsyrur/",
+   "key": "#fig-ch03_05_01>img:0",
+   "src": "Figure_03_05_01_is.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-5-kjarnsyrur/",
+   "key": "#fig-ch03_05_02>img:0",
+   "src": "Figure_03_05_02_is.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/03/3-5-kjarnsyrur/",
+   "key": "#fig-ch03_05_04>img:0",
+   "src": "Figure_03_05_04_is.jpeg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-0-introduction/",
+   "key": "#fig-ch05_00_00>img:0",
+   "src": "Figure_05_00_00.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-1-ihlutir-og-bygging/",
+   "key": "#fig-ch05_01_02>img:0",
+   "src": "Figure_05_01_02.png"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-1-ihlutir-og-bygging/",
+   "key": "#fig-ch05_01_03>img:0",
+   "src": "Figure_05_01_03-f9be.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-1-ihlutir-og-bygging/",
+   "key": "#fig-ch05_01_04>img:0",
+   "src": "Figure_05_01_04-8e5f.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-1-ihlutir-og-bygging/",
+   "key": "#fig-ch05_01_05>img:0",
+   "src": "Figure_05_01_05-f922.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-1-ihlutir-og-bygging/",
+   "key": "#fig-ch05_01_01>img:0",
+   "src": "Figure_05_01_01-52bf.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-2-ovirkur-flutningur/",
+   "key": "#fig-ch05_02_01>img:0",
+   "src": "Figure_05_02_01-8fd6.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-2-ovirkur-flutningur/",
+   "key": "#fig-ch05_02_02>img:0",
+   "src": "Figure_05_02_02-9936.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-2-ovirkur-flutningur/",
+   "key": "#fig-ch05_02_03>img:0",
+   "src": "Figure_05_02_04-fcc1.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-2-ovirkur-flutningur/",
+   "key": "#fig-ch05_02_04>img:0",
+   "src": "Figure_05_02_05-71ff.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-2-ovirkur-flutningur/",
+   "key": "#fig-ch05_02_05>img:0",
+   "src": "Figure_05_02_06-d985.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-2-ovirkur-flutningur/",
+   "key": "#fig-ch05_02_07>img:0",
+   "src": "Figure_05_02_08-2288.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-2-ovirkur-flutningur/",
+   "key": "#fig-ch05_02_08>img:0",
+   "src": "Figure_05_02_09.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-2-ovirkur-flutningur/",
+   "key": "#fig-ch05_02_09>img:0",
+   "src": "Figure_05_02_10.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-3-virkar-flutningar/",
+   "key": "#fig-ch05_03_02>img:0",
+   "src": "Figure_05_03_02-3f77.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-3-virkar-flutningar/",
+   "key": "#fs-idm491659440>img:0",
+   "src": "gradient.png"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-3-virkar-flutningar/",
+   "key": "#fig-ch05_03_03>img:0",
+   "src": "Figure_05_03_03-62aa.jpg"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-4-magnflutningur/",
+   "key": "#fig-ch05_04_01>img:0",
+   "src": "Figure_05_04_01.png"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-4-magnflutningur/",
+   "key": "#fig-ch05_04_02>img:0",
+   "src": "Figure_05_04_02.png"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-4-magnflutningur/",
+   "key": "#fig-ch05_04_03>img:0",
+   "src": "Figure_05_04_03.png"
+  },
+  {
+   "url": "/liffraedi-2e/kafli/05/5-4-magnflutningur/",
+   "key": "#fig-ch05_04_04>img:0",
+   "src": "Figure_05_04_04.png"
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-0-introduction/",
+   "key": "#OSC_Microbio_01_00_splash>img:0",
+   "src": "OSC_Microbio_01_00_splash.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-1-thad-sem-forfedur-okkar-vissu/",
+   "key": "#OSC_Microbio_01_01_lumbar>img:0",
+   "src": "OSC_Microbio_01_01_lumbar.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-1-thad-sem-forfedur-okkar-vissu/",
+   "key": "#OSC_Microbio_01_01_ferment>img:0",
+   "src": "OSC_Microbio_01_01_ferment.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-1-thad-sem-forfedur-okkar-vissu/",
+   "key": "#OSC_Microbio_01_01_cloaca>img:0",
+   "src": "OSC_Microbio_01_01_cloaca.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-1-thad-sem-forfedur-okkar-vissu/",
+   "key": "#OSC_Microbio_01_01_ancients>img:0",
+   "src": "OSC_Microbio_01_01_ancients.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-1-thad-sem-forfedur-okkar-vissu/",
+   "key": "#OSC_Microbio_01_01_PastKoch>img:0",
+   "src": "OSC_Microbio_01_01_PastKoch.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-1-thad-sem-forfedur-okkar-vissu/",
+   "key": "#OSC_Microbio_01_01_Petri>img:0",
+   "src": "OSC_Microbio_01_01_Petri.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-2-kerfisbundin-nalgun/",
+   "key": "#OSC_Microbio_01_02_Haeckel>img:0",
+   "src": "OSC_Microbio_01_02_Haeckel.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-2-kerfisbundin-nalgun/",
+   "key": "#OSC_Microbio_01_02_TreesTIME>img:0",
+   "src": "OSC_Microbio_01_02_TreesTIME.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-2-kerfisbundin-nalgun/",
+   "key": "#OSC_Microbio_01_02_Woese>img:0",
+   "src": "OSC_Microbio_01_02_Woese.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-2-kerfisbundin-nalgun/",
+   "key": "#OSC_Microbio_01_02_Linnaeus>img:0",
+   "src": "OSC_Microbio_01_02_Linnaeus.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-3-tegundir-orvera/",
+   "key": "#OSC_Microbio_01_03_sizes>img:0",
+   "src": "OSC_Microbio_01_03_sizes.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-3-tegundir-orvera/",
+   "key": "#OSC_Microbio_01_03_bacteria>img:0",
+   "src": "OSC_Microbio_01_03_bacteria.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-3-tegundir-orvera/",
+   "key": "#OSC_Microbio_01_03_archaea>img:0",
+   "src": "OSC_Microbio_01_03_archaea.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-3-tegundir-orvera/",
+   "key": "#OSC_Microbio_01_03_algae>img:0",
+   "src": "OSC_Microbio_01_03_algae.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-3-tegundir-orvera/",
+   "key": "#OSC_Microbio_01_03_giardia>img:0",
+   "src": "OSC_Microbio_01_03_giardia.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-3-tegundir-orvera/",
+   "key": "#OSC_Microbio_01_03_yeast>img:0",
+   "src": "OSC_Microbio_01_03_yeast.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-3-tegundir-orvera/",
+   "key": "#OSC_Microbio_01_03_mold>img:0",
+   "src": "OSC_Microbio_01_03_mold.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-3-tegundir-orvera/",
+   "key": "#OSC_Microbio_01_03_worms>img:0",
+   "src": "OSC_Microbio_01_03_worms.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-3-tegundir-orvera/",
+   "key": "#OSC_Microbio_01_03_virus>img:0",
+   "src": "OSC_Microbio_01_03_virus.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/01/1-3-tegundir-orvera/",
+   "key": "#OSC_Microbio_01_03_atwork>img:0",
+   "src": "OSC_Microbio_01_03_atwork.png"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-0-introduction/",
+   "key": "#OSC_Microbio_05_00_splash>img:0",
+   "src": "OSC_Microbio_05_00_splash.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-1-einfruma-heilkjarna-snikjudyr/",
+   "key": "#OSC_Microbio_05_01_ringworm>img:0",
+   "src": "OSC_Microbio_05_01_ringworm.png"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-1-einfruma-heilkjarna-snikjudyr/",
+   "key": "#OSC_Microbio_05_01_giardia>img:0",
+   "src": "OSC_Microbio_05_01_giardia.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-1-einfruma-heilkjarna-snikjudyr/",
+   "key": "#OSC_Microbio_05_01_Trophozoit>img:0",
+   "src": "OSC_Microbio_05_01_Trophozoit.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-1-einfruma-heilkjarna-snikjudyr/",
+   "key": "#OSC_Microbio_05_01_locom>img:0",
+   "src": "OSC_Microbio_05_01_locom.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-1-einfruma-heilkjarna-snikjudyr/",
+   "key": "#OSC_Microbio_05_01_slime>img:0",
+   "src": "OSC_Microbio_05_01_slime.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-1-einfruma-heilkjarna-snikjudyr/",
+   "key": "#OSC_Microbio_05_01_CellularLC>img:0",
+   "src": "OSC_Microbio_05_01_CellularLC.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-1-einfruma-heilkjarna-snikjudyr/",
+   "key": "#OSC_Microbio_05_01_PlasmodiLC>img:0",
+   "src": "OSC_Microbio_05_01_PlasmodiLC.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-1-einfruma-heilkjarna-snikjudyr/",
+   "key": "#OSC_Microbio_05_01_apical>img:0",
+   "src": "OSC_Microbio_05_01_apical.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-1-einfruma-heilkjarna-snikjudyr/",
+   "key": "#OSC_Microbio_05_01_balan>img:0",
+   "src": "OSC_Microbio_05_01_balan.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-1-einfruma-heilkjarna-snikjudyr/",
+   "key": "#OSC_Microbio_05_01_param>img:0",
+   "src": "OSC_Microbio_05_01_param.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-1-einfruma-heilkjarna-snikjudyr/",
+   "key": "#OSC_Microbio_05_01_stentor>img:0",
+   "src": "OSC_Microbio_05_01_stentor.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-1-einfruma-heilkjarna-snikjudyr/",
+   "key": "#OSC_Microbio_05_01_watermold>img:0",
+   "src": "OSC_Microbio_05_01_watermold.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-1-einfruma-heilkjarna-snikjudyr/",
+   "key": "#OSC_Microbio_05_01_Euglenozoa>img:0",
+   "src": "OSC_Microbio_05_01_Euglenozoa.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-1-einfruma-heilkjarna-snikjudyr/",
+   "key": "#OSC_Microbio_05_01_tryplife>img:0",
+   "src": "OSC_Microbio_05_01_tryplife.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-1-einfruma-heilkjarna-snikjudyr/",
+   "key": "#OSC_Microbio_05_01_taxon>img:0",
+   "src": "OSC_Microbio_05_01_taxon.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-1-einfruma-heilkjarna-snikjudyr/",
+   "key": "#OSC_Microbio_05_01_groups1>img:0",
+   "src": "OSC_Microbio_05_01_groups1.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-1-einfruma-heilkjarna-snikjudyr/",
+   "key": "#OSC_Microbio_05_01_groups2>img:0",
+   "src": "OSC_Microbio_05_01_groups2.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-2-snikjusveppir/",
+   "key": "#OSC_Microbio_05_02_heterodera>img:0",
+   "src": "OSC_Microbio_05_02_heterodera.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-2-snikjusveppir/",
+   "key": "#OSC_Microbio_05_02_platy>img:0",
+   "src": "OSC_Microbio_05_02_platy.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-2-snikjusveppir/",
+   "key": "#OSC_Microbio_05_02_mouth>img:0",
+   "src": "OSC_Microbio_05_02_mouth.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-2-snikjusveppir/",
+   "key": "#OSC_Microbio_05_02_schistolLC>img:0",
+   "src": "OSC_Microbio_05_02_schistolLC.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-2-snikjusveppir/",
+   "key": "#OSC_Microbio_05_02_tapewormLC>img:0",
+   "src": "OSC_Microbio_05_02_tapewormLC-58e4.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-2-snikjusveppir/",
+   "key": "#OSC_Microbio_05_02_GWorm>img:0",
+   "src": "OSC_Microbio_05_02_GWorm.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-3-sveppir/",
+   "key": "#OSC_Microbio_05_03_hyphae>img:0",
+   "src": "OSC_Microbio_05_03_hyphae.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-3-sveppir/",
+   "key": "#OSC_Microbio_05_03_struct>img:0",
+   "src": "OSC_Microbio_05_03_struct.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-3-sveppir/",
+   "key": "#OSC_Microbio_05_03_zygo>img:0",
+   "src": "OSC_Microbio_05_03_zygo.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-3-sveppir/",
+   "key": "#OSC_Microbio_05_03_spores>img:0",
+   "src": "OSC_Microbio_05_03_spores.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-3-sveppir/",
+   "key": "#OSC_Microbio_05_03_asclife>img:0",
+   "src": "OSC_Microbio_05_03_asclife.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-3-sveppir/",
+   "key": "#OSC_Microbio_05_03_sexspores>img:0",
+   "src": "OSC_Microbio_05_03_sexspores.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-3-sveppir/",
+   "key": "#OSC_Microbio_05_03_ascomyLC>img:0",
+   "src": "OSC_Microbio_05_03_ascomyLC.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-3-sveppir/",
+   "key": "#OSC_Microbio_05_03_basidioLC>img:0",
+   "src": "OSC_Microbio_05_03_basidioLC.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-3-sveppir/",
+   "key": "#OSC_Microbio_05_03_TaxaTable>img:0",
+   "src": "OSC_Microbio_05_03_TaxaTable.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-3-sveppir/",
+   "key": "#OSC_Microbio_05_03_Trubrum>img:0",
+   "src": "OSC_Microbio_05_03_Trubrum.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-4-thorungar/",
+   "key": "#OSC_Microbio_05_04_dino>img:0",
+   "src": "OSC_Microbio_05_04_dino.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-4-thorungar/",
+   "key": "#OSC_Microbio_05_04_algae>img:0",
+   "src": "OSC_Microbio_05_04_algae.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-4-thorungar/",
+   "key": "#OSC_Microbio_05_04_green>img:0",
+   "src": "OSC_Microbio_05_04_green.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-5-flettur/",
+   "key": "#OSC_Microbio_05_05_lichenstr>img:0",
+   "src": "OSC_Microbio_05_05_lichenstr.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-5-flettur/",
+   "key": "#OSC_Microbio_05_05_lichens>img:0",
+   "src": "OSC_Microbio_05_05_lichens.jpg"
+  },
+  {
+   "url": "/orverufraedi/kafli/05/5-critical-thinking/",
+   "key": "#OSC_Microbio_05_01_artconn_img>img:0",
+   "src": "OSC_Microbio_05_01_artconn_img.jpg"
+  }
+ ],
+ "height_changes": 167,
+ "changed_boxes": 2068,
+ "moved_only_boxes": {
+  "1280": 647,
+  "1280-narrow-xl-dys": 1901,
+  "390": 650,
+  "390-dark": 790,
+  "390-xl-dys": 1854
+ },
+ "changed_box_groups": [
+  {
+   "page": "chapter-end",
+   "element": "p",
+   "became": "-",
+   "moved": "height",
+   "n": 505,
+   "cause": "464da2c: chapter-end pages take the chosen face (Literata, OpenDyslexic), lines re-wrap",
+   "settings": {
+    "1280": 55,
+    "1280-narrow-xl-dys": 97,
+    "390": 113,
+    "390-dark": 113,
+    "390-xl-dys": 127
+   },
+   "books": {
+    "edlisfraedi-2e": 286,
+    "liffraedi-2e": 171,
+    "orverufraedi": 48
+   },
+   "examples": [
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-ap-test-prep/",
+     "setting": "1280",
+     "key": "#fs-id1475089",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 27.2
+    },
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-ap-test-prep/",
+     "setting": "1280",
+     "key": "#fs-id1459519",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 27.2
+    },
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-ap-test-prep/",
+     "setting": "1280",
+     "key": "#fs-id1891368",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 27.2
+    }
+   ]
+  },
+  {
+   "page": "chapter-end",
+   "element": "li",
+   "became": "-",
+   "moved": "height",
+   "n": 346,
+   "cause": "464da2c: chapter-end pages take the chosen face, lines re-wrap",
+   "settings": {
+    "1280": 11,
+    "1280-narrow-xl-dys": 70,
+    "390": 77,
+    "390-dark": 77,
+    "390-xl-dys": 111
+   },
+   "books": {
+    "edlisfraedi-2e": 107,
+    "liffraedi-2e": 62,
+    "orverufraedi": 177
+   },
+   "examples": [
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-ap-test-prep/",
+     "setting": "1280",
+     "key": "#fs-id2173996>li:1",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 27.2
+    },
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-ap-test-prep/",
+     "setting": "1280",
+     "key": "#fs-id1643114>li:2",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 27.2
+    },
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-ap-test-prep/",
+     "setting": "1280",
+     "key": "#fs-id1639217>li:1",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 27.2
+    }
+   ]
+  },
+  {
+   "page": "chapter-end",
+   "element": "mjx-container",
+   "became": "-",
+   "moved": "left/width",
+   "n": 290,
+   "cause": "464da2c: the chosen face moves maths in re-wrapped lines; from 1280 px a display equation in a scroll box stays in the column",
+   "settings": {
+    "1280": 58,
+    "1280-narrow-xl-dys": 58,
+    "390": 58,
+    "390-dark": 58,
+    "390-xl-dys": 58
+   },
+   "books": {
+    "edlisfraedi-2e": 290
+   },
+   "examples": [
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-conceptual-questions/",
+     "setting": "1280",
+     "key": "#import-auto-id3090869>mjx-container:0",
+     "dl": 148.9,
+     "dw": 0.9,
+     "dh": 6
+    },
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-conceptual-questions/",
+     "setting": "1280-narrow-xl-dys",
+     "key": "#import-auto-id3090869>mjx-container:0",
+     "dl": -253.0,
+     "dw": 0.9,
+     "dh": 5
+    },
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-conceptual-questions/",
+     "setting": "390",
+     "key": "#import-auto-id3090869>mjx-container:0",
+     "dl": 48.2,
+     "dw": 0.9,
+     "dh": 6
+    }
+   ]
+  },
+  {
+   "page": "module",
+   "element": "figcaption",
+   "became": "-",
+   "moved": "height",
+   "n": 258,
+   "cause": "464da2c: caption text follows the text size (only at xlarge)",
+   "settings": {
+    "1280-narrow-xl-dys": 129,
+    "390-xl-dys": 129
+   },
+   "books": {
+    "edlisfraedi-2e": 26,
+    "liffraedi-2e": 116,
+    "orverufraedi": 116
+   },
+   "examples": [
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-0-introduction/",
+     "setting": "1280-narrow-xl-dys",
+     "key": "#import-auto-id2351295>figcaption:0",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 10.8
+    },
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-0-introduction/",
+     "setting": "1280-narrow-xl-dys",
+     "key": "#import-auto-id2054696>figcaption:0",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 69.6
+    }
+   ]
+  },
+  {
+   "page": "module",
+   "element": "p",
+   "became": "-",
+   "moved": "height",
+   "n": 216,
+   "cause": "464da2c: the reading area breaks long words (a long address in a reference wraps)",
+   "settings": {
+    "1280-narrow-xl-dys": 37,
+    "390": 49,
+    "390-dark": 49,
+    "390-xl-dys": 62,
+    "1280": 19
+   },
+   "books": {
+    "edlisfraedi-2e": 4,
+    "liffraedi-2e": 147,
+    "orverufraedi": 65
+   },
+   "examples": [
+    {
+     "url": "/edlisfraedi-2e/svarlykill/4/",
+     "setting": "1280-narrow-xl-dys",
+     "key": "#para-00002",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 34
+    },
+    {
+     "url": "/edlisfraedi-2e/svarlykill/4/",
+     "setting": "390",
+     "key": "#para-00002",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 27.2
+    },
+    {
+     "url": "/liffraedi-2e/svarlykill/3/",
+     "setting": "1280",
+     "key": "#fs-id2951825",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 27.1
+    }
+   ]
+  },
+  {
+   "page": "module",
+   "element": "mjx-container",
+   "became": "-",
+   "moved": "left/width",
+   "n": 169,
+   "cause": "464da2c: caption and table text follows the text size (maths in captions grows at xlarge); from 1280 px a display equation in a scroll box stays in the column",
+   "settings": {
+    "1280-narrow-xl-dys": 83,
+    "390-xl-dys": 83,
+    "1280": 1,
+    "390": 1,
+    "390-dark": 1
+   },
+   "books": {
+    "edlisfraedi-2e": 169
+   },
+   "examples": [
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-1-throun-krafthugtaksins/",
+     "setting": "1280-narrow-xl-dys",
+     "key": "#import-auto-id2608835>mjx-container:4",
+     "dl": -78.0,
+     "dw": 13.0,
+     "dh": 5
+    },
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-1-throun-krafthugtaksins/",
+     "setting": "1280-narrow-xl-dys",
+     "key": "#import-auto-id2608835>mjx-container:1",
+     "dl": -80.0,
+     "dw": 6.3,
+     "dh": 5
+    },
+    {
+     "url": "/edlisfraedi-2e/svarlykill/4/",
+     "setting": "1280",
+     "key": "#para-00003>mjx-container:0",
+     "dl": 106.1,
+     "dw": 21.1,
+     "dh": 6
+    }
+   ]
+  },
+  {
+   "page": "chapter-end",
+   "element": "p",
+   "became": "scroll box",
+   "moved": "height",
+   "n": 141,
+   "cause": "464da2c and e589fb7: a paragraph holding maths becomes a scroll box with 6 px room each side",
+   "settings": {
+    "1280": 24,
+    "1280-narrow-xl-dys": 26,
+    "390": 32,
+    "390-dark": 32,
+    "390-xl-dys": 27
+   },
+   "books": {
+    "edlisfraedi-2e": 141
+   },
+   "examples": [
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-conceptual-questions/",
+     "setting": "1280",
+     "key": "#import-auto-id3090869",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 27.2
+    },
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-conceptual-questions/",
+     "setting": "1280-narrow-xl-dys",
+     "key": "#import-auto-id3090869",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 34.0
+    },
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-conceptual-questions/",
+     "setting": "390",
+     "key": "#import-auto-id3090869",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 54.4
+    }
+   ]
+  },
+  {
+   "page": "module",
+   "element": "aside",
+   "became": "-",
+   "moved": "height",
+   "n": 32,
+   "cause": "follows from its children (captions, tables, maths boxes)",
+   "settings": {
+    "1280-narrow-xl-dys": 13,
+    "390-xl-dys": 13,
+    "390-dark": 6
+   },
+   "books": {
+    "edlisfraedi-2e": 2,
+    "liffraedi-2e": 20,
+    "orverufraedi": 10
+   },
+   "examples": [
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-5-thverkraftur-spenna-og-onnur-daemi-um-krafta/",
+     "setting": "1280-narrow-xl-dys",
+     "key": "#fs-id2658609",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 10.8
+    },
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-5-thverkraftur-spenna-og-onnur-daemi-um-krafta/",
+     "setting": "390-xl-dys",
+     "key": "#fs-id2658609",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 15.8
+    }
+   ]
+  },
+  {
+   "page": "module",
+   "element": "figcaption",
+   "became": "scroll box",
+   "moved": "height",
+   "n": 30,
+   "cause": "464da2c: a caption holding maths becomes a scroll box",
+   "settings": {
+    "1280-narrow-xl-dys": 15,
+    "390-xl-dys": 15
+   },
+   "books": {
+    "edlisfraedi-2e": 30
+   },
+   "examples": [
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-1-throun-krafthugtaksins/",
+     "setting": "1280-narrow-xl-dys",
+     "key": "#import-auto-id2608835>figcaption:0",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 85.5
+    },
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-1-throun-krafthugtaksins/",
+     "setting": "390-xl-dys",
+     "key": "#import-auto-id2608835>figcaption:0",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 159.1
+    }
+   ]
+  },
+  {
+   "page": "module",
+   "element": "li",
+   "became": "-",
+   "moved": "height",
+   "n": 20,
+   "cause": "464da2c: the reading area breaks long words; 07ccee5: the narrower lists re-wrap",
+   "settings": {
+    "390-xl-dys": 11,
+    "390": 4,
+    "390-dark": 4,
+    "1280-narrow-xl-dys": 1
+   },
+   "books": {
+    "orverufraedi": 20
+   },
+   "examples": [
+    {
+     "url": "/orverufraedi/kafli/01/1-1-thad-sem-forfedur-okkar-vissu/",
+     "setting": "390-xl-dys",
+     "key": "#fs-id1171360119327",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 34
+    },
+    {
+     "url": "/orverufraedi/kafli/01/1-1-thad-sem-forfedur-okkar-vissu/",
+     "setting": "390-xl-dys",
+     "key": "#fs-id1171360316892",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 34
+    },
+    {
+     "url": "/orverufraedi/kafli/01/1-3-tegundir-orvera/",
+     "setting": "390",
+     "key": "#fs-id1171361218843",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 27.2
+    }
+   ]
+  },
+  {
+   "page": "module",
+   "element": "table",
+   "became": "-",
+   "moved": "height",
+   "n": 12,
+   "cause": "464da2c: table text follows the text size (at xlarge)",
+   "settings": {
+    "1280-narrow-xl-dys": 6,
+    "390-xl-dys": 6
+   },
+   "books": {
+    "edlisfraedi-2e": 2,
+    "liffraedi-2e": 8,
+    "orverufraedi": 2
+   },
+   "examples": [
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-8-itarefni-inngangur-ad-grunnkroftunum-fjorum/",
+     "setting": "1280-narrow-xl-dys",
+     "key": "#import-auto-id1588108",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 51.2
+    },
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-8-itarefni-inngangur-ad-grunnkroftunum-fjorum/",
+     "setting": "390-xl-dys",
+     "key": "#import-auto-id1588108",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 51.2
+    }
+   ]
+  },
+  {
+   "page": "chapter-end",
+   "element": "figcaption",
+   "became": "-",
+   "moved": "height",
+   "n": 12,
+   "cause": "464da2c: the chosen face, and caption text follows the text size",
+   "settings": {
+    "1280-narrow-xl-dys": 6,
+    "390-xl-dys": 6
+   },
+   "books": {
+    "edlisfraedi-2e": 10,
+    "orverufraedi": 2
+   },
+   "examples": [
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-conceptual-questions/",
+     "setting": "1280-narrow-xl-dys",
+     "key": "#import-auto-id1436486>figcaption:0",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 23
+    },
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-conceptual-questions/",
+     "setting": "390-xl-dys",
+     "key": "#import-auto-id1436486>figcaption:0",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 23
+    }
+   ]
+  },
+  {
+   "page": "module",
+   "element": "img",
+   "became": "-",
+   "moved": "left/width",
+   "n": 10,
+   "cause": "f2c2d22 (dark card, 8 px padding) and f713710 (translated SVG figures fill the column)",
+   "settings": {
+    "390-dark": 10
+   },
+   "books": {
+    "edlisfraedi-2e": 2,
+    "liffraedi-2e": 8
+   },
+   "examples": [
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-0-introduction/",
+     "setting": "390-dark",
+     "key": "#concept-trailer-newtons-laws>img:0",
+     "dl": 8.0,
+     "dw": -16.0,
+     "dh": 16.0
+    },
+    {
+     "url": "/edlisfraedi-2e/svarlykill/4/",
+     "setting": "390-dark",
+     "key": "#exer-16012>img:0",
+     "dl": 8.0,
+     "dw": -16.0,
+     "dh": 3.0
+    }
+   ]
+  },
+  {
+   "page": "module",
+   "element": "caption",
+   "became": "-",
+   "moved": "left/width",
+   "n": 9,
+   "cause": "464da2c: table caption text follows the text size",
+   "settings": {
+    "1280-narrow-xl-dys": 3,
+    "390-xl-dys": 6
+   },
+   "books": {
+    "edlisfraedi-2e": 2,
+    "liffraedi-2e": 6,
+    "orverufraedi": 1
+   },
+   "examples": [
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-8-itarefni-inngangur-ad-grunnkroftunum-fjorum/",
+     "setting": "1280-narrow-xl-dys",
+     "key": "#import-auto-id1588108>caption:0",
+     "dl": 0.0,
+     "dw": 56.0,
+     "dh": 6.3
+    },
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-8-itarefni-inngangur-ad-grunnkroftunum-fjorum/",
+     "setting": "390-xl-dys",
+     "key": "#import-auto-id1588108>caption:0",
+     "dl": 0.0,
+     "dw": 111.4,
+     "dh": 6.3
+    }
+   ]
+  },
+  {
+   "page": "chapter-end",
+   "element": "figcaption",
+   "became": "scroll box",
+   "moved": "height",
+   "n": 7,
+   "cause": "464da2c: a caption holding maths becomes a scroll box",
+   "settings": {
+    "1280": 1,
+    "1280-narrow-xl-dys": 2,
+    "390": 1,
+    "390-dark": 1,
+    "390-xl-dys": 2
+   },
+   "books": {
+    "edlisfraedi-2e": 7
+   },
+   "examples": [
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-problems-exercises/",
+     "setting": "1280",
+     "key": "#import-auto-id2677556>figcaption:0",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 21.0
+    },
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-problems-exercises/",
+     "setting": "1280-narrow-xl-dys",
+     "key": "#import-auto-id2677556>figcaption:0",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 2.0
+    },
+    {
+     "url": "/edlisfraedi-2e/kafli/04/4-problems-exercises/",
+     "setting": "390",
+     "key": "#import-auto-id1569692>figcaption:0",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 21
+    }
+   ]
+  },
+  {
+   "page": "module",
+   "element": "p",
+   "became": "scroll box",
+   "moved": "height",
+   "n": 4,
+   "cause": "UNTRACED",
+   "settings": {
+    "1280-narrow-xl-dys": 1,
+    "390": 1,
+    "390-dark": 1,
+    "390-xl-dys": 1
+   },
+   "books": {
+    "edlisfraedi-2e": 4
+   },
+   "examples": [
+    {
+     "url": "/edlisfraedi-2e/svarlykill/4/",
+     "setting": "1280-narrow-xl-dys",
+     "key": "#para-00003",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 1.4
+    },
+    {
+     "url": "/edlisfraedi-2e/svarlykill/4/",
+     "setting": "390",
+     "key": "#para-00003",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 54.4
+    }
+   ]
+  },
+  {
+   "page": "chapter-end",
+   "element": "img",
+   "became": "-",
+   "moved": "left/width",
+   "n": 4,
+   "cause": "f2c2d22: dark theme, the white card (8 px padding) on drawings between paragraphs",
+   "settings": {
+    "390-dark": 4
+   },
+   "books": {
+    "liffraedi-2e": 1,
+    "orverufraedi": 3
+   },
+   "examples": [
+    {
+     "url": "/liffraedi-2e/kafli/03/3-exercises/",
+     "setting": "390-dark",
+     "key": "#fs-id19192121>img:0",
+     "dl": 8.0,
+     "dw": -16.0,
+     "dh": 5.3
+    },
+    {
+     "url": "/orverufraedi/kafli/01/1-critical-thinking/",
+     "setting": "390-dark",
+     "key": "#fs-id1171359124754>img:0",
+     "dl": 8.0,
+     "dw": -16.0,
+     "dh": 6.4
+    }
+   ]
+  },
+  {
+   "page": "module",
+   "element": "caption",
+   "became": "-",
+   "moved": "height",
+   "n": 3,
+   "cause": "464da2c: table caption text follows the text size",
+   "settings": {
+    "1280-narrow-xl-dys": 3
+   },
+   "books": {
+    "liffraedi-2e": 2,
+    "orverufraedi": 1
+   },
+   "examples": [
+    {
+     "url": "/liffraedi-2e/kafli/05/5-1-ihlutir-og-bygging/",
+     "setting": "1280-narrow-xl-dys",
+     "key": "#tab-ch05_01_01>caption:0",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 6.3
+    },
+    {
+     "url": "/liffraedi-2e/kafli/05/5-4-magnflutningur/",
+     "setting": "1280-narrow-xl-dys",
+     "key": "#tab-ch05_04_01>caption:0",
+     "dl": 0.0,
+     "dw": 0.0,
+     "dh": 6.3
+    }
+   ]
+  }
+ ],
+ "answer_key_pages_boxes": {},
+ "images_per_book": {
+  "edlisfraedi-2e": 270,
+  "liffraedi-2e": 305,
+  "orverufraedi": 320
+ }
+}

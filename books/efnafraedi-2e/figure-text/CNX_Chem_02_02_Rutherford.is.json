@@ -1,19 +1,19 @@
 {
  "version": 1,
  "basename": "CNX_Chem_02_02_Rutherford",
- "renderHash": "53dfed8da4dcd474",
- "composedHash": "53dfed8da4dcd474",
+ "renderHash": "cb738e09b4e9a58c",
+ "composedHash": "cb738e09b4e9a58c",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Beam of": "Geisli af",
-  "α particles": "α-ögnum",
-  "Radium source of α particles": "Radíumuppspretta α-agna",
-  "Luminescent screen|to detect scattered": "Ljómandi skjár til að greina dreifðar agnir",
+  "Beam of": "Geisli:",
+  "α particles": "α-eindir",
+  "Radium source of α particles": "Radíumuppspretta α-einda",
+  "Luminescent screen|to detect scattered": "Ljómandi skjár til að greina dreifðar",
   "Thin gold|foil": "Þunn gullþynna",
-  "A very small number|of α particles|are significantly|deflected": "Mjög fáar α-agnir sveigja verulega frá",
-  "A few α|particles are|slightly deflected": "Nokkrar α-agnir sveigja örlítið frá",
-  "Most α particles|pass straight|through foil": "Flestar α-agnir fara beint í gegnum þynnuna"
+  "A very small number|of α particles|are significantly|deflected": "Örfáar α-eindir sveigja verulega af leið",
+  "A few α|particles are|slightly deflected": "Nokkrar α-eindir sveigja örlítið af leið",
+  "Most α particles|pass straight|through foil": "Flestar α-eindir fara beint í gegnum þynnuna"
  },
  "mtAlternatives": {
   "α particles": {

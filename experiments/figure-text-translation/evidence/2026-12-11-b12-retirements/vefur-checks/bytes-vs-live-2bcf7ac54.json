@@ -1,0 +1,24 @@
+{
+ "other": {
+  "changed": 3,
+  "new": 0,
+  "unchanged": 0,
+  "files": {
+   "glossary.json": "changed",
+   "index.json": "changed",
+   "slug-map.mt-preview.json": "changed"
+  }
+ },
+ "pages": {
+  "changed": 220,
+  "new": 26,
+  "unchanged": 5,
+  "files": {}
+ },
+ "images": {
+  "changed": 683,
+  "new": 26,
+  "unchanged": 1540,
+  "files": {}
+ }
+}

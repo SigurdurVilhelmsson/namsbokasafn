@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_09_06_RealGas2",
- "renderHash": "032e6a105b3f2977",
- "composedHash": "032e6a105b3f2977",
+ "renderHash": "4eae5d3777579fff",
+ "composedHash": "4eae5d3777579fff",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Ideal": "Tilvalið",
-  "Real": "Raunverulegt"
+  "Ideal": "Kjörgas",
+  "Real": "Raungas"
  },
  "mtAlternatives": {
   "Real": {

@@ -1,0 +1,143 @@
+{
+  "schema": "fable-editor-trial/1",
+  "book": "efnafraedi-2e",
+  "chapterDir": "ch17",
+  "termPassRun": "20261101T201013Z-5baa955e",
+  "layer1Commit": "0093d8da4620a2041e583d3f84d39e9b49f055a2",
+  "units": [
+    {
+      "stem": "m68820",
+      "layer1Sha256": "a768a4f68816ae0e21a3d605f7769a70055fd99d09f4f0362f187b1dea025897",
+      "overlaySha256": null,
+      "enSha256": "db6cf36d20e4968dd6f3b3c1b49bdd29e2c9b6064938fc1d1db9c6e3ea5657c6"
+    },
+    {
+      "stem": "m68821",
+      "layer1Sha256": "3de31dbe45f2092d01226aa7bf3a8fa1f00ff7533d5890470b51a8d4df7d996d",
+      "overlaySha256": null,
+      "enSha256": "fc49707b89a7a48fbc3d05fc04289d523d6fce7970eda9146f5d96d7027dda06"
+    },
+    {
+      "stem": "m68822",
+      "layer1Sha256": "0e4f43a1907672be2d3f26c85e9dbf414f43e76610cf11a4761a004aee0bd92b",
+      "overlaySha256": null,
+      "enSha256": "1c68db58a7741255d0d83c3f837d77c919b3cbe034537c738bc00b9823a687b5"
+    },
+    {
+      "stem": "m68823",
+      "layer1Sha256": "c6ef38bb3b875626cdd3af4732d17d45259af7cca8157294706ff4b2fab1efef",
+      "overlaySha256": null,
+      "enSha256": "018772a9c35a698b95f7512a246c4a989e9a731485c3428eeae7d43e38cbff11"
+    },
+    {
+      "stem": "m68824",
+      "layer1Sha256": "b4569cd99e5531e24c8fbfb709f2d06e91f04aaa020ea8e2f901d320779bdbf3",
+      "overlaySha256": null,
+      "enSha256": "3a878a1baddc0dd13633c31f7cfb0e9d584ccc1791609d33794f4ee01a4960af"
+    },
+    {
+      "stem": "m68825",
+      "layer1Sha256": "dcc84653d0e627475896ee844b111a045e841fa837aea9a5bfe9db081c1d39cb",
+      "overlaySha256": null,
+      "enSha256": "8083fc9bd8bdd3df9aac2580686b2a76e944c30dc46f556346b836aabc328815"
+    },
+    {
+      "stem": "m68826",
+      "layer1Sha256": "59bf45078c90b38a3383c28cba9aa7f9fcaac0bfb52dfc7f9592abfba7a7b025",
+      "overlaySha256": null,
+      "enSha256": "0baf7e2673645e7b7ceebcef8ab267d7ffb904c6027ca7fab70821ef4e9d75a1"
+    },
+    {
+      "stem": "m68827",
+      "layer1Sha256": "3007296ae676f595e0748e96d1a3b3a6cb942477027ce9c769e1ba102a9bf1c1",
+      "overlaySha256": null,
+      "enSha256": "48d0772016ab85c72ecf6eb69c2d26621081e0840a6516cf7b29612bc26325a5"
+    },
+    {
+      "stem": "chapter-metadata",
+      "layer1Sha256": "9976145273062b6e17c41720d398b775ee079ad8e2dbf2e01bceeaa0f63cb91a",
+      "overlaySha256": null,
+      "enSha256": "9d46c253dee0b6c04c108a54eee5f4ae3297a98e287dce3ebb1a1ad70ef38859"
+    }
+  ],
+  "enDrift": [
+    {
+      "stem": "m68821",
+      "tpEnSha256": "37200c667bdce9555d5bf6b7a75ca9a47f6bbce7af8355d6a6440756990e5326",
+      "nowEnSha256": "fc49707b89a7a48fbc3d05fc04289d523d6fce7970eda9146f5d96d7027dda06",
+      "rule": "later-repeats-removed (G1.12)"
+    },
+    {
+      "stem": "m68822",
+      "tpEnSha256": "ba5fc660e91cdc5ebdb36a41e71c22da8c1811ed03665023d67681caca8bb804",
+      "nowEnSha256": "1c68db58a7741255d0d83c3f837d77c919b3cbe034537c738bc00b9823a687b5",
+      "rule": "later-repeats-removed (G1.12)"
+    },
+    {
+      "stem": "m68823",
+      "tpEnSha256": "6759368476d313a9eab30390338d6b58e00491350452d331f8ffc6a210ae75ef",
+      "nowEnSha256": "018772a9c35a698b95f7512a246c4a989e9a731485c3428eeae7d43e38cbff11",
+      "rule": "later-repeats-removed (G1.12)"
+    },
+    {
+      "stem": "m68824",
+      "tpEnSha256": "d54acb490b8e7d5ff6b89cfb2c223673873f81ede5d8bb84ce0178880f036766",
+      "nowEnSha256": "3a878a1baddc0dd13633c31f7cfb0e9d584ccc1791609d33794f4ee01a4960af",
+      "rule": "later-repeats-removed (G1.12)"
+    },
+    {
+      "stem": "m68827",
+      "tpEnSha256": "625457b63190f025168d90bdc4af0562a45795ac73f07dfd36fe2d11fb1298b6",
+      "nowEnSha256": "48d0772016ab85c72ecf6eb69c2d26621081e0840a6516cf7b29612bc26325a5",
+      "rule": "later-repeats-removed (G1.12)"
+    }
+  ],
+  "userFormat": "fable-editor-user/1",
+  "charBudget": 30000,
+  "modules": null,
+  "segments": [
+    "m68824:para:fs-idp72968608",
+    "m68824:para:fs-idp34686320",
+    "m68824:para:fs-idp47526144",
+    "m68824:para:fs-idp18466656",
+    "m68824:entry:auto-80"
+  ],
+  "termsRule": "all-matching",
+  "subscriptSubstitutions": {
+    "path": "experiments/fable-editor-trial/subscript-substitutions-2026-12-14.json",
+    "sha256": "a73b35a68272b09776385f8b13cc06e5480dfab2afd2b1c362423f8f013ea302",
+    "record": "[USER]'s answers to decisions 2 and 3 of 2026-12-13 (test-results/chemistry-sync-decisions-2026-12-13/rulings.json, on #1001's branch until it merges), and [USER]'s choice of route (a) on 2026-12-14 (the register's 2026-12-14 entry, same branch).",
+    "substitutions": {
+      "bakskaut": "katóða",
+      "forskaut": "anóða",
+      "skaut": "katóða",
+      "ker": "cell"
+    },
+    "segments": [
+      "m68822:glossary-term:fs-idm153779040-term",
+      "m68823:para:fs-idm173091280",
+      "m68823:para:fs-idm172543920",
+      "m68823:para:fs-idm225182656",
+      "m68823:para:fs-idm223903632",
+      "m68823:para:fs-idp43740416",
+      "m68824:para:fs-idp72968608",
+      "m68824:para:fs-idp34686320",
+      "m68824:para:fs-idp47526144",
+      "m68824:para:fs-idp18466656",
+      "m68824:entry:auto-80"
+    ]
+  },
+  "requests": [
+    {
+      "key": "ch17/m68824/s001",
+      "stem": "m68824",
+      "keys": [
+        "m68824:para:fs-idp72968608",
+        "m68824:para:fs-idp34686320",
+        "m68824:para:fs-idp47526144",
+        "m68824:para:fs-idp18466656",
+        "m68824:entry:auto-80"
+      ]
+    }
+  ]
+}

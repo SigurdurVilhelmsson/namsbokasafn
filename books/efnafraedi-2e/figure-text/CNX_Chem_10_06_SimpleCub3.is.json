@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_10_06_SimpleCub3",
- "renderHash": "d64b29b555343a27",
- "composedHash": "d64b29b555343a27",
+ "renderHash": "98484e6991669be6",
+ "composedHash": "98484e6991669be6",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Lattice points": "Grindarpunktar",
-  "Simple cubic lattice cell": "Einföld rúmsentreruð einingarfruma",
+  "Simple cubic lattice cell": "Einföld teningslaga grindareining",
   "8 corners": "8 horn"
  },
  "mtAlternatives": {

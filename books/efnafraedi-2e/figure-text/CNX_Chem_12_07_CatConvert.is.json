@@ -1,15 +1,15 @@
 {
  "version": 1,
  "basename": "CNX_Chem_12_07_CatConvert",
- "renderHash": "9df5adc41dd6bc8c",
- "composedHash": "9df5adc41dd6bc8c",
+ "renderHash": "2d29addf080261b7",
+ "composedHash": "2d29addf080261b7",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Dirty |emissions": "Óhreinn útblástur",
   "Additional oxygen|from air pump": "Viðbótarsúrefni úr loftdælu",
-  "Three-way reduction|catalyst": "Þrívegis hvati",
-  "Two-way oxidation catalyst": "Tvívegis oxunarhvati",
+  "Three-way reduction|catalyst": "Þrívirkur afoxunarhvati",
+  "Two-way oxidation catalyst": "Tvívirkur oxunarhvati",
   "Clean emissions": "Hreinn útblástur"
  },
  "mtAlternatives": {

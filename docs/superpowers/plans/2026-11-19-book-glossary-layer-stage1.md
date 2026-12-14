@@ -45,7 +45,7 @@ and c19's 133 changing rulings plus §C234 ⑧ are ready to load into it on prod
 - Stage named paths only. Never stage `.claude/settings.json`.
 - Commits end with:
   `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` and
-  `Claude-Session: https://claude.ai/code/session_019eLWwZWWezCFcVGDj2AzQe`.
+  `Claude-Session: (link removed)`.
 - The private files under `~/c19-prescreen-2026-11-18/` are read only by Task 5's join, and only its output is
   committed.
 

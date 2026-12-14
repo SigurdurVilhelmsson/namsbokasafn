@@ -1,14 +1,14 @@
 {
  "version": 1,
  "basename": "CNX_Chem_00_EE_WaterpKw_img",
- "renderHash": "271829a00d984a26",
- "composedHash": "271829a00d984a26",
+ "renderHash": "1320daf88d719528",
+ "composedHash": "1320daf88d719528",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Temperature (°C)": "Hiti (°C)",
+  "Temperature (°C)": "Hitastig (°C)",
   "pKw": "pKw",
-  "Water pKw as a Function of Temperature": "pKw vatns sem fall af hita"
+  "Water pKw as a Function of Temperature": "pKw vatns sem fall af hitastigi"
  },
  "mtAlternatives": {
   "Water pKw as a Function of Temperature": {

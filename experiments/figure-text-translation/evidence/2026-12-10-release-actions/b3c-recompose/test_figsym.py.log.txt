@@ -1,0 +1,130 @@
+
+[1] the font is located and hash-checked
+  PASS  1a the official font file is present on this box: /home/siggi/.cache/namsbokasafn-figtext/stix-1.1.0/STIXGeneral-Regular.otf
+  PASS  1b load() returns the official 1.1.0 file: Version 1.1.0
+  PASS  1c a file with the wrong hash is REFUSED, naming the reason: /tmp/figsym-test-5ibau5b6/bad.otf sha256 cb3221f04fecfe7167741d34ede731529a3e18e6684d7dbb0f50fe659283e03f is not the pinned STIX 1.1.0 file 5add3f3f2bd7fd897d2f
+  PASS  1c2 ... and the refusal names where the official file comes from: f2d851a574f5357a7 (the official file is https://raw.githubusercontent.com/stipub/stixfonts/master/archive/STIXv1.1.0/Fonts/STIX-General/STIXGeneral-Regular.otf)
+  PASS  1d a missing file is REFUSED, naming the path: STIX 1.1.0 font not found at /tmp/figsym-test-5ibau5b6/absent.otf (download https://raw.githubusercontent.com/stipub/stixfonts/master/archive/STIXv1.1.0/Fonts/S
+  PASS  1d2 ... and the refusal names where the official file comes from: content.com/stipub/stixfonts/master/archive/STIXv1.1.0/Fonts/STIX-General/STIXGeneral-Regular.otf there, or set FIGTEXT_STIX_FONT to where it is; see figsym.py)
+
+[2] eligibility is exactly STIXGeneral-Regular
+  PASS  2a a subset-prefixed Regular base is eligible
+  PASS  2b an unprefixed Regular base is eligible
+  PASS  2c /ABCDEF+STIXGeneral-Italic is NOT eligible
+  PASS  2c /ABCDEF+STIXGeneral-Bold is NOT eligible
+  PASS  2c STIXGeneral is NOT eligible
+  PASS  2c /XYZABC+MathematicalPi-One is NOT eligible
+  PASS  2c /ABCDEF+LiberationSans is NOT eligible
+  PASS  2c Symbol is NOT eligible
+  PASS  2d covers() accepts characters the official cmap has
+  PASS  2e covers() rejects a character it lacks
+
+[3] the renamed subset carries no reserved name or word, and keeps the notices
+FFTM NOT subset; don't know how to subset; dropped
+  PASS  3a the subset is woff2: woff2
+  PASS  3b no forbidden word anywhere a font is named: []
+  PASS  3c name ID 0 kept verbatim: Copyright (c) 2001-2011 by the STI Pub Companies, consisting of the American Che
+  PASS  3c name ID 7 kept verbatim: STIX Fonts(TM) is a trademark of The Institute of Electrical and Electronics Eng
+  PASS  3d the CFF Notice is kept verbatim
+  PASS  3e family name ID 1 is FigSym: FigSym
+  PASS  3f CONTROL — the unrenamed official font DOES violate: ['name ID 1 (1,0,0): STIXGeneral', 'name ID 3 (1,0,0): FontMaster:STIXGeneral-Regular:1.1.0', 'name ID 4 (1,0,0): STIXGeneral-Regular', 'name ID 6 (1,0,0): STIXGeneral-Regular']
+  PASS  3g the subset holds the requested characters: [43, 61, 215]
+
+[4] the metadata element parses, carries the notices and the pinned licence text
+  PASS  4a CONTROL — the licence text contains "--" (why a comment is impossible)
+  PASS  4a2 CONTROL — the pinned licence file contains U+000C (page breaks from pdftotext -layout)
+  PASS  4b <metadata> parses as XML
+  PASS  4c it is not a comment
+  PASS  4d it carries the copyright notice
+  PASS  4e it carries the trademark notice
+  PASS  4f it carries the licence text exactly
+  PASS  4f2 the metadata text contains no U+000C
+  PASS  4g it names FigSym, STIX Fonts 1.1.0 and the OFL 1.1
+
+[5] the font in use is the one that was hashed, even when $FIGTEXT_STIX_FONT changes after load()
+FFTM NOT subset; don't know how to subset; dropped
+  PASS  5a after a switch with no _reset(), subset_woff2 still subsets the VERIFIED font
+  PASS  5b ... and it subset a fresh parse: covers() still sees a character outside that subset
+  PASS  5c CONTROL — once the cache is reset, the switched-to file is REFUSED: /tmp/figsym-test-5ibau5b6/junk.otf sha256 207746e1022d5b1c565673f4fc0964510682023ca15f852db3c6eff7ff4e08c9 is not the pinned STIX 1.1.0 file 5add3f3f2bd7fd897d2
+
+[6] the three further faces (§C140 '6' M6, [USER] R-12): Italic, Bold, BoldItalic, hash-pinned siblings
+  PASS  6a Italic: the official face file is present on this box: /home/siggi/.cache/namsbokasafn-figtext/stix-1.1.0/STIXGeneral-Italic.otf
+  PASS  6a Bold: the official face file is present on this box: /home/siggi/.cache/namsbokasafn-figtext/stix-1.1.0/STIXGeneral-Bold.otf
+  PASS  6a BoldItalic: the official face file is present on this box: /home/siggi/.cache/namsbokasafn-figtext/stix-1.1.0/STIXGeneral-BoldItalic.otf
+  PASS  6a2 the faces are SIBLINGS of font_path() (one locator, G3), and Regular IS font_path(): ['/home/siggi/.cache/namsbokasafn-figtext/stix-1.1.0/STIXGeneral-Italic.otf', '/home/siggi/.cache/namsbokasafn-figtext/stix-1.1.0/STIXGeneral-Bold.otf', '/home/siggi/.cache/namsbokasafn-figtext/stix-1.1.0/STIXGeneral-BoldItalic.otf']
+  PASS  6a3 ... and they follow $FIGTEXT_STIX_FONT: its directory, the face's own file name: /tmp/figsym-test-5ibau5b6/elsewhere/STIXGeneral-Italic.otf
+  PASS  6b Italic: load_face() returns the official 1.1.0 file named STIXGeneral-Italic: Version 1.1.0 STIXGeneral-Italic
+  PASS  6b Bold: load_face() returns the official 1.1.0 file named STIXGeneral-Bold: Version 1.1.0 STIXGeneral-Bold
+  PASS  6b BoldItalic: load_face() returns the official 1.1.0 file named STIXGeneral-BoldItalic: Version 1.1.0 STIXGeneral-BoldItalic
+  PASS  6b2 load_face(Regular) IS load() (one Regular, one hash pin)
+  PASS  6c Italic: a face file with the wrong hash is REFUSED, naming the reason: /tmp/figsym-test-5ibau5b6/bad-faces/STIXGeneral-Italic.otf sha256 7cf77f9e25164d60b50e2d70905bbd3715b880a1339ef57f51a8224ab565f057 is not the pinned STIX 1.1.0 
+  PASS  6c2 ... and the refusal names where THAT face comes from (STIXGeneral-Italic.otf): cab728febe4ce111bbfbcd16253806dcab0bbe1940ede2782cfc319a72 (the official file is https://raw.githubusercontent.com/stipub/stixfonts/master/archive/STIXv1.1.0/Fonts/STIX-General/STIXGeneral-Italic.otf)
+  PASS  6c Bold: a face file with the wrong hash is REFUSED, naming the reason: /tmp/figsym-test-5ibau5b6/bad-faces/STIXGeneral-Bold.otf sha256 21738f24b3c3c97330b6c5c1e81fa2cc36f0c797defd40a97d686a463ad29beb is not the pinned STIX 1.1.0 fa
+  PASS  6c2 ... and the refusal names where THAT face comes from (STIXGeneral-Bold.otf): fb4979e9bb79a0bdedc56f055eab615fb9a3dff8788a52992ae65e8f572d (the official file is https://raw.githubusercontent.com/stipub/stixfonts/master/archive/STIXv1.1.0/Fonts/STIX-General/STIXGeneral-Bold.otf)
+  PASS  6c BoldItalic: a face file with the wrong hash is REFUSED, naming the reason: /tmp/figsym-test-5ibau5b6/bad-faces/STIXGeneral-BoldItalic.otf sha256 e7ce09c3edd049f49537fbfa624ba89c069af36094835664f81a3adf0e4da5e7 is not the pinned STIX 1.
+  PASS  6c2 ... and the refusal names where THAT face comes from (STIXGeneral-BoldItalic.otf): a1a6f3451c03d4f587134b9fc8a0835380ffec25f3105908ddf31a (the official file is https://raw.githubusercontent.com/stipub/stixfonts/master/archive/STIXv1.1.0/Fonts/STIX-General/STIXGeneral-BoldItalic.otf)
+  PASS  6d Italic: a missing face file is REFUSED, naming the path: STIX 1.1.0 face STIXGeneral-Italic.otf not found at /tmp/figsym-test-5ibau5b6/no-faces/STIXGeneral-Italic.otf (download https://raw.githubusercontent.com/stipub/stixfonts/master/archive/STIXv1.1.0/Fon
+  PASS  6d2 ... and the refusal names where THAT face comes from: ercontent.com/stipub/stixfonts/master/archive/STIXv1.1.0/Fonts/STIX-General/STIXGeneral-Italic.otf there, or point $FIGTEXT_STIX_FONT at the Regular file in the directory that holds it; see figsym.py)
+  PASS  6d3 ... and its hint names no directory the face is not read from: with $FIGTEXT_STIX_FONT set, a face is read beside THAT file only, so the hint names the variable and never "the default directory": ercontent.com/stipub/stixfonts/master/archive/STIXv1.1.0/Fonts/STIX-General/STIXGeneral-Italic.otf there, or point $FIGTEXT_STIX_FONT at the Regular file in the directory that holds it; see figsym.py)
+  PASS  6d Bold: a missing face file is REFUSED, naming the path: STIX 1.1.0 face STIXGeneral-Bold.otf not found at /tmp/figsym-test-5ibau5b6/no-faces/STIXGeneral-Bold.otf (download https://raw.githubusercontent.com/stipub/stixfonts/master/archive/STIXv1.1.0/Fonts/S
+  PASS  6d2 ... and the refusal names where THAT face comes from: usercontent.com/stipub/stixfonts/master/archive/STIXv1.1.0/Fonts/STIX-General/STIXGeneral-Bold.otf there, or point $FIGTEXT_STIX_FONT at the Regular file in the directory that holds it; see figsym.py)
+  PASS  6d3 ... and its hint names no directory the face is not read from: with $FIGTEXT_STIX_FONT set, a face is read beside THAT file only, so the hint names the variable and never "the default directory": usercontent.com/stipub/stixfonts/master/archive/STIXv1.1.0/Fonts/STIX-General/STIXGeneral-Bold.otf there, or point $FIGTEXT_STIX_FONT at the Regular file in the directory that holds it; see figsym.py)
+  PASS  6d BoldItalic: a missing face file is REFUSED, naming the path: STIX 1.1.0 face STIXGeneral-BoldItalic.otf not found at /tmp/figsym-test-5ibau5b6/no-faces/STIXGeneral-BoldItalic.otf (download https://raw.githubusercontent.com/stipub/stixfonts/master/archive/STIXv1
+  PASS  6d2 ... and the refusal names where THAT face comes from: ntent.com/stipub/stixfonts/master/archive/STIXv1.1.0/Fonts/STIX-General/STIXGeneral-BoldItalic.otf there, or point $FIGTEXT_STIX_FONT at the Regular file in the directory that holds it; see figsym.py)
+  PASS  6d3 ... and its hint names no directory the face is not read from: with $FIGTEXT_STIX_FONT set, a face is read beside THAT file only, so the hint names the variable and never "the default directory": ntent.com/stipub/stixfonts/master/archive/STIXv1.1.0/Fonts/STIX-General/STIXGeneral-BoldItalic.otf there, or point $FIGTEXT_STIX_FONT at the Regular file in the directory that holds it; see figsym.py)
+  PASS  6c3 CONTROL - the four source URLs are distinct, all in the archive directory FONT_SOURCE_URL is in, and Regular's IS FONT_SOURCE_URL: ['https://raw.githubusercontent.com/stipub/stixfonts/master/archive/STIXv1.1.0/Fonts/STIX-General/STIXGeneral-Regular.otf', 'https://raw.githubusercontent.com/stipub/stixfonts/master/archive/STIXv1.1.0/Fonts/STIX-General/STIXGeneral-Italic.otf', 'https://raw.githubusercontent.com/stipub/stixfonts/master/archive/STIXv1.1.0/Fonts/STIX-General/STIXGeneral-Bold.otf', 'https://raw.githubusercontent.com/stipub/stixfonts/master/archive/STIXv1.1.0/Fonts/STIX-General/STIXGeneral-BoldItalic.otf']
+  PASS  6e eligible_face('/ABCDEF+STIXGeneral-Regular') -> (False, False): (False, False)
+  PASS  6e eligible_face('STIXGeneral-Regular') -> (False, False): (False, False)
+  PASS  6e eligible_face('/ABCDEF+STIXGeneral-Italic') -> (False, True): (False, True)
+  PASS  6e eligible_face('STIXGeneral-Italic') -> (False, True): (False, True)
+  PASS  6e eligible_face('/ABCDEF+STIXGeneral-Bold') -> (True, False): (True, False)
+  PASS  6e eligible_face('STIXGeneral-Bold') -> (True, False): (True, False)
+  PASS  6e eligible_face('/ABCDEF+STIXGeneral-BoldItalic') -> (True, True): (True, True)
+  PASS  6e eligible_face('STIXGeneral-BoldItalic') -> (True, True): (True, True)
+  PASS  6e eligible_face('STIXGeneral') -> None: None
+  PASS  6e eligible_face('/ABCDEF+STIXSizeOneSym-Regular') -> None: None
+  PASS  6e eligible_face('/XYZABC+MathematicalPi-One') -> None: None
+  PASS  6e eligible_face('/ABCDEF+LiberationSans-Italic') -> None: None
+  PASS  6e eligible_face('') -> None: None
+  PASS  6f verified_face(/ABCDEF+STIXGeneral-Italic, subtype /Type1) -> (False, True): (False, True)
+  PASS  6f verified_face(/ABCDEF+STIXGeneral-Bold, subtype /Type1) -> (True, False): (True, False)
+  PASS  6f verified_face(/ABCDEF+STIXGeneral-BoldItalic, subtype /Type1) -> (True, True): (True, True)
+  PASS  6f verified_face(/ABCDEF+STIXGeneral-Italic, subtype /TrueType) -> None: None
+  PASS  6f verified_face(/ABCDEF+STIXGeneral-Italic, subtype /Type0) -> None: None
+  PASS  6f verified_face(/ABCDEF+STIXGeneral-Italic, subtype None) -> None: None
+  PASS  6f verified_face(/ABCDEF+STIXGeneral-Regular, subtype /TrueType) -> (False, False): (False, False)
+  PASS  6f verified_face(/ABCDEF+STIXGeneral-Regular, subtype None) -> (False, False): (False, False)
+  PASS  6f verified_face(/ABCDEF+LiberationSans-Italic, subtype /Type1) -> None: None
+  PASS  6f2 a run whose font key is absent from the font table is not eligible
+FFTM NOT subset; don't know how to subset; dropped
+  PASS  6g Italic: the renamed subset names no reserved name or word: []
+  PASS  6g2 Italic: name IDs 0 and 7 and the CFF Notice kept verbatim from the official face
+  PASS  6g3 Italic: family ID 1 is FigSym, subfamily ID 2 is 'Italic': FigSym / Italic
+  PASS  6g4 CONTROL - the official Italic face DOES violate: ['name ID 1 (1,0,0): STIXGeneral', 'name ID 3 (1,0,0): FontMaster:STIXGeneral-Italic:1.1.0', 'name ID 4 (1,0,0): STIXGeneral-Italic', 'name ID 6 (1,0,0): STIXGeneral-Italic']
+FFTM NOT subset; don't know how to subset; dropped
+  PASS  6g Bold: the renamed subset names no reserved name or word: []
+  PASS  6g2 Bold: name IDs 0 and 7 and the CFF Notice kept verbatim from the official face
+  PASS  6g3 Bold: family ID 1 is FigSym, subfamily ID 2 is 'Bold': FigSym / Bold
+  PASS  6g4 CONTROL - the official Bold face DOES violate: ['name ID 1 (1,0,0): STIXGeneral', 'name ID 3 (1,0,0): FontMaster:STIXGeneral-Bold:1.1.0', 'name ID 4 (1,0,0): STIXGeneral-Bold', 'name ID 6 (1,0,0): STIXGeneral-Bold']
+FFTM NOT subset; don't know how to subset; dropped
+  PASS  6g BoldItalic: the renamed subset names no reserved name or word: []
+  PASS  6g2 BoldItalic: name IDs 0 and 7 and the CFF Notice kept verbatim from the official face
+  PASS  6g3 BoldItalic: family ID 1 is FigSym, subfamily ID 2 is 'Bold Italic': FigSym / Bold Italic
+  PASS  6g4 CONTROL - the official BoldItalic face DOES violate: ['name ID 1 (1,0,0): STIXGeneral', 'name ID 3 (1,0,0): FontMaster:STIXGeneral-BoldItalic:1.1.0', 'name ID 4 (1,0,0): STIXGeneral-BoldItalic', 'name ID 6 (1,0,0): STIXGeneral-BoldItalic']
+  PASS  6h the PREMISE metadata_element rests on: name IDs 0 and 7 are byte-equal across the four faces
+  PASS  6h2 CONTROL - the same comparison CAN fail: name ID 6 (the PostScript name) differs across them: {'STIXGeneral-Italic', 'STIXGeneral-BoldItalic', 'STIXGeneral-Regular', 'STIXGeneral-Bold'}
+  PASS  6i metadata_element(all four) parses as XML
+  PASS  6i2 ... and names every embedded face: Font: FigSym is a subset of STIXGeneral-Regular, STIXGeneral-Bold, STIXGeneral-Italic, STIXGeneral-BoldItalic from STIX Fonts 1.1.0, renamed as its licence requires.
+Copyright notice: Copyright (c) 20
+  PASS  6i3 CONTROL - metadata_element() with no argument still names Regular alone (today's figures): <metadata>Font: FigSym is a subset of STIXGeneral-Regular from STIX Fonts 1.1.0, renamed as its licence requires.
+Copyri
+  PASS  6j Italic: advance() is linear and unkerned (AV == A + V) and non-zero: 12.219999999999999 vs 6.109999999999999 + 6.109999999999999
+  PASS  6j Bold: advance() is linear and unkerned (AV == A + V) and non-zero: 14.44 vs 7.22 + 7.22
+  PASS  6j BoldItalic: advance() is linear and unkerned (AV == A + V) and non-zero: 13.34 vs 6.67 + 6.67
+  PASS  6j2 advance() scales with size
+  PASS  6j3 CONTROL - the faces really differ: Bold A and Italic A have different advances
+FFTM NOT subset; don't know how to subset; dropped
+  PASS  6k after a switch with no _reset(), subset_woff2_face still subsets the VERIFIED Italic bytes
+  PASS  6k2 CONTROL - once the cache is reset, the switched-to junk face is REFUSED: /tmp/figsym-test-5ibau5b6/junk-faces/STIXGeneral-Italic.otf sha256 207746e1022d5b1c565673f4fc0964510682023ca15f852db3c6eff7ff4e08c9 is not the pinned STIX 1.1.0
+
+  ALL PASS

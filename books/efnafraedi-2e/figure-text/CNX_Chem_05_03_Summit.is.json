@@ -1,14 +1,14 @@
 {
  "version": 1,
  "basename": "CNX_Chem_05_03_Summit",
- "renderHash": "387e5bd826234ff0",
- "composedHash": "387e5bd826234ff0",
+ "renderHash": "2f0713c7727de328",
+ "composedHash": "2f0713c7727de328",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Summit": "Tindur",
   "Mt. Kilimanjaro": "Kilimanjaro-fjall",
-  "Base": "Grunnbúðir"
+  "Base": "Rætur"
  },
  "mtAlternatives": {
   "Base": {

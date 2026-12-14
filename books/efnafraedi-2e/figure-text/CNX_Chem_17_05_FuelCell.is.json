@@ -1,18 +1,18 @@
 {
  "version": 1,
  "basename": "CNX_Chem_17_05_FuelCell",
- "renderHash": "98c908baabc9d52e",
- "composedHash": "98c908baabc9d52e",
+ "renderHash": "b33d248d80425a5f",
+ "composedHash": "b33d248d80425a5f",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Cathode": "Bakskaut",
-  "Electrolyte": "Rafvaki",
-  "Anode": "Forskaut",
+  "Cathode": "Katóða",
+  "Electrolyte": "Rafkleyfi",
+  "Anode": "Anóða",
   "Air in": "Loft inn",
   "Fuel in": "Eldsneyti inn",
-  "Unused|gases|out": "Ónotaðar lofttegundir út",
-  "Excess|fuel": "Uframeldsneyti",
+  "Unused|gases|out": "Ónotuð gös út",
+  "Excess|fuel": "Umfram‐\neldsneyti",
   "Electric current": "Rafstraumur"
  },
  "mtAlternatives": {

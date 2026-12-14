@@ -1,14 +1,14 @@
 {
  "version": 1,
  "basename": "CNX_Chem_00_EE_Vapor_img",
- "renderHash": "fcea0b45a075cb32",
- "composedHash": "fcea0b45a075cb32",
+ "renderHash": "64a4d2c63fd0013e",
+ "composedHash": "64a4d2c63fd0013e",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Temperature (°C)": "Hiti (°C)",
-  "Vapor pressure (torr)": "Gufuþrýstingur (torr)",
-  "Vapor Pressure as a Function of Temperature": "Gufuþrýstingur sem fall af hita"
+  "Temperature (°C)": "Hitastig (°C)",
+  "Vapor pressure (torr)": "Gufunarþrýstingur (torr)",
+  "Vapor Pressure as a Function of Temperature": "Gufunarþrýstingur sem fall af hitastigi"
  },
  "mtAlternatives": {
   "Vapor Pressure as a Function of Temperature": {

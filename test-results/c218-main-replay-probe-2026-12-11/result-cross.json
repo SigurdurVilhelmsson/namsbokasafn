@@ -1,0 +1,81 @@
+{
+  "arm": "cross",
+  "runId": 1797023557995,
+  "userA": 77995,
+  "userSecond": 78995,
+  "sentinel": "C218PROBEcross1797023557995",
+  "requests": [
+    {
+      "phase": "A",
+      "blocked": true,
+      "at": 1797023559321,
+      "hasSentinel": true,
+      "replayed": false,
+      "cookieSub": 77995
+    },
+    {
+      "phase": "second",
+      "blocked": false,
+      "at": 1797023561475,
+      "hasSentinel": true,
+      "replayed": true,
+      "cookieSub": 78995
+    }
+  ],
+  "responses": [
+    {
+      "phase": "switch",
+      "status": 500,
+      "body": "{\"error\":\"Simulated server error\"}",
+      "fromRoute": true
+    },
+    {
+      "phase": "second",
+      "status": 200,
+      "body": "{\"success\":true,\"editId\":1,\"updated\":false,\"termWarnings\":[],\"qaFindings\":[],\"baseSha256\":\"57e37b7c3220962e6412904cffc091dfdc840bd0e6fe14ebdc3e20b563b04b73\",\"displayedEditId\":1,\"displayedEditSha256\":\"22764f9344a71e4fac645484b919e54a2f18f55ccc3dfda84b4534d2e7856f67\",\"unit\":{\"book\":\"__e2e-fixture__\",\"chapter\":1,\"moduleId\":\"m68664\",\"segmentIds\":[\"m68664:para:fs-idp28442320\"],\"edits\":{\"m68664:para:fs-idp28442320\":[{\"id\":1,\"book\":\"__e2e-fixture__\",\"chapter\":1,\"module_id\":\"m68664\",\"segment_id\":\"m68664:para:fs-idp28442320\",\"original_content\":\"Hins vegar eru flest viðfangsefni á smásæja sviði efnafræðinnar of lítil til að sjást jafnvel með fullkomnustu smásjám og er aðeins hægt að ímynda sér þau. Aðrir þættir smásæja sviðsins eru jónir og rafeindir, róteindir og nifteindir og efnatengi, sem öll er",
+      "fromRoute": false
+    }
+  ],
+  "dialogs": [
+    {
+      "phase": "A",
+      "type": "alert",
+      "message": "Villa við að vista: Server villa (500) — reyni aftur"
+    },
+    {
+      "phase": "switch",
+      "type": "beforeunload",
+      "message": ""
+    },
+    {
+      "phase": "second",
+      "type": "confirm",
+      "message": "Fundust 1 óvistuð drög frá síðustu lotu. Endurheimta? (Ef hætt er við er drögunum eytt.)"
+    }
+  ],
+  "segmentId": "m68664:para:fs-idp28442320",
+  "storageAfterAFailure": {
+    "saveRetryQueue": "[{\"key\":\"seg:__e2e-fixture__/1/m68664:m68664:para:fs-idp28442320\",\"url\":\"/api/segment-editor/__e2e-fixture__/1/m68664/edit\",\"options\":{\"method\":\"POST\",\"headers\":{\"Content-Type\":\"application/json\"},\"body\":\"{\\\"segmentId\\\":\\\"m68664:para:fs-idp28442320\\\",\\\"originalContent\\\":\\\"Hins vegar eru flest viðfangsefni á smásæja sviði efnafræðinnar of lítil til að sjást jafnvel með fullkomnustu smásjám og er aðeins hægt að ímynda sér þau. Aðrir þættir smásæja sviðsins eru jónir og rafeindir, róteindir og nifteindir og efnatengi, sem öll eru allt of lítil til að sjá.\\\",\\\"editedContent\\\":\\\"Hins vegar eru flest viðfangsefni á smásæja sviði efnafræðinnar of lítil til að sjást jafnvel með fullkomnustu smásjám og er aðeins hægt að ímynda sér þau. Aðrir þættir smásæja sviðsins eru jónir og rafeindir, róteindir og nifteindir og efnatengi, sem öll eru allt of lítil til að sjá. [C218PROBEcross1797023557995]\\\",\\\"category\\\":\\\"readability\\\",\\\"baseEditId\\\":0,\\\"displayedEditId\\\":null,\\\"displayedEditSha256\\\":null,\\\"clientActionId\\\":\\\"ea15857d-ca72-425b-806d-4598d0faa7c7\\\",\\\"clientActionTime\\\":1797023559315,\\\"handlesUnseenEdit\\\":true,\\\"assists\\\":[],\\\"acceptedSuggestions\\\":[],\\\"baseSha256\\\":\\\"57e37b7c3220962e6412904cffc091dfdc840bd0e6fe14ebdc3e20b563b04b73\\\"}\",\"credentials\":\"include\"},\"attempts\":1,\"nextRetry\":1797023560326,\"createdAt\":1797023559326,\"qid\":\"1797023559326:kz9arnzkahj\"}]"
+  },
+  "queueHeldAtSwitch": true,
+  "requestsBeforeReload": 1,
+  "secondPageLoadedAt": 1797023559742,
+  "storageAfter": {
+    "saveRetryQueue": "[]"
+  },
+  "toasts": [
+    "Reyni að vista 1 óvistaðar breytingar...",
+    "Vista tókst eftir endurtilraun"
+  ],
+  "sentinelInPage": false,
+  "textareaCountWithSentinel": 0,
+  "editsOnRow": [
+    {
+      "id": 1,
+      "status": "pending",
+      "editor_username": "c218-b-1797023557995",
+      "editor_id": "78995",
+      "hasSentinel": true
+    }
+  ]
+}

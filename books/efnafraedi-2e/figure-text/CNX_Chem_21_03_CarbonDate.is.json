@@ -1,17 +1,17 @@
 {
  "version": 1,
  "basename": "CNX_Chem_21_03_CarbonDate",
- "renderHash": "b4334ae999362209",
- "composedHash": "b4334ae999362209",
+ "renderHash": "d71ad651fdad4127",
+ "composedHash": "d71ad651fdad4127",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "ratio is constant|in living|organisms": "hlutfall er stöðugt í lifandi lífverum",
   "Organism dies": "Lífvera deyr",
   "Decay|begins": "Hrörnun hefst",
   "Decay": "Hrörnun",
   "Time": "Tími",
-  "Trace": "Leifar",
+  "Trace": "Snefilmagn",
   "ratio decreased": "hlutfall minnkað"
  },
  "mtAlternatives": {

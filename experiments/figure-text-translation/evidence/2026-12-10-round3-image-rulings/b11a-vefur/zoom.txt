@@ -1,0 +1,40 @@
+rows 420; not found in the release HTML 0; width attribute differs 0
+zoomable span drawings per viewport (lost = zoomable before, not at the tip):
+  1280 px: before 15, tip 15 (lost 0), without the exemption 13
+  414 px: before 10, tip 7 (lost 3), without the exemption 4
+  390 px: before 9, tip 4 (lost 5), without the exemption 1
+  375 px: before 9, tip 4 (lost 5), without the exemption 1
+  360 px: before 9, tip 4 (lost 5), without the exemption 1
+  320 px: before 9, tip 4 (lost 5), without the exemption 1
+lost at 1280 px:
+lost at 414 px:
+  CNX_Chem_12_07_Exercise6a_img_IS.svg on 12/12-exercises: 294 -> 176.4 px wide, 88.7 px high
+  CNX_Chem_12_07_Exercise6b_img_IS.svg on 12/12-exercises: 294 -> 176.4 px wide, 88.7 px high
+  CNX_Chem_14_03_ICETable5_img_IS.svg on 14/14-3-hlutfallslegur-styrkur-syra-og-basa: 318 -> 190.8 px wide, 61.2 px high
+lost at 390 px:
+  CNX_Chem_08_01_C4H6_img_IS.svg on 08/8-1-kenning-um-gildistengi: 195 -> 176.4 px wide, 94.1 px high
+  CNX_Chem_12_07_Exercise6a_img_IS.svg on 12/12-exercises: 270 -> 162 px wide, 81.4 px high
+  CNX_Chem_12_07_Exercise6b_img_IS.svg on 12/12-exercises: 270 -> 162 px wide, 81.4 px high
+  CNX_Chem_12_07_Exercise7a_img_IS.svg on 12/12-exercises: 270 -> 162 px wide, 95.5 px high
+  CNX_Chem_12_07_Exercise7b_img_IS.svg on 12/12-exercises: 270 -> 162 px wide, 95.5 px high
+lost at 375 px:
+  CNX_Chem_08_01_C4H6_img_IS.svg on 08/8-1-kenning-um-gildistengi: 195 -> 167.4 px wide, 89.3 px high
+  CNX_Chem_12_07_Exercise6a_img_IS.svg on 12/12-exercises: 255 -> 153 px wide, 76.9 px high
+  CNX_Chem_12_07_Exercise6b_img_IS.svg on 12/12-exercises: 255 -> 153 px wide, 76.9 px high
+  CNX_Chem_12_07_Exercise7a_img_IS.svg on 12/12-exercises: 255 -> 153 px wide, 90.2 px high
+  CNX_Chem_12_07_Exercise7b_img_IS.svg on 12/12-exercises: 255 -> 153 px wide, 90.2 px high
+lost at 360 px:
+  CNX_Chem_08_01_C4H6_img_IS.svg on 08/8-1-kenning-um-gildistengi: 195 -> 158.4 px wide, 84.5 px high
+  CNX_Chem_12_07_Exercise6a_img_IS.svg on 12/12-exercises: 240 -> 144 px wide, 72.4 px high
+  CNX_Chem_12_07_Exercise6b_img_IS.svg on 12/12-exercises: 240 -> 144 px wide, 72.4 px high
+  CNX_Chem_12_07_Exercise7a_img_IS.svg on 12/12-exercises: 240 -> 144 px wide, 84.9 px high
+  CNX_Chem_12_07_Exercise7b_img_IS.svg on 12/12-exercises: 240 -> 144 px wide, 84.9 px high
+lost at 320 px:
+  CNX_Chem_08_01_C4H6_img_IS.svg on 08/8-1-kenning-um-gildistengi: 195 -> 134.4 px wide, 71.7 px high
+  CNX_Chem_12_07_Exercise6a_img_IS.svg on 12/12-exercises: 200 -> 120 px wide, 60.3 px high
+  CNX_Chem_12_07_Exercise6b_img_IS.svg on 12/12-exercises: 200 -> 120 px wide, 60.3 px high
+  CNX_Chem_12_07_Exercise7a_img_IS.svg on 12/12-exercises: 200 -> 120 px wide, 70.8 px high
+  CNX_Chem_12_07_Exercise7b_img_IS.svg on 12/12-exercises: 200 -> 120 px wide, 70.8 px high
+within a pixel above the test (over it here; a browser comparing whole pixels may read 100):
+  320 px, V0: CNX_Chem_12_07_Exercise6a_img_IS.svg on 12/12-exercises: 200 x 100.51 px
+  320 px, V0: CNX_Chem_12_07_Exercise6b_img_IS.svg on 12/12-exercises: 200 x 100.51 px

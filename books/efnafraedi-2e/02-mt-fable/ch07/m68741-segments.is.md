@@ -1100,7 +1100,7 @@ Born-Haber-hringur
 varmaefnafræðilegt hringferli sem tengir saman hin ýmsu orkuskref við myndun fasts jónaefnis úr viðeigandi frumefnum
 
 <!-- SEG:m68741:glossary-term:fs-idp29295648-term -->
-kristalsgrindarorka (Δ[[i:H]][[sub:grindar]])
+grindarorka (Δ[[i:H]][[sub:grindar]])
 
 <!-- SEG:m68741:glossary-def:fs-idp29295648-def -->
 orka sem þarf til að aðskilja eitt mól af jónaefni í föstu formi í jónir þess í gasfasa

@@ -1,0 +1,27 @@
+/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/bin/proto_donor.py:68: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = a.getdata()
+page keys ['/BleedBox', '/Group', '/ArtBox', '/MediaBox', '/Resources', '/Type', '/Contents', '/CropBox', '/Parent', '/TrimBox', '/Rotate']
+pdftocairo 0 
+collapse {'addOps': 0, 'collapsed': 0, 'useSitesRewritten': 0, 'clipped': 0, 'unmatched': 0, 'modes': {}}
+images base 524 donor 524
+id seq equal True
+masks 539 539
+grown 486 same 38 shrunk 0 same-size but differ 25 ['source-92', 'source-120', 'source-204', 'source-295', 'source-512']
+use counts Counter({(1, 1): 486})
+donor transform shapes Counter({'translate': 485, 'ident': 1})
+base transform shapes Counter({'translate': 485, 'ident': 1})
+containers Counter({'mask': 486})
+ancestors [((('g', None, 'url(#filter-remove-color)'),), 486)]
+modes Counter({('RGBA', 'RGBA'): 486})
+worst new-box excursion outside old (pt): 0.5  worst inset of new inside old (pt): 0.5
+ink abs diff: max 0.8088235294117112 p99 0.0607843137254902 median 0.026470588235294107
+ink rel diff: max 0.3658536585365854 p99 0.3493975903614458 median 0.11702127659574471
+   source-17 [432, 281] [864, 561] ink 682.1255 682.9343 box (0.0, 0.0, 432.0, 281.0) (0.0, 0.0, 432.0, 280.5)
+   source-2255 [2, 2] [3, 3] ink 0.2275 0.1588 box (55.0, 144.0, 57.0, 146.0) (55.0, 144.0, 56.5, 145.5)
+   source-1933 [2, 2] [3, 3] ink 0.2235 0.1598 box (53.0, 87.0, 55.0, 89.0) (53.0, 87.0, 54.5, 88.5)
+   source-64 [3, 2] [4, 4] ink 0.6196 0.6814 box (72.0, 81.0, 75.0, 83.0) (72.5, 81.0, 74.5, 83.0)
+   source-85 [2, 2] [3, 3] ink 0.2196 0.1588 box (80.0, 48.0, 82.0, 50.0) (80.5, 48.0, 82.0, 49.5)
+   source-1177 [2, 2] [3, 3] ink 0.2196 0.1588 box (80.0, 142.0, 82.0, 144.0) (80.0, 142.0, 81.5, 143.5)
+   source-2990 [2, 2] [3, 3] ink 0.2196 0.1588 box (59.0, 84.0, 61.0, 86.0) (59.5, 84.0, 61.0, 85.5)
+   source-3606 [2, 2] [3, 3] ink 0.2196 0.1588 box (60.0, 164.0, 62.0, 166.0) (60.0, 164.0, 61.5, 165.5)
+total ink base 822.756862745098 donor 820.8372549019607

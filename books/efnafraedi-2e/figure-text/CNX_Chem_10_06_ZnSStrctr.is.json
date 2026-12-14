@@ -1,12 +1,12 @@
 {
  "version": 1,
  "basename": "CNX_Chem_10_06_ZnSStrctr",
- "renderHash": "f63f649b7bc3c19d",
- "composedHash": "f63f649b7bc3c19d",
+ "renderHash": "3790b8b83fe437b0",
+ "composedHash": "3790b8b83fe437b0",
  "composedVersion": "6",
- "composerVersion": "5",
+ "composerVersion": "6",
  "blocks": {
-  "ZnS face-centered unit cell": "ZnS hliðarsetin grindareining"
+  "ZnS face-centered unit cell": "ZnS hliðlæg grindareining"
  },
  "mtJoined": {
   "status": "single-label",

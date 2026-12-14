@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_02_01_MultProp",
- "renderHash": "e1c2d32cf02af6c9",
- "composedHash": "e1c2d32cf02af6c9",
+ "renderHash": "fa56f70dcb4f2469",
+ "composedHash": "fa56f70dcb4f2469",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Chlorine atom": "Klóratóm",
-  "Copper atom": "Koparfrumeind"
+  "Copper atom": "Koparatóm"
  },
  "mtAlternatives": {
   "Copper atom": {

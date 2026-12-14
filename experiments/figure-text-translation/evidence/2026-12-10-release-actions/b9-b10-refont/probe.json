@@ -1,0 +1,37 @@
+{
+ "CNX_Chem_10_03_VapPress1": {
+  "chars": 125,
+  "charsRefont": 125,
+  "moved": 0,
+  "examples": [],
+  "size": [
+   1300,
+   501
+  ],
+  "fontsJune": [
+   "loaded",
+   "loaded",
+   "loaded"
+  ],
+  "fontsRefont": [
+   "loaded"
+  ]
+ },
+ "CNX_Chem_20_04_kevpoly": {
+  "chars": 65,
+  "charsRefont": 65,
+  "moved": 0,
+  "examples": [],
+  "size": [
+   1300,
+   897
+  ],
+  "fontsJune": [
+   "loaded",
+   "loaded"
+  ],
+  "fontsRefont": [
+   "loaded"
+  ]
+ }
+}

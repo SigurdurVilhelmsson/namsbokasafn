@@ -1,14 +1,14 @@
 {
  "version": 1,
  "basename": "CNX_Chem_01_04_CylRebar",
- "renderHash": "7b4fec8cb519155e",
- "composedHash": "7b4fec8cb519155e",
+ "renderHash": "c93313ebc0519faa",
+ "composedHash": "c93313ebc0519faa",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Rebar mass|= 69.658 g": "Massi steypustyrktarjárns = 69,658 g",
-  "“Final” volume|= 22.4 mL": "„Loka“ rúmmál = 22,4 ml",
-  "“Initial” volume|= 13.5 mL": "„Upphafs“ rúmmál = 13,5 ml"
+  "Rebar mass|= 69.658 g": "Massi steypustyrktarjárns\n= 69,658 g",
+  "“Final” volume|= 22.4 mL": "„Loka“ rúmmál\n= 22,4 ml",
+  "“Initial” volume|= 13.5 mL": "„Upphafs“ rúmmál\n= 13,5 ml"
  },
  "mtAlternatives": {
   "“Final” volume|= 22.4 mL": {

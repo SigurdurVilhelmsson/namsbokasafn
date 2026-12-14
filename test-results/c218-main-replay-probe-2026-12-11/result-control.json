@@ -1,0 +1,81 @@
+{
+  "arm": "control",
+  "runId": 1797023557995,
+  "userA": 77995,
+  "userSecond": 77995,
+  "sentinel": "C218PROBEcontrol1797023557995",
+  "requests": [
+    {
+      "phase": "A",
+      "blocked": true,
+      "at": 1797023563987,
+      "hasSentinel": true,
+      "replayed": false,
+      "cookieSub": 77995
+    },
+    {
+      "phase": "second",
+      "blocked": false,
+      "at": 1797023566133,
+      "hasSentinel": true,
+      "replayed": true,
+      "cookieSub": 77995
+    }
+  ],
+  "responses": [
+    {
+      "phase": "switch",
+      "status": 500,
+      "body": "{\"error\":\"Simulated server error\"}",
+      "fromRoute": true
+    },
+    {
+      "phase": "second",
+      "status": 200,
+      "body": "{\"success\":true,\"editId\":2,\"updated\":false,\"termWarnings\":[],\"qaFindings\":[],\"baseSha256\":\"c680c06e986eb0889876c540ff563ac1ff306a4ded3fd1136d260fc10516b6ce\",\"displayedEditId\":2,\"displayedEditSha256\":\"6b9d5affce2cc8a8b84cdfcfa7d3156585e4f873d09d593edcd155a63e1dbbb1\",\"unit\":{\"book\":\"__e2e-fixture__\",\"chapter\":1,\"moduleId\":\"m68664\",\"segmentIds\":[\"m68664:para:fs-idm166065136\"],\"edits\":{\"m68664:para:fs-idm166065136\":[{\"id\":2,\"book\":\"__e2e-fixture__\",\"chapter\":1,\"module_id\":\"m68664\",\"segment_id\":\"m68664:para:fs-idm166065136\",\"original_content\":\"__Táknræna sviðið__ inniheldur sérhæft tungumál sem notað er til að tákna þætti stórsæja og smásæja sviðsins. Efnatákn (eins og þau sem notuð eru í lotukerfinu), efnaformúlur og efnajöfnur eru hluti af táknræna sviðinu, ásamt gröfum, teikningum og útreikn",
+      "fromRoute": false
+    }
+  ],
+  "dialogs": [
+    {
+      "phase": "A",
+      "type": "alert",
+      "message": "Villa við að vista: Server villa (500) — reyni aftur"
+    },
+    {
+      "phase": "switch",
+      "type": "beforeunload",
+      "message": ""
+    },
+    {
+      "phase": "second",
+      "type": "confirm",
+      "message": "Fundust 1 óvistuð drög frá síðustu lotu. Endurheimta? (Ef hætt er við er drögunum eytt.)"
+    }
+  ],
+  "segmentId": "m68664:para:fs-idm166065136",
+  "storageAfterAFailure": {
+    "saveRetryQueue": "[{\"key\":\"seg:__e2e-fixture__/1/m68664:m68664:para:fs-idm166065136\",\"url\":\"/api/segment-editor/__e2e-fixture__/1/m68664/edit\",\"options\":{\"method\":\"POST\",\"headers\":{\"Content-Type\":\"application/json\"},\"body\":\"{\\\"segmentId\\\":\\\"m68664:para:fs-idm166065136\\\",\\\"originalContent\\\":\\\"__Táknræna sviðið__ inniheldur sérhæft tungumál sem notað er til að tákna þætti stórsæja og smásæja sviðsins. Efnatákn (eins og þau sem notuð eru í lotukerfinu), efnaformúlur og efnajöfnur eru hluti af táknræna sviðinu, ásamt gröfum, teikningum og útreikningum. Þessi tákn gegna mikilvægu hlutverki í efnafræði vegna þess að þau hjálpa til við að túlka hegðun stórsæja sviðsins með tilliti til þátta smásæja sviðsins. Ein af áskorunum fyrir nemendur sem læra efnafræði er að gera sér grein fyrir því að sömu táknin geta táknað mismunandi hluti á stórsæja og smásæja sviðinu og einn af þeim eiginleikum sem gerir efnafræði heillandi er notkun sviðs sem verður að ímynda sér til að útskýra hegðun á sviði sem hægt er að fylgjast með.\\\",\\\"editedContent\\\":\\\"__Táknræna sviðið__ inniheldur sérhæft tungumál sem notað er til að tákna þætti stórsæja og smásæja sviðsins. Efnatákn (eins og þau sem notuð eru í lotukerfinu), efnaformúlur og efnajöfnur eru hluti af táknræna sviðinu, ásamt gröfum, teikningum og útreikningum. Þessi tákn gegna mikilvægu hlutverki í efnafræði vegna þess að þau hjálpa til við að túlka hegðun stórsæja sviðsins með tilliti til þátta smásæja sviðsins. Ein af áskorunum fyrir nemendur sem læra efnafræði er að gera sér grein fyrir því að sömu táknin geta táknað mismunandi hluti á stórsæja og smásæja sviðinu og einn af þeim eiginleikum sem gerir efnafræði heillandi er notkun sviðs sem verður að ímynda sér til að útskýra hegðun á sviði sem hægt er að fylgjast með. [C218PROBEcontrol1797023557995]\\\",\\\"category\\\":\\\"readability\\\",\\\"baseEditId\\\":0,\\\"displayedEditId\\\":null,\\\"displayedEditSha256\\\":null,\\\"clientActionId\\\":\\\"2c520a9b-6447-48ff-937e-55e9acb1789c\\\",\\\"clientActionTime\\\":1797023563983,\\\"handlesUnseenEdit\\\":true,\\\"assists\\\":[],\\\"acceptedSuggestions\\\":[],\\\"baseSha256\\\":\\\"c680c06e986eb0889876c540ff563ac1ff306a4ded3fd1136d260fc10516b6ce\\\"}\",\"credentials\":\"include\"},\"attempts\":1,\"nextRetry\":1797023564992,\"createdAt\":1797023563992,\"qid\":\"1797023563992:0wmuqohfs6f\"}]"
+  },
+  "queueHeldAtSwitch": true,
+  "requestsBeforeReload": 1,
+  "secondPageLoadedAt": 1797023564408,
+  "storageAfter": {
+    "saveRetryQueue": "[]"
+  },
+  "toasts": [
+    "Reyni að vista 1 óvistaðar breytingar...",
+    "Vista tókst eftir endurtilraun"
+  ],
+  "sentinelInPage": false,
+  "textareaCountWithSentinel": 0,
+  "editsOnRow": [
+    {
+      "id": 2,
+      "status": "pending",
+      "editor_username": "c218-a-1797023557995",
+      "editor_id": "77995",
+      "hasSentinel": true
+    }
+  ]
+}

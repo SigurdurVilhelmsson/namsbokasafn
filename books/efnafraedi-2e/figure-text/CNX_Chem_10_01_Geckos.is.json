@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_10_01_Geckos",
- "renderHash": "8562ffb8882184c3",
- "composedHash": "8562ffb8882184c3",
+ "renderHash": "862b6130aa5d414d",
+ "composedHash": "862b6130aa5d414d",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Spatulae": "Spatúlur",
-  "Setae": "Burst"
+  "Spatulae": "Spaðar (spatulae)",
+  "Setae": "Hár (setae)"
  },
  "mtAlternatives": {
   "Spatulae": {

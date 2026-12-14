@@ -1,12 +1,12 @@
 {
  "version": 1,
  "basename": "CNX_Chem_10_06_BdyCntrdCb",
- "renderHash": "5e817a5746932e85",
- "composedHash": "5e817a5746932e85",
+ "renderHash": "c27182e3cfff98a9",
+ "composedHash": "c27182e3cfff98a9",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Body-centered cubic structure": "Miðjusett rúmsgrind"
+  "Body-centered cubic structure": "Miðlæg teningslaga bygging"
  },
  "mtJoined": {
   "status": "single-label",

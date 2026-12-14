@@ -32,17 +32,28 @@
    */
   const FIG_DRAFT_PREFIX = 'fig-draft:';
 
-  /** Module-scoped, tab-agnostic: what a sweep or a restore searches by. */
-  function figDraftPrefix(book, chapter, moduleId) {
-    return FIG_DRAFT_PREFIX + book + '/' + chapter + '/' + moduleId + ':';
+  // §C218: the per-person key builder. CommonJS takes it from user-storage.js; the browser reads it off the
+  // userStorage global, which loads first. Missing there: no builder, and building a key throws.
+  const scopedNamespace =
+    typeof module !== 'undefined' && module.exports
+      ? require('./user-storage').scopedNamespace
+      : root.userStorage && root.userStorage.scopedNamespace;
+
+  /**
+   * One person's drafts of one module, tab-agnostic: what a sweep or a restore searches by (§C218: a draft is
+   * offered only to the person who typed it).
+   * @param {string} userId the signed-in person's id; the builder throws without one
+   */
+  function figDraftPrefix(userId, book, chapter, moduleId) {
+    return scopedNamespace(FIG_DRAFT_PREFIX, userId) + book + '/' + chapter + '/' + moduleId + ':';
   }
 
   /**
    * Tab-scoped: what one tab writes. Two tabs editing one module must not
    * overwrite each other's draft, which is why tabGuard.tabId is in the key.
    */
-  function figDraftKey(book, chapter, moduleId, tabId) {
-    return figDraftPrefix(book, chapter, moduleId) + tabId;
+  function figDraftKey(userId, book, chapter, moduleId, tabId) {
+    return figDraftPrefix(userId, book, chapter, moduleId) + tabId;
   }
 
   /**

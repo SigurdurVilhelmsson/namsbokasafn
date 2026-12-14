@@ -16,6 +16,16 @@ so a config that cannot be used - unreadable, or a key repeated at any depth - f
 figure's prepare, as it fails every figure's compose. `--config` is for tests: the driver
 (tools/figure-run.js) never passes it, so the shipped config is what runs.
 
+`maskSupersample` (§C140 B3; masksupersample.py, figure-text.config.json `_maskSupersample`):
+after strip-text.py has written `artwork.svg` and the empty-file and ruling (W) checks have
+passed, the soft-mask images pdftocairo GENERATED for a figure with an entry are redrawn at
+the entry's factor px/pt from the figure's own vectors and spliced into `artwork.svg`, which
+is otherwise left byte-identical. A figure with no entry is not touched, and its prepare.json
+carries no `maskSupersample` key; one with an entry carries the report (factor, grown,
+unchanged, the box and ink tolerances used, the <mask> count before and after).
+`--config` reaches it as it reaches `artworkEdits`, and an entry that cannot apply fails
+the figure by name.
+
 Exit 0 on success INCLUDING zero blocks (a text-less vector is a real corpus state, not a
 failure); 1 on failure, with `{"error": ..., "warnings": []}` in prepare.json; 2 on a
 usage error.
@@ -87,6 +97,7 @@ import pikepdf                                  # noqa: E402  - after the bootst
 from _deps import read_content                  # noqa: E402
 import svgfix                                   # noqa: E402
 import artworkedits                             # noqa: E402  - §C140 '6' R-15a
+import masksupersample                          # noqa: E402  - §C140 B3
 
 # ⚠️ deliberately NOT `from _deps import OUT`. This tool never reads the shared output
 # directory; it passes FIGTEXT_OUT to its CHILDREN and computes its own paths from
@@ -590,7 +601,8 @@ def glyph_summary(meta):
 
 def prepare(artwork, out_dir, basename, config_path=None):
     """-> the prepare.json payload. Raises PrepareError on a per-figure failure. `config_path` is the
-    policy config whose `artworkEdits` entry (if any) is applied to the staged PDF; None = the shipped one."""
+    policy config whose `artworkEdits` entry (if any) is applied to the staged PDF and whose `maskSupersample`
+    entry (if any) is applied to artwork.svg; None = the shipped one."""
     # 🔴 A STALE artwork.svg MUST NOT BE ABLE TO SATISFY THE CHECK AT THE END OF THIS
     # FUNCTION. `artwork.svg` has a fixed name, so a driver that reuses a directory - or
     # a retry after a failed run - could otherwise have prepare report success against
@@ -637,6 +649,15 @@ def prepare(artwork, out_dir, basename, config_path=None):
     refusal = artwork_transform_refusal(out_dir / 'artwork.pdf')
     if refusal:
         raise PrepareError(refusal)
+    # §C140 B3: the figure's GENERATED soft masks redrawn at the entry's factor px/pt, in artwork.svg,
+    # after the checks above and before anything below reads the file (reference_cost_warnings). A
+    # figure-run recompose re-runs prepare in a fresh directory, so the table read here is what it sees.
+    # A figure with no `maskSupersample` entry is not touched.
+    try:
+        masks = masksupersample.apply_for_figure(
+            out_dir, basename, masksupersample.CONFIG_PATH if config_path is None else config_path)
+    except masksupersample.MaskSupersampleError as exc:
+        raise PrepareError(f'maskSupersample refused: {exc}') from None
 
     glyph_repairs, glyph_unrepaired, glyph_ambiguous = glyph_summary(meta)
 
@@ -664,6 +685,8 @@ def prepare(artwork, out_dir, basename, config_path=None):
     }
     if edits is not None:          # absent when no entry: an unedited figure's prepare.json is unchanged
         payload['artworkEdits'] = edits
+    if masks is not None:          # likewise: absent when the figure has no maskSupersample entry
+        payload['maskSupersample'] = masks
     return payload
 
 
@@ -676,8 +699,8 @@ def parse_args(argv):
     parser.add_argument('--out', required=True,
                         help='this figure\'s own output directory (created if needed)')
     parser.add_argument('--config', default=None,
-                        help='the policy config whose artworkEdits to read (default: '
-                             'figure-text.config.json beside this file; for tests)')
+                        help='the policy config whose artworkEdits and maskSupersample to read '
+                             '(default: figure-text.config.json beside this file; for tests)')
     # argparse exits 2 on an unknown flag and on a valued flag with no value, which is
     # the required behaviour - `tools/lib/parseArgs.js` silently DROPS unknown flags and
     # must not be imitated here.

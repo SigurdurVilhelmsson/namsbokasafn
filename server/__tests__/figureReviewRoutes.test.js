@@ -530,6 +530,33 @@ describe('GET /figures', () => {
     expect(w.decimal.map((d) => d.suggested)).toEqual(['Suðumark 373,15 K']);
   });
 
+  // The page draws the panel read-only for these roles (spec 2026-12-12 pass1-figure-panel-fold §4), so for each role
+  // the answer must match what the two save routes' own guard does.
+  it('says which roles the figure-review hold on the save routes refuses, role by role', async () => {
+    const { ROLES } = require('../constants');
+    const { body } = await invoke(getFiguresH, req());
+    for (const layer of [postBlockLayer, postStateLayer]) {
+      const guard = layer.route.stack
+        .map((l) => l.handle)
+        .find((h) => h.heldBookGuard === 'figure-review');
+      const refused = Object.values(ROLES).filter((role) => {
+        let status = null;
+        const res = { status: (c) => ((status = c), res), json: () => res };
+        guard(req({ user: { ...EDITOR, role } }), res, () => {});
+        return status === 423;
+      });
+      expect(refused.length).toBeGreaterThan(0); // control: figure review is closed on this book
+      expect(body.readOnlyFor).toEqual(refused);
+    }
+  });
+
+  it('names no role on a book whose figure review is open', async () => {
+    const other = 'liffraedi-2e'; // registered by migration 049, not in FIGURE_REVIEW_CLOSED
+    const out = await invoke(getFiguresH, req({ params: { book: other } }));
+    expect(out.status).toBe(200);
+    expect(out.body.readOnlyFor).toEqual([]);
+  });
+
   it('an unregistered book is a clean 404, not a 500', async () => {
     // ⚠️ NOT a real slug: migration 049 registers all six, so any of them would
     // pass the lookup and this would assert nothing. book_id is a live foreign

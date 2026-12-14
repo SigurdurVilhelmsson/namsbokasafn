@@ -12,6 +12,13 @@
 (function (root) {
   'use strict';
 
+  // §C218: the per-person key builder. CommonJS takes it from user-storage.js; the browser reads it off the
+  // userStorage global (ruling R1), which loads first. Missing there: no builder, and the owner below fails closed.
+  const scopedNamespace =
+    typeof module !== 'undefined' && module.exports
+      ? require('./user-storage').scopedNamespace
+      : root.userStorage && root.userStorage.scopedNamespace;
+
   // G1.1 (spec §5.18 row 5; plan decision 27): the queue is shared, so a segment save or an MT accept is marked
   // replayed on WHICHEVER page replays it, the Pass 2 editor's included. Pass 2's own keys get no policy.
   const DEFAULT_KEY_POLICIES = Object.freeze([
@@ -19,7 +26,21 @@
     Object.freeze({ prefix: 'acc:', markReplayed: true }),
   ]);
 
+  /**
+   * @param {object} deps
+   * @param {{
+   *   ready: () => Promise<string|null>,
+   *   userId: () => string|null,
+   *   signedInNow: () => Promise<string|null|undefined>
+   * }} deps.owner who is signed in (the userStorage helper fits). Read at USE time, never latched: every storage
+   *   key is built from owner.userId() at that moment, and with no id a load returns [] and a save writes nothing.
+   *   A replay first asks signedInNow(). The owner's id: the replay is sent. Someone else's id, or null (signed
+   *   out): this instance's replays stop for good and storage is left untouched. An unknown answer (undefined, or
+   *   the lookup rejected) sends nothing and counts as one failed attempt of that replay, as a network failure
+   *   does (controller ruling R5).
+   */
   function createSaveRetry(deps) {
+    const owner = deps.owner;
     const fetchFn = deps.fetch;
     const storage = deps.storage;
     const setTimeoutFn = deps.setTimeout;
@@ -27,14 +48,49 @@
     const now = deps.now;
     const toast = deps.toast;
 
-    const STORAGE_KEY = 'saveRetryQueue';
+    const STORAGE_NS = 'saveRetryQueue:';
     const MAX_ATTEMPTS = 3;
     const BACKOFF_BASE = 1000; // 1s, 2s, 4s
     const EXPIRY_MS = 60 * 60 * 1000; // 1 hour
 
     const activeTimers = {};
 
-    const PARKED_KEY = 'saveRetryParked';
+    const PARKED_NS = 'saveRetryParked:';
+    // Set when signedInNow() definitively names someone other than the page's owner (another id, or null for
+    // signed out): this instance replays nothing afterwards. An unknown answer never sets it (R5).
+    let stopped = false;
+    // R7: the rejection of a failed save that was NOT queued. Not retryable, so the editor's alert shows. Wording
+    // approved by [USER] on 2026-12-11.
+    const NOT_QUEUED_MESSAGE = 'Vista mistókst. Vinsamlegast reyndu aftur.';
+
+    // The attempt count as every 'eftir N tilraunir' toast says it: '1 tilraun' for one attempt, else 'N tilraunir'
+    // ([USER] 2026-12-11, twice). N is at most MAX_ATTEMPTS (3) for every item this module writes, so 21 (which
+    // Icelandic would also put in the singular) cannot arise from them; only a stored item whose count something else
+    // wrote could carry it into the load-time park, which passes the stored count on unchecked. The ruling is N === 1.
+    function attemptsPhrase(n) {
+      return n === 1 ? '1 tilraun' : n + ' tilraunir';
+    }
+
+    // The load-time retry toast's count, as it says it: '1 óvistaða breytingu' for one item, else 'N óvistaðar
+    // breytingar' ([USER] 2026-12-12, D11). The ruling is N === 1, as attemptsPhrase's; Icelandic also puts 21, 31, ...
+    // (not 11) in the singular, and the ruling does not cover those, so they are not handled.
+    function unsavedPhrase(n) {
+      return n === 1 ? '1 óvistaða breytingu' : n + ' óvistaðar breytingar';
+    }
+
+    // The storage key for this person, from the owner at this moment; null when nobody is known.
+    function keyFor(namespace) {
+      const id = owner.userId();
+      return typeof id === 'string' && id !== '' ? scopedNamespace(namespace, id) : null;
+    }
+
+    function stopReplays() {
+      stopped = true;
+      Object.keys(activeTimers).forEach(function (k) {
+        clearTimeoutFn(activeTimers[k]);
+        delete activeTimers[k];
+      });
+    }
     const PARKED_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000; // the drafts' window (tabGuard.js)
     const keyPolicies = [];
 
@@ -97,28 +153,47 @@
     // owner instead of being dropped with a toast.
     // ----------------------------------------------------------------
 
+    // A stored list as this module writes it: an array of objects with a string key. Anything else in storage
+    // reads as [], and an element of any other shape is skipped, so the valid items beside it are kept (a later
+    // save of the list then drops only the corrupt element). loadQueue asks for an options object too (R10).
+    function storedList(raw) {
+      const list = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(list)) return [];
+      return list.filter(function (x) {
+        return x !== null && typeof x === 'object' && typeof x.key === 'string';
+      });
+    }
+
     function loadParked() {
       try {
-        const raw = storage.getItem(PARKED_KEY);
-        const list = raw ? JSON.parse(raw) : [];
-        return Array.isArray(list) ? list : [];
+        const k = keyFor(PARKED_NS);
+        if (k === null) return [];
+        return storedList(storage.getItem(k));
       } catch {
         // parse error: nothing usable is parked
         return [];
       }
     }
 
+    // true when the list reached storage (written, or removed when empty); false when it did not (no key, or the
+    // write failed, typically a full storage).
     function saveParked(list) {
       try {
-        if (list.length === 0) storage.removeItem(PARKED_KEY);
-        else storage.setItem(PARKED_KEY, JSON.stringify(list));
+        const k = keyFor(PARKED_NS);
+        if (k === null) return false;
+        if (list.length === 0) storage.removeItem(k);
+        else storage.setItem(k, JSON.stringify(list));
+        return true;
       } catch {
         toast('Geymsla í vafra er full — endurtilraunir gætu glatast.', 'error');
+        return false;
       }
     }
 
     // exhaustedAttempts: the attempt count when a 5xx or a network failure left no attempt (decision 28), else null.
     // status: the HTTP status answered, or null when no answer reached the page (network failures).
+    // Returns whether the parked copy reached storage. Only then does the page say the text was kept and hand it
+    // to the owner's hook (R9): a caller that still holds the item keeps it when this is false.
     function park(stored, status, data, exhaustedAttempts) {
       const item = {
         key: stored.key,
@@ -133,14 +208,15 @@
         return p.key !== item.key;
       });
       list.push(item);
-      saveParked(list);
+      if (!saveParked(list)) return false;
       toast(
         exhaustedAttempts
           ? // Wording added 2026-11-04 and approved as written by [USER] the same day (index § Answers, "Later
-            // answers"). It shows for a replay that 5xx answers exhausted and one that network failures exhausted.
+            // answers"); one attempt is '1 tilraun' ([USER] 2026-12-11). It shows for a replay that 5xx answers
+            // exhausted, one that network failures exhausted, and an item the owner's page will not replay (R6).
             'Vista mistókst eftir ' +
-              exhaustedAttempts +
-              ' tilraunir — textinn var geymdur og birtist aftur í bútnum.'
+              attemptsPhrase(exhaustedAttempts) +
+              ' — textinn var geymdur og birtist aftur í bútnum.'
           : // Wording approved by [USER] 2026-11-04 (index decision 13).
             'Vistun var hafnað — textinn var geymdur og birtist aftur í bútnum.',
         'error',
@@ -154,6 +230,7 @@
           // the owner's hook failing must not lose the text: it stays parked
         }
       }
+      return true;
     }
 
     function takeParked(prefix, options) {
@@ -186,8 +263,13 @@
 
     function loadQueue() {
       try {
-        const raw = storage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
+        const k = keyFor(STORAGE_NS);
+        if (k === null) return [];
+        // R10: a queue item also needs its options, an object (the park and the replay both read them). An element
+        // without them is skipped like any other bad element, so it costs nothing beside it.
+        return storedList(storage.getItem(k)).filter(function (x) {
+          return x.options !== null && typeof x.options === 'object';
+        });
       } catch {
         // parse error
         return [];
@@ -196,7 +278,9 @@
 
     function saveQueue(queue) {
       try {
-        storage.setItem(STORAGE_KEY, JSON.stringify(queue));
+        const k = keyFor(STORAGE_NS);
+        if (k === null) return;
+        storage.setItem(k, JSON.stringify(queue));
       } catch {
         toast('Geymsla í vafra er full — endurtilraunir gætu glatast.', 'error');
       }
@@ -276,100 +360,202 @@
     }
 
     function executeRetry(queueItem) {
+      if (stopped) return;
       const delay = BACKOFF_BASE * Math.pow(2, queueItem.attempts - 1);
 
       activeTimers[queueItem.key] = setTimeoutFn(function () {
         delete activeTimers[queueItem.key];
+        if (stopped) return;
 
         // Only the CURRENT entry for this key may fire (silent abort otherwise:
         // a superseded retry is a correct non-event).
-        const stored = currentEntry(queueItem.key, queueItem.qid);
-        if (!stored) return;
+        if (!currentEntry(queueItem.key, queueItem.qid)) return;
 
-        fetchFn(stored.url, replayOptions(stored))
-          .then(function (response) {
-            // Re-check: a newer save may have replaced (or a cross-tab success
-            // purged) this key's entry while the fetch was in flight. If so,
-            // this stale completion must not touch the queue or toast.
-            if (!currentEntry(stored.key, stored.qid)) return;
-            if (response.ok) {
-              removeFromQueue(stored.key);
-              toast('Vista t\u00F3kst eftir endurtilraun', 'success');
-              const onReplayed = policyFor(stored.key).onReplayed;
-              if (onReplayed) {
-                // The item as queued (the body without the replay's mark), and the parsed answer, or null when the
-                // answer is not JSON. The save succeeded: the owner's hook failing changes nothing here.
-                const item = { key: stored.key, url: stored.url, body: stored.options.body };
-                const hand = function (data) {
-                  try {
-                    onReplayed(item, data);
-                  } catch {
-                    // the replay landed and its toast showed; nothing to undo
-                  }
-                };
-                return response.json().then(hand, function () {
-                  hand(null);
-                });
-              }
-            } else if (isRetryableResponse(response) && stored.attempts < MAX_ATTEMPTS) {
-              stored.attempts++;
-              stored.nextRetry = now() + BACKOFF_BASE * Math.pow(2, stored.attempts - 1);
-              queueForRetry(stored);
-            } else if (policyFor(stored.key).parkRefused) {
-              // Spec §5.6: ANY non-5xx answer to a replay keeps the text (decision 28), not only a 409; and so
-              // does a 5xx that exhausts MAX_ATTEMPTS ([USER] 2026-11-04). A key with no policy falls through to
-              // today's toast-and-drop below.
-              const exhaustedAttempts = isRetryableResponse(response) ? stored.attempts : null;
-              removeFromQueue(stored.key);
-              return response.json().then(
-                function (data) {
-                  park(stored, response.status, data, exhaustedAttempts);
-                },
-                function () {
-                  park(stored, response.status, null, exhaustedAttempts);
-                }
-              );
-            } else {
-              removeFromQueue(stored.key);
-              toast(
-                'Vista mist\u00F3kst eftir ' +
-                  stored.attempts +
-                  ' tilraunir. Vinsamlegast reyndu aftur.',
-                'error',
-                true
-              );
-            }
+        // §C218: ask who is signed in NOW. Only the page's owner gets the replay sent. A definitive answer that is
+        // not the owner (another id, or null: signed out) ends this instance's replays, and storage stays as it is
+        // for its owner. An unknown answer (R5: the lookup failed, typically in the very outage that queued the
+        // save) is not a change of person: it sends nothing and counts as one failed attempt of this replay.
+        return Promise.resolve()
+          .then(function () {
+            return owner.signedInNow();
           })
-          .catch(function (err) {
-            // Same stale-completion re-check as the success branch above.
-            if (!currentEntry(stored.key, stored.qid)) return;
-            if (isRetryableError(err) && stored.attempts < MAX_ATTEMPTS) {
-              stored.attempts++;
-              stored.nextRetry = now() + BACKOFF_BASE * Math.pow(2, stored.attempts - 1);
-              queueForRetry(stored);
-            } else if (isRetryableError(err) && policyFor(stored.key).parkRefused) {
-              // [USER] 2026-11-04 (decision 28): network failures that exhaust MAX_ATTEMPTS keep the text too,
-              // as an exhausted 5xx does. No answer reached the page, so the parked item has status null: that is
-              // how it says "network". A key with no policy falls through to today's toast-and-drop below.
-              removeFromQueue(stored.key);
-              park(stored, null, null, stored.attempts);
-            } else {
-              removeFromQueue(stored.key);
-              toast(
-                'Vista mist\u00F3kst eftir ' +
-                  stored.attempts +
-                  ' tilraunir. Vinsamlegast reyndu aftur.',
-                'error',
-                true
-              );
+          .catch(function () {
+            return undefined;
+          })
+          .then(function (who) {
+            if (stopped) return;
+            const mine = owner.userId();
+            if (who === null || (typeof who === 'string' && who !== mine)) {
+              stopReplays();
+              return;
             }
+            // The await above is a new gap: the entry may have been superseded or purged during it.
+            const stored = currentEntry(queueItem.key, queueItem.qid);
+            if (!stored) return;
+            if (who !== mine) {
+              retryOrKeep(stored); // unknown: nothing is sent
+              return;
+            }
+            fireReplay(stored);
           });
       }, delay);
+    }
+
+    // A replay that could not be sent (a network failure, or an unknown sign-in answer, R5): try again with the
+    // backoff while attempts remain. Out of attempts, a key whose policy keeps text parks it (decision 28); any
+    // other key is dropped with today's toast. `stored` must be the live entry (currentEntry).
+    function retryOrKeep(stored) {
+      if (stored.attempts < MAX_ATTEMPTS) {
+        stored.attempts++;
+        stored.nextRetry = now() + BACKOFF_BASE * Math.pow(2, stored.attempts - 1);
+        queueForRetry(stored);
+      } else if (policyFor(stored.key).parkRefused) {
+        // [USER] 2026-11-04 (decision 28): network failures that exhaust MAX_ATTEMPTS keep the text too, as an
+        // exhausted 5xx does. No answer reached the page, so the parked item has status null: that is how it says
+        // "network". A key with no policy falls through to today's toast-and-drop below.
+        // R9: parked first, and removed from the queue only once the parked copy reached storage, so a park that
+        // could not be written leaves the item queued for the owner's next page.
+        if (park(stored, null, null, stored.attempts)) removeFromQueue(stored.key);
+      } else {
+        removeFromQueue(stored.key);
+        toast(
+          'Vista mistókst eftir ' +
+            attemptsPhrase(stored.attempts) +
+            '. Vinsamlegast reyndu aftur.',
+          'error',
+          true
+        );
+      }
+    }
+
+    function fireReplay(stored) {
+      fetchFn(stored.url, replayOptions(stored))
+        .then(function (response) {
+          // Re-check: a newer save may have replaced (or a cross-tab success
+          // purged) this key's entry while the fetch was in flight. If so,
+          // this stale completion must not touch the queue or toast.
+          if (!currentEntry(stored.key, stored.qid)) return;
+          if (response.ok) {
+            removeFromQueue(stored.key);
+            toast('Vista t\u00F3kst eftir endurtilraun', 'success');
+            const onReplayed = policyFor(stored.key).onReplayed;
+            if (onReplayed) {
+              // The item as queued (the body without the replay's mark), and the parsed answer, or null when the
+              // answer is not JSON. The save succeeded: the owner's hook failing changes nothing here.
+              const item = { key: stored.key, url: stored.url, body: stored.options.body };
+              const hand = function (data) {
+                try {
+                  onReplayed(item, data);
+                } catch {
+                  // the replay landed and its toast showed; nothing to undo
+                }
+              };
+              return response.json().then(hand, function () {
+                hand(null);
+              });
+            }
+          } else if (isRetryableResponse(response) && stored.attempts < MAX_ATTEMPTS) {
+            stored.attempts++;
+            stored.nextRetry = now() + BACKOFF_BASE * Math.pow(2, stored.attempts - 1);
+            queueForRetry(stored);
+          } else if (policyFor(stored.key).parkRefused) {
+            // Spec §5.6: ANY non-5xx answer to a replay keeps the text (decision 28), not only a 409; and so
+            // does a 5xx that exhausts MAX_ATTEMPTS ([USER] 2026-11-04). A key with no policy falls through to
+            // today's toast-and-drop below.
+            const exhaustedAttempts = isRetryableResponse(response) ? stored.attempts : null;
+            removeFromQueue(stored.key);
+            return response.json().then(
+              function (data) {
+                park(stored, response.status, data, exhaustedAttempts);
+              },
+              function () {
+                park(stored, response.status, null, exhaustedAttempts);
+              }
+            );
+          } else {
+            removeFromQueue(stored.key);
+            toast(
+              'Vista mist\u00F3kst eftir ' +
+                attemptsPhrase(stored.attempts) +
+                '. Vinsamlegast reyndu aftur.',
+              'error',
+              true
+            );
+          }
+        })
+        .catch(function (err) {
+          // Same stale-completion re-check as the success branch above.
+          if (!currentEntry(stored.key, stored.qid)) return;
+          if (isRetryableError(err)) {
+            retryOrKeep(stored); // a network failure: retried, then parked or dropped
+          } else {
+            removeFromQueue(stored.key);
+            toast(
+              'Vista mist\u00F3kst eftir ' +
+                attemptsPhrase(stored.attempts) +
+                '. Vinsamlegast reyndu aftur.',
+              'error',
+              true
+            );
+          }
+        });
     }
 
     // ----------------------------------------------------------------
     // PUBLIC API
     // ----------------------------------------------------------------
+
+    /**
+     * Queue a failed first attempt for replay, for the person who made it. Rejects, queueing nothing, when nobody
+     * is signed in or this instance has been stopped (§C218), and when the person signed in now is not the page's
+     * owner (R14).
+     */
+    function queueFailedSave(key, url, options) {
+      return owner.ready().then(function (id) {
+        if (stopped || typeof id !== 'string' || id === '') {
+          return Promise.reject(new Error('no owner'));
+        }
+        // R14 (INT-2 path a): ask who is signed in NOW, as a replay does. In a stale tab the page's owner is A while B
+        // has signed in since, and a save B makes there would be queued under A and replayed by A's next page as A's
+        // edit. Someone else, or nobody: this instance stops, as a replay that hears the same stops it, and nothing
+        // is queued, so the save rejects with the R7 message and the pane keeps its text. An unknown answer (the
+        // lookup failed, often in the very outage that failed the save) queues, as before.
+        return Promise.resolve()
+          .then(function () {
+            return owner.signedInNow();
+          })
+          .catch(function () {
+            return undefined;
+          })
+          .then(function (who) {
+            if (stopped) return Promise.reject(new Error('stopped'));
+            if (who === null || (typeof who === 'string' && who !== owner.userId())) {
+              stopReplays();
+              return Promise.reject(new Error('not the owner'));
+            }
+            enqueueFailedSave(key, url, options);
+          });
+      });
+    }
+
+    // The failed save as a queue item, its replay scheduled; queueFailedSave decides whether it may be queued.
+    function enqueueFailedSave(key, url, options) {
+      queueForRetry({
+        key: key,
+        url: url,
+        options: {
+          method: options.method,
+          headers: options.headers,
+          body: options.body,
+          credentials: options.credentials,
+        },
+        attempts: 1,
+        nextRetry: now() + BACKOFF_BASE,
+        createdAt: now(),
+        qid: now() + ':' + Math.random().toString(36).slice(2),
+      });
+      toast('Vista mist\u00F3kst \u2014 reyni aftur...', 'error');
+    }
 
     /**
      * Attempt a save with retry on failure.
@@ -387,25 +573,16 @@
           }
 
           if (isRetryableResponse(response)) {
-            const queueItem = {
-              key: key,
-              url: url,
-              options: {
-                method: options.method,
-                headers: options.headers,
-                body: options.body,
-                credentials: options.credentials,
+            return queueFailedSave(key, url, options).then(
+              function () {
+                return Promise.reject(
+                  new Error('Server villa (' + response.status + ') \u2014 reyni aftur')
+                );
               },
-              attempts: 1,
-              nextRetry: now() + BACKOFF_BASE,
-              createdAt: now(),
-              qid: now() + ':' + Math.random().toString(36).slice(2),
-            };
-            queueForRetry(queueItem);
-            toast('Vista mist\u00F3kst \u2014 reyni aftur...', 'error');
-
-            return Promise.reject(
-              new Error('Server villa (' + response.status + ') \u2014 reyni aftur')
+              function () {
+                // R7: nothing was queued, so it must not say it will retry, nor read as retryable (no .status).
+                return Promise.reject(new Error(NOT_QUEUED_MESSAGE));
+              }
             );
           }
 
@@ -437,46 +614,75 @@
         .catch(function (err) {
           // Network failure (TypeError from fetch)
           if (isRetryableError(err) && !err.status) {
-            const queueItem = {
-              key: key,
-              url: url,
-              options: {
-                method: options.method,
-                headers: options.headers,
-                body: options.body,
-                credentials: options.credentials,
+            return queueFailedSave(key, url, options).then(
+              function () {
+                return Promise.reject(err);
               },
-              attempts: 1,
-              nextRetry: now() + BACKOFF_BASE,
-              createdAt: now(),
-              qid: now() + ':' + Math.random().toString(36).slice(2),
-            };
-            queueForRetry(queueItem);
-            toast('Vista mist\u00F3kst \u2014 reyni aftur...', 'error');
+              function () {
+                // R7: nothing was queued, so the failure must not read as retryable.
+                return Promise.reject(new Error(NOT_QUEUED_MESSAGE));
+              }
+            );
           }
           return Promise.reject(err);
         });
     }
 
     /**
-     * Process any pending items in the queue (called on page load).
+     * Process any pending items in the queue (called on page load), once the signed-in person is known.
+     * @returns {Promise<void>} never rejects; does nothing when nobody is signed in
      */
     function processQueue() {
+      // The whole run is guarded: a throw from ready() or from the run itself resolves quietly.
+      return Promise.resolve()
+        .then(function () {
+          return owner.ready();
+        })
+        .then(runProcessQueue)
+        .catch(function () {});
+    }
+
+    function runProcessQueue(id) {
+      if (stopped || typeof id !== 'string' || id === '') return;
       const queue = loadQueue();
       const nowMs = now();
       const active = [];
+      const toPark = [];
 
       for (let i = 0; i < queue.length; i++) {
         const item = queue[i];
-        // Expire old items
-        if (nowMs - item.createdAt > EXPIRY_MS) continue;
-        // Skip if max attempts exceeded
-        if (item.attempts >= MAX_ATTEMPTS) continue;
+        // R8: the drafts' 7-day window bounds the queue too. An item created longer ago than that is dropped: not
+        // parked, no toast, no onParked.
+        if (nowMs - item.createdAt > PARKED_MAX_AGE_MS) continue;
+        // R6: an item older than EXPIRY_MS or out of attempts is never replayed (a body that old must not
+        // overwrite newer work), and the owner's page never drops it silently: under a key whose policy keeps
+        // text it is parked, as an exhausted replay is (decision 28). A key with no such policy is dropped.
+        if (nowMs - item.createdAt > EXPIRY_MS || item.attempts >= MAX_ATTEMPTS) {
+          if (policyFor(item.key).parkRefused) toPark.push(item);
+          continue;
+        }
         active.push(item);
       }
 
-      // Update queue to only active items
-      saveQueue(active);
+      // Parked before the queue is rewritten. An item whose park did not reach storage (R9) or threw (R10, each
+      // park guarded on its own) stays in the rewritten queue, unreplayed, for the next load; the run goes on.
+      const unparked = [];
+      for (let p = 0; p < toPark.length; p++) {
+        let parked = false;
+        try {
+          parked = park(toPark[p], null, null, toPark[p].attempts);
+        } catch {
+          parked = false;
+        }
+        if (!parked) unparked.push(toPark[p]);
+      }
+
+      // Update queue: the active items and those that could not be parked, in their stored order
+      saveQueue(
+        queue.filter(function (item) {
+          return active.indexOf(item) !== -1 || unparked.indexOf(item) !== -1;
+        })
+      );
 
       const parked = loadParked();
       const fresh = parked.filter(function (p) {
@@ -485,10 +691,7 @@
       if (fresh.length !== parked.length) saveParked(fresh);
 
       if (active.length > 0) {
-        toast(
-          'Reyni a\u00F0 vista ' + active.length + ' \u00F3vista\u00F0ar breytingar...',
-          'info'
-        );
+        toast('Reyni að vista ' + unsavedPhrase(active.length) + '...', 'info');
         for (let j = 0; j < active.length; j++) {
           active[j].attempts++;
           executeRetry(active[j]);
@@ -558,7 +761,21 @@
       return toast;
     }
 
+    // Fail closed when the userStorage helper did not load: no id, so nothing is queued or replayed.
+    const owner = root.userStorage || {
+      ready: function () {
+        return Promise.resolve(null);
+      },
+      userId: function () {
+        return null;
+      },
+      signedInNow: function () {
+        return Promise.resolve(undefined);
+      },
+    };
+
     root.saveRetry = createSaveRetry({
+      owner: owner,
       fetch: root.fetch.bind(root),
       storage: root.localStorage,
       setTimeout: root.setTimeout.bind(root),

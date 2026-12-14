@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_04_03_moleratio1_img",
- "renderHash": "83579cac729b2c01",
- "composedHash": "83579cac729b2c01",
+ "renderHash": "8219e436fa787a90",
+ "composedHash": "8219e436fa787a90",
  "composedVersion": "6",
- "composerVersion": "1",
+ "composerVersion": "6",
  "blocks": {
   "Moles of Al": "Mól af Al",
   "Moles of I2": "Mól af I2",
-  "Stoichiometric |factor": "Efnajöfnustuðull"
+  "Stoichiometric |factor": "Hlutfallaþáttur"
  }
 }

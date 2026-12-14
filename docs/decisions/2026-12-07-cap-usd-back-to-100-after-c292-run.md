@@ -1,7 +1,7 @@
 # Decision: the paid-AI ceiling CAP_USD returns from USD 150 to USD 100 after §C292's five-segment re-request
 
 - **Date:** 2026-12-07
-- **Status:** Accepted
+- **Status:** Superseded by `docs/decisions/2026-12-12-cap-usd-raised-to-150-for-lattice-rerequest.md` (`CAP_USD` USD 150 for a one-segment re-request, on that run's branch only)
 - **Context owners:** [USER] (ruled in chat on 2026-12-07 that the raise was for this run and returns to USD 100
   afterwards, option (a) of Q2 in the register's 2026-12-06 overnight ⏸ block); [CODE] measured the run and the
   ledger below

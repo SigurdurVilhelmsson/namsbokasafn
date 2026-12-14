@@ -1,16 +1,16 @@
 {
  "version": 1,
  "basename": "CNX_Chem_11_03_gasdissolv",
- "renderHash": "b3facf1ad023c61e",
- "composedHash": "b3facf1ad023c61e",
+ "renderHash": "d872f7ea9f7cc2f5",
+ "composedHash": "d872f7ea9f7cc2f5",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "methane": "metan",
   "oxygen": "súrefni",
   "carbon|monoxide": "kolmónoxíð",
   "nitrogen": "köfnunarefni",
-  "helium": "helín",
+  "helium": "helíum",
   "Temperature (°C)": "Hitastig (°C)",
   "Solubility (10–3 mol L–1)": "Leysni (10–3 mól L–1)"
  },

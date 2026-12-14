@@ -1,0 +1,25 @@
+{"file":"CNX_Chem_01_01_Electrolys_IS.svg","masks":539,"rewritten":539}
+{"file":"CNX_Chem_01_05_Measure_IS.svg","masks":56,"rewritten":56}
+{"file":"CNX_Chem_03_01_brain-ec0b_IS.svg","masks":3,"rewritten":3}
+{"file":"CNX_Chem_02_02_Rutherford_IS.svg","masks":1,"rewritten":1}
+{"file":"CNX_Chem_02_03_AtomSize_IS.svg","masks":1,"rewritten":1}
+{"file":"CNX_Chem_04_05_combustion_IS.svg","masks":23,"rewritten":23}
+{"file":"CNX_Chem_05_02_Calorim2_IS.svg","masks":3,"rewritten":3}
+{"file":"CNX_Chem_05_02_Calorim_IS.svg","masks":6,"rewritten":6}
+{"file":"CNX_Chem_04_04_limiting_IS.svg","masks":12,"rewritten":12}
+{"file":"CNX_Chem_17_05_Lead_IS.svg","masks":4,"rewritten":4}
+{"file":"CNX_Chem_21_06_Damage1_IS.svg","masks":31,"rewritten":31}
+{"file":"CNX_Chem_02_01_Dalton3_IS.svg","masks":47,"rewritten":47}
+{"file":"CNX_Chem_05_03_Summit_IS.svg","masks":2,"rewritten":2}
+{"file":"CNX_Chem_11_04_LabDistill_IS.svg","masks":36,"rewritten":36}
+{"file":"CNX_Chem_05_01_HotCold_IS.svg","masks":160,"rewritten":160}
+{"file":"CNX_Chem_20_04_kevpoly_IS.svg","masks":319,"rewritten":319}
+{"file":"CNX_Chem_21_04_CritMass_IS.svg","masks":24,"rewritten":24}
+{"file":"CNX_Chem_11_04_ionpair_IS.svg","masks":33,"rewritten":33}
+{"file":"CNX_Chem_02_04_Isomers2_IS.svg","masks":4,"rewritten":4}
+{"file":"CNX_Chem_17_05_LiIon_IS.svg","masks":35,"rewritten":35}
+{"file":"CNX_Chem_18_05_Electrolys_IS.svg","masks":539,"rewritten":539}
+{"file":"CNX_Chem_20_04_DNA_IS.svg","masks":2,"rewritten":2}
+{"file":"CNX_Chem_21_03_Radiation_IS.svg","masks":1,"rewritten":1}
+{"file":"CNX_Chem_21_05_SmokeAlarm_IS.svg","masks":10,"rewritten":10}
+DONE 24

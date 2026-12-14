@@ -42,6 +42,7 @@ sys.path.insert(0, str(HERE / 'pylibs'))
 os.environ.setdefault('FIGTEXT_PYLIBS', str(HERE / 'pylibs'))
 
 import svgout                                   # noqa: E402
+import figcolour                                # noqa: E402
 import figsym                                   # noqa: E402
 import figis                                    # noqa: E402
 import fontsubset                               # noqa: E402
@@ -507,6 +508,22 @@ check('Y3b (n51) the four-face metadata names exactly Regular, Bold, Italic, Bol
 _meta_b = figsym.metadata_element(((True, False),))
 check('Y3c (n51) a Bold-only FigSym figure\'s metadata names STIXGeneral-Bold alone',
       'is a subset of STIXGeneral-Bold from STIX Fonts 1.1.0' in _meta_b, _meta_b[:120])
+
+# --- figure register ㉓: a labelPlacements `halo` is the letters' outline in the artwork's black, painted BEHIND the fill ----
+svg_h = compose_svg([item('Ljos', 10.0, 10.0, block=1, line=0, seg=0, halo=1.4),
+                     item('Ljos', 10.0, 30.0, block=2, line=0, seg=0)])
+parses(svg_h, 'H the halo SVG parses as XML')
+raw_h = re.findall(r'<text ([^>]*)>', svg_h)
+check('H1 an item with a halo carries a black stroke of that width, round joins, painted before the fill',
+      len(raw_h) == 2 and 'stroke="#231f20" stroke-width="1.400" stroke-linejoin="round" paint-order="stroke"' in raw_h[0],
+      repr(raw_h[:1]))
+check('H2 CONTROL an item without one is the same element with no stroke at all',
+      len(raw_h) == 2 and 'stroke' not in raw_h[1]
+      and re.sub(r' (?:stroke[a-z-]*|paint-order|y)="[^"]*"', '', raw_h[0]) == re.sub(r' y="[^"]*"', '', raw_h[1]),
+      repr(raw_h))
+check('H3 HALO is the artwork\'s own black: K = 1 as figcolour converts it',
+      svgout.HALO == '#%02x%02x%02x' % tuple(round(v * 255) for v in figcolour.fill_rgb(['cmyk', 0, 0, 0, 1])),
+      svgout.HALO)
 
 print('ALL PASS' if not FAILED else f'{len(FAILED)} FAILED: ' + ', '.join(FAILED))
 sys.exit(1 if FAILED else 0)

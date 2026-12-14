@@ -1,0 +1,4700 @@
+[
+ {
+  "file": "appendices/m68860.cnxml",
+  "mid": "fs-idm174022560",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_BB_Dependence_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "appendices/m68860.cnxml",
+  "mid": "fs-idp112843584",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_BB_Function_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "appendices/m68863.cnxml",
+  "mid": "fs-idm271037008",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_EE_Density_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "appendices/m68863.cnxml",
+  "mid": "fs-idm60922784",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_EE_Vapor_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "appendices/m68863.cnxml",
+  "mid": "fs-idm370140880",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_EE_WaterpKw_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp39359664",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_HH_1sacetic_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp70710144",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_HH_1sarsenic_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idm48016224",
+  "cls": "",
+  "src": "CNX_Chem_00_HH_chemform1_img_IS.svg",
+  "translated": true,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp4864560",
+  "cls": "",
+  "src": "CNX_Chem_00_HH_chemform2_img_IS.svg",
+  "translated": true,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp239313744",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_HH_1sarsenous_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp263282816",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_HH_1sboric_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp248805232",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_HH_1scarbonic_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp18339488",
+  "cls": "",
+  "src": "CNX_Chem_00_HH_chemform3_img_IS.svg",
+  "translated": true,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp228303184",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_HH_1sformic_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp263356416",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_HH_1shydrazoi_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp97395280",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_HH_1shydroper_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp99032000",
+  "cls": "",
+  "src": "CNX_Chem_00_HH_chemform4_img_IS.svg",
+  "translated": true,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp101833664",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_HH_1shydrosul_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp104543264",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_HH_1scyanic_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp17547328",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_HH_1snitrous_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp130935984",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_HH_1soxalic_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp216752880",
+  "cls": "",
+  "src": "CNX_Chem_00_HH_chemform5_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp124453136",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_HH_1sphosphor_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp144257472",
+  "cls": "",
+  "src": "CNX_Chem_00_HH_chemform6_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp268867536",
+  "cls": "",
+  "src": "CNX_Chem_00_HH_chemform7_img_IS.svg",
+  "translated": true,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp15659296",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_HH_1sphospho2_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idm34225056",
+  "cls": "",
+  "src": "CNX_Chem_00_HH_chemform8_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp138875280",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_HH_1ssulfurou_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68866.cnxml",
+  "mid": "fs-idp99066272",
+  "cls": "",
+  "src": "CNX_Chem_00_HH_chemform9_img_IS.svg",
+  "translated": true,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68867.cnxml",
+  "mid": "fs-idp166511952",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_II_lsammonia_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68867.cnxml",
+  "mid": "fs-idp219179584",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_II_lsdimethyl_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68867.cnxml",
+  "mid": "fs-idp47327760",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_II_lsmethylam_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68867.cnxml",
+  "mid": "fs-idp95503040",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_II_lsphenylam_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "appendices/m68867.cnxml",
+  "mid": "fs-idm31160096",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_00_II_lstrimethy_img.jpg",
+  "translated": false,
+  "placement": "in-entry",
+  "parent": "entry"
+ },
+ {
+  "file": "ch01/m68690.cnxml",
+  "mid": "fs-idm244068192",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_01_05_SigDigits5_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch01/m68690.cnxml",
+  "mid": "fs-idp40720144",
+  "cls": "",
+  "src": "CNX_Chem_01_05_SigDigits1_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch01/m68690.cnxml",
+  "mid": "fs-idm113793344",
+  "cls": "",
+  "src": "CNX_Chem_01_05_SigDigits2_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch01/m68690.cnxml",
+  "mid": "fs-idp29412624",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_01_05_SigDigits3_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch01/m68690.cnxml",
+  "mid": "fs-idm330284704",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_01_05_SigDigits4_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch01/m68690.cnxml",
+  "mid": "fs-idm332426528",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_01_04_CylRebar_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch01/m68690.cnxml",
+  "mid": "fs-idm283007920",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_01_04_CylGold_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch01/m68690.cnxml",
+  "mid": "fs-idp94481888",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_01_05_Archer2_img_IS.svg",
+  "translated": true,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch02/m68685.cnxml",
+  "mid": "fs-idp71137024",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_02_01_Dalton6_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch02/m68685.cnxml",
+  "mid": "fs-idp149298560",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_02_01_Dalton8_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch02/m68685.cnxml",
+  "mid": "fs-idp159684336",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_02_01_Dalton10_img_IS.svg",
+  "translated": true,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch02/m68693.cnxml",
+  "mid": "fs-idm94851696",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_02_04_Question3a_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch02/m68693.cnxml",
+  "mid": "fs-idm161278736",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_02_04_Question3b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch02/m68693.cnxml",
+  "mid": "fs-idm189214544",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_02_04_Question3c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch02/m68693.cnxml",
+  "mid": "fs-idm166740960",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_02_04_Question3d_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch02/m68693.cnxml",
+  "mid": "fs-idm173064208",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_02_04_Question4a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch02/m68693.cnxml",
+  "mid": "fs-idm89506816",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_02_04_Question4b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch02/m68693.cnxml",
+  "mid": "fs-idp205190960",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_02_04_Question4c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch02/m68693.cnxml",
+  "mid": "fs-idm1803056",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_02_04_Question4d_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch02/m68693.cnxml",
+  "mid": "fs-idm84746320",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_02_04_Question7a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch02/m68693.cnxml",
+  "mid": "fs-idm179141440",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_02_04_Question7b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch02/m68693.cnxml",
+  "mid": "fs-idm139132560",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_02_04_Question9a_img_IS.svg",
+  "translated": true,
+  "placement": "in-solution",
+  "parent": "solution"
+ },
+ {
+  "file": "ch02/m68693.cnxml",
+  "mid": "fs-idm155370112",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_02_04_Question9b_img_IS.svg",
+  "translated": true,
+  "placement": "in-solution",
+  "parent": "solution"
+ },
+ {
+  "file": "ch03/m68700.cnxml",
+  "mid": "fs-idm9191936",
+  "cls": "",
+  "src": "CNX_Chem_03_01_ibuprofenmass_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch03/m68700.cnxml",
+  "mid": "fs-idm34238496",
+  "cls": "",
+  "src": "CNX_Chem_03_01_alsulfatemass_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch03/m68700.cnxml",
+  "mid": "fs-idm11797312",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_03_02_potassium_img-f1d1_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch03/m68700.cnxml",
+  "mid": "fs-idp10919328",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_03_02_argon_img-9025_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch03/m68700.cnxml",
+  "mid": "fs-idm28023104",
+  "cls": "",
+  "src": "CNX_Chem_03_02_copperMoles_img-a962_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch03/m68700.cnxml",
+  "mid": "fs-idm4806704",
+  "cls": "",
+  "src": "CNX_Chem_03_02_glycine_img-7c96_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch03/m68700.cnxml",
+  "mid": "fs-idm4204416",
+  "cls": "",
+  "src": "CNX_Chem_03_01_glycinemass_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch03/m68700.cnxml",
+  "mid": "fs-idm20822880",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_03_02_vitC_img-e537_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch03/m68700.cnxml",
+  "mid": "fs-idp74120656",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_03_02_saccharin_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch03/m68700.cnxml",
+  "mid": "fs-idm1701808",
+  "cls": "",
+  "src": "CNX_Chem_03_02_sacch_img-3278_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch03/m68700.cnxml",
+  "mid": "fs-idm8076928",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_03_01_Ex01_05a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch03/m68700.cnxml",
+  "mid": "fs-idp149776",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_03_01_Ex01_05b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch03/m68700.cnxml",
+  "mid": "fs-idm29301504",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_03_01_Ex01_05c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch03/m68700.cnxml",
+  "mid": "fs-idm31327616",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_03_01_Ex01_05d_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch03/m68700.cnxml",
+  "mid": "fs-idp13412608",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_03_01_Ex01_06a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch03/m68700.cnxml",
+  "mid": "fs-idp47952992",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_03_01_Ex01_06b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch03/m68700.cnxml",
+  "mid": "fs-idp49963664",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_03_01_Ex01_06c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch03/m68700.cnxml",
+  "mid": "fs-idp56968256",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_03_01_Ex01_06d_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch03/m68700.cnxml",
+  "mid": "fs-idp52022448",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_03_01_Ex01_07a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch03/m68700.cnxml",
+  "mid": "fs-idp66877936",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_03_01_Ex01_07b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch03/m68700.cnxml",
+  "mid": "fs-idp49596096",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_03_01_Ex01_07c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch03/m68704.cnxml",
+  "mid": "fs-idm3435008",
+  "cls": "",
+  "src": "CNX_Chem_03_05_Example2_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch04/m68709.cnxml",
+  "mid": "fs-idp109314656",
+  "cls": "",
+  "src": "CNX_Chem_04_01_basehyd_img_IS.svg",
+  "translated": true,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch04/m68713.cnxml",
+  "mid": "fs-idp136092800",
+  "cls": "",
+  "src": "CNX_Chem_04_03_moleratio1_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch04/m68713.cnxml",
+  "mid": "fs-idp94375456",
+  "cls": "",
+  "src": "CNX_Chem_04_03_moleratio2_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch04/m68713.cnxml",
+  "mid": "fs-idp38697232",
+  "cls": "",
+  "src": "CNX_Chem_04_03_map2_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch04/m68713.cnxml",
+  "mid": "fs-idp56087040",
+  "cls": "",
+  "src": "CNX_Chem_04_03_map3_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch04/m68713.cnxml",
+  "mid": "fs-idp8901744",
+  "cls": "",
+  "src": "CNX_Chem_04_03_etheneBr_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch04/m68713.cnxml",
+  "mid": "fs-idp272578432",
+  "cls": "",
+  "src": "CNX_Chem_04_03_ethene_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch04/m68714.cnxml",
+  "mid": "fs-idp36082896",
+  "cls": "",
+  "src": "CNX_Chem_04_04_saccharin_img_IS.svg",
+  "translated": true,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch04/m68716.cnxml",
+  "mid": "fs-idm28534832",
+  "cls": "",
+  "src": "CNX_Chem_04_05_map7_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch04/m68716.cnxml",
+  "mid": "fs-idp125565328",
+  "cls": "",
+  "src": "CNX_Chem_04_05_map8_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch04/m68716.cnxml",
+  "mid": "fs-idp22371728",
+  "cls": "",
+  "src": "CNX_Chem_04_05_combmap_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch04/m68716.cnxml",
+  "mid": "fs-idp179983520",
+  "cls": "",
+  "src": "CNX_Chem_04_05_propionate_img_IS.svg",
+  "translated": true,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch06/m68732.cnxml",
+  "mid": "fs-exercise",
+  "cls": "",
+  "src": "CNX_Chem_06_01_2spectra.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch06/m68733.cnxml",
+  "mid": "fs-idm73762336",
+  "cls": "",
+  "src": "CNX_Chem_06_03_Ex9soln_img.jpg",
+  "translated": false,
+  "placement": "in-solution",
+  "parent": "solution"
+ },
+ {
+  "file": "ch06/m68733.cnxml",
+  "mid": "fs-idm55642896",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_06_03_OrbOutline_img_IS.svg",
+  "translated": true,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch06/m68734.cnxml",
+  "mid": "CNX_Chem_06_04_Hydrog1_img",
+  "cls": "",
+  "src": "CNX_Chem_06_04_Hydrog1_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch06/m68734.cnxml",
+  "mid": "CNX_Chem_06_04_Helium1_img",
+  "cls": "",
+  "src": "CNX_Chem_06_04_Helium1_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch06/m68734.cnxml",
+  "mid": "CNX_Chem_06_04_Lithium12_img",
+  "cls": "",
+  "src": "CNX_Chem_06_04_Lithium12_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch06/m68734.cnxml",
+  "mid": "CNX_Chem_06_04_Beryll12_img",
+  "cls": "",
+  "src": "CNX_Chem_06_04_Beryll12_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch06/m68734.cnxml",
+  "mid": "CNX_Chem_06_04_Boron122_img",
+  "cls": "",
+  "src": "CNX_Chem_06_04_Boron122_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch06/m68734.cnxml",
+  "mid": "CNX_Chem_06_04_Carbon122_img",
+  "cls": "",
+  "src": "CNX_Chem_06_04_Carbon122_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch06/m68734.cnxml",
+  "mid": "CNX_Chem_06_04_NOFNe_img",
+  "cls": "",
+  "src": "CNX_Chem_06_04_NOFNe_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch06/m68734.cnxml",
+  "mid": "CNX_Chem_06_04_PhosphOrb_img",
+  "cls": "",
+  "src": "CNX_Chem_06_04_PhosphOrb_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch06/m68734.cnxml",
+  "mid": "CNX_Chem_06_04_OrbDiaSh2a_img",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_06_04_OrbDiaSh2a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch06/m68734.cnxml",
+  "mid": "CNX_Chem_06_04_OrbDiaSh2b_img",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_06_04_OrbDiaSh2b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch06/m68734.cnxml",
+  "mid": "CNX_Chem_06_04_OrbDiaSh2c_img",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_06_04_OrbDiaSh2c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch06/m68734.cnxml",
+  "mid": "CNX_Chem_06_04_OrbDiaSh2d_img",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_06_04_OrbDiaSh2d_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch06/m68734.cnxml",
+  "mid": "CNX_Chem_06_04_OrbDiaSh2e_img",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_06_04_OrbDiaSh2e_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch06/m68735.cnxml",
+  "mid": "CNX_Chem_06_05_Oxygen122_img",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_06_05_Oxygen122_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm11037728",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Lewisstruct1_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm10083072",
+  "cls": "",
+  "src": "CNX_Chem_07_03_NaCa_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp58155376",
+  "cls": "",
+  "src": "CNX_Chem_07_03_ClS_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp157847984",
+  "cls": "",
+  "src": "CNX_Chem_07_03_C12dot_img.jpg",
+  "translated": false,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm49101552",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Cl2dash_img.jpg",
+  "translated": false,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm75466464",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_03_XY4struc_img.jpg",
+  "translated": false,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp15654864",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_03_numbonds_img.jpg",
+  "translated": false,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp172874320",
+  "cls": "",
+  "src": "CNX_Chem_07_03_DoubleBond_img.jpg",
+  "translated": false,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm111669744",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_03_COCN_img.jpg",
+  "translated": false,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm19944352",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_03_Unprelec_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm53726752",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Singlebond_img_IS.svg",
+  "translated": true,
+  "placement": "in-item",
+  "parent": "item"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm41799728",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_03_SiH4_img_IS.svg",
+  "translated": true,
+  "placement": "in-item",
+  "parent": "item"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp88444896",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_03_oxydiflor2_img.jpg",
+  "translated": false,
+  "placement": "in-item",
+  "parent": "item"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm35910432",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_03_formate2_img_IS.svg",
+  "translated": true,
+  "placement": "in-item",
+  "parent": "item"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm60125872",
+  "cls": "",
+  "src": "CNX_Chem_07_03_nitrosoni2_img_IS.svg",
+  "translated": true,
+  "placement": "in-item",
+  "parent": "item"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm60080656",
+  "cls": "",
+  "src": "CNX_Chem_07_03_nitrosoni3_img_IS.svg",
+  "translated": true,
+  "placement": "in-item",
+  "parent": "item"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm31781520",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_03_ex070301_1_img_IS.svg",
+  "translated": true,
+  "placement": "in-item",
+  "parent": "item"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm61922704",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_03_ex070301_2_img_IS.svg",
+  "translated": true,
+  "placement": "in-item",
+  "parent": "item"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm28491488",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_03_ex070301_3_img_IS.svg",
+  "translated": true,
+  "placement": "in-item",
+  "parent": "item"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp173031360",
+  "cls": "",
+  "src": "CNX_Chem_07_03_ex070301_4_img_IS.svg",
+  "translated": true,
+  "placement": "in-item",
+  "parent": "item"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp87884384",
+  "cls": "",
+  "src": "CNX_Chem_07_03_COCO2_img_IS.svg",
+  "translated": true,
+  "placement": "in-note",
+  "parent": "note"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp41904592",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_03_NOsingle_img.jpg",
+  "translated": false,
+  "placement": "in-item",
+  "parent": "item"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp21078896",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_03_NODouble_img.jpg",
+  "translated": false,
+  "placement": "in-item",
+  "parent": "item"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm19104608",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_03_edeficient_img.jpg",
+  "translated": false,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp22450336",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_03_dative_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp27219792",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_03_IF5XeF4_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm28566624",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_03_Xeskeleton_img.jpg",
+  "translated": false,
+  "placement": "in-item",
+  "parent": "item"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp89463984",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_03_XeF2_img.jpg",
+  "translated": false,
+  "placement": "in-item",
+  "parent": "item"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm4642592",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_03_XeF6_img_IS.svg",
+  "translated": true,
+  "placement": "in-item",
+  "parent": "item"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp48495808",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Interhal_img.jpg",
+  "translated": false,
+  "placement": "in-note",
+  "parent": "note"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm17346240",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Question1a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm17410192",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Question1b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm86821824",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Question1d_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp148922528",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Question1g_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp67986880",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Exercise3a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp57056624",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Exercise3b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm35960448",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Exercise3c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp19097088",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Exercise3d_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp58347648",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Exercise3e_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm128690288",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Exercise3f_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm72846160",
+  "cls": "",
+  "src": "CNX_Chem_07_03_MXLewisa_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp37353440",
+  "cls": "",
+  "src": "CNX_Chem_07_03_MXLewisb_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm29392256",
+  "cls": "",
+  "src": "CNX_Chem_07_03_MXLewisc_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm32084208",
+  "cls": "",
+  "src": "CNX_Chem_07_03_MXLewisd_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm68155776",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Question5_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm63850832",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Question7a_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm76406432",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Question7b_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp37290624",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Question7c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm29017600",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Question7d_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm67346912",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Question7e_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm62683280",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Question7f_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm804688",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Question7g_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp792848",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Question7h_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp7083808",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Question7i_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm28530944",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Question7j_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm148703504",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Question7k_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm63051472",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Question9a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm14960704",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Question9b_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm32570400",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Question9c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp22797840",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Question9d_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp205470208",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Question18_img_IS.svg",
+  "translated": true,
+  "placement": "in-solution",
+  "parent": "solution"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm67261696",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Carbtet_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm41214176",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_07_03_Impbioa_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm72883232",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_07_03_Impbiob_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm13924160",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_07_03_Impbioc_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp22935856",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_07_03_Impbiod_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp35561104",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_07_03_Impbioe_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp28661392",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Impbioansa_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm10384048",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Impbioansb_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idp109751280",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Impbioansc_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm30856256",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Impbioansd_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm60711072",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Impbioanse_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68739.cnxml",
+  "mid": "fs-idm14049344",
+  "cls": "",
+  "src": "CNX_Chem_07_03_Exercise25_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idm8015440",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_04_ICL4_img.jpg",
+  "translated": false,
+  "placement": "in-item",
+  "parent": "item"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp11533504",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_04_CO_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idm34880288",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_04_BRCL3_img.jpg",
+  "translated": false,
+  "placement": "in-item",
+  "parent": "item"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idm2350000",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_04_Ex070402_img_IS.svg",
+  "translated": true,
+  "placement": "in-note",
+  "parent": "note"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp21768928",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_04_CO2pos_img.jpg",
+  "translated": false,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idm21731296",
+  "cls": "",
+  "src": "CNX_Chem_07_04_Thiocyan_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp27289968",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_04_N2O_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp30477296",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_04_N2Ofc_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp61736672",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_04_NNO_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp250861152",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_04_NO2ion_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp25860608",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_04_NO2res_img.jpg",
+  "translated": false,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp40211808",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_04_NO2resarr_img.jpg",
+  "translated": false,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idm34742304",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_04_CO3res_img.jpg",
+  "translated": false,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp6338064",
+  "cls": "",
+  "src": "CNX_Chem_07_04_CHOOd_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idm22375248",
+  "cls": "",
+  "src": "CNX_Chem_07_04_CHOOe_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp77072272",
+  "cls": "",
+  "src": "CNX_Chem_07_04_SO2resd_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp30893072",
+  "cls": "",
+  "src": "CNX_Chem_07_04_SO2rese_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp76917152",
+  "cls": "",
+  "src": "CNX_Chem_07_04_Ques2ansa_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp21708272",
+  "cls": "",
+  "src": "CNX_Chem_07_04_Ques2ansb_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idm57805984",
+  "cls": "",
+  "src": "CNX_Chem_07_04_Ques2ansc_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp98647232",
+  "cls": "",
+  "src": "CNX_Chem_07_04_Ques2ansd_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp255926848",
+  "cls": "",
+  "src": "CNX_Chem_07_04_Ques2anse_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp4932640",
+  "cls": "",
+  "src": "CNX_Chem_07_04_Ques11ans_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idm19699600",
+  "cls": "",
+  "src": "CNX_Chem_07_04_Acet_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idm35689072",
+  "cls": "",
+  "src": "CNX_Chem_07_04_Ques13ansb_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp52448512",
+  "cls": "",
+  "src": "CNX_Chem_07_04_Ques13ansc_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp9590704",
+  "cls": "",
+  "src": "CNX_Chem_07_04_Exercis12a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idm13086640",
+  "cls": "",
+  "src": "CNX_Chem_07_04_Exercis12b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idm26418288",
+  "cls": "",
+  "src": "CNX_Chem_07_04_Exercis12c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp61775696",
+  "cls": "",
+  "src": "CNX_Chem_07_04_Exercis12d_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp26230352",
+  "cls": "",
+  "src": "CNX_Chem_07_04_OHamine_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp98852848",
+  "cls": "",
+  "src": "CNX_Chem_07_04_NF3_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp76630304",
+  "cls": "",
+  "src": "CNX_Chem_07_04_HNO2_img_IS.svg",
+  "translated": true,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch07/m68740.cnxml",
+  "mid": "fs-idp5472672",
+  "cls": "",
+  "src": "CNX_Chem_07_04_H2SO4.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68741.cnxml",
+  "mid": "fs-idp286503296",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_05_CH4bond_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68741.cnxml",
+  "mid": "fs-idp525280",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_05_CH3OHLew_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch07/m68741.cnxml",
+  "mid": "fs-idp144672",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_05_Ethanol_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch07/m68741.cnxml",
+  "mid": "fs-idm6604832",
+  "cls": "",
+  "src": "CNX_Chem_07_05_Hydroxya_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch07/m68741.cnxml",
+  "mid": "fs-idp123644096",
+  "cls": "",
+  "src": "CNX_Chem_07_05_C6H8Lew_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch07/m68741.cnxml",
+  "mid": "fs-idp57448112",
+  "cls": "",
+  "src": "CNX_Chem_07_05_C6H8ans_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68741.cnxml",
+  "mid": "fs-idp40889632",
+  "cls": "",
+  "src": "CNX_Chem_07_05_FNO2_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch07/m68742.cnxml",
+  "mid": "fs-idp65356192",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_06_CO2_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch07/m68742.cnxml",
+  "mid": "fs-idp62627904",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_06_BCl3_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch07/m68742.cnxml",
+  "mid": "fs-idp83671296",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_06_NH4_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch07/m68742.cnxml",
+  "mid": "fs-idp166304416",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_06_H2O_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch07/m68742.cnxml",
+  "mid": "fs-idp33968176",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_06_SF4_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch07/m68742.cnxml",
+  "mid": "fs-idp19835824",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_06_XeF4_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch07/m68742.cnxml",
+  "mid": "fs-idp113615744",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_06_gly_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch07/m68742.cnxml",
+  "mid": "fs-idp21522704",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_06_gly3D_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch07/m68742.cnxml",
+  "mid": "fs-idp248617216",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_06_ala_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch07/m68742.cnxml",
+  "mid": "fs-idp52090304",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_06_OSC_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68742.cnxml",
+  "mid": "fs-idm3023712",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_06_CHCl3_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68742.cnxml",
+  "mid": "fs-idp35612832",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_07_06_SH2NH3_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch07/m68742.cnxml",
+  "mid": "fs-idp35110688",
+  "cls": "",
+  "src": "CNX_Chem_07_06_Ques23ans_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68742.cnxml",
+  "mid": "fs-idp25564320",
+  "cls": "",
+  "src": "CNX_Chem_07_06_CS3a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68742.cnxml",
+  "mid": "fs-idp164171792",
+  "cls": "",
+  "src": "CNX_Chem_07_06_CS3b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68742.cnxml",
+  "mid": "fs-idp24461984",
+  "cls": "",
+  "src": "CNX_Chem_07_06_CS3c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch07/m68742.cnxml",
+  "mid": "fs-idp93503152",
+  "cls": "",
+  "src": "CNX_Chem_07_06_Ques28ans_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch08/m68743.cnxml",
+  "mid": "fs-idp82346208",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_08_00_N2O2Lewis_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch08/m68744.cnxml",
+  "mid": "fs-idp200689696",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_08_01_bondtype_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch08/m68744.cnxml",
+  "mid": "fs-idp98308768",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_08_01_C4H6_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch08/m68744.cnxml",
+  "mid": "fs-idm5769888",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_08_01_Exover_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch08/m68744.cnxml",
+  "mid": "fs-idp41750256",
+  "cls": "",
+  "src": "CNX_Chem_08_01_O2bonds_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch08/m68744.cnxml",
+  "mid": "fs-idp50252080",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_08_01_N2LewStru_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch08/m68745.cnxml",
+  "mid": "fs-idp72255632",
+  "cls": "",
+  "src": "CNX_Chem_08_02_hybrid_img.jpg",
+  "translated": false,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch08/m68745.cnxml",
+  "mid": "fs-idp193912528",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_08_02_sulfate_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch08/m68745.cnxml",
+  "mid": "fs-idm12651952",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_08_02_SF4_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch08/m68745.cnxml",
+  "mid": "fs-idp175456832",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_08_02_urea_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch08/m68745.cnxml",
+  "mid": "fs-idp25876800",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_08_02_acetic_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch08/m68745.cnxml",
+  "mid": "fs-idp20593920",
+  "cls": "",
+  "src": "CNX_Chem_08_02_methionine_img_IS.svg",
+  "translated": true,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch08/m68745.cnxml",
+  "mid": "fs-idm6721680",
+  "cls": "",
+  "src": "CNX_Chem_08_02_SulfManuf1_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch08/m68745.cnxml",
+  "mid": "fs-idm5731280",
+  "cls": "",
+  "src": "CNX_Chem_08_02_SulfManuf2_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch08/m68745.cnxml",
+  "mid": "fs-idp100080400",
+  "cls": "",
+  "src": "CNX_Chem_08_02_SulfManuf3_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch08/m68745.cnxml",
+  "mid": "fs-idp25214960",
+  "cls": "",
+  "src": "CNX_Chem_08_02_SulfManuf4_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch08/m68745.cnxml",
+  "mid": "fs-idp19199872",
+  "cls": "",
+  "src": "CNX_Chem_08_02_xefluoride_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch08/m68745.cnxml",
+  "mid": "fs-idp84375552",
+  "cls": "",
+  "src": "CNX_Chem_08_02_phsphorus1_img_IS.svg",
+  "translated": true,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch08/m68745.cnxml",
+  "mid": "fs-idm62815664",
+  "cls": "",
+  "src": "CNX_Chem_08_02_phsphorus2_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch08/m68745.cnxml",
+  "mid": "fs-idm54700256",
+  "cls": "",
+  "src": "CNX_Chem_08_02_enyne_img_IS.svg",
+  "translated": true,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch08/m68745.cnxml",
+  "mid": "fs-idm38273232",
+  "cls": "",
+  "src": "CNX_Chem_08_02_phosnitro_img_IS.svg",
+  "translated": true,
+  "placement": "in-solution",
+  "parent": "solution"
+ },
+ {
+  "file": "ch08/m68746.cnxml",
+  "mid": "fs-idp35800208",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_08_03_C4H4Lewis_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch08/m68746.cnxml",
+  "mid": "fs-idp71841872",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_08_03_SO2_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch08/m68746.cnxml",
+  "mid": "fs-idp73575216",
+  "cls": "",
+  "src": "CNX_Chem_08_03_Acetonitri_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch08/m68746.cnxml",
+  "mid": "fs-idm5983024",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_08_03_HybridCarb_img_IS.svg",
+  "translated": true,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch08/m68746.cnxml",
+  "mid": "fs-idm13440432",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_08_03_HybridSulf_img_IS.svg",
+  "translated": true,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch08/m68746.cnxml",
+  "mid": "fs-idp64002112",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_08_03_HybridAll_img_IS.svg",
+  "translated": true,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch08/m68746.cnxml",
+  "mid": "fs-idp20471104",
+  "cls": "",
+  "src": "CNX_Chem_08_02_CO2Diag_IS.svg",
+  "translated": true,
+  "placement": "in-solution",
+  "parent": "solution"
+ },
+ {
+  "file": "ch08/m68747.cnxml",
+  "mid": "fs-idm39755904",
+  "cls": "",
+  "src": "CNX_Chem_08_04_O2_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch08/m68747.cnxml",
+  "mid": "fs-idm110513152",
+  "cls": "",
+  "src": "CNX_Chem_08_04_AOtype_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch08/m68747.cnxml",
+  "mid": "fs-idm135406128",
+  "cls": "",
+  "src": "CNX_Chem_08_04_siganti_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch08/m68747.cnxml",
+  "mid": "fs-idm152931472",
+  "cls": "",
+  "src": "CNX_Chem_08_04_salabel_img_IS.svg",
+  "translated": true,
+  "placement": "in-note",
+  "parent": "note"
+ },
+ {
+  "file": "ch09/m68750.cnxml",
+  "mid": "fs-idp141827632",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_09_01_Manometer1_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch09/m68750.cnxml",
+  "mid": "fs-idp26163024",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_09_01_Manometer2_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch09/m68750.cnxml",
+  "mid": "fs-idp16540528",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_09_01_Manometer3_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch09/m68750.cnxml",
+  "mid": "fs-idm34584432",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_09_01_manometer4_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch09/m68750.cnxml",
+  "mid": "fs-idm92729728",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_09_01_Manometer5_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch09/m68750.cnxml",
+  "mid": "fs-idm26453536",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_09_01_Manometer6_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch09/m68750.cnxml",
+  "mid": "fs-idm1196240",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_09_01_Manometer7_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch09/m68750.cnxml",
+  "mid": "fs-idm82208512",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_09_01_Manometer8_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch09/m68751.cnxml",
+  "mid": "fs-idm227684464",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_09_02_WeatherBall_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch09/m68751.cnxml",
+  "mid": "fs-idm159072736",
+  "cls": "",
+  "src": "CNX_Chem_09_02_Exercise25_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch09/m68759.cnxml",
+  "mid": "fs-idm139964416",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_09_06_vanderWaals_img.jpg",
+  "translated": false,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch09/m68759.cnxml",
+  "mid": "fs-idp4796912",
+  "cls": "",
+  "src": "CNX_Chem_09_06_Exercise1_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch09/m68759.cnxml",
+  "mid": "fs-idp12016592",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_09_06_RealGases.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch10/m68761.cnxml",
+  "mid": "fs-idp63841152",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_10_01_BoilPoints_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch10/m68761.cnxml",
+  "mid": "fs-idp16845232",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_10_01_AceticAcid_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch10/m68761.cnxml",
+  "mid": "fs-idp27423728",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_10_01_Aminacidch_img_IS.svg",
+  "translated": true,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch10/m68764.cnxml",
+  "mid": "fs-idp21803824",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_10_02_Testtubeoi_img_IS.svg",
+  "translated": true,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch10/m68764.cnxml",
+  "mid": "fs-idm61393264",
+  "cls": "",
+  "src": "CNX_Chem_10_02_Question4_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch10/m68768.cnxml",
+  "mid": "fs-idm178035424",
+  "cls": "",
+  "src": "CNX_Chem_10_03_Ethanol_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch10/m68769.cnxml",
+  "mid": "fs-idm183173568",
+  "cls": "",
+  "src": "CNX_Chem_10_04_Ex06answer_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch10/m68769.cnxml",
+  "mid": "fs-idm159452496",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_10_04_CPhaseDi_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch10/m68769.cnxml",
+  "mid": "fs-idm121487888",
+  "cls": "",
+  "src": "CNX_Chem_10_04_Exercise10a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch10/m68769.cnxml",
+  "mid": "fs-idm69191024",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_10_04_Exercise10b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch10/m68769.cnxml",
+  "mid": "fs-idm81439280",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_10_04_Exercise10c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch10/m68769.cnxml",
+  "mid": "fs-idm209382816",
+  "cls": "",
+  "src": "CNX_Chem_10_04_Exercise10d_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch10/m68773.cnxml",
+  "mid": "fs-idp27312864",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_10_06_SimpCube_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch10/m68773.cnxml",
+  "mid": "fs-idm35041920",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_10_06_Ex100602_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch10/m68773.cnxml",
+  "mid": "fs-idp111782608",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_10_06_LiClstrctr.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch11/m68781.cnxml",
+  "mid": "fs-idp29456368",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_11_02_H3O_CL_img.jpg",
+  "translated": false,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch11/m68781.cnxml",
+  "mid": "fs-idm58752",
+  "cls": "",
+  "src": "CNX_Chem_11_02_Fe(NO3)3_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch11/m68782.cnxml",
+  "mid": "fs-idp36245120",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_11_02_ammonia1_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch11/m68783.cnxml",
+  "mid": "fs-idp91950512",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_11_04_Ex02Steps_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch11/m68783.cnxml",
+  "mid": "fs-idp95700448",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_11_04_EX03Steps_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch11/m68783.cnxml",
+  "mid": "fs-idm98789600",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_11_04_Ex04Steps_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch11/m68783.cnxml",
+  "mid": "fs-idm56612480",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_11_04_Ex07Steps_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch11/m68783.cnxml",
+  "mid": "fs-idp37440656",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_11_04_Ex08Steps_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch11/m68783.cnxml",
+  "mid": "fs-idp102978912",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_11_04_Ex09Steps_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch12/m68791.cnxml",
+  "mid": "fs-idm135178736",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_12_04_CYL1_img_IS.svg",
+  "translated": true,
+  "placement": "in-note",
+  "parent": "note"
+ },
+ {
+  "file": "ch12/m68791.cnxml",
+  "mid": "fs-idm144508704",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_12_04_CYL2_img_IS.svg",
+  "translated": true,
+  "placement": "in-note",
+  "parent": "note"
+ },
+ {
+  "file": "ch12/m68791.cnxml",
+  "mid": "fs-idm141495696",
+  "cls": "",
+  "src": "CNX_Chem_12_04_Exercise02_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch12/m68791.cnxml",
+  "mid": "fs-idm95556784",
+  "cls": "",
+  "src": "CNX_Chem_12_04_Exercise04_img_new.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch12/m68791.cnxml",
+  "mid": "fs-idm21764176",
+  "cls": "",
+  "src": "CNX_Chem_12_04_Cycloprop_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch12/m68791.cnxml",
+  "mid": "fs-idp18440944",
+  "cls": "",
+  "src": "CNX_Chem_12_04_ExSolutio2_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch12/m68794.cnxml",
+  "mid": "fs-idp32755824",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_12_06_CyclobD_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch12/m68795.cnxml",
+  "mid": "fs-idm142234720",
+  "cls": "",
+  "src": "CNX_Chem_12_07_Rxndiagramex_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch12/m68795.cnxml",
+  "mid": "fs-idm153634048",
+  "cls": "",
+  "src": "CNX_Chem_12_07_Rxndiagramcyl_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch12/m68795.cnxml",
+  "mid": "fs-idm228138944",
+  "cls": "",
+  "src": "CNX_Chem_12_07_Exercise4a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch12/m68795.cnxml",
+  "mid": "fs-idm190586416",
+  "cls": "",
+  "src": "CNX_Chem_12_07_Exercise4b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch12/m68795.cnxml",
+  "mid": "fs-idm241665200",
+  "cls": "",
+  "src": "CNX_Chem_12_07_Exercise5a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch12/m68795.cnxml",
+  "mid": "fs-idm274120656",
+  "cls": "",
+  "src": "CNX_Chem_12_07_Exercise5b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch12/m68795.cnxml",
+  "mid": "fs-idm271936272",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_12_07_Exercise6a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch12/m68795.cnxml",
+  "mid": "fs-idm239333712",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_12_07_Exercise6b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch12/m68795.cnxml",
+  "mid": "fs-idm235765824",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_12_07_Exercise7a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch12/m68795.cnxml",
+  "mid": "fs-idm266488640",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_12_07_Exercise7b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch13/m68801.cnxml",
+  "mid": "fs-idp68301536",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_13_04_ICETable1_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch13/m68801.cnxml",
+  "mid": "fs-idp182836896",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_13_04_ICETable2_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch13/m68801.cnxml",
+  "mid": "fs-idp123608720",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_13_04_ICETable3_img_IS.svg",
+  "translated": true,
+  "placement": "in-item",
+  "parent": "item"
+ },
+ {
+  "file": "ch13/m68801.cnxml",
+  "mid": "fs-idm90952112",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_13_04_ICETable30_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch13/m68801.cnxml",
+  "mid": "fs-idp222844848",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_13_05_Butane_img_IS.svg",
+  "translated": true,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch14/m68803.cnxml",
+  "mid": "fs-idm51052736",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_14_01_conjugate_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch14/m68803.cnxml",
+  "mid": "fs-idm180061536",
+  "cls": "",
+  "src": "CNX_Chem_14_01_HF_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch14/m68803.cnxml",
+  "mid": "fs-idm159126864",
+  "cls": "",
+  "src": "CNX_Chem_14_01_NH3_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch14/m68803.cnxml",
+  "mid": "fs-idm27406976",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_14_01_Water_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch14/m68805.cnxml",
+  "mid": "fs-idp23785056",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_14_03_acetate_img.jpg",
+  "translated": false,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch14/m68805.cnxml",
+  "mid": "fs-idm134302736",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_14_03_ammonia.jpg",
+  "translated": false,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch14/m68805.cnxml",
+  "mid": "fs-idm79844096",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_14_03_ICETable2_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch14/m68805.cnxml",
+  "mid": "fs-idm3940608",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_14_03_ICETable3_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch14/m68805.cnxml",
+  "mid": "fs-idm115891984",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_14_03_ICETable4_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch14/m68805.cnxml",
+  "mid": "fs-idm4774976",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_14_03_ICETable5_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch14/m68805.cnxml",
+  "mid": "fs-idm107871568",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_14_03_OHbonds_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch14/m68806.cnxml",
+  "mid": "fs-idm4192576",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_14_04_steps1_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch14/m68806.cnxml",
+  "mid": "fs-idm136267808",
+  "cls": "",
+  "src": "CNX_Chem_14_04_ICETable13_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch14/m68807.cnxml",
+  "mid": "fs-idm11559264",
+  "cls": "",
+  "src": "CNX_Chem_14_05_acetic_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch14/m68807.cnxml",
+  "mid": "fs-idm37059488",
+  "cls": "",
+  "src": "CNX_Chem_14_05_ICETable1_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch14/m68808.cnxml",
+  "mid": "fs-idm123715040",
+  "cls": "",
+  "src": "CNX_Chem_14_06_ICETable16_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch15/m68811.cnxml",
+  "mid": "fs-idp596176",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_15_01_ICETable1_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch15/m68811.cnxml",
+  "mid": "fs-idp15423072",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_15_01_ICETable7_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch15/m68811.cnxml",
+  "mid": "fs-idp15533712",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_15_01_ICETable2_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch15/m68811.cnxml",
+  "mid": "fs-idp15331040",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_15_01_ICETable3_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch15/m68813.cnxml",
+  "mid": "fs-idm2583104",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_15_03_hydronium_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch15/m68813.cnxml",
+  "mid": "fs-idp160186064",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_15_02_BF3-LA_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch15/m68813.cnxml",
+  "mid": "fs-idp134365040",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_15_02_NH3-LBase_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch15/m68813.cnxml",
+  "mid": "fs-idm21887312",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_15_02_NonmetalOx_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch15/m68813.cnxml",
+  "mid": "fs-idp125718384",
+  "cls": "",
+  "src": "CNX_Chem_15_02_Displace_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch15/m68813.cnxml",
+  "mid": "fs-idm22905296",
+  "cls": "",
+  "src": "CNX_Chem_15_02_CuCN2-_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch15/m68813.cnxml",
+  "mid": "fs-idm24529056",
+  "cls": "",
+  "src": "CNX_Chem_15_02_ICETable1_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch15/m68813.cnxml",
+  "mid": "fs-idm100408784",
+  "cls": "",
+  "src": "CNX_Chem_15_02_ICETable3_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch15/m68813.cnxml",
+  "mid": "fs-idp8394208",
+  "cls": "",
+  "src": "CNX_Chem_15_02_Answer18a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch15/m68813.cnxml",
+  "mid": "fs-idm88262064",
+  "cls": "",
+  "src": "CNX_Chem_15_02_Answer18b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch15/m68813.cnxml",
+  "mid": "fs-idp130807344",
+  "cls": "",
+  "src": "CNX_Chem_15_02_Answer18c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch15/m68813.cnxml",
+  "mid": "fs-idm24823408",
+  "cls": "",
+  "src": "CNX_Chem_15_02_Answer18d_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch15/m68813.cnxml",
+  "mid": "fs-idm53758640",
+  "cls": "",
+  "src": "CNX_Chem_15_02_Answer18e_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch15/m68813.cnxml",
+  "mid": "fs-idm45893936",
+  "cls": "",
+  "src": "CNX_Chem_15_02_Answer24a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch15/m68813.cnxml",
+  "mid": "fs-idm2136944",
+  "cls": "",
+  "src": "CNX_Chem_15_02_Answer24b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch15/m68813.cnxml",
+  "mid": "fs-idp64857056",
+  "cls": "",
+  "src": "CNX_Chem_15_02_Answer24c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch15/m68813.cnxml",
+  "mid": "fs-idp57321968",
+  "cls": "",
+  "src": "CNX_Chem_15_02_Answer24d_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch15/m68814.cnxml",
+  "mid": "fs-idp137004736",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_15_02_AlOH4_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch15/m68814.cnxml",
+  "mid": "fs-idp120368",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_15_03_AgBr_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch16/m68817.cnxml",
+  "mid": "CNX_Chem_16_03_Matter_img",
+  "cls": "",
+  "src": "CNX_Chem_16_03_Matter_img.jpg",
+  "translated": false,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch16/m68819.cnxml",
+  "mid": "fs-idm191384928",
+  "cls": "",
+  "src": "CNX_Chem_16_04_aceticdimr_img.jpg",
+  "translated": false,
+  "placement": "in-problem",
+  "parent": "problem"
+ },
+ {
+  "file": "ch18/m68831.cnxml",
+  "mid": "fs-idp60354928",
+  "cls": "",
+  "src": "CNX_Chem_18_03_BLewisAcid_img.jpg",
+  "translated": false,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch18/m68831.cnxml",
+  "mid": "fs-idm25603392",
+  "cls": "",
+  "src": "CNX_Chem_18_03_Exercise2a_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68831.cnxml",
+  "mid": "fs-idp28628720",
+  "cls": "",
+  "src": "CNX_Chem_18_03_Exercise2b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68831.cnxml",
+  "mid": "fs-idp121981728",
+  "cls": "",
+  "src": "CNX_Chem_18_03_Exercise2c_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68831.cnxml",
+  "mid": "fs-idm25910080",
+  "cls": "",
+  "src": "CNX_Chem_18_03_Exercise2d_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68831.cnxml",
+  "mid": "fs-idp252097136",
+  "cls": "",
+  "src": "CNX_Chem_18_03_Exercise2e_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68833.cnxml",
+  "mid": "fs-idp81139952",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_18_05_AmmonDeriv_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch18/m68835.cnxml",
+  "mid": "fs-idp208966864",
+  "cls": "",
+  "src": "CNX_Chem_18_07_Exercise1a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68835.cnxml",
+  "mid": "fs-idp125060640",
+  "cls": "",
+  "src": "CNX_Chem_18_07_Exercise1b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68835.cnxml",
+  "mid": "fs-idp38448752",
+  "cls": "",
+  "src": "CNX_Chem_18_07_Exercise1c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68835.cnxml",
+  "mid": "fs-idp88863712",
+  "cls": "",
+  "src": "CNX_Chem_18_07_Exercise1d_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68835.cnxml",
+  "mid": "fs-idp128360176",
+  "cls": "",
+  "src": "CNX_Chem_18_07_Exercise1e_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68835.cnxml",
+  "mid": "fs-idp121558896",
+  "cls": "",
+  "src": "CNX_Chem_18_07_Exercise5a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68835.cnxml",
+  "mid": "fs-idp21294016",
+  "cls": "",
+  "src": "CNX_Chem_18_07_Exercise5b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68835.cnxml",
+  "mid": "fs-idp20652368",
+  "cls": "",
+  "src": "CNX_Chem_18_07_Exercise5c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68836.cnxml",
+  "mid": "fs-idm55213168",
+  "cls": "",
+  "src": "CNX_Chem_18_08_Exercise1a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68836.cnxml",
+  "mid": "fs-idm1170240",
+  "cls": "",
+  "src": "CNX_Chem_18_08_Exercise1b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68836.cnxml",
+  "mid": "fs-idp56334352",
+  "cls": "",
+  "src": "CNX_Chem_18_08_Exercise1c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68836.cnxml",
+  "mid": "fs-idm66638800",
+  "cls": "",
+  "src": "CNX_Chem_18_08_Exercise1d_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68836.cnxml",
+  "mid": "fs-idm5269184",
+  "cls": "",
+  "src": "CNX_Chem_18_08_Exercise1e_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68836.cnxml",
+  "mid": "fs-idp215036560",
+  "cls": "",
+  "src": "CNX_Chem_18_08_Exercise8a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68836.cnxml",
+  "mid": "fs-idp42036672",
+  "cls": "",
+  "src": "CNX_Chem_18_08_Exercise8b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68836.cnxml",
+  "mid": "fs-idp41412448",
+  "cls": "",
+  "src": "CNX_Chem_18_08_Exercise8c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68836.cnxml",
+  "mid": "fs-idm23148096",
+  "cls": "",
+  "src": "CNX_Chem_18_08_Exercise8d_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68839.cnxml",
+  "mid": "fs-idp93902688",
+  "cls": "",
+  "src": "CNX_Chem_18_11_Exercise4a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68839.cnxml",
+  "mid": "fs-idm152355840",
+  "cls": "",
+  "src": "CNX_Chem_18_11_Exercise4b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68839.cnxml",
+  "mid": "fs-idm68548960",
+  "cls": "",
+  "src": "CNX_Chem_18_11_Exercise4c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68839.cnxml",
+  "mid": "fs-idm88994048",
+  "cls": "",
+  "src": "CNX_Chem_18_11_Exercise4d_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch18/m68839.cnxml",
+  "mid": "fs-idm97424240",
+  "cls": "",
+  "src": "CNX_Chem_18_11_Exercise4e_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch19/m68843.cnxml",
+  "mid": "fs-idp9187376",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_19_02_H2O2Br2_IS.svg",
+  "translated": true,
+  "placement": "in-note",
+  "parent": "note"
+ },
+ {
+  "file": "ch19/m68843.cnxml",
+  "mid": "fs-idp9574672",
+  "cls": "",
+  "src": "CNX_Chem_19_02_Answer4a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch19/m68843.cnxml",
+  "mid": "fs-idp90764336",
+  "cls": "",
+  "src": "CNX_Chem_19_02_Answer4b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch19/m68843.cnxml",
+  "mid": "fs-idp126313472",
+  "cls": "",
+  "src": "CNX_Chem_19_02_Answer4c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch19/m68843.cnxml",
+  "mid": "fs-idp168038944",
+  "cls": "",
+  "src": "CNX_Chem_19_02_Answer4d_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch19/m68843.cnxml",
+  "mid": "fs-idp48279792",
+  "cls": "",
+  "src": "CNX_Chem_19_02_Answer4e_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch19/m68843.cnxml",
+  "mid": "fs-idm29297584",
+  "cls": "",
+  "src": "CNX_Chem_19_02_Answer4f_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch19/m68843.cnxml",
+  "mid": "fs-idp225955008",
+  "cls": "",
+  "src": "CNX_Chem_19_02_ex10ans_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch19/m68844.cnxml",
+  "mid": "fs-idp4747504",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_19_03_smalldeltt_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch19/m68844.cnxml",
+  "mid": "fs-idm6075904",
+  "cls": "",
+  "src": "CNX_Chem_19_03_Pattern_img.jpg",
+  "translated": false,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch19/m68844.cnxml",
+  "mid": "fs-idm152049456",
+  "cls": "",
+  "src": "CNX_Chem_19_03_FECN6FEH2O_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp63318480",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_LineStruct2_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp68332416",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_LineStruct3_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp52862288",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_LineStruct4_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp37158144",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_LineStruct5_img_IS.svg",
+  "translated": true,
+  "placement": "in-note",
+  "parent": "note"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp73780224",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_LineStruct6_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp77092912",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_LineStruct7_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp69279616",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_LineStruct8_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp63810432",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_butaneIsom_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp15177792",
+  "cls": "",
+  "src": "CNX_Chem_20_01_substitu_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp19146880",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_HalAlkane_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp3065072",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_HalAlkane2_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idm66323184",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_HalAlkane3_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp5811008",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_alkyl_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp69579584",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_octane1_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp45701152",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_octane2_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp33535040",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_propane_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp13276960",
+  "cls": "",
+  "src": "CNX_Chem_20_01_alklnm_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp67937424",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_ethylChlor_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp9022464",
+  "cls": "",
+  "src": "CNX_Chem_20_01_alkenes_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp71538720",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_halogen_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp31467664",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_HaloReact_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp19259184",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_HaloReact2_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp11889184",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_ReactProd1_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp50929952",
+  "cls": "",
+  "src": "CNX_Chem_20_01_alkyne_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp49788512",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_GeomHybr1_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp81875424",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_HybrBAngl_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp47048832",
+  "cls": "",
+  "src": "CNX_Chem_20_01_acetylene_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp11273408",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_aromatic_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp272608",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_subbenzene_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp34537552",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_AromatIso1_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp41418224",
+  "cls": "",
+  "src": "CNX_Chem_20_01_AromatIso2_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp64316608",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_AromatIso3_img_IS.svg",
+  "translated": true,
+  "placement": "in-note",
+  "parent": "note"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp32194480",
+  "cls": "",
+  "src": "CNX_Chem_20_01_ex1_1a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp46515712",
+  "cls": "",
+  "src": "CNX_Chem_20_01_ex1_1b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp10643296",
+  "cls": "",
+  "src": "CNX_Chem_20_01_ex1_1c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp28942256",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_notiso1_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp8953232",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_notiso2_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp34632176",
+  "cls": "",
+  "src": "CNX_Chem_20_01_hexane_a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp49815392",
+  "cls": "",
+  "src": "CNX_Chem_20_01_hexane_b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp68094528",
+  "cls": "",
+  "src": "CNX_Chem_20_01_hexane_c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idm5221232",
+  "cls": "",
+  "src": "CNX_Chem_20_01_hexane_d_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp41386272",
+  "cls": "",
+  "src": "CNX_Chem_20_01_hexane_e_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp64181072",
+  "cls": "",
+  "src": "CNX_Chem_20_01_hexane_f_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp70528032",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_ex1_11_c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-newsolutiond",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_ex1_11_d_img.jpg",
+  "translated": false,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp51903872",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_ex1_11_e_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp62605952",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_ex1_11_f_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp12074768",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_ex1_12_c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp67456960",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_ex1_12_e_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp53900368",
+  "cls": "",
+  "src": "CNX_Chem_20_01_ex1_14_img_IS.svg",
+  "translated": true,
+  "placement": "in-solution",
+  "parent": "solution"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp51661648",
+  "cls": "",
+  "src": "CNX_Chem_20_01_ex1_16_img_IS.svg",
+  "translated": true,
+  "placement": "in-solution",
+  "parent": "solution"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp72048064",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_ex1_18a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp34730560",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_01_ex1_18b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp78726288",
+  "cls": "",
+  "src": "CNX_Chem_20_01_ex1_20_img_IS.svg",
+  "translated": true,
+  "placement": "in-solution",
+  "parent": "solution"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp48071648",
+  "cls": "",
+  "src": "CNX_Chem_20_01_ex1_21_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp81625744",
+  "cls": "",
+  "src": "CNX_Chem_20_01_ex1_23_img_IS.svg",
+  "translated": true,
+  "placement": "in-solution",
+  "parent": "solution"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp19128832",
+  "cls": "",
+  "src": "CNX_Chem_20_04_reaction1b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68846.cnxml",
+  "mid": "fs-idp68295520",
+  "cls": "",
+  "src": "CNX_Chem_20_04_reaction1c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68847.cnxml",
+  "mid": "fs-idm70402400",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_02_ferment_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68847.cnxml",
+  "mid": "fs-idm82378032",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_02_ethanol_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68847.cnxml",
+  "mid": "fs-idm42427552",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_02_polyols_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68847.cnxml",
+  "mid": "fs-idm20720800",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_02_alcohol1_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68847.cnxml",
+  "mid": "fs-idm39569728",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_02_alcohol2_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68847.cnxml",
+  "mid": "fs-idm6486336",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_02_NameEthers_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68847.cnxml",
+  "mid": "fs-idp882608",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_02_ethers1_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68847.cnxml",
+  "mid": "fs-idp6957760",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_02_ethers2_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68847.cnxml",
+  "mid": "fs-idm69030208",
+  "cls": "",
+  "src": "CNX_Chem_20_02_ether_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68847.cnxml",
+  "mid": "fs-idp91536",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_20_02_Exercise3a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68847.cnxml",
+  "mid": "fs-idm130287920",
+  "cls": "scaled-down-30",
+  "src": "CNX_Chem_20_02_Exercise3b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68847.cnxml",
+  "mid": "fs-idm152630560",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_02_Exercise3c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68847.cnxml",
+  "mid": "fs-idp10202464",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_02_Exercise4a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68847.cnxml",
+  "mid": "fs-idm109423504",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_02_Exercise4b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68847.cnxml",
+  "mid": "fs-idm21271920",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_02_Exercise4c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68847.cnxml",
+  "mid": "fs-idm81493456",
+  "cls": "",
+  "src": "CNX_Chem_20_02_MTBE_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68847.cnxml",
+  "mid": "fs-idm28932304",
+  "cls": "",
+  "src": "CNX_Chem_20_04_react2a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68847.cnxml",
+  "mid": "fs-idm18952384",
+  "cls": "",
+  "src": "CNX_Chem_20_04_react2e_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idm18746560",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_03_carbonyl_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp29213312",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_03_aldehyde_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp7703504",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_03_aldket_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp41917344",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_03_oxidation_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp27444048",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_03_OxiRedu2_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp15315088",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_03_OxiRedu_img_IS.svg",
+  "translated": true,
+  "placement": "in-example",
+  "parent": "example"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp8735120",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_03_oxaldehyde_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp45920128",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_03_oxketone_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idm75981808",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_03_CarboxEst2_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp25667904",
+  "cls": "",
+  "src": "CNX_Chem_20_03_carboxylic_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp46862656",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_03_oxtoacid_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp54563712",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_03_esterform_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp30803776",
+  "cls": "",
+  "src": "CNX_Chem_20_03_OxiOrder_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp50259520",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_03_OxiProd1a_a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp47861360",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_03_OxiProd1a_b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp26752576",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_03_OxiProd1a_c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idm13474400",
+  "cls": "",
+  "src": "CNX_Chem_20_03_OxiProd1b_a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp40759536",
+  "cls": "",
+  "src": "CNX_Chem_20_03_OxiProd1b_b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp41907216",
+  "cls": "",
+  "src": "CNX_Chem_20_03_OxiProd1b_c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp51909376",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_03_ReduProd1a_a_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp10960672",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_03_ReduProd1a_b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp20930352",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_03_ReduProd1a_c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp31494752",
+  "cls": "",
+  "src": "CNX_Chem_20_03_acetate_img_IS.svg",
+  "translated": true,
+  "placement": "in-solution",
+  "parent": "solution"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idm22302976",
+  "cls": "",
+  "src": "CNX_Chem_20_04_react2b_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp24646912",
+  "cls": "",
+  "src": "CNX_Chem_20_04_react2c_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch20/m68848.cnxml",
+  "mid": "fs-idp56224320",
+  "cls": "",
+  "src": "CNX_Chem_20_03_alcoholABC_img_IS.svg",
+  "translated": true,
+  "placement": "in-solution",
+  "parent": "solution"
+ },
+ {
+  "file": "ch20/m68849.cnxml",
+  "mid": "fs-idp22598720",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_04_amines_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch20/m68849.cnxml",
+  "mid": "fs-idp78463392",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_04_ammonia_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch20/m68849.cnxml",
+  "mid": "fs-idp25168336",
+  "cls": "",
+  "src": "CNX_Chem_20_04_alkaloids_img_IS.svg",
+  "translated": true,
+  "placement": "in-note",
+  "parent": "note"
+ },
+ {
+  "file": "ch20/m68849.cnxml",
+  "mid": "fs-idp118957072",
+  "cls": "scaled-down",
+  "src": "CNX_Chem_20_04_amide1_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch20/m68849.cnxml",
+  "mid": "fs-idp42793392",
+  "cls": "",
+  "src": "CNX_Chem_20_04_amide2_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch20/m68849.cnxml",
+  "mid": "fs-idp88107120",
+  "cls": "",
+  "src": "CNX_Chem_20_02_FunctGroup_img_IS.svg",
+  "translated": true,
+  "placement": "in-content",
+  "parent": "content"
+ },
+ {
+  "file": "ch20/m68849.cnxml",
+  "mid": "fs-idp91766560",
+  "cls": "",
+  "src": "CNX_Chem_20_04_pyridinium_img_IS.svg",
+  "translated": true,
+  "placement": "in-solution",
+  "parent": "solution"
+ },
+ {
+  "file": "ch20/m68849.cnxml",
+  "mid": "fs-idp93258288",
+  "cls": "",
+  "src": "CNX_Chem_20_04_reaction1f_img_IS.svg",
+  "translated": true,
+  "placement": "in-para",
+  "parent": "para"
+ },
+ {
+  "file": "ch21/m68858.cnxml",
+  "mid": "fs-idp161523696",
+  "cls": "",
+  "src": "CNX_Chem_21_06_Hydroxyrad_img_IS.svg",
+  "translated": true,
+  "placement": "in-section",
+  "parent": "section"
+ }
+]

@@ -1,0 +1,37 @@
+{
+ "fetched": "2026-12-10",
+ "from": "the reader site, /content/efnafraedi-2e/media/<file>; the files themselves are not kept, only their hashes",
+ "files": [
+  {
+   "file": "CNX_Chem_01_05_Measure_IS.svg",
+   "bytes": 228694,
+   "sha256": "4bc05de4b700b14346d4242611befe9196ab9428dd5f0b4acce581fc0037f559"
+  },
+  {
+   "file": "CNX_Chem_10_03_VapPress1_IS.svg",
+   "bytes": 199999,
+   "sha256": "caace50cfaa6bf4d756ed1d101f312bfff6bb4c45b41fb63ba5bdabc771a5721"
+  },
+  {
+   "file": "CNX_Chem_12_04_HPerDcmp.jpg",
+   "bytes": 120977,
+   "sha256": "cb85cf53cbf8feadf973a9f6d8ca7b1cdeb8fdc7f70f1bfe9061a7bd58fcd351"
+  },
+  {
+   "file": "CNX_Chem_12_04_HPerDcmp_IS.svg",
+   "bytes": 162,
+   "sha256": "766c1d6bcb81d3e983fb7adbc19c616d7fc01dafb7893738edc242e2adc59c07"
+  },
+  {
+   "file": "no-such-file-control.svg",
+   "bytes": 162,
+   "sha256": "766c1d6bcb81d3e983fb7adbc19c616d7fc01dafb7893738edc242e2adc59c07"
+  }
+ ],
+ "control": "no-such-file-control.svg is a name that does not exist: the server answers with its 162-byte nginx 404 page. CNX_Chem_12_04_HPerDcmp_IS.svg returns the same bytes, so the reader site holds no translated HPerDcmp.",
+ "matches": {
+  "CNX_Chem_01_05_Measure_IS.svg": "byte for byte git show 9269fcda8:books/efnafraedi-2e/media/CNX_Chem_01_05_Measure_IS.svg (2026-06-26)",
+  "CNX_Chem_10_03_VapPress1_IS.svg": "byte for byte git show 34402e8a6:books/efnafraedi-2e/media/CNX_Chem_10_03_VapPress1_IS.svg (2026-06-26)",
+  "CNX_Chem_12_04_HPerDcmp.jpg": "byte for byte books/efnafraedi-2e/01-source/media/CNX_Chem_12_04_HPerDcmp.jpg (OpenStax original)"
+ }
+}

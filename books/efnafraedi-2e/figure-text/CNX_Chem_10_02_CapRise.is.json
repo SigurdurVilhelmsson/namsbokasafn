@@ -1,14 +1,14 @@
 {
  "version": 1,
  "basename": "CNX_Chem_10_02_CapRise",
- "renderHash": "e676e7b27e823732",
- "composedHash": "e676e7b27e823732",
+ "renderHash": "3e837d2d618be4de",
+ "composedHash": "3e837d2d618be4de",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Capillary tubes": "Háræðarör",
-  "Capillary|attraction": "Háræðaaðdráttur",
-  "Capillary|repulsion": "Háræðafráhrinding",
+  "Capillary|attraction": "Háræða‐\naðdráttur",
+  "Capillary|repulsion": "Háræða‐\nfráhrinding",
   "water": "vatn",
   "mercury": "kvikasilfur"
  },

@@ -254,21 +254,25 @@
   // DRAFT PERSISTENCE (localStorage)
   // ----------------------------------------------------------------
 
+  /** This tab's draft of the open unit. */
   function edDraftKey() {
+    return edDraftPrefix() + tabGuard.tabId;
+  }
+
+  /**
+   * The signed-in person's drafts of the open unit, every tab's (§C218: a draft is offered only to the person who
+   * typed it). userStorage.scope throws until the id is known; edLoadModule waits for it before a unit opens.
+   */
+  function edDraftPrefix() {
     return (
-      'loc-draft:' +
+      userStorage.scope('loc-draft:') +
       edCurrentBook +
       '/' +
       edCurrentChapter +
       '/' +
       edCurrentModuleId +
-      ':' +
-      tabGuard.tabId
+      ':'
     );
-  }
-
-  function edDraftPrefix() {
-    return 'loc-draft:' + edCurrentBook + '/' + edCurrentChapter + '/' + edCurrentModuleId + ':';
   }
 
   function edSaveDraft() {
@@ -484,11 +488,16 @@
   // LOAD MODULE
   // ----------------------------------------------------------------
 
-  async function edLoadModule(moduleId) {
-    edCurrentModuleId = moduleId;
-    edPendingChanges = {};
-    edSelectedCategories = {};
+  /**
+   * §C218: whether `now`, a fresh answer to "who is signed in" (userStorage.signedInNow()), says this page is no
+   * longer its person's: someone else is signed in, or nobody is. `undefined` (the page could not ask) is not a change.
+   * @param {string|null|undefined} now
+   */
+  function signedInChanged(now) {
+    return now === null || (typeof now === 'string' && now !== userStorage.userId());
+  }
 
+  async function edLoadModule(moduleId) {
     // Show loading spinner while fetching module data
     var container = document.getElementById('modules-container');
     if (container) {
@@ -499,6 +508,42 @@
     }
 
     try {
+      // §C218: every draft key is the signed-in person's, so nothing opens until the page knows who that is. A page
+      // that cannot learn it goes to sign-in and opens nothing.
+      if ((await userStorage.ready()) === null) {
+        window.location.href =
+          '/api/auth/login?redirect=' +
+          encodeURIComponent(window.location.pathname + window.location.search);
+        return;
+      }
+      // §C218: that id is the one this page learned, and someone else may have signed in since (another tab of the
+      // same browser). So ask who is signed in now. Someone else, or nobody: reload, which learns it again; this open
+      // fetches, restores and writes nothing, and reload() does not stop this script, so it returns at once. Could
+      // not ask (ruling R12c): open nothing. The error takes this function's own failure path, the catch below: one
+      // alert. These questions come before the open empties the pending changes, so a reload of an open pane (after a
+      // conflict or a review action) that cannot ask leaves the pane as it was, and the running draft timer keeps
+      // storing its text. With the questions after the emptying, the timer removed this tab's draft (measured,
+      // 2026-12-12).
+      var now = await userStorage.signedInNow();
+      if (signedInChanged(now)) {
+        window.location.reload();
+        return;
+      }
+      if (now === undefined) throw new Error(UI.pipeline.connectionLost);
+      // PRE-LOC-1 + LOSS-F2: the open goes ahead and empties the pending changes below. Stop the draft timer first: a
+      // tick during the fetches would find nothing pending and remove this tab's draft, the one a conflict reload has
+      // just promised to keep. And a reload of the unit that is open stores its pending text as this tab's draft first
+      // (text typed while the questions above waited lives only in memory), so the restore below offers it.
+      // edStartDraftTimer starts the timer again once the unit is on screen.
+      if (edDraftTimer) {
+        clearInterval(edDraftTimer);
+        edDraftTimer = null;
+      }
+      if (edCurrentModuleId === moduleId && Object.keys(edPendingChanges).length > 0) edSaveDraft();
+      edCurrentModuleId = moduleId;
+      edPendingChanges = {};
+      edSelectedCategories = {};
+
       edModuleData = await fetchJson(
         ED_API_BASE + '/' + edCurrentBook + '/' + edCurrentChapter + '/' + moduleId,
         {
@@ -1423,6 +1468,9 @@
         );
       }
       // A pre-restore draft is stale by definition — the restore snapshot preserves that content (final-review F3).
+      // edLoadModule asks who is signed in before it empties the pending changes (§C218), and the draft timer can
+      // write them back in that time; so they are emptied here, before the drafts are cleared.
+      edPendingChanges = {};
       edClearDraft();
       await edLoadModule(edCurrentModuleId);
     } catch (err) {
@@ -1476,6 +1524,21 @@
   window.addEventListener('auth-expired', function () {
     if (Object.keys(edPendingChanges).length > 0) edSaveDraft();
   });
+
+  /**
+   * §C218: a page restored from the back-forward cache keeps the person it learned and the unit it had open, while
+   * someone else may have signed in meanwhile in this same tab. So it asks again who is signed in: someone else, or
+   * nobody, and it reloads, which learns it again. Could not ask: it stays as it is. A page that never learned anyone
+   * has nothing of anyone's to protect. Returns the ask, for a test to wait on.
+   * @param {PageTransitionEvent} event
+   */
+  function askAgainOnRestore(event) {
+    if (!event.persisted || typeof userStorage.userId() !== 'string') return undefined;
+    return userStorage.signedInNow().then(function (now) {
+      if (signedInChanged(now)) window.location.reload();
+    });
+  }
+  window.addEventListener('pageshow', askAgainOnRestore);
 
   // ----------------------------------------------------------------
   // KEYBOARD SHORTCUTS

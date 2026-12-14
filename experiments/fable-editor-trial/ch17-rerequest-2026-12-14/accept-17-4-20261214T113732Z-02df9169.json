@@ -1,0 +1,42 @@
+{
+ "recordedAt": "2026-12-14T11:42Z",
+ "run": "20261214T113732Z-02df9169",
+ "ruling": "[USER], 2026-12-14, in the session: accept 17.4's three reworded answers as Fable wrote them (their ruled subscripts are right; they differ from the approved targets only in unruled words: kersteikninguna, sjálfsprott-, sink(II)jónarinnar). The two others equal their targets. 17.4 stays held until 17.3 comes back whole, and any layer entry waits for [USER]'s production count.",
+ "segments": [
+  {
+   "id": "m68824:para:fs-idp72968608",
+   "class": "reword",
+   "accepted": true,
+   "text": "Finndu gildi [[i:n]] og [[i:Q]] fyrir kersteikninguna hér að neðan og reiknaðu kerspennuna, [[i:E]][[sub:cell]].",
+   "sha256": "4664f7cabc936f6430f18999263f8d6d2d62164c6adbd769f298a69e21225fe2"
+  },
+  {
+   "id": "m68824:para:fs-idp34686320",
+   "class": "reword",
+   "accepted": true,
+   "text": "[[i:n]] = 6; [[i:Q]] = 1440; [[i:E]][[sub:cell]] = +1,97 V, sjálfsprottið.",
+   "sha256": "17c6825ce45b753153bd1e89098ec9adccacc52cbf5421fb65b2b2e3e8580914"
+  },
+  {
+   "id": "m68824:para:fs-idp47526144",
+   "class": "reword",
+   "accepted": true,
+   "text": "Jákvætt gildi kerspennunnar gefur til kynna að heildarhvarf kersins (sjá hér að ofan) sé sjálfsprottið. Þetta sjálfsprotta hvarf er þannig að styrkur sinkjóna í katóðunni minnkar (þær afoxast í frumefnið sink) á meðan hann eykst í anóðunni (þær myndast við oxun á sinkanóðunni). Meiri drifkraftur fyrir afoxun sinks er til staðar í katóðunni, þar sem styrkur sink(II)jónarinnar er meiri ([[i:E]][[sub:katóða]] > [[i:E]][[sub:anóða]]).",
+   "sha256": "333fdd72d93e76c632948bdc9b7c91258b6c6da46acf33a391814aa5c9a78d59"
+  },
+  {
+   "id": "m68824:para:fs-idp18466656",
+   "class": "equals-target",
+   "accepted": true,
+   "text": "[[i:E]][[sub:cell]] = 0,000 V; [Zn[[sup:2+]]][[sub:katóða]] = [Zn[[sup:2+]]][[sub:anóða]] = 0,30 [[i:M]]",
+   "sha256": "f23fddb1a5fa51388a3a426ecbad239b9ff1ae431101a704c1a425040e53dce8"
+  },
+  {
+   "id": "m68824:entry:auto-80",
+   "class": "equals-target",
+   "accepted": true,
+   "text": "Δ[[i:G]] = −[[i:nFE]][[sub:cell]]",
+   "sha256": "3d34d94a8f93dbfb3e4fbfce3c6cf03bf3fd396f69dfe9006bfc28fcbacd198b"
+  }
+ ]
+}

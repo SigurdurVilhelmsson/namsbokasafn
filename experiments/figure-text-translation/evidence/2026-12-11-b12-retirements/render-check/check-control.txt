@@ -1,0 +1,4 @@
+# 2026-12-12: python3 -I check_predictions.py control.jsonl <worktree> (the same worktree)
+code-route {"pages_equal": true, "15-2-lewis-s": {"old_tag_at_HEAD": true, "new_tag_in_tree": true, "rest_of_page_identical": true, "attrs_match_tag": true}, "19-1-tilvist": {"old_tag_at_HEAD": true, "new_tag_in_tree": false, "rest_of_page_identical": false, "attrs_match_tag": true}}
+SOMETHING DIFFERS | changed pages in tree: ['chapters/15/15-2-lewis-syrur-og-basar.html', 'chapters/19/19-1-tilvist-framleidsla-og-eiginleikar-hlidarmalma-og.html']
+# exit 0

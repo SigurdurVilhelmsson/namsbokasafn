@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_14_03_strengths",
- "renderHash": "b72741bf1fc66b8e",
- "composedHash": "b72741bf1fc66b8e",
+ "renderHash": "ed06feb87c727279",
+ "composedHash": "ed06feb87c727279",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Relative acid strength": "Hlutfallslegur sýrustyrkur",
-  "Relative conjugate base strength": "Hlutfallslegur styrkur samsvarandi basa",
+  "Relative conjugate base strength": "Hlutfallslegur styrkur samoka basa",
   "Stronger|acids": "Sterkari sýrur",
   "Weaker|bases": "Veikari basar",
   "Stronger|bases": "Sterkari basar",

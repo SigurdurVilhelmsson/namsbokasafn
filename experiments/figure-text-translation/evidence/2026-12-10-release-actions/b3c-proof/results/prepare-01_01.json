@@ -1,0 +1,36 @@
+{
+ "basename": "CNX_Chem_01_01_Electrolys",
+ "source": "/home/siggi/dev/repos/Myndir/chemistry-2e/base/Ch_01/Source_File/CNX_Chem_01_01_Electrolys.pdf",
+ "blocks": 8,
+ "sendable": 3,
+ "undecodedBlocks": 0,
+ "verbatimBlocks": 5,
+ "missingFontBlocks": 0,
+ "glyphRepairs": [],
+ "glyphUnrepaired": [],
+ "glyphAmbiguous": [],
+ "chars": 39,
+ "artworkSvgPath": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/effect-final/CNX_Chem_01_01_Electrolys/artwork.svg",
+ "imageXObjects": 8,
+ "paintOps": 583,
+ "formTextXObjects": 0,
+ "warnings": [
+  "subset font PAGE/TT0",
+  "subset font PAGE/TT1",
+  "subset font PAGE/TT2"
+ ],
+ "maskSupersample": {
+  "factor": 4,
+  "grown": 511,
+  "unchanged": 13,
+  "tolerance": {
+   "boxOutwardPt": 0.25,
+   "boxInwardPt": 0.75,
+   "inkPerPerimeterPt": 0.05
+  },
+  "masks": {
+   "before": 539,
+   "after": 539
+  }
+ }
+}

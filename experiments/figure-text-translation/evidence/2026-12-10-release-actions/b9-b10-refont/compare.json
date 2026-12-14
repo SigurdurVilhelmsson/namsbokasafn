@@ -1,0 +1,26 @@
+{
+ "CNX_Chem_10_03_VapPress1": {
+  "shape": [
+   1002,
+   2600
+  ],
+  "textInkPx": 47904,
+  "differAll": 11258,
+  "differ>8": 6764,
+  "outsideInk_differAll": 0,
+  "outsideInk_differ>8": 0,
+  "maxDiff": 224
+ },
+ "CNX_Chem_20_04_kevpoly": {
+  "shape": [
+   1794,
+   2600
+  ],
+  "textInkPx": 88499,
+  "differAll": 4958,
+  "differ>8": 2096,
+  "outsideInk_differAll": 0,
+  "outsideInk_differ>8": 0,
+  "maxDiff": 62
+ }
+}

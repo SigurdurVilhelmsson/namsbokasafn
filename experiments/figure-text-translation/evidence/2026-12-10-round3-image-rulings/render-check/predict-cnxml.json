@@ -1,0 +1,1072 @@
+{
+ "totalMediaOutsideFigures": 522,
+ "totalUntranslatedRasterScaledDown": 71,
+ "predictions": [
+  {
+   "module": "m68860",
+   "chapterDir": "appendices",
+   "mediaId": "fs-idp112843584",
+   "src": "CNX_Chem_00_BB_Function_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    1000,
+    786
+   ],
+   "predicted": [
+    600,
+    472
+   ]
+  },
+  {
+   "module": "m68866",
+   "chapterDir": "appendices",
+   "mediaId": "fs-idp101833664",
+   "src": "CNX_Chem_00_HH_1shydrosul_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    167,
+    156
+   ],
+   "predicted": [
+    100,
+    93
+   ]
+  },
+  {
+   "module": "m68866",
+   "chapterDir": "appendices",
+   "mediaId": "fs-idp104543264",
+   "src": "CNX_Chem_00_HH_1scyanic_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    178,
+    92
+   ],
+   "predicted": [
+    107,
+    55
+   ]
+  },
+  {
+   "module": "m68866",
+   "chapterDir": "appendices",
+   "mediaId": "fs-idp124453136",
+   "src": "CNX_Chem_00_HH_1sphosphor_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    197,
+    203
+   ],
+   "predicted": [
+    118,
+    122
+   ]
+  },
+  {
+   "module": "m68866",
+   "chapterDir": "appendices",
+   "mediaId": "fs-idp130935984",
+   "src": "CNX_Chem_00_HH_1soxalic_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    308,
+    103
+   ],
+   "predicted": [
+    185,
+    62
+   ]
+  },
+  {
+   "module": "m68866",
+   "chapterDir": "appendices",
+   "mediaId": "fs-idp138875280",
+   "src": "CNX_Chem_00_HH_1ssulfurou_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    172,
+    119
+   ],
+   "predicted": [
+    103,
+    71
+   ]
+  },
+  {
+   "module": "m68866",
+   "chapterDir": "appendices",
+   "mediaId": "fs-idp15659296",
+   "src": "CNX_Chem_00_HH_1sphospho2_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    178,
+    117
+   ],
+   "predicted": [
+    107,
+    70
+   ]
+  },
+  {
+   "module": "m68866",
+   "chapterDir": "appendices",
+   "mediaId": "fs-idp17547328",
+   "src": "CNX_Chem_00_HH_1snitrous_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    158,
+    89
+   ],
+   "predicted": [
+    95,
+    54
+   ]
+  },
+  {
+   "module": "m68866",
+   "chapterDir": "appendices",
+   "mediaId": "fs-idp228303184",
+   "src": "CNX_Chem_00_HH_1sformic_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    108,
+    67
+   ],
+   "predicted": [
+    65,
+    40
+   ]
+  },
+  {
+   "module": "m68866",
+   "chapterDir": "appendices",
+   "mediaId": "fs-idp239313744",
+   "src": "CNX_Chem_00_HH_1sarsenous_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    169,
+    158
+   ],
+   "predicted": [
+    101,
+    94
+   ]
+  },
+  {
+   "module": "m68866",
+   "chapterDir": "appendices",
+   "mediaId": "fs-idp248805232",
+   "src": "CNX_Chem_00_HH_1scarbonic_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    156,
+    119
+   ],
+   "predicted": [
+    94,
+    72
+   ]
+  },
+  {
+   "module": "m68866",
+   "chapterDir": "appendices",
+   "mediaId": "fs-idp263282816",
+   "src": "CNX_Chem_00_HH_1sboric_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    178,
+    200
+   ],
+   "predicted": [
+    107,
+    120
+   ]
+  },
+  {
+   "module": "m68866",
+   "chapterDir": "appendices",
+   "mediaId": "fs-idp263356416",
+   "src": "CNX_Chem_00_HH_1shydrazoi_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    504,
+    114
+   ],
+   "predicted": [
+    302,
+    68
+   ]
+  },
+  {
+   "module": "m68866",
+   "chapterDir": "appendices",
+   "mediaId": "fs-idp39359664",
+   "src": "CNX_Chem_00_HH_1sacetic_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    211,
+    156
+   ],
+   "predicted": [
+    127,
+    94
+   ]
+  },
+  {
+   "module": "m68866",
+   "chapterDir": "appendices",
+   "mediaId": "fs-idp70710144",
+   "src": "CNX_Chem_00_HH_1sarsenic_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    178,
+    167
+   ],
+   "predicted": [
+    107,
+    100
+   ]
+  },
+  {
+   "module": "m68866",
+   "chapterDir": "appendices",
+   "mediaId": "fs-idp97395280",
+   "src": "CNX_Chem_00_HH_1shydroper_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    197,
+    61
+   ],
+   "predicted": [
+    118,
+    37
+   ]
+  },
+  {
+   "module": "m68867",
+   "chapterDir": "appendices",
+   "mediaId": "fs-idm31160096",
+   "src": "CNX_Chem_00_II_lstrimethy_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    239,
+    228
+   ],
+   "predicted": [
+    143,
+    136
+   ]
+  },
+  {
+   "module": "m68867",
+   "chapterDir": "appendices",
+   "mediaId": "fs-idp166511952",
+   "src": "CNX_Chem_00_II_lsammonia_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    142,
+    103
+   ],
+   "predicted": [
+    85,
+    62
+   ]
+  },
+  {
+   "module": "m68867",
+   "chapterDir": "appendices",
+   "mediaId": "fs-idp219179584",
+   "src": "CNX_Chem_00_II_lsdimethyl_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    253,
+    144
+   ],
+   "predicted": [
+    152,
+    87
+   ]
+  },
+  {
+   "module": "m68867",
+   "chapterDir": "appendices",
+   "mediaId": "fs-idp47327760",
+   "src": "CNX_Chem_00_II_lsmethylam_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    197,
+    144
+   ],
+   "predicted": [
+    118,
+    86
+   ]
+  },
+  {
+   "module": "m68867",
+   "chapterDir": "appendices",
+   "mediaId": "fs-idp95503040",
+   "src": "CNX_Chem_00_II_lsphenylam_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    239,
+    283
+   ],
+   "predicted": [
+    143,
+    169
+   ]
+  },
+  {
+   "module": "m68739",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idm111669744",
+   "src": "CNX_Chem_07_03_COCN_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    729,
+    97
+   ],
+   "predicted": [
+    437,
+    58
+   ]
+  },
+  {
+   "module": "m68739",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idm19104608",
+   "src": "CNX_Chem_07_03_edeficient_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    361,
+    139
+   ],
+   "predicted": [
+    217,
+    84
+   ]
+  },
+  {
+   "module": "m68739",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idm28566624",
+   "src": "CNX_Chem_07_03_Xeskeleton_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    335,
+    137
+   ],
+   "predicted": [
+    201,
+    82
+   ]
+  },
+  {
+   "module": "m68739",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idm75466464",
+   "src": "CNX_Chem_07_03_XY4struc_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    726,
+    215
+   ],
+   "predicted": [
+    436,
+    129
+   ]
+  },
+  {
+   "module": "m68739",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idp15654864",
+   "src": "CNX_Chem_07_03_numbonds_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    514,
+    179
+   ],
+   "predicted": [
+    308,
+    107
+   ]
+  },
+  {
+   "module": "m68739",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idp21078896",
+   "src": "CNX_Chem_07_03_NODouble_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    114,
+    50
+   ],
+   "predicted": [
+    68,
+    30
+   ]
+  },
+  {
+   "module": "m68739",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idp41904592",
+   "src": "CNX_Chem_07_03_NOsingle_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    114,
+    61
+   ],
+   "predicted": [
+    68,
+    36
+   ]
+  },
+  {
+   "module": "m68739",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idp88444896",
+   "src": "CNX_Chem_07_03_oxydiflor2_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    167,
+    61
+   ],
+   "predicted": [
+    100,
+    37
+   ]
+  },
+  {
+   "module": "m68739",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idp89463984",
+   "src": "CNX_Chem_07_03_XeF2_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    167,
+    61
+   ],
+   "predicted": [
+    100,
+    37
+   ]
+  },
+  {
+   "module": "m68740",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idm34742304",
+   "src": "CNX_Chem_07_04_CO3res_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    768,
+    187
+   ],
+   "predicted": [
+    461,
+    112
+   ]
+  },
+  {
+   "module": "m68740",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idm34880288",
+   "src": "CNX_Chem_07_04_BRCL3_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    177,
+    117
+   ],
+   "predicted": [
+    106,
+    70
+   ]
+  },
+  {
+   "module": "m68740",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idm8015440",
+   "src": "CNX_Chem_07_04_ICL4_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    232,
+    171
+   ],
+   "predicted": [
+    139,
+    102
+   ]
+  },
+  {
+   "module": "m68740",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idp11533504",
+   "src": "CNX_Chem_07_04_CO_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    116,
+    38
+   ],
+   "predicted": [
+    70,
+    23
+   ]
+  },
+  {
+   "module": "m68740",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idp21768928",
+   "src": "CNX_Chem_07_04_CO2pos_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    775,
+    112
+   ],
+   "predicted": [
+    465,
+    67
+   ]
+  },
+  {
+   "module": "m68740",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idp250861152",
+   "src": "CNX_Chem_07_04_NO2ion_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    517,
+    94
+   ],
+   "predicted": [
+    310,
+    56
+   ]
+  },
+  {
+   "module": "m68740",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idp25860608",
+   "src": "CNX_Chem_07_04_NO2res_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    495,
+    94
+   ],
+   "predicted": [
+    297,
+    56
+   ]
+  },
+  {
+   "module": "m68740",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idp27289968",
+   "src": "CNX_Chem_07_04_N2O_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    373,
+    63
+   ],
+   "predicted": [
+    224,
+    38
+   ]
+  },
+  {
+   "module": "m68740",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idp30477296",
+   "src": "CNX_Chem_07_04_N2Ofc_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    405,
+    91
+   ],
+   "predicted": [
+    243,
+    55
+   ]
+  },
+  {
+   "module": "m68740",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idp40211808",
+   "src": "CNX_Chem_07_04_NO2resarr_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    567,
+    89
+   ],
+   "predicted": [
+    340,
+    53
+   ]
+  },
+  {
+   "module": "m68740",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idp61736672",
+   "src": "CNX_Chem_07_04_NNO_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    173,
+    67
+   ],
+   "predicted": [
+    104,
+    40
+   ]
+  },
+  {
+   "module": "m68742",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idm3023712",
+   "src": "CNX_Chem_07_06_CHCl3_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    325,
+    139
+   ],
+   "predicted": [
+    195,
+    83
+   ]
+  },
+  {
+   "module": "m68742",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idp113615744",
+   "src": "CNX_Chem_07_06_gly_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    310,
+    146
+   ],
+   "predicted": [
+    186,
+    88
+   ]
+  },
+  {
+   "module": "m68742",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idp166304416",
+   "src": "CNX_Chem_07_06_H2O_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    102,
+    106
+   ],
+   "predicted": [
+    61,
+    63
+   ]
+  },
+  {
+   "module": "m68742",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idp19835824",
+   "src": "CNX_Chem_07_06_XeF4_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    168,
+    162
+   ],
+   "predicted": [
+    101,
+    97
+   ]
+  },
+  {
+   "module": "m68742",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idp33968176",
+   "src": "CNX_Chem_07_06_SF4_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    106,
+    173
+   ],
+   "predicted": [
+    64,
+    104
+   ]
+  },
+  {
+   "module": "m68742",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idp62627904",
+   "src": "CNX_Chem_07_06_BCl3_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    177,
+    118
+   ],
+   "predicted": [
+    106,
+    71
+   ]
+  },
+  {
+   "module": "m68742",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idp65356192",
+   "src": "CNX_Chem_07_06_CO2_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    147,
+    64
+   ],
+   "predicted": [
+    88,
+    38
+   ]
+  },
+  {
+   "module": "m68742",
+   "chapterDir": "ch07",
+   "mediaId": "fs-idp83671296",
+   "src": "CNX_Chem_07_06_NH4_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    199,
+    178
+   ],
+   "predicted": [
+    119,
+    106
+   ]
+  },
+  {
+   "module": "m68744",
+   "chapterDir": "ch08",
+   "mediaId": "fs-idm5769888",
+   "src": "CNX_Chem_08_01_Exover_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    975,
+    153
+   ],
+   "predicted": [
+    585,
+    92
+   ]
+  },
+  {
+   "module": "m68745",
+   "chapterDir": "ch08",
+   "mediaId": "fs-idp193912528",
+   "src": "CNX_Chem_08_02_sulfate_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    650,
+    379
+   ],
+   "predicted": [
+    390,
+    227
+   ]
+  },
+  {
+   "module": "m68750",
+   "chapterDir": "ch09",
+   "mediaId": "fs-idm34584432",
+   "src": "CNX_Chem_09_01_manometer4_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    1000,
+    393
+   ],
+   "predicted": [
+    600,
+    236
+   ]
+  },
+  {
+   "module": "m68750",
+   "chapterDir": "ch09",
+   "mediaId": "fs-idm92729728",
+   "src": "CNX_Chem_09_01_Manometer5_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    1000,
+    393
+   ],
+   "predicted": [
+    600,
+    236
+   ]
+  },
+  {
+   "module": "m68750",
+   "chapterDir": "ch09",
+   "mediaId": "fs-idp141827632",
+   "src": "CNX_Chem_09_01_Manometer1_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    1000,
+    393
+   ],
+   "predicted": [
+    600,
+    236
+   ]
+  },
+  {
+   "module": "m68750",
+   "chapterDir": "ch09",
+   "mediaId": "fs-idp16540528",
+   "src": "CNX_Chem_09_01_Manometer3_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    1000,
+    393
+   ],
+   "predicted": [
+    600,
+    236
+   ]
+  },
+  {
+   "module": "m68750",
+   "chapterDir": "ch09",
+   "mediaId": "fs-idp26163024",
+   "src": "CNX_Chem_09_01_Manometer2_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    1000,
+    393
+   ],
+   "predicted": [
+    600,
+    236
+   ]
+  },
+  {
+   "module": "m68751",
+   "chapterDir": "ch09",
+   "mediaId": "fs-idm227684464",
+   "src": "CNX_Chem_09_02_WeatherBall_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    325,
+    244
+   ],
+   "predicted": [
+    195,
+    146
+   ]
+  },
+  {
+   "module": "m68759",
+   "chapterDir": "ch09",
+   "mediaId": "fs-idm139964416",
+   "src": "CNX_Chem_09_06_vanderWaals_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    975,
+    194
+   ],
+   "predicted": [
+    585,
+    116
+   ]
+  },
+  {
+   "module": "m68759",
+   "chapterDir": "ch09",
+   "mediaId": "fs-idp12016592",
+   "src": "CNX_Chem_09_06_RealGases.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    650,
+    544
+   ],
+   "predicted": [
+    390,
+    326
+   ]
+  },
+  {
+   "module": "m68761",
+   "chapterDir": "ch10",
+   "mediaId": "fs-idp63841152",
+   "src": "CNX_Chem_10_01_BoilPoints_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    1000,
+    648
+   ],
+   "predicted": [
+    600,
+    389
+   ]
+  },
+  {
+   "module": "m68769",
+   "chapterDir": "ch10",
+   "mediaId": "fs-idm159452496",
+   "src": "CNX_Chem_10_04_CPhaseDi_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    650,
+    733
+   ],
+   "predicted": [
+    390,
+    440
+   ]
+  },
+  {
+   "module": "m68773",
+   "chapterDir": "ch10",
+   "mediaId": "fs-idp111782608",
+   "src": "CNX_Chem_10_06_LiClstrctr.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    907,
+    336
+   ],
+   "predicted": [
+    544,
+    202
+   ]
+  },
+  {
+   "module": "m68773",
+   "chapterDir": "ch10",
+   "mediaId": "fs-idp27312864",
+   "src": "CNX_Chem_10_06_SimpCube_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    325,
+    340
+   ],
+   "predicted": [
+    195,
+    204
+   ]
+  },
+  {
+   "module": "m68781",
+   "chapterDir": "ch11",
+   "mediaId": "fs-idp29456368",
+   "src": "CNX_Chem_11_02_H3O_CL_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    975,
+    132
+   ],
+   "predicted": [
+    585,
+    79
+   ]
+  },
+  {
+   "module": "m68801",
+   "chapterDir": "ch13",
+   "mediaId": "fs-idp68301536",
+   "src": "CNX_Chem_13_04_ICETable1_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    975,
+    321
+   ],
+   "predicted": [
+    585,
+    193
+   ]
+  },
+  {
+   "module": "m68805",
+   "chapterDir": "ch14",
+   "mediaId": "fs-idm115891984",
+   "src": "CNX_Chem_14_03_ICETable4_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    1000,
+    262
+   ],
+   "predicted": [
+    600,
+    157
+   ]
+  },
+  {
+   "module": "m68805",
+   "chapterDir": "ch14",
+   "mediaId": "fs-idm134302736",
+   "src": "CNX_Chem_14_03_ammonia.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    650,
+    372
+   ],
+   "predicted": [
+    390,
+    223
+   ]
+  },
+  {
+   "module": "m68805",
+   "chapterDir": "ch14",
+   "mediaId": "fs-idp23785056",
+   "src": "CNX_Chem_14_03_acetate_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    975,
+    741
+   ],
+   "predicted": [
+    585,
+    445
+   ]
+  },
+  {
+   "module": "m68813",
+   "chapterDir": "ch15",
+   "mediaId": "fs-idm2583104",
+   "src": "CNX_Chem_15_03_hydronium_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    975,
+    343
+   ],
+   "predicted": [
+    585,
+    206
+   ]
+  },
+  {
+   "module": "m68833",
+   "chapterDir": "ch18",
+   "mediaId": "fs-idp81139952",
+   "src": "CNX_Chem_18_05_AmmonDeriv_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    561,
+    189
+   ],
+   "predicted": [
+    337,
+    114
+   ]
+  },
+  {
+   "module": "m68846",
+   "chapterDir": "ch20",
+   "mediaId": "fs-newsolutiond",
+   "src": "CNX_Chem_20_01_ex1_11_d_img.jpg",
+   "cls": "scaled-down",
+   "natural": [
+    625,
+    44
+   ],
+   "predicted": [
+    375,
+    26
+   ]
+  }
+ ],
+ "notes": "CNXML route. Read-only on the worktree; every scratch file is in /home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/b1c/predict/cnxml-route/ (census.py, census.json, predict.py, predictions.json, xcheck.py, final-structured.json). I did not read any page, from git or from the working tree.\n\nHOW I COUNTED: one row per CNXML <media> element, keyed by (chapterDir, module, media id). I scanned 149 modules: every *.cnxml under 03-translated/mt-preview/ch00..ch21 and appendices. The *.cnxml.backup.* files left by today's re-inject are excluded. The modules hold 1149 <media> in total: 627 are inside a <figure> ancestor and 522 are outside. Every outside media has exactly one <image> child and no other child (no iframe, video or similar), every src is ../../media/<basename>, and every media has an id.\n\nTHE 522 OUTSIDE FIGURES:\n- Translated copy (basename is a mapping outputName, all .svg): 387, of which 151 scaled-down, 34 scaled-down-30 and 202 unclassed. B1c does not change these.\n- Untranslated, all .jpg: 135, of which 71 scaled-down (rule 2), 10 scaled-down-30 and 54 unclassed.\n- No untranslated SVG, PNG or GIF sits outside a figure.\n- The only <media class> values present are none, 'scaled-down' and 'scaled-down-30'. No compound value and no whitespace-padded value exists.\n\nCLASS SOURCE: I read the class from the <media> element. Two media carry a class attribute on their <image> as well: m68742 fs-idp21522704 (media class scaled-down) and m68747 fs-idm110513152 (media unclassed, image class scaled-down). Both are translated _IS.svg copies, so rule 2 comes out the same whichever element an implementation reads.\n\nWHERE THE 71 SIT (immediate parent): 23 in example, 20 in table entry, 13 directly in section, 7 in list item, 4 in problem, 2 directly in content and 2 in para. By chapter: appendices 21 (m68860 1, m68866 15, m68867 5), ch07 28, ch09 8, ch10 4, ch14 3, ch08 2, and one each in ch11, ch13, ch15, ch18 and ch20.\n\nRETIRED DRAWINGS: rule 2 applies to all three, and all three are included. Each sits outside any figure, has media class 'scaled-down', references the original .jpg in 03-translated, and has no row (originalImage or outputName) in image-mapping.json.\n- CHCl3: ch07 m68742 fs-idm3023712 (parent section), 325x139 -> [195,83].\n- hydronium: ch15 m68813 fs-idm2583104 (parent content), 975x343 -> [585,206].\n- AmmonDeriv: ch18 m68833 fs-idp81139952 (parent section), 561x189 -> [337,114].\n\nNATURAL SIZES: all 71 files exist in the worktree's 01-source/media. The worktree and the main checkout list the same 1543 files there. All 71 are baseline JPEGs (SOF0). EXIF orientation is absent on 65 and equals 1 on 6 (NODouble, NOsingle, oxydiflor2, LiClstrctr, ammonia, acetate), so no width/height swap applies. Three instruments agree on every size: my own header reader, PIL (orientation-aware) and `file`.\n- Browser density check: the 8 EXIF-bearing outside JPEGs declare 200 dpi with PixelXDimension equal to the pixel width. A density correction (as in Chrome's) needs PixelXDimension = width x 72/dpi, which does not hold here, so a browser's natural size is the pixel size.\n\nARITHMETIC: width is Math.round(0.6*w), and 3w/5 can never be exactly x.5. Height is Math.round(width*h/w), computed both as an IEEE double and as an exact fraction; the two agree on all 71. There are no exact-half ties.\n\nCROSS-CHECKS:\n- A second, independent parser (defusedxml ElementTree with a parent map) finds the same 1149 / 522 / 71 and the identical set of 71 keys.\n- 01-source has the same 1149 media ids, with identical figure membership and identical classes. Every src that differs between 01-source and 03-translated differs only by the swap to a mapped _IS.svg.\n\nWHAT THIS ROUTE CANNOT SEE: whether a given media is drawn zero, one or several times across pages, or on which page. Exercise media (4 of the 71 sit in <problem>) or appendix tables may appear on a different page, or on more than one. A page-side <img> count can therefore differ from 71 without any row here being wrong."
+}

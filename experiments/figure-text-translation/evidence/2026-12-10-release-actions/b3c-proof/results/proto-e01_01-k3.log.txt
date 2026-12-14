@@ -1,0 +1,27 @@
+/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/bin/proto_donor.py:68: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = a.getdata()
+page keys ['/Parent', '/BleedBox', '/MediaBox', '/Group', '/Rotate', '/Type', '/CropBox', '/TrimBox', '/Contents', '/ArtBox', '/Resources']
+pdftocairo 0 
+collapse {'addOps': 0, 'collapsed': 0, 'useSitesRewritten': 0, 'clipped': 0, 'unmatched': 0, 'modes': {}}
+images base 524 donor 524
+id seq equal True
+masks 539 539
+grown 511 same 13 shrunk 0 same-size but differ 0 []
+use counts Counter({(1, 1): 511})
+donor transform shapes Counter({'translate': 510, 'ident': 1})
+base transform shapes Counter({'translate': 510, 'ident': 1})
+containers Counter({'mask': 511})
+ancestors [((('g', None, 'url(#filter-remove-color)'),), 511)]
+modes Counter({('RGBA', 'RGBA'): 511})
+worst new-box excursion outside old (pt): 0.3333333333333428  worst inset of new inside old (pt): 0.6666666666666856
+ink abs diff: max 0.9111111111110404 p99 0.06361655773420478 median 0.02309368191721134
+ink rel diff: max 0.39534883720930225 p99 0.3720930232558139 median 0.09490740740740741
+   source-17 [432, 281] [1296, 841] ink 682.1255 683.0366 box (0.0, 0.0, 432.0, 281.0) (0.0, 0.0, 432.0, 280.3333333333333)
+   source-274 [1, 2] [3, 3] ink 0.102 0.1686 box (82.0, 49.0, 83.0, 51.0) (82.0, 49.666666666666664, 83.0, 50.666666666666664)
+   source-1541 [1, 2] [3, 3] ink 0.102 0.1682 box (60.0, 88.0, 61.0, 90.0) (60.0, 88.66666666666667, 61.0, 89.66666666666667)
+   source-162 [1, 2] [3, 3] ink 0.1059 0.1699 box (74.0, 63.0, 75.0, 65.0) (74.0, 63.666666666666664, 75.0, 64.66666666666666)
+   source-568 [1, 2] [3, 3] ink 0.1059 0.1699 box (85.0, 88.0, 86.0, 90.0) (85.0, 88.66666666666667, 86.0, 89.66666666666667)
+   source-113 [1, 2] [3, 3] ink 0.1059 0.1695 box (73.0, 55.0, 74.0, 57.0) (73.0, 55.666666666666664, 74.0, 56.666666666666664)
+   source-526 [1, 2] [3, 3] ink 0.1059 0.1686 box (80.0, 71.0, 81.0, 73.0) (80.0, 71.66666666666667, 81.0, 72.66666666666667)
+   source-2626 [1, 2] [3, 3] ink 0.1059 0.1686 box (53.0, 85.0, 54.0, 87.0) (53.0, 85.66666666666667, 54.0, 86.66666666666667)
+total ink base 827.8039215686274 donor 829.6753812636165

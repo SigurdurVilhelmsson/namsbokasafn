@@ -1,12 +1,12 @@
 {
  "version": 1,
  "basename": "CNX_Chem_11_04_Ex08Steps_img",
- "renderHash": "6935ab0307b6f5f8",
- "composedHash": "6935ab0307b6f5f8",
+ "renderHash": "2deae059d60970c0",
+ "composedHash": "2deae059d60970c0",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Osmotic|pressure": "Osmótískur þrýstingur",
+  "Osmotic|pressure": "Flæði‐\nþrýstingur",
   "Moles of|hemoglobin|in sample": "Mól af blóðrauða í sýni",
   "Molar|concentration": "Mólstyrkur",
   "Molar|mass of|hemoglobin": "Mólmassi blóðrauða"

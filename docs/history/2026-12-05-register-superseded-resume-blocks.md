@@ -1130,7 +1130,7 @@ No number is restated here.
 
 ✅ **The 34 bought ch03/ch04 figures are recomposed on the branch** (`figure-run.js --stale --force`, no MT spawned).
 **[USER] reviewed them twice** — the first look did not accept and produced R12–R15 — and **accepted on 2026-09-15**
-("They pass, go ahead with the PR"): [acceptance page](https://claude.ai/code/artifact/936ae390-b328-485a-bf7e-bf278422f69b).
+("They pass, go ahead with the PR"): acceptance page (link removed).
 Nothing is rendered or synced. **The merge is [USER]'s call only.**
 
 ⚠️ **`tools/lib/figure-text-sidecar.cjs` changes (`COMPOSER_VERSION` `'2'` → `'3'`), and `figureReviewService.js` requires it — so

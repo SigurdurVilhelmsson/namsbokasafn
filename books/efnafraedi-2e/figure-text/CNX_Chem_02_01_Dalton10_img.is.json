@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_02_01_Dalton10_img",
- "renderHash": "1655e5f655d927eb",
- "composedHash": "1655e5f655d927eb",
+ "renderHash": "b997aa12886b4965",
+ "composedHash": "b997aa12886b4965",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Starting materials": "Upphafsefni",
-  "Products of the change": "Afurðir breytingarinnar"
+  "Products of the change": "Myndefni breytingarinnar"
  },
  "mtJoined": {
   "status": "ok",

@@ -301,19 +301,22 @@ describe('the committed fixtures still offer a usable segment (rot detector)', (
       row(MTA_R3_ROWS.after),
       row('m:free-1'),
       row('m:free-2'),
+      row('m:free-3'),
       row('m:last'),
     ];
     const pick = (claim) => pickPastReservedBlock(segments, claim, { suffix: ' [x]' }).segmentId;
-    expect([pick('concurrent-editing'), pick('editor-lifecycle')]).toEqual([
-      'm:free-1',
-      'm:free-2',
-    ]);
+    expect([
+      pick('concurrent-editing'),
+      pick('editor-lifecycle'),
+      pick('drafts-per-person'),
+    ]).toEqual(['m:free-1', 'm:free-2', 'm:free-3']);
     expect(() => pick('no-such-spec')).toThrow(/claim/);
   });
 
   // register §C153 (2026-12-06): concurrent-editing and editor-lifecycle each write to a row past MTA-R3's block, out
   // of acceptance.spec.js:50's reach, and to different rows: editor-lifecycle's last test reads and deletes the
   // test-admin edits on its row, and every admin login, concurrent-editing's two users included, is test-admin.
+  // §C218 (2026-12-11): drafts-per-person writes its control's real edit to a third row there.
   it("the past-block claims on the E2E fixture get different rows past MTA-R3's block", () => {
     const data = segmentParser.loadModuleForEditing('__e2e-fixture__', 1, 'm68664');
     const onDisk = segmentIdsOnDisk('__e2e-fixture__', 1, 'm68664');
@@ -335,11 +338,24 @@ describe('the committed fixtures still offer a usable segment (rot detector)', (
     const ceUnderElSuffix = pickPastReservedBlock(served, 'concurrent-editing', {
       suffix: ' [SMOKE-TEST-0]',
     });
+    // §C218: drafts-per-person.spec.js's suffix shape (it saves its row's text plus that sentinel in its control).
+    const dpp = pickPastReservedBlock(served, 'drafts-per-person', {
+      suffix: ' [drafts-per-person-0-queue]',
+    });
+    const elUnderDppSuffix = pickPastReservedBlock(served, 'editor-lifecycle', {
+      suffix: ' [drafts-per-person-0-queue]',
+    });
     expect(after).toBeGreaterThan(0);
     expect(onDisk.indexOf(ce.segmentId)).toBeGreaterThan(after);
     expect(onDisk.indexOf(el.segmentId)).toBeGreaterThan(after);
+    expect(onDisk.indexOf(dpp.segmentId)).toBeGreaterThan(after);
     expect(el.segmentId).not.toBe(ce.segmentId);
+    expect(new Set([ce.segmentId, el.segmentId, dpp.segmentId]).size).toBe(3);
     expect(ceUnderElSuffix.segmentId).toBe(ce.segmentId);
+    expect(elUnderDppSuffix.segmentId).toBe(el.segmentId);
+    expect(
+      segmentValidation.validateStructure(dpp.en, dpp.originalContent, dpp.editedContent).blocked
+    ).toBeNull();
     expect(
       segmentValidation.validateStructure(ce.en, ce.originalContent, ce.editedContent).blocked
     ).toBeNull();

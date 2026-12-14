@@ -85,7 +85,12 @@ import {
 import { loadEmbedMapping, renderEmbedHtml } from './lib/embed-mapping.js';
 import { snapshotModuleIds, reconcilePublishedRenames } from './lib/publication-reconcile.js';
 import { slugMapFilename } from './lib/slug-map.js';
-import { setImageMediaDirs, imageSizeAttrs } from './lib/image-dimensions.js';
+import {
+  setImageMediaDirs,
+  setTranslatedImageOriginals,
+  imageSizeAttrs,
+  inlineMediaSizeAttrs,
+} from './lib/image-dimensions.js';
 import { safeJoin } from './lib/safe-join.js';
 import { findMixedScriptWords } from './lib/mixed-script.js';
 
@@ -258,6 +263,8 @@ function _setBooksDirForTest(dir) {
 /**
  * H1 (register §C201): the media dirs `<img width/height>` is read from, in
  * copyChapterImages' precedence, so the size comes from the published file.
+ * B1b: and how a translated copy finds its original (the inverse of inject's swap),
+ * read lazily through imageReverseMap, which is per book dir.
  */
 function configureImageMediaDirs() {
   setImageMediaDirs(
@@ -265,6 +272,7 @@ function configureImageMediaDirs() {
       fs.existsSync(d)
     )
   );
+  setTranslatedImageOriginals((basename) => imageReverseMap().get(basename));
 }
 function _getOsEmbedStatsForTest() {
   return { ...OS_EMBED_STATS };
@@ -1525,7 +1533,9 @@ function renderMedia(media, context) {
   }
 
   const classValue = className ? `media-inline ${className}` : 'media-inline';
-  return `<div${id ? ` id="${escapeAttr(id)}"` : ''} class="${escapeAttr(classValue)}">\n  <img src="${escapeAttr(normalizedSrc)}" alt="${escapeAttr(alt)}"${imageSizeAttrs(normalizedSrc)} loading="lazy">\n</div>`;
+  // B1b/B1c: a standalone media takes OpenStax's width when it is a translated copy or an
+  // untranslated raster (image-dimensions.js).
+  return `<div${id ? ` id="${escapeAttr(id)}"` : ''} class="${escapeAttr(classValue)}">\n  <img src="${escapeAttr(normalizedSrc)}" alt="${escapeAttr(alt)}"${inlineMediaSizeAttrs(normalizedSrc, className)} loading="lazy">\n</div>`;
 }
 
 /**

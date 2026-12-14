@@ -1,12 +1,12 @@
 {
  "version": 1,
  "basename": "CNX_Chem_18_11_Exercise4a_img",
- "renderHash": "7c38f2da550ecfe4",
- "composedHash": "7c38f2da550ecfe4",
+ "renderHash": "d0868d23393df991",
+ "composedHash": "d0868d23393df991",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Square pyramidal": "Ferkantaður pýramídi"
+  "Square pyramidal": "Ferningspýramída"
  },
  "mtJoined": {
   "status": "single-label",

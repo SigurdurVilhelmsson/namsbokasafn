@@ -14,7 +14,7 @@ import {
 import { resolveModuleHref } from './module-sections.js';
 import { renderEmbedHtml } from './embed-mapping.js';
 import { parseAttributes, TAG_ATTR_SPAN } from './cnxml-parser.js';
-import { imageSizeAttrs } from './image-dimensions.js';
+import { inlineMediaSizeAttrs } from './image-dimensions.js';
 
 // =====================================================================
 // CROSS-MODULE LINK RESOLUTION
@@ -915,7 +915,11 @@ export function processInlineContent(content, context) {
         normalizedSrc = `/content/${context.bookSlug}/chapters/${chapterStr}/images/media/${basename}`;
       }
 
-      const imgTag = `<img src="${escapeAttr(normalizedSrc)}" alt="${escapeAttr(alt)}"${imageSizeAttrs(normalizedSrc)} loading="lazy"/>`;
+      // B1b/B1c: a media inside a paragraph or a table cell takes OpenStax's width when it is a
+      // translated copy or an untranslated raster (image-dimensions.js). The size reads the
+      // EXACT class; the wrapper below still folds every scaled-down* class into one span
+      // (B7's to rule).
+      const imgTag = `<img src="${escapeAttr(normalizedSrc)}" alt="${escapeAttr(alt)}"${inlineMediaSizeAttrs(normalizedSrc, mediaClass)} loading="lazy"/>`;
       if (mediaClass.includes('scaled-down')) {
         return `<span class="scaled-down">${imgTag}</span>`;
       }

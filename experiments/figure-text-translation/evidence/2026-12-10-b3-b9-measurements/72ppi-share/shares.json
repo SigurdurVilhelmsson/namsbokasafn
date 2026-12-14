@@ -1,0 +1,114 @@
+[
+ {
+  "n": "CNX_Chem_01_04_CylGold",
+  "shape": [
+   806,
+   936
+  ],
+  "same_shape": true,
+  "ctlA_px_differ": 0,
+  "ctlB_px_differ_gt8": 0,
+  "share_all_new": 0.1035,
+  "share_all_census": 0.104,
+  "share_72": 0.0,
+  "lo_outside_all": 0
+ },
+ {
+  "n": "CNX_Chem_01_04_CylRebar",
+  "shape": [
+   806,
+   936
+  ],
+  "same_shape": true,
+  "ctlA_px_differ": 0,
+  "ctlB_px_differ_gt8": 0,
+  "share_all_new": 0.1033,
+  "share_all_census": 0.103,
+  "share_72": 0.0,
+  "lo_outside_all": 0
+ },
+ {
+  "n": "CNX_Chem_01_05_Measure",
+  "shape": [
+   898,
+   1568
+  ],
+  "same_shape": true,
+  "ctlA_px_differ": 0,
+  "ctlB_px_differ_gt8": 0,
+  "share_all_new": 0.072,
+  "share_all_census": 0.072,
+  "share_72": 0.072,
+  "lo_outside_all": 0
+ },
+ {
+  "n": "CNX_Chem_02_01_Dalton3",
+  "shape": [
+   858,
+   1568
+  ],
+  "same_shape": true,
+  "ctlA_px_differ": 0,
+  "ctlB_px_differ_gt8": 0,
+  "share_all_new": 0.2371,
+  "share_all_census": 0.237,
+  "share_72": 0.1556,
+  "lo_outside_all": 24
+ },
+ {
+  "n": "CNX_Chem_04_05_combustion",
+  "shape": [
+   388,
+   1568
+  ],
+  "same_shape": true,
+  "ctlA_px_differ": 0,
+  "ctlB_px_differ_gt8": 0,
+  "share_all_new": 0.083,
+  "share_all_census": 0.083,
+  "share_72": 0.083,
+  "lo_outside_all": 0
+ },
+ {
+  "n": "CNX_Chem_09_01_Barometer",
+  "shape": [
+   1660,
+   1568
+  ],
+  "same_shape": true,
+  "ctlA_px_differ": 0,
+  "ctlB_px_differ_gt8": 0,
+  "share_all_new": 0.0194,
+  "share_all_census": 0.019,
+  "share_72": 0.0067,
+  "lo_outside_all": 722
+ },
+ {
+  "n": "CNX_Chem_09_03_BoylesLaw1",
+  "shape": [
+   1496,
+   1568
+  ],
+  "same_shape": true,
+  "ctlA_px_differ": 0,
+  "ctlB_px_differ_gt8": 0,
+  "share_all_new": 0.0401,
+  "share_all_census": 0.04,
+  "share_72": 0.0016,
+  "lo_outside_all": 0
+ },
+ {
+  "n": "CNX_Chem_12_03_OzoneHole",
+  "shape": [
+   1606,
+   1560
+  ],
+  "same_shape": true,
+  "ctlA_px_differ": 0,
+  "ctlB_px_differ_gt8": 0,
+  "share_all_new": 0.5958,
+  "share_all_census": 0.596,
+  "share_72": 0.0152,
+  "lo_outside_all": 0
+ }
+]

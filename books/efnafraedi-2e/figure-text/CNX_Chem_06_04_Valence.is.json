@@ -1,12 +1,12 @@
 {
  "version": 1,
  "basename": "CNX_Chem_06_04_Valence",
- "renderHash": "193a2602d8d8fd4b",
- "composedHash": "193a2602d8d8fd4b",
+ "renderHash": "e4d80d49d05254c0",
+ "composedHash": "e4d80d49d05254c0",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Abbreviation [Ne]3s1": "Skammstöfun [Ne]3s1",
+  "Abbreviation [Ne]3s1": "Stytting [Ne]3s1",
   "Core electrons": "Kjarnarafeindir",
   "Valence electron": "Gildisrafeind"
  },

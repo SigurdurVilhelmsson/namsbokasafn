@@ -1,0 +1,13 @@
+== 0 per-name control {"before":[5,5],"all":10,"per":[{"n":"VapPress1","drop":1,"planted":1},{"n":"HPerDcmp","drop":1,"planted":1},{"n":"Chem_01_05_Measure","drop":1,"planted":1},{"n":"Chem_18_05_AmmonDeriv","drop":1,"planted":1},{"n":"Chem_07_06_CHCl3","drop":2,"planted":2},{"n":"Chem_15_03_hydronium","drop":1,"planted":1},{"n":"Chem_15_02_CuCN2","drop":1,"planted":1},{"n":"Chem_19_01_Oxistatra","drop":2,"planted":2}],"ok":true}
+== 1 v3 rollback copy, pasted twice (expect review_eight 4, block_edit_eight 6, review_all 7, block_edit_all 8, books 6)
+db_file='<audit>/2026-12-11-b12/d6-v3/rollback.db' journal_mode='delete' figure_review_eight=4 figure_block_edit_eight=6 figure_review_all=7 figure_block_edit_all=8 registered_books=6 db_file='<audit>/2026-12-11-b12/d6-v3/rollback.db' journal_mode='delete' figure_review_eight=4 figure_block_edit_eight=6 figure_review_all=7 figure_block_edit_all=8 registered_books=6
+EXIT1 0 EXIT2 0 
+writer journal_mode -> wal | autocheckpoint -> 0
+wal file bytes while writer open: 12392
+== 2 v3 WAL copy, writer open, one Oxistatra review only in the -wal file (expect review_eight 5, review_all 8)
+db_file='<audit>/2026-12-11-b12/d6-v3/wal.db' journal_mode='wal' figure_review_eight=5 figure_block_edit_eight=6 figure_review_all=8 figure_block_edit_all=8 registered_books=6 db_file='<audit>/2026-12-11-b12/d6-v3/wal.db' journal_mode='wal' figure_review_eight=5 figure_block_edit_eight=6 figure_review_all=8 figure_block_edit_all=8 registered_books=6
+EXIT1 0 EXIT2 0 
+after writer close: -wal exists? false -shm exists? false
+== 3 v3 WAL copy, no writer open (expect review_eight 5, review_all 8)
+db_file='<audit>/2026-12-11-b12/d6-v3/wal.db' journal_mode='wal' figure_review_eight=5 figure_block_edit_eight=6 figure_review_all=8 figure_block_edit_all=8 registered_books=6 db_file='<audit>/2026-12-11-b12/d6-v3/wal.db' journal_mode='wal' figure_review_eight=5 figure_block_edit_eight=6 figure_review_all=8 figure_block_edit_all=8 registered_books=6
+EXIT1 0 EXIT2 0 

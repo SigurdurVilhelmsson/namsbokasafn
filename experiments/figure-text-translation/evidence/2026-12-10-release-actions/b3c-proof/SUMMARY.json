@@ -1,0 +1,531 @@
+{
+ "inertness": {
+  "CNX_Chem_01_01_Electrolys": {
+   "translated": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/inert-final2/CNX_Chem_01_01_Electrolys/translated.svg",
+   "sha256_16": "b0d36e1b19de59af",
+   "committed": "/home/siggi/dev/repos/namsbokasafn-efni/books/efnafraedi-2e/media/CNX_Chem_01_01_Electrolys_IS.svg",
+   "committedSha256_16": "b0d36e1b19de59af",
+   "byteIdentical": true,
+   "prepareJsonHasMaskSupersample": false,
+   "censusCandidates": 0
+  },
+  "CNX_Chem_18_05_Electrolys": {
+   "translated": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/inert-final2/CNX_Chem_18_05_Electrolys/translated.svg",
+   "sha256_16": "e64f93b46498f135",
+   "committed": "/home/siggi/dev/repos/namsbokasafn-efni/books/efnafraedi-2e/media/CNX_Chem_18_05_Electrolys_IS.svg",
+   "committedSha256_16": "e64f93b46498f135",
+   "byteIdentical": true,
+   "prepareJsonHasMaskSupersample": false,
+   "censusCandidates": 0
+  },
+  "CNX_Chem_01_04_CylGold": {
+   "translated": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/inert-final2/CNX_Chem_01_04_CylGold/translated.svg",
+   "sha256_16": "cf4c689c993cade1",
+   "committed": "/home/siggi/dev/repos/namsbokasafn-efni/books/efnafraedi-2e/media/CNX_Chem_01_04_CylGold_IS.svg",
+   "committedSha256_16": "cf4c689c993cade1",
+   "byteIdentical": true,
+   "prepareJsonHasMaskSupersample": false,
+   "censusCandidates": 0
+  },
+  "CNX_Chem_04_05_combustion": {
+   "translated": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/inert-final2/CNX_Chem_04_05_combustion/translated.svg",
+   "sha256_16": "645c7d4ee3755c01",
+   "committed": "/home/siggi/dev/repos/namsbokasafn-efni/books/efnafraedi-2e/media/CNX_Chem_04_05_combustion_IS.svg",
+   "committedSha256_16": "645c7d4ee3755c01",
+   "byteIdentical": true,
+   "prepareJsonHasMaskSupersample": false,
+   "censusCandidates": 0
+  }
+ },
+ "effect": {
+  "CNX_Chem_01_01_Electrolys": {
+   "sameBytesAsFirstEffectRun": {
+    "artwork.svg": true,
+    "translated.svg": true
+   },
+   "prepare.json maskSupersample": {
+    "factor": 4,
+    "grown": 511,
+    "unchanged": 13,
+    "tolerance": {
+     "boxOutwardPt": 0.25,
+     "boxInwardPt": 0.75,
+     "inkPerPerimeterPt": 0.05
+    },
+    "masks": {
+     "before": 539,
+     "after": 539
+    }
+   },
+   "compose.json": {
+    "file": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/effect-final/CNX_Chem_01_01_Electrolys/compose.json",
+    "hasErrorKey": false,
+    "unformatted": 0,
+    "overflow": 0,
+    "localized": 0,
+    "containerErrors": 0,
+    "held": 0,
+    "relaid": 0,
+    "belowSource": 0,
+    "anchorExcluded": 0,
+    "sourceAligned": 0
+   },
+   "censusCandidates": 0,
+   "ppi": {
+    "committed": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/effect-final/ppi/committed/CNX_Chem_01_01_Electrolys_IS.draws.json",
+    "after": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/effect-final/ppi/after-01_01/translated.draws.json",
+    "draws": 524,
+    "inMaskDraws": 516,
+    "grown": 511,
+    "grownAllInMask": true,
+    "grownMinPxPerPtAfter": 4.0,
+    "grownMaxPxPerPtBefore": 1.0,
+    "inMaskAtOrAbove3.70After": 513,
+    "inMaskAtOrAbove3.70Before": 2,
+    "inMaskUnder3.70After": [
+     [
+      "source-3651",
+      [
+       77.0,
+       202.0
+      ],
+      1.0
+     ],
+     [
+      "source-3657",
+      [
+       80.0,
+       197.0
+      ],
+      1.0
+     ],
+     [
+      "source-3673",
+      [
+       76.0,
+       203.0
+      ],
+      1.0
+     ]
+    ]
+   },
+   "identityTranslated": {
+    "before": "/home/siggi/dev/repos/namsbokasafn-efni/books/efnafraedi-2e/media/CNX_Chem_01_01_Electrolys_IS.svg",
+    "after": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/effect-final/CNX_Chem_01_01_Electrolys/translated.svg",
+    "images": 524,
+    "grown": 511,
+    "unchangedImagesByteIdentical": 13,
+    "normalisedByteIdentical": true,
+    "normalisedBytes": [
+     820115,
+     820115
+    ]
+   },
+   "identityArtwork": {
+    "before": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/inert-final2/CNX_Chem_01_01_Electrolys/artwork.svg",
+    "after": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/effect-final/CNX_Chem_01_01_Electrolys/artwork.svg",
+    "images": 524,
+    "grown": 511,
+    "unchangedImagesByteIdentical": 13,
+    "normalisedByteIdentical": true,
+    "normalisedBytes": [
+     795338,
+     795338
+    ]
+   },
+   "figweightAfter": {
+    "path": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/effect-final/CNX_Chem_01_01_Electrolys/translated.svg",
+    "rasterise": false,
+    "metrics": {
+     "bytes": 991643,
+     "paths": 1134,
+     "clipPaths": 1085,
+     "tiles": 524,
+     "localFeImages": 0,
+     "vectorElements": 2219
+    },
+    "reason": "0.9 MB, 2,219 elements, 524 tiles \u2014 vector"
+   },
+   "figweightCommitted": {
+    "path": "/home/siggi/dev/repos/namsbokasafn-efni/books/efnafraedi-2e/media/CNX_Chem_01_01_Electrolys_IS.svg",
+    "rasterise": false,
+    "metrics": {
+     "bytes": 944388,
+     "paths": 1134,
+     "clipPaths": 1085,
+     "tiles": 524,
+     "localFeImages": 0,
+     "vectorElements": 2219
+    },
+    "reason": "0.9 MB, 2,219 elements, 524 tiles \u2014 vector"
+   },
+   "gate": {
+    "svg": "translated.svg",
+    "approved": [],
+    "verdicts": {}
+   },
+   "render": {
+    "a": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/render/committed-01_01.png",
+    "b": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/render/k4-01_01.png",
+    "devicePx": [
+     1568,
+     1018
+    ],
+    "pixels": 1596224,
+    "differAny": 6754,
+    "differOver8": 2001,
+    "differOver40": 0,
+    "bboxOver40": null,
+    "detailWindow": [
+     100,
+     240,
+     340,
+     400
+    ],
+    "detailWindowOver8": 946,
+    "maxDelta": 37
+   },
+   "boxExcursion": {
+    "before": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/inert-final2/CNX_Chem_01_01_Electrolys/artwork.svg",
+    "k3": {
+     "after": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/smoke-final/e01_01-k3/artwork.svg",
+     "grown": 511,
+     "maxOutwardPt": 0.333333,
+     "imagesWithOutward": 25,
+     "maxInwardPt": 0.666667,
+     "imagesInwardOver1/k": 399,
+     "imagesInwardOver1-1/k": 0
+    },
+    "k4": {
+     "after": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/smoke-final/e01_01-k4/artwork.svg",
+     "grown": 511,
+     "maxOutwardPt": 0.25,
+     "imagesWithOutward": 5,
+     "maxInwardPt": 0.75,
+     "imagesInwardOver1/k": 468,
+     "imagesInwardOver1-1/k": 0
+    }
+   },
+   "rings": {
+    "committed": {
+     "path": "/home/siggi/dev/repos/namsbokasafn-efni/books/efnafraedi-2e/media/CNX_Chem_01_01_Electrolys_IS.svg",
+     "plantMask": "mask-1",
+     "plantPx": [
+      432,
+      281
+     ],
+     "stockCatchesPlant": true,
+     "directScanCatchesPlant": true,
+     "directScan5CatchesPlant": true,
+     "directScanOtherwiseUnchanged": true,
+     "examinedByStock": 1,
+     "stockCandidates": [],
+     "directScanHits": 7,
+     "directScan5Hits": 0,
+     "directScanHitsBySmallerSide": {
+      "4": 7
+     },
+     "planted:stockCandidates": [
+      "mask-1"
+     ],
+     "planted:stockRefused": [
+      "mask-1"
+     ],
+     "planted:directScanHits": 8,
+     "planted:directScan5Hits": 1,
+     "planted:directScan5": [
+      "mask-1"
+     ]
+    },
+    "after": {
+     "path": "proof/effect-final/CNX_Chem_01_01_Electrolys/translated.svg",
+     "plantMask": "mask-1",
+     "plantPx": [
+      1728,
+      1122
+     ],
+     "stockCatchesPlant": false,
+     "directScanCatchesPlant": true,
+     "directScan5CatchesPlant": true,
+     "directScanOtherwiseUnchanged": true,
+     "examinedByStock": 0,
+     "stockCandidates": [],
+     "directScanHits": 335,
+     "directScan5Hits": 0,
+     "directScanHitsBySmallerSide": {
+      "4": 335
+     },
+     "planted:stockCandidates": [],
+     "planted:stockRefused": [],
+     "planted:directScanHits": 336,
+     "planted:directScan5Hits": 1,
+     "planted:directScan5": [
+      "mask-1"
+     ]
+    }
+   }
+  },
+  "CNX_Chem_18_05_Electrolys": {
+   "sameBytesAsFirstEffectRun": {
+    "artwork.svg": true,
+    "translated.svg": true
+   },
+   "prepare.json maskSupersample": {
+    "factor": 4,
+    "grown": 511,
+    "unchanged": 13,
+    "tolerance": {
+     "boxOutwardPt": 0.25,
+     "boxInwardPt": 0.75,
+     "inkPerPerimeterPt": 0.05
+    },
+    "masks": {
+     "before": 539,
+     "after": 539
+    }
+   },
+   "compose.json": {
+    "file": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/effect-final/CNX_Chem_18_05_Electrolys/compose.json",
+    "hasErrorKey": false,
+    "unformatted": 0,
+    "overflow": 0,
+    "localized": 0,
+    "containerErrors": 0,
+    "held": 0,
+    "relaid": 0,
+    "belowSource": 0,
+    "anchorExcluded": 0,
+    "sourceAligned": 0
+   },
+   "censusCandidates": 0,
+   "ppi": {
+    "committed": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/effect-final/ppi/committed/CNX_Chem_18_05_Electrolys_IS.draws.json",
+    "after": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/effect-final/ppi/after-18_05/translated.draws.json",
+    "draws": 524,
+    "inMaskDraws": 516,
+    "grown": 511,
+    "grownAllInMask": true,
+    "grownMinPxPerPtAfter": 4.0,
+    "grownMaxPxPerPtBefore": 1.0,
+    "inMaskAtOrAbove3.70After": 513,
+    "inMaskAtOrAbove3.70Before": 2,
+    "inMaskUnder3.70After": [
+     [
+      "source-3651",
+      [
+       77.0,
+       202.0
+      ],
+      1.0
+     ],
+     [
+      "source-3657",
+      [
+       80.0,
+       197.0
+      ],
+      1.0
+     ],
+     [
+      "source-3673",
+      [
+       76.0,
+       203.0
+      ],
+      1.0
+     ]
+    ]
+   },
+   "identityTranslated": {
+    "before": "/home/siggi/dev/repos/namsbokasafn-efni/books/efnafraedi-2e/media/CNX_Chem_18_05_Electrolys_IS.svg",
+    "after": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/effect-final/CNX_Chem_18_05_Electrolys/translated.svg",
+    "images": 524,
+    "grown": 511,
+    "unchangedImagesByteIdentical": 13,
+    "normalisedByteIdentical": true,
+    "normalisedBytes": [
+     820115,
+     820115
+    ]
+   },
+   "identityArtwork": {
+    "before": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/inert-final2/CNX_Chem_18_05_Electrolys/artwork.svg",
+    "after": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/effect-final/CNX_Chem_18_05_Electrolys/artwork.svg",
+    "images": 524,
+    "grown": 511,
+    "unchangedImagesByteIdentical": 13,
+    "normalisedByteIdentical": true,
+    "normalisedBytes": [
+     795338,
+     795338
+    ]
+   },
+   "figweightAfter": {
+    "path": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/effect-final/CNX_Chem_18_05_Electrolys/translated.svg",
+    "rasterise": false,
+    "metrics": {
+     "bytes": 991643,
+     "paths": 1134,
+     "clipPaths": 1085,
+     "tiles": 524,
+     "localFeImages": 0,
+     "vectorElements": 2219
+    },
+    "reason": "0.9 MB, 2,219 elements, 524 tiles \u2014 vector"
+   },
+   "figweightCommitted": {
+    "path": "/home/siggi/dev/repos/namsbokasafn-efni/books/efnafraedi-2e/media/CNX_Chem_18_05_Electrolys_IS.svg",
+    "rasterise": false,
+    "metrics": {
+     "bytes": 944388,
+     "paths": 1134,
+     "clipPaths": 1085,
+     "tiles": 524,
+     "localFeImages": 0,
+     "vectorElements": 2219
+    },
+    "reason": "0.9 MB, 2,219 elements, 524 tiles \u2014 vector"
+   },
+   "gate": {
+    "svg": "translated.svg",
+    "approved": [],
+    "verdicts": {}
+   },
+   "render": {
+    "a": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/render/committed-18_05.png",
+    "b": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/render/k4-18_05.png",
+    "devicePx": [
+     1568,
+     1018
+    ],
+    "pixels": 1596224,
+    "differAny": 6754,
+    "differOver8": 2001,
+    "differOver40": 0,
+    "bboxOver40": null,
+    "detailWindow": [
+     100,
+     240,
+     340,
+     400
+    ],
+    "detailWindowOver8": 946,
+    "maxDelta": 37
+   },
+   "boxExcursion": {
+    "before": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/inert-final2/CNX_Chem_18_05_Electrolys/artwork.svg",
+    "k3": {
+     "after": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/smoke-final/e18_05-k3/artwork.svg",
+     "grown": 511,
+     "maxOutwardPt": 0.333333,
+     "imagesWithOutward": 25,
+     "maxInwardPt": 0.666667,
+     "imagesInwardOver1/k": 399,
+     "imagesInwardOver1-1/k": 0
+    },
+    "k4": {
+     "after": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/smoke-final/e18_05-k4/artwork.svg",
+     "grown": 511,
+     "maxOutwardPt": 0.25,
+     "imagesWithOutward": 5,
+     "maxInwardPt": 0.75,
+     "imagesInwardOver1/k": 468,
+     "imagesInwardOver1-1/k": 0
+    }
+   },
+   "rings": {
+    "committed": {
+     "path": "/home/siggi/dev/repos/namsbokasafn-efni/books/efnafraedi-2e/media/CNX_Chem_18_05_Electrolys_IS.svg",
+     "plantMask": "mask-1",
+     "plantPx": [
+      432,
+      281
+     ],
+     "stockCatchesPlant": true,
+     "directScanCatchesPlant": true,
+     "directScan5CatchesPlant": true,
+     "directScanOtherwiseUnchanged": true,
+     "examinedByStock": 1,
+     "stockCandidates": [],
+     "directScanHits": 7,
+     "directScan5Hits": 0,
+     "directScanHitsBySmallerSide": {
+      "4": 7
+     },
+     "planted:stockCandidates": [
+      "mask-1"
+     ],
+     "planted:stockRefused": [
+      "mask-1"
+     ],
+     "planted:directScanHits": 8,
+     "planted:directScan5Hits": 1,
+     "planted:directScan5": [
+      "mask-1"
+     ]
+    },
+    "after": {
+     "path": "proof/effect-final/CNX_Chem_18_05_Electrolys/translated.svg",
+     "plantMask": "mask-1",
+     "plantPx": [
+      1728,
+      1122
+     ],
+     "stockCatchesPlant": false,
+     "directScanCatchesPlant": true,
+     "directScan5CatchesPlant": true,
+     "directScanOtherwiseUnchanged": true,
+     "examinedByStock": 0,
+     "stockCandidates": [],
+     "directScanHits": 335,
+     "directScan5Hits": 0,
+     "directScanHitsBySmallerSide": {
+      "4": 335
+     },
+     "planted:stockCandidates": [],
+     "planted:stockRefused": [],
+     "planted:directScanHits": 336,
+     "planted:directScan5Hits": 1,
+     "planted:directScan5": [
+      "mask-1"
+     ]
+    }
+   }
+  }
+ },
+ "ringsCrosstab01_01": {
+  "before": "/home/siggi/dev/repos/namsbokasafn-efni/books/efnafraedi-2e/media/CNX_Chem_01_01_Electrolys_IS.svg",
+  "after": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/effect-final/CNX_Chem_01_01_Electrolys/translated.svg",
+  "crosstab": {
+   "base-scannable / base-hit / after-no": 7,
+   "base-scannable / base-no / after-no": 8,
+   "base-under-4px / base-no / after-hit": 335,
+   "base-under-4px / base-no / after-no": 166
+  },
+  "afterHitsBySmallerSide": {
+   "4": 335
+  },
+  "mask1": {
+   "before": [
+    432,
+    281,
+    {
+     "top": 0.0,
+     "bottom": 0.0,
+     "left": 0.0,
+     "right": 0.0
+    }
+   ],
+   "after": [
+    1728,
+    1122,
+    {
+     "top": 0.0,
+     "bottom": 0.0,
+     "left": 0.0,
+     "right": 0.0
+    }
+   ]
+  }
+ }
+}

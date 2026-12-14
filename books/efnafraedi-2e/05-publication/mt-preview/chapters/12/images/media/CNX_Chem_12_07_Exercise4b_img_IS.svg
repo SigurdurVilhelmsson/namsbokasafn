@@ -175,9 +175,9 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER
 DEALINGS IN THE FONT SOFTWARE.
 
 </metadata>
-<text x="22.334" y="110.377" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve" style="font-kerning:none">5</text>
-<text x="22.334" y="120.853" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve" style="font-kerning:none">0</text>
-<text x="22.334" y="131.328" font-family="FigIS" font-weight="700" font-size="9.000" fill="#211c1d" xml:space="preserve" style="font-kerning:none">Framvinda efnahvarfs</text>
+<text x="22.333" y="110.377" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve" style="font-kerning:none">5</text>
+<text x="22.333" y="120.385" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve" style="font-kerning:none">0</text>
+<text x="72.323" y="131.328" font-family="FigIS" font-weight="700" font-size="9.000" fill="#211c1d" xml:space="preserve" style="font-kerning:none">Framvinda efnahvarfs</text>
 <text x="7.596" y="78.504" font-family="FigIS" font-weight="700" font-size="9.000" fill="#211c1d" xml:space="preserve" transform="rotate(-90.0000 7.596 78.504)" style="font-kerning:none">Orka (kJ)</text>
 <text x="17.328" y="100.368" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve">10</text>
 <text x="17.328" y="90.360" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve">15</text>
@@ -189,9 +189,9 @@ DEALINGS IN THE FONT SOFTWARE.
 <text x="17.328" y="30.312" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve">45</text>
 <text x="17.328" y="20.305" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve">50</text>
 <text x="113.587" y="146.472" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve">(a)</text>
-<text x="248.515" y="110.377" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve" style="font-kerning:none">5</text>
-<text x="248.515" y="120.853" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve" style="font-kerning:none">0</text>
-<text x="248.515" y="131.328" font-family="FigIS" font-weight="700" font-size="9.000" fill="#211c1d" xml:space="preserve" style="font-kerning:none">Framvinda efnahvarfs</text>
+<text x="248.514" y="110.377" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve" style="font-kerning:none">5</text>
+<text x="248.514" y="120.385" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve" style="font-kerning:none">0</text>
+<text x="298.504" y="131.328" font-family="FigIS" font-weight="700" font-size="9.000" fill="#211c1d" xml:space="preserve" style="font-kerning:none">Framvinda efnahvarfs</text>
 <text x="233.776" y="78.504" font-family="FigIS" font-weight="700" font-size="9.000" fill="#211c1d" xml:space="preserve" transform="rotate(-90.0000 233.776 78.504)" style="font-kerning:none">Orka (kJ)</text>
 <text x="243.509" y="100.368" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve">10</text>
 <text x="243.509" y="90.360" font-family="FigIS" font-weight="400" font-size="9.000" fill="#211c1d" xml:space="preserve">15</text>

@@ -1,0 +1,23 @@
+
+════════════════════════════════════════════════════════════
+Generating Index for efnafraedi-2e
+════════════════════════════════════════════════════════════
+
+Extracting glossary terms...
+  Total term entries: 763
+
+Sorting entries...
+Total entries: 763 (745 unique terms)
+
+════════════════════════════════════════════════════════════
+Index Generated Successfully
+════════════════════════════════════════════════════════════
+Output: books/efnafraedi-2e/05-publication/mt-preview/index.json
+Entries: 763
+
+Sample entries (first 5):
+  - aðalflokkafrumefni (representative element) — 2.5
+  - aðalflokkafrumefni (representative element) — 18.1
+  - aðalflokkamálmur (representative metal) — 18.1
+  - aðalskammtatala (n) — 6.3
+  - aðferð upphafshraða (method of initial rates) — 12.3

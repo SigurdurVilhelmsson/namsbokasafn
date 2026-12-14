@@ -1,0 +1,614 @@
+[
+ {
+  "slug": "b-essential-mathematics",
+  "mediaId": "fs-idp112843584",
+  "file": "CNX_Chem_00_BB_Function_img.jpg",
+  "module": "m68860",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp39359664",
+  "file": "CNX_Chem_00_HH_1sacetic_img.jpg",
+  "module": "m68866",
+  "placement": "in-entry",
+  "parent": "entry",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp70710144",
+  "file": "CNX_Chem_00_HH_1sarsenic_img.jpg",
+  "module": "m68866",
+  "placement": "in-entry",
+  "parent": "entry",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp239313744",
+  "file": "CNX_Chem_00_HH_1sarsenous_img.jpg",
+  "module": "m68866",
+  "placement": "in-entry",
+  "parent": "entry",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp263282816",
+  "file": "CNX_Chem_00_HH_1sboric_img.jpg",
+  "module": "m68866",
+  "placement": "in-entry",
+  "parent": "entry",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp248805232",
+  "file": "CNX_Chem_00_HH_1scarbonic_img.jpg",
+  "module": "m68866",
+  "placement": "in-entry",
+  "parent": "entry",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp228303184",
+  "file": "CNX_Chem_00_HH_1sformic_img.jpg",
+  "module": "m68866",
+  "placement": "in-entry",
+  "parent": "entry",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp263356416",
+  "file": "CNX_Chem_00_HH_1shydrazoi_img.jpg",
+  "module": "m68866",
+  "placement": "in-entry",
+  "parent": "entry",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp97395280",
+  "file": "CNX_Chem_00_HH_1shydroper_img.jpg",
+  "module": "m68866",
+  "placement": "in-entry",
+  "parent": "entry",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp101833664",
+  "file": "CNX_Chem_00_HH_1shydrosul_img.jpg",
+  "module": "m68866",
+  "placement": "in-entry",
+  "parent": "entry",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp104543264",
+  "file": "CNX_Chem_00_HH_1scyanic_img.jpg",
+  "module": "m68866",
+  "placement": "in-entry",
+  "parent": "entry",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp17547328",
+  "file": "CNX_Chem_00_HH_1snitrous_img.jpg",
+  "module": "m68866",
+  "placement": "in-entry",
+  "parent": "entry",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp130935984",
+  "file": "CNX_Chem_00_HH_1soxalic_img.jpg",
+  "module": "m68866",
+  "placement": "in-entry",
+  "parent": "entry",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp124453136",
+  "file": "CNX_Chem_00_HH_1sphosphor_img.jpg",
+  "module": "m68866",
+  "placement": "in-entry",
+  "parent": "entry",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp15659296",
+  "file": "CNX_Chem_00_HH_1sphospho2_img.jpg",
+  "module": "m68866",
+  "placement": "in-entry",
+  "parent": "entry",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "h-ionization-constants-of-weak-acids",
+  "mediaId": "fs-idp138875280",
+  "file": "CNX_Chem_00_HH_1ssulfurou_img.jpg",
+  "module": "m68866",
+  "placement": "in-entry",
+  "parent": "entry",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "i-ionization-constants-of-weak-bases",
+  "mediaId": "fs-idp166511952",
+  "file": "CNX_Chem_00_II_lsammonia_img.jpg",
+  "module": "m68867",
+  "placement": "in-entry",
+  "parent": "entry",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "i-ionization-constants-of-weak-bases",
+  "mediaId": "fs-idp219179584",
+  "file": "CNX_Chem_00_II_lsdimethyl_img.jpg",
+  "module": "m68867",
+  "placement": "in-entry",
+  "parent": "entry",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "i-ionization-constants-of-weak-bases",
+  "mediaId": "fs-idp47327760",
+  "file": "CNX_Chem_00_II_lsmethylam_img.jpg",
+  "module": "m68867",
+  "placement": "in-entry",
+  "parent": "entry",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "i-ionization-constants-of-weak-bases",
+  "mediaId": "fs-idp95503040",
+  "file": "CNX_Chem_00_II_lsphenylam_img.jpg",
+  "module": "m68867",
+  "placement": "in-entry",
+  "parent": "entry",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "i-ionization-constants-of-weak-bases",
+  "mediaId": "fs-idm31160096",
+  "file": "CNX_Chem_00_II_lstrimethy_img.jpg",
+  "module": "m68867",
+  "placement": "in-entry",
+  "parent": "entry",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idm75466464",
+  "file": "CNX_Chem_07_03_XY4struc_img.jpg",
+  "module": "m68739",
+  "placement": "in-section",
+  "parent": "section",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idp15654864",
+  "file": "CNX_Chem_07_03_numbonds_img.jpg",
+  "module": "m68739",
+  "placement": "in-section",
+  "parent": "section",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idm111669744",
+  "file": "CNX_Chem_07_03_COCN_img.jpg",
+  "module": "m68739",
+  "placement": "in-section",
+  "parent": "section",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idp88444896",
+  "file": "CNX_Chem_07_03_oxydiflor2_img.jpg",
+  "module": "m68739",
+  "placement": "in-item",
+  "parent": "item",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idp41904592",
+  "file": "CNX_Chem_07_03_NOsingle_img.jpg",
+  "module": "m68739",
+  "placement": "in-item",
+  "parent": "item",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idp21078896",
+  "file": "CNX_Chem_07_03_NODouble_img.jpg",
+  "module": "m68739",
+  "placement": "in-item",
+  "parent": "item",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idm19104608",
+  "file": "CNX_Chem_07_03_edeficient_img.jpg",
+  "module": "m68739",
+  "placement": "in-section",
+  "parent": "section",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idm28566624",
+  "file": "CNX_Chem_07_03_Xeskeleton_img.jpg",
+  "module": "m68739",
+  "placement": "in-item",
+  "parent": "item",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-3-lewis-symbols-and-structures",
+  "mediaId": "fs-idp89463984",
+  "file": "CNX_Chem_07_03_XeF2_img.jpg",
+  "module": "m68739",
+  "placement": "in-item",
+  "parent": "item",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idm8015440",
+  "file": "CNX_Chem_07_04_ICL4_img.jpg",
+  "module": "m68740",
+  "placement": "in-item",
+  "parent": "item",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp11533504",
+  "file": "CNX_Chem_07_04_CO_img.jpg",
+  "module": "m68740",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idm34880288",
+  "file": "CNX_Chem_07_04_BRCL3_img.jpg",
+  "module": "m68740",
+  "placement": "in-item",
+  "parent": "item",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp21768928",
+  "file": "CNX_Chem_07_04_CO2pos_img.jpg",
+  "module": "m68740",
+  "placement": "in-section",
+  "parent": "section",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp27289968",
+  "file": "CNX_Chem_07_04_N2O_img.jpg",
+  "module": "m68740",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp30477296",
+  "file": "CNX_Chem_07_04_N2Ofc_img.jpg",
+  "module": "m68740",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp61736672",
+  "file": "CNX_Chem_07_04_NNO_img.jpg",
+  "module": "m68740",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp250861152",
+  "file": "CNX_Chem_07_04_NO2ion_img.jpg",
+  "module": "m68740",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp25860608",
+  "file": "CNX_Chem_07_04_NO2res_img.jpg",
+  "module": "m68740",
+  "placement": "in-section",
+  "parent": "section",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idp40211808",
+  "file": "CNX_Chem_07_04_NO2resarr_img.jpg",
+  "module": "m68740",
+  "placement": "in-section",
+  "parent": "section",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-4-formal-charges-and-resonance",
+  "mediaId": "fs-idm34742304",
+  "file": "CNX_Chem_07_04_CO3res_img.jpg",
+  "module": "m68740",
+  "placement": "in-section",
+  "parent": "section",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-6-molecular-structure-and-polarity",
+  "mediaId": "fs-idp65356192",
+  "file": "CNX_Chem_07_06_CO2_img.jpg",
+  "module": "m68742",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-6-molecular-structure-and-polarity",
+  "mediaId": "fs-idp62627904",
+  "file": "CNX_Chem_07_06_BCl3_img.jpg",
+  "module": "m68742",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-6-molecular-structure-and-polarity",
+  "mediaId": "fs-idp83671296",
+  "file": "CNX_Chem_07_06_NH4_img.jpg",
+  "module": "m68742",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-6-molecular-structure-and-polarity",
+  "mediaId": "fs-idp166304416",
+  "file": "CNX_Chem_07_06_H2O_img.jpg",
+  "module": "m68742",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-6-molecular-structure-and-polarity",
+  "mediaId": "fs-idp33968176",
+  "file": "CNX_Chem_07_06_SF4_img.jpg",
+  "module": "m68742",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-6-molecular-structure-and-polarity",
+  "mediaId": "fs-idp19835824",
+  "file": "CNX_Chem_07_06_XeF4_img.jpg",
+  "module": "m68742",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "7-6-molecular-structure-and-polarity",
+  "mediaId": "fs-idp113615744",
+  "file": "CNX_Chem_07_06_gly_img.jpg",
+  "module": "m68742",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "8-1-valence-bond-theory",
+  "mediaId": "fs-idm5769888",
+  "file": "CNX_Chem_08_01_Exover_img.jpg",
+  "module": "m68744",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "8-2-hybrid-atomic-orbitals",
+  "mediaId": "fs-idp193912528",
+  "file": "CNX_Chem_08_02_sulfate_img.jpg",
+  "module": "m68745",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "9-1-gas-pressure",
+  "mediaId": "fs-idp141827632",
+  "file": "CNX_Chem_09_01_Manometer1_img.jpg",
+  "module": "m68750",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "9-1-gas-pressure",
+  "mediaId": "fs-idp26163024",
+  "file": "CNX_Chem_09_01_Manometer2_img.jpg",
+  "module": "m68750",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "9-1-gas-pressure",
+  "mediaId": "fs-idp16540528",
+  "file": "CNX_Chem_09_01_Manometer3_img.jpg",
+  "module": "m68750",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "9-1-gas-pressure",
+  "mediaId": "fs-idm34584432",
+  "file": "CNX_Chem_09_01_manometer4_img.jpg",
+  "module": "m68750",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "9-exercises",
+  "mediaId": "fs-idm92729728",
+  "file": "CNX_Chem_09_01_Manometer5_img.jpg",
+  "module": "m68750",
+  "placement": "in-problem",
+  "parent": "problem",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "9-exercises",
+  "mediaId": "fs-idm227684464",
+  "file": "CNX_Chem_09_02_WeatherBall_img.jpg",
+  "module": "m68751",
+  "placement": "in-problem",
+  "parent": "problem",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "9-6-non-ideal-gas-behavior",
+  "mediaId": "fs-idm139964416",
+  "file": "CNX_Chem_09_06_vanderWaals_img.jpg",
+  "module": "m68759",
+  "placement": "in-content",
+  "parent": "content",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "9-exercises",
+  "mediaId": "fs-idp12016592",
+  "file": "CNX_Chem_09_06_RealGases.jpg",
+  "module": "m68759",
+  "placement": "in-problem",
+  "parent": "problem",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "10-1-intermolecular-forces",
+  "mediaId": "fs-idp63841152",
+  "file": "CNX_Chem_10_01_BoilPoints_img.jpg",
+  "module": "m68761",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "10-exercises",
+  "mediaId": "fs-idm159452496",
+  "file": "CNX_Chem_10_04_CPhaseDi_img.jpg",
+  "module": "m68769",
+  "placement": "in-problem",
+  "parent": "problem",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "10-6-lattice-structures-in-crystalline-solids",
+  "mediaId": "fs-idp27312864",
+  "file": "CNX_Chem_10_06_SimpCube_img.jpg",
+  "module": "m68773",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "10-6-lattice-structures-in-crystalline-solids",
+  "mediaId": "fs-idp111782608",
+  "file": "CNX_Chem_10_06_LiClstrctr.jpg",
+  "module": "m68773",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "11-2-electrolytes",
+  "mediaId": "fs-idp29456368",
+  "file": "CNX_Chem_11_02_H3O_CL_img.jpg",
+  "module": "m68781",
+  "placement": "in-section",
+  "parent": "section",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "13-4-equilibrium-calculations",
+  "mediaId": "fs-idp68301536",
+  "file": "CNX_Chem_13_04_ICETable1_img.jpg",
+  "module": "m68801",
+  "placement": "in-example",
+  "parent": "example",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "14-3-relative-strengths-of-acids-and-bases",
+  "mediaId": "fs-idp23785056",
+  "file": "CNX_Chem_14_03_acetate_img.jpg",
+  "module": "m68805",
+  "placement": "in-section",
+  "parent": "section",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "14-3-relative-strengths-of-acids-and-bases",
+  "mediaId": "fs-idm134302736",
+  "file": "CNX_Chem_14_03_ammonia.jpg",
+  "module": "m68805",
+  "placement": "in-section",
+  "parent": "section",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "14-3-relative-strengths-of-acids-and-bases",
+  "mediaId": "fs-idm115891984",
+  "file": "CNX_Chem_14_03_ICETable4_img.jpg",
+  "module": "m68805",
+  "placement": "in-para",
+  "parent": "para",
+  "cnxmlClass": "scaled-down"
+ },
+ {
+  "slug": "20-1-hydrocarbons",
+  "mediaId": "fs-newsolutiond",
+  "file": "CNX_Chem_20_01_ex1_11_d_img.jpg",
+  "module": "m68846",
+  "placement": "in-para",
+  "parent": "para",
+  "cnxmlClass": "scaled-down"
+ }
+]

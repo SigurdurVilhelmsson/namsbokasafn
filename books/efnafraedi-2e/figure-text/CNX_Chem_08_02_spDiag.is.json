@@ -1,15 +1,15 @@
 {
  "version": 1,
  "basename": "CNX_Chem_08_02_spDiag",
- "renderHash": "42fc4d2c26068d0e",
- "composedHash": "42fc4d2c26068d0e",
+ "renderHash": "494c31d363e61027",
+ "composedHash": "494c31d363e61027",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Orbitals in an isolated Be atom": "Svigrúm í einangruðu Be-atómi",
-  "Orbitals in the sp hybridized Be in BeCl2": "Svigrúm í sp-blendnu Be í BeCl2",
-  "Hybridization": "Blending",
-  "Unhybridized": "Óblendin"
+  "Orbitals in the sp hybridized Be in BeCl2": "Svigrúm í sp-blönduðu Be í BeCl2",
+  "Hybridization": "Svigrúmablöndun",
+  "Unhybridized": "Óblandað"
  },
  "mtAlternatives": {
   "Orbitals in an isolated Be atom": {

@@ -1,0 +1,54 @@
+{
+ "committed-01_01": {
+  "path": "/home/siggi/dev/repos/namsbokasafn-efni/books/efnafraedi-2e/media/CNX_Chem_01_01_Electrolys_IS.svg",
+  "rasterise": false,
+  "metrics": {
+   "bytes": 944388,
+   "paths": 1134,
+   "clipPaths": 1085,
+   "tiles": 524,
+   "localFeImages": 0,
+   "vectorElements": 2219
+  },
+  "reason": "0.9 MB, 2,219 elements, 524 tiles \u2014 vector"
+ },
+ "after-01_01": {
+  "path": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/effect-final/CNX_Chem_01_01_Electrolys/translated.svg",
+  "rasterise": false,
+  "metrics": {
+   "bytes": 991643,
+   "paths": 1134,
+   "clipPaths": 1085,
+   "tiles": 524,
+   "localFeImages": 0,
+   "vectorElements": 2219
+  },
+  "reason": "0.9 MB, 2,219 elements, 524 tiles \u2014 vector"
+ },
+ "committed-18_05": {
+  "path": "/home/siggi/dev/repos/namsbokasafn-efni/books/efnafraedi-2e/media/CNX_Chem_18_05_Electrolys_IS.svg",
+  "rasterise": false,
+  "metrics": {
+   "bytes": 944388,
+   "paths": 1134,
+   "clipPaths": 1085,
+   "tiles": 524,
+   "localFeImages": 0,
+   "vectorElements": 2219
+  },
+  "reason": "0.9 MB, 2,219 elements, 524 tiles \u2014 vector"
+ },
+ "after-18_05": {
+  "path": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/effect-final/CNX_Chem_18_05_Electrolys/translated.svg",
+  "rasterise": false,
+  "metrics": {
+   "bytes": 991643,
+   "paths": 1134,
+   "clipPaths": 1085,
+   "tiles": 524,
+   "localFeImages": 0,
+   "vectorElements": 2219
+  },
+  "reason": "0.9 MB, 2,219 elements, 524 tiles \u2014 vector"
+ }
+}

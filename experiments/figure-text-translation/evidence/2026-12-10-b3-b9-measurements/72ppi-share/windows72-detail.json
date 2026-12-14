@@ -1,0 +1,68 @@
+{
+ "CNX_Chem_01_05_Measure": {
+  "box": [
+   1116,
+   156,
+   1416,
+   356
+  ],
+  "share72_in_window": 0.433,
+  "detail_sum": 138545,
+  "mean_grad_in72_window": 5.34
+ },
+ "CNX_Chem_02_01_Dalton3": {
+  "box": [
+   0,
+   516,
+   300,
+   716
+  ],
+  "share72_in_window": 0.557,
+  "detail_sum": 212204,
+  "mean_grad_in72_window": 6.35
+ },
+ "CNX_Chem_04_05_combustion": {
+  "box": [
+   976,
+   56,
+   1276,
+   256
+  ],
+  "share72_in_window": 0.27,
+  "detail_sum": 233804,
+  "mean_grad_in72_window": 14.42
+ },
+ "CNX_Chem_09_01_Barometer": {
+  "box": [
+   280,
+   1160,
+   580,
+   1360
+  ],
+  "share72_in_window": 0.183,
+  "detail_sum": 157714,
+  "mean_grad_in72_window": 14.32
+ },
+ "CNX_Chem_09_03_BoylesLaw1": {
+  "box": [
+   96,
+   620,
+   396,
+   820
+  ],
+  "share72_in_window": 0.033,
+  "detail_sum": 36146,
+  "mean_grad_in72_window": 18.53
+ },
+ "CNX_Chem_12_03_OzoneHole": {
+  "box": [
+   700,
+   1256,
+   1000,
+   1456
+  ],
+  "share72_in_window": 0.234,
+  "detail_sum": 100219,
+  "mean_grad_in72_window": 7.13
+ }
+}

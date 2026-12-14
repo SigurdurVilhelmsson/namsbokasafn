@@ -1,0 +1,18 @@
+{
+  "schema": "ai-review-run-end/1",
+  "runId": "20261214T111117Z-3c7986d4",
+  "mode": "interactive",
+  "status": "complete",
+  "endedAt": "2026-12-14T11:13:01.833Z",
+  "counts": {
+    "planned": 3,
+    "sent": 3,
+    "succeeded": 3,
+    "refusal": 0,
+    "truncated": 0,
+    "errored": 0,
+    "notSent": 0
+  },
+  "totalUsd": 0.700056,
+  "batchId": null
+}

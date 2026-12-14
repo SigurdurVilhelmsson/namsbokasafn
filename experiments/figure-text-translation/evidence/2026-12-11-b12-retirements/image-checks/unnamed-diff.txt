@@ -1,0 +1,7 @@
+# 2026-12-12: python3 -I unnamed_diff.py image-refs.json image-refs-2bcf7ac54.json <efni checkout> 75f49acba 2bcf7ac54
+newly unnamed: ['chapters/15/images/media/CNX_Chem_15_02_CuCN2-_img_IS.svg', 'chapters/19/images/media/CNX_Chem_19_01_Oxistatra_IS.svg']
+newly named: ['chapters/15/images/media/CNX_Chem_15_02_CuCN2-_img.jpg', 'chapters/19/images/media/CNX_Chem_19_01_Oxistatra.jpg']
+unnamed translated copies now: 22 | at 2bcf7ac54: 20
+unnamed translated copies now with a media/ file of that name at 75f49acba: 0 of 22 (media/ holds 706 files)
+unnamed translated copies at 2bcf7ac54 with a media/ file of that name at 2bcf7ac54: 0 of 20 (media/ holds 708 files)
+control: named translated copies with a media/ file of that name at 75f49acba: 703 of 703

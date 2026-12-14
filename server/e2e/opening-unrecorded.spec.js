@@ -79,31 +79,38 @@ async function reloadWithStub(page, status, body) {
   await done;
   return message;
 }
-/** Whether any of this module's draft keys (seg-draft:<book>/<chapter>/<module>:<tab>) holds the text. */
+/**
+ * Whether any of this module's draft keys (seg-draft:u=<id>:<book>/<chapter>/<module>:<tab>, the signed-in person's
+ * since §C218) holds the text.
+ */
 const draftHolding = (page, text) =>
-  page.evaluate(
-    (t) =>
-      Object.keys(localStorage).some(
-        (k) =>
-          k.startsWith('seg-draft:efnafraedi-2e/1/m68664:') && localStorage.getItem(k).includes(t)
-      ),
-    text
-  );
-/** Every draft value stored for a unit of chapter 1, under any tab's key, joined: what a reopen would read. */
+  page.evaluate(async (t) => {
+    await window.userStorage.ready();
+    const prefix = `${window.userStorage.scope('seg-draft:')}efnafraedi-2e/1/m68664:`;
+    return Object.keys(localStorage).some(
+      (k) => k.startsWith(prefix) && localStorage.getItem(k).includes(t)
+    );
+  }, text);
+/**
+ * Every draft value the signed-in person has stored for a unit of chapter 1, under any tab's key, joined: what a
+ * reopen would read.
+ */
 const draftsOf = (page, moduleId) =>
-  page.evaluate(
-    (m) =>
-      Object.keys(localStorage)
-        .filter((k) => k.startsWith(`seg-draft:efnafraedi-2e/1/${m}:`))
-        .map((k) => localStorage.getItem(k))
-        .join('\n'),
-    moduleId
-  );
-/** The keys saveRetry holds parked (refused replays), waiting for their unit's next load. */
+  page.evaluate(async (m) => {
+    await window.userStorage.ready();
+    const prefix = `${window.userStorage.scope('seg-draft:')}efnafraedi-2e/1/${m}:`;
+    return Object.keys(localStorage)
+      .filter((k) => k.startsWith(prefix))
+      .map((k) => localStorage.getItem(k))
+      .join('\n');
+  }, moduleId);
+/** The keys saveRetry holds parked for the signed-in person (refused replays), waiting for their unit's next load. */
 const parkedKeys = (page) =>
-  page.evaluate(() =>
-    JSON.parse(localStorage.getItem('saveRetryParked') || '[]').map((p) => p.key)
-  );
+  page.evaluate(async () => {
+    await window.userStorage.ready();
+    const stored = localStorage.getItem(window.userStorage.scope('saveRetryParked:'));
+    return JSON.parse(stored || '[]').map((p) => p.key);
+  });
 
 /**
  * One row per tag of a chapter-1 unit whose own text plus a suffix the client's validator passes with no warning, so a
@@ -323,8 +330,10 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
     // exactly this key, which is why a first load skips the branch (plan decision 13).
     const kept = `BACK-KEPT-${Date.now()}`;
     const key = await page.evaluate(
-      ({ id, text }) => {
-        const k = `seg-draft:efnafraedi-2e/1/m68664:${window.tabGuard.tabId}`;
+      async ({ id, text }) => {
+        // No unit is open yet, so nothing guarantees the page knows who is signed in: ask first (§C218).
+        await window.userStorage.ready();
+        const k = `${window.userStorage.scope('seg-draft:')}efnafraedi-2e/1/m68664:${window.tabGuard.tabId}`;
         const value = window.segmentSaveState.buildDraftValue(
           { [id]: { text, refused: 'STALE_BASE' } },
           Date.now()
@@ -367,9 +376,10 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
       page.locator(`#segments-body tr[data-segment-id="${segmentId}"] textarea`)
     ).toHaveValue(kept);
     expect(
-      await page.evaluate(() =>
-        Object.keys(localStorage).filter((k) => k.startsWith('seg-draft:efnafraedi-2e/1/m68664:'))
-      )
+      await page.evaluate(() => {
+        const prefix = `${window.userStorage.scope('seg-draft:')}efnafraedi-2e/1/m68664:`;
+        return Object.keys(localStorage).filter((k) => k.startsWith(prefix));
+      })
     ).toEqual([key]);
     expect(reopen).not.toContain(UI.confirm.draftRecovery(1));
   });

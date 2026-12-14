@@ -25,7 +25,7 @@
 - **Mutation-probe restore rule:** before mutating any file to prove a test can fail, `cp` it to a golden copy; restore from that copy (never `git checkout --`), `cmp` after every round and at the end; `git status --porcelain` whenever an agent that mutates files goes quiet.
 - **Commit messages** end with the two attribution lines:
   `Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>` and
-  `Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X`.
+  `Claude-Session: (link removed)`.
 - **[USER] facts for this plan:** no figure has been approved or edited in the prod review panel (asked 2026-09-13); the spec is approved.
 
 ---
@@ -251,7 +251,7 @@ for E's identity test: the prototype derived the wire from compose's own
 arc flag, which disagrees with emit on a multi-line degenerate arc.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 ---
@@ -431,7 +431,7 @@ resource name), run_draw_text (removes (cid:N), keeps edge spaces). Not yet
 called; compose.py adopts them in the next commit.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 ---
@@ -815,7 +815,7 @@ structure to goldens captured from the UNCHANGED composer; both were seen to
 fail under a mutant. Clock pinned: fontTools stamps head.modified.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 ---
@@ -1133,7 +1133,7 @@ warning is split by path; strip_undecodable is deleted (dead under E) and 9p
 is re-pinned to zero empty elements, paired with 9q.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 ---
@@ -1209,7 +1209,7 @@ Faces keyed (bold, italic), emitted only when used, in an order that leaves a
 figure with no italic run structurally unchanged (control C2/C3).
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 ---
@@ -1268,7 +1268,7 @@ text: exactly this constant's contract. All 34 efnafraedi sidecars go stale
 until the recompose data commit; no sidecar carries an editorial state.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 ---
@@ -1511,7 +1511,7 @@ Unchanged vs E with each committed sidecar: <paste the TOTALS line>. Kept
 formula-arc measured on real artwork: <one line from arcs.log>.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 (Replace the two `<…>` with the measured lines before committing.)
 
@@ -1593,7 +1593,7 @@ sidecars changed only in composedVersion 1 -> 2; a second --stale run reads
 34 skipped-current. Not rendered or synced - publication is [USER]'s call.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 - [ ] **Step 7: The JS failing set returns to the baseline**
@@ -1758,7 +1758,7 @@ git add docs/plans/2026-07-21-post-item17-followup-campaign.md experiments/figur
 git commit -m "docs(figures): E built, verified and accepted — next is merge, deploy, publication call
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 - [ ] **Step 5: Push and open the PR**
@@ -1771,7 +1771,7 @@ gh pr create --title "§C140 ① E: draw English-kept figure text run-exact; rec
 ```
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X
+(link removed)
 ```
 
 - [ ] **Step 6: Hand over**

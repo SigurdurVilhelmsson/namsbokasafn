@@ -1,12 +1,12 @@
 {
  "version": 1,
  "basename": "CNX_Chem_18_08_Exercise8c_img",
- "renderHash": "0c0d4e5a873fd0e8",
- "composedHash": "0c0d4e5a873fd0e8",
+ "renderHash": "c8b509659da44686",
+ "composedHash": "c8b509659da44686",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Octahedral": "Áttflötungs-"
+  "Octahedral": "Áttflötungslaga"
  },
  "mtJoined": {
   "status": "single-label",

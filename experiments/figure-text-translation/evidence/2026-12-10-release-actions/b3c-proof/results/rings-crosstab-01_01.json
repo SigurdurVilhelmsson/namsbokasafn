@@ -1,0 +1,35 @@
+{
+ "before": "/home/siggi/dev/repos/namsbokasafn-efni/books/efnafraedi-2e/media/CNX_Chem_01_01_Electrolys_IS.svg",
+ "after": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/effect-final/CNX_Chem_01_01_Electrolys/translated.svg",
+ "crosstab": {
+  "base-scannable / base-hit / after-no": 7,
+  "base-scannable / base-no / after-no": 8,
+  "base-under-4px / base-no / after-hit": 335,
+  "base-under-4px / base-no / after-no": 166
+ },
+ "afterHitsBySmallerSide": {
+  "4": 335
+ },
+ "mask1": {
+  "before": [
+   432,
+   281,
+   {
+    "top": 0.0,
+    "bottom": 0.0,
+    "left": 0.0,
+    "right": 0.0
+   }
+  ],
+  "after": [
+   1728,
+   1122,
+   {
+    "top": 0.0,
+    "bottom": 0.0,
+    "left": 0.0,
+    "right": 0.0
+   }
+  ]
+ }
+}

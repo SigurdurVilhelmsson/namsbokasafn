@@ -1164,6 +1164,12 @@
       "english": "skeletal structure"
     },
     {
+      "term": "grindarorka (ΔHgrindar)",
+      "definition": "orka sem þarf til að aðskilja eitt mól af jónaefni í föstu formi í jónir þess í gasfasa",
+      "chapter": 7,
+      "english": "lattice energy (ΔHlattice)"
+    },
+    {
       "term": "grunnástand",
       "definition": "ástand þar sem rafeindir í atómi, jón eða sameind hafa lægstu mögulegu orku",
       "chapter": 6,
@@ -1771,7 +1777,7 @@
       "english": "cell notation (schematic)"
     },
     {
-      "term": "kerspenna (Eker)",
+      "term": "kerspenna (Ecell)",
       "definition": "spennumunur katóðu- og anóðuhálfkeranna",
       "chapter": 17,
       "english": "cell potential (Ecell)"
@@ -1931,12 +1937,6 @@
       "definition": "fast efni þar sem ögnunum er raðað í ákveðið endurtekið mynstur",
       "chapter": 10,
       "english": "crystalline solid"
-    },
-    {
-      "term": "kristalsgrindarorka (ΔHgrindar)",
-      "definition": "orka sem þarf til að aðskilja eitt mól af jónaefni í föstu formi í jónir þess í gasfasa",
-      "chapter": 7,
-      "english": "lattice energy (ΔHlattice)"
     },
     {
       "term": "kristalsviðskenning",

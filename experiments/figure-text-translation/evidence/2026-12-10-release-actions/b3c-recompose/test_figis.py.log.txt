@@ -1,0 +1,101 @@
+
+[1] each face is located, hash-checked and is the file fontconfig resolves (what cairo measures with)
+  PASS  1a Regular: load() returns Liberation Sans 2.1.5: Liberation Sans / Regular / Version 2.1.5
+  PASS  1a Bold: load() returns Liberation Sans 2.1.5: Liberation Sans / Bold / Version 2.1.5
+  PASS  1a Italic: load() returns Liberation Sans 2.1.5: Liberation Sans / Italic / Version 2.1.5
+  PASS  1a Bold Italic: load() returns Liberation Sans 2.1.5: Liberation Sans / Bold Italic / Version 2.1.5
+  PASS  1b a face with the wrong hash is REFUSED, naming the reason: /tmp/figis-test-x4xdm61p/bad/LiberationSans-Regular.ttf sha256 8bea7a48f4892128183542fa27e24d56dbe23efee68b48fb8b0ee167edfb1334 is not the pinned Liberation San
+  PASS  1b2 ... and naming the file: /tmp/figis-test-x4xdm61p/bad/LiberationSans-Regular.ttf sha256 8bea7a48f4892128183542fa27e24d56dbe23efee68b48fb8b0ee167edfb1334 is not the pinned Liberation Sans 2.1.5 Regular file 075e71be4c58beda172
+  PASS  1c a hash-correct face that fontconfig does NOT resolve to is REFUSED: fontconfig resolves "Liberation Sans:weight=200:slant=0" to /usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf, not /tmp/figis-test-x4xdm61p/same/LiberationSans-Bold.ttf: cairo would measure
+  PASS  1d a missing face is REFUSED, naming the path: Liberation Sans face not found at /tmp/figis-test-x4xdm61p/absent/LiberationSans-Italic.ttf (the composer needs fonts-liberation 2.1.5; see figis.py)
+  PASS  1e CONTROL — with the override gone, the system faces load again
+
+[2] each renamed subset names no Reserved Font Name, keeps the notices, and changes no glyph
+FFTM NOT subset; don't know how to subset; dropped
+  PASS  2a Regular: the subset is woff2: woff2
+  PASS  2b Regular: no reserved name or word anywhere a font is named: []
+  PASS  2c Regular: name ID 0 kept verbatim (every platform): ['Digitized data copyright (c) 2010 Google Corporation. \nCopyright (c) 2012 Red Hat, Inc.
+  PASS  2c Regular: name ID 7 kept verbatim (every platform): ['Liberation is a trademark of Red Hat, Inc. registered in U.S. Patent and Trademark Offic
+  PASS  2c Regular: name ID 13 kept verbatim (every platform): ['Licensed under the SIL Open Font License, Version 1.1']
+  PASS  2c Regular: name ID 14 kept verbatim (every platform): ['http://scripts.sil.org/OFL']
+  PASS  2d Regular: the trademark notice is Red Hat's: ['Liberation is a trademark of Red Hat, Inc. registered in U.S. Patent and Trademark Offic
+  PASS  2e Regular: family name ID 1 is FigIS: ['FigIS']
+  PASS  2f Regular: subfamily ID 2 is kept: ['Regular']
+  PASS  2g Regular: the subset holds every requested character
+FFTM NOT subset; don't know how to subset; dropped
+  PASS  2h Regular: glyph, metric and layout tables are identical to the pre-㉗ subset: []
+  PASS  2i Regular: CONTROL — the pre-㉗ subset DOES name the reserved name: ['name ID 1 (3,1,1033): Liberation Sans', 'name ID 3 (3,1,1033): Ascender - Liberation Sans', 'name ID 4 (3,1,1033): Liberation Sans']
+  PASS  2j Regular: CONTROL — ... and it DROPPED the trademark notice ㉗ restores: []
+FFTM NOT subset; don't know how to subset; dropped
+  PASS  2a Bold: the subset is woff2: woff2
+  PASS  2b Bold: no reserved name or word anywhere a font is named: []
+  PASS  2c Bold: name ID 0 kept verbatim (every platform): ['Digitized data copyright (c) 2010 Google Corporation.\nCopyright (c) 2012 Red Hat, Inc.'
+  PASS  2c Bold: name ID 7 kept verbatim (every platform): ['Liberation is a trademark of Red Hat, Inc. registered in U.S. Patent and Trademark Offic
+  PASS  2c Bold: name ID 13 kept verbatim (every platform): ['Licensed under the SIL Open Font License, Version 1.1']
+  PASS  2c Bold: name ID 14 kept verbatim (every platform): ['http://scripts.sil.org/OFL']
+  PASS  2d Bold: the trademark notice is Red Hat's: ['Liberation is a trademark of Red Hat, Inc. registered in U.S. Patent and Trademark Offic
+  PASS  2e Bold: family name ID 1 is FigIS: ['FigIS']
+  PASS  2f Bold: subfamily ID 2 is kept: ['Bold']
+  PASS  2g Bold: the subset holds every requested character
+FFTM NOT subset; don't know how to subset; dropped
+  PASS  2h Bold: glyph, metric and layout tables are identical to the pre-㉗ subset: []
+  PASS  2i Bold: CONTROL — the pre-㉗ subset DOES name the reserved name: ['name ID 1 (3,1,1033): Liberation Sans', 'name ID 3 (3,1,1033): Ascender - Liberation Sans', 'name ID 4 (3,1,1033): Liberation Sans Bold']
+  PASS  2j Bold: CONTROL — ... and it DROPPED the trademark notice ㉗ restores: []
+FFTM NOT subset; don't know how to subset; dropped
+  PASS  2a Italic: the subset is woff2: woff2
+  PASS  2b Italic: no reserved name or word anywhere a font is named: []
+  PASS  2c Italic: name ID 0 kept verbatim (every platform): ['Digitized data copyright (c) 2010 Google Corporation.\nCopyright (c) 2012 Red Hat, Inc.'
+  PASS  2c Italic: name ID 7 kept verbatim (every platform): ['Liberation is a trademark of Red Hat, Inc. registered in U.S. Patent and Trademark Offic
+  PASS  2c Italic: name ID 13 kept verbatim (every platform): ['Licensed under the SIL Open Font License, Version 1.1']
+  PASS  2c Italic: name ID 14 kept verbatim (every platform): ['http://scripts.sil.org/OFL']
+  PASS  2d Italic: the trademark notice is Red Hat's: ['Liberation is a trademark of Red Hat, Inc. registered in U.S. Patent and Trademark Offic
+  PASS  2e Italic: family name ID 1 is FigIS: ['FigIS']
+  PASS  2f Italic: subfamily ID 2 is kept: ['Italic']
+  PASS  2g Italic: the subset holds every requested character
+FFTM NOT subset; don't know how to subset; dropped
+  PASS  2h Italic: glyph, metric and layout tables are identical to the pre-㉗ subset: []
+  PASS  2i Italic: CONTROL — the pre-㉗ subset DOES name the reserved name: ['name ID 1 (3,1,1033): Liberation Sans', 'name ID 3 (3,1,1033): Ascender - Liberation Sans', 'name ID 4 (3,1,1033): Liberation Sans Italic']
+  PASS  2j Italic: CONTROL — ... and it DROPPED the trademark notice ㉗ restores: []
+FFTM NOT subset; don't know how to subset; dropped
+  PASS  2a Bold Italic: the subset is woff2: woff2
+  PASS  2b Bold Italic: no reserved name or word anywhere a font is named: []
+  PASS  2c Bold Italic: name ID 0 kept verbatim (every platform): ['Digitized data copyright (c) 2010 Google Corporation.\nCopyright (c) 2012 Red Hat, Inc.'
+  PASS  2c Bold Italic: name ID 7 kept verbatim (every platform): ['Liberation is a trademark of Red Hat, Inc. registered in U.S. Patent and Trademark Offic
+  PASS  2c Bold Italic: name ID 13 kept verbatim (every platform): ['Licensed under the SIL Open Font License, Version 1.1']
+  PASS  2c Bold Italic: name ID 14 kept verbatim (every platform): ['http://scripts.sil.org/OFL']
+  PASS  2d Bold Italic: the trademark notice is Red Hat's: ['Liberation is a trademark of Red Hat, Inc. registered in U.S. Patent and Trademark Offic
+  PASS  2e Bold Italic: family name ID 1 is FigIS: ['FigIS']
+  PASS  2f Bold Italic: subfamily ID 2 is kept: ['Bold Italic']
+  PASS  2g Bold Italic: the subset holds every requested character
+FFTM NOT subset; don't know how to subset; dropped
+  PASS  2h Bold Italic: glyph, metric and layout tables are identical to the pre-㉗ subset: []
+  PASS  2i Bold Italic: CONTROL — the pre-㉗ subset DOES name the reserved name: ['name ID 1 (3,1,1033): Liberation Sans', 'name ID 3 (3,1,1033): Ascender - Liberation Sans', 'name ID 4 (3,1,1033): Liberation Sans Bold Italic']
+  PASS  2j Bold Italic: CONTROL — ... and it DROPPED the trademark notice ㉗ restores: []
+
+[3] the forbidden-word check covers both Reserved Font Name sets
+  PASS  3a "Liberation" is forbidden
+  PASS  3a "Arimo" is forbidden
+  PASS  3a "Tinos" is forbidden
+  PASS  3a "Cousine" is forbidden
+  PASS  3a "LIBERATION" is forbidden
+  PASS  3b "FigIS" is allowed
+  PASS  3b "FigIS Bold Italic" is allowed
+  PASS  3b "Ascender" is allowed
+
+[4] the metadata element parses, carries each embedded face's notices and the pinned licence text
+  PASS  4a CONTROL — the committed licence text names both Reserved Font Name sets
+  PASS  4b <metadata> parses as XML
+  PASS  4c it is not a comment
+  PASS  4d it carries the Regular copyright notice verbatim
+  PASS  4d it carries the Bold copyright notice verbatim
+  PASS  4e it carries the trademark notice
+  PASS  4f it carries the licence text exactly
+  PASS  4g it names FigIS, Liberation Sans 2.1.5 and the OFL 1.1
+  PASS  4h it names exactly the faces embedded: Font: FigIS is a subset of Liberation Sans 2.1.5 (Regular, Bold), renamed as its licence requires.
+Copyright notice (Regular): Digitized data copyright (c) 2010 Google Corporation. 
+Copyright (c) 2012
+  PASS  4i it contains no character XML 1.0 forbids
+  PASS  4j a licence text that is not the pinned one is REFUSED: /tmp/figis-test-x4xdm61p/LICENSE.txt sha256 60ab6c2c70399ded1c9eb09de3616f1aa0418b5d44590a34056494b3cd1c926e is not the pinned licence text 93fed46019c38bbe566b
+  PASS  4k CONTROL — restored, the pinned text is accepted again
+
+  ALL PASS

@@ -1,10 +1,10 @@
 {
  "version": 1,
  "basename": "CNX_Chem_01_01_ChemWeb",
- "renderHash": "7af0ebaaa307f138",
- "composedHash": "7af0ebaaa307f138",
+ "renderHash": "ec85f59d050ab465",
+ "composedHash": "ec85f59d050ab465",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Food Science": "Matvælafræði",
   "Agriculture": "Landbúnaður",
@@ -12,7 +12,7 @@
   "Mathematics": "Stærðfræði",
   "Chemical Engineering": "Efnaverkfræði",
   "Computer Science": "Tölvunarfræði",
-  "Materials Science": "Efnisvísindi",
+  "Materials Science": "Efnisfræði",
   "Biology": "Líffræði",
   "Physics": "Eðlisfræði",
   "Medicine": "Læknisfræði",
@@ -23,7 +23,7 @@
   "Chemical|Physics": "Efnaeðlisfræði",
   "Biochemistry|Molecular Biology": "Lífefnafræði og sameindalíffræði",
   "Environmental|Science": "Umhverfisfræði",
-  "Nanoscience|Nanotechnology": "Nanovísindi og nanótækni"
+  "Nanoscience|Nanotechnology": "Nanóvísindi og nanótækni"
  },
  "mtAlternatives": {
   "Materials Science": {

@@ -17,6 +17,36 @@
  *  - a raster image gets its pixel size, swapped for a JPEG whose EXIF
  *    orientation turns it a quarter turn, because a browser shows it turned.
  * Anything unreadable gets no attributes, never a guess.
+ *
+ * 🔴 B1b ([USER] 2026-12-10, "OpenStax's width") SUPERSEDES §C162 FOR ONE CLASS OF IMAGE:
+ * a TRANSLATED drawing OUTSIDE a figure (a standalone `<media>`, or one inside a paragraph
+ * or a table cell). OpenStax draws those from the original raster: its pixel width, x0.6
+ * under the CNXML class `scaled-down`, capped by the column (and the cap x0.6 too), so a
+ * translated copy at print size drew at about half OpenStax's width. Measured on
+ * openstax.org at 1280 and 390 px: 15 standalone rows, and all 26 `scaled-down` drawings
+ * inside paragraphs (2026-12-10). `inlineMediaSizeAttrs` writes that width, with the
+ * height from the translated SVG's own aspect; the reader's CSS (`max-width`) supplies the
+ * column cap.
+ *
+ * 🔴 B1c ([USER] 2026-12-10, "extend") applies the same rule to an UNTRANSLATED raster outside a
+ * figure. An image no image-mapping row names is its own original, so its own pixels stand in for
+ * the original's: x0.6 under `scaled-down` (B1b's premise that an untranslated image already drew
+ * at OpenStax's width held for the unclassed ones only; the scaled-down ones drew at 1/0.6 of it,
+ * measured against openstax.org by media id on 2026-12-10). Nothing else changes:
+ *  - a figure keeps its print size (B1 sizes figures by CSS, to the column);
+ *  - `scaled-down-30` keeps its print size (OpenStax draws it at 0.3; B7 rules it);
+ *  - an unclassed untranslated image keeps exactly its own size, which already is OpenStax's;
+ *  - an SVG no row names has a print size, not pixels, and keeps it;
+ *  - a class nobody measured, or a translated copy whose original raster cannot be found (or is
+ *    ambiguous), keeps its print size: no guess.
+ * Whether an image is a raster is read from its bytes (the same sniff that sizes it), never from
+ * its name: a file whose name says raster and whose bytes are SVG has a print size, not pixels.
+ * cnxml-render's CLI (its main()) installs the media dirs and the original lookup for every book
+ * it renders, so B1c reaches every page the CLI writes, with or without an image-mapping.json, and
+ * every writer of 05-publication runs the CLI. A caller with media dirs but no lookup (some unit
+ * tests) keeps every image at its print size. A caller that installs neither writes no size
+ * attributes at all, as before B1c: the editor's live preview (server/services/renderService.js)
+ * and tools/render-oracle-check.js call renderCnxmlToHtml that way.
  */
 
 import fs from 'node:fs';
@@ -73,14 +103,19 @@ function svgOpenTag(text) {
   return null;
 }
 
-/** @returns {{width:number,height:number}|null} */
-export function svgDimensions(text) {
+/** The declared size in CSS px, unrounded: 117pt x 46pt is 156 x 61.33. */
+function svgExactSize(text) {
   const tag = svgOpenTag(text);
   if (!tag) return null;
   const w = svgLengthPx(attrValue(tag, 'width'));
   const h = svgLengthPx(attrValue(tag, 'height'));
-  if (w == null || h == null) return null;
-  return { width: Math.round(w), height: Math.round(h) };
+  return w == null || h == null ? null : { width: w, height: h };
+}
+
+/** @returns {{width:number,height:number}|null} */
+export function svgDimensions(text) {
+  const exact = svgExactSize(text);
+  return exact && { width: Math.round(exact.width), height: Math.round(exact.height) };
 }
 
 function pngDimensions(buf) {
@@ -147,11 +182,14 @@ function jpegDimensions(buf) {
 }
 
 /**
+ * The displayed size of an image file, the same size unrounded, and the format its bytes say it is.
+ * A height for another width is worked out from the UNROUNDED size, so it is rounded once. From the
+ * rounded one, 20.1's LineStruct8 got a box a pixel shorter than its drawing, and the text below it
+ * moved when the picture loaded.
  * @param {string} filePath
- * @returns {{width:number,height:number}|null} the displayed size in CSS px, or
- *   null when there is none to state (see the header).
+ * @returns {{width:number,height:number,exact:{width:number,height:number},kind:'png'|'jpeg'|'gif'|'svg'}|null}
  */
-export function imageDimensions(filePath) {
+function sniffImage(filePath) {
   let buf;
   try {
     buf = fs.readFileSync(filePath);
@@ -159,13 +197,35 @@ export function imageDimensions(filePath) {
     return null;
   }
   let dims = null;
-  if (buf[0] === 0x89 && buf.toString('latin1', 1, 4) === 'PNG') dims = pngDimensions(buf);
-  else if (buf[0] === 0xff && buf[1] === 0xd8) dims = jpegDimensions(buf);
-  else if (buf.toString('latin1', 0, 4) === 'GIF8') dims = gifDimensions(buf);
-  else if (/\.svgz?$/i.test(filePath) || buf.toString('utf8', 0, 512).includes('<svg'))
-    dims = svgDimensions(buf.toString('utf8'));
+  let exact = null;
+  let kind = null;
+  if (buf[0] === 0x89 && buf.toString('latin1', 1, 4) === 'PNG') {
+    dims = pngDimensions(buf);
+    kind = 'png';
+  } else if (buf[0] === 0xff && buf[1] === 0xd8) {
+    dims = jpegDimensions(buf);
+    kind = 'jpeg';
+  } else if (buf.toString('latin1', 0, 4) === 'GIF8') {
+    dims = gifDimensions(buf);
+    kind = 'gif';
+  } else if (/\.svgz?$/i.test(filePath) || buf.toString('utf8', 0, 512).includes('<svg')) {
+    const text = buf.toString('utf8');
+    dims = svgDimensions(text);
+    exact = svgExactSize(text);
+    kind = 'svg';
+  }
   if (!dims || !(dims.width > 0) || !(dims.height > 0)) return null;
-  return dims;
+  return { width: dims.width, height: dims.height, exact: exact ?? dims, kind };
+}
+
+/**
+ * @param {string} filePath
+ * @returns {{width:number,height:number}|null} the displayed size in CSS px, or
+ *   null when there is none to state (see the header).
+ */
+export function imageDimensions(filePath) {
+  const d = sniffImage(filePath);
+  return d ? { width: d.width, height: d.height } : null;
 }
 
 // The media directories, in the renderer's precedence (01-source/media first,
@@ -173,11 +233,53 @@ export function imageDimensions(filePath) {
 // is read from the file that is published). Set by cnxml-render per book.
 let MEDIA_DIRS = [];
 const CACHE = new Map();
+const ORIGINAL_CACHE = new Map();
+/** (published basename) => the English original's basename, without extension; see below. */
+let ORIGINAL_OF = null;
 
 /** @param {string[]} dirs */
 export function setImageMediaDirs(dirs) {
   MEDIA_DIRS = [...dirs];
   CACHE.clear();
+  ORIGINAL_CACHE.clear();
+}
+
+/**
+ * B1b: how to find a translated copy's original. cnxml-render passes the inverse of
+ * cnxml-inject's swap (books/<slug>/media/image-mapping.json, outputName → originalImage),
+ * read lazily so a book's mapping is read once and only when needed.
+ * @param {((basename: string) => string|undefined)|null} fn
+ */
+export function setTranslatedImageOriginals(fn) {
+  ORIGINAL_OF = typeof fn === 'function' ? fn : null;
+  ORIGINAL_CACHE.clear();
+}
+
+/** The decoded basename of a published src, or null. */
+function srcBasename(src) {
+  let base;
+  try {
+    base = decodeURIComponent(String(src).split(/[?#]/)[0].split('/').pop());
+  } catch {
+    return null;
+  }
+  return !base || base === '.' || base === '..' ? null : base;
+}
+
+/** The displayed size and format of the published file `base`, looked up in the media dirs; cached. */
+function publishedDimensions(base) {
+  if (CACHE.has(base)) return CACHE.get(base);
+  let dims = null;
+  for (const dir of MEDIA_DIRS) {
+    // The name is decoded after the split on '/', so an encoded slash (%2F)
+    // can carry a path: keep the lookup inside the dir, as copyChapterImages does.
+    const file = safeJoin(dir, base);
+    if (!file || !fs.existsSync(file)) continue;
+    dims = sniffImage(file);
+    break;
+  }
+  CACHE.set(base, dims);
+  return dims;
 }
 
 /**
@@ -187,24 +289,76 @@ export function setImageMediaDirs(dirs) {
  */
 export function imageSizeAttrs(src) {
   if (!src || MEDIA_DIRS.length === 0) return '';
-  let base;
-  try {
-    base = decodeURIComponent(String(src).split(/[?#]/)[0].split('/').pop());
-  } catch {
-    return '';
-  }
-  if (!base || base === '.' || base === '..') return '';
-  if (CACHE.has(base)) return CACHE.get(base);
-  let attrs = '';
+  const base = srcBasename(src);
+  const d = base && publishedDimensions(base);
+  return d ? ` width="${d.width}" height="${d.height}"` : '';
+}
+
+/** The extensions an original OpenStax picture may carry. */
+const RASTER_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.gif'];
+
+/**
+ * The pixel size of the original picture `name` (a basename without extension): the
+ * first media dir holding it decides, and two candidates there (`.jpg` and `.png`, say)
+ * are ambiguous, so they give null rather than a guess. A candidate whose bytes are not
+ * a raster has no pixel size, so it gives null too.
+ */
+function originalRasterDimensions(name) {
+  if (ORIGINAL_CACHE.has(name)) return ORIGINAL_CACHE.get(name);
+  let dims = null;
   for (const dir of MEDIA_DIRS) {
-    // The name is decoded after the split on '/', so an encoded slash (%2F)
-    // can carry a path: keep the lookup inside the dir, as copyChapterImages does.
-    const file = safeJoin(dir, base);
-    if (!file || !fs.existsSync(file)) continue;
-    const d = imageDimensions(file);
-    if (d) attrs = ` width="${d.width}" height="${d.height}"`;
+    const found = RASTER_EXTENSIONS.map((ext) => safeJoin(dir, name + ext)).filter(
+      (f) => f && fs.existsSync(f)
+    );
+    if (found.length === 0) continue;
+    if (found.length === 1) {
+      const d = sniffImage(found[0]);
+      if (d && d.kind !== 'svg') dims = { width: d.width, height: d.height };
+    }
     break;
   }
-  CACHE.set(base, attrs);
-  return attrs;
+  ORIGINAL_CACHE.set(name, dims);
+  return dims;
+}
+
+/**
+ * B1b: the factor OpenStax draws a media outside a figure at, by its CNXML class, or
+ * null for a class this rule does not cover (`scaled-down-30` is B7's; any other class
+ * was never measured).
+ * @param {string|null|undefined} mediaClass
+ * @returns {number|null}
+ */
+export function openstaxInlineFactor(mediaClass) {
+  const cls = String(mediaClass ?? '').trim();
+  if (cls === '') return 1;
+  if (cls === 'scaled-down') return 0.6;
+  return null;
+}
+
+/**
+ * The size attributes for an image in a `<media>` OUTSIDE a figure (see the header,
+ * B1b and B1c): OpenStax's width, the original's pixel width times
+ * `openstaxInlineFactor(mediaClass)`, and the height that keeps the published image's
+ * own aspect. The original is found for a translated copy (B1b), and is the image
+ * itself for a raster no mapping row names (B1c; with factor 1 that is exactly its own
+ * size, so it is left as it is). Every other image gets exactly `imageSizeAttrs(src)`.
+ * @param {string} src - the published src
+ * @param {string|null|undefined} mediaClass - the CNXML `<media class>`
+ */
+export function inlineMediaSizeAttrs(src, mediaClass) {
+  const printSize = imageSizeAttrs(src);
+  const factor = openstaxInlineFactor(mediaClass);
+  if (!printSize || factor == null || !ORIGINAL_OF) return printSize;
+  const base = srcBasename(src);
+  const copy = publishedDimensions(base);
+  const original = ORIGINAL_OF(base);
+  let raster = null;
+  if (original) raster = originalRasterDimensions(original);
+  else if (factor !== 1 && copy.kind !== 'svg') raster = copy;
+  if (!raster) return printSize;
+  const width = Math.round(raster.width * factor);
+  // A size in pt is not exact in px (10 pt is 13.333333333333334), so an exact half can come out just
+  // under one. Cut to six decimals first, it is a half again and rounds up.
+  const height = Math.round(Number(((width * copy.exact.height) / copy.exact.width).toFixed(6)));
+  return width > 0 && height > 0 ? ` width="${width}" height="${height}"` : printSize;
 }

@@ -570,6 +570,8 @@ describe("the composer's notes reach the verdict and the report", () => {
     anchorExcluded: [{ key: 'Small|contact', block: 4, changed: true }],
     // §C140 '6' R-5c2 — a label laid out in a box with the source's alignment.
     sourceAligned: [{ key: 'Oxidizer|Acid', block: 8 }],
+    // figure register ㉓ — a label drawn line for line where labelPlacements says.
+    placed: [{ key: 'Gold foil', block: 4, lines: 1, sizePt: 9 }],
   };
   const EMPTY = {
     unformatted: [],
@@ -581,6 +583,7 @@ describe("the composer's notes reach the verdict and the report", () => {
     belowSource: [],
     anchorExcluded: [],
     sourceAligned: [],
+    placed: [],
   };
   const withNotes = (notes) => fakeSpawn({ compose: () => ({ __notes: notes }) });
   // §C140 '6' (G8) — the three verdict NOTEs T11 added, spelled once so each case below can demand an
@@ -593,6 +596,8 @@ describe("the composer's notes reach the verdict and the report", () => {
     "NOTE (not a failure): 1 figure(s) had labels laid out without M1's source-anchored cuts (anchorExclusions) — the report names each";
   const SOURCE_NOTE =
     "NOTE (not a failure): 1 figure(s) had labels laid out in a box with the source's alignment (sourceAlignedBoxes) — the report names each";
+  const PLACED_NOTE =
+    "NOTE (not a failure): 1 figure(s) had labels drawn where labelPlacements says ([USER]'s ruling) — the report names each";
 
   it('copies every list from compose.json onto the record, verbatim', async () => {
     const { booksRoot } = makeBook({ figures: ['FIG_A'] });
@@ -614,6 +619,7 @@ describe("the composer's notes reach the verdict and the report", () => {
       'NOTE (not a failure): 1 figure(s) had labels drawn below their source size (R-16) — the report names each',
       "NOTE (not a failure): 1 figure(s) had labels laid out without M1's source-anchored cuts (anchorExclusions) — the report names each",
       "NOTE (not a failure): 1 figure(s) had labels laid out in a box with the source's alignment (sourceAlignedBoxes) — the report names each",
+      PLACED_NOTE,
     ]);
     expect(result.verdict.ok).toBe(true);
   });
@@ -666,6 +672,11 @@ describe("the composer's notes reach the verdict and the report", () => {
       "  labels laid out in a box with the source's alignment (sourceAlignedBoxes), by figure (1):\n" +
         '    FIG_A: "Oxidizer|Acid" block 8\n'
     );
+    // figure register ㉓ — one line per placed label.
+    expect(text).toContain(
+      "  labels drawn where labelPlacements says ([USER]'s ruling), by figure (1):\n" +
+        '    FIG_A: "Gold foil" block 4 on 1 line(s) at 9.00 pt\n'
+    );
   });
 
   // §C140 '6' (G8) — a source-breaks entry with no shrink names no size it shrank from, an exclusion
@@ -703,6 +714,7 @@ describe("the composer's notes reach the verdict and the report", () => {
     ['belowSource', { key: 'b', block: 2, sizePt: 4.5, sourcePt: 5 }, BELOW_NOTE],
     ['anchorExcluded', { key: 'x', block: 3, changed: true }, EXCLUDED_NOTE],
     ['sourceAligned', { key: 's', block: 4 }, SOURCE_NOTE],
+    ['placed', { key: 'p', block: 5, lines: 2, sizePt: 7.2 }, PLACED_NOTE],
   ])('a compose.json carrying only %s gives exactly its own NOTE', async (list, entry, note) => {
     const { booksRoot } = makeBook({ figures: ['FIG_A'] });
     const result = await runFigures(live(booksRoot), {
@@ -779,7 +791,7 @@ describe("the composer's notes reach the verdict and the report", () => {
     expect(rec(result, 'FIG_A').composeNotes).toEqual(EMPTY);
     expect(result.verdict).toEqual({ ok: true, reasons: [] });
     expect(summarise(result)).not.toMatch(
-      /decimal comma|overhang|formula formatting|container|heldBlockValues|row breaks|source size|anchorExclusions|artworkEdits|sourceAlignedBoxes/
+      /decimal comma|overhang|formula formatting|container|heldBlockValues|row breaks|source size|anchorExclusions|artworkEdits|sourceAlignedBoxes|labelPlacements/
     );
   });
 

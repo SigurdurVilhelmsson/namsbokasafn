@@ -1,12 +1,12 @@
 {
  "version": 1,
  "basename": "CNX_Chem_15_02_NonmetalOx_img",
- "renderHash": "8b606fcf40d5a175",
- "composedHash": "8b606fcf40d5a175",
+ "renderHash": "495f271f827143e5",
+ "composedHash": "495f271f827143e5",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Acid-base|adduct": "Sýru-basa viðbótarefni",
+  "Acid-base|adduct": "Sýru-basa afleiða",
   "Lewis|base": "Lewis-basi",
   "Lewis|acid": "Lewis-sýra"
  },

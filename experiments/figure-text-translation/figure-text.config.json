@@ -18,7 +18,9 @@
     "CNX_Chem_19_03_Pattern_img": "[USER] verified 2026-09-08: the published 2e figure is RE-ORIENTED - a vertical stack with an E-axis, three single then two side by side - while the box delivery holds only the old horizontal strip and was never updated. Sourcing it would publish correct Icelandic on the wrong arrangement.",
     "CNX_Chem_07_02_Morse": "Measured by Claude 2026-09-19 in the chemistry ch07 figure run; [USER] confirmed the refusal 2026-09-19: the vector's live text labels the H-H distance \"0.74\" on an axis in pm, while the published jpg reads \"74\" (and its curve is a different red and shape). A published SVG would print 0,74 pm, wrong by 100x. No earlier translated copy exists, so readers keep the English raster.",
     "CNX_Chem_07_04_Ques11ans_img": "Measured by Claude 2026-09-19 in the chemistry ch07 figure run; [USER] confirmed the refusal 2026-09-19: the vector holds two rows (NO2- and O3 resonance pairs) where the published jpg shows only the NO2- row. Composing it also lost the NO2- superscript. The June Cowork _IS.svg carried the same extra O3 row; [USER] ruled 2026-09-19 to retire it, and it was retired the same day (register §C163).",
-    "CNX_Chem_19_01_BlastFurn": "The EPS artboard holds TWO blast furnaces: an older revision placed as an embedded BITMAP (8 images spanning x -1..618) beside the current vector artwork (all 230 paths and all 418 live characters at x >= 483). [USER] confirmed 2026-09-08 that the published jpg matches the current version. Text extraction is CORRECT - the old revision carries no live text - but compose operates on the whole canvas, so a published SVG would show both furnaces. Measured 2026-09-08; this figure classifies `translated`, so it was in the path for the next paid run."
+    "CNX_Chem_19_01_BlastFurn": "The EPS artboard holds TWO blast furnaces: an older revision placed as an embedded BITMAP (8 images spanning x -1..618) beside the current vector artwork (all 230 paths and all 418 live characters at x >= 483). [USER] confirmed 2026-09-08 that the published jpg matches the current version. Text extraction is CORRECT - the old revision carries no live text - but compose operates on the whole canvas, so a published SVG would show both furnaces. Measured 2026-09-08; this figure classifies `translated`, so it was in the path for the next paid run.",
+    "CNX_Chem_15_02_CuCN2-_img": "Measured by Claude 2026-12-10 (B8's bar census, round-3 evidence §2, superseded/triple-CNX_Chem_15_02_CuCN2-_img.png); [USER] ruled 2026-12-11 (decision B12) to retire the copy and add this entry. The only vector is first-edition (text-coverage-efnafraedi-2e.json gives edition first-edition, and the figure is not in the updates tree), and it lacks the square brackets and the 1− charge of [Cu(CN)₂]⁻ that the published 2e image shows, so a recompose would publish the formula without its charge.",
+    "CNX_Chem_19_01_Oxistatra": "Measured by Claude 2026-12-10 (B8's bar census, round-3 evidence §2, superseded/triple-CNX_Chem_19_01_Oxistatra.png and stack-oxi-fe.png); [USER] ruled 2026-12-11 (decision B12) to retire the copy and add this entry. The only vector is first-edition (text-coverage-efnafraedi-2e.json gives edition first-edition, and the figure is not in the updates tree), and it lacks the table's row rules and iron's 6+ that the published 2e image shows, so a recompose would publish the table without them."
   },
   "_supersededArtwork": "Basenames whose ONLY available vector is known to be superseded by the published figure. sources.py refuses these before any lookup, so they report `unresolved` and nothing is composed or published for them - deliberately, because an untranslated correct figure beats a translated wrong one, and unresolved stays counted and named. The value is the REASON and is required: an entry nobody can later evaluate is a permanent unexplained hole. Matched after the lookup's case and punctuation fold (sources._normkey). ⚠️ This list is HAND-VERIFIED, not a detector output. An aspect-ratio scan flags 38 chemistry figures at >25% disagreement with the published raster, but its precision is UNKNOWN (a crop, a padded bounding box or a multi-panel composite all produce the same signal), so a figure belongs here only once a human has looked at both. ⚠️ A refusal does not retire an EARLIER translated copy: where a June `_IS.svg` and image-mapping row exist, readers keep seeing that copy, and the driver names it (§C140 ⑦).",
 
@@ -29,7 +31,16 @@
     "CNX_Chem_18_09_Cl2OClO2": "[USER] ruled 2026-09-30 (register §C140 ㊵): retire. The June _IS.svg draws its molecular models on BLACK panels in Chromium and Firefox (a live defect, measured 2026-09-29); its only text is atom labels and (a)/(b), so it carries no Icelandic. A copied-photo figure with nothing to translate: OpenStax's own image is the better page.",
     "CNX_Chem_19_01_BlastFurn": "[USER] ruled 2026-09-30 (register §C140 ㊵): retire. Its only vector is superseded (the supersededArtwork entry stays: that one is about the drawing, this one about the translated copy), so no recompose can replace the June _IS.svg, which carries chemical equations only and no Icelandic (measured 2026-10-02). OpenStax's own image serves readers until a correct drawing exists.",
     "CNX_Chem_21_03_RadioDecay-e619": "[USER] ruled 2026-09-30 (register §C140 ㊵): retire. The delivery holds ONE artwork file, CNX_Chem_21_03_RadioDecay, that both -d92b (particle types) and -e619 (decay types) de-hash to, so figure-run.js refuses the contested stem and no recompose can source -e619. Its June _IS.svg is entirely English (91 text runs, no Icelandic, measured 2026-10-02): OpenStax's own image says the same.",
-    "CNX_Chem_07_04_Ques11ans_img": "[USER] ruled 2026-09-19 (register §C163): retire the June Cowork _IS.svg. It held two rows (NO2- and O3 resonance pairs) where the published jpg shows only NO2-. Its mapping row, media file and published copy were deleted by hand that day, before tools/retire-translated-figure.js existed; recorded here 2026-10-02 so that no run re-creates it."
+    "CNX_Chem_07_04_Ques11ans_img": "[USER] ruled 2026-09-19 (register §C163): retire the June Cowork _IS.svg. It held two rows (NO2- and O3 resonance pairs) where the published jpg shows only NO2-. Its mapping row, media file and published copy were deleted by hand that day, before tools/retire-translated-figure.js existed; recorded here 2026-10-02 so that no run re-creates it.",
+    "CNX_Chem_12_04_HPerDcmp": "[USER] ruled 2026-12-10 on the Image rulings page (decision B9, best-existing; figure register ⑯): retire. The translated copy, composed from the buy in 1dc785e76 (2026-09-21) and last recomposed in 2bed4cf92, draws whole the labels the source draws several times over and cuts to thin strips. Live never served a translated copy of this figure, so readers keep OpenStax's own image. Its sidecar was deleted in this commit; its paid MT record stays in git at 1dc785e76.",
+    "CNX_Chem_01_05_Measure": "[USER] ruled 2026-12-10 on the Image rulings page (decision B9, best-existing; figure register ⑯): retire. The translated copy, composed from the buy in df4ec4b99 (2026-09-20) and last recomposed in f3f16989c, draws seven zoom-box numbers the source hides with a clip, and the June copy readers are served today (9269fcda8) has lost the blue liquid, so the meniscus the figure is about cannot be seen. OpenStax's own image is the best picture that exists; its one label goes back to English. Its sidecar was deleted in this commit; its paid MT record stays in git at df4ec4b99.",
+    "CNX_Chem_18_05_AmmonDeriv_img": "[USER] ruled 2026-12-10 on the Image rulings page (decision B8, retire; figure register ⑮): retire. The translated copy, composed from the buy in b8a878df5 (2026-09-21) and last recomposed in 2bed4cf92, has a dark bar down its left edge that the original lacks (a census of all 709 copies found no other), and draws its three structures at about half OpenStax's width. OpenStax's own image has no bar and, with B1c, draws at exactly OpenStax's size. Its three labels (ammoníak, klóramín, hýdrasín) go back to English. Its sidecar was deleted in this commit; its paid MT record stays in git at b8a878df5. [USER] logged a recompose with the composer's framing fix as future work (figure register ⑳): a translated copy may be made again only under a new ruling that supersedes this entry.",
+    "CNX_Chem_07_06_CHCl3_img": "[USER] ruled 2026-12-10 on the Image rulings page (decision B11b, retire; figure register ㉑): retire. The translated copy, recomposed without a buy (its only text is the element symbols C, Cl and H) and last recomposed in f1e7c48c4, is cropped tighter than its original, so drawn at OpenStax's width (B1b) its structure is 2.85 times OpenStax's scale. OpenStax's own image reads the same in Icelandic and, with B1c, draws at exactly OpenStax's size (195 px). It never had a sidecar.",
+    "CNX_Chem_15_03_hydronium_img": "[USER] ruled 2026-12-10 on the Image rulings page (decision B11b, retire; figure register ㉑): retire. The translated copy, recomposed without a buy (its only text is +, H, N and O) and last recomposed in 25c40e6f1, is cropped tighter than its original, so drawn at OpenStax's width (B1b) its structures are 1.40 times OpenStax's scale. OpenStax's own image reads the same in Icelandic and draws at about OpenStax's size, its original being wider than the reader's 60% cap. It never had a sidecar.",
+    "CNX_Chem_15_02_CuCN2-_img": "[USER] ruled 2026-12-11 (decision B12, retire; figure register ㉒): retire. The translated copy, last recomposed in 25c40e6f1, is drawn from a first-edition vector and has lost the square brackets and the 1− charge of [Cu(CN)₂]⁻ that OpenStax's published image shows; live's June copy (34402e8a6) loses them too. Its only text is C, Cu and N, so OpenStax's own image reads the same in Icelandic and is complete. The supersededArtwork entry stays: that one is about the drawing, this one about the translated copy. It never had a sidecar.",
+    "CNX_Chem_19_01_Oxistatra": "[USER] ruled 2026-12-11 (decision B12, retire; figure register ㉒): retire. The translated copy, last recomposed in 240b09d03, is drawn from a first-edition vector and has lost the table's row rules and iron's 6+ that OpenStax's published image shows; live's June copy (34402e8a6) loses them too. Its text is element symbols, atomic numbers and charges, so OpenStax's own image reads the same in Icelandic and is complete. The supersededArtwork entry stays: that one is about the drawing, this one about the translated copy. It never had a sidecar.",
+    "CNX_Chem_12_04_Exercise02_img": "[USER] 2026-12-12, the display-case rulings: show OpenStax's own picture. The translated copy's time axis ran from -2.303 to -3.182, which are the logarithms ([USER] 2026-10-08: its labels do not match the source). OpenStax's picture is right in full, with the word 'time' in English.",
+    "CNX_Chem_06_03_Oshapes": "[USER] 2026-12-12, the display-case rulings: show OpenStax's own picture. The translated copy was drawn from an older version, with p₋₁, d₋₂ and f₋₃ and without the f orbital names; [USER] asked for the source's labels. The picture holds no words."
   },
   "_retiredFigures": "§C140 ㊵. Basenames whose TRANSLATED COPY was retired by a [USER] ruling: readers get OpenStax's own figure, and no run may make a translated copy again. sources.py refuses these first — before supersededArtwork and before any lookup — as `retired`; tools/generate-image-mapping.js never maps them; tools/retire-translated-figure.js removes their image-mapping row and translated copy (--retire), and later their published copies once nothing references them (--prune). Different from supersededArtwork, which is about the SOURCE drawing: a figure may be in both (BlastFurn, Ques11ans). The value is what was ruled and why, over 40 characters. An entry lands in the commit that runs the retire, never earlier. The JS tools match a key exactly; sources.py folds case and punctuation; tools/lib/figure-config-validate.js requires each key to be exactly one book's image basename.",
 
@@ -40,12 +51,14 @@
     "CNX_Chem_02_05_PerTable2": "[USER] ruled 2026-10-02 night (step-2 spec docs/superpowers/specs/2026-10-02-c140-step2-recompose-pass-design.md, D1 and D2; register §C140 ㊾): keep the June raster from d20952748, the copy readers are served today. It embeds no font, so the ㉗ licence ruling is not touched. The paid MT copy bought in 7df47b298 was worse than it (per-word keys, rotated glyphs); its sidecar was deleted in the commit that restored the raster, and its paid MT record stays in git at 7df47b298.",
     "CNX_Chem_03_01_ibuprofenmass_img": "[USER] ruled 2026-10-02 (register §C140 ㊵, the 2026-10-02 afternoon RESUME block): keep the June copy from d20952748, correct in content with decimal commas; the figure was never bought. Its artwork resolves to a selected-art .eps whose table is a raster, so until this entry only isRecomposableTextless (imageXObjects 0) kept a recompose off it. Recorded by the step-2 spec's D6 default (docs/superpowers/specs/2026-10-02-c140-step2-recompose-pass-design.md). Re-fonted by experiments/figure-text-translation/refont.py (445ef832e): the same picture, its Liberation Sans 1.07.4 TrueType faces (GPLv2 with the font exception) replaced by FigIS subsets of Liberation Sans 2.1.5 with the licence in <metadata> (ruling 4a, 2026-09-26).",
     "CNX_Chem_09_01_Manometer": "[USER] ruled 2026-10-04 on the step-2 review page (register §C140 ㊾, verdict fix-in-review: 'Keep the June copy, but if possible, review the font/size of the greek letter in the June copy … If not fixable, keep the June copy unchanged'): keep the June copy from 9269fcda8, the copy readers are served today, over the September copy composed from the buy in 1d89ef5bb. Re-fonted by experiments/figure-text-translation/refont.py (445ef832e): the same picture, its Liberation Sans 1.07.4 TrueType faces (GPLv2 with the font exception) replaced by FigIS subsets of Liberation Sans 2.1.5 with the licence in <metadata> (ruling 4a, 2026-09-26). Its sidecar was deleted in the commit that restored the copy; its paid MT record stays in git at 1d89ef5bb. The re-font changes no size or glyph choice, so rho is still drawn as in June (11 pt). That half of the verdict cannot be done in figure review, which cannot reach a kept figure (no sidecar), nor by any run while this entry stands; it needs a hand edit of this copy or a ruling that lifts this entry (register §C140 ㊾).",
+    "CNX_Chem_10_03_VapPress1": "[USER] ruled 2026-12-10 on the Image rulings page (decision B9, best-existing; figure register ⑯): keep the June copy from 34402e8a6, the copy readers are served today, over the copy composed from the buy in 0c8ee0d0a and last recomposed in 247969bd5, which draws in full the pieces of Liquid, Equilibrium and Molecules that the source draws a second time and clips. Re-fonted by experiments/figure-text-translation/refont.py (b93703970): the same picture, its Liberation Sans 1.07.4 TrueType faces (GPLv2 with the font exception) replaced by FigIS subsets of Liberation Sans 2.1.5 with the licence in <metadata> (ruling 4a, 2026-09-26). Checked in Chromium: 125 of 125 characters at the same position and advance, and 0 pixels changed outside text ink. Its sidecar was deleted in the commit that restored the copy; its paid MT record stays in git at 0c8ee0d0a.",
     "CNX_Chem_10_06_TetOctHole": "[USER] ruled 2026-10-04 on the step-2 review page (register §C140 ㊾, verdict keep-june): keep the June copy from 34402e8a6, the copy readers are served today, over the September copy composed from the buy in 0c8ee0d0a. Re-fonted by experiments/figure-text-translation/refont.py (445ef832e): the same picture, its Liberation Sans 1.07.4 TrueType faces (GPLv2 with the font exception) replaced by FigIS subsets of Liberation Sans 2.1.5 with the licence in <metadata> (ruling 4a, 2026-09-26). Its sidecar was deleted in the commit that restored the copy; its paid MT record stays in git at 0c8ee0d0a.",
     "CNX_Chem_13_03_catalyst": "[USER] ruled 2026-10-02 (register §C140 ㊽): the June copy from 34402e8a6 is correct as it is. That day's buy composed an unusable copy and was discarded before any commit, so the figure has no sidecar and no artwork pin. Recorded by the step-2 spec's D6 default (docs/superpowers/specs/2026-10-02-c140-step2-recompose-pass-design.md), so its protection no longer rests on the resolver finding no artwork. Re-fonted by experiments/figure-text-translation/refont.py (445ef832e): the same picture, its Liberation Sans 1.07.4 TrueType faces (GPLv2 with the font exception) replaced by FigIS subsets of Liberation Sans 2.1.5 with the licence in <metadata> (ruling 4a, 2026-09-26).",
     "CNX_Chem_13_05_Butane_img": "[USER] ruled 2026-10-04 on the step-2 review page (register §C140 ㊾, verdict keep-june): keep the June copy from 34402e8a6, the copy readers are served today, over the September copy composed from the buy in 5b2215039. Re-fonted by experiments/figure-text-translation/refont.py (445ef832e): the same picture, its Liberation Sans 1.07.4 TrueType faces (GPLv2 with the font exception) replaced by FigIS subsets of Liberation Sans 2.1.5 with the licence in <metadata> (ruling 4a, 2026-09-26). Its sidecar was deleted in the commit that restored the copy; its paid MT record stays in git at 5b2215039.",
     "CNX_Chem_16_03_Entropies": "[USER] ruled 2026-10-04 on the step-2 review page (register §C140 ㊾, verdict keep-june): keep the June copy from 34402e8a6, the copy readers are served today, over the September copy composed from the buy in 1e25948c2. Re-fonted by experiments/figure-text-translation/refont.py (445ef832e): the same picture, its Liberation Sans 1.07.4 TrueType faces (GPLv2 with the font exception) replaced by FigIS subsets of Liberation Sans 2.1.5 with the licence in <metadata> (ruling 4a, 2026-09-26). Its sidecar was deleted in the commit that restored the copy; its paid MT record stays in git at 1e25948c2.",
     "CNX_Chem_17_04_Relation": "[USER] ruled 2026-10-04 on the step-2 review page (register §C140 ㊾, verdict keep-june): keep the June copy from 34402e8a6, the copy readers are served today, over the September copy composed from the buy in 08db48d8f. Re-fonted by experiments/figure-text-translation/refont.py (445ef832e): the same picture, its Liberation Sans 1.07.4 TrueType faces (GPLv2 with the font exception) replaced by FigIS subsets of Liberation Sans 2.1.5 with the licence in <metadata> (ruling 4a, 2026-09-26). Its sidecar was deleted in the commit that restored the copy; its paid MT record stays in git at 08db48d8f.",
-    "CNX_Chem_20_01_ex1_16_img": "[USER] ruled 2026-10-04 on the step-2 review page (register §C140 ㊾, verdict keep-june): keep the June copy from 34402e8a6, the copy readers are served today, over the September copy composed from the buy in 104dd04d4. Re-fonted by experiments/figure-text-translation/refont.py (445ef832e): the same picture, its Liberation Sans 1.07.4 TrueType faces (GPLv2 with the font exception) replaced by FigIS subsets of Liberation Sans 2.1.5 with the licence in <metadata> (ruling 4a, 2026-09-26). Its sidecar was deleted in the commit that restored the copy; its paid MT record stays in git at 104dd04d4."
+    "CNX_Chem_20_01_ex1_16_img": "[USER] ruled 2026-10-04 on the step-2 review page (register §C140 ㊾, verdict keep-june): keep the June copy from 34402e8a6, the copy readers are served today, over the September copy composed from the buy in 104dd04d4. Re-fonted by experiments/figure-text-translation/refont.py (445ef832e): the same picture, its Liberation Sans 1.07.4 TrueType faces (GPLv2 with the font exception) replaced by FigIS subsets of Liberation Sans 2.1.5 with the licence in <metadata> (ruling 4a, 2026-09-26). Its sidecar was deleted in the commit that restored the copy; its paid MT record stays in git at 104dd04d4.",
+    "CNX_Chem_20_04_kevpoly": "[USER] ruled 2026-12-10 on the Image rulings page (decision B10, keep-live; figure register ⑲): keep the June copy from 34402e8a6, the copy readers are served today, over the copy composed since 104dd04d4 (2026-09-21), which has lost most of its drawing: cairo writes the figure's soft masks with no maskUnits, so SVG's default objectBoundingBox drops the straight lines they cover. Never bought: the figure has never had a sidecar. Re-fonted by experiments/figure-text-translation/refont.py (b93703970): the same picture, its Liberation Sans 1.07.4 TrueType faces (GPLv2 with the font exception) replaced by FigIS subsets of Liberation Sans 2.1.5 with the licence in <metadata> (ruling 4a, 2026-09-26). Checked in Chromium: 65 of 65 characters at the same position and advance, and 0 pixels changed outside text ink."
   },
   "_keptCopies": "§C140 ㊾. Basenames whose TRANSLATED COPY a [USER] ruling KEEPS as it is: the inverse of retiredFigures. The figure's image-mapping row and its _IS file at the top of media/ stay, and no run may recompose it, buy it again or publish over it. sources.py refuses these right after retiredFigures — before supersededArtwork, before any pin and before any lookup — as `kept`; tools/figure-run.js then files the figure `unresolved` (a NOTE, never fatal) on plain, --stale and --force runs alike, so a kept figure needs no sidecar as a re-buy lock. A figure may also be in supersededArtwork, which is about the SOURCE drawing; the run then prints REFUSED — kept. tools/lib/figure-config-validate.js requires each key to be exactly one book's image basename, with an image-mapping row and a translated copy, and in neither retiredFigures nor artworkPins. The value is what was ruled and why, over 40 characters. A kept figure's sidecar is deleted in the commit that restores its copy (spec 2026-10-02 D1): its blocks describe a picture no longer served. The value then names the commit that holds its paid MT record.",
 
@@ -61,6 +74,24 @@
       "edition": "updates-2e",
       "file": "OSX_Chem2e_Ch14_SourceFiles/Figure 14_04_ICETable13_img.eps",
       "reason": "[USER] ruled 2026-09-30 (register §C140 ㊵): recompose from this file. The delivery holds the figure's artwork only under this name, which sources.py does not fold onto the basename. Measured 2026-10-01: every value matches the published jpg, it renders at exactly the jpg's 975x264 px at 200 dpi, and the June _IS.pdf's Title names this file. Not CNX_Chem_14_03_ICETable13_img.eps, a different drawing (an HClO table) that no module references. [USER] confirmed 2026-10-02 (register §C140 ㊽): buy it for its decimal commas, and keep it only if it beats the June copy; bought that day and kept after an old/new/source comparison in Chromium and Firefox."
+    },
+    "CNX_Chem_02_03_MassSpec": {
+      "kind": "override",
+      "edition": "updates-2e",
+      "file": "OSX_Chem2e_Color Contrast Modified/OSX_Chem_2e_Ch02_Color Contrast_Modified_SourceFiles/CNX_Chem2e_02_03_MassSpec.eps",
+      "reason": "[USER] 2026-12-12, the display-case rulings: this is the drawing the published picture was made from. The lookup misses it, because its file name starts CNX_Chem2e_, and took the first edition's file, whose tube is nearly black and hides the pointers. The instrument is the same."
+    },
+    "CNX_Chem_06_02_Hlevels": {
+      "kind": "override",
+      "edition": "first-edition",
+      "file": "Ch_06/Source_File/CNX_Chem_06_02_Hlevels.pdf",
+      "reason": "[USER] 2026-12-12, the display-case rulings: this is the drawing the published picture was made from. The updates tree's file of the same name has the same labels, but its lower half is empty."
+    },
+    "CNX_Chem_04_03_moleratio2_img": {
+      "kind": "override",
+      "edition": "first-edition",
+      "file": "Ch_04/Source_File/CNX_Chem_04_03_moleratio2_img.pdf",
+      "reason": "[USER] 2026-12-12, one of the five open faults ruled fix: the updates tree's file holds the same boxes and labels on a page more than three times as tall, so most of the picture is an empty area. This file is cropped as the published picture is. Its lines are the lighter grey that live has too; the updates file and the published picture have them darker."
     }
   },
   "_artworkPins": "§C140 ㊵. {basename: {kind, edition, file, reason}}: the ONE file a figure's artwork is taken from. `edition` is a key of this book's trees in sources.local.json; `file` is a path inside that tree, never a stem or a pattern. kind `alias` fills a hole in the delivery, and is refused as pin-conflict once any file matches the basename, exactly or folded. kind `override` deliberately replaces the normal lookup. A missing file is refused as pin-missing, never a fall-back; a malformed entry as pin-invalid; two pins naming one file as pin-conflict. A pin lands in the commit that runs its buy, after tools/lib/figure-config-validate.js passes locally: CI runs only after the money is spent.",
@@ -301,14 +332,414 @@
         ],
         "note": "[USER] 2026-10-08: keep 'Nitur í andrúms‐ / lofti (N₂)' and move the label UP so its top line clears the N2 molecule. dy MEASURED: molecule top y 352.50 (artwork.png); the source's own label-to-artwork gap 2.40 pt (Atmospheric ends 51.925, molecule starts 54.32); 6.6 gives 2.44. The arrowhead stays clear (its leftmost ink x >= 78). Needs step 2c: the label's BT holds a ' operator."
       }
+    ],
+    "CNX_Chem_21_06_IonRadSpec": [
+      {
+        "op": "drop-form",
+        "select": [
+          {
+            "name": "/Fm4",
+            "bbox": [272.731, 82.5264, 324.565, 93.6006]
+          }
+        ],
+        "note": "[USER] 2026-12-12, the display-case rulings: the outlined shadow of the English words \"Visible light\"."
+      }
+    ],
+    "CNX_Chem_10_05_Carbon": [
+      {
+        "op": "outline-text",
+        "select": [
+          {
+            "text": "\u007f",
+            "origin": [338.141, 203.999]
+          }
+        ],
+        "note": "[USER] 2026-12-12, the display-case rulings: the brace that joins the two pointer lines above the graphite. No web font draws it, so it is drawn from the outline in the source file."
+      }
+    ],
+    "CNX_Chem_21_01_BindEnergy": [
+      {
+        "op": "move-edge",
+        "edge": "right",
+        "to": 104.0,
+        "select": [
+          {
+            "paint": "fill",
+            "colour": ["k", 0.0, 0.0, 0.0, 0.0],
+            "bbox": [55.5, 61.667, 88.0, 73.667]
+          }
+        ],
+        "note": "[USER] 2026-12-12, one of the five open faults ruled fix: the white box behind the word is widened with it, so no grid line runs through the letters. labelPlacements moves the word clear of the curve."
+      }
     ]
   },
-  "_artworkEdits": "§C140 '6', rulings R-15a and R-15a2 ([USER] 2026-10-05 and 2026-10-06, recorded in the campaign register) and R-5c2 ([USER] 2026-10-07, record docs/decisions/2026-10-07-hazdiamond-keeps-source-box-alignment.md); measurement docs/superpowers/specs/2026-10-05-c140-foodlabel-r15-widening-measurement.md. {basename: [op, ...]}: [USER]'s per-figure, operator-level edits to the STAGED artwork PDF, applied by figure-prepare.py (artworkedits.py) after staging and BEFORE emit-blocks.py, so runs.json, blocks.json and artwork.pdf/.png/.svg all derive from the edited page. Ops: move-paths {dx, select:[path]}; move-edge {edge: left|right, to|dx, select:[path]} (the path must be ONE `re` and stays one, so pdfplumber still sees a rect and the label stays a table cell); move-text {dx and/or dy, select:[line]} (at least one, both allowed in one op; through Tm/Td/TD/T* only; later lines in the same BT are compensated, and a TD whose ty changes is written as a Td plus a `TL` re-asserting the leading it set, because TL outlives the BT); move-line-end {edge: left|right, dx, select:[path]} (one end of a horizontal stroked line drawn as exactly one `m` and one `l`: the end on that page side moves, the other stays). Every op may carry a free-text note. path = {paint: fill|stroke, colour: [the PDF colour operator, operands...], bbox: [x0,y0,x1,y1] incl. control points}; line = {text: the line's string bytes latin-1 decoded, origin: [x,y]}. Coordinates are PDF page space in pt, y UP (not the SVG frame), measured on the STAGED PDF (for .eps/.ai that is ghostscript's output, not the source): print them with `python3 artworkedits.py --inventory <out>/<basename>.pdf`. Every selector must match exactly one object (tolerance 0.01 pt) and no object twice; an unknown field refuses; after the rewrite every path and text line is re-measured and must be where asked, all others unmoved, or prepare fails the figure. Only page 1's own content stream is read, so a path inside a form XObject matches nothing. An entry on a figure classified copied-photo or unreadable-text, or on a copied-textless figure that embeds a raster (imageXObjects > 0, which figure-run.js isRecomposableTextless declines and CI cannot see), is prepared but never recomposed, so it is unused. Entries sit OUTSIDE renderHash and composedVersion, like heldBlockValues: adding or changing one never makes a figure stale. A textless figure (no sidecar) picks it up on its chapter's next --stale run (0 ISK); for a figure with a sidecar the only sanctioned route is the next COMPOSER_VERSION bump, and any other route needs a [USER] ruling before it is run. Either way readers see the change only after a re-render and [USER]'s sync. That route is ENFORCED by COMPOSER_TABLES_PIN in tools/__tests__/figure-text-config.test.js, which fingerprints this table for the figures with a sidecar, per COMPOSER_VERSION. CHECKED IN CI by tools/lib/figure-config-validate.js: each basename is exactly one book's image, with an image-mapping row naming an .svg and a translated copy at the top of media/, and in none of retiredFigures, keptCopies or supersededArtwork (an artwork pin is fine: its selectors must then match the pinned artwork); and the shape of every op and selector. CHECKED AT PREPARE by artworkedits.py, which refuses the figure by name: a config that cannot be read or repeats a key, a selector matching nothing or more than one object, an object selected twice, and an op that cannot apply to what it selected.",
+  "_artworkEdits": "§C140 '6', rulings R-15a and R-15a2 ([USER] 2026-10-05 and 2026-10-06, recorded in the campaign register) and R-5c2 ([USER] 2026-10-07, record docs/decisions/2026-10-07-hazdiamond-keeps-source-box-alignment.md); measurement docs/superpowers/specs/2026-10-05-c140-foodlabel-r15-widening-measurement.md. {basename: [op, ...]}: [USER]'s per-figure, operator-level edits to the STAGED artwork PDF, applied by figure-prepare.py (artworkedits.py) after staging and BEFORE emit-blocks.py, so runs.json, blocks.json and artwork.pdf/.png/.svg all derive from the edited page. Ops: move-paths {dx, select:[path]}; move-edge {edge: left|right, to|dx, select:[path]} (the path must be ONE `re` and stays one, so pdfplumber still sees a rect and the label stays a table cell); move-text {dx and/or dy, select:[line]} (at least one, both allowed in one op; through Tm/Td/TD/T* only; later lines in the same BT are compensated, and a TD whose ty changes is written as a Td plus a `TL` re-asserting the leading it set, because TL outlives the BT); move-line-end {edge: left|right, dx, select:[path]} (one end of a horizontal stroked line drawn as exactly one `m` and one `l`: the end on that page side moves, the other stays); drop-form {select:[form]} (figure register ㉓, [USER] 2026-12-12: stop drawing one form XObject, for English that is OUTLINES inside a form, such as a label's drop shadow); outline-text {select:[line]} (figure register ㉓: a line of ONE character becomes a filled path, from the outline the PDF's own embedded Type1C font has for it, for a symbol that no web font draws; never for a word). Every op may carry a free-text note. path = {paint: fill|stroke, colour: [the PDF colour operator, operands...], bbox: [x0,y0,x1,y1] incl. control points}; line = {text: the line's string bytes latin-1 decoded, origin: [x,y]}; form = {name: /FmN, bbox: the form's /BBox where that drawing places it}. Coordinates are PDF page space in pt, y UP (not the SVG frame), measured on the STAGED PDF (for .eps/.ai that is ghostscript's output, not the source): print them with `python3 artworkedits.py --inventory <out>/<basename>.pdf`. Every selector must match exactly one object (tolerance 0.01 pt) and no object twice; an unknown field refuses; after the rewrite every path and text line is re-measured and must be where asked, all others unmoved, or prepare fails the figure. Only page 1's own content stream is read, so a path inside a form XObject matches nothing; a whole form can only be dropped. An entry on a figure classified copied-photo or unreadable-text, or on a copied-textless figure that embeds a raster (imageXObjects > 0, which figure-run.js isRecomposableTextless declines and CI cannot see), is prepared but never recomposed, so it is unused. Entries sit OUTSIDE renderHash and composedVersion, like heldBlockValues: adding or changing one never makes a figure stale. A textless figure (no sidecar) picks it up on its chapter's next --stale run (0 ISK); for a figure with a sidecar the only sanctioned route is the next COMPOSER_VERSION bump, and any other route needs a [USER] ruling before it is run. Either way readers see the change only after a re-render and [USER]'s sync. That route is ENFORCED by COMPOSER_TABLES_PIN in tools/__tests__/figure-text-config.test.js, which fingerprints this table for the figures with a sidecar, per COMPOSER_VERSION. CHECKED IN CI by tools/lib/figure-config-validate.js: each basename is exactly one book's image, with an image-mapping row naming an .svg and a translated copy at the top of media/, and in none of retiredFigures, keptCopies or supersededArtwork (an artwork pin is fine: its selectors must then match the pinned artwork); and the shape of every op and selector. CHECKED AT PREPARE by artworkedits.py, which refuses the figure by name: a config that cannot be read or repeats a key, a selector matching nothing or more than one object, an object selected twice, and an op that cannot apply to what it selected.",
 
   "sourceAlignedBoxes": {
     "CNX_Chem_01_03_HazDiamond": "R-5c2 = (b+) ([USER] 2026-10-07): both columns of every box left-aligned as the source draws them; record docs/decisions/2026-10-07-hazdiamond-keeps-source-box-alignment.md"
   },
   "_sourceAlignedBoxes": "§C140 '6', ruling R-5c2 ([USER] 2026-10-07); record docs/decisions/2026-10-07-hazdiamond-keeps-source-box-alignment.md. {basename: reason}: figures whose schematic boxes keep the SOURCE's alignment. An entry lays out EVERY schematic box of that figure - a box holding one label (R2: centred in the box) and a box several labels share (R-2a: each centred on its own source centre) alike - on the cell path with the source's alignment (R3, figcontainers.cell_alignment); cells and open labels are not touched. It overrides R2 and R-2a for that figure only. The reason is over 40 characters and cites the ruling. An entry is usually paired with artworkEdits that widen a box, because a left-aligned column can need more room than a centred one. Entries sit OUTSIDE renderHash and composedVersion, like heldBlockValues: adding or changing one never makes a figure stale. A textless figure (no sidecar) picks it up on its chapter's next --stale run (0 ISK); for a figure with a sidecar the only sanctioned route is the next COMPOSER_VERSION bump, and any other route needs a [USER] ruling before it is run. Either way readers see the change only after a re-render and [USER]'s sync. That route is ENFORCED by COMPOSER_TABLES_PIN in tools/__tests__/figure-text-config.test.js, which fingerprints this table for the figures with a sidecar, per COMPOSER_VERSION. CHECKED IN CI by tools/lib/figure-config-validate.js: each basename is exactly one book's image, with an image-mapping row naming an .svg and a translated copy at the top of media/, and in none of retiredFigures, keptCopies or supersededArtwork; each reason is a string of over 40 characters. CHECKED AT COMPOSE by figure-compose.py: the entry is read by sourceboxes.py (an entry it cannot read refuses the figure), and an entry that reaches no box is refused - the figure has no schematic box, or every boxed label is kept (none is laid out), and the switch would never act. compose.py reports every source-aligned block in compose-report.json sourceAligned as {key, block}.",
+  "maskSupersample": {
+    "CNX_Chem_01_01_Electrolys": {
+      "factor": 4,
+      "reason": "B3c ([USER] 2026-12-10, two files by written exception): the 511 soft masks pdftocairo generates for the bubbles, drawn at 4 px/pt instead of 1; COMPOSER_VERSION stays '6', the copy is recomposed by name"
+    },
+    "CNX_Chem_18_05_Electrolys": {
+      "factor": 4,
+      "reason": "B3c ([USER] 2026-12-10, two files by written exception): the 511 soft masks pdftocairo generates for the bubbles, drawn at 4 px/pt instead of 1; COMPOSER_VERSION stays '6', the copy is recomposed by name"
+    }
+  },
+  "_maskSupersample": "§C140, decision B3 (re-rasterise, [USER] 2026-12-10). Which figures may carry an entry, and by which route, is [USER]'s ruling B3c: see the campaign register (docs/plans/2026-07-21-post-item17-followup-campaign.md, the 2026-12-10 ⏭ entry for B1 to B3). {basename: {\"factor\": <int>, \"reason\": \"<ruling citation>\"}}: redraws the soft-mask images pdftocairo GENERATES for that figure at factor pixels per point, from the figure's own vectors, and leaves every other element of its artwork.svg byte-identical. pdftocairo -svg draws a PDF soft mask as an image at 1 pixel per point; an image embedded in the source it copies unchanged, so an entry cannot raise that. Applied by figure-prepare.py (masksupersample.py) after strip-text.py has written artwork.svg: a copy of the staged artwork.pdf with every page box and the content scaled by factor is converted with the same pdftocairo flags and the same blend-collapse pass, and ONLY the <image> payloads that grew are spliced in, each with the transform of the one <use> that draws it divided by factor, so the placed size is unchanged. Each <mask> element's own tag stays byte-identical: cairo writes no maskUnits, so SVG's default objectBoundingBox still applies (the figure register's ⑲, kevpoly). prepare.json gains a maskSupersample report (factor, grown, unchanged, the box and ink tolerances used, the <mask> count before and after) only when an entry applied. This is a COMPOSER pixel table: entries sit OUTSIDE renderHash and composedVersion, like heldBlockValues, so adding or changing one never makes a figure stale, and for a figure with a sidecar an entry is a COMPOSER_VERSION matter, ENFORCED by COMPOSER_TABLES_PIN in tools/__tests__/figure-text-config.test.js, which fingerprints this table for the figures with a sidecar, per COMPOSER_VERSION. Readers see a change only after a re-render and [USER]'s sync. CHECKED IN CI by tools/lib/figure-config-validate.js: each basename is exactly one book's image, with an image-mapping row naming an .svg and a translated copy at the top of media/, and in none of retiredFigures, keptCopies or supersededArtwork; each value is an object holding exactly factor, an integer 2, 3 or 4, and reason, a string of over 40 characters. CHECKED AT PREPARE by masksupersample.py, which refuses the figure by name: a config that cannot be read or repeats a key, an entry of the wrong shape, and a redraw that changes the image-id sequence, grows an image drawn by more than one <use>, through a rotated or skewed transform, under a transformed ancestor or outside a <mask>, places an edge of an image's box more than 1/factor pt outside the old box or more than 1 - 1/factor pt inside it (the old box is snapped outward to whole points, the new one to 1/factor pt), moves its ink by more than INK_TOLERANCE_PT times the box's perimeter, changes an image that did not grow, or grows nothing. BLIND SPOT: an entry takes the figure out of the §C140 ⑩ ring census, because figrings.find_candidates skips a mask whose <use> carries a transform and the splice gives every grown mask's <use> one; for such a figure the census examines nothing and its gate prints that there is nothing to gate, which is not a pass, so a direct scan of every mask in the composed file is the check to run instead.",
+
+  "labelPlacements": {
+    "CNX_Chem_12_07_Exercise4a_img": {
+      "0|Extent of reaction": {
+        "align": "center",
+        "reason": "[USER] 2026-12-12, the display-case rulings: the axis name is centred under its axis. It shares a block with the tick numbers, which stay on their own places."
+      }
+    },
+    "CNX_Chem_12_07_Exercise4b_img": {
+      "5|0|Extent of reaction": {
+        "align": "center",
+        "reason": "[USER] 2026-12-12, the display-case rulings: the axis name is centred under its axis. It shares a block with the tick numbers, which stay on their own places."
+      }
+    },
+    "CNX_Chem_12_07_Exercise5a_img": {
+      "5|0|Extent of reaction": {
+        "align": "center",
+        "reason": "[USER] 2026-12-12, the display-case rulings: the axis name is centred under its axis. It shares a block with the tick numbers, which stay on their own places."
+      }
+    },
+    "CNX_Chem_12_07_Exercise5b_img": {
+      "5|0|Extent of reaction": {
+        "align": "center",
+        "reason": "[USER] 2026-12-12, the display-case rulings: the axis name is centred under its axis. It shares a block with the tick numbers, which stay on their own places."
+      }
+    },
+    "CNX_Chem_12_07_Rxndiagramex_img": {
+      "5|0|Extent of reaction": {
+        "align": "center",
+        "reason": "[USER] 2026-12-12, the display-case rulings: the axis name is centred under its axis. It shares a block with the tick numbers, which stay on their own places."
+      }
+    },
+    "CNX_Chem_01_03_PeriodicPU": {
+      "Solid": {
+        "align": "left",
+        "size": 7.4,
+        "reason": "[USER] 2026-12-12, the display-case rulings: the legend words start at one left edge, as the source draws them. The longer word has to stay clear of the frame, so both are set a little smaller."
+      },
+      "Liquid": {
+        "align": "left",
+        "size": 7.4,
+        "reason": "[USER] 2026-12-12, the display-case rulings: the legend words start at one left edge, as the source draws them. The longer word has to stay clear of the frame, so both are set a little smaller."
+      }
+    },
+    "CNX_Chem_02_05_PerTable1": {
+      "Solid": {
+        "align": "left",
+        "size": 7.4,
+        "reason": "[USER] 2026-12-12, the display-case rulings: the legend words start at one left edge, as the source draws them. The longer word has to stay clear of the frame, so both are set a little smaller."
+      },
+      "Liquid": {
+        "align": "left",
+        "size": 7.4,
+        "reason": "[USER] 2026-12-12, the display-case rulings: the legend words start at one left edge, as the source draws them. The longer word has to stay clear of the frame, so both are set a little smaller."
+      }
+    },
+    "CNX_Chem_18_01_PeriodicPU3": {
+      "Solid": {
+        "align": "left",
+        "size": 7.4,
+        "reason": "[USER] 2026-12-12, the display-case rulings: the legend words start at one left edge, as the source draws them. The longer word has to stay clear of the frame, so both are set a little smaller."
+      },
+      "Liquid": {
+        "align": "left",
+        "size": 7.4,
+        "reason": "[USER] 2026-12-12, the display-case rulings: the legend words start at one left edge, as the source draws them. The longer word has to stay clear of the frame, so both are set a little smaller."
+      }
+    },
+    "CNX_Chem_19_01_PeriodicEConfig": {
+      "Solid": {
+        "align": "left",
+        "size": 7.4,
+        "reason": "[USER] 2026-12-12, the display-case rulings: the legend words start at one left edge, as the source draws them. The longer word has to stay clear of the frame, so both are set a little smaller."
+      },
+      "Liquid": {
+        "align": "left",
+        "size": 7.4,
+        "reason": "[USER] 2026-12-12, the display-case rulings: the legend words start at one left edge, as the source draws them. The longer word has to stay clear of the frame, so both are set a little smaller."
+      }
+    },
+    "CNX_Chem_06_03_Electrnin": {
+      "Electron": {
+        "align": "left",
+        "size": 7.6,
+        "reason": "[USER] 2026-12-12, the display-case rulings: the two lines are one word, so they have one size and one left edge, clear of the arcs."
+      },
+      "source": {
+        "align": "left",
+        "size": 7.6,
+        "reason": "[USER] 2026-12-12, the display-case rulings: the two lines are one word, so they have one size and one left edge, clear of the arcs."
+      }
+    },
+    "CNX_Chem_06_03_spin": {
+      "Spin +   ,|spin-up": {
+        "align": "right",
+        "at": [[79.1, 13.7], [76.5, 2.7]],
+        "reason": "[USER] 2026-12-12, the display-case rulings: the sign and the comma keep their places on each side of the fraction, which is artwork."
+      },
+      "Spin –   ,|spin-down": {
+        "align": "right",
+        "at": [[160.9, 13.7], [163, 2.7]],
+        "reason": "[USER] 2026-12-12, the display-case rulings: the sign and the comma keep their places on each side of the fraction, which is artwork."
+      }
+    },
+    "CNX_Chem_12_01_KDataH2O2": {
+      "Rate of Decomposition,|(mol L": {
+        "align": "right",
+        "at": [[438.5, 133.5], [400.2, 122.7]],
+        "reason": "[USER] 2026-12-12, the display-case rulings: the header ends where the source line ends, so its minus and power, which are kept, stand clear of the L."
+      },
+      "Δ[H2O2] (mol L": {
+        "align": "right",
+        "weight": "bold",
+        "reason": "[USER] 2026-12-12, the display-case rulings: the header ends where the source line ends, so its minus and power, which are kept, stand clear of the L. The whole header is bold, like the others."
+      }
+    },
+    "CNX_Chem_09_03_WaterVapor2": {
+      "Vapor pressure at (100 °C)": {
+        "align": "left",
+        "reason": "[USER] 2026-12-12, the display-case rulings: the label starts where the source starts it, clear of its arrow."
+      }
+    },
+    "CNX_Chem_12_07_CatReCoDig": {
+      "Extent of reaction": {
+        "align": "center",
+        "size": 7.2,
+        "reason": "[USER] 2026-12-12, the display-case rulings: the ruled axis name is longer than the source and has to fit between the two halves of the axis arrow."
+      }
+    },
+    "CNX_Chem_18_11_Exercise4d_img": {
+      "Seesaw": {
+        "align": "center",
+        "at": [[59.8, 2.3]],
+        "reason": "[USER] 2026-12-12, the display-case rulings: the ruled word has a letter below the line, which the page edge would cut."
+      }
+    },
+    "CNX_Chem_01_04_CylRebar": {
+      "Rebar mass|= 69.658 g": {
+        "align": "left",
+        "at": [[224.4, 189.7], [224.4, 175.8]],
+        "reason": "[USER] 2026-12-12, the display-case rulings: the three lists start at one left edge; it lies 10.4 pt left of the source, or the longest line would leave the picture."
+      },
+      "“Final” volume|= 22.4 mL": {
+        "align": "left",
+        "at": [[224.4, 148.1], [224.4, 134.3]],
+        "reason": "[USER] 2026-12-12, the display-case rulings: the three lists start at one left edge; it lies 10.4 pt left of the source, or the longest line would leave the picture."
+      },
+      "“Initial” volume|= 13.5 mL": {
+        "align": "left",
+        "at": [[224.4, 106.5], [224.4, 92.7]],
+        "reason": "[USER] 2026-12-12, the display-case rulings: the three lists start at one left edge; it lies 10.4 pt left of the source, or the longest line would leave the picture."
+      }
+    },
+    "CNX_Chem_17_05_NiCd": {
+      "“Jelly-roll”": {
+        "align": "left",
+        "reason": "[USER] 2026-12-12, the display-case rulings: the label starts where the source starts it, in the clear corner of its box."
+      }
+    },
+    "CNX_Chem_10_05_CrystDfcts": {
+      "Vacancy": {
+        "align": "right",
+        "reason": "[USER] 2026-12-12, the display-case rulings: the ruled word is short, so it ends where the source word ends, at the tip of its pointer line."
+      }
+    },
+    "CNX_Chem_21_03_CarbonDate": {
+      "Trace": {
+        "align": "center",
+        "reason": "[USER] 2026-12-12, the display-case rulings: the ruled word is drawn at the size of the two percentages beside it."
+      }
+    },
+    "CNX_Chem_02_02_GoldFoil3": {
+      "Gold foil": {
+        "align": "left",
+        "reason": "[USER] 2026-12-12, the display-case rulings: the label starts where the source starts it, at the end of its pointer line."
+      }
+    },
+    "CNX_Chem_21_06_IonRadSpec": {
+      "Increasing energy E": {
+        "align": "center",
+        "at": [[233.2, 190.9]],
+        "reason": "[USER] 2026-12-12, the display-case rulings: each label is centred on its arrow."
+      },
+      "Increasing frequency ν": {
+        "align": "center",
+        "at": [[233.2, 171.5]],
+        "reason": "[USER] 2026-12-12, the display-case rulings: each label is centred on its arrow."
+      },
+      "Increasing wavelength λ": {
+        "align": "center",
+        "at": [[233.2, 144.9]],
+        "reason": "[USER] 2026-12-12, the display-case rulings: each label is centred on its arrow."
+      },
+      "Static|field": {
+        "align": "left",
+        "at": [[1.5, 15.3], [1.5, 4.5]],
+        "reason": "[USER] 2026-12-12, the display-case rulings: the second line is longer than the source and has to stand clear of both neighbours."
+      },
+      "Power|line": {
+        "align": "center",
+        "at": [[41, 15.3], [41, 4.5]],
+        "reason": "[USER] 2026-12-12, the display-case rulings: the second line is longer than the source and has to stand clear of both neighbours."
+      },
+      "Visible light": {
+        "align": "center",
+        "halo": 0.8,
+        "reason": "[USER] 2026-12-12, the display-case rulings: the English shadow behind the label is gone, so the label carries its own dark edge."
+      }
+    },
+    "CNX_Chem_06_01_emspectrum": {
+      "Increasing energy E": {
+        "align": "center",
+        "at": [[235, 286.3]],
+        "reason": "[USER] 2026-12-12, the display-case rulings: each label is centred on its arrow."
+      },
+      "Increasing frequency ν": {
+        "align": "center",
+        "at": [[235, 267]],
+        "reason": "[USER] 2026-12-12, the display-case rulings: each label is centred on its arrow."
+      },
+      "Increasing wavelength λ": {
+        "align": "center",
+        "at": [[235, 240.3]],
+        "reason": "[USER] 2026-12-12, the display-case rulings: each label is centred on its arrow."
+      }
+    },
+    "CNX_Chem_17_05_FuelCell": {
+      "Fuel in": {
+        "align": "left",
+        "at": [[1, 196.3], [1, 187.6]],
+        "words": [1, 1],
+        "size": 7.2,
+        "reason": "[USER] 2026-12-12, the display-case rulings: this drawing is cropped closer than the published one, so the label is set smaller and on two lines to stay inside the picture and clear of the wall."
+      },
+      "Excess|fuel": {
+        "align": "left",
+        "at": [[1, 80.6], [1, 71.9]],
+        "size": 7.2,
+        "reason": "[USER] 2026-12-12, the display-case rulings: this drawing is cropped closer than the published one, so the label is set smaller and on two lines to stay inside the picture and clear of the wall."
+      }
+    },
+    "CNX_Chem_08_04_ssigma": {
+      "Antibonding|orbital, σs": {
+        "align": "center",
+        "at": [[297.6, 84.4], [297.6, 73.4]],
+        "reason": "[USER] 2026-12-12, the display-case rulings: the symbol ends under its asterisk, which is kept artwork text."
+      }
+    },
+    "CNX_Chem_01_04_Volume": {
+      "1.8 cm|Dime": {
+        "align": "center",
+        "at": [[406, 40.5], [400.5, 29.5]],
+        "size": 7.5,
+        "reason": "[USER] 2026-12-12, the display-case rulings: the coin name is wider than its arrow and sits near the edge, so it is set smaller and moved in."
+      }
+    },
+    "CNX_Chem_21_06_Exposure1": {
+      "Film badge or dosimeter": {
+        "align": "left",
+        "at": [[251.5, 169.9], [251.5, 161.7]],
+        "words": [1, 2],
+        "reason": "[USER] 2026-12-12, the display-case rulings: the label is one sentence on four lines, so its first two lines keep the same spacing as the lines below."
+      },
+      "exposure in rems or sieverts": {
+        "align": "left",
+        "reason": "[USER] 2026-12-12, the display-case rulings: the last line starts under the three lines above it."
+      }
+    },
+    "CNX_Chem_21_06_Exposure2": {
+      "Annual nuclear worker|doses limit (NRC)|Whole body CT": {
+        "align": "right",
+        "at": [[109.5, 19.5], [109.5, 11.1], [109.5, 2.7], [129.3, -5.7]],
+        "words": [2, 3, 2, 4],
+        "size": 7.2,
+        "reason": "[USER] 2026-12-12, the display-case rulings: each bar name ends under its own bar, as in the source, and starts inside the picture."
+      },
+      "Average US annual dose": {
+        "align": "right",
+        "size": 7.2,
+        "reason": "[USER] 2026-12-12, the display-case rulings: each bar name ends under its own bar, as in the source, and starts inside the picture."
+      },
+      "US avg. natural background dose": {
+        "align": "right",
+        "at": [[164.6, -34], [164.6, -42.6]],
+        "words": [3, 3],
+        "size": 7.2,
+        "reason": "[USER] 2026-12-12, the display-case rulings: each bar name ends under its own bar, as in the source, and starts inside the picture."
+      },
+      "Annual public dose|limit (NRC)|From your body": {
+        "align": "right",
+        "at": [[181.4, -55], [181.4, -63.6], [202.5, -75.5]],
+        "size": 7.2,
+        "reason": "[USER] 2026-12-12, the display-case rulings: each bar name ends under its own bar, as in the source, and starts inside the picture."
+      },
+      "Cosmic rays": {
+        "align": "right",
+        "size": 7.2,
+        "reason": "[USER] 2026-12-12, the display-case rulings: each bar name ends under its own bar, as in the source, and starts inside the picture."
+      },
+      "Chest X-rays": {
+        "align": "right",
+        "size": 7.2,
+        "reason": "[USER] 2026-12-12, the display-case rulings: each bar name ends under its own bar, as in the source, and starts inside the picture."
+      },
+      "Safe drinking water limit (EPA)": {
+        "align": "right",
+        "size": 7.2,
+        "reason": "[USER] 2026-12-12, the display-case rulings: each bar name ends under its own bar, as in the source, and starts inside the picture."
+      },
+      "Trans-Atlantic flight": {
+        "align": "right",
+        "size": 7.2,
+        "reason": "[USER] 2026-12-12, the display-case rulings: each bar name ends under its own bar, as in the source, and starts inside the picture."
+      }
+    },
+    "CNX_Chem_21_01_BindEnergy": {
+      "Fusion": {
+        "align": "left",
+        "at": [[54, 64.05]],
+        "size": 7.5,
+        "reason": "[USER] 2026-12-12, one of the five open faults ruled fix: the Icelandic word is twice as long as the English one, so it starts just right of the curve and is drawn at the size of the other process name. artworkEdits widens the white box behind it."
+      }
+    },
+    "CNX_Chem_10_07_XRyDiff2": {
+      "X-ray source": {
+        "align": "left",
+        "reason": "[USER] 2026-12-12, one of the five open faults ruled fix: the label keeps the source's size and left edge. It was drawn smaller to end before the label beside it, and the two read as one line."
+      },
+      "Collimator to|focus beam": {
+        "align": "left",
+        "at": [[84, 62.8], [84, 52.0]],
+        "words": [2, 3],
+        "reason": "[USER] 2026-12-12, one of the five open faults ruled fix: moved 20 pt right, still under its pointer, to leave a clear gap after the label before it at full size."
+      }
+    },
+    "CNX_Chem_04_03_moleratio2_img": {
+      "Stoichiometric |factor": {
+        "align": "center",
+        "at": [[110.8, 13.4], [110.8, 2.6]],
+        "reason": "[USER] 2026-12-12, one of the five open faults ruled fix: the pinned drawing is cropped just under its last text line, so both lines are lifted 1.7 pt to keep the letter below the line inside the picture. The label is centred between the two boxes."
+      },
+      "Avogadro’s|number": {
+        "align": "center",
+        "at": [[249.4, 13.4], [249.4, 2.6]],
+        "words": [1, 1],
+        "reason": "[USER] 2026-12-12, one of the five open faults ruled fix: lifted 1.7 pt like the label beside it, for the same reason: the g would be cut at the bottom edge."
+      }
+    }
+  },
+  "_labelPlacements": "figure register ㉓, [USER] 2026-12-12 (the display-case rulings, campaign register docs/plans/2026-07-21-post-item17-followup-campaign.md). {basename: {blockKey: {align, reason, at?, words?, size?, weight?, halo?}}}: draws that label LINE FOR LINE where the entry says, instead of where figlayout would put it. For a label whose layout cannot be right from the block's geometry alone: one block holding an axis name and the tick numbers beside it, a legend whose words start where English word widths put them, a drawing cropped closer than the published picture. align (left, center or right) says which point of a line is placed. Without at, line j sits on visual source line j: its baseline, and its own left edge, centre or right edge; the value must then have as many lines as the source. With at, line j's point is at[j] = [along, normal] in pt in the label's own frame (an upright label: page x and y, y UP; one rotated by r: x cos r + y sin r, and -x sin r + y cos r). words splits the value by word COUNT, for a label that needs more lines than its source has. No drawn line may hold words from two lines of the value. The entry never repeats the words, so a later wording ruling still reaches the picture, or is refused when its words no longer fall on the same lines. size is at most the source's size. weight: bold takes the font of each source line's first bold run. halo draws the letters' outline, that many pt wide (at most 3) and in the artwork's black, behind their fill. reason cites the ruling, over 40 characters. Read by compose.py (labelplacements.py) from a file figure-compose.py writes. Nothing is adjusted: an entry that cannot be drawn as written refuses the figure (a key no send:true block carries, a line or word count that does not fit the value, a size over the source's, a line past the page edge, at on a key two blocks carry, no bold run, a label that never reaches the layout). This is a COMPOSER pixel table: entries sit OUTSIDE renderHash and composedVersion, like heldBlockValues, so adding or changing one never makes a figure stale, and for a figure with a sidecar an entry is a COMPOSER_VERSION matter, ENFORCED by COMPOSER_TABLES_PIN in tools/__tests__/figure-text-config.test.js, whose comment says by which route these entries were drawn. Readers see a change only after a re-render and [USER]'s sync. CHECKED IN CI by tools/lib/figure-config-validate.js: each basename is exactly one book's image, with an image-mapping row naming an .svg, a translated copy at the top of media/ and a committed sidecar carrying the key, and in none of retiredFigures, keptCopies or supersededArtwork; and the shape of every entry.",
 
   "paperSizes": {
     "Letter": [612.0, 792.0],

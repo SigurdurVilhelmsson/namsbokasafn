@@ -1,0 +1,73 @@
+{
+ "pairs": [
+  {
+   "figure": "CNX_Chem_06_04_Econtable",
+   "size": [
+    1600,
+    1244
+   ],
+   "luma": {
+    "px_gt40": 291,
+    "px_gt20": 1295,
+    "max": 52
+   },
+   "maxchannel": {
+    "px_gt40": 984,
+    "px_gt20": 2496,
+    "max": 55
+   }
+  },
+  {
+   "figure": "CNX_Chem_06_04_Ptableconf",
+   "size": [
+    1600,
+    1244
+   ],
+   "luma": {
+    "px_gt40": 819,
+    "px_gt20": 1907,
+    "max": 83
+   },
+   "maxchannel": {
+    "px_gt40": 1556,
+    "px_gt20": 2866,
+    "max": 85
+   }
+  },
+  {
+   "figure": "CNX_Chem_12_04_HPerDcmp",
+   "size": [
+    1600,
+    561
+   ],
+   "luma": {
+    "px_gt40": 325,
+    "px_gt20": 2149,
+    "max": 65
+   },
+   "maxchannel": {
+    "px_gt40": 2084,
+    "px_gt20": 3794,
+    "max": 71
+   }
+  },
+  {
+   "figure": "CNX_Chem_10_03_VapPress1",
+   "size": [
+    1600,
+    616
+   ],
+   "luma": {
+    "px_gt40": 0,
+    "px_gt20": 0,
+    "max": 0
+   },
+   "maxchannel": {
+    "px_gt40": 0,
+    "px_gt20": 0,
+    "max": 0
+   }
+  }
+ ],
+ "done": 4
+}

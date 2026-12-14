@@ -1,0 +1,351 @@
+[
+ {
+  "src": "CNX_Chem_00_BB_Dependence_img_IS.svg",
+  "r_b1b": 0.75,
+  "r_print": 0.75,
+  "inline": false,
+  "aspect": 0.88,
+  "sidecar": true,
+  "icelandic": {
+   "Dependence of y on x": "Fylgni y við x"
+  },
+  "same_as_english": []
+ },
+ {
+  "src": "CNX_Chem_00_HH_chemform4_img_IS.svg",
+  "r_b1b": 1.2,
+  "r_print": 0.48,
+  "inline": false,
+  "aspect": 1.11,
+  "sidecar": true,
+  "icelandic": {
+   "HSO4|–": "HSO4 –"
+  },
+  "same_as_english": []
+ },
+ {
+  "src": "CNX_Chem_03_02_argon_img-9025_IS.svg",
+  "r_b1b": 0.54,
+  "r_print": 0.6,
+  "inline": false,
+  "aspect": 0.56,
+  "sidecar": true,
+  "icelandic": {
+   "Moles of|Ar atoms (mol)": "Mól Ar atóma (mól)",
+   "Mass of|Ar atoms (g)": "Massi Ar atóma (g)",
+   "Multiply by molar|mass (g/mol)": "Margfalda með mólmassa (g/mól)"
+  },
+  "same_as_english": []
+ },
+ {
+  "src": "CNX_Chem_03_02_glycine_img-7c96_IS.svg",
+  "r_b1b": 0.54,
+  "r_print": 0.48,
+  "inline": false,
+  "aspect": 0.59,
+  "sidecar": true,
+  "icelandic": {
+   "Moles of|C2H5O2N (mol)": "Mól af C2H5O2N (mól)",
+   "Divide by molar|mass (g/mol)": "Deila með mólmassa (g/mól)",
+   "Mass of|C2H5O2N (g)": "Massi C2H5O2N (g)"
+  },
+  "same_as_english": []
+ },
+ {
+  "src": "CNX_Chem_03_02_potassium_img-f1d1_IS.svg",
+  "r_b1b": 0.54,
+  "r_print": 0.6,
+  "inline": false,
+  "aspect": 0.55,
+  "sidecar": true,
+  "icelandic": {
+   "Moles of|K atoms (mol)": "Mól K atóma (mól)",
+   "Divide by molar|mass (g/mol)": "Deila með mólmassa (g/mól)",
+   "Mass of|K atoms (g)": "Massi K atóma (g)"
+  },
+  "same_as_english": []
+ },
+ {
+  "src": "CNX_Chem_03_02_vitC_img-e537_IS.svg",
+  "r_b1b": 0.8,
+  "r_print": 0.8,
+  "inline": false,
+  "aspect": 0.94,
+  "sidecar": true,
+  "icelandic": {
+   "Mass of|vitamin C (g)": "Massi C-vítamíns (g)",
+   "Multiply by molar|mass (g/mol)": "Margfalda með mólmassa (g/mól)",
+   "Moles of|vitamin C (mol)": "Mól af C-vítamíni (mól)"
+  },
+  "same_as_english": []
+ },
+ {
+  "src": "CNX_Chem_04_03_ethene_img_IS.svg",
+  "r_b1b": 0.91,
+  "r_print": 0.39,
+  "inline": true,
+  "aspect": 4.96,
+  "sidecar": true,
+  "icelandic": {
+   "required to react with H2O to produce 9.55 g of": "sem þarf til að hvarfast við H2O til að mynda 9,55 g af",
+   "The number of moles and the mass of": "Fjöldi móla og massi"
+  },
+  "same_as_english": []
+ },
+ {
+  "src": "CNX_Chem_04_03_moleratio1_img_IS.svg",
+  "r_b1b": 1.0,
+  "r_print": 0.48,
+  "inline": false,
+  "aspect": 1.59,
+  "sidecar": true,
+  "icelandic": {
+   "Moles of Al": "Mól af Al",
+   "Moles of I2": "Mól af I2",
+   "Stoichiometric |factor": "Efnajöfnustuðull"
+  },
+  "same_as_english": []
+ },
+ {
+  "src": "CNX_Chem_04_03_moleratio2_img_IS.svg",
+  "r_b1b": 0.91,
+  "r_print": 0.67,
+  "inline": false,
+  "aspect": 3.12,
+  "sidecar": true,
+  "icelandic": {
+   "Moles of C3H8": "Mól af C3H8",
+   "Moles of CO2": "Mól af CO2",
+   "Molecules of |CO2": "CO2-sameindir",
+   "Stoichiometric |factor": "Efnajöfnustuðull",
+   "Avogadro’s|number": "Tala Avogadros"
+  },
+  "same_as_english": []
+ },
+ {
+  "src": "CNX_Chem_07_06_CHCl3_img_IS.svg",
+  "r_b1b": 2.85,
+  "r_print": 0.8,
+  "inline": false,
+  "aspect": 2.68,
+  "sidecar": false,
+  "texts": [
+   "C",
+   "Cl",
+   "H"
+  ],
+  "icelandic_letters": []
+ },
+ {
+  "src": "CNX_Chem_07_06_OSC_img_IS.svg",
+  "r_b1b": 0.66,
+  "r_print": 0.52,
+  "inline": false,
+  "aspect": 1.0,
+  "sidecar": true,
+  "icelandic": {
+   "Bond moments": "Tengiskautun",
+   "Overall dipole moment": "Heildarskautun"
+  },
+  "same_as_english": []
+ },
+ {
+  "src": "CNX_Chem_07_06_Ques23ans_img_IS.svg",
+  "r_b1b": 0.8,
+  "r_print": 0.39,
+  "inline": true,
+  "aspect": 1.0,
+  "sidecar": true,
+  "icelandic": {
+   "CO2, linear": "CO2, línuleg",
+   "H2O, bent with an approximately 109° angle": "H2O, bogin með u.þ.b. 109° horni",
+   "SO2, bent with an approximately 120° angle": "SO2, bogin með u.þ.b. 120° horni"
+  },
+  "same_as_english": []
+ },
+ {
+  "src": "CNX_Chem_10_02_Testtubeoi_img_IS.svg",
+  "r_b1b": 0.75,
+  "r_print": 0.75,
+  "inline": false,
+  "aspect": 1.09,
+  "sidecar": true,
+  "icelandic": {
+   "Oil viscosity (SAE)": "Olíuseigja (SAE)"
+  },
+  "same_as_english": []
+ },
+ {
+  "src": "CNX_Chem_11_04_EX03Steps_img_IS.svg",
+  "r_b1b": 0.77,
+  "r_print": 0.77,
+  "inline": false,
+  "aspect": 1.09,
+  "sidecar": true,
+  "icelandic": {
+   "Mass of|iodine": "Massi joðs",
+   "Moles of|iodine": "Mólfjöldi joðs",
+   "Molality|of solution": "Mólalstyrkur lausnar",
+   "Change in|boiling|point": "Suðumarksbreyting",
+   "New|boiling|point": "Nýtt suðumark"
+  },
+  "same_as_english": []
+ },
+ {
+  "src": "CNX_Chem_11_04_Ex07Steps_img_IS.svg",
+  "r_b1b": 0.77,
+  "r_print": 0.77,
+  "inline": false,
+  "aspect": 0.92,
+  "sidecar": true,
+  "icelandic": {
+   "Freezing|point of|solution": "Frostmark lausnar",
+   "Molal|concentration|of compound": "Mólalstyrkur efnasambands",
+   "Moles of|compound in|sample": "Mólfjöldi efnasambands í sýni",
+   "Molar|mass of|compound": "Mólmassi efnasambands"
+  },
+  "same_as_english": []
+ },
+ {
+  "src": "CNX_Chem_11_04_Ex08Steps_img_IS.svg",
+  "r_b1b": 0.77,
+  "r_print": 0.77,
+  "inline": false,
+  "aspect": 0.91,
+  "sidecar": true,
+  "icelandic": {
+   "Osmotic|pressure": "Osmótískur þrýstingur",
+   "Moles of|hemoglobin|in sample": "Mól af blóðrauða í sýni",
+   "Molar|concentration": "Mólstyrkur",
+   "Molar|mass of|hemoglobin": "Mólmassi blóðrauða"
+  },
+  "same_as_english": []
+ },
+ {
+  "src": "CNX_Chem_11_04_Ex09Steps_img_IS.svg",
+  "r_b1b": 0.77,
+  "r_print": 0.77,
+  "inline": false,
+  "aspect": 0.86,
+  "sidecar": true,
+  "icelandic": {
+   "Mass of|NaCl": "Massi NaCl",
+   "Moles of|ions": "Mól jóna",
+   "Moles of|NaCl": "Mól NaCl",
+   "Molality of|solution": "Mólalstyrkur lausnar",
+   "Change in|freezing|point": "Breyting á frostmarki",
+   "New|freezing|point": "Nýtt frostmark"
+  },
+  "same_as_english": []
+ },
+ {
+  "src": "CNX_Chem_14_03_ICETable5_img_IS.svg",
+  "r_b1b": 1.44,
+  "r_print": 1.15,
+  "inline": true,
+  "aspect": null,
+  "sidecar": true,
+  "icelandic": {
+   "Initial concentration (M)": "Upphafsstyrkur (M)",
+   "Change (M)": "Breyting (M)",
+   "Equilibrium |concentration (M)": "Jafnvægisstyrkur (M)",
+   "HSO4|–": "HSO4 –"
+  },
+  "same_as_english": []
+ },
+ {
+  "src": "CNX_Chem_15_03_hydronium_img_IS.svg",
+  "r_b1b": 1.4,
+  "r_print": 1.08,
+  "inline": false,
+  "aspect": 1.39,
+  "sidecar": false,
+  "texts": [
+   "+",
+   "H",
+   "N",
+   "O"
+  ],
+  "icelandic_letters": []
+ },
+ {
+  "src": "CNX_Chem_18_05_AmmonDeriv_img_IS.svg",
+  "r_b1b": 1.01,
+  "r_print": 1.3,
+  "inline": false,
+  "aspect": 1.57,
+  "sidecar": true,
+  "icelandic": {
+   "ammonia": "ammoníak",
+   "chloramine": "klóramín",
+   "hydrazine": "hýdrasín"
+  },
+  "same_as_english": []
+ },
+ {
+  "src": "CNX_Chem_18_11_Exercise4a_img_IS.svg",
+  "r_b1b": 1.21,
+  "r_print": 0.58,
+  "inline": true,
+  "aspect": 1.0,
+  "sidecar": true,
+  "icelandic": {
+   "Square pyramidal": "Ferkantaður pýramídi"
+  },
+  "same_as_english": []
+ },
+ {
+  "src": "CNX_Chem_20_01_ex1_18b_img_IS.svg",
+  "r_b1b": 1.44,
+  "r_print": 1.15,
+  "inline": true,
+  "aspect": null,
+  "sidecar": false,
+  "texts": [
+   "2",
+   "3",
+   "C",
+   "CH",
+   "H"
+  ],
+  "icelandic_letters": []
+ },
+ {
+  "src": "CNX_Chem_20_01_notiso1_img_IS.svg",
+  "r_b1b": 1.39,
+  "r_print": 1.11,
+  "inline": true,
+  "aspect": null,
+  "sidecar": false,
+  "texts": [
+   "C",
+   "H"
+  ],
+  "icelandic_letters": []
+ },
+ {
+  "src": "CNX_Chem_20_01_notiso2_img_IS.svg",
+  "r_b1b": 1.39,
+  "r_print": 1.11,
+  "inline": true,
+  "aspect": null,
+  "sidecar": false,
+  "texts": [
+   "C",
+   "H"
+  ],
+  "icelandic_letters": []
+ },
+ {
+  "src": "CNX_Chem_21_06_Hydroxyrad_img_IS.svg",
+  "r_b1b": 0.74,
+  "r_print": 0.48,
+  "inline": false,
+  "aspect": 0.78,
+  "sidecar": true,
+  "icelandic": {
+   "radiation": "geislun"
+  },
+  "same_as_english": []
+ }
+]

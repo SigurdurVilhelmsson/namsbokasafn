@@ -31,7 +31,7 @@
 - **Baselines by name (Task 1):** Python in the REPO layout (a copied tree cannot run `test_figure_compose.py` section 10); JS with `npx vitest run --reporter=json`. **A failure not in a task's expected set stops the work; an expected failure is not "fixed" in passing.**
 - **Mutation-probe restore rule:** `cp` to a golden before the first mutation; restore from it (never `git checkout --`); `cmp` after every round and at the end; `git status --porcelain` whenever an agent that mutates files goes quiet.
 - **Chromium survivors:** Playwright's processes are named `chrome-headless` — `pgrep -a chrome-headless`, never `headless_shell` / `chrome`.
-- **Commit messages** end with the two lines `Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>` and `Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X`.
+- **Commit messages** end with the two lines `Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>` and `Claude-Session: (link removed)`.
 - **Coordination:** a cloud session ("README and docs review") is editing the README and `docs/` on its own branch; it was told on 2026-09-14 which paths this branch touches. Do not move or rename docs; resolve any conflict in `docs/plans/2026-07-21-post-item17-followup-campaign.md` by keeping both sides' content.
 - **[USER] facts for this plan:** the spec is approved with the floor at 7.5 pt (2026-09-14); **R9 binds symbols only** — a lowercase alphabetic 1–2 character word (`af`, `og`, `á`, `í`) may end a line (ruled 2026-09-14); buying stays stopped; the PR is not merged until [USER] has looked at the recomposed figures.
 
@@ -245,7 +245,7 @@ written on every run; figure-prepare warns above a 2^20 reference cost whatever
 the collapse matched.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 ---
@@ -324,7 +324,7 @@ with it because the harness and figcontainers' tests import them; compose.py use
 neither until ③.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 ---
@@ -410,7 +410,7 @@ styled segment. Misses are named in compose-report unformatted, never silent.
 Layout is untouched: a label with nothing to style draws byte-identically.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 ---
@@ -482,7 +482,7 @@ Keys, blocks.json and sidecars never change; --control never localises. An
 identity reply that an editor localised with the panel's Nota stays identity.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 ---
@@ -552,7 +552,7 @@ axis. A container detection that raises is laid out as open and named in
 containerErrors. figure-compose.py now requires artwork.pdf.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 ---
@@ -619,7 +619,7 @@ verbatim; figure-run names each per figure and key, and each list is a NOTE in
 the verdict, never a failure.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 ---
@@ -660,7 +660,7 @@ unchanged text, which is this constant's contract. All 34 efnafraedi sidecars go
 stale until the recompose data commit.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 ---
@@ -813,7 +813,7 @@ git commit -m "docs(figures): §C140 ② ③ ⑨ verified on the 34 bought figur
 <paste Step 1's two result lines, Step 2's totals line and Step 3's after-load line>
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 (Replace the `<…>` with the measured lines before committing.)
 
@@ -896,7 +896,7 @@ sidecars changed only in composedVersion 2 -> 3; a second --stale run reads
 34 skipped-current. Not rendered or synced - publication is [USER]'s call.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 - [ ] **Step 7: The JS failing set returns to the baseline**
@@ -1052,7 +1052,7 @@ git add docs/plans/2026-07-21-post-item17-followup-campaign.md experiments/figur
 git commit -m "docs(figures): §C140 ② ③ ⑨ built, verified and accepted — next is merge, deploy, publication call
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 - [ ] **Step 5: Push and open the PR**
@@ -1066,7 +1066,7 @@ gh pr create --title "§C140 ② ③ ⑨: formulas and re-flow in translated fig
 ```
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X
+(link removed)
 ```
 
 - [ ] **Step 6: Hand over**
@@ -1206,7 +1206,7 @@ no page transform to read back, so prepare probes the same argv on a copy of the
 page and refuses a displaced point; 0 of 817 in-scope sources refuse.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 ---
@@ -1275,7 +1275,7 @@ the browser census over the 34 at 7 scales goes from 16 lost spaces, 94
 collisions and 36 browser-only overhangs to 0, 0, 0.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 ---
@@ -1370,7 +1370,7 @@ against pdftocairo on 1,504 CMYK values, 0 8-bit mismatches); readlayer keeps
 its rgb/gray tags, because a folded DeviceGray 0 would now draw #231f20.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 ---
@@ -1481,7 +1481,7 @@ stays with the word before it whenever some partition fits. On the 34 exactly 8
 flowchart boxes change, all at 9 pt; open labels are untouched.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 ---
@@ -1641,7 +1641,7 @@ overhangs at 7 scales; etheneBr's bond back at the source's pixel columns.
 Not rendered or synced - publication is [USER]'s call.
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 - [ ] **Step 9: Write the frozen VERIFICATION.md and commit**
@@ -1662,7 +1662,7 @@ git add experiments/figure-text-translation/evidence/2026-09-15-t23-review-fixes
 git commit -m "docs(figures): [USER]'s review fixes verified on the recomposed 34 at 0 ISK
 
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01W11kXYeK3JsWvW7Fv4QP4X"
+Claude-Session: (link removed)"
 ```
 
 ---

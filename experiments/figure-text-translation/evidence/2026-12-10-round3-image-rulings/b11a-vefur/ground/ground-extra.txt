@@ -1,0 +1,14 @@
+the 62 (dark theme: changed > 0, largest change >= 200 levels): 62
+
+(a) pure white (all channels >= 253) in the light control screenshots
+  light control screenshots: 96; of the 62 with any pure white: 1
+    CNX_Chem_10_02_Question4_img_IS.svg (bare-p): 12608 of 228160 pixels
+  outside the 62 with any pure white: 32 of 34
+
+(b) Ex100602's light pair
+  built (195, 193), control (195, 193), clip {'x': 440, 'y': 354, 'width': 195, 'height': 193}
+  shift -2 px: largest difference 241 levels (140 pixels at it); > 20: 6461; > 2: 7229; of 37245
+  shift -1 px: largest difference 241 levels (140 pixels at it); > 20: 5427; > 2: 6133; of 37440
+  shift +0 px: largest difference 241 levels (140 pixels at it); > 20: 3770; > 2: 4732; of 37635
+  shift +1 px: largest difference 25 levels (1 pixels at it); > 20: 4; > 2: 153; of 37440
+  shift +2 px: largest difference 241 levels (140 pixels at it); > 20: 3781; > 2: 4738; of 37245

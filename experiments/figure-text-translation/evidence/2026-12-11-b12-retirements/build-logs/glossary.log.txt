@@ -1,0 +1,65 @@
+
+════════════════════════════════════════════════════════════
+Generating Glossary for efnafraedi-2e
+════════════════════════════════════════════════════════════
+
+Extracting glossary terms...
+  Chapter 0: 0 terms
+  Chapter 1: 54 terms
+  Chapter 2: 61 terms
+  Chapter 3: 19 terms
+  Chapter 4: 49 terms
+  Chapter 5: 31 terms
+  Chapter 6: 49 terms
+  Chapter 7: 37 terms
+  Chapter 8: 26 terms
+  Chapter 9: 32 terms
+  Chapter 10: 56 terms
+  Chapter 11: 43 terms
+  Chapter 12: 29 terms
+  Chapter 13: 8 terms
+  Chapter 14: 29 terms
+  Chapter 15: 14 terms
+  Chapter 16: 12 terms
+  Chapter 17: 31 terms
+  Chapter 18: 39 terms
+  Chapter 19: 38 terms
+  Chapter 20: 21 terms
+  Chapter 21: 67 terms
+  Total: 745 unique terms
+
+════════════════════════════════════════════════════════════
+Glossary Generated Successfully
+════════════════════════════════════════════════════════════
+Output: books/efnafraedi-2e/05-publication/mt-preview/glossary.json
+Terms:  745
+
+Per chapter:
+  Chapter 1: 54 terms
+  Chapter 2: 61 terms
+  Chapter 3: 19 terms
+  Chapter 4: 49 terms
+  Chapter 5: 31 terms
+  Chapter 6: 49 terms
+  Chapter 7: 37 terms
+  Chapter 8: 26 terms
+  Chapter 9: 32 terms
+  Chapter 10: 56 terms
+  Chapter 11: 43 terms
+  Chapter 12: 29 terms
+  Chapter 13: 8 terms
+  Chapter 14: 29 terms
+  Chapter 15: 14 terms
+  Chapter 16: 12 terms
+  Chapter 17: 31 terms
+  Chapter 18: 39 terms
+  Chapter 19: 38 terms
+  Chapter 20: 21 terms
+  Chapter 21: 67 terms
+
+Sample terms (first 5):
+  - aðalflokkafrumefni (representative element) — ch.2
+  - aðalflokkamálmur (representative metal) — ch.18
+  - aðalskammtatala (n) — ch.6
+  - aðferð upphafshraða (method of initial rates) — ch.12
+  - afoxari (reducing agent) — ch.4

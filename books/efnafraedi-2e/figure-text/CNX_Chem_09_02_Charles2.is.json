@@ -1,14 +1,14 @@
 {
  "version": 1,
  "basename": "CNX_Chem_09_02_Charles2",
- "renderHash": "da32877292d341ab",
- "composedHash": "da32877292d341ab",
+ "renderHash": "1cf30212576b68da",
+ "composedHash": "1cf30212576b68da",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Temperature (K)": "Hiti (K)",
+  "Temperature (K)": "Hitastig (K)",
   "Volume (L)": "Rúmmál (L)",
-  "Temperature (oC)": "Hiti (°C)"
+  "Temperature (oC)": "Hitastig (°C)"
  },
  "mtJoined": {
   "status": "ok",

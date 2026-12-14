@@ -1,0 +1,19 @@
+Warning: failed to log backup: no such table: chapter_generation_log
+m68810: Translated CNXML written [COMPLETE] [PERFECT fidelity]
+  → books/efnafraedi-2e/03-translated/mt-preview/ch15/m68810.cnxml
+  Note: 13 duplicate segment(s) skipped (first-match-wins)
+  NOTE: 3 "mostly English" segment(s) (warn-only)
+Warning: failed to log backup: no such table: chapter_generation_log
+m68811: Translated CNXML written [COMPLETE]
+  → books/efnafraedi-2e/03-translated/mt-preview/ch15/m68811.cnxml
+  Note: 1 duplicate segment(s) skipped (first-match-wins)
+Warning: failed to log backup: no such table: chapter_generation_log
+m68813: Translated CNXML written [COMPLETE] [PERFECT fidelity]
+  → books/efnafraedi-2e/03-translated/mt-preview/ch15/m68813.cnxml
+  Note: 1 duplicate segment(s) skipped (first-match-wins)
+Warning: failed to log backup: no such table: chapter_generation_log
+m68814: Translated CNXML written [COMPLETE] [PERFECT fidelity]
+  → books/efnafraedi-2e/03-translated/mt-preview/ch15/m68814.cnxml
+Residue: 90 untranslated-EN segment(s) across 7 module(s), 74 warning(s) → books/efnafraedi-2e/residue-report.mt-preview.json
+
+Fidelity summary: 133 PERFECT, 16 with discrepancies (28 total)

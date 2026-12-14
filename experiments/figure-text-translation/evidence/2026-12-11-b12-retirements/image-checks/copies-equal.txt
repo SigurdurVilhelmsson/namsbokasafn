@@ -1,0 +1,2 @@
+{'translated_copies_referenced': 703, 'equal_media': 703, 'differ': 0, 'no_media_source': 0, 'refs_to_B12_IS': 0}
+[]

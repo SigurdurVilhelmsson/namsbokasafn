@@ -169,7 +169,11 @@ const { VALID_BOOKS, BOOK_LABELS } = require('../config');
 const dashboardReadModel = require('../services/dashboardReadModel');
 const { readableLogBooks } = require('../lib/activityScope');
 const { PASS1_CATEGORIES: VALID_CATEGORIES, VALID_TRACKS } = require('../constants');
-const { figureReviewClosed, refuseHeldForNonAdmins } = require('../lib/heldBookWrites');
+const {
+  figureReviewClosed,
+  refuseHeldForNonAdmins,
+  rolesRefused,
+} = require('../lib/heldBookWrites');
 const { refuseClosedBookForNonAdmins } = require('../lib/editorScope');
 const userService = require('../services/userService');
 const { lookupBookTerms } = require('../services/bookTermLookup');
@@ -1051,7 +1055,9 @@ router.get(
           })
         );
       }
-      res.json({ figures });
+      // The roles the figure-review hold on the two save routes below refuses: the page shows them the panel for
+      // reading only. Not every refusal: a book closed to editing altogether is refused before that hold.
+      res.json({ figures, readOnlyFor: rolesRefused(figureReviewClosed, book) });
     } catch (err) {
       log.error({ err }, 'Error listing figures for review');
       res.status(500).json({ error: err.message });

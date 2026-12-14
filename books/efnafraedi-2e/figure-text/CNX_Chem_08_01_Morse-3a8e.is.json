@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_08_01_Morse-3a8e",
- "renderHash": "2cb88d928a754941",
- "composedHash": "2cb88d928a754941",
+ "renderHash": "c6854d1849b5fde3",
+ "composedHash": "c6854d1849b5fde3",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "(H—H bond length)": "(H–H tengslengd)",
-  "Sufficiently far apart|to have no interaction": "Nógu langt í sundur til að hafa engin víxlhrif",
+  "(H—H bond length)": "(H–H tengilengd)",
+  "Sufficiently far apart|to have no interaction": "Nógu langt í sundur til að engin víxlverkun sé",
   "Atoms begin to interact|as they move closer together": "Atóm byrja að víxlverka þegar þau færast nær hvort öðru",
   "Optimum distance to|achieve lowest overall|energy of system": "Besta fjarlægðin til að ná lægstu heildarorku kerfisins",
   "Internuclear distance (pm)": "Fjarlægð milli kjarna (pm)",

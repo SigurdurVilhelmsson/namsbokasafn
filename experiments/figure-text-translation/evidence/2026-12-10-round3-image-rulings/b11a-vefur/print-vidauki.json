@@ -1,0 +1,606 @@
+{
+ "base": "http://localhost:4173",
+ "at": null,
+ "rows": [
+  {
+   "arm": "built",
+   "i": 0,
+   "src": "CNX_Chem_00_HH_1sacetic_img.jpg",
+   "attr": 127,
+   "w": 127,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "built",
+   "i": 1,
+   "src": "CNX_Chem_00_HH_1sarsenic_img.jpg",
+   "attr": 107,
+   "w": 107,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "built",
+   "i": 2,
+   "src": "CNX_Chem_00_HH_1sarsenous_img.jpg",
+   "attr": 101,
+   "w": 101,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "built",
+   "i": 3,
+   "src": "CNX_Chem_00_HH_1sboric_img.jpg",
+   "attr": 107,
+   "w": 107,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "built",
+   "i": 4,
+   "src": "CNX_Chem_00_HH_1scarbonic_img.jpg",
+   "attr": 94,
+   "w": 94,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "built",
+   "i": 5,
+   "src": "CNX_Chem_00_HH_1sformic_img.jpg",
+   "attr": 65,
+   "w": 65,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "built",
+   "i": 6,
+   "src": "CNX_Chem_00_HH_1shydrazoi_img.jpg",
+   "attr": 302,
+   "w": 257.7,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "built",
+   "i": 7,
+   "src": "CNX_Chem_00_HH_1shydroper_img.jpg",
+   "attr": 118,
+   "w": 118,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "built",
+   "i": 8,
+   "src": "CNX_Chem_00_HH_1shydrosul_img.jpg",
+   "attr": 100,
+   "w": 100,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "built",
+   "i": 9,
+   "src": "CNX_Chem_00_HH_1scyanic_img.jpg",
+   "attr": 107,
+   "w": 107,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "built",
+   "i": 10,
+   "src": "CNX_Chem_00_HH_1snitrous_img.jpg",
+   "attr": 95,
+   "w": 95,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "built",
+   "i": 11,
+   "src": "CNX_Chem_00_HH_1soxalic_img.jpg",
+   "attr": 185,
+   "w": 185,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "built",
+   "i": 12,
+   "src": "CNX_Chem_00_HH_1sphosphor_img.jpg",
+   "attr": 118,
+   "w": 118,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "built",
+   "i": 13,
+   "src": "CNX_Chem_00_HH_1sphospho2_img.jpg",
+   "attr": 107,
+   "w": 107,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "built",
+   "i": 14,
+   "src": "CNX_Chem_00_HH_1ssulfurou_img.jpg",
+   "attr": 103,
+   "w": 103,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "built",
+   "i": 15,
+   "src": "CNX_Chem_00_II_lsammonia_img.jpg",
+   "attr": 85,
+   "w": 85,
+   "box": 152,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "built",
+   "i": 16,
+   "src": "CNX_Chem_00_II_lsdimethyl_img.jpg",
+   "attr": 152,
+   "w": 152,
+   "box": 152,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "built",
+   "i": 17,
+   "src": "CNX_Chem_00_II_lsmethylam_img.jpg",
+   "attr": 118,
+   "w": 118,
+   "box": 152,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "built",
+   "i": 18,
+   "src": "CNX_Chem_00_II_lsphenylam_img.jpg",
+   "attr": 143,
+   "w": 143,
+   "box": 152,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "built",
+   "i": 19,
+   "src": "CNX_Chem_00_II_lstrimethy_img.jpg",
+   "attr": 143,
+   "w": 143,
+   "box": 152,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "noexempt",
+   "i": 0,
+   "src": "CNX_Chem_00_HH_1sacetic_img.jpg",
+   "attr": 127,
+   "w": 127,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "60%"
+  },
+  {
+   "arm": "noexempt",
+   "i": 1,
+   "src": "CNX_Chem_00_HH_1sarsenic_img.jpg",
+   "attr": 107,
+   "w": 107,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "60%"
+  },
+  {
+   "arm": "noexempt",
+   "i": 2,
+   "src": "CNX_Chem_00_HH_1sarsenous_img.jpg",
+   "attr": 101,
+   "w": 101,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "60%"
+  },
+  {
+   "arm": "noexempt",
+   "i": 3,
+   "src": "CNX_Chem_00_HH_1sboric_img.jpg",
+   "attr": 107,
+   "w": 107,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "60%"
+  },
+  {
+   "arm": "noexempt",
+   "i": 4,
+   "src": "CNX_Chem_00_HH_1scarbonic_img.jpg",
+   "attr": 94,
+   "w": 94,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "60%"
+  },
+  {
+   "arm": "noexempt",
+   "i": 5,
+   "src": "CNX_Chem_00_HH_1sformic_img.jpg",
+   "attr": 65,
+   "w": 65,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "60%"
+  },
+  {
+   "arm": "noexempt",
+   "i": 6,
+   "src": "CNX_Chem_00_HH_1shydrazoi_img.jpg",
+   "attr": 302,
+   "w": 154.6,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "60%"
+  },
+  {
+   "arm": "noexempt",
+   "i": 7,
+   "src": "CNX_Chem_00_HH_1shydroper_img.jpg",
+   "attr": 118,
+   "w": 118,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "60%"
+  },
+  {
+   "arm": "noexempt",
+   "i": 8,
+   "src": "CNX_Chem_00_HH_1shydrosul_img.jpg",
+   "attr": 100,
+   "w": 100,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "60%"
+  },
+  {
+   "arm": "noexempt",
+   "i": 9,
+   "src": "CNX_Chem_00_HH_1scyanic_img.jpg",
+   "attr": 107,
+   "w": 107,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "60%"
+  },
+  {
+   "arm": "noexempt",
+   "i": 10,
+   "src": "CNX_Chem_00_HH_1snitrous_img.jpg",
+   "attr": 95,
+   "w": 95,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "60%"
+  },
+  {
+   "arm": "noexempt",
+   "i": 11,
+   "src": "CNX_Chem_00_HH_1soxalic_img.jpg",
+   "attr": 185,
+   "w": 154.6,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "60%"
+  },
+  {
+   "arm": "noexempt",
+   "i": 12,
+   "src": "CNX_Chem_00_HH_1sphosphor_img.jpg",
+   "attr": 118,
+   "w": 118,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "60%"
+  },
+  {
+   "arm": "noexempt",
+   "i": 13,
+   "src": "CNX_Chem_00_HH_1sphospho2_img.jpg",
+   "attr": 107,
+   "w": 107,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "60%"
+  },
+  {
+   "arm": "noexempt",
+   "i": 14,
+   "src": "CNX_Chem_00_HH_1ssulfurou_img.jpg",
+   "attr": 103,
+   "w": 103,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "60%"
+  },
+  {
+   "arm": "noexempt",
+   "i": 15,
+   "src": "CNX_Chem_00_II_lsammonia_img.jpg",
+   "attr": 85,
+   "w": 85,
+   "box": 152,
+   "inTd": true,
+   "maxWidth": "60%"
+  },
+  {
+   "arm": "noexempt",
+   "i": 16,
+   "src": "CNX_Chem_00_II_lsdimethyl_img.jpg",
+   "attr": 152,
+   "w": 91.2,
+   "box": 152,
+   "inTd": true,
+   "maxWidth": "60%"
+  },
+  {
+   "arm": "noexempt",
+   "i": 17,
+   "src": "CNX_Chem_00_II_lsmethylam_img.jpg",
+   "attr": 118,
+   "w": 91.2,
+   "box": 152,
+   "inTd": true,
+   "maxWidth": "60%"
+  },
+  {
+   "arm": "noexempt",
+   "i": 18,
+   "src": "CNX_Chem_00_II_lsphenylam_img.jpg",
+   "attr": 143,
+   "w": 91.2,
+   "box": 152,
+   "inTd": true,
+   "maxWidth": "60%"
+  },
+  {
+   "arm": "noexempt",
+   "i": 19,
+   "src": "CNX_Chem_00_II_lstrimethy_img.jpg",
+   "attr": 143,
+   "w": 91.2,
+   "box": 152,
+   "inTd": true,
+   "maxWidth": "60%"
+  },
+  {
+   "arm": "nocap",
+   "i": 0,
+   "src": "CNX_Chem_00_HH_1sacetic_img.jpg",
+   "attr": 127,
+   "w": 127,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "nocap",
+   "i": 1,
+   "src": "CNX_Chem_00_HH_1sarsenic_img.jpg",
+   "attr": 107,
+   "w": 107,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "nocap",
+   "i": 2,
+   "src": "CNX_Chem_00_HH_1sarsenous_img.jpg",
+   "attr": 101,
+   "w": 101,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "nocap",
+   "i": 3,
+   "src": "CNX_Chem_00_HH_1sboric_img.jpg",
+   "attr": 107,
+   "w": 107,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "nocap",
+   "i": 4,
+   "src": "CNX_Chem_00_HH_1scarbonic_img.jpg",
+   "attr": 94,
+   "w": 94,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "nocap",
+   "i": 5,
+   "src": "CNX_Chem_00_HH_1sformic_img.jpg",
+   "attr": 65,
+   "w": 65,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "nocap",
+   "i": 6,
+   "src": "CNX_Chem_00_HH_1shydrazoi_img.jpg",
+   "attr": 302,
+   "w": 257.7,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "nocap",
+   "i": 7,
+   "src": "CNX_Chem_00_HH_1shydroper_img.jpg",
+   "attr": 118,
+   "w": 118,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "nocap",
+   "i": 8,
+   "src": "CNX_Chem_00_HH_1shydrosul_img.jpg",
+   "attr": 100,
+   "w": 100,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "nocap",
+   "i": 9,
+   "src": "CNX_Chem_00_HH_1scyanic_img.jpg",
+   "attr": 107,
+   "w": 107,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "nocap",
+   "i": 10,
+   "src": "CNX_Chem_00_HH_1snitrous_img.jpg",
+   "attr": 95,
+   "w": 95,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "nocap",
+   "i": 11,
+   "src": "CNX_Chem_00_HH_1soxalic_img.jpg",
+   "attr": 185,
+   "w": 185,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "nocap",
+   "i": 12,
+   "src": "CNX_Chem_00_HH_1sphosphor_img.jpg",
+   "attr": 118,
+   "w": 118,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "nocap",
+   "i": 13,
+   "src": "CNX_Chem_00_HH_1sphospho2_img.jpg",
+   "attr": 107,
+   "w": 107,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "nocap",
+   "i": 14,
+   "src": "CNX_Chem_00_HH_1ssulfurou_img.jpg",
+   "attr": 103,
+   "w": 103,
+   "box": 258,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "nocap",
+   "i": 15,
+   "src": "CNX_Chem_00_II_lsammonia_img.jpg",
+   "attr": 85,
+   "w": 85,
+   "box": 152,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "nocap",
+   "i": 16,
+   "src": "CNX_Chem_00_II_lsdimethyl_img.jpg",
+   "attr": 152,
+   "w": 152,
+   "box": 152,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "nocap",
+   "i": 17,
+   "src": "CNX_Chem_00_II_lsmethylam_img.jpg",
+   "attr": 118,
+   "w": 118,
+   "box": 152,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "nocap",
+   "i": 18,
+   "src": "CNX_Chem_00_II_lsphenylam_img.jpg",
+   "attr": 143,
+   "w": 143,
+   "box": 152,
+   "inTd": true,
+   "maxWidth": "100%"
+  },
+  {
+   "arm": "nocap",
+   "i": 19,
+   "src": "CNX_Chem_00_II_lstrimethy_img.jpg",
+   "attr": 143,
+   "w": 143,
+   "box": 152,
+   "inTd": true,
+   "maxWidth": "100%"
+  }
+ ]
+}

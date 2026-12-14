@@ -1,16 +1,16 @@
 {
  "version": 1,
  "basename": "CNX_Chem_04_03_map2_img",
- "renderHash": "9c03e3019aee7f13",
- "composedHash": "9c03e3019aee7f13",
+ "renderHash": "0a4aa1be1064d1b4",
+ "composedHash": "0a4aa1be1064d1b4",
  "composedVersion": "6",
- "composerVersion": "1",
+ "composerVersion": "6",
  "blocks": {
   "Mass of |Mg(OH)2": "Massi Mg(OH)2",
   "Moles of |Mg(OH)2": "Mól af Mg(OH)2",
   "Moles of NaOH": "Mól af NaOH",
   "Molar mass": "Mólmassi",
   "Mass of NaOH": "Massi NaOH",
-  "Stoichiometric|factor": "Efnajöfnustuðull"
+  "Stoichiometric|factor": "Hlutfallaþáttur"
  }
 }

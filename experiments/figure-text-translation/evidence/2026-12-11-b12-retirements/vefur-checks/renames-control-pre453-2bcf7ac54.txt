@@ -1,0 +1,189 @@
+STOP rename m68667: 01/1-2-efnishamur-og-flokkun-efnis -> 01/1-2-efnishamir-og-flokkun-efnis  (no redirect row)
+STOP rename m68683: 01/1-6-staerdfraedileg-medferd-nidurstadna-maelinga -> 01/1-6-staerdfraedileg-medferd-a-nidurstodum-maelinga  (no redirect row)
+STOP rename m68692: 02/2-3-bygging-atoms-og-taknmal -> 02/2-3-atombygging-og-taknmal  (no redirect row)
+STOP rename m68696: 02/2-6-jona-og-sameindaefnasambond -> 02/2-6-jonaefni-og-sameindaefni  (no redirect row)
+STOP rename m68698: 02/2-7-nafnakerfi-efna -> 02/2-7-nafnakerfi-efnafraedinnar  (no redirect row)
+STOP rename m68724: 05/5-1-grunnatridi-orku -> 05/5-1-grundvallaratridi-orku  (no redirect row)
+STOP rename m68732: 06/6-2-likan-bors -> 06/6-2-likan-bohrs  (no redirect row)
+STOP rename m68745: 08/8-2-blendingssvigrum-frumeinda -> 08/8-2-blendingssvigrum-atoma  (no redirect row)
+STOP rename m68746: 08/8-3-fjolfold-tengi -> 08/8-3-margfold-tengi  (no redirect row)
+STOP rename m68761: 10/10-1-addrattarkraftar-milli-sameinda -> 10/10-1-millisameindakraftar  (no redirect row)
+STOP rename m68789: 12/12-3-hradajofnur -> 12/12-3-hradalogmal  (no redirect row)
+STOP rename m68794: 12/12-6-hvarfgangar-efnahvarfa -> 12/12-6-hvarfgangar  (no redirect row)
+STOP rename m68816: 16/16-1-sjalfsprotti -> 16/16-1-sjalfgengi  (no redirect row)
+STOP rename m68822: 17/17-2-rafefnafrumur -> 17/17-2-galvaniker  (no redirect row)
+STOP rename m68830: 18/18-2-tilvist-og-framleidsla-daemigerdra-malma -> 18/18-2-tilvist-og-framleidsla-adalflokkamalma  (no redirect row)
+STOP rename m68844: 19/19-3-litrofs-og-segulfraedilegir-eiginleikar-hnitfloka -> 19/19-3-litrofs-og-seguleiginleikar-girdisambanda  (no redirect row)
+STOP rename m68846: 20/20-1-kolvetni -> 20/20-1-vetniskolefni  (no redirect row)
+STOP rename m68847: 20/20-2-alkohol-og-etrar -> 20/20-2-alkohol-og-eterar  (no redirect row)
+STOP rename m68854: 21/21-3-geislavirk-hrornun -> 21/21-3-geislasundrun  (no redirect row)
+STOP rename m68856: 21/21-4-umskipting-og-kjarnorka -> 21/21-4-frumefnabreyting-og-kjarnorka  (no redirect row)
+ok   rename m68869: appendices/appendices-11-myndunarfastar-fyrir-flokajonir -> appendices/appendices-11-myndunarfastar-fyrir-samjonir  (appendix K: its address stays)
+ok   rename m68870: appendices/appendices-12-stodlud-rafskautsspenna-halfkerfisspenna -> appendices/appendices-12-stodurafspenna-halffrumuspennur  (appendix L: its address stays)
+ok   rename m68861: appendices/appendices-3-einingar-og-umreiknistudlar -> appendices/appendices-3-einingar-og-umreikningsstudlar  (appendix C: its address stays)
+ok   rename m68862: appendices/appendices-4-grundvallarfastar-i-edlisfraedi -> appendices/appendices-4-grundvallar-edlisfraedifastar  (appendix D: its address stays)
+ok   rename m68864: appendices/appendices-6-efnasamsetning-verslunarsyra-og-basa -> appendices/appendices-6-samsetning-algengra-syra-og-basa  (appendix F: its address stays)
+ok   rename m68865: appendices/appendices-7-stadalvarmafraedilegir-eiginleikar-fyrir-valin -> appendices/appendices-7-stadladir-varmafraedilegir-eiginleikar-fyrir-valin  (appendix G: its address stays)
+188 modules before, 188 after; 26 renamed, 0 deleted; 2 rows checked, 0 stale; 20 STOP
+
+Rows to add to src/lib/data/sectionRedirects.ts (20):
+	{
+		bookSlug: 'efnafraedi-2e',
+		fromChapter: '01',
+		fromSlug: '1-2-efnishamur-og-flokkun-efnis',
+		toChapter: '01',
+		toSlug: '1-2-efnishamir-og-flokkun-efnis',
+		moduleId: 'm68667'
+	},
+	{
+		bookSlug: 'efnafraedi-2e',
+		fromChapter: '01',
+		fromSlug: '1-6-staerdfraedileg-medferd-nidurstadna-maelinga',
+		toChapter: '01',
+		toSlug: '1-6-staerdfraedileg-medferd-a-nidurstodum-maelinga',
+		moduleId: 'm68683'
+	},
+	{
+		bookSlug: 'efnafraedi-2e',
+		fromChapter: '02',
+		fromSlug: '2-3-bygging-atoms-og-taknmal',
+		toChapter: '02',
+		toSlug: '2-3-atombygging-og-taknmal',
+		moduleId: 'm68692'
+	},
+	{
+		bookSlug: 'efnafraedi-2e',
+		fromChapter: '02',
+		fromSlug: '2-6-jona-og-sameindaefnasambond',
+		toChapter: '02',
+		toSlug: '2-6-jonaefni-og-sameindaefni',
+		moduleId: 'm68696'
+	},
+	{
+		bookSlug: 'efnafraedi-2e',
+		fromChapter: '02',
+		fromSlug: '2-7-nafnakerfi-efna',
+		toChapter: '02',
+		toSlug: '2-7-nafnakerfi-efnafraedinnar',
+		moduleId: 'm68698'
+	},
+	{
+		bookSlug: 'efnafraedi-2e',
+		fromChapter: '05',
+		fromSlug: '5-1-grunnatridi-orku',
+		toChapter: '05',
+		toSlug: '5-1-grundvallaratridi-orku',
+		moduleId: 'm68724'
+	},
+	{
+		bookSlug: 'efnafraedi-2e',
+		fromChapter: '06',
+		fromSlug: '6-2-likan-bors',
+		toChapter: '06',
+		toSlug: '6-2-likan-bohrs',
+		moduleId: 'm68732'
+	},
+	{
+		bookSlug: 'efnafraedi-2e',
+		fromChapter: '08',
+		fromSlug: '8-2-blendingssvigrum-frumeinda',
+		toChapter: '08',
+		toSlug: '8-2-blendingssvigrum-atoma',
+		moduleId: 'm68745'
+	},
+	{
+		bookSlug: 'efnafraedi-2e',
+		fromChapter: '08',
+		fromSlug: '8-3-fjolfold-tengi',
+		toChapter: '08',
+		toSlug: '8-3-margfold-tengi',
+		moduleId: 'm68746'
+	},
+	{
+		bookSlug: 'efnafraedi-2e',
+		fromChapter: '10',
+		fromSlug: '10-1-addrattarkraftar-milli-sameinda',
+		toChapter: '10',
+		toSlug: '10-1-millisameindakraftar',
+		moduleId: 'm68761'
+	},
+	{
+		bookSlug: 'efnafraedi-2e',
+		fromChapter: '12',
+		fromSlug: '12-3-hradajofnur',
+		toChapter: '12',
+		toSlug: '12-3-hradalogmal',
+		moduleId: 'm68789'
+	},
+	{
+		bookSlug: 'efnafraedi-2e',
+		fromChapter: '12',
+		fromSlug: '12-6-hvarfgangar-efnahvarfa',
+		toChapter: '12',
+		toSlug: '12-6-hvarfgangar',
+		moduleId: 'm68794'
+	},
+	{
+		bookSlug: 'efnafraedi-2e',
+		fromChapter: '16',
+		fromSlug: '16-1-sjalfsprotti',
+		toChapter: '16',
+		toSlug: '16-1-sjalfgengi',
+		moduleId: 'm68816'
+	},
+	{
+		bookSlug: 'efnafraedi-2e',
+		fromChapter: '17',
+		fromSlug: '17-2-rafefnafrumur',
+		toChapter: '17',
+		toSlug: '17-2-galvaniker',
+		moduleId: 'm68822'
+	},
+	{
+		bookSlug: 'efnafraedi-2e',
+		fromChapter: '18',
+		fromSlug: '18-2-tilvist-og-framleidsla-daemigerdra-malma',
+		toChapter: '18',
+		toSlug: '18-2-tilvist-og-framleidsla-adalflokkamalma',
+		moduleId: 'm68830'
+	},
+	{
+		bookSlug: 'efnafraedi-2e',
+		fromChapter: '19',
+		fromSlug: '19-3-litrofs-og-segulfraedilegir-eiginleikar-hnitfloka',
+		toChapter: '19',
+		toSlug: '19-3-litrofs-og-seguleiginleikar-girdisambanda',
+		moduleId: 'm68844'
+	},
+	{
+		bookSlug: 'efnafraedi-2e',
+		fromChapter: '20',
+		fromSlug: '20-1-kolvetni',
+		toChapter: '20',
+		toSlug: '20-1-vetniskolefni',
+		moduleId: 'm68846'
+	},
+	{
+		bookSlug: 'efnafraedi-2e',
+		fromChapter: '20',
+		fromSlug: '20-2-alkohol-og-etrar',
+		toChapter: '20',
+		toSlug: '20-2-alkohol-og-eterar',
+		moduleId: 'm68847'
+	},
+	{
+		bookSlug: 'efnafraedi-2e',
+		fromChapter: '21',
+		fromSlug: '21-3-geislavirk-hrornun',
+		toChapter: '21',
+		toSlug: '21-3-geislasundrun',
+		moduleId: 'm68854'
+	},
+	{
+		bookSlug: 'efnafraedi-2e',
+		fromChapter: '21',
+		fromSlug: '21-4-umskipting-og-kjarnorka',
+		toChapter: '21',
+		toSlug: '21-4-frumefnabreyting-og-kjarnorka',
+		moduleId: 'm68856'
+	},

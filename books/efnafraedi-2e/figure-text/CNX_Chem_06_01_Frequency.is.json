@@ -1,17 +1,17 @@
 {
  "version": 1,
  "basename": "CNX_Chem_06_01_Frequency",
- "renderHash": "758020f79dd6890d",
- "composedHash": "758020f79dd6890d",
+ "renderHash": "794734ed662d4dd0",
+ "composedHash": "794734ed662d4dd0",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Distance traveled in 1 second": "Vegalengd farin á 1 sekúndu",
   "ν1 = 3 cycles per second = 3 hertz": "ν1 = 3 sveiflur á sekúndu = 3 hertz",
   "ν2 = 6 cycles per second = 6 hertz": "ν2 = 6 sveiflur á sekúndu = 6 hertz",
   "ν3 = 12 cycles per second = 12 hertz": "ν3 = 12 sveiflur á sekúndu = 12 hertz",
-  "Higher amplitude": "Hærri sveifluvídd",
-  "Lower amplitude": "Lægri sveifluvídd"
+  "Higher amplitude": "Hærra útslag",
+  "Lower amplitude": "Lægra útslag"
  },
  "mtAlternatives": {
   "Distance traveled in 1 second": {

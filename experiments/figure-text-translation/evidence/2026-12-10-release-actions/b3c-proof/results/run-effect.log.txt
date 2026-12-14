@@ -1,0 +1,14 @@
+prepare exit=0
+prepare.json ok maskSupersample={"factor": 4, "grown": 511, "unchanged": 13, "tolerance": {"boxPt": 0.25, "inkPerPerimeterPt": 0.05}, "masks": {"before": 539, "after": 539}}
+census exit=0 candidates=0
+compose exit=0
+compose.json ok {'unformatted': 0, 'overflow': 0, 'localized': 0, 'containerErrors': 0, 'held': 0, 'relaid': 0, 'belowSource': 0, 'anchorExcluded': 0, 'sourceAligned': 0}
+CMP: DIFFERS (991643 vs 944388 bytes)
+DONE CNX_Chem_01_01_Electrolys
+prepare exit=0
+prepare.json ok maskSupersample={"factor": 4, "grown": 511, "unchanged": 13, "tolerance": {"boxPt": 0.25, "inkPerPerimeterPt": 0.05}, "masks": {"before": 539, "after": 539}}
+census exit=0 candidates=0
+compose exit=0
+compose.json ok {'unformatted': 0, 'overflow': 0, 'localized': 0, 'containerErrors': 0, 'held': 0, 'relaid': 0, 'belowSource': 0, 'anchorExcluded': 0, 'sourceAligned': 0}
+CMP: DIFFERS (991643 vs 944388 bytes)
+DONE CNX_Chem_18_05_Electrolys

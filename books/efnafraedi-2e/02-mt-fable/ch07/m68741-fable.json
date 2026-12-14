@@ -11,6 +11,23 @@
         "ch07/m68741/001",
         "ch07/m68741/002"
       ]
+    },
+    {
+      "runId": "20261212T073524Z-d76202fc",
+      "used": true,
+      "reason": "Chapter 7's key-terms entry for lattice energy takes the ruled word grindarorka (docs/decisions/2026-10-29-glossary-ruling-conflicts-resolved.md), re-requested 2026-12-12 on [USER]'s word. The chapter run's own answer also changed the subscript and was refused by the marker check, so the subscript stays as the MT has it",
+      "segments": [
+        "m68741:glossary-term:fs-idp29295648-term"
+      ],
+      "requestKeys": [
+        "ch07/m68741/s001"
+      ],
+      "rulingSet": {
+        "path": "experiments/terminology-consistency/results/2026-12-05/ruling-set-2026-12-05.json",
+        "sha256": "668c17890976150a6851663bda50be8fdd21a49b41ad5339ddfbf3225d26c1ad"
+      },
+      "harnessCommit": "ec240a165671488e6a664ab8c0bd632a9fed99ab",
+      "termsRule": "all-matching"
     }
   ],
   "model": "claude-fable-5-2",
@@ -35,16 +52,16 @@
   "rerequested": [],
   "counts": {
     "segments": 369,
-    "changed": 97,
+    "changed": 98,
     "meaning": 7,
-    "refusedMarkers": 1
+    "refusedMarkers": 0
   },
   "files": {
-    "segmentsSha256": "976edc7e3b866ebf37bbfc2337cdd14426ac7d1ab623b09e488977cd03f53603",
-    "tagsSha256": "64e62fe3ed93ebd95b5a5c17a9212754ac2bd47bda568557317de2b927536925"
+    "segmentsSha256": "5ece602a961fea2d2a50932d9a8cf6b2e6feb6a0530e423cd971e57361a7606d",
+    "tagsSha256": "a9356084174a94720f7acbe6194bdb371e7fa30fe7f448dda80ff98e72a1b928"
   },
   "writtenBy": {
     "tool": "tools/promote-fable-layer.js",
-    "commit": "eb25236bbe01b5f704717c81ad56361b58cb6a33"
+    "commit": "6576ee6b1bf46c0bea47300c934ed2c4cc5d78d8"
   }
 }

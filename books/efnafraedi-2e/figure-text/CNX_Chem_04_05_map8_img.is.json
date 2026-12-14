@@ -1,13 +1,13 @@
 {
  "version": 1,
  "basename": "CNX_Chem_04_05_map8_img",
- "renderHash": "702477adf2e03763",
- "composedHash": "702477adf2e03763",
+ "renderHash": "00d0ed07624b1a71",
+ "composedHash": "00d0ed07624b1a71",
  "composedVersion": "6",
- "composerVersion": "1",
+ "composerVersion": "6",
  "blocks": {
   "Molar mass": "Mólmassi",
-  "Stoichiometric|factor": "Efnajöfnustuðull",
+  "Stoichiometric|factor": "Hlutfallaþáttur",
   "Sample mass": "Massi sýnis",
   "Mass of |BaSO4": "Massi BaSO4",
   "Moles of |BaSO4": "Mól af BaSO4",

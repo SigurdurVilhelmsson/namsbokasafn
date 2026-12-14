@@ -15,7 +15,7 @@ to do on this server.
 
 **This repository is public.** The detailed findings (what is wrong, where, and how it could be
 used) are held by [USER] on a private dashboard:
-<https://claude.ai/artifact/1bAa1RTNZ1JmEeP53av4vN>. It also holds the task list, which says what
+(link removed). It also holds the task list, which says what
 [USER] does and what Claude may do once approved.
 
 Until the fixes are deployed:

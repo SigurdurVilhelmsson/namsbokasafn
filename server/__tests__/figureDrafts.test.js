@@ -23,6 +23,7 @@ const {
   figDraftPrefix,
   FIG_DRAFT_PREFIX,
 } = require('../public/js/figure-drafts');
+const { scopedNamespace } = require('../public/js/user-storage');
 
 /** A server payload shaped like GET …/figures returns it. */
 function serverFigures() {
@@ -115,20 +116,50 @@ describe('unsavedFigureEdits', () => {
 });
 
 describe('draft keys', () => {
-  it('scopes a draft to book, chapter, module and tab', () => {
-    const key = figDraftKey('bok', 3, 'm1', 'tab7');
-    expect(key).toBe(`${FIG_DRAFT_PREFIX}bok/3/m1:tab7`);
+  it('scopes a draft to its person, book, chapter, module and tab', () => {
+    // §C218: the namespace stays first (tabGuard sweeps by it), then the person, then the unit and the tab.
+    const key = figDraftKey('A', 'bok', 3, 'm1', 'tab7');
+    expect(key).toBe(`${FIG_DRAFT_PREFIX}u=A:bok/3/m1:tab7`);
+  });
+
+  it('builds the person part with the shared key builder', () => {
+    // One builder for every per-person namespace (user-storage.js), so an id that needs escaping is escaped the
+    // same way here as in the queue and the segment drafts.
+    expect(figDraftPrefix('a b', 'bok', 3, 'm1')).toBe(
+      `${scopedNamespace(FIG_DRAFT_PREFIX, 'a b')}bok/3/m1:`
+    );
   });
 
   it('makes the prefix a prefix of the key, so a sweep finds every tab', () => {
     // The two are built independently; if they drift, drafts leak forever.
-    expect(figDraftKey('bok', 3, 'm1', 'tab7').startsWith(figDraftPrefix('bok', 3, 'm1'))).toBe(
-      true
-    );
+    expect(
+      figDraftKey('A', 'bok', 3, 'm1', 'tab7').startsWith(figDraftPrefix('A', 'bok', 3, 'm1'))
+    ).toBe(true);
+  });
+
+  it("does not offer one person's draft to another", () => {
+    // §C218: a prefix built for A must not match a key built for B, even for the same unit and tab.
+    expect(
+      figDraftKey('B', 'bok', 3, 'm1', 'tab7').startsWith(figDraftPrefix('A', 'bok', 3, 'm1'))
+    ).toBe(false);
+  });
+
+  it('does not let an id that extends another id match its prefix', () => {
+    // 'A' and 'AB': the ':' after the id is what keeps one person's prefix off the other's keys.
+    expect(
+      figDraftKey('AB', 'bok', 3, 'm1', 't').startsWith(figDraftPrefix('A', 'bok', 3, 'm1'))
+    ).toBe(false);
   });
 
   it('does not match a different module', () => {
-    expect(figDraftKey('bok', 3, 'm1', 't').startsWith(figDraftPrefix('bok', 3, 'm2'))).toBe(false);
+    expect(
+      figDraftKey('A', 'bok', 3, 'm1', 't').startsWith(figDraftPrefix('A', 'bok', 3, 'm2'))
+    ).toBe(false);
+  });
+
+  it('refuses to build a key with no person', () => {
+    // Nothing touches a draft key before the signed-in id is known (spec §3): no id, no key.
+    expect(() => figDraftPrefix(null, 'bok', 3, 'm1')).toThrow(TypeError);
   });
 });
 
@@ -179,8 +210,9 @@ describe('tabGuard cleans up figure drafts', () => {
 
   it('removes a figure draft older than the retention window, and keeps a fresh one', () => {
     const EIGHT_DAYS = 8 * 24 * 60 * 60 * 1000;
-    const stale = `${FIG_DRAFT_PREFIX}bok/3/m1:oldtab`;
-    const fresh = `${FIG_DRAFT_PREFIX}bok/3/m1:newtab`;
+    // Real keys, as segment-editor.js writes them since §C218 (one person's).
+    const stale = figDraftKey('A', 'bok', 3, 'm1', 'oldtab');
+    const fresh = figDraftKey('A', 'bok', 3, 'm1', 'newtab');
     store.set(stale, JSON.stringify({ ts: Date.now() - EIGHT_DAYS, figures: {} }));
     store.set(fresh, JSON.stringify({ ts: Date.now(), figures: {} }));
 

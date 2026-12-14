@@ -1,10 +1,10 @@
 {
  "version": 1,
  "basename": "CNX_Chem_04_05_map7_img",
- "renderHash": "a184c179f6164d71",
- "composedHash": "a184c179f6164d71",
+ "renderHash": "3ee164bbaa3ec9fb",
+ "composedHash": "3ee164bbaa3ec9fb",
  "composedVersion": "6",
- "composerVersion": "1",
+ "composerVersion": "6",
  "blocks": {
   "Volume of |NaOH": "Rúmmál NaOH",
   "Moles of |NaOH": "Mól af NaOH",
@@ -12,6 +12,6 @@
   "Molar|concentration": "Mólstyrkur",
   "Concentration |of HCl": "Styrkur HCl",
   "Solution volume": "Rúmmál lausnar",
-  "Stoichiometric|factor": "Efnajöfnustuðull"
+  "Stoichiometric|factor": "Hlutfallaþáttur"
  }
 }

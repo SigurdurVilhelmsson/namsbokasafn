@@ -1299,7 +1299,8 @@ export function applySidecarGuard(rec, bookDir, exists = fs.existsSync) {
  * source's own row breaks (M1, `rule: 'source-breaks'`, with `shrunkFromPt`) or rows (M3,
  * `rule: 'source-rows'`), `belowSource` labels drawn below their source size (R-16), and
  * `anchorExcluded` labels laid out without M1's cuts by `anchorExclusions` (R-20), and `sourceAligned`
- * labels laid out in a box with the source's alignment by `sourceAlignedBoxes` (R-5c2).
+ * labels laid out in a box with the source's alignment by `sourceAlignedBoxes` (R-5c2), and `placed`
+ * labels drawn line for line where `labelPlacements` says (㉓).
  * `figure-compose.py` copies them out of compose-report.json into compose.json.
  *
  * 🔴 EXPORTED SO A TEST CAN HOLD IT AGAINST `figure-compose.py`'s `COMPOSE_NOTES` tuple: two
@@ -1317,6 +1318,7 @@ export const COMPOSE_NOTE_LISTS = [
   'belowSource',
   'anchorExcluded',
   'sourceAligned',
+  'placed',
 ];
 
 /**
@@ -1330,7 +1332,8 @@ export const COMPOSE_NOTE_LISTS = [
  *   relaid: {key: string, block: number, rule: string, sizePt: number}[],
  *   belowSource: {key: string, block: number, sizePt: number, sourcePt: number}[],
  *   anchorExcluded: {key: string, block: number, changed: boolean}[],
- *   sourceAligned: {key: string, block: number}[]}}
+ *   sourceAligned: {key: string, block: number}[],
+ *   placed: {key: string, block: number, lines: number, sizePt: number}[]}}
  */
 function composeNotesFrom(composeVerdict) {
   return Object.fromEntries(
@@ -2512,6 +2515,7 @@ export async function runFigures(args, deps = {}) {
         belowSourceFigures: figuresWithComposeNote(selected, 'belowSource').length,
         anchorExcludedFigures: figuresWithComposeNote(selected, 'anchorExcluded').length,
         sourceAlignedFigures: figuresWithComposeNote(selected, 'sourceAligned').length,
+        placedFigures: figuresWithComposeNote(selected, 'placed').length,
         artworkEditFigures: figuresWithArtworkEdits(selected).length,
         ringGateFailedFigures: selected.filter((r) => r.ringGateFailed).length,
       }),
@@ -3037,6 +3041,16 @@ export function summarise(result) {
     ...nameList(
       "labels laid out in a box with the source's alignment (sourceAlignedBoxes), by figure",
       noteEntries('sourceAligned', (e) => `${quoted(e.key)} block ${e.block}`)
+    )
+  );
+  // figure register ㉓ — one line per label labelPlacements drew.
+  lines.push(
+    ...nameList(
+      "labels drawn where labelPlacements says ([USER]'s ruling), by figure",
+      noteEntries(
+        'placed',
+        (e) => `${quoted(e.key)} block ${e.block} on ${e.lines} line(s) at ${pt(e.sizePt)} pt`
+      )
     )
   );
   // §C140 '6' R-15a — `figuresWithArtworkEdits`, not `noteEntries`: a prepare fact, and a published

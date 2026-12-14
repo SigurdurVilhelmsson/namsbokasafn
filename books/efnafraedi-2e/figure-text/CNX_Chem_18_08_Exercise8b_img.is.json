@@ -1,12 +1,12 @@
 {
  "version": 1,
  "basename": "CNX_Chem_18_08_Exercise8b_img",
- "renderHash": "18cb7b366cd08067",
- "composedHash": "18cb7b366cd08067",
+ "renderHash": "6f71ea02fd959282",
+ "composedHash": "6f71ea02fd959282",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Trigonal bipyramid": "Þríhyrndur tvípíramídi"
+  "Trigonal bipyramid": "Þríhyrnd tvípýramída"
  },
  "mtJoined": {
   "status": "single-label",

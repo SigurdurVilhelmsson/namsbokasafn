@@ -1,0 +1,152 @@
+[
+ {
+  "url": "/efnafraedi-2e/kafli/04/4-exercises/",
+  "setting": "390-xl-dys",
+  "key": "#fs-idp134745888>mjx-container:0",
+  "hidden_px": 26.7,
+  "width_before": 281.2,
+  "width_after": 302.7,
+  "box": "p",
+  "page_kind": "chapter-end"
+ },
+ {
+  "url": "/efnafraedi-2e/kafli/04/4-exercises/",
+  "setting": "390-dark",
+  "key": "#fs-idp157485296>mjx-container:0",
+  "hidden_px": 10.5,
+  "width_before": 259.3,
+  "width_after": 286.5,
+  "box": "p",
+  "page_kind": "chapter-end"
+ },
+ {
+  "url": "/efnafraedi-2e/svarlykill/14/",
+  "setting": "390",
+  "key": "#fs-idm40951952>mjx-container:0",
+  "hidden_px": 27.9,
+  "width_before": 263.3,
+  "width_after": 290.9,
+  "box": "p",
+  "page_kind": "chapter-end"
+ },
+ {
+  "url": "/efnafraedi-2e/vidauki/L/",
+  "setting": "390-xl-dys",
+  "key": "#fs-idm126797824>mjx-container:4",
+  "hidden_px": 44.9,
+  "width_before": 276.8,
+  "width_after": 345.9,
+  "box": "table",
+  "page_kind": "appendix"
+ },
+ {
+  "url": "/efnafraedi-2e/vidauki/L/",
+  "setting": "390-xl-dys",
+  "key": "#fs-idm126797824>mjx-container:99",
+  "hidden_px": 17.8,
+  "width_before": 255.1,
+  "width_after": 318.8,
+  "box": "table",
+  "page_kind": "appendix"
+ },
+ {
+  "url": "/efnafraedi-2e/vidauki/L/",
+  "setting": "390-xl-dys",
+  "key": "#fs-idm126797824>mjx-container:130",
+  "hidden_px": 21.3,
+  "width_before": 257.9,
+  "width_after": 322.3,
+  "box": "table",
+  "page_kind": "appendix"
+ },
+ {
+  "url": "/efnafraedi-2e/kafli/04/4-1-ad-skrifa-og-stilla-efnajofnur/",
+  "setting": "390-xl-dys",
+  "key": "#fs-idp7305424>mjx-container:3",
+  "hidden_px": 12.1,
+  "width_before": 14.1,
+  "width_after": 17.7,
+  "box": "table",
+  "page_kind": "module"
+ },
+ {
+  "url": "/efnafraedi-2e/kafli/04/4-1-ad-skrifa-og-stilla-efnajofnur/",
+  "setting": "390-xl-dys",
+  "key": "#fs-idp140513680>mjx-container:5",
+  "hidden_px": 13.1,
+  "width_before": 14.1,
+  "width_after": 17.7,
+  "box": "table",
+  "page_kind": "module"
+ },
+ {
+  "url": "/efnafraedi-2e/kafli/03/3-1-formulumassi-og-molhugtakid/",
+  "setting": "1280-narrow-xl-dys",
+  "key": "#fs-idp17650992>mjx-container:4",
+  "hidden_px": 48.2,
+  "width_before": 14.1,
+  "width_after": 17.7,
+  "box": "table",
+  "page_kind": "module"
+ },
+ {
+  "url": "/efnafraedi-2e/kafli/12/12-exercises/",
+  "setting": "1280-narrow-xl-dys",
+  "key": "#fs-idp16941152>mjx-container:2",
+  "hidden_px": 139.7,
+  "width_before": 14,
+  "width_after": 18.9,
+  "box": "table",
+  "page_kind": "chapter-end"
+ },
+ {
+  "url": "/efnafraedi-2e/kafli/12/12-exercises/",
+  "setting": "390",
+  "key": "#fs-idp72766816>mjx-container:11",
+  "hidden_px": 15,
+  "width_before": 12.7,
+  "width_after": 14,
+  "box": "table",
+  "page_kind": "chapter-end"
+ },
+ {
+  "url": "/efnafraedi-2e/kafli/12/12-exercises/",
+  "setting": "390",
+  "key": "#fs-idm155842464>mjx-container:3",
+  "hidden_px": 10,
+  "width_before": 12.7,
+  "width_after": 14,
+  "box": "table",
+  "page_kind": "chapter-end"
+ },
+ {
+  "url": "/efnafraedi-2e/kafli/10/10-6-grindargerdir-i-kristalkenndum-fastefnum/",
+  "setting": "390-dark",
+  "key": "#fs-idp26891808>mjx-container:0",
+  "hidden_px": 8.5,
+  "width_before": 312.5,
+  "width_after": 312.5,
+  "box": "p",
+  "page_kind": "module"
+ },
+ {
+  "url": "/efnafraedi-2e/kafli/05/5-3-vermi/",
+  "setting": "1280-narrow-xl-dys",
+  "key": "#fs-idp185934944>mjx-container:1",
+  "hidden_px": 25.5,
+  "width_before": 547.5,
+  "width_after": 547.5,
+  "box": "p",
+  "page_kind": "module"
+ },
+ {
+  "url": "/efnafraedi-2e/kafli/10/10-6-grindargerdir-i-kristalkenndum-fastefnum/",
+  "setting": "390",
+  "key": "#fs-idp26891808>mjx-container:0",
+  "hidden_px": 8.5,
+  "width_before": 312.5,
+  "width_after": 312.5,
+  "box": "p",
+  "page_kind": "module"
+ }
+]

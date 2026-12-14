@@ -1,12 +1,12 @@
 {
  "version": 1,
  "basename": "CNX_Chem_00_EE_Density_img",
- "renderHash": "201a5340a7c51a88",
- "composedHash": "201a5340a7c51a88",
+ "renderHash": "ffc96ee8261926e1",
+ "composedHash": "ffc96ee8261926e1",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "Temperature (°C)": "Hiti (°C)",
+  "Temperature (°C)": "Hitastig (°C)",
   "Density (kg/m3)": "Eðlismassi (kg/m3)",
   "Density of Water as a Function of Temperature": "Eðlismassi vatns sem fall af hitastigi"
  },

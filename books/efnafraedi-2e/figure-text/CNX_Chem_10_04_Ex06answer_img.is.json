@@ -1,12 +1,12 @@
 {
  "version": 1,
  "basename": "CNX_Chem_10_04_Ex06answer_img",
- "renderHash": "34629af2a856cdd1",
- "composedHash": "34629af2a856cdd1",
+ "renderHash": "a43620d410a50e01",
+ "composedHash": "a43620d410a50e01",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
-  "65 atm": "65 loftþrýstingseiningar",
+  "65 atm": "65 atm",
   "Full": "Fullt",
   "Empty": "Tómt",
   "Amount released": "Magn sem var sleppt"

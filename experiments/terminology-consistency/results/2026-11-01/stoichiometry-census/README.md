@@ -18,7 +18,7 @@ by sense.
 | `stoich-census.json` | 132 English records with *stoichiometr…*. 78 match the `stoichiometry` ruling, and 74 of those were candidates under the unsensed ruling (the other 4, three titles and a section list item, already carry *hlutfallaefnafræði*). The 54 it does not match hold only *stoichiometric* (51), *nonstoichiometric* (2) or the plural *stoichiometries* (1, ch10, a ratio use). 15 of them match `stoichiometric factor`; 39 match no ruling. |
 | `build-stoich-page.py`, `stoich-template.html` → `stoich-sense-check.html` | The review page builder: `python3 -I build-stoich-page.py stoich-census.json stoich-template.html <page.html> <items.json>`. A re-run reproduced the page and `stoich-items.json` byte for byte. The proposed sort is Claude's reading of each English context: the `TOPIC`, `MIXED` and `HEAD` sets in the builder, with everything else ratio. |
 | `stoich-items.json` | The page's 78 items with the proposed sense. |
-| `db/` | The page's database as [USER] left it, saved verbatim with `ArtifactData` (`out_dir`). The published page is https://claude.ai/artifact/89arx1KmEAHcJoZMwxR5M5. |
+| `db/` | The page's database as [USER] left it, saved verbatim with `ArtifactData` (`out_dir`). The published page is (link removed). |
 | `final_sort.py` → `final-sort-2026-11-01.json` | Applies [USER]'s confirmed flips to the proposal. It refuses if a flip document and its group's confirmed `flipped` list disagree; a control with one flip removed from a list refused as expected. |
 
 ## Result

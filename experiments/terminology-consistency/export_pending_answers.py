@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Freeze [USER]'s answers to the stage 1 page's *Pending edits* tab (plan 2026-10-10, item 1.6).
 
-The page (https://claude.ai/artifact/DgVvKPCVcWMaHsM9NVtF3w, Version 6, built at 526bd4cee) asked
+The page (Version 6, built at 526bd4cee) asked
 [USER] to rule apply or drop on the 10 `clean` rows of prod's pending chemistry edits: the rows
 whose `original_content` equals the current September MT, so the edit applies to the text it was
 made on. Answers live in the page's `stage1_pending` collection as `{choice: apply|drop, note}`,

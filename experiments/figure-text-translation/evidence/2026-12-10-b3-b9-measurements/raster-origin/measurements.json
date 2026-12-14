@@ -1,0 +1,436 @@
+{
+ "date": "2026-12-10",
+ "tools": {
+  "pdftocairo": "26.01.0 (poppler 26.01.0-2ubuntu0.3)",
+  "cairo": "1.18.4",
+  "gs": "10.06.0~dfsg-3ubuntu1.2"
+ },
+ "control": {
+  "CNX_Chem_01_01_Electrolys": {
+   "byte_identical_to_committed_media": true,
+   "sha256_16": "b0d36e1b19de59af",
+   "ring_census_candidates": 0
+  },
+  "CNX_Chem_01_04_CylGold": {
+   "byte_identical_to_committed_media": true,
+   "sha256_16": "cf4c689c993cade1",
+   "ring_census_candidates": 0
+  },
+  "CNX_Chem_01_04_CylRebar": {
+   "byte_identical_to_committed_media": true,
+   "sha256_16": "49a9ed5c009f2a15",
+   "ring_census_candidates": 0
+  },
+  "CNX_Chem_01_05_Measure": {
+   "byte_identical_to_committed_media": true,
+   "sha256_16": "a7bf0a0023ed4be7",
+   "ring_census_candidates": 0
+  },
+  "CNX_Chem_02_01_Dalton3": {
+   "byte_identical_to_committed_media": true,
+   "sha256_16": "df677ab1d1b7864a",
+   "ring_census_candidates": 0
+  },
+  "CNX_Chem_04_05_combustion": {
+   "byte_identical_to_committed_media": true,
+   "sha256_16": "645c7d4ee3755c01",
+   "ring_census_candidates": 0
+  },
+  "CNX_Chem_09_01_Barometer": {
+   "byte_identical_to_committed_media": true,
+   "sha256_16": "92d9cd40aa1983fe",
+   "ring_census_candidates": 0
+  },
+  "CNX_Chem_09_03_BoylesLaw1": {
+   "byte_identical_to_committed_media": true,
+   "sha256_16": "b0789ccf4ac98ee3",
+   "ring_census_candidates": 0
+  },
+  "CNX_Chem_12_03_OzoneHole": {
+   "byte_identical_to_committed_media": true,
+   "sha256_16": "8f2c50d52ba57663",
+   "ring_census_candidates": 0
+  },
+  "CNX_Chem_18_05_Electrolys": {
+   "byte_identical_to_committed_media": true,
+   "sha256_16": "e64f93b46498f135",
+   "ring_census_candidates": 0
+  }
+ },
+ "arms": {
+  "base": {
+   "arm": "base",
+   "argv": [
+    "pdftocairo",
+    "-svg",
+    "-noshrink",
+    "-nocenter"
+   ],
+   "pdftocairo_exit": 0,
+   "pdftocairo_stderr": "",
+   "raw_svg_bytes": 919611,
+   "raw_svg_sha": "564b9d9aa4fcd63d",
+   "artwork_svg_bytes": 919611,
+   "artwork_svg_sha": "564b9d9aa4fcd63d",
+   "guard": "PASS (None)",
+   "figweight": {
+    "rasterise": false,
+    "why": "0.9 MB, 2,219 elements, 524 tiles \u2014 vector",
+    "metrics": {
+     "bytes": 919611,
+     "paths": 1134,
+     "clipPaths": 1085,
+     "tiles": 524,
+     "localFeImages": 0,
+     "vectorElements": 2219
+    }
+   },
+   "ring_census": {
+    "candidates": []
+   },
+   "compose_exit": 0,
+   "compose_json": {
+    "unformatted": 0,
+    "overflow": 0,
+    "localized": 0,
+    "containerErrors": 0,
+    "held": 0,
+    "relaid": 0,
+    "belowSource": 0,
+    "anchorExcluded": 0,
+    "sourceAligned": 0
+   },
+   "translated_bytes": 944388,
+   "translated_sha": "b0d36e1b19de59af",
+   "compose_stdout_tail": [
+    "wrote out/translated.svg  (944388 bytes)  [vector: 0.9 MB, 2,219 elements, 524 tiles \u2014 vector]",
+    "wrote out/translated.png",
+    "wrote out/compose-report.json  (3 translated, 5 english-kept)"
+   ]
+  },
+  "paper4x": {
+   "arm": "paper4x",
+   "argv": [
+    "pdftocairo",
+    "-svg",
+    "-noshrink",
+    "-nocenter",
+    "-paperw",
+    "1728",
+    "-paperh",
+    "1122",
+    "-expand"
+   ],
+   "pdftocairo_exit": 0,
+   "pdftocairo_stderr": "",
+   "raw_svg_bytes": 955236,
+   "raw_svg_sha": "0c1b4a4cbae46abe",
+   "artwork_svg_bytes": 955236,
+   "artwork_svg_sha": "0c1b4a4cbae46abe",
+   "guard": "artwork.svg transform is not the <text> coordinate system: `pdftocairo -svg -noshrink -nocenter -paperw 1728 -paperh 1122 -expand` draws page point (388.800, 56.051) at (1009.801, 582.309), expected (388.800, 224.204); worst 716.855 pt, x scale 2.597227, page 432 x 280.255 pt. The artwork would be drawn displaced under correctly placed labels (see svgfix.PDFTOCAIRO_SVG_FLAGS).",
+   "figweight": {
+    "rasterise": false,
+    "why": "0.9 MB, 2,217 elements, 524 tiles \u2014 vector",
+    "metrics": {
+     "bytes": 955236,
+     "paths": 1133,
+     "clipPaths": 1084,
+     "tiles": 524,
+     "localFeImages": 0,
+     "vectorElements": 2217
+    }
+   },
+   "ring_census": {
+    "candidates": []
+   },
+   "compose_exit": 0,
+   "compose_json": {
+    "unformatted": 0,
+    "overflow": 0,
+    "localized": 0,
+    "containerErrors": 0,
+    "held": 0,
+    "relaid": 0,
+    "belowSource": 0,
+    "anchorExcluded": 0,
+    "sourceAligned": 0
+   },
+   "translated_bytes": 980013,
+   "translated_sha": "190c4a44b37e8a18",
+   "compose_stdout_tail": [
+    "wrote out/translated.svg  (980013 bytes)  [vector: 0.9 MB, 2,217 elements, 524 tiles \u2014 vector]",
+    "wrote out/translated.png",
+    "wrote out/compose-report.json  (3 translated, 5 english-kept)"
+   ]
+  },
+  "r150": {
+   "arm": "r150",
+   "argv": [
+    "pdftocairo",
+    "-svg",
+    "-noshrink",
+    "-nocenter",
+    "-r",
+    "150"
+   ],
+   "pdftocairo_exit": 0,
+   "pdftocairo_stderr": "",
+   "raw_svg_bytes": 919611,
+   "raw_svg_sha": "564b9d9aa4fcd63d",
+   "artwork_svg_bytes": 919611,
+   "artwork_svg_sha": "564b9d9aa4fcd63d",
+   "guard": "PASS (None)",
+   "figweight": {
+    "rasterise": false,
+    "why": "0.9 MB, 2,219 elements, 524 tiles \u2014 vector",
+    "metrics": {
+     "bytes": 919611,
+     "paths": 1134,
+     "clipPaths": 1085,
+     "tiles": 524,
+     "localFeImages": 0,
+     "vectorElements": 2219
+    }
+   },
+   "ring_census": {
+    "candidates": []
+   },
+   "compose_exit": 0,
+   "compose_json": {
+    "unformatted": 0,
+    "overflow": 0,
+    "localized": 0,
+    "containerErrors": 0,
+    "held": 0,
+    "relaid": 0,
+    "belowSource": 0,
+    "anchorExcluded": 0,
+    "sourceAligned": 0
+   },
+   "translated_bytes": 944388,
+   "translated_sha": "b0d36e1b19de59af",
+   "compose_stdout_tail": [
+    "wrote out/translated.svg  (944388 bytes)  [vector: 0.9 MB, 2,219 elements, 524 tiles \u2014 vector]",
+    "wrote out/translated.png",
+    "wrote out/compose-report.json  (3 translated, 5 english-kept)"
+   ]
+  },
+  "r300": {
+   "arm": "r300",
+   "argv": [
+    "pdftocairo",
+    "-svg",
+    "-noshrink",
+    "-nocenter",
+    "-r",
+    "300"
+   ],
+   "pdftocairo_exit": 0,
+   "pdftocairo_stderr": "",
+   "raw_svg_bytes": 919611,
+   "raw_svg_sha": "564b9d9aa4fcd63d",
+   "artwork_svg_bytes": 919611,
+   "artwork_svg_sha": "564b9d9aa4fcd63d",
+   "guard": "PASS (None)",
+   "figweight": {
+    "rasterise": false,
+    "why": "0.9 MB, 2,219 elements, 524 tiles \u2014 vector",
+    "metrics": {
+     "bytes": 919611,
+     "paths": 1134,
+     "clipPaths": 1085,
+     "tiles": 524,
+     "localFeImages": 0,
+     "vectorElements": 2219
+    }
+   },
+   "ring_census": {
+    "candidates": []
+   },
+   "compose_exit": 0,
+   "compose_json": {
+    "unformatted": 0,
+    "overflow": 0,
+    "localized": 0,
+    "containerErrors": 0,
+    "held": 0,
+    "relaid": 0,
+    "belowSource": 0,
+    "anchorExcluded": 0,
+    "sourceAligned": 0
+   },
+   "translated_bytes": 944388,
+   "translated_sha": "b0d36e1b19de59af",
+   "compose_stdout_tail": [
+    "wrote out/translated.svg  (944388 bytes)  [vector: 0.9 MB, 2,219 elements, 524 tiles \u2014 vector]",
+    "wrote out/translated.png",
+    "wrote out/compose-report.json  (3 translated, 5 english-kept)"
+   ]
+  },
+  "r600": {
+   "arm": "r600",
+   "argv": [
+    "pdftocairo",
+    "-svg",
+    "-noshrink",
+    "-nocenter",
+    "-r",
+    "600"
+   ],
+   "pdftocairo_exit": 0,
+   "pdftocairo_stderr": "",
+   "raw_svg_bytes": 919611,
+   "raw_svg_sha": "564b9d9aa4fcd63d",
+   "artwork_svg_bytes": 919611,
+   "artwork_svg_sha": "564b9d9aa4fcd63d",
+   "guard": "PASS (None)",
+   "figweight": {
+    "rasterise": false,
+    "why": "0.9 MB, 2,219 elements, 524 tiles \u2014 vector",
+    "metrics": {
+     "bytes": 919611,
+     "paths": 1134,
+     "clipPaths": 1085,
+     "tiles": 524,
+     "localFeImages": 0,
+     "vectorElements": 2219
+    }
+   },
+   "ring_census": {
+    "candidates": []
+   },
+   "compose_exit": 0,
+   "compose_json": {
+    "unformatted": 0,
+    "overflow": 0,
+    "localized": 0,
+    "containerErrors": 0,
+    "held": 0,
+    "relaid": 0,
+    "belowSource": 0,
+    "anchorExcluded": 0,
+    "sourceAligned": 0
+   },
+   "translated_bytes": 944388,
+   "translated_sha": "b0d36e1b19de59af",
+   "compose_stdout_tail": [
+    "wrote out/translated.svg  (944388 bytes)  [vector: 0.9 MB, 2,219 elements, 524 tiles \u2014 vector]",
+    "wrote out/translated.png",
+    "wrote out/compose-report.json  (3 translated, 5 english-kept)"
+   ]
+  },
+  "r72": {
+   "arm": "r72",
+   "argv": [
+    "pdftocairo",
+    "-svg",
+    "-noshrink",
+    "-nocenter",
+    "-r",
+    "72"
+   ],
+   "pdftocairo_exit": 0,
+   "pdftocairo_stderr": "",
+   "raw_svg_bytes": 919611,
+   "raw_svg_sha": "564b9d9aa4fcd63d",
+   "artwork_svg_bytes": 919611,
+   "artwork_svg_sha": "564b9d9aa4fcd63d",
+   "guard": "PASS (None)",
+   "figweight": {
+    "rasterise": false,
+    "why": "0.9 MB, 2,219 elements, 524 tiles \u2014 vector",
+    "metrics": {
+     "bytes": 919611,
+     "paths": 1134,
+     "clipPaths": 1085,
+     "tiles": 524,
+     "localFeImages": 0,
+     "vectorElements": 2219
+    }
+   },
+   "ring_census": {
+    "candidates": []
+   },
+   "compose_exit": 0,
+   "compose_json": {
+    "unformatted": 0,
+    "overflow": 0,
+    "localized": 0,
+    "containerErrors": 0,
+    "held": 0,
+    "relaid": 0,
+    "belowSource": 0,
+    "anchorExcluded": 0,
+    "sourceAligned": 0
+   },
+   "translated_bytes": 944388,
+   "translated_sha": "b0d36e1b19de59af",
+   "compose_stdout_tail": [
+    "wrote out/translated.svg  (944388 bytes)  [vector: 0.9 MB, 2,219 elements, 524 tiles \u2014 vector]",
+    "wrote out/translated.png",
+    "wrote out/compose-report.json  (3 translated, 5 english-kept)"
+   ]
+  },
+  "scaledpdf4": {
+   "arm": "scaledpdf4",
+   "argv": [
+    "pdftocairo",
+    "-svg",
+    "-noshrink",
+    "-nocenter"
+   ],
+   "pdftocairo_exit": 0,
+   "pdftocairo_stderr": "",
+   "raw_svg_bytes": 978740,
+   "raw_svg_sha": "2d56e52bdb5c7302",
+   "artwork_svg_bytes": 978740,
+   "artwork_svg_sha": "2d56e52bdb5c7302",
+   "guard": "PASS (None)",
+   "figweight": {
+    "rasterise": false,
+    "why": "0.9 MB, 2,219 elements, 524 tiles \u2014 vector",
+    "metrics": {
+     "bytes": 978740,
+     "paths": 1134,
+     "clipPaths": 1085,
+     "tiles": 524,
+     "localFeImages": 0,
+     "vectorElements": 2219
+    }
+   },
+   "ring_census": {
+    "candidates": []
+   },
+   "compose_exit": 0,
+   "compose_json": {
+    "unformatted": 0,
+    "overflow": 0,
+    "localized": 0,
+    "containerErrors": 0,
+    "held": 0,
+    "relaid": 0,
+    "belowSource": 0,
+    "anchorExcluded": 0,
+    "sourceAligned": 0
+   },
+   "translated_bytes": 1003517,
+   "translated_sha": "7ba18fbaf02d7c54",
+   "compose_stdout_tail": [
+    "wrote out/translated.svg  (1003517 bytes)  [vector: 0.9 MB, 2,219 elements, 524 tiles \u2014 vector]",
+    "wrote out/translated.png",
+    "wrote out/compose-report.json  (3 translated, 5 english-kept)"
+   ]
+  }
+ },
+ "speck_count_chromium_784css_dsf2": {
+  "T12": {
+   "1x_device": 225,
+   "4x_device": 526
+  },
+  "T20": {
+   "1x_device": 183,
+   "4x_device": 252
+  }
+ },
+ "poppler_png_filter_on_72ppi_image": "bilinear at <=280 dpi (x3.89); NEAREST at >=288 dpi (x4.00+): MAD vs NEAREST 0.00 at 288 and 600 dpi"
+}

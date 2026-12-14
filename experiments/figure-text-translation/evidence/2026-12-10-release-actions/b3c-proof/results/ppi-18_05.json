@@ -1,0 +1,38 @@
+{
+ "committed": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/effect-final/ppi/committed/CNX_Chem_18_05_Electrolys_IS.draws.json",
+ "after": "/home/siggi/.cache/namsbokasafn-audit/2026-12-10-b1b3/electrolys-build/scratch/proof/effect-final/ppi/after-18_05/translated.draws.json",
+ "draws": 524,
+ "inMaskDraws": 516,
+ "grown": 511,
+ "grownAllInMask": true,
+ "grownMinPxPerPtAfter": 4.0,
+ "grownMaxPxPerPtBefore": 1.0,
+ "inMaskAtOrAbove3.70After": 513,
+ "inMaskAtOrAbove3.70Before": 2,
+ "inMaskUnder3.70After": [
+  [
+   "source-3651",
+   [
+    77.0,
+    202.0
+   ],
+   1.0
+  ],
+  [
+   "source-3657",
+   [
+    80.0,
+    197.0
+   ],
+   1.0
+  ],
+  [
+   "source-3673",
+   [
+    76.0,
+    203.0
+   ],
+   1.0
+  ]
+ ]
+}

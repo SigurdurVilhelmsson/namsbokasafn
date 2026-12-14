@@ -85,11 +85,6 @@
     "extension": ".svg"
   },
   {
-    "originalImage": "CNX_Chem_01_05_Measure",
-    "outputName": "CNX_Chem_01_05_Measure_IS.svg",
-    "extension": ".svg"
-  },
-  {
     "originalImage": "CNX_Chem_01_05_SigDigits1_img",
     "outputName": "CNX_Chem_01_05_SigDigits1_img_IS.svg",
     "extension": ".svg"
@@ -1080,11 +1075,6 @@
     "extension": ".svg"
   },
   {
-    "originalImage": "CNX_Chem_07_06_CHCl3_img",
-    "outputName": "CNX_Chem_07_06_CHCl3_img_IS.svg",
-    "extension": ".svg"
-  },
-  {
     "originalImage": "CNX_Chem_07_06_CS3a_img",
     "outputName": "CNX_Chem_07_06_CS3a_img_IS.svg",
     "extension": ".svg"
@@ -1810,11 +1800,6 @@
     "extension": ".svg"
   },
   {
-    "originalImage": "CNX_Chem_12_04_Exercise02_img",
-    "outputName": "CNX_Chem_12_04_Exercise02_img_IS.svg",
-    "extension": ".svg"
-  },
-  {
     "originalImage": "CNX_Chem_12_04_FrstOKin",
     "outputName": "CNX_Chem_12_04_FrstOKin_IS.svg",
     "extension": ".svg"
@@ -2170,11 +2155,6 @@
     "extension": ".svg"
   },
   {
-    "originalImage": "CNX_Chem_15_02_CuCN2-_img",
-    "outputName": "CNX_Chem_15_02_CuCN2-_img_IS.svg",
-    "extension": ".svg"
-  },
-  {
     "originalImage": "CNX_Chem_15_02_Displace_img",
     "outputName": "CNX_Chem_15_02_Displace_img_IS.svg",
     "extension": ".svg"
@@ -2197,11 +2177,6 @@
   {
     "originalImage": "CNX_Chem_15_03_AgBr_img",
     "outputName": "CNX_Chem_15_03_AgBr_img_IS.svg",
-    "extension": ".svg"
-  },
-  {
-    "originalImage": "CNX_Chem_15_03_hydronium_img",
-    "outputName": "CNX_Chem_15_03_hydronium_img_IS.svg",
     "extension": ".svg"
   },
   {
@@ -2370,11 +2345,6 @@
     "extension": ".svg"
   },
   {
-    "originalImage": "CNX_Chem_18_05_AmmonDeriv_img",
-    "outputName": "CNX_Chem_18_05_AmmonDeriv_img_IS.svg",
-    "extension": ".svg"
-  },
-  {
     "originalImage": "CNX_Chem_18_05_Electrolys",
     "outputName": "CNX_Chem_18_05_Electrolys_IS.svg",
     "extension": ".svg"
@@ -2502,11 +2472,6 @@
   {
     "originalImage": "CNX_Chem_18_11_Exercise4e_img",
     "outputName": "CNX_Chem_18_11_Exercise4e_img_IS.svg",
-    "extension": ".svg"
-  },
-  {
-    "originalImage": "CNX_Chem_19_01_Oxistatra",
-    "outputName": "CNX_Chem_19_01_Oxistatra_IS.svg",
     "extension": ".svg"
   },
   {
@@ -3420,11 +3385,6 @@
     "extension": ".svg"
   },
   {
-    "originalImage": "CNX_Chem_06_03_Oshapes",
-    "outputName": "CNX_Chem_06_03_Oshapes_IS.svg",
-    "extension": ".svg"
-  },
-  {
     "originalImage": "CNX_Chem_08_04_Band",
     "outputName": "CNX_Chem_08_04_Band_IS.svg",
     "extension": ".svg"
@@ -3477,11 +3437,6 @@
   {
     "originalImage": "CNX_Chem_10_06_ConDec",
     "outputName": "CNX_Chem_10_06_ConDec_IS.svg",
-    "extension": ".svg"
-  },
-  {
-    "originalImage": "CNX_Chem_12_04_HPerDcmp",
-    "outputName": "CNX_Chem_12_04_HPerDcmp_IS.svg",
     "extension": ".svg"
   },
   {

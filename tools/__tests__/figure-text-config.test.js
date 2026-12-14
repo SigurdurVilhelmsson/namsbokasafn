@@ -41,6 +41,9 @@ describe('figure-text-config (§C140 ㊵)', () => {
       'heldBlockValues',
       'anchorExclusions',
       'artworkEdits',
+      'sourceAlignedBoxes',
+      'maskSupersample',
+      'labelPlacements',
     ]) {
       const t = cfg[key];
       expect(t !== null && typeof t === 'object' && !Array.isArray(t), key).toBe(true);
@@ -86,13 +89,21 @@ describe('figure-text-config (§C140 ㊵)', () => {
     expect(doc).toMatch(/COMPOSER_TABLES_PIN/);
   });
 
-  // §C140 '6' R-15a — the doc string is where an operator learns what an artwork edit is: the four ops,
+  // §C140 '6' R-15a — the doc string is where an operator learns what an artwork edit is: the six ops (four
+  // of '6' plus ㉓'s drop-form and outline-text),
   // where they are applied (figure-prepare.py, on the STAGED PDF), the coordinate frame, the same
   // COMPOSER_VERSION route as heldBlockValues, the pin that enforces it, and no --force recipe.
-  it('documents artworkEdits: the four ops, figure-prepare.py, PDF page space, the COMPOSER_VERSION route, no --force', () => {
+  it('documents artworkEdits: the six ops, figure-prepare.py, PDF page space, the COMPOSER_VERSION route, no --force', () => {
     const doc = loadFigureTextConfig()._artworkEdits;
     expect(typeof doc).toBe('string');
-    for (const op of ['move-paths', 'move-edge', 'move-text', 'move-line-end'])
+    for (const op of [
+      'move-paths',
+      'move-edge',
+      'move-text',
+      'move-line-end',
+      'drop-form',
+      'outline-text',
+    ])
       expect(doc, op).toContain(op);
     expect(doc).toContain('figure-prepare.py');
     expect(doc).toContain('PDF page space');
@@ -119,8 +130,43 @@ describe('figure-text-config (§C140 ㊵)', () => {
     expect(doc).not.toMatch(/--force/);
   });
 
-  // §C140 '6' G6 — THE PIXEL-TABLE PIN. heldBlockValues, artworkEdits, anchorExclusions and
-  // sourceAlignedBoxes (R-5c2) change a
+  // §C140 B3 — the doc string says what an entry does and where the decision about it lives: [USER]'s
+  // ruling B3c in the campaign register. It carries no status (status lives in the register only), the
+  // composer-version matter and its pin, and no --force recipe.
+  it('documents maskSupersample: the redraw, B3c in the register, no status, the pin, no --force', () => {
+    const doc = loadFigureTextConfig()._maskSupersample;
+    expect(typeof doc).toBe('string');
+    expect(doc).toMatch(/\{basename: \{"factor": <int>, "reason": "<ruling citation>"\}\}/);
+    expect(doc).toMatch(/soft-mask images pdftocairo GENERATES/);
+    expect(doc).toMatch(/every other element of its artwork\.svg byte-identical/);
+    expect(doc).toContain("[USER]'s ruling B3c");
+    expect(doc).toContain('docs/plans/2026-07-21-post-item17-followup-campaign.md');
+    expect(doc).toMatch(/OUTSIDE renderHash and composedVersion/);
+    expect(doc).toMatch(/COMPOSER_VERSION matter/);
+    expect(doc).toMatch(/COMPOSER_TABLES_PIN/);
+    expect(doc).not.toMatch(/\bopen|pending|\bruled\b/i);
+    expect(doc).not.toMatch(/--force/);
+  });
+
+  // figure register ㉓ — the doc string says what an entry does, whose ruling put it there, what is refused, and the
+  // route: the pin, the version matter, no status and no --force recipe.
+  it('documents labelPlacements: line for line, the ruling, the refusals, the pin, no status, no --force', () => {
+    const doc = loadFigureTextConfig()._labelPlacements;
+    expect(typeof doc).toBe('string');
+    expect(doc).toMatch(/\{basename: \{blockKey: \{align, reason/);
+    expect(doc).toMatch(/LINE FOR LINE/);
+    expect(doc).toContain('[USER] 2026-12-12');
+    expect(doc).toContain('docs/plans/2026-07-21-post-item17-followup-campaign.md');
+    expect(doc).toMatch(/refuses the figure/);
+    expect(doc).toMatch(/OUTSIDE renderHash and composedVersion/);
+    expect(doc).toMatch(/COMPOSER_VERSION matter/);
+    expect(doc).toMatch(/COMPOSER_TABLES_PIN/);
+    expect(doc).not.toMatch(/\bopen|pending/i);
+    expect(doc).not.toMatch(/--force/);
+  });
+
+  // §C140 '6' G6 — THE PIXEL-TABLE PIN. heldBlockValues, artworkEdits, anchorExclusions,
+  // sourceAlignedBoxes (R-5c2), maskSupersample (§C140 B3), labelPlacements (figure register ㉓) and artworkPins change a
   // figure's composed pixels while sitting OUTSIDE renderHash and composedVersion, so nothing marks a
   // figure stale when one of them changes. Their documented route for a figure WITH a sidecar is the
   // next COMPOSER_VERSION bump; this pin is what makes a change that skips that route go red. It
@@ -150,20 +196,66 @@ describe('figure-text-config (§C140 ㊵)', () => {
     // R-5c2 sourceAlignedBoxes. Nitrogen's entry was added to THIS bump's own table before '6'
     // merged or composed anything for real (PR-B step 7 not yet run) — response 1, not a re-pin of
     // a version already in use.
+    // maskSupersample (§C140 B3) re-pinned here as an EMPTY table added — a legal re-pin (response 2),
+    // as sourceAlignedBoxes was under '5'. Which figures may carry an entry, and by which route, is
+    // [USER]'s ruling B3c (the campaign register's 2026-12-10 ⏭ entry for B1 to B3).
+    // 🔴 THEN RE-PINNED UNDER '6' OUTSIDE BOTH RESPONSES ABOVE, BY [USER]'S WRITTEN EXCEPTION — B3c,
+    // 2026-12-10, "two files by written exception": maskSupersample entries for
+    // CNX_Chem_01_01_Electrolys and CNX_Chem_18_05_Electrolys (factor 4). The two figures, and only
+    // they, are recomposed by name, one chapter at a time (`node tools/figure-run.js --book efnafraedi-2e
+    // --chapter 1 --figure CNX_Chem_01_01_Electrolys --stale --force`, then the same for chapter 18 and
+    // CNX_Chem_18_05_Electrolys; --stale refuses to buy, and --force must always name --figure),
+    // and COMPOSER_VERSION stays '6'. This is not a precedent for response 2: the documented route
+    // (a '7' bump that recomposes every figure) is [USER]'s to schedule after the sync. To undo it:
+    // remove the two entries, pin '44136fa355b3678a' again, recompose the two by name and re-render
+    // chapters 1 and 18.
+    // labelPlacements (㉓) re-pinned here as an EMPTY table added — response 2.
+    // 🔴 THEN RE-PINNED AGAIN OUTSIDE BOTH RESPONSES, ON [USER]'S DISPLAY-CASE RULINGS OF 2026-12-12 (the
+    // campaign register's entry of that date): labelPlacements is filled, and artworkEdits gains
+    // CNX_Chem_21_06_IonRadSpec (drop-form) and CNX_Chem_10_05_Carbon (outline-text). For all but six of
+    // these figures the ruling page said that the fix is, or may need, work on the drawing tool and a new
+    // drawing of that picture, and [USER] ruled "fix". The six (01_04_Volume, 06_03_Electrnin,
+    // 12_07_CatReCoDig, 18_11_Exercise4d_img, 21_03_CarbonDate, 21_06_Exposure1) were ruled for their words
+    // only: the entry makes the ruled words fit, and the PR names them for [USER]. Only figures of those
+    // rulings are recomposed, by name, and COMPOSER_VERSION stays '6': no other figure's picture changes. This is not a
+    // precedent for response 2 either. To undo it: remove the labelPlacements entries and the two
+    // artworkEdits entries, pin '44136fa355b3678a' and '135dc01f4251b654' again, and recompose those
+    // figures by name.
+    // artworkPins joined the list in the same branch, with four entries. The two ICETable pins came with
+    // their figures' first sidecars. CNX_Chem_02_03_MassSpec's and CNX_Chem_06_02_Hlevels' are part of the
+    // same rulings: both figures were recomposed by name from the file the pin names. To undo those:
+    // remove the two pins, pin the digest of the two that are left, and recompose the two by name.
+    // 🔴 AND ONCE MORE THE SAME WAY, THE SAME DAY: [USER] ruled "fix" on five pictures the eye check had
+    // reported (the register's entry of that date quotes the ruling). labelPlacements gains
+    // CNX_Chem_04_03_moleratio2_img, CNX_Chem_10_07_XRyDiff2 and CNX_Chem_21_01_BindEnergy, artworkEdits
+    // CNX_Chem_21_01_BindEnergy, and artworkPins CNX_Chem_04_03_moleratio2_img. The other two of the five,
+    // CNX_Chem_11_04_LabDistill and CNX_Chem_18_02_DownsCell, needed only a line break in their label file.
+    // The five were recomposed by name and COMPOSER_VERSION stays '6'. To undo it: remove those entries;
+    // pin 'ff90c8f7d0ef336c', 'cfff0d7ac05b416b' and '2ca6c33969bdeb98' again; take the line breaks out of
+    // the three label files that have one, and set each file's renderHash with computeRenderHash, since a
+    // redraw only copies that hash; commit that, name the commit in RULING_COMMITS
+    // (tools/lib/figure-sidecar-rulings.js) and run tools/figure-sidecar-rulings.js --write; recompose the
+    // five by name; and re-render chapters 4, 10, 11, 18 and 21.
     6: {
       heldBlockValues: '17769c441323814e',
-      artworkEdits: '135dc01f4251b654',
+      artworkEdits: 'b9b4742c27b1f66f',
       anchorExclusions: 'f1a929f8f6199a57',
       sourceAlignedBoxes: '2ca51092578564eb',
+      maskSupersample: '0a692c3f118ad2e5',
+      labelPlacements: 'c94b7fe55f37ab2c',
+      artworkPins: 'cc970e4b6dc42e23',
     },
   };
 
-  it('COMPOSER_PIXEL_TABLES names the four pixel tables', () => {
+  it('COMPOSER_PIXEL_TABLES names the seven pixel tables', () => {
     expect(COMPOSER_PIXEL_TABLES).toEqual([
       'heldBlockValues',
       'artworkEdits',
       'anchorExclusions',
       'sourceAlignedBoxes',
+      'maskSupersample',
+      'labelPlacements',
+      'artworkPins',
     ]);
   });
 
@@ -232,6 +324,27 @@ describe('figure-text-config (§C140 ㊵)', () => {
         'sourceAlignedBoxes',
         (c) => {
           c.sourceAlignedBoxes = { [withSidecar]: 'QZX reason' };
+        },
+      ],
+      [
+        'maskSupersample: an entry for a sidecar figure',
+        'maskSupersample',
+        (c) => {
+          c.maskSupersample = { [withSidecar]: { factor: 4, reason: 'QZX reason' } };
+        },
+      ],
+      [
+        'labelPlacements: an entry for a sidecar figure',
+        'labelPlacements',
+        (c) => {
+          c.labelPlacements = { [withSidecar]: { 'a|b': { align: 'left', reason: 'QZX' } } };
+        },
+      ],
+      [
+        'artworkPins: a pin taken away from a sidecar figure',
+        'artworkPins',
+        (c) => {
+          delete c.artworkPins.CNX_Chem_02_03_MassSpec;
         },
       ],
     ])('a change in %s moves the digest and names its table', (_label, table, mutate) => {

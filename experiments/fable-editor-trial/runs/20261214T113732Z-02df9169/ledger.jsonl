@@ -1,0 +1,3 @@
+{"type":"reserve","id":"res-ba598a14-3884-487d-8f6b-e3887f954edf","runId":"20261214T113732Z-02df9169","use":"fable-editor","usd":2.626656,"at":"2026-12-14T11:37:32.838Z"}
+{"type":"settle","id":"res-ba598a14-3884-487d-8f6b-e3887f954edf","runId":"20261214T113732Z-02df9169","use":"fable-editor","usd":0.149752,"at":"2026-12-14T11:37:52.834Z"}
+{"type":"release","id":"res-ba598a14-3884-487d-8f6b-e3887f954edf","runId":"20261214T113732Z-02df9169","use":"fable-editor","usd":2.476904,"at":"2026-12-14T11:37:52.834Z"}
