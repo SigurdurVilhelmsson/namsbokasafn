@@ -93,6 +93,35 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-14, evening, later (group 5's checks run again at `d2b20edd3`, the commit the release ships: every result equals 13 December's, and the only movement is in chapter 17's terms, towards the ruled words; the evidence is on this branch with its decision record; #985 is up to date with `main` and holds the term count at `d2b20edd3`; nothing new for [USER]; nothing synced) — RECORDS GROUP 5 AND ITS EVIDENCE (26, 27); ANNOTATES FOUR OLDER LINES
+
+- **Asked, [USER], 2026-12-14:** "Yes: run group 5's checks again at d2b20edd3 and prepare the evidence (26, 27), then record them on the release-batch register branch and roll the dashboard."
+- **Why again:** the 2026-12-13 rulings on group 5 (23 to 27, the ⏭ 2026-12-13 entry for them) rested on runs at `d966748d0`. The release then opened again for chapter 17's run and chapter 10's picture, and that entry asks for the checks again at the commit that ships, with anything new going to [USER].
+- **Predicted first,** in writing, before any run: every check as on 13 December, with movement only in chapter 17's terms.
+- **The checks at `d2b20edd3`,** read-only, in a throwaway worktree of that commit, unchanged by them (`git status --porcelain` empty before and after; the release checkout was not touched):
+  - **Render fidelity** against §C206's baseline: exit 0, 23 of 23 chapters clean, none skipped. Its control, one `<img>` removed from a ch15 page in memory, gives the two expected findings.
+  - **`audit-equation-notation.js`:** exit 0, 0 issues.
+  - **The marker census:** no raw `[[` in the 251 pages. Its control, the same command on a folder with one marker planted in a copy of `14-0-introduction.html`, finds it.
+  - **`audit-render-output.js`**, every chapter: exit 0 on ch00 and 1 on the rest, and its 23 outputs are byte-identical to 13 December's, so the 391 issues [USER] accepted as one group (25) are the same, value for value.
+  - **The fifth check** (the §C82 battery's output tier) through the helper [USER] accepted (26), with its paths made arguments and two guards added (a failure exit code until a verdict, and exit 1 unless every module rebuilds equal to its committed file). 149 modules, every one rebuilt equal, 0 build errors. R1, R2 and R3 pass on all 149; R4 gives 166 findings and R5 224. The schema check finds 0 errors in 149 files, and its control, the default allowlist on 20 files, finds 11. All 745 result rows equal 13 December's by value.
+    - The helper rebuilds four modules without the English term annotations: `m68700`, `m68733`, `m68747` and `m68844`, the §C299 (⑰) modules, which the pipeline injects with `--no-annotate-en`. Measured: with that exception removed, those four fail to build ("Marker residue") and the other 145 still rebuild equal.
+  - **The term count** (23), on #985's code: **542 of 607** taught terms consistent in the release against 401 on live, the number [USER] ruled on; 145 gained, 4 lost (ch01 *atom*, ch04 *stoichiometry*, ch07 *resonance*, ch11 *suspension*); all 21 chapters better. All segments: 404 → 546 of 610.
+    - Against the same run at `d966748d0` the classification is equal outside chapter 17, and no term changes class there. Six chapter 17 terms change by value, each towards the ruled word: *cathode*'s share 0.91 → 0.98, *anode*'s 0.80 → 0.85, both electrode potentials to 1.0, *cell potential*'s entry now `[[sub:cell]]`, and *half cell* in its stored counts only. Chapter 17 was 22 of 22 consistent before and after, so the totals do not move. This also shows the run read `d2b20edd3`.
+  - **The second term count:** the ruled word stands in 89.1% of 10,812 uses in the release against 62.6% on live; 86 uses carry a listed competitor instead (90 at `d966748d0`). It moves in four rulings, all electrochemistry and all upward. Its control at `d966748d0` reproduces 13 December's output byte for byte.
+  - **Not repeated:** the comparisons with live (388 issues of the same kinds; the 1,073 in-page links) and #985's live check. Live has not changed since they were made, and the audit's output is byte-identical at both commits.
+- **So nothing new goes to [USER]:** [USER]'s acceptance of 13 December covers every result at `d2b20edd3`.
+- **The evidence (26, 27):**
+  - **On this branch, `c2502a9bf`:** `test-results/chemistry-release-qc-2026-12-14/`, with the helper scripts (`fifth-check.mjs`, `fidelity-control.mjs`, `ruled-word-count.py`, their paths made arguments), every output above and a README; and the decision record for group 5 that the 13 December rulings asked for, `docs/decisions/2026-12-14-chemistry-release-qc-group5.md`. The fifth check also needs the untracked schema files of `experiments/cnxml-validation-gate/external/`, which the README says.
+  - **#985, brought up to date:** `main` merged in (`ec99dde59`, a merge, not a rebase, onto `9a0ab38c5`; the tree is the one `git merge-tree` predicted), then `9d73d2215` adds the term count at `d2b20edd3` (`results/2026-12-14-d2b20edd3/`) and a README section. The 2026-12-12 results stay as the dated run at `75f49acba`. Pushed as a fast-forward; its description says it merges with a merge commit, since the register cites its commits by hash. It is still a draft, and the merge is [USER]'s.
+  - Neither touches a page or code the pipeline runs.
+- **Checked:** `npm run docs:check` exits 0 on both branches; the three tests that sweep evidence and docs folders pass (`no-claude-ai-links`, `envExampleCensus`, `removalSetLoader`); the added lines name no private page, path or address.
+- **Not done:** nothing synced; #985 is not merged and is still a draft; #982, #983 and the editor batch are not merged.
+- **Next:**
+  - **[USER]'s:** the preview (28); the teachers' message (29), which Claude drafts in Icelandic first; the written lift of the hold; then the sync with the one vefur deploy. #985's merge, whenever [USER] wishes; it holds nothing up.
+  - **Apart from the release:** the editor batch, by 22 December and at the latest 28 December, each re-tested on this `main` first.
+- **Dashboard:** o05 and the "other" card follow this entry, as roll dd, built on roll dc.
+- **This entry is on `docs/register-2026-12-14-release-batch-deployed`** (#1006), with the entry below. Its PR carries the evidence too, so it is no longer docs only, but it changes no page and no code the pipeline runs. The merge is [USER]'s.
+
 ### ⏭ 2026-12-14, evening (the release batch is merged on [USER]'s word, #1001, #998, #1002 and #1005, each as a merge commit at its checked head, and `d2b20edd3` is deployed by [USER]; the study freeze holds on production against `freeze-efnafraedi-2e-2026-12-14`; the release checkout is at `d2b20edd3`, where the sync's dry run and the redirect check pass; the website's run on vefur `main` against it passes; nothing synced) — RECORDS FOUR MERGES, A DEPLOY AND FIVE CHECK RESULTS; ANNOTATES TODAY'S FOUR ENTRIES BELOW
 
 - **Asked, [USER], 2026-12-14, in turn:**
@@ -128,8 +157,10 @@
   - ⚠️ These results belong to vefur `74f4bf2a7` and efni `d2b20edd3`. A change to either that touches chemistry's pages, pictures or text asks for them again before the sync.
 - **Readers see none of this** until the chemistry sync.
 - **Not done:** nothing synced; group 5's checks are not re-run at `d2b20edd3`; #982, #983 and the editor batch are not merged.
+  ✏️ *2026-12-14, evening, later: group 5's checks are run again at `d2b20edd3` and give 13 December's results (the ⏭ 2026-12-14 entry for group 5, above).*
 - **Next:**
   - **Claude's, on [USER]'s word:** group 5's checks again at `d2b20edd3`; the evidence (26, 27).
+    ✏️ *2026-12-14, evening, later: done (the ⏭ 2026-12-14 entry for group 5, above).*
   - **[USER]'s:** the preview (28); the teachers' message (29); the written lift of the hold; then the sync with the one vefur deploy.
   - **Apart from the release:** the editor batch, by 22 December and at the latest 28 December, each re-tested on this `main` first.
 - **Dashboard:** o05, s33 (#998 merged), and the "other" card follow this entry, as roll dc, built on roll db.
@@ -644,6 +675,7 @@
 - **What the rulings change:**
   - **The release opens again.** It needs a Fable run on 17.3, 17.4 and chapter 17's end pages, a redraw of the picture in chapter 10's exercises and a re-render. Then an efni PR, [USER]'s merge and deploy, and `study-freeze.js check` on production, because the run carries a re-cut. After that the release checkout moves to the new `main`, and the dry run, the redirect check and the five website runs at `d966748d0` (the entry below) are due again. The website runs read efni's `main`, so they can run only after the merge.
   - **Group 5's checks were measured before the reopening:** the counted QC checks on the release's pages, and the term count. They are run again on the commit that ships, and the decision record for group 5 and #985 cite that commit. [USER]'s acceptance covers what they found then; anything new goes to [USER].
+    ✏️ *2026-12-14: run again at `d2b20edd3`, the commit that ships: every result equals 13 December's, and nothing new goes to [USER]; the decision record is `docs/decisions/2026-12-14-chemistry-release-qc-group5.md` (the ⏭ 2026-12-14 entry for group 5).*
   - **Editors may open these sections from the first week of January.** Mending them here before then keeps the correction out of the editors' layer.
   - **The website:** three of the four vefur drafts change in their own code: #470 (9), #471 (11 and 13) and #468 (19 to 22). #472, stacked on #471, is brought up to date on it. Two website changes are new: the viewer (18), whose PR is not chosen yet (it can go out with the first deploy), and the credit sentence (7). Every changed head is checked again.
   - **B7's drawings between paragraphs are not covered.** Decision 17 accepted the 21 drawings inside paragraphs. B7 also has 22 drawings between paragraphs, 13 of them translated, which were not measured against live in a browser. If live lacks their change, they need a written answer before the sync.
@@ -676,6 +708,7 @@
     - **B7's 13 translated drawings between paragraphs,** measured against live in a browser. If live lacks the change, [USER] answers in writing.
       ✏️ *2026-12-13, later: measured, and ruled by [USER]: option (a), their own size (the ⏭ 2026-12-13 entry for the website builds).*
     - **The evidence (26, 27),** #985 and the decision record for group 5, at the commit that ships.
+      ✏️ *2026-12-14: done at `d2b20edd3`: the evidence and the decision record on #1006's branch, and #985 brought up to date (the ⏭ 2026-12-14 entry for group 5).*
     - **The teachers' message (29),** drafted in Icelandic for [USER] to send.
   - **Then, in two strands that do not wait for each other:**
     - **The website fixes:**
@@ -687,6 +720,7 @@
     - **The content:**
       - [USER]'s merge of the efni PR, the deploy and `study-freeze.js check` on production;
       - the release checkout, the dry run, the redirect check and the website runs again, and group 5's checks again;
+        ✏️ *2026-12-14: done at `d2b20edd3` (the ⏭ 2026-12-14 entries for the deploy and for group 5).*
       - [USER]'s preview (28);
       - the teachers' message, a few days before (29);
       - [USER]'s written lift of the hold;
@@ -1161,6 +1195,7 @@
     ✏️ *2026-12-13: still [USER]'s, as a written message; the private page did not ask for it (the ⏭ 2026-12-13 entry for [USER]'s sync decisions).*
   - Q4, §C206's new baseline, which decides 1.8's QC leg (the overnight entry's QC record). That leg's definition (`docs/decisions/2026-11-08-chemistry-sync-path-answers.md`, answer 2) asks that every counted check exit 0, with any remaining finding judged and recorded. In the overnight entry's QC record, `audit-render-output` gives its control's issue lines less one, and remt-battery's `--tier 3`, the battery's output tier, runs no check from the CLI (all five skipped, by design); the four reading agents found no record that either was judged under that definition.
     ✏️ *2026-12-12: four of the five counted checks were run on `75f49acba`'s pages, and `audit-render-output`'s 391 issues are the same as `main`'s; the battery's output tier was not run, and nothing is judged (the entry above).* ✏️ *2026-12-13: judged by [USER]: the new baseline, the 391 notes as one group and the fifth check's run are accepted; a short decision record is to follow, with the evidence, at the commit that ships; neither is written yet (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 24 to 27).*
+    ✏️ *2026-12-14: the decision record is written, `docs/decisions/2026-12-14-chemistry-release-qc-group5.md`, with the evidence at `d2b20edd3` (the ⏭ 2026-12-14 entry for group 5).*
   - 1.8's term-consistency leg, and whether its reading leg is judged again on Fable's text.
     ✏️ *2026-12-12: measured on the Fable layer, as draft #985 (the entry above). Later the same day the *lattice energy* entry was corrected on #979, which makes it 542 of 607.* ✏️ *2026-12-13: judged by [USER]: the term condition is met, and the reading condition is met with no new test (the ⏭ 2026-12-13 entry for [USER]'s sync decisions, 23 and 8).*
   - The display cases, where by the display-case rule (Settled) a case the live page lacks is fixed or accepted in writing before the sync, and one live already shows holds nothing back: the census page's 124 cases with a verdict column (none saved when `DECISIONS.md` was last written), and its figure and term cases, among them (the census ran on `15e2d9865`, before #979): labels cut at the figure edge (57 flagged; the six worst were checked by eye, and five labels are real cuts: `VapPress1` ships live's June copy instead, and the other three figures, 10.5's `CrystDfcts`, 10.2's `CapRise` and 17.5's `FuelCell` (two labels), ship as the census saw them, their copies unchanged at `dfc23e454`); §14.1's amphiprotic and amphoteric both rendered *tvíhegða*; key terms where one Icelandic word now stands for two English terms (new: *rúmhverfur* and *tvíhegða*); §19.2's *klóefni* with two glosses; 33 labels in 21 figures that use a word a ruling says to avoid.
