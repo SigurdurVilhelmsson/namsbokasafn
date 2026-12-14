@@ -1,10 +1,10 @@
 {
  "version": 1,
  "basename": "CNX_Chem_10_02_Question4_img",
- "renderHash": "61b37d87d9951e1b",
+ "renderHash": "e0b2753c0678644c",
  "composedHash": "61b37d87d9951e1b",
  "composedVersion": "6",
- "composerVersion": "4",
+ "composerVersion": "6",
  "blocks": {
   "Compound": "Efnasamband",
   "Molecule": "Sameind",
@@ -13,7 +13,7 @@
   "diethyl ether|C2H5OC2H5": "díetýleter C2H5OC2H5",
   "acetone|CH3COCH3": "asetón CH3COCH3",
   "ethanol|C2H5OH": "etanól C2H5OH",
-  "ethylene glycol|CH2(OH)CH2(OH)": "etýlen glýkól CH2(OH)CH2(OH)"
+  "ethylene glycol|CH2(OH)CH2(OH)": "etýlenglýkól CH2(OH)CH2(OH)"
  },
  "mtAlternatives": {
   "diethyl ether|C2H5OC2H5": {
