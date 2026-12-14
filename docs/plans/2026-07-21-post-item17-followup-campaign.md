@@ -93,7 +93,66 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
-### ⏭ 2026-12-14 (vefur #468 and #470 to #474 are merged on [USER]'s word, each at the head the entry below records as checked; nothing is deployed; [USER] rules that the website goes out as one deploy of vefur `main` with the chemistry sync, which replaces decision 4's two deploys, and rules the cost cap, the scope and the re-cut for chapter 17's Fable run; the segments of decisions 2 and 3 are counted, with a 15th place the page did not show; and the run as ruled cannot land, because the Fable check refuses any change inside a subscript, and [USER] then chooses route (a), a narrow test-first change to that check, the cap and the re-request, with the targets shown before any paid call; nothing raised or paid yet) — RECORDS SIX MERGES, FIVE RULINGS, A COUNT AND A BLOCKER; SUPERSEDES DECISION 4 OF THE SYNC RULINGS; ANNOTATES THE TWO ENTRIES BELOW AND THE ENTRY FOR THE SYNC RULINGS
+### ⏭ 2026-12-14, later (chapter 17's re-request is run and over: three paid calls, USD 1.321048; every ruled subscript is right in all 11 segments; [USER] accepts every answer, so 17.2, 17.3 and 17.4 are whole; a new ruling set carries decision 3 to Fable; `CAP_USD` is back to USD 100 on the run's branch; nothing is promoted, re-cut, re-rendered, pushed from the run's branch, deployed or synced) — RECORDS THREE RUNS, A RULING SET AND [USER]'S ACCEPTANCES; ANNOTATES THE ENTRY BELOW
+
+- **Asked, [USER], 2026-12-14, in turn** (after the three asks the entry below quotes):
+  - "I've answered on the Chapter 17 targets page. Read my answers, then do the free partial-outcome rehearsal and the API key check, and show me the exact paid command before you run it."
+  - "Yes, run paid-run.sh with --yes as try 1 of chapter 17's re-request, in the background with output to a log file. Then run post-run.sh on the run id and show me what lands, what differs in wording, and what missed."
+  - "Yes: build option 1 (a dated ruling set whose cell row keeps the E-cell subscript as cell, avoid ker), run the free check of try 2's request and show it to me before any paid call. Commit try 1's run records on the local branch, and hold 17.2 and the 17.4 paragraph until 17.3 and 17.4 come back whole."
+  - "Yes: change the clause to the plainer wording (write that subscript as cell in the Icelandic, [[sub:cell]], also where the machine translation has [[sub:ker]] (avoid ker)), recompile, replace b581204fb and re-run the request diff. Then run try 2 for 17.4 alone in the background with --yes, run post-run.sh on the run id, and show me the result before 17.3."
+  - "Yes: accept 17.4's three reworded answers as Fable wrote them, commit try 2's run records on the local branch with a README, then run paid-run-try2-17-3.sh with --yes in the background, run post-run.sh on the run id and show me what lands, what differs in wording and what missed."
+  - "Yes: accept 17.3's five answers as Fable wrote them, commit its run records with a README, put CAP_USD back to 100 in its own commit with a superseding record, then write and push the register entry to #1001's branch and roll the dashboard as ct after the peer's after message."
+- **Where it lives:** branch `feat/ch17-subscript-rerequest`, **local only, not pushed**, in the worktree `namsbokasafn-efni-ch17run`, made from `origin/main`. Its eight commits, in order:
+
+  | Commit | What |
+  |---|---|
+  | `0b6d7a196` | route (a): the marker check's allowance, test-first |
+  | `9fae7012c` | `CAP_USD` to USD 150, with `docs/decisions/2026-12-14-cap-usd-raised-to-150-for-ch17-rerequest.md` |
+  | `09724bc80` | try 1's run records |
+  | `05f40fdb5` | the 2026-12-14 ruling set |
+  | `ac4627066` | 17.4's try 2 run records |
+  | `443e81bd4` | 17.3's try 2 run records |
+  | `881600d47` | the targets, [USER]'s answers and acceptances, and the checks |
+  | `4fb7a63e5` | `CAP_USD` back to USD 100, with `docs/decisions/2026-12-14-cap-usd-back-to-100-after-ch17-rerequest.md` |
+
+  - ⚠️ **Do not rebase, amend or squash this branch.** Each run's `run.json` pins the harness commit it ran from (`9fae7012c`, `05f40fdb5`, `ac4627066`), so rewriting the history would leave three run records naming commits the branch no longer holds.
+  - The paths below are on that branch, not on this one.
+- **The allowance (route a).** `markerProblem` in `experiments/fable-editor-trial/lib.mjs` admits a segment's listed subscript substitutions only in full, or no change; a partial substitution is refused. The list is dated data, `experiments/fable-editor-trial/subscript-substitutions-2026-12-14.json` (sha256 `a73b35a68272…`), passed with `run-trial.mjs --sub-substitutions`, so chapter 17's base build stays as committed.
+- **The targets and [USER]'s answers** (read from the targets page at 11:02Z): every one of the 11 targets approved; `expect` = `after` (the ruled words are fixed now, and an answer whose other wording differs is read by [USER] before it lands); `request` = `asis`. A free rehearsal of a partial outcome, run before any paid call, refused every partial case and left the layer untouched.
+- **Try 1, `20261214T111117Z-3c7986d4`** (11 segments, ruling set 2026-12-05, USD 0.700056):
+  - **17.2's key term** equals its target. 17.2 is whole from this run.
+  - **17.3 and 17.4:** the first of the entry below's three ⚠️ points happened. The request carried `cell` → „ker“, whose sense includes "cell potential", and every 17.3 and 17.4 answer kept `[[sub:ker]]`: 4 refused as partial (the electrodes changed as ruled, „ker“ kept), 4 edited with „ker“ kept, 1 unchanged, and 17.4's `fs-idp47526144`, which has no cell subscript, came back right.
+- **The ruling set `ruling-set-2026-12-14.json`** (sha256 `c7ff33940ab3…`) carries decision 3 to Fable. It is the 2026-12-05 set with one change, `cell`'s gloss, which adds in [USER]'s wording: "Not the subscript of a cell-potential symbol, as in E[[sub:cell]] or E°[[sub:cell]]: write that subscript as cell in the Icelandic, [[sub:cell]], also where the machine translation has [[sub:ker]] (avoid ker)".
+  - Source: `experiments/terminology-consistency/results/2026-12-14/scope-exceptions-2026-12-14.json`, compiled with `compile-ruling-set.js` from the same base and amendments as 2026-12-05. 402 rulings, every count equal to 2026-12-05's. `NEWEST_RULING_SET` points to it.
+  - **Reach:** once merged, the clause rides with the `cell` row into Fable requests in any chapter. Only chapter 17's English has a cell-potential subscript, so it can matter only there. The term pass stays on its 2026-11-02 set.
+  - Checked before each try 2: its request body differs from the one try 1 sent for the same unit in that gloss only (`terms[2].sense`).
+- **17.4's try 2, `20261214T113732Z-02df9169`** (5 segments, USD 0.149752): every subscript as ruled, including „cell“ in all four cell subscripts. 2 answers equal their targets (`fs-idp18466656`, `auto-80`); 3 differ in unruled wording (`fs-idp72968608`, `fs-idp34686320`, `fs-idp47526144`), and **[USER] accepted those three as Fable wrote them.** 17.4 is whole from this run.
+- **17.3's try 2, `20261214T114255Z-192f83b4`** (5 segments, USD 0.47124): every subscript as ruled in all five paragraphs. All five differ from their targets in unruled wording, and **[USER] accepted all five as Fable wrote them.** 17.3 is whole from this run.
+- **Which run each unit takes its text from,** for the layer change: `m68822` from try 1, `m68823` from `20261214T114255Z-192f83b4`, `m68824` from `20261214T113732Z-02df9169`. Try 1's answers for `m68823` and `m68824` are not used. The accepted texts, each with its sha256, are in `experiments/fable-editor-trial/ch17-rerequest-2026-12-14/accept-17-3-….json` and `accept-17-4-….json`; a layer entry's `expect` must equal them as whole values.
+- **`m68824`'s repeated ids** (the entry below's last ⚠️ point): the two in the run, `fs-idp18466656` and `fs-idp34686320`, have byte-identical copies in both `02-mt-output` and `02-mt-fable`, so each accepted answer replaces two identical texts. The third repeated id, `fs-idp101579952`, differs between its copies but is not in the run. **Whether promote writes both copies is not yet checked** on the real combination.
+- **For the editors' list (January), not the Fable layer:** wording the accepted answers bring in, all unruled.
+  - 17.3, `fs-idm172543920`: no comma after the term *staðalkerspenna, E°*<sub>cell</sub>, where the English and the target have one.
+  - 17.3, `fs-idm173091280`: "respectively" (*í þessari röð*) is dropped, and "í samanburði við annað hálfker" compares with the half-cell, not its potential (*spennu annars hálfkers*).
+  - 17.3: *sjálfgengni* for *sjálfgengi*, in `fs-idm225182656` (once) and `fs-idp43740416` (twice). *Sjálfgengni* occurs nowhere else in chapter 17, which has *sjálfgengi* 13 times.
+  - 17.3: *ekki sjálfgeng* for *ósjálfgeng*, in `fs-idm223903632` and `fs-idp43740416`; the ruled phrase is *nonspontaneous process → ósjálfgengt ferli*.
+  - 17.4: *sjálfsprott-* for *sjálfgeng-*, in `fs-idp34686320` (once) and `fs-idp47526144` (twice). Chapter 17's released text has *sjálfgeng-* 81 times against *sjálfsprott-* 9 times.
+  - 17.4, `fs-idp72968608`: *kersteikninguna* for *kertáknunina*; 17.2 writes *kerritun* (6 times). No ruling covers "cell schematic" or "cell notation".
+  - 17.4, `fs-idp47526144`: *sink(II)jónarinnar* for *sink(II)jóna*.
+- **Cost:** USD 1.321048 in all, 166 ISK at the trial's 126 ISK per USD, each figure from the run's `run-end.json`. The trial's ledger, by `summarizeLedger` after the last run: 108 lines, USD 136.95512 settled, nothing open; its first 93 lines are byte for byte as before.
+- **`CAP_USD`** is back to USD 100 at `4fb7a63e5`, so the branch leaves it where `main` has it. Any further paid use of the trial's ledger is refused until someone rules again.
+- **Not done:** nothing promoted (no `layer-sources.json` entry), no re-cut, no re-render; the run's branch is not pushed and has no PR; the real combination of runs has not been rehearsed with the accepted texts; chapter 10's picture is not redrawn; nothing deployed or synced.
+- **Next:**
+  - **[USER]'s:** the count on production (`recut-count.cjs`, the entry below); the re-cut waits for 0 rows.
+  - **Then Claude's, on the run's branch:**
+    - a free rehearsal of the real combination with the accepted texts, checking both copies of the repeated ids, and whether try 1 belongs in each unit's `history` (§C292 design §5.5);
+    - the `layer-sources.json` entries and promote; the re-cut of 17.2, 17.3 and 17.4; the re-render;
+    - the efni PR from the branch as it stands (no rebase, above).
+  - **Chapter 10's picture**, as the entry below has it.
+  - **After that,** the steps the entry below lists, from [USER]'s merge of that PR to the sync with the one vefur deploy.
+- **Dashboard:** o05 and the "other" card follow this entry, as roll ct (after the peer session's roll cs).
+- **This entry is on `docs/register-2026-12-13-website-built`** (#1001), with the entries below. Its PR is docs only, and the merge is [USER]'s. ⚠️ Merging it puts production behind `main`, so it is best merged just before the next deploy.
+
+### ⏭ 2026-12-14 (vefur #468 and #470 to #474 are merged on [USER]'s word, each at the head the entry below records as checked; nothing is deployed; [USER] rules that the website goes out as one deploy of vefur `main` with the chemistry sync, which replaces decision 4's two deploys, and rules the cost cap, the scope and the re-cut for chapter 17's Fable run; the segments of decisions 2 and 3 are counted, with a 15th place the page did not show; and the run as ruled cannot land, because the Fable check refuses any change inside a subscript, and [USER] then chooses route (a), a narrow test-first change to that check, the cap and the re-request, with the targets shown before any paid call; nothing raised or paid yet) — RECORDS SIX MERGES, FIVE RULINGS, A COUNT AND A BLOCKER; SUPERSEDES DECISION 4 OF THE SYNC RULINGS; ANNOTATES THE TWO ENTRIES BELOW AND THE ENTRY FOR THE SYNC RULINGS ✏️ *2026-12-14, later: the re-request is run and over, and [USER] has accepted every answer; the entry above records it.*
 
 - **Asked, [USER], 2026-12-14, in turn:**
   - "Resume the release track for the Fable 5.2 reviewed text and reworked images. Check what has been merged on both repos (namsbokasafn-efni and -vefur) and continue."
@@ -150,8 +209,9 @@
     - **The request may tell Fable the opposite.** The ruling set in force (`ruling-set-2026-12-05.json`) has `cell` to „ker“, and its sense includes "a cell in cell notation or cell potential". A segment request carries every ruling that matches its English, so the request for *E*<sub>cell</sub> may ask for „ker“. Nothing in the set carries decision 3. The prompt cannot change, because promote refuses a segment run whose prompt differs from the base run's.
     - **`expect` is a whole value** (§C292 design §5.4), and nine of the 11 segments are paragraphs. Chapter 7's precedent was a one-line key term.
     - **`m68824`'s repeated ids:** `expect` is keyed by segment id, and promote requires every occurrence to equal it.
+    - ✏️ *Later the same day: the first happened in try 1, and the 2026-12-14 ruling set answered it; [USER] read every answer whose wording differs before accepting it; the two repeated ids in the run have byte-identical copies, and whether promote writes both is still to check. The entry above has each.*
   - ⚠️ **Either way:** `m68824`'s pure MT and Fable layer hold three segment ids twice, two of them in the run. Which copy the layer tool and inject read is not yet checked.
-- **Not done:** nothing deployed, synced, raised or paid for. No change to the check yet, no run, no re-cut, and chapter 10's picture is not redrawn.
+- **Not done:** nothing deployed, synced, raised or paid for. No change to the check yet, no run, no re-cut, and chapter 10's picture is not redrawn. ✏️ *Later the same day: the check change, the cap, the runs and the cap's return are done on the run's branch; the entry above records them, and what is still not done.*
 - **Next:**
   - **Claude's, in a fresh worktree from `origin/main`:**
     - the check change, test-first. The substitutions are dated data, not a constant in `lib.mjs`, and the allowance applies to the re-request only, so chapter 17's base build stays byte for byte as committed;
