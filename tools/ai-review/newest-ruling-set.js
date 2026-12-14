@@ -16,4 +16,4 @@
  * check may require the two to agree.
  */
 export const NEWEST_RULING_SET =
-  'experiments/terminology-consistency/results/2026-12-05/ruling-set-2026-12-05.json';
+  'experiments/terminology-consistency/results/2026-12-14/ruling-set-2026-12-14.json';

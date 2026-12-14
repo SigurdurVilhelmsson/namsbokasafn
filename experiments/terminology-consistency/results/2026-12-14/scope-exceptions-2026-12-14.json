@@ -1,0 +1,139 @@
+{
+  "about": "Scope exceptions and senses for chemistry's term rulings. D2 ([USER] 2026-10-11, docs/decisions/2026-10-11-chemistry-finish-preparation-answers.md line 43): verdicts apply book-wide by default, and exceptions (the group/cell homograph class) go in a machine-readable, test-pinned field that the AI gate enforces. On 2026-10-26 [USER] pointed out that the AI layer exists to use the surrounding text, so a homograph ruling carries a SENSE rather than a chapter list (register, 2026-10-26 (night)). The model names the sense it judged from the ruling's closed list (`sense`, an id in `otherSenses`, or 'unclear'), and the gate refuses an edit whose declared sense is not the ruled one. `exceptions` holds chapter-bound widths: none today, because the group and cell widths proposed earlier the same day were MT-wire notes, not rulings. Their shapes are {kind:'book'}, {kind:'chapters', chapters} and {kind:'exclude', chapters}, with chapter tokens chNN or appendices, and status 'proposed' means the width is not ruled, so the gate admits no operation. `senses` holds the sense restrictions. status 'ruled' means the restriction itself was ruled (`source` says by whom and where); 'proposed' holds a sense, and the gate then admits no operation. The `gloss` texts were drafted from each source (`glossBy`), and [USER] reviews them together with the pilot's output. Hand-written input: its sha256 is recorded in the compiled artifact, so any edit must be followed by a recompile. On 2026-10-29 becquerel gained a sense: [USER] decided becquerel → bekerel for the unit (docs/decisions/2026-10-29-glossary-ruling-conflicts-resolved.md) and asked in the session the same day that the ruling be restricted to the unit, because the scientist's name Becquerel is not translated and the work list matches English without regard to case. Later the same day heat gained a sense: [USER] restricted heat → varmi to the noun (docs/decisions/2026-10-29-heat-compounds-and-symbol-trims.md). On 2026-11-01 stoichiometry gained a sense: [USER] restricted stoichiometry → hlutfallaefnafræði to the subject, and kept that target for the key term (docs/decisions/2026-11-01-stoichiometry-subject-sense.md), after a census sorted by sense found that 53 of the 78 segments the ruling matches use the word for the amount ratios of one reaction, compound or process (experiments/terminology-consistency/results/2026-11-01/stoichiometry-census/). This file is dated 2026-11-02, the day after that ruling, because the set compiled from it cannot be named ruling-set-2026-11-01.json: that set was used by the 2026-11-01 ch10 runs, which pin it by sha256. On 2026-12-14 cell's gloss gained one clause: the subscript of the cell-potential symbol is written cell, also where the machine translation has ker (avoid ker), in [USER]'s wording. It carries [USER]'s answer to decision 3 of 2026-12-13 (eindex → cell; test-results/chemistry-sync-decisions-2026-12-13/rulings.json, on #1001's branch until it merges) into chapter 17's Fable re-request, at [USER]'s word of 2026-12-14, after try 1 (experiments/fable-editor-trial/runs/20261214T111117Z-3c7986d4/README.md) kept ker in 9 of the 10 segments with that subscript. A clause in the gloss, because ruling matching reads only visible prose and never the inside of E[[sub:cell]], so a row of its own could never be sent; the cell row reaches those requests through prose, and the Fable trial sends its gloss with it. Nothing else of cell changes: its target stays ker, and the term pass, frozen on the 2026-11-02 set, does not read this file. This file is dated 2026-12-14, and the set compiled from it is ruling-set-2026-12-14.json, because the 2026-12-05 set is pinned by sha256 in the runs that used it.",
+  "recordedAt": "2026-12-14",
+  "exceptions": [],
+  "senses": [
+    {
+      "enNorm": "addition",
+      "sense": "addition-reaction",
+      "gloss": "the reaction type: atoms or groups adding across a double or triple bond, as in addition reactions and addition polymers",
+      "otherSenses": [
+        {
+          "id": "adding-something",
+          "gloss": "adding a substance, particle or quantity to something (the addition of HCl to a buffer, the addition of an electron to an atom, the addition of heat)"
+        },
+        {
+          "id": "arithmetic",
+          "gloss": "arithmetic or vector addition"
+        },
+        {
+          "id": "in-addition",
+          "gloss": "the phrase in addition (also, besides)"
+        }
+      ],
+      "status": "ruled",
+      "source": "[USER] in chat, 2026-10-26: \"Álagning applies to the reaction sense.\" Recorded in the register's 2026-10-26 (night) entry.",
+      "glossBy": "Claude, 2026-10-26, from the ruling and the register's wording of it (addition across a multiple bond, addition reactions and addition polymers). [USER] reviews it with the pilot's output."
+    },
+    {
+      "enNorm": "becquerel",
+      "sense": "unit",
+      "gloss": "the SI unit of radioactivity, written in lower case (one becquerel, 10 becquerels), symbol Bq",
+      "otherSenses": [
+        {
+          "id": "person-name",
+          "gloss": "the surname Becquerel, capitalised: the scientist, his discovery or his work (Becquerel's experiment)"
+        }
+      ],
+      "status": "ruled",
+      "source": "[USER] in the session, 2026-10-29, answering whether becquerel → bekerel should apply to the name: \"Restrict the ruling to the unit if possible\". The decision itself: docs/decisions/2026-10-29-glossary-ruling-conflicts-resolved.md (The glossary wins: becquerel bekerel, the unit; the name Becquerel is not translated).",
+      "glossBy": "Claude, 2026-10-29, from that decision and [USER]'s card note (the name with capital B is not translated; the unit with lower-case b is bekerel). [USER] reviews it with the next pilot's output."
+    },
+    {
+      "enNorm": "bent",
+      "sense": "molecular-shape",
+      "gloss": "the bent (angular) shape of a molecule or of its electron groups, as in 'the water molecule is bent' or 'bent (109°)'",
+      "otherSenses": [
+        {
+          "id": "physically-bent",
+          "gloss": "an object that is bent or curved (glass tubes bent into shapes, a bent line in a drawing)"
+        }
+      ],
+      "status": "ruled",
+      "source": "server/lib/houseStyleTerms.js line 502 at commit 6cbd36ed0, the bent entry (ruled 2026-09-27 [USER]), whose why begins \"Molecular geometry.\"",
+      "glossBy": "Claude, 2026-10-26, from that why. [USER] reviews it with the pilot's output."
+    },
+    {
+      "enNorm": "cell",
+      "sense": "electrochemical-cell",
+      "gloss": "an electrochemical cell: a galvanic (voltaic) or electrolytic cell, a fuel cell, dry cell or concentration cell, the cell of a battery, a cell in cell notation or cell potential. Not the subscript of a cell-potential symbol, as in E[[sub:cell]] or E°[[sub:cell]]: write that subscript as cell in the Icelandic, [[sub:cell]], also where the machine translation has [[sub:ker]] (avoid ker)",
+      "otherSenses": [
+        {
+          "id": "living-cell",
+          "gloss": "a cell of a living organism (red blood cells)"
+        },
+        {
+          "id": "unit-cell",
+          "gloss": "the unit cell of a crystal lattice, a separate term"
+        },
+        {
+          "id": "other-cell",
+          "gloss": "any other cell: a solar (photovoltaic) cell, a cell of a table or grid, a sample cell or other compartment that is not an electrochemical cell"
+        }
+      ],
+      "status": "ruled",
+      "source": "server/lib/houseStyleTerms.js lines 201 and 207 at commit 6cbd36ed0, the galvanic cell and cell entries (both ruled 2026-09-20 [USER]): \"cell in this context is ker\" and \"`cell` means something else wherever biology-adjacent text appears\". The subscript clause (2026-12-14): [USER]'s answer to decision 3 of 2026-12-13, eindex → cell (test-results/chemistry-sync-decisions-2026-12-13/rulings.json, on #1001's branch until it merges), as the chapter 17 subscript allowance records it (experiments/fable-editor-trial/subscript-substitutions-2026-12-14.json), sent at [USER]'s word of 2026-12-14 after try 1 (experiments/fable-editor-trial/runs/20261214T111117Z-3c7986d4/README.md).",
+      "glossBy": "Claude, 2026-10-26, from those why notes and the compounds counted in the English segments on 2026-10-26 (fuel cell 26, dry cell 15, concentration cell 7; solar cells 5, red blood cell(s) 8 and unit cell(s) 118 are other senses). [USER] reviews it with the pilot's output. The subscript clause: [USER]'s wording of 2026-12-14."
+    },
+    {
+      "enNorm": "group",
+      "sense": "periodic-table-group",
+      "gloss": "a column of the periodic table and its elements (group 1, group 17, groups 1 and 2, main-group elements)",
+      "otherSenses": [
+        {
+          "id": "functional-group",
+          "gloss": "an atom or group of atoms within a molecule: a functional group, alkyl group, carbonyl group, hydroxyl group or other substituent"
+        },
+        {
+          "id": "collection",
+          "gloss": "an ordinary collection of things or people (the group of three squares in a figure, a group of scientists)"
+        }
+      ],
+      "status": "ruled",
+      "source": "server/lib/houseStyleTerms.js line 177 at commit 6cbd36ed0, the group entry (ruled 2026-09-20 [USER]): \"the PERIODIC-TABLE column … In ch20 the same English word means a functional group … where hópur is right\".",
+      "glossBy": "Claude, 2026-10-26, from that why and the ch06 and ch20 uses named in the withdrawn ch02 width's note. [USER] reviews it with the pilot's output."
+    },
+    {
+      "enNorm": "heat",
+      "sense": "thermal-energy",
+      "gloss": "heat as a noun: thermal energy transferred between bodies, a quantity of heat (heat flows, heat is absorbed, how much heat)",
+      "otherSenses": [
+        {
+          "id": "verb-to-heat",
+          "gloss": "heat as a verb: to warm or raise the temperature of something (heat the house, heat 1 kg of water, a heater heats)"
+        }
+      ],
+      "status": "ruled",
+      "source": "[USER] in the session, 2026-10-29: \"Restrict to noun\". Recorded in docs/decisions/2026-10-29-heat-compounds-and-symbol-trims.md.",
+      "glossBy": "Claude, 2026-10-29, from the offer measurement's census of heat in the English (offer-diff-2026-10-29.json). [USER] reviews it with the next pilot's output."
+    },
+    {
+      "enNorm": "hole",
+      "sense": "lattice-hole",
+      "gloss": "a hole in a crystal structure: the space between packed atoms or ions (octahedral, tetrahedral and cubic holes)",
+      "otherSenses": [
+        {
+          "id": "opening",
+          "gloss": "an ordinary hole or opening (a hole in a disk, a flask or a plate, the ozone hole)"
+        }
+      ],
+      "status": "ruled",
+      "source": "server/lib/houseStyleTerms.js line 219 at commit 6cbd36ed0, the hole entry (ruled 2026-09-20 [USER]): \"the vacancies in a close-packed lattice. [USER]: same form singular and plural.\"",
+      "glossBy": "Claude, 2026-10-26, from that why and the English segments (31 hole, 58 holes on 2026-10-26, among them a disk's, a flask's and the ozone hole). [USER] reviews it with the pilot's output."
+    },
+    {
+      "enNorm": "stoichiometry",
+      "sense": "subject",
+      "gloss": "stoichiometry as the name of the subject: the part of chemistry that relates the amounts of substances in chemical reactions, as in chapter, section and example titles (Stoichiometry of Chemical Reactions), references to the subject or to reactions in general (the chapter on stoichiometry, chemical stoichiometry describes …, the stoichiometry of chemical reactions), the word alone as a key term, and the word without an article as a method (the yield predicted by stoichiometry)",
+      "otherSenses": [
+        {
+          "id": "amount-ratios",
+          "gloss": "the amount ratios of one particular reaction, compound or process, as its balanced equation or formula gives them (the stoichiometry of this reaction, a 1:1 stoichiometry, the dissolution stoichiometry shows …, depending on the stoichiometry)"
+        }
+      ],
+      "status": "ruled",
+      "source": "[USER] on the Stoichiometry Sense Check review page, 2026-11-01 (its database saved verbatim in experiments/terminology-consistency/results/2026-11-01/stoichiometry-census/db/): question 2, \"Restrict it to the subject sense, as for heat\", with the note \"Hlutföll and magnhlutföll could both be suitable replacements depending on context.\"; question 1, \"Your 10-10 verdict stands: the key term names the subject\" (hlutfallaefnafræði, not magnhlutföll). Recorded in docs/decisions/2026-11-01-stoichiometry-subject-sense.md.",
+      "glossBy": "Claude, 2026-11-01, from [USER]'s final sort of the 78 matching segments on that page (20 subject, 4 mixed, 53 ratio and the key term; final-sort-2026-11-01.json in the census directory), using only examples the sort does not contest: reaction stoichiometry calculations is left out, because [USER] sorted it as ratio twice (s05, s06) and as subject once (s18). [USER] reviews it with the next run's output."
+    }
+  ]
+}
