@@ -132,7 +132,7 @@
 - **Next:**
   - **[USER]'s:** the release batch in the order above, then the deploy and `study-freeze.js check` on production.
   - **After that,** the steps the plan lists, to the sync with the one vefur deploy.
-- **Dashboard:** o05 and the "other" card follow this entry, as roll db, built on the peer session's roll da.
+- **Dashboard:** o05 and the "other" card follow this entry, and s09's and s32's sources read #999 as merged, as roll db, built on the peer session's roll da.
 - **This entry is on `docs/register-2026-12-13-website-built`** (#1001), with the entries below. Its PR is docs only, and the merge is [USER]'s.
 
 ### ⏭ 2026-12-14, afternoon, latest (chapter 10's table picture writes „etýlenglýkól“, opened as efni [#1005](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1005), to be merged as a merge commit, never squashed; [USER]'s count on production comes first; not merged, deployed or synced) — RECORDS THE PICTURE AND THE PR; ANNOTATES THE ENTRY BELOW
