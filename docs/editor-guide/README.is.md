@@ -334,8 +334,7 @@ notar. Þar sem tveir kostir eru jafngóðir eru báðir sýndir. Smelltu á ni�
 íslenska orðið inn í textareitinn. *Ekkert fannst* þýðir að ekkert fannst.
 
 Auðkennd hugtök í textanum opna glugga með þýðingum sínum og tengli á Orðasafn
-(*Opna í orðasafni →*). Ef þér finnst hugtak rangt eða vanta, bættu við athugasemd við textabútinn
-og láttu aðalritstjóra vita.
+(*Opna í orðasafni →*). Ef þér finnst hugtak rangt eða vanta, láttu aðalritstjóra vita.
 
 ### Orðasafn bókar
 
@@ -406,7 +405,7 @@ Síðan **Ábendingar** er opið eyðublað — engin innskráning nauðsynleg �
 ### „Ég veit ekki hvernig ég á að þýða þetta hugtak“
 
 1. Notaðu hugtakaleitina í Ritli (*Fletta upp hugtaki…*), eða leitaðu í **Orðasafni**
-2. Ef hugtakið finnst ekki, eða þú ert í vafa, bættu við athugasemd við textabútinn og spurðu aðalritstjóra
+2. Ef hugtakið finnst ekki, eða þú ert í vafa, spurðu aðalritstjóra
 3. Aðalritstjórar ákveða hugtök bókarinnar í **Orðasafni bókar**
 
 ### „Textinn sem ég fékk er mjög rangur“
@@ -438,7 +437,7 @@ Ef eining opnast ekki og ritillinn segir „Texti gervigreindar fyrir þessa ein
 
 ### Að fá hjálp
 
-1. **Spurningar um þýðingar** — Bættu við athugasemd við textabútinn
+1. **Spurningar um þýðingar** — Spurðu aðalritstjóra
 2. **Spurningar um hugtök** — Spurðu aðalritstjóra
 3. **Tæknileg vandamál** — Hafðu samband við stjórnanda
 4. **Almennar spurningar** — Berðu þær upp á teymisfundi

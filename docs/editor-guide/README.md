@@ -334,8 +334,7 @@ uses. Where two answers are equally good, both are listed. Click a result to ins
 word into the edit box. *Ekkert fannst* means nothing was found.
 
 Highlighted terms in the text open a popup with their translations and a link to Orðasafn
-(*Opna í orðasafni →*). If you think a term is wrong or missing, add an editor note on the segment
-and tell a head editor.
+(*Opna í orðasafni →*). If you think a term is wrong or missing, tell a head editor.
 
 ### The Book's Glossary (Orðasafn bókar)
 
@@ -406,7 +405,7 @@ You can submit feedback about:
 ### "I don't know how to translate this term"
 
 1. Use the term lookup in Ritill (*Fletta upp hugtaki…*), or search **Orðasafn**
-2. If the term is not there, or you doubt it, add an editor note on the segment and ask a head editor
+2. If the term is not there, or you doubt it, ask a head editor
 3. Head editors decide the book's terms in **Orðasafn bókar**
 
 ### "The starting text is very wrong"
@@ -438,7 +437,7 @@ If a module will not open and the editor says „Texti gervigreindar fyrir þess
 
 ### Getting Help
 
-1. **Translation questions** — Add an editor note on the segment
+1. **Translation questions** — Ask a head editor
 2. **Terminology questions** — Ask a head editor
 3. **Technical problems** — Contact the admin
 4. **General questions** — Ask at the team meeting
