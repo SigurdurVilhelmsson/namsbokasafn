@@ -6,23 +6,28 @@
  * Pre-publication validator that compares source equation numbers (US format)
  * against their localized output (expected IS format) to catch:
  *
- *   1. UNCONVERTED numbers — US format surviving into output
+ *   1. UNCONVERTED numbers — US format surviving the conversion
  *   2. DOUBLE-CONVERTED numbers — IS format fed through conversion again
  *   3. MIXED notation — some numbers US, some IS in the same equation
  *   4. VALUE changes — numeric value altered during conversion
  *
  * Works by reading source MathML from 02-structure/ equations.json files,
- * applying localizeNumbersInMathML, and verifying the result. Also scans
- * rendered HTML in 05-publication/ for data-latex attributes to check
- * the final output.
+ * applying localizeNumbersInMathML (the conversion cnxml-render.js applies
+ * to the published equations), and verifying the result in memory.
  *
- * Usage:
- *   node tools/audit-equation-notation.js [--chapter <num>] [--verbose] [--fix-check]
+ * It does NOT read rendered HTML: nothing under 05-publication/ is opened.
+ * It tests the number conversion on the book's source equations, not the
+ * pages. To check prepared pages, use cnxml-render-fidelity-check.js and
+ * audit-render-output.js.
+ *
+ * Usage (from the repo root; the book path is resolved against the cwd):
+ *   node tools/audit-equation-notation.js [--book <slug>] [--chapter <num>] [--verbose]
  *
  * Options:
- *   --chapter <num>   Audit specific chapter (default: all)
+ *   --book <slug>     Book to audit (default: efnafraedi-2e)
+ *   --chapter <num>   Audit one chapter by number (default: all, appendices included)
  *   --verbose         Show all equations, not just issues
- *   --fix-check       Dry-run: show what localizeNumbersInMathML would change
+ *   --fix-check       Accepted but NOT implemented: it changes nothing
  */
 
 import fs from 'fs';
