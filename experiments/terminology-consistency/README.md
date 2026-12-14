@@ -119,6 +119,12 @@ ones below.
 - **EN changed under a stable id.** This is not detected, only mitigated by same-commit pairing.
 - **Prose counts differ between vintages** because the new extraction emits more segments (alts,
   table summaries). Shares are compared, never raw counts.
+- **Which rulings.** `load_rulings` reads `server/lib/houseStyleTerms.js` at the NEW ref, and
+  nothing else. Not read: the book glossary layer (`books/<book>/glossary/book-glossary.json`),
+  the 2026-10-10 verdicts, and the 2026-11-02 ruling set
+  (`results/2026-11-02/ruling-set-2026-11-02.json`, 399 rulings) that every Fable-layer sidecar
+  records it was made under. So `RULING-BROKEN-*` and `RULED-APPLIED` cover the house-style rulings
+  only, and a term ruled anywhere else is classed by its text, like any unruled term.
 - **Thresholds** (`MIN_N` 3, `DROP` 0.2, `ESTABLISHED` 0.6, `RULED` 0.8) are judgement, not
   measurement. They are stored in the result file. Read the `misses` examples before acting on
   any single row.
@@ -204,8 +210,9 @@ Classes across the book (common ids; the all-segments counts are in `classify-al
 
 ```bash
 python3 -u experiments/terminology-consistency/measure.py --book efnafraedi-2e \
-    --old-ref 9a69414d5 --new-ref <ref> [--common-ids] --out /path/book.json   # ~1 min, needs git + node
+    --old-ref 9a69414d5 --new-ref <ref> [--common-ids] [--new-layer 02-mt-fable] --out /path/book.json   # ~1 min, needs git + node
 python3 experiments/terminology-consistency/classify.py /path/book.json /path/classified.json
+python3 experiments/terminology-consistency/decompose.py /path/classified.json   # lost / gained by class
 python3 experiments/terminology-consistency/live_check.py /path/classified.json /path/scratch
 python3 experiments/terminology-consistency/live_check.py /path/classified.json /path/scratch --control
 python3 experiments/terminology-consistency/audit_inflection.py old|new   # residual matcher blindness
@@ -394,3 +401,124 @@ once, with `--exclude` as amended on 2026-10-14. Its output is
   the two vintages agree on terms, neither reads better than the other.
 - Worth carrying into editing, though it decides nothing here: **13 of 150 pairs were judged
   "both wrong"** (7 of the 102 unflagged). [USER]'s 31 notes name the faults.
+
+## The Fable layer, 2026-12-12
+
+The chemistry release publishes the Fable layer (`02-mt-fable`), not the September MT, so 1.8's
+term-consistency leg was measured again on that layer. `measure.py --new-layer 02-mt-fable` reads
+the new side's Icelandic from it; the old side is still the July MT at `9a69414d5`, which the live
+key-terms pages carry (the live check, below). Nothing else in the method changed.
+
+- **The ref.** The new side is `75f49acba`, the release branch's (#979) head when this was measured
+  (00:58Z on 2026-12-12; two later commits there touch none of the measured paths). Its
+  Fable layer, its English (`02-for-mt`) and `server/lib/houseStyleTerms.js` are the same as on
+  `main` at `7aa5eb219` (`git diff --stat 7aa5eb219 75f49acba` on those paths prints nothing), so
+  the result holds for `main` too.
+- **The control.** The same code on its default layer, at the 2026-10-10 refs, reproduces
+  `results/2026-10-10/classified-all.json` value for value, and `decompose.py` on
+  `results/2026-10-10/classified-common.json` prints that run's 104 lost and 68 gained.
+- **The rulings** are the 61 entries of `houseStyleTerms.js` at `75f49acba` (the 2026-10-10 run read
+  53). See *Which rulings* under the blind spots: the 2026-11-02 ruling set the Fable layer was made
+  under is not read, so the classes below say nothing about it; the table of lost terms adds its rulings
+  by hand.
+- **The glossary arm** in each chapter's `arms` is read from `02-mt-output`, so it describes the MT
+  Fable started from, not Fable.
+
+Files in `results/2026-12-12/`: `classified-common.json` (the headline population), `classified-all.json`, `classify-*.txt`,
+`decomposition-common.txt` and `live-check.txt`. Each classified file carries
+`"newLayer": "02-mt-fable"`.
+
+| population | consistent taught terms, July MT → Fable layer |
+|---|---|
+| common ids (headline) | **401 → 541 of 607** |
+| all segments | 404 → 545 of 610 |
+
+The September MT scored 365 of 607 on common ids in the 2026-10-10 run.
+
+- **All 21 chapters are better**; none is worse or unchanged.
+- **The net gain of 140 is 145 terms gained and 5 lost** (common ids, `decomposition-common.txt`):
+
+| | terms | by class |
+|---|---|---|
+| gained | 145 | 70 KEYTERM-FIXED, 47 TEXT-GAIN, 17 RULED-APPLIED, 11 TEXT-RENAMED |
+| lost | 5 | 2 TEXT-DRIFT, 1 RULING-BROKEN-BOTH, 1 KEYTERM-SPLIT, 1 KEYTERM-OTHER |
+
+The five lost terms. "Agreement" is the share of the term's prose occurrences that carry that
+vintage's own key-terms entry:
+
+| chapter | term | class | agreement, July → Fable | key-terms entry, July → Fable | the 2026-11-02 ruling set |
+|---|---|---|---|---|---|
+| ch01 | atom | TEXT-DRIFT | 22 → 16 of 25 | *frumeind* → *atóm* | *atóm*: Fable's entry follows it |
+| ch04 | stoichiometry | TEXT-DRIFT | 18 → 11 of 18 | *hlutfallaefnafræði*, unchanged | *hlutfallaefnafræði*, scoped to the subject's name; the stored misses are uses about amount ratios |
+| ch07 | resonance | RULING-BROKEN-BOTH | 18 → 7 of 20 | *vokmynd* → *vok* | *vok*: Fable's entry follows it |
+| ch07 | lattice energy | KEYTERM-SPLIT | 28 → 0 of 28 | *grindarorka* → *kristalsgrindarorka* | *grindarorka*, with *kristalsgrindarorka* its listed competitor: all 28 uses in Fable's text follow the ruling, and its key-terms entry does not |
+| ch11 | suspension | KEYTERM-OTHER | 3 → 2 of 3 | *lausn* → *sviflausn* | *sviflausn*: Fable's entry follows it |
+
+- *atóm* and *vok* are words of 3 or 4 letters, which the matcher counts only when they stand
+  alone (see *Short words in compounds*), so those two rows may be partly the matcher. That was
+  not measured.
+- `atom` has no entry among the 61 house-style rulings, so ch01's *atom* is classed by its text.
+- So *lattice energy* is a ruling the Fable layer breaks in one segment, ch07's key-terms entry
+  (`m68741`), which the release's `7-key-terms.html` shows. The classes file it as KEYTERM-SPLIT and
+  the RULING-BROKEN counts cannot see it, because the instrument reads no ruling for it.
+- Across the book (common ids), the classes are: 397 STABLE, 155 LOW-N, 78 KEYTERM-FIXED,
+  55 TEXT-GAIN, 26 TEXT-RENAMED, 22 RULED-APPLIED, 16 KEYTERM-OTHER, 7 KEYTERM-SPLIT, 4 TEXT-DRIFT,
+  3 RULING-BROKEN-BOTH and 0 RULING-BROKEN-NEW. The three RULING-BROKEN-BOTH are three of the 2026-10-10
+  run's seven (*resonance*, *hole*, *ether*, the three the short-word blind spot names); of the other
+  four, *hydrocarbon*, *bond length* and *bond angle* are now RULED-APPLIED and *trigonal planar* is
+  STABLE.
+
+**The live check** (`live-check.txt`) fetched the 21 live key-terms pages on 2026-12-12. They hold
+171 hits for the July entry only, 0 for the Fable entry only and 25 for both: the live site still
+carries the July MT's key terms. Its control, the release's own rendered pages at `75f49acba`,
+holds 3, 173 and 17, with Fable-only hits on 20 of the 21 pages, so the check sees the Fable entry
+where it is present.
+- `--control` reads `05-publication/mt-preview/` under the current directory, so it was run from a
+  checkout of `75f49acba`; run from `main`'s tree it would measure `main`'s render instead.
+- The check was run on the classification before the `newLayer` key was added to it. The two files
+  are otherwise equal value for value, and `live_check.py` reads only `chapters`.
+
+These are measurements, not a verdict: whether they settle 1.8's term-consistency leg is
+[USER]'s ruling.
+
+## At the commit the release ships, 2026-12-14
+
+Measured again at `d2b20edd3`, `main` after the release batch of 2026-12-14 merged and the commit
+deployed to the editing server, from which the chemistry sync is to be taken. The method, the old
+side (`9a69414d5`), the layer (`--new-layer 02-mt-fable`) and the code are those of the 2026-12-12
+run above; only `--new-ref` moved.
+
+Since `75f49acba` the Fable layer changed in two places. On 2026-12-12 ch07's key-terms entry for
+*lattice energy* (`m68741`) was requested again and now reads *grindarorka*. On 2026-12-14 the
+chapter 17 run (#1002) changed 11 segments in `m68822`, `m68823` and `m68824` (17.2 to 17.4):
+*bakskaut* and *forskaut* became *katóða* and *anóða*, and the E-cell subscript became *cell*.
+
+Files in `results/2026-12-14-d2b20edd3/`: `classified-common.json`, `classified-all.json`,
+`classify-*.txt` and `decomposition-common.txt`, as above. Each classified file records
+`"newRef"` as `d2b20edd3…` and `"newLayer": "02-mt-fable"`. The live check was not repeated: the
+old side and the live site are the same as on 2026-12-12.
+
+| population | consistent taught terms, July MT → Fable layer |
+|---|---|
+| common ids (headline) | **401 → 542 of 607** |
+| all segments | 404 → 546 of 610 |
+
+- **All 21 chapters are better**; none is worse or unchanged.
+- **The net gain of 141 is 145 terms gained and 4 lost** (`decomposition-common.txt`): the same
+  gains by class as on 2026-12-12, and the losses without *lattice energy*, which is no longer lost.
+  The four are ch01 *atom*, ch04 *stoichiometry*, ch07 *resonance* and ch11 *suspension*, with the
+  agreements of the table above.
+- **Against the same measurement at `d966748d0`** (made on 2026-12-13, off-repo, for [USER]'s
+  ruling on the term condition), the classification is value for value the same outside chapter 17,
+  and no term in chapter 17 changes class. Six chapter 17 terms change by value, each towards the
+  ruled word: the share of *cathode*'s uses that carry its entry rises from 0.91 to 0.98, *anode*'s
+  from 0.80 to 0.85, *electrode potential*'s from 0.92 to 1.0 and *standard electrode potential*'s
+  from 0.88 to 1.0; *cell potential*'s entry reads `kerspenna ([[i:E]][[sub:cell]])` where it read
+  `[[sub:ker]]`; and *half cell* changes in its stored counts only. Chapter 17 was 22 of 22
+  consistent before and after, so the totals do not move.
+- Across the book (common ids) the classes are: 398 STABLE, 155 LOW-N, 78 KEYTERM-FIXED,
+  55 TEXT-GAIN, 26 TEXT-RENAMED, 22 RULED-APPLIED, 16 KEYTERM-OTHER, 6 KEYTERM-SPLIT, 4 TEXT-DRIFT,
+  3 RULING-BROKEN-BOTH and 0 RULING-BROKEN-NEW.
+
+[USER] ruled on 2026-12-13 that the term condition is met (542 of 607 against 401 on live). This
+run shows the same numbers at the commit that ships.

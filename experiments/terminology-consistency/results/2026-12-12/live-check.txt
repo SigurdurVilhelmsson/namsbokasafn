@@ -1,0 +1,42 @@
+ch01 1-key-terms.html 14808 bytes  old-only 5  new-only 0  both 0
+ch02 2-key-terms.html 20587 bytes  old-only 12  new-only 0  both 4
+ch03 3-key-terms.html 7295 bytes  old-only 5  new-only 0  both 0
+ch04 4-key-terms.html 15569 bytes  old-only 5  new-only 0  both 1
+ch05 5-key-terms.html 24211 bytes  old-only 5  new-only 0  both 0
+ch06 6-key-terms.html 21450 bytes  old-only 7  new-only 0  both 2
+ch07 7-key-terms.html 14110 bytes  old-only 6  new-only 0  both 3
+ch08 8-key-terms.html 10850 bytes  old-only 15  new-only 0  both 1
+ch09 9-key-terms.html 17207 bytes  old-only 5  new-only 0  both 0
+ch10 10-key-terms.html 18141 bytes  old-only 16  new-only 0  both 3
+ch11 11-key-terms.html 12440 bytes  old-only 9  new-only 0  both 0
+ch12 12-key-terms.html 9456 bytes  old-only 4  new-only 0  both 1
+ch13 13-key-terms.html 3429 bytes  old-only 0  new-only 0  both 0
+ch14 14-key-terms.html 9385 bytes  old-only 4  new-only 0  both 1
+ch15 15-key-terms.html 5232 bytes  old-only 2  new-only 0  both 0
+ch16 16-key-terms.html 9203 bytes  old-only 5  new-only 0  both 0
+ch17 17-key-terms.html 20984 bytes  old-only 12  new-only 0  both 0
+ch18 18-key-terms.html 48916 bytes  old-only 5  new-only 0  both 0
+ch19 19-key-terms.html 15517 bytes  old-only 19  new-only 0  both 3
+ch20 20-key-terms.html 7071 bytes  old-only 2  new-only 0  both 1
+ch21 21-key-terms.html 58591 bytes  old-only 28  new-only 0  both 5
+CONTROL ch01 1-key-terms.html 15932 bytes  old-only 0  new-only 5  both 0
+CONTROL ch02 2-key-terms.html 21969 bytes  old-only 0  new-only 13  both 3
+CONTROL ch03 3-key-terms.html 7690 bytes  old-only 0  new-only 5  both 0
+CONTROL ch04 4-key-terms.html 16943 bytes  old-only 0  new-only 4  both 2
+CONTROL ch05 5-key-terms.html 25078 bytes  old-only 0  new-only 5  both 0
+CONTROL ch06 6-key-terms.html 21850 bytes  old-only 0  new-only 8  both 1
+CONTROL ch07 7-key-terms.html 14850 bytes  old-only 0  new-only 8  both 1
+CONTROL ch08 8-key-terms.html 10752 bytes  old-only 0  new-only 15  both 1
+CONTROL ch09 9-key-terms.html 18131 bytes  old-only 0  new-only 5  both 0
+CONTROL ch10 10-key-terms.html 19510 bytes  old-only 0  new-only 18  both 1
+CONTROL ch11 11-key-terms.html 13627 bytes  old-only 0  new-only 7  both 2
+CONTROL ch12 12-key-terms.html 10222 bytes  old-only 0  new-only 4  both 1
+CONTROL ch13 13-key-terms.html 3650 bytes  old-only 0  new-only 0  both 0
+CONTROL ch14 14-key-terms.html 10335 bytes  old-only 0  new-only 5  both 0
+CONTROL ch15 15-key-terms.html 5574 bytes  old-only 0  new-only 2  both 0
+CONTROL ch16 16-key-terms.html 9482 bytes  old-only 0  new-only 4  both 0
+CONTROL ch17 17-key-terms.html 21416 bytes  old-only 1  new-only 8  both 2
+CONTROL ch18 18-key-terms.html 49786 bytes  old-only 0  new-only 5  both 0
+CONTROL ch19 19-key-terms.html 15813 bytes  old-only 1  new-only 19  both 1
+CONTROL ch20 20-key-terms.html 7601 bytes  old-only 0  new-only 2  both 1
+CONTROL ch21 21-key-terms.html 60714 bytes  old-only 1  new-only 31  both 1

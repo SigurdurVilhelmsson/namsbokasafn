@@ -1,0 +1,5 @@
+lost 5: 2 TEXT-DRIFT, 1 RULING-BROKEN-BOTH, 1 KEYTERM-SPLIT, 1 KEYTERM-OTHER
+gained 145: 70 KEYTERM-FIXED, 47 TEXT-GAIN, 17 RULED-APPLIED, 11 TEXT-RENAMED
+worse 0: 
+better 21: ch01 ch02 ch03 ch04 ch05 ch06 ch07 ch08 ch09 ch10 ch11 ch12 ch13 ch14 ch15 ch16 ch17 ch18 ch19 ch20 ch21
+unchanged 0: 

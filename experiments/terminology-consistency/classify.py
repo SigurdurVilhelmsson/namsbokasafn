@@ -76,6 +76,8 @@ def main():
     out = {'oldRef': r['oldRef'], 'newRef': r['newRef'],
            'thresholds': {'MIN_N': MIN_N, 'DROP': DROP, 'ESTABLISHED': ESTABLISHED, 'RULED': RULED},
            'chapters': [], 'book': Counter()}
+    if r.get('newLayer', '02-mt-output') != '02-mt-output':  # the measured layer, when not the pure MT
+        out['newLayer'] = r['newLayer']
     for c in r['chapters']:
         rows = []
         for t in c['terms']:

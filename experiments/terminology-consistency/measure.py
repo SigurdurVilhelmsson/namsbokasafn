@@ -26,6 +26,11 @@ wrong scores well. The K_old != K_new list is what a human rules on.
 Usage:
   python3 -u experiments/terminology-consistency/measure.py \
       --book efnafraedi-2e --old-ref <sha> [--new-ref HEAD] --out result.json
+
+--new-layer 02-mt-fable (added 2026-12-12) reads the new side's Icelandic from the Fable layer
+instead of the pure MT; the old side always reads 02-mt-output. The per-module glossary arm
+(provenance_arm) is still read from 02-mt-output, so with the Fable layer it describes the MT
+that Fable started from, not Fable. The chapter list comes from the layer measured.
 """
 import argparse, json, re, subprocess, sys
 from collections import Counter
@@ -174,9 +179,9 @@ def carries(is_text, words):
     return all(any(word_matches(t, f) for t in toks for f in word_forms(w)) for w in words)
 
 
-def load_vintage(ref, book, ch, mod):
+def load_vintage(ref, book, ch, mod, layer='02-mt-output'):
     en = parse_segments(git_show(ref, f'books/{book}/02-for-mt/{ch}/{mod}-segments.en.md'))
-    is_ = parse_segments(git_show(ref, f'books/{book}/02-mt-output/{ch}/{mod}-segments.is.md'))
+    is_ = parse_segments(git_show(ref, f'books/{book}/{layer}/{ch}/{mod}-segments.is.md'))
     return en, is_
 
 
@@ -219,12 +224,12 @@ def ruling_for(en_norm, rulings):
     return best
 
 
-def measure_chapter(book, ch, old_ref, new_ref, max_examples, rulings, common_ids=False):
-    mods = sorted({n.split('-segments')[0] for n in git_ls(new_ref, f'books/{book}/02-mt-output/{ch}')
+def measure_chapter(book, ch, old_ref, new_ref, max_examples, rulings, common_ids=False, new_layer='02-mt-output'):
+    mods = sorted({n.split('-segments')[0] for n in git_ls(new_ref, f'books/{book}/{new_layer}/{ch}')
                    if n.endswith('-segments.is.md') and n.startswith('m')})
     data = {}
     for m in mods:
-        data[m] = {'old': load_vintage(old_ref, book, ch, m), 'new': load_vintage(new_ref, book, ch, m)}
+        data[m] = {'old': load_vintage(old_ref, book, ch, m), 'new': load_vintage(new_ref, book, ch, m, new_layer)}
 
     # Segment ids present (EN and IS) in BOTH vintages: --common-ids scores only these, so that
     # segment classes the old vintage never had (alts, exercise alts, table summaries) cannot
@@ -354,17 +359,22 @@ def main():
     ap.add_argument('--common-ids', action='store_true',
                     help='score prose only on segment ids present in both vintages')
     ap.add_argument('--out', required=True)
+    ap.add_argument('--new-layer', default='02-mt-output', choices=['02-mt-output', '02-mt-fable'], help='MT layer read at --new-ref: 02-mt-output (default, pure MT) or 02-mt-fable (the Fable layer); --old-ref always reads 02-mt-output')
     a = ap.parse_args()
     chs = [c for c in a.chapters.split(',') if c] or sorted(
-        c for c in git_ls(a.new_ref, f'books/{a.book}/02-mt-output') if re.fullmatch(r'ch\d\d', c) and c != 'ch00')
+        c for c in git_ls(a.new_ref, f'books/{a.book}/{a.new_layer}') if re.fullmatch(r'ch\d\d', c) and c != 'ch00')
+    if not chs:
+        sys.exit(f'no chapters under books/{a.book}/{a.new_layer} at {a.new_ref}')
     resolve = lambda r: subprocess.run(['git', 'rev-parse', r], capture_output=True, text=True).stdout.strip()
     rulings = load_rulings(a.new_ref)
     if not rulings:
         sys.exit('could not load server/lib/houseStyleTerms.js at the new ref')
     result = {'book': a.book, 'oldRef': resolve(a.old_ref), 'newRef': resolve(a.new_ref), 'rulingCount': len(rulings), 'commonIds': a.common_ids, 'chapters': []}
+    if a.new_layer != '02-mt-output':  # recorded only when not the default, so a default run's output is unchanged
+        result['newLayer'] = a.new_layer
     for ch in chs:
         print(f'… {ch}', file=sys.stderr)
-        result['chapters'].append(measure_chapter(a.book, ch, a.old_ref, a.new_ref, a.max_examples, rulings, a.common_ids))
+        result['chapters'].append(measure_chapter(a.book, ch, a.old_ref, a.new_ref, a.max_examples, rulings, a.common_ids, a.new_layer))
     result['complete'] = True  # terminal marker: judge a run by this, never by the exit code
     with open(a.out, 'w', encoding='utf-8') as f:
         json.dump(result, f, ensure_ascii=False, indent=1)
