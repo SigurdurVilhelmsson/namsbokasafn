@@ -1,0 +1,841 @@
+{
+  "page": "Decisions before the chemistry sync (a private review page)",
+  "readAt": "2026-12-13T09:35Z",
+  "collections": {
+    "verdicts": 29,
+    "groupset": 0
+  },
+  "semantics": "One answer per decision; a decision with no answer is open, never agreement. No group answer was saved, so every answer here is the decision's own.",
+  "counts": {
+    "decisions": 29,
+    "followRecommendation": 22,
+    "differFromRecommendation": 6,
+    "noRecommendation": 1,
+    "withNote": 2
+  },
+  "decisions": [
+    {
+      "n": 1,
+      "id": "date",
+      "group": "1. Dates and plan",
+      "title": "The day of the sync",
+      "ask": "On which day does the new chemistry text go to readers?",
+      "options": [
+        {
+          "key": "after-exams",
+          "label": "The first free day after the last autumn exam that uses the book",
+          "detail": "Resits and sick-day exams included, and before spring teaching starts."
+        },
+        {
+          "key": "when-ready",
+          "label": "As soon as everything is ready",
+          "detail": "Even if exams are still running."
+        },
+        {
+          "key": "other",
+          "label": "Another day",
+          "detail": "Write it in the note."
+        }
+      ],
+      "recommendation": "after-exams",
+      "answer": "when-ready",
+      "followsRecommendation": false,
+      "note": "Exams are over.",
+      "answeredAt": "2026-12-13T09:13:47.204968Z"
+    },
+    {
+      "n": 2,
+      "id": "reopen",
+      "group": "1. Dates and plan",
+      "title": "Two faults I found late",
+      "where": "17.3, 17.4 and 10-exercises",
+      "ask": "Do we open the release once more to mend these two, or do you accept them?",
+      "options": [
+        {
+          "key": "both",
+          "label": "Mend both before the sync"
+        },
+        {
+          "key": "text",
+          "label": "Mend the text in 17.3 and 17.4, accept the picture"
+        },
+        {
+          "key": "accept",
+          "label": "Accept both for this release",
+          "detail": "The picture goes on the list for the next round, and 17.3 and 17.4 go first on the editors’ list."
+        }
+      ],
+      "recommendation": "both",
+      "answer": "both",
+      "followsRecommendation": true,
+      "answeredAt": "2026-12-13T09:14:49.687153Z"
+    },
+    {
+      "n": 3,
+      "id": "eindex",
+      "group": "1. Dates and plan",
+      "title": "Two ways to write the cell potential",
+      "where": "17.3, 17.4 and chapter 17’s end pages",
+      "ask": "The text mostly writes E with the index „ker“ and the equations with „cell“. Do we make them match?",
+      "options": [
+        {
+          "key": "cell",
+          "label": "Write „cell“ in the text too",
+          "detail": "About a dozen pieces of text, in the same Fable run as decision 2."
+        },
+        {
+          "key": "ker",
+          "label": "Write „ker“ in the equations instead",
+          "detail": "This reverses your ruling of 4 September for this one index. It takes a small change in the code and a new render, and the three „cell“ in 17.4 still need the Fable run."
+        },
+        {
+          "key": "accept",
+          "label": "Accept the mix for this release",
+          "detail": "It goes on the editors’ list with 17.3 and 17.4."
+        }
+      ],
+      "recommendation": "cell",
+      "answer": "cell",
+      "followsRecommendation": true,
+      "answeredAt": "2026-12-13T09:15:34.470085Z"
+    },
+    {
+      "n": 4,
+      "id": "order",
+      "group": "1. Dates and plan",
+      "title": "Website fixes first, or everything at once",
+      "ask": "Do #470 and #471 go live before the chemistry content, or with it?",
+      "options": [
+        {
+          "key": "two",
+          "label": "Two deploys: #470 and #471 first, then the content with #472 and #468",
+          "detail": "The first can go out as soon as both are merged, on a day with no exam that uses the site."
+        },
+        {
+          "key": "one",
+          "label": "One deploy: all four together with the content"
+        }
+      ],
+      "recommendation": "two",
+      "answer": "two",
+      "followsRecommendation": true,
+      "answeredAt": "2026-12-13T09:15:54.532729Z"
+    },
+    {
+      "n": 5,
+      "id": "kit3",
+      "group": "1. Dates and plan",
+      "title": "The SvelteKit 3 upgrade",
+      "ask": "Does the website’s upgrade to SvelteKit 3 go live before or after the content?",
+      "options": [
+        {
+          "key": "after",
+          "label": "After the content, as its own deploy"
+        },
+        {
+          "key": "before",
+          "label": "Before the content, as its own deploy",
+          "detail": "The release’s website checks are then run again on SvelteKit 3."
+        }
+      ],
+      "recommendation": "after",
+      "answer": "after",
+      "followsRecommendation": true,
+      "answeredAt": "2026-12-13T09:16:06.437138Z"
+    },
+    {
+      "n": 6,
+      "id": "aiterms",
+      "group": "1. Dates and plan",
+      "title": "Agreement with the AI provider",
+      "ask": "Have you or the school ever signed a separate written agreement with Anthropic for the API keys used in this project?",
+      "options": [
+        {
+          "key": "none",
+          "label": "No, there is no separate agreement"
+        },
+        {
+          "key": "yes",
+          "label": "Yes, there is one",
+          "detail": "It then governs, and a new decision record has to be written before the sync."
+        },
+        {
+          "key": "check",
+          "label": "I need to check"
+        }
+      ],
+      "recommendation": null,
+      "answer": "none",
+      "followsRecommendation": null,
+      "answeredAt": "2026-12-13T09:16:36.96646Z"
+    },
+    {
+      "n": 7,
+      "id": "credit",
+      "group": "1. Dates and plan",
+      "title": "The credit sentence on the front page",
+      "ask": "May I add the agreed credit sentence to the project description on the front page, in a small pull request of its own?",
+      "options": [
+        {
+          "key": "front",
+          "label": "Yes, on the front page only"
+        },
+        {
+          "key": "both",
+          "label": "On the front page, and on the book’s pages with this sync"
+        },
+        {
+          "key": "later",
+          "label": "Not now"
+        }
+      ],
+      "recommendation": "front",
+      "answer": "front",
+      "followsRecommendation": true,
+      "answeredAt": "2026-12-13T09:17:03.1626Z"
+    },
+    {
+      "n": 8,
+      "id": "reading",
+      "group": "1. Dates and plan",
+      "title": "The reading condition",
+      "ask": "Does Fable’s text meet your condition “no reading-quality regression”, or do you want a new blind test first?",
+      "options": [
+        {
+          "key": "met",
+          "label": "Count it as met, no new test"
+        },
+        {
+          "key": "short",
+          "label": "A short look first: about 60 pairs from other chapters"
+        },
+        {
+          "key": "full",
+          "label": "A new blind test: about 150 pairs, live against Fable",
+          "detail": "Days of your time before the sync."
+        }
+      ],
+      "recommendation": "met",
+      "answer": "met",
+      "followsRecommendation": true,
+      "answeredAt": "2026-12-13T09:17:18.402723Z"
+    },
+    {
+      "n": 9,
+      "id": "a2",
+      "group": "2. Website fixes in #470 and #471",
+      "title": "Wide formulas in worked examples",
+      "where": "#470, item A2",
+      "ask": "May a formula that is too wide show up to 4 px outside the example’s frame?",
+      "options": [
+        {
+          "key": "keep",
+          "label": "Keep it as built"
+        },
+        {
+          "key": "inside",
+          "label": "Make the text in the 8 boxes concerned 6 px narrower instead"
+        },
+        {
+          "key": "cut",
+          "label": "No room at all",
+          "detail": "The keyboard’s focus ring is then cut off again, the fault your ruling of 9 December mended."
+        }
+      ],
+      "recommendation": "keep",
+      "answer": "inside",
+      "followsRecommendation": false,
+      "answeredAt": "2026-12-13T09:18:02.949804Z"
+    },
+    {
+      "n": 10,
+      "id": "print",
+      "group": "2. Website fixes in #470 and #471",
+      "title": "Wide tables on paper",
+      "where": "#471, commit 74fd7ad",
+      "ask": "Do we keep the change that makes wide tables fit the paper when a page is printed?",
+      "options": [
+        {
+          "key": "keep",
+          "label": "Keep it"
+        },
+        {
+          "key": "drop",
+          "label": "Drop it"
+        }
+      ],
+      "recommendation": "keep",
+      "answer": "keep",
+      "followsRecommendation": true,
+      "answeredAt": "2026-12-13T09:19:08.866162Z"
+    },
+    {
+      "n": 11,
+      "id": "a4three",
+      "group": "2. Website fixes in #470 and #471",
+      "title": "Three tables still too wide for A4",
+      "where": "#471, item A4",
+      "ask": "Do you accept that the tables in 2.3, 20.1 and appendix M are still cut on paper?",
+      "options": [
+        {
+          "key": "accept",
+          "label": "Accept for this release, and log it"
+        },
+        {
+          "key": "fix",
+          "label": "Mend them before the sync",
+          "detail": "A new change in #471 and a new check run. They would print in smaller type."
+        }
+      ],
+      "recommendation": "accept",
+      "answer": "fix",
+      "followsRecommendation": false,
+      "answeredAt": "2026-12-13T09:19:21.041309Z"
+    },
+    {
+      "n": 12,
+      "id": "card",
+      "group": "2. Website fixes in #470 and #471",
+      "title": "White margin in the dark theme",
+      "where": "#471, commit f2c2d22",
+      "ask": "Do we keep the 8 px white margin around see-through drawings in the dark theme?",
+      "options": [
+        {
+          "key": "keep",
+          "label": "Keep the margin"
+        },
+        {
+          "key": "drop",
+          "label": "Drop it"
+        }
+      ],
+      "recommendation": "keep",
+      "answer": "keep",
+      "followsRecommendation": true,
+      "answeredAt": "2026-12-13T09:19:47.688606Z"
+    },
+    {
+      "n": 13,
+      "id": "ui22",
+      "group": "2. Website fixes in #470 and #471",
+      "title": "A changed automatic test",
+      "where": "#471, commit 9208691",
+      "ask": "Do you approve the changed test for the saved column width?",
+      "options": [
+        {
+          "key": "approve",
+          "label": "Approve it, and tidy the two small things after the release"
+        },
+        {
+          "key": "now",
+          "label": "Tidy them now, before #471 is merged",
+          "detail": "#471 and #472 are then checked again."
+        }
+      ],
+      "recommendation": "approve",
+      "answer": "now",
+      "followsRecommendation": false,
+      "answeredAt": "2026-12-13T09:20:12.517801Z"
+    },
+    {
+      "n": 14,
+      "id": "merge",
+      "group": "2. Website fixes in #470 and #471",
+      "title": "Merging #470 and #471",
+      "ask": "When your answers above are built in and the checks are green, do I merge #470 and then #471, and do you accept the costs their descriptions list?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes, merge them when they are green; I accept the costs"
+        },
+        {
+          "key": "read",
+          "label": "Not yet, I want to read the descriptions first"
+        }
+      ],
+      "recommendation": "yes",
+      "answer": "yes",
+      "followsRecommendation": true,
+      "answeredAt": "2026-12-13T09:20:50.690748Z"
+    },
+    {
+      "n": 15,
+      "id": "ground",
+      "group": "3. Small drawings on the page, #472",
+      "title": "White behind drawings inside the text",
+      "where": "#472, commit 7c22e32",
+      "ask": "Do we keep the white ground behind see-through drawings inside a paragraph or a table cell?",
+      "options": [
+        {
+          "key": "keep",
+          "label": "Keep it"
+        },
+        {
+          "key": "drop",
+          "label": "Drop it"
+        }
+      ],
+      "recommendation": "keep",
+      "answer": "keep",
+      "followsRecommendation": true,
+      "answeredAt": "2026-12-13T09:21:41.054301Z"
+    },
+    {
+      "n": 16,
+      "id": "cells",
+      "group": "3. Small drawings on the page, #472",
+      "title": "Drawings in table cells",
+      "where": "#472, commit 04617a4",
+      "ask": "Do we keep the exception that lets a drawing in a table cell fill the cell?",
+      "options": [
+        {
+          "key": "keep",
+          "label": "Keep the exception"
+        },
+        {
+          "key": "drop",
+          "label": "Drop it"
+        }
+      ],
+      "recommendation": "keep",
+      "answer": "keep",
+      "followsRecommendation": true,
+      "answeredAt": "2026-12-13T09:22:03.530843Z"
+    },
+    {
+      "n": 17,
+      "id": "b7",
+      "group": "3. Small drawings on the page, #472",
+      "title": "Formulas in exercises drawn much smaller",
+      "where": "#472, items B7 and B7 × B11a",
+      "ask": "Do you accept that 21 formulas and small diagrams in exercises and answers are drawn at 156 px?",
+      "options": [
+        {
+          "key": "accept",
+          "label": "Accept the new sizes"
+        },
+        {
+          "key": "larger",
+          "label": "Draw them larger",
+          "detail": "A change in efni, a new render of the whole book and all the checks again. It would also count against the editor freeze."
+        }
+      ],
+      "recommendation": "accept",
+      "answer": "accept",
+      "followsRecommendation": true,
+      "answeredAt": "2026-12-13T09:22:57.729209Z"
+    },
+    {
+      "n": 18,
+      "id": "zoom",
+      "group": "3. Small drawings on the page, #472",
+      "title": "Fewer drawings open when tapped",
+      "where": "#472, item B11a-zoom, and your ruling B1b",
+      "ask": "Do you accept that fewer small drawings open enlarged when a reader taps them?",
+      "options": [
+        {
+          "key": "accept",
+          "label": "Accept it for this release, and mend the viewer in its own change afterwards",
+          "detail": "The viewer would then open any drawing that is shown smaller than its own size."
+        },
+        {
+          "key": "first",
+          "label": "Mend the viewer before the sync",
+          "detail": "A small website change and one more check run. It can go out with the first deploy."
+        },
+        {
+          "key": "leave",
+          "label": "Accept it, and leave the viewer as it is"
+        }
+      ],
+      "recommendation": "accept",
+      "answer": "first",
+      "followsRecommendation": false,
+      "answeredAt": "2026-12-13T09:23:53.433876Z"
+    },
+    {
+      "n": 19,
+      "id": "notice",
+      "group": "4. The words on the website, #468",
+      "title": "The warning readers see",
+      "where": "clause D.3 of the AI provider’s terms",
+      "ask": "Is today’s “Vélþýtt efni” notice enough, or should it also tell readers to check facts?",
+      "options": [
+        {
+          "key": "add",
+          "label": "Add the warning with the words in the table"
+        },
+        {
+          "key": "enough",
+          "label": "Today’s notice is enough"
+        },
+        {
+          "key": "colophon",
+          "label": "Put the warning only on the licence page"
+        }
+      ],
+      "recommendation": "add",
+      "answer": "add",
+      "followsRecommendation": true,
+      "wordingShown": {
+        "head": [
+          "Where",
+          "Proposed words"
+        ],
+        "rows": [
+          [
+            "The notice",
+            "Vélþýtt efni. Þessi eining hefur ekki enn verið yfirlesin og kann að innihalda þýðingarvillur og staðreyndavillur. Sannreyndu mikilvægar upplýsingar, til dæmis með samanburði við ensku útgáfuna, áður en þú treystir á þær. Tilkynna villu"
+          ],
+          [
+            "The licence page, instead of the line about „forskoðun“",
+            "Kaflahlutar merktir „Vélþýtt efni“ hafa ekki enn farið í gegnum yfirlestur og það sama á við um viðauka, svarlykla og orðasafn. Textinn kann að innihalda þýðingarvillur og staðreyndavillur. Sannreyndu mikilvægar upplýsingar, til dæmis með samanburði við ensku útgáfuna, áður en þú treystir á þær."
+          ]
+        ]
+      },
+      "answeredAt": "2026-12-13T09:24:47.107591Z"
+    },
+    {
+      "n": 20,
+      "id": "colophon",
+      "group": "4. The words on the website, #468",
+      "title": "“Reviewed chapters” and “localized”",
+      "where": "the licence information",
+      "ask": "Do we replace „Yfirlesnir kaflar“ and „staðfært“?",
+      "options": [
+        {
+          "key": "replace",
+          "label": "Replace them with the words in the table"
+        },
+        {
+          "key": "reviewed",
+          "label": "Only take out „Yfirlesnir kaflar“"
+        },
+        {
+          "key": "leave",
+          "label": "Leave both"
+        }
+      ],
+      "recommendation": "replace",
+      "answer": "replace",
+      "followsRecommendation": true,
+      "wordingShown": {
+        "head": [
+          "Today",
+          "Proposed"
+        ],
+        "rows": [
+          [
+            "Yfirlesnir kaflar",
+            "Allir kaflar og viðaukar"
+          ],
+          [
+            "Frumþýðingargrunnur (Word-útgáfa)",
+            "Formáli (Word-útgáfa)"
+          ],
+          [
+            "Þýtt á íslensku og staðfært úr Chemistry 2e …",
+            "Þýtt á íslensku úr Chemistry 2e. Breytingarnar fela í sér þýðingu á texta, hugtökum, dæmum, myndatextum og texta í flestum myndum yfir á íslensku."
+          ],
+          [
+            "Þýtt á íslensku og staðfært úr Biology 2e …",
+            "Þýtt á íslensku úr Biology 2e. Breytingarnar fela í sér þýðingu á texta, hugtökum, dæmum og myndatextum yfir á íslensku."
+          ]
+        ]
+      },
+      "answeredAt": "2026-12-13T09:26:00.978074Z"
+    },
+    {
+      "n": 21,
+      "id": "claims",
+      "group": "4. The words on the website, #468",
+      "title": "Other sentences that will be out of date",
+      "where": "FAQ, teachers’ page, GitHub",
+      "ask": "Do we correct these in the same change?",
+      "options": [
+        {
+          "key": "fix",
+          "label": "Correct them with the words in the table, and leave the list of people"
+        },
+        {
+          "key": "people",
+          "label": "Correct them, and change the list of people too",
+          "detail": "Write in the note what it should say."
+        },
+        {
+          "key": "leave",
+          "label": "Leave all of it for later"
+        }
+      ],
+      "recommendation": "fix",
+      "answer": "fix",
+      "followsRecommendation": true,
+      "wordingShown": {
+        "head": [
+          "Where",
+          "Proposed words"
+        ],
+        "rows": [
+          [
+            "FAQ, the question",
+            "Hvað þýða merkin „Vélþýtt efni“ og „Forskoðun“?"
+          ],
+          [
+            "FAQ, the answer",
+            "Kaflahlutar með merkinu „Vélþýtt efni“ og bækur merktar „Forskoðun“ hafa verið vélþýdd en hafa ekki farið í gegnum yfirlestur. Gæðin eru því misjöfn, en textinn gefur góða hugmynd um efnið. Ef þú hefur áhuga á að taka þátt í að lesa yfir efni, hafðu samband!"
+          ],
+          [
+            "Teachers’ page",
+            "Kaflar 1–21 tiltækir (with no chapter titles, because they may still change)"
+          ],
+          [
+            "GitHub, chemistry",
+            "machine translation (Erlendur, Miðeind), reviewed by AI"
+          ],
+          [
+            "GitHub, biology",
+            "machine translation (Erlendur, Miðeind)"
+          ]
+        ]
+      },
+      "answeredAt": "2026-12-13T09:26:23.960395Z"
+    },
+    {
+      "n": 22,
+      "id": "strings",
+      "group": "4. The words on the website, #468",
+      "title": "Seven new texts to approve",
+      "where": "#468, marked “D20: proposed”",
+      "ask": "Do you approve these seven texts?",
+      "options": [
+        {
+          "key": "changed",
+          "label": "Approve all seven as they stand in the table"
+        },
+        {
+          "key": "asis",
+          "label": "Approve them without the two changes in 5 and 7"
+        },
+        {
+          "key": "rewrite",
+          "label": "I want other words",
+          "detail": "Write which numbers, and the words, in the note."
+        }
+      ],
+      "recommendation": "changed",
+      "answer": "rewrite",
+      "followsRecommendation": false,
+      "note": "3: \"Efnið er vélþýtt með Erlendi, þýðingarvél Miðeindar. Í.....\"\n7: \"yfirlestur kennara og kaflahlutar\" (no comma before \"og\").",
+      "wordingShown": {
+        "head": [
+          "Number",
+          "Where",
+          "The text"
+        ],
+        "rows": [
+          [
+            "1",
+            "The licence page",
+            "Textinn sem hér birtist er vélþýðing yfirfarin af gervigreind."
+          ],
+          [
+            "2",
+            "One-line credit on the book’s front page and the print pages. It replaces the line that names two people.",
+            "Vélþýðing yfirfarin af gervigreind. Frumþýðing: Erlendur (Miðeind)."
+          ],
+          [
+            "3",
+            "FAQ, „Hvernig er efnið þýtt?“",
+            "Efnið er vélþýtt með Erlendi, vélþýðingarvél Miðeindar. Í efnafræðibókinni er textinn vélþýðing yfirfarin af gervigreind; í hinum bókunum birtist vélþýðingin án þeirrar yfirferðar."
+          ],
+          [
+            "4",
+            "The front page, „Um verkefnið“",
+            "Efnafræðibókin er vélþýðing yfirfarin af gervigreind."
+          ],
+          [
+            "5",
+            "Teachers’ page, „Staða efnis“",
+            "Texti efnafræðibókarinnar er vélþýðing yfirfarin af gervigreind. Hver kaflahluti sem hefur ekki farið í gegnum yfirlestur ber merkið „Vélþýtt efni“."
+          ],
+          [
+            "6",
+            "Teachers’ page, „Þekkt vandamál“",
+            "Texti í myndum: Texti í flestum myndum bókarinnar hefur verið þýddur, en í sumum myndum er hann enn á ensku."
+          ],
+          [
+            "7",
+            "Teachers’ page, „Gæði þýðinga“",
+            "Vélþýðing yfirfarin af gervigreind. Í efnafræðibókinni fór gervigreind yfir vélþýðinguna frá Erlendi (Miðeind) áður en textinn var birtur. Sú yfirferð er ekki yfirlestur kennara, og kaflahlutar sem hafa ekki farið í gegnum yfirlestur bera áfram merkið „Vélþýtt efni“."
+          ]
+        ]
+      },
+      "answeredAt": "2026-12-13T09:30:21.085328Z"
+    },
+    {
+      "n": 23,
+      "id": "terms",
+      "group": "5. Quality checks",
+      "title": "The term condition",
+      "ask": "Is the condition “terms at least as consistent as on live” met?",
+      "options": [
+        {
+          "key": "met",
+          "label": "Yes, it is met"
+        },
+        {
+          "key": "look",
+          "label": "Yes, but show me the uneven terms first"
+        },
+        {
+          "key": "no",
+          "label": "No",
+          "detail": "Name the terms in the note."
+        }
+      ],
+      "recommendation": "met",
+      "answer": "met",
+      "followsRecommendation": true,
+      "answeredAt": "2026-12-13T09:31:34.760929Z"
+    },
+    {
+      "n": 24,
+      "id": "q4",
+      "group": "5. Quality checks",
+      "title": "The new page counts",
+      "where": "item Q4",
+      "ask": "Do you accept the new reference count that the page check compares against?",
+      "options": [
+        {
+          "key": "accept",
+          "label": "Accept it"
+        },
+        {
+          "key": "again",
+          "label": "Show me the 39 differences first"
+        }
+      ],
+      "recommendation": "accept",
+      "answer": "accept",
+      "followsRecommendation": true,
+      "answeredAt": "2026-12-13T09:32:08.032668Z"
+    },
+    {
+      "n": 25,
+      "id": "audit",
+      "group": "5. Quality checks",
+      "title": "The 391 notes from the page audit",
+      "ask": "Do you accept all 391 as one group, with nothing to mend before the sync?",
+      "options": [
+        {
+          "key": "accept",
+          "label": "Accept them as one group, in a short record"
+        },
+        {
+          "key": "each",
+          "label": "Have them gone through one by one first",
+          "detail": "Hours of my work, at no cost, and no page is likely to change."
+        }
+      ],
+      "recommendation": "accept",
+      "answer": "accept",
+      "followsRecommendation": true,
+      "answeredAt": "2026-12-13T09:32:26.23151Z"
+    },
+    {
+      "n": 26,
+      "id": "fifth",
+      "group": "5. Quality checks",
+      "title": "The fifth check",
+      "ask": "Do you accept today’s run of the fifth check, made with a small helper script?",
+      "options": [
+        {
+          "key": "accept",
+          "label": "Accept today’s run",
+          "detail": "I save the script and its output in the repository, so the record points to something that lasts."
+        },
+        {
+          "key": "build",
+          "label": "Build the missing step first, with tests",
+          "detail": "It would count against the editor freeze."
+        }
+      ],
+      "recommendation": "accept",
+      "answer": "accept",
+      "followsRecommendation": true,
+      "answeredAt": "2026-12-13T09:32:34.51799Z"
+    },
+    {
+      "n": 27,
+      "id": "evidence",
+      "group": "5. Quality checks",
+      "title": "Keeping the evidence",
+      "where": "#985",
+      "ask": "May I save today’s check results in the repository, and bring #985 up to date for you to merge?",
+      "options": [
+        {
+          "key": "both",
+          "label": "Yes, both"
+        },
+        {
+          "key": "results",
+          "label": "Only the check results, and close #985"
+        },
+        {
+          "key": "no",
+          "label": "Neither"
+        }
+      ],
+      "recommendation": "both",
+      "answer": "both",
+      "followsRecommendation": true,
+      "answeredAt": "2026-12-13T09:32:43.127334Z"
+    },
+    {
+      "n": 28,
+      "id": "preview",
+      "group": "6. The last steps",
+      "title": "A last look at what ships",
+      "ask": "Do you look at a preview of the final version before you lift the hold?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes, a short preview of the final version"
+        },
+        {
+          "key": "no",
+          "label": "No, 8 December and the checks since then are enough"
+        }
+      ],
+      "recommendation": "yes",
+      "answer": "yes",
+      "followsRecommendation": true,
+      "answeredAt": "2026-12-13T09:33:26.303564Z"
+    },
+    {
+      "n": 29,
+      "id": "teachers",
+      "group": "6. The last steps",
+      "title": "A message to the teachers",
+      "ask": "Do you tell the teachers who use the book before it changes?",
+      "options": [
+        {
+          "key": "before",
+          "label": "One short message a few days before"
+        },
+        {
+          "key": "day",
+          "label": "A message on the day"
+        },
+        {
+          "key": "none",
+          "label": "No message"
+        }
+      ],
+      "recommendation": "before",
+      "answer": "before",
+      "followsRecommendation": true,
+      "answeredAt": "2026-12-13T09:34:16.520544Z"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "how": "front page, loaded",
+  "url": "/",
+  "sameWindow": true,
+  "entry": "start.dfyxxkgq.js",
+  "css": [
+   "0.B18AJXnr.css"
+  ]
+ },
+ {
+  "how": "book page, by its link on the front page",
+  "url": "/edlisfraedi-2e/",
+  "sameWindow": true,
+  "entry": "start.dfyxxkgq.js",
+  "css": [
+   "0.B18AJXnr.css"
+  ]
+ },
+ {
+  "how": "a section, by its link on the book page",
+  "url": "/edlisfraedi-2e/kafli/04/4-0-introduction/",
+  "sameWindow": true,
+  "entry": "start.dfyxxkgq.js",
+  "css": [
+   "0.B18AJXnr.css"
+  ]
+ },
+ {
+  "how": "the same section, loaded directly",
+  "url": "/edlisfraedi-2e/kafli/04/4-0-introduction/",
+  "sameWindow": false,
+  "entry": "start.Cq_No5_O.js",
+  "css": [
+   "0.BBXCrncq.css"
+  ]
+ }
+]

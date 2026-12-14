@@ -1,0 +1,698 @@
+{
+ "pairs_expected": 334,
+ "not_covered": [
+  [
+   "/efnafraedi-2e/vidauki/A/",
+   "reader",
+   [
+    [
+     "after",
+     "TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiti"
+    ],
+    [
+     "before",
+     "TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiti"
+    ]
+   ]
+  ]
+ ],
+ "per_surface_book": {
+  "print|edlisfraedi-2e|after": {
+   "pages": 1,
+   "tables": 1,
+   "tables_cut": 0,
+   "formulas_total": 536,
+   "formulas_drawn": 536,
+   "formulas_hidden": 0,
+   "formulas_outside": 0,
+   "images": 54,
+   "images_drawn": 54,
+   "pages_wider_than_page": 0
+  },
+  "print|edlisfraedi-2e|before": {
+   "pages": 1,
+   "tables": 1,
+   "tables_cut": 0,
+   "formulas_total": 536,
+   "formulas_drawn": 536,
+   "formulas_hidden": 0,
+   "formulas_outside": 0,
+   "images": 54,
+   "images_drawn": 54,
+   "pages_wider_than_page": 0
+  },
+  "print|efnafraedi-2e|after": {
+   "pages": 22,
+   "tables": 168,
+   "tables_cut": 0,
+   "formulas_total": 5369,
+   "formulas_drawn": 5369,
+   "formulas_hidden": 0,
+   "formulas_outside": 0,
+   "images": 1148,
+   "images_drawn": 1148,
+   "pages_wider_than_page": 1
+  },
+  "print|efnafraedi-2e|before": {
+   "pages": 22,
+   "tables": 168,
+   "tables_cut": 1,
+   "formulas_total": 5369,
+   "formulas_drawn": 5369,
+   "formulas_hidden": 0,
+   "formulas_outside": 0,
+   "images": 1148,
+   "images_drawn": 1148,
+   "pages_wider_than_page": 1
+  },
+  "print|liffraedi-2e|after": {
+   "pages": 2,
+   "tables": 4,
+   "tables_cut": 0,
+   "formulas_total": 0,
+   "formulas_drawn": 0,
+   "formulas_hidden": 0,
+   "formulas_outside": 0,
+   "images": 61,
+   "images_drawn": 61,
+   "pages_wider_than_page": 0
+  },
+  "print|liffraedi-2e|before": {
+   "pages": 2,
+   "tables": 4,
+   "tables_cut": 0,
+   "formulas_total": 0,
+   "formulas_drawn": 0,
+   "formulas_hidden": 0,
+   "formulas_outside": 0,
+   "images": 61,
+   "images_drawn": 61,
+   "pages_wider_than_page": 0
+  },
+  "print|orverufraedi|after": {
+   "pages": 2,
+   "tables": 1,
+   "tables_cut": 0,
+   "formulas_total": 0,
+   "formulas_drawn": 0,
+   "formulas_hidden": 0,
+   "formulas_outside": 0,
+   "images": 64,
+   "images_drawn": 64,
+   "pages_wider_than_page": 0
+  },
+  "print|orverufraedi|before": {
+   "pages": 2,
+   "tables": 1,
+   "tables_cut": 0,
+   "formulas_total": 0,
+   "formulas_drawn": 0,
+   "formulas_hidden": 0,
+   "formulas_outside": 0,
+   "images": 64,
+   "images_drawn": 64,
+   "pages_wider_than_page": 0
+  },
+  "reader|edlisfraedi-2e|after": {
+   "pages": 15,
+   "tables": 1,
+   "tables_cut": 1,
+   "formulas_total": 536,
+   "formulas_drawn": 536,
+   "formulas_hidden": 0,
+   "formulas_outside": 2,
+   "images": 54,
+   "images_drawn": 54,
+   "pages_wider_than_page": 0
+  },
+  "reader|edlisfraedi-2e|before": {
+   "pages": 15,
+   "tables": 1,
+   "tables_cut": 1,
+   "formulas_total": 536,
+   "formulas_drawn": 536,
+   "formulas_hidden": 0,
+   "formulas_outside": 3,
+   "images": 54,
+   "images_drawn": 54,
+   "pages_wider_than_page": 0
+  },
+  "reader|efnafraedi-2e|after": {
+   "pages": 250,
+   "tables": 168,
+   "tables_cut": 1,
+   "formulas_total": 5369,
+   "formulas_drawn": 5263,
+   "formulas_hidden": 106,
+   "formulas_outside": 0,
+   "images": 1148,
+   "images_drawn": 1139,
+   "pages_wider_than_page": 0
+  },
+  "reader|efnafraedi-2e|before": {
+   "pages": 250,
+   "tables": 168,
+   "tables_cut": 16,
+   "formulas_total": 5369,
+   "formulas_drawn": 0,
+   "formulas_hidden": 5369,
+   "formulas_outside": 0,
+   "images": 1148,
+   "images_drawn": 1139,
+   "pages_wider_than_page": 0
+  },
+  "reader|liffraedi-2e|after": {
+   "pages": 19,
+   "tables": 4,
+   "tables_cut": 0,
+   "formulas_total": 0,
+   "formulas_drawn": 0,
+   "formulas_hidden": 0,
+   "formulas_outside": 0,
+   "images": 61,
+   "images_drawn": 61,
+   "pages_wider_than_page": 0
+  },
+  "reader|liffraedi-2e|before": {
+   "pages": 19,
+   "tables": 4,
+   "tables_cut": 0,
+   "formulas_total": 0,
+   "formulas_drawn": 0,
+   "formulas_hidden": 0,
+   "formulas_outside": 0,
+   "images": 61,
+   "images_drawn": 61,
+   "pages_wider_than_page": 0
+  },
+  "reader|orverufraedi|after": {
+   "pages": 22,
+   "tables": 1,
+   "tables_cut": 0,
+   "formulas_total": 0,
+   "formulas_drawn": 0,
+   "formulas_hidden": 0,
+   "formulas_outside": 0,
+   "images": 64,
+   "images_drawn": 64,
+   "pages_wider_than_page": 0
+  },
+  "reader|orverufraedi|before": {
+   "pages": 22,
+   "tables": 1,
+   "tables_cut": 0,
+   "formulas_total": 0,
+   "formulas_drawn": 0,
+   "formulas_hidden": 0,
+   "formulas_outside": 0,
+   "images": 64,
+   "images_drawn": 64,
+   "pages_wider_than_page": 0
+  }
+ },
+ "still_in_after": [
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-8-itarefni-inngangur-ad-grunnkroftunum-fjorum/",
+   "surface": "reader",
+   "what": "table cut",
+   "id": "import-auto-id1588108",
+   "px": 71,
+   "before_too": true
+  },
+  {
+   "url": "/edlisfraedi-2e/kafli/04/4-8-itarefni-inngangur-ad-grunnkroftunum-fjorum/",
+   "surface": "reader",
+   "what": "formulas past the right edge",
+   "n": 2,
+   "before": 3
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/02/2-1-fyrstu-hugmyndir-i-atomkenningunni/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 3,
+   "of": 11,
+   "before": 11
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/03/3-1-formulumassi-og-molhugtakid/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 3,
+   "of": 23,
+   "before": 23
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/04/4-3-hlutfallaefnafraedi-efnahvarfa/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 1,
+   "of": 21,
+   "before": 21
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/05/5-1-grunnatridi-orku/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 1,
+   "of": 14,
+   "before": 14
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/05/5-2-varmamaelingar/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 1,
+   "of": 27,
+   "before": 27
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/05/5-3-vermi/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 4,
+   "of": 115,
+   "before": 115
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/06/6-1-rafsegulorka/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 1,
+   "of": 19,
+   "before": 19
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/06/6-2-likan-bors/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 3,
+   "of": 27,
+   "before": 27
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/06/6-3-throun-skammtakenningarinnar/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 1,
+   "of": 32,
+   "before": 32
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/07/7-3-lewis-takn-og-lewis-myndir/",
+   "surface": "reader",
+   "what": "images not drawn",
+   "n": 2,
+   "before": 2
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/07/7-4-formlegar-hledslur-og-vokmyndir/",
+   "surface": "reader",
+   "what": "images not drawn",
+   "n": 1,
+   "before": 1
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/07/7-5-styrkur-jona-og-samgildra-tengja/",
+   "surface": "reader",
+   "what": "table cut",
+   "id": "fs-idp13638832",
+   "px": 35,
+   "before_too": true
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/08/8-4-sameindasvigrumakenningin/",
+   "surface": "reader",
+   "what": "images not drawn",
+   "n": 1,
+   "before": 1
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/09/9-3-hlutfallaefnafraedi-loftkenndra-efna-blanda-og/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 2,
+   "of": 53,
+   "before": 53
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/10/10-4-fasarit/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 5,
+   "of": 5,
+   "before": 5
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/10/10-6-grindargerdir-i-kristalkenndum-fastefnum/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 3,
+   "of": 28,
+   "before": 28
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/11/11-3-leysni/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 1,
+   "of": 10,
+   "before": 10
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/11/11-4-samthynningareiginleikar/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 3,
+   "of": 47,
+   "before": 47
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/12/12-1-hvarfhradi-efnahvarfa/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 3,
+   "of": 32,
+   "before": 32
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/12/12-3-hradajofnur/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 6,
+   "of": 64,
+   "before": 64
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/12/12-4-heildud-hradalogmal/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 1,
+   "of": 62,
+   "before": 62
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/12/12-4-heildud-hradalogmal/",
+   "surface": "reader",
+   "what": "images not drawn",
+   "n": 2,
+   "before": 2
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/12/12-5-arekstrakenningin/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 1,
+   "of": 33,
+   "before": 33
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/12/12-6-hvarfgangar-efnahvarfa/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 1,
+   "of": 26,
+   "before": 26
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/13/13-2-jafnvaegisfastar/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 5,
+   "of": 76,
+   "before": 76
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/13/13-4-jafnvaegisutreikningar/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 1,
+   "of": 69,
+   "before": 69
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/14/14-1-brnsted-lowry-syrur-og-basar/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 4,
+   "of": 22,
+   "before": 22
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/14/14-3-hlutfallslegur-styrkur-syra-og-basa/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 8,
+   "of": 98,
+   "before": 98
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/14/14-4-vatnsrof-salta/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 3,
+   "of": 58,
+   "before": 58
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/14/14-5-fjolvirkar-syrur/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 2,
+   "of": 33,
+   "before": 33
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/14/14-6-studpudar/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 9,
+   "of": 41,
+   "before": 41
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/15/15-1-utfelling-og-upplausn/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 14,
+   "of": 118,
+   "before": 118
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/15/15-2-lewis-syrur-og-basar/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 1,
+   "of": 21,
+   "before": 21
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/16/16-4-frjals-orka/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 1,
+   "of": 75,
+   "before": 75
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/17/17-1-yfirlit-yfir-oxunar-afoxunarefnafraedi/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 2,
+   "of": 37,
+   "before": 37
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/17/17-2-rafefnafrumur/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 1,
+   "of": 10,
+   "before": 10
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/17/17-3-raftrods-og-kerspenna/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 1,
+   "of": 51,
+   "before": 51
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/17/17-4-kerspenna-frjals-orka-og-jafnvaegi/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 3,
+   "of": 22,
+   "before": 22
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/17/17-7-rafgreining/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 1,
+   "of": 20,
+   "before": 20
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/19/19-1-tilvist-framleidsla-og-eiginleikar-hlidarmalma-og/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 1,
+   "of": 42,
+   "before": 42
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/19/19-2-girdiefnafraedi-hlidarmalma/",
+   "surface": "reader",
+   "what": "images not drawn",
+   "n": 1,
+   "before": 1
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/20/20-1-kolvetni/",
+   "surface": "reader",
+   "what": "images not drawn",
+   "n": 2,
+   "before": 2
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/21/21-1-gerd-og-stodugleiki-kjarna/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 2,
+   "of": 44,
+   "before": 44
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/21/21-2-kjarnajofnur/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 1,
+   "of": 28,
+   "before": 28
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/21/21-3-geislavirk-hrornun/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 1,
+   "of": 70,
+   "before": 70
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/21/21-6-liffraedileg-ahrif-geislunar/",
+   "surface": "reader",
+   "what": "formulas not drawn",
+   "n": 1,
+   "of": 12,
+   "before": 12
+  },
+  {
+   "url": "/print/efnafraedi-2e/kafli/02/",
+   "surface": "print",
+   "what": "page wider than the print area",
+   "px": 683,
+   "before": 683
+  }
+ ],
+ "fixed_tables": [
+  {
+   "url": "/efnafraedi-2e/kafli/01/1-2-efnishamur-og-flokkun-efnis/",
+   "surface": "reader",
+   "what": "table cut",
+   "id": "fs-idp31507504"
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/02/2-3-bygging-atoms-og-taknmal/",
+   "surface": "reader",
+   "what": "table cut",
+   "id": "fs-idp90857696"
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/02/2-3-bygging-atoms-og-taknmal/",
+   "surface": "reader",
+   "what": "table cut",
+   "id": "fs-idm87646592"
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/02/2-7-nafnakerfi-efna/",
+   "surface": "reader",
+   "what": "table cut",
+   "id": "fs-idp269568176"
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/06/6-5-lotubundnar-breytingar-a-eiginleikum-frumefna/",
+   "surface": "reader",
+   "what": "table cut",
+   "id": "fs-idp3693744"
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/09/9-3-hlutfallaefnafraedi-loftkenndra-efna-blanda-og/",
+   "surface": "reader",
+   "what": "table cut",
+   "id": "fs-idm68841392"
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/10/10-1-addrattarkraftar-milli-sameinda/",
+   "surface": "reader",
+   "what": "table cut",
+   "id": "fs-idp55860464"
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/10/10-5-fastur-efnishamur/",
+   "surface": "reader",
+   "what": "table cut",
+   "id": "fs-idp121853232"
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/11/11-4-samthynningareiginleikar/",
+   "surface": "reader",
+   "what": "table cut",
+   "id": "fs-idp191832160"
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/12/12-exercises/",
+   "surface": "reader",
+   "what": "table cut",
+   "id": "fs-idp121895360"
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/12/12-exercises/",
+   "surface": "reader",
+   "what": "table cut",
+   "id": "fs-idm133654768"
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/12/12-exercises/",
+   "surface": "reader",
+   "what": "table cut",
+   "id": "fs-idp16941152"
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/20/20-1-kolvetni/",
+   "surface": "reader",
+   "what": "table cut",
+   "id": "fs-idp53743808"
+  },
+  {
+   "url": "/efnafraedi-2e/kafli/21/21-3-geislavirk-hrornun/",
+   "surface": "reader",
+   "what": "table cut",
+   "id": "fs-idp14399952"
+  },
+  {
+   "url": "/efnafraedi-2e/vidauki/M/",
+   "surface": "reader",
+   "what": "table cut",
+   "id": "fs-idp343615296"
+  },
+  {
+   "url": "/print/efnafraedi-2e/kafli/20/",
+   "surface": "print",
+   "what": "table cut",
+   "id": "fs-idp53743808"
+  }
+ ],
+ "worse_in_after": []
+}
