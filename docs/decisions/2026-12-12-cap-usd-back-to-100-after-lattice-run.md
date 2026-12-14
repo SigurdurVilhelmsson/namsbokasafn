@@ -1,7 +1,7 @@
 # Decision: the paid-AI ceiling CAP_USD returns from USD 150 to USD 100 after the one-segment re-request of chapter 7's key-terms entry for lattice energy
 
 - **Date:** 2026-12-12
-- **Status:** Accepted
+- **Status:** Superseded by `docs/decisions/2026-12-14-cap-usd-raised-to-150-for-ch17-rerequest.md` (`CAP_USD` raised to USD 150 again for chapter 17's re-request, on that run's branch only)
 - **Context owners:** [USER] (ruled in chat on 2026-12-12 that the raise was for this run only and returns to USD 100
   afterwards); [CODE] measured the run and the ledger below
 - **Supersedes:** `docs/decisions/2026-12-12-cap-usd-raised-to-150-for-lattice-rerequest.md`

@@ -31,8 +31,8 @@ afterEach(() => {
 });
 
 describe('CAP_USD', () => {
-  it('is USD 100 again after the one-segment re-request of m68741 (100 from 2026-10-26; 250 on 2026-11-24, 150 on 2026-12-07 and 150 on 2026-12-12, each for one run)', () => {
-    expect(CAP_USD).toBe(100);
+  it('is USD 150 on this branch for chapter 17’s re-request only (100 from 2026-10-26; 250 on 2026-11-24, 150 on 2026-12-07, 2026-12-12 and 2026-12-14, each for one run)', () => {
+    expect(CAP_USD).toBe(150);
   });
 });
 

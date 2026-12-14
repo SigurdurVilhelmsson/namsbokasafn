@@ -15,7 +15,9 @@
  * that run (docs/decisions/2026-12-07-cap-usd-back-to-100-after-c292-run.md), and raised it to USD 150 on
  * 2026-12-12 for a one-segment re-request, on that run's branch only
  * (docs/decisions/2026-12-12-cap-usd-raised-to-150-for-lattice-rerequest.md), and returned it to USD 100 after
- * that run (docs/decisions/2026-12-12-cap-usd-back-to-100-after-lattice-run.md). It is the ceiling for EVERY
+ * that run (docs/decisions/2026-12-12-cap-usd-back-to-100-after-lattice-run.md), and raised it to USD 150 on
+ * 2026-12-14 for chapter 17's 11-segment re-request, on that run's branch only
+ * (docs/decisions/2026-12-14-cap-usd-raised-to-150-for-ch17-rerequest.md). It is the ceiling for EVERY
  * ledger, not only the trial's. It lives here, once, and
  * `tools/__tests__/ai-review-config.test.js` pins it. Prose elsewhere points here.
  *
@@ -33,7 +35,7 @@ import { fileURLToPath } from 'node:url';
 import { loadEnvFile } from '../api-translate.js';
 
 /** Total paid AI spend permitted across every use sharing one ledger, in USD. */
-export const CAP_USD = 100;
+export const CAP_USD = 150;
 
 /** Repo root, resolved from this file (never from `process.cwd()`). */
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
