@@ -1,0 +1,5 @@
+{"page": "8700afef-5155-4124-a125-58aa9950162a", "pageVersion": "1797245879-2348", "readAt": "2026-12-14 (after 11:02:06Z)",
+ "verdicts": {"expect": {"choice": "after", "at": 1797246022321}, "request": {"choice": "asis", "at": 1797246030496}, "t01": {"choice": "yes", "at": 1797246045473}, "t02": {"choice": "yes", "at": 1797246077125}},
+ "groupset": {"u-m68823": {"on": true, "members": ["t02","t03","t04","t05","t06"], "recs": ["yes","yes","yes","yes","yes"], "at": 1797246080726},
+              "u-m68824": {"on": true, "members": ["t07","t08","t09","t10","t11"], "recs": ["yes","yes","yes","yes","yes"], "at": 1797246127023}},
+ "effective": "all 13 answered as recommended; no notes"}

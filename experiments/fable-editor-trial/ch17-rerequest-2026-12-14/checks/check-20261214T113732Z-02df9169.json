@@ -1,0 +1,109 @@
+{
+ "runId": "20261214T113732Z-02df9169",
+ "tally": {
+  "not-changed": 6,
+  "reword": 3,
+  "equals-target": 2
+ },
+ "rows": [
+  {
+   "id": "m68822:glossary-term:fs-idm153779040-term",
+   "stem": "m68822",
+   "class": "not-changed",
+   "detail": "no row: not sent by this run",
+   "fe": null,
+   "proposed": null,
+   "target": "kerspenna ([[i:E]][[sub:cell]])"
+  },
+  {
+   "id": "m68823:para:fs-idm173091280",
+   "stem": "m68823",
+   "class": "not-changed",
+   "detail": "no row: not sent by this run",
+   "fe": null,
+   "proposed": null,
+   "target": "Þegar spenna er mæld í rafefnafræði endurspeglar hún drifkraftinn fyrir ákveðna tegund hleðsluflutningsferlis, nefnilega flutning rafeinda milli hvarfefna í oxunar-afoxunarhvarfi. Þegar litið er á eðli spennu í þessu samhengi er ljóst að ekki er hægt að mæla spennu staks hálfkers eða staks rafskauts; „flutningur“ rafeinda krefst bæði gjafa og viðtakanda, í þessu tilviki afoxara og oxara, í þessari röð. Þess í stað er aðeins hægt að meta spennu hálfkers í samanburði við spennu annars hálfkers. Það er aðeins [[i:spennumunurinn]] milli tveggja hálfkera sem hægt er að mæla og þessi mælda spenna er kölluð [[term:kerspenna, E[[sub:cell]]|term-00001]], og er skilgreind sem"
+  },
+  {
+   "id": "m68823:para:fs-idm172543920",
+   "stem": "m68823",
+   "class": "not-changed",
+   "detail": "no row: not sent by this run",
+   "fe": null,
+   "proposed": null,
+   "target": "þar sem E[[sub:katóða]] og E[[sub:anóða]] eru spennur tveggja mismunandi hálfkera sem virka eins og tilgreint er í lágvísunum. Eins og á við um aðrar varmafræðilegar stærðir er [[term:staðalkerspenna, E°[[sub:cell]]|term-00002]], kerspenna sem er mæld þegar bæði hálfkerin eru við staðalaðstæður (1 [[i:M]] styrkur, 1 bar þrýstingur, 298 K):"
+  },
+  {
+   "id": "m68823:para:fs-idm225182656",
+   "stem": "m68823",
+   "class": "not-changed",
+   "detail": "no row: not sent by this run",
+   "fe": null,
+   "proposed": null,
+   "target": "Ef þessari röksemdafærslu er beitt á listann yfir staðalraftroðsspennur í [[xref:fs-idm42585168]], sem raðað er eftir tölugildi, sést að listinn er einnig í röð eftir minnkandi oxunarstyrk hvarfefnis hálfhvarfsins, frá sterkasta oxara (jákvæðasta [[i:E]]°) til veikasta oxara (neikvæðasta [[i:E]]°). Þá er auðvelt að spá fyrir um sjálfgengi oxunar-afoxunarhvarfa við staðalaðstæður með því einfaldlega að bera saman stöðu færslna þeirra í töflunni. Samkvæmt skilgreiningu er [[i:E]]°[[sub:cell]] jákvætt þegar [[i:E]]°[[sub:katóða]] > [[i:E]]°[[sub:anóða]], og því er spáð að öll oxunar-afoxunarhvörf þar sem færsla oxarans er fyrir ofan færslu afoxarans séu sjálfgeng."
+  },
+  {
+   "id": "m68823:para:fs-idm223903632",
+   "stem": "m68823",
+   "class": "not-changed",
+   "detail": "no row: not sent by this run",
+   "fe": null,
+   "proposed": null,
+   "target": "Þegar oxunar-afoxunarhvörfin tvö í [[xref:fs-idm10620896]] eru skoðuð á ný fæst stuðningur við þessa staðreynd. Færslan fyrir silfur(I)/silfur(0)-hálfhvarfið er fyrir ofan færsluna fyrir kopar(II)/kopar(0)-hálfhvarfið og því er spáð að oxun Cu með Ag[[sup:+]] sé sjálfgeng ([[i:E]]°[[sub:katóða]] > [[i:E]]°[[sub:anóða]] og því [[i:E]]°[[sub:cell]] > 0). Aftur á móti er færslan fyrir blý(II)/blý(0)-hálfkerið fyrir neðan færsluna fyrir kopar(II)/kopar(0) og oxun Cu með Pb[[sup:2+]] er ósjálfgeng ([[i:E]]°[[sub:katóða]] < [[i:E]]°[[sub:anóða]] og því [[i:E]]°[[sub:cell]] < 0)."
+  },
+  {
+   "id": "m68823:para:fs-idp43740416",
+   "stem": "m68823",
+   "class": "not-changed",
+   "detail": "no row: not sent by this run",
+   "fe": null,
+   "proposed": null,
+   "target": "Eiginleikinn spenna, [[i:E]], er orkan sem tengist aðskilnaði/flutningi hleðslu. Í rafefnafræði er spenna kera og hálfkera varmafræðileg stærð sem endurspeglar drifkraft eða sjálfgengi oxunar-afoxunarferla þeirra. Kerspenna rafefnafræðilegs kers er spennumunurinn á milli katóðu þess og anóðu. Til að auðvelda miðlun gagna um spennu hálfkera er staðalvetnisraftroðinu (SHE) gefin spennan nákvæmlega 0 V og það er notað til að skilgreina staka raftroðsspennu fyrir hvaða hálfker sem er. Raftroðsspenna hálfkers, [[i:E[[sub:X]]]], er kerspennan þegar hálfkerið virkar sem katóða og er tengt við SHE sem virkar sem anóða. Þegar hálfkerið starfar við staðalaðstæður er spenna þess staðalraftroðsspenna, [[i:E]]°[[sub:X]]. Staðalraftroðsspennur endurspegla hlutfallslegan oxunarstyrk hvarfefnis hálfhvarfsins og sterkari oxarar hafa hærri (jákvæðari) [[i:E°[[sub:X]]]]-gildi. Hægt er að nota töflur yfir staðalraftroðsspennur til að reikna út staðalkerspennur, [[i:E°[[sub:cell]]]], fyrir mörg oxunar-afoxunarhvörf. Formerki kerspennu gefur til kynna sjálfgengi kerhvarfsins: gildin eru jákvæð fyrir sjálfgeng hvörf og neikvæð fyrir ósjálfgeng hvörf (sem eru sjálfgeng í öfuga átt)."
+  },
+  {
+   "id": "m68824:para:fs-idp72968608",
+   "stem": "m68824",
+   "class": "reword",
+   "detail": "",
+   "fe": "Finndu gildi [[i:n]] og [[i:Q]] fyrir kersteikninguna hér að neðan og reiknaðu kerspennuna, [[i:E]][[sub:cell]].",
+   "proposed": "Finndu gildi [[i:n]] og [[i:Q]] fyrir kersteikninguna hér að neðan og reiknaðu kerspennuna, [[i:E]][[sub:cell]].",
+   "target": "Finndu gildi [[i:n]] og [[i:Q]] fyrir kertáknunina hér að neðan og reiknaðu kerspennuna, [[i:E]][[sub:cell]]."
+  },
+  {
+   "id": "m68824:para:fs-idp34686320",
+   "stem": "m68824",
+   "class": "reword",
+   "detail": "",
+   "fe": "[[i:n]] = 6; [[i:Q]] = 1440; [[i:E]][[sub:cell]] = +1,97 V, sjálfsprottið.",
+   "proposed": "[[i:n]] = 6; [[i:Q]] = 1440; [[i:E]][[sub:cell]] = +1,97 V, sjálfsprottið.",
+   "target": "[[i:n]] = 6; [[i:Q]] = 1440; [[i:E]][[sub:cell]] = +1,97 V, sjálfgengt."
+  },
+  {
+   "id": "m68824:para:fs-idp47526144",
+   "stem": "m68824",
+   "class": "reword",
+   "detail": "",
+   "fe": "Jákvætt gildi kerspennunnar gefur til kynna að heildarhvarf kersins (sjá hér að ofan) sé sjálfsprottið. Þetta sjálfsprotta hvarf er þannig að styrkur sinkjóna í katóðunni minnkar (þær afoxast í frumefnið sink) á meðan hann eykst í anóðunni (þær myndast við oxun á sinkanóðunni). Meiri drifkraftur fyrir afoxun sinks er til staðar í katóðunni, þar sem styrkur sink(II)jónarinnar er meiri ([[i:E]][[sub:katóða]] > [[i:E]][[sub:anóða]]).",
+   "proposed": "Jákvætt gildi kerspennunnar gefur til kynna að heildarhvarf kersins (sjá hér að ofan) sé sjálfsprottið. Þetta sjálfsprotta hvarf er þannig að styrkur sinkjóna í katóðunni minnkar (þær afoxast í frumefnið sink) á meðan hann eykst í anóðunni (þær myndast við oxun á sinkanóðunni). Meiri drifkraftur fyrir afoxun sinks er til staðar í katóðunni, þar sem styrkur sink(II)jónarinnar er meiri ([[i:E]][[sub:katóða]] > [[i:E]][[sub:anóða]]).",
+   "target": "Jákvætt gildi kerspennunnar gefur til kynna að heildarhvarf kersins (sjá hér að ofan) sé sjálfgengt. Þetta sjálfgenga hvarf er þannig að styrkur sinkjóna í katóðunni minnkar (þær afoxast í frumefnið sink) á meðan hann eykst í anóðunni (þær myndast við oxun á sinkanóðunni). Meiri drifkraftur fyrir afoxun sinks er til staðar í katóðunni, þar sem styrkur sink(II)jóna er meiri ([[i:E]][[sub:katóða]] > [[i:E]][[sub:anóða]])."
+  },
+  {
+   "id": "m68824:para:fs-idp18466656",
+   "stem": "m68824",
+   "class": "equals-target",
+   "detail": "",
+   "fe": "[[i:E]][[sub:cell]] = 0,000 V; [Zn[[sup:2+]]][[sub:katóða]] = [Zn[[sup:2+]]][[sub:anóða]] = 0,30 [[i:M]]",
+   "proposed": "[[i:E]][[sub:cell]] = 0,000 V; [Zn[[sup:2+]]][[sub:katóða]] = [Zn[[sup:2+]]][[sub:anóða]] = 0,30 [[i:M]]",
+   "target": "[[i:E]][[sub:cell]] = 0,000 V; [Zn[[sup:2+]]][[sub:katóða]] = [Zn[[sup:2+]]][[sub:anóða]] = 0,30 [[i:M]]"
+  },
+  {
+   "id": "m68824:entry:auto-80",
+   "stem": "m68824",
+   "class": "equals-target",
+   "detail": "",
+   "fe": "Δ[[i:G]] = −[[i:nFE]][[sub:cell]]",
+   "proposed": "Δ[[i:G]] = −[[i:nFE]][[sub:cell]]",
+   "target": "Δ[[i:G]] = −[[i:nFE]][[sub:cell]]"
+  }
+ ]
+}

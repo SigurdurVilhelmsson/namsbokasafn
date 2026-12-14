@@ -1,0 +1,200 @@
+[
+ {
+  "id": "m68822:glossary-term:fs-idm153779040-term",
+  "stem": "m68822",
+  "en": "cell potential ([[i:E]][[sub:cell]])",
+  "sent": "kerspenna ([[i:E]][[sub:ker]])",
+  "served": "kerspenna ([[i:E]][[sub:ker]])",
+  "november": "kerspenna ([[i:E]][[sub:cell]])",
+  "novStatus": "refused-markers",
+  "target": "kerspenna ([[i:E]][[sub:cell]])",
+  "prose": "November, unchanged",
+  "deterministic": null,
+  "check": {
+   "problem": null,
+   "wantSubs": "[\"sub:cell\"]",
+   "gotSubs": "[\"sub:cell\"]",
+   "words": []
+  }
+ },
+ {
+  "id": "m68823:para:fs-idm173091280",
+  "stem": "m68823",
+  "en": "When measured for purposes of electrochemistry, a potential reflects the driving force for a specific type of charge transfer process, namely, the transfer of electrons between redox reactants. Considering the nature of potential in this context, it is clear that the potential of a single half-cell or a single electrode can’t be measured; “transfer” of electrons requires both a donor and recipient, in this case a reductant and an oxidant, respectively. Instead, a half-cell potential may only be assessed relative to that of another half-cell. It is only the [[i:difference in potential]] between two half-cells that may be measured, and these measured potentials are called [[term:cell potentials, E[[sub:cell]]|term-00001]], defined as",
+  "sent": "Þegar spenna er mæld í rafefnafræði endurspeglar hún drifkraftinn fyrir ákveðna tegund hleðsluflutningsferlis, nefnilega flutning rafeinda milli oxunar-afoxunar hvarfefna. Þegar litið er á eðli spennu í þessu samhengi er ljóst að ekki er hægt að mæla spennu eins hálfkers eða eins rafskauts; „flutningur“ rafeinda krefst bæði gjafa og viðtakanda, í þessu tilviki afoxara og oxara. Þess í stað er aðeins hægt að meta spennu hálfkers í samanburði við annað hálfker. Það er aðeins [[i:spennumunurinn]] milli tveggja hálfkera sem hægt er að mæla og þessi mælda spenna er kölluð [[term:kerspenna, E[[sub:ker]]|term-00001]], og er skilgreind sem",
+  "served": "Þegar spenna er mæld í rafefnafræði endurspeglar hún drifkraftinn fyrir ákveðna tegund hleðsluflutningsferlis, nefnilega flutning rafeinda milli hvarfefna í oxunar-afoxunarhvarfi. Þegar litið er á eðli spennu í þessu samhengi er ljóst að ekki er hægt að mæla spennu staks hálfkers eða staks rafskauts; „flutningur“ rafeinda krefst bæði gjafa og viðtakanda, í þessu tilviki afoxara og oxara, í þessari röð. Þess í stað er aðeins hægt að meta spennu hálfkers í samanburði við spennu annars hálfkers. Það er aðeins [[i:spennumunurinn]] milli tveggja hálfkera sem hægt er að mæla og þessi mælda spenna er kölluð [[term:kerspenna, E[[sub:ker]]|term-00001]], og er skilgreind sem",
+  "november": "Þegar spenna er mæld í rafefnafræði endurspeglar hún drifkraftinn fyrir ákveðna tegund hleðsluflutningsferlis, nefnilega flutning rafeinda milli hvarfefna í oxunar-afoxunarhvarfi. Þegar litið er á eðli spennu í þessu samhengi er ljóst að ekki er hægt að mæla spennu staks hálfkers eða staks rafskauts; „flutningur“ rafeinda krefst bæði gjafa og viðtakanda, í þessu tilviki afoxara og oxara, í þessari röð. Þess í stað er aðeins hægt að meta spennu hálfkers í samanburði við spennu annars hálfkers. Það er aðeins [[i:spennumunurinn]] milli tveggja hálfkera sem hægt er að mæla og þessi mælda spenna er kölluð [[term:kerspenna, E[[sub:ker]]|term-00001]], og er skilgreind sem",
+  "novStatus": "edited",
+  "target": "Þegar spenna er mæld í rafefnafræði endurspeglar hún drifkraftinn fyrir ákveðna tegund hleðsluflutningsferlis, nefnilega flutning rafeinda milli hvarfefna í oxunar-afoxunarhvarfi. Þegar litið er á eðli spennu í þessu samhengi er ljóst að ekki er hægt að mæla spennu staks hálfkers eða staks rafskauts; „flutningur“ rafeinda krefst bæði gjafa og viðtakanda, í þessu tilviki afoxara og oxara, í þessari röð. Þess í stað er aðeins hægt að meta spennu hálfkers í samanburði við spennu annars hálfkers. Það er aðeins [[i:spennumunurinn]] milli tveggja hálfkera sem hægt er að mæla og þessi mælda spenna er kölluð [[term:kerspenna, E[[sub:cell]]|term-00001]], og er skilgreind sem",
+  "prose": "November, indexes set as ruled",
+  "deterministic": null,
+  "check": {
+   "problem": null,
+   "wantSubs": "[\"sub:cell\"]",
+   "gotSubs": "[\"sub:cell\"]",
+   "words": []
+  }
+ },
+ {
+  "id": "m68823:para:fs-idm172543920",
+  "stem": "m68823",
+  "en": "where E[[sub:cathode]] and E[[sub:anode]] are the potentials of two different half-cells functioning as specified in the subscripts. As for other thermodynamic quantities, the [[term:standard cell potential, E°[[sub:cell]]|term-00002]], is a cell potential measured when both half-cells are under standard-state conditions (1 [[i:M]] concentrations, 1 bar pressures, 298 K):",
+  "sent": "þar sem E[[sub:bakskaut]] og E[[sub:forskaut]] eru spennur tveggja mismunandi hálfkera sem virka eins og tilgreint er í lágvísunum. Eins og með aðrar varmafræðilegar stærðir er [[term:staðalkerspenna, E°[[sub:ker]]|term-00002]], kerspenna sem er mæld þegar bæði hálfkerin eru við staðalaðstæður (1 [[i:M]] styrkur, 1 bar þrýstingur, 298 K):",
+  "served": "þar sem E[[sub:bakskaut]] og E[[sub:forskaut]] eru spennur tveggja mismunandi hálfkera sem virka eins og tilgreint er í lágvísunum. Eins og með aðrar varmafræðilegar stærðir er [[term:staðalkerspenna, E°[[sub:ker]]|term-00002]], kerspenna sem er mæld þegar bæði hálfkerin eru við staðalaðstæður (1 [[i:M]] styrkur, 1 bar þrýstingur, 298 K):",
+  "november": "þar sem E[[sub:katóða]] og E[[sub:anóða]] eru spennur tveggja mismunandi hálfkera sem virka eins og tilgreint er í lágvísunum. Eins og á við um aðrar varmafræðilegar stærðir er [[term:staðalkerspenna, E°[[sub:ker]]|term-00002]], kerspenna sem er mæld þegar bæði hálfkerin eru við staðalaðstæður (1 [[i:M]] styrkur, 1 bar þrýstingur, 298 K):",
+  "novStatus": "refused-markers",
+  "target": "þar sem E[[sub:katóða]] og E[[sub:anóða]] eru spennur tveggja mismunandi hálfkera sem virka eins og tilgreint er í lágvísunum. Eins og á við um aðrar varmafræðilegar stærðir er [[term:staðalkerspenna, E°[[sub:cell]]|term-00002]], kerspenna sem er mæld þegar bæði hálfkerin eru við staðalaðstæður (1 [[i:M]] styrkur, 1 bar þrýstingur, 298 K):",
+  "prose": "November, indexes set as ruled",
+  "deterministic": null,
+  "check": {
+   "problem": null,
+   "wantSubs": "[\"sub:anóða\",\"sub:cell\",\"sub:katóða\"]",
+   "gotSubs": "[\"sub:anóða\",\"sub:cell\",\"sub:katóða\"]",
+   "words": []
+  }
+ },
+ {
+  "id": "m68823:para:fs-idm225182656",
+  "stem": "m68823",
+  "en": "Applying this logic to the numerically ordered listing of standard electrode potentials in [[xref:fs-idm42585168]] shows this listing to be likewise in order of the oxidizing strength of the half-reaction’s reactant species, decreasing from strongest oxidant (most positive [[i:E]]°) to weakest oxidant (most negative [[i:E]]°). Predictions regarding the spontaneity of redox reactions under standard state conditions can then be easily made by simply comparing the relative positions of their table entries. By definition, [[i:E]]°[[sub:cell]] is positive when [[i:E]]°[[sub:cathode]] > [[i:E]]°[[sub:anode]], and so any redox reaction in which the oxidant’s entry is above the reductant’s entry is predicted to be spontaneous.",
+  "sent": "Ef þessi rökfræði er heimfærð á tölulega raðaðan lista yfir staðalrafskautsspennur í [[xref:fs-idm42585168]] sést að listinn er einnig í röð eftir oxunarstyrk hvarfefna hálfhvarfsins, minnkandi frá sterkasta oxara (jákvæðasta [[i:E]]°) til veikasta oxara (neikvæðasta [[i:E]]°). Þá er auðvelt að spá fyrir um sjálfsprottni oxunar-afoxunarhvarfa við staðalaðstæður með því einfaldlega að bera saman hlutfallslega stöðu þeirra í töflunni. Samkvæmt skilgreiningu er [[i:E]]°[[sub:ker]] jákvætt þegar [[i:E]]°[[sub:skaut]] > [[i:E]]°[[sub:anóða]], og því er spáð að öll oxunar-afoxunarhvörf þar sem færsla oxarans er fyrir ofan færslu afoxarans séu sjálfsprottin.",
+  "served": "Ef þessi rökfræði er heimfærð á tölulega raðaðan lista yfir staðalrafskautsspennur í [[xref:fs-idm42585168]] sést að listinn er einnig í röð eftir oxunarstyrk hvarfefna hálfhvarfsins, minnkandi frá sterkasta oxara (jákvæðasta [[i:E]]°) til veikasta oxara (neikvæðasta [[i:E]]°). Þá er auðvelt að spá fyrir um sjálfsprottni oxunar-afoxunarhvarfa við staðalaðstæður með því einfaldlega að bera saman hlutfallslega stöðu þeirra í töflunni. Samkvæmt skilgreiningu er [[i:E]]°[[sub:ker]] jákvætt þegar [[i:E]]°[[sub:skaut]] > [[i:E]]°[[sub:anóða]], og því er spáð að öll oxunar-afoxunarhvörf þar sem færsla oxarans er fyrir ofan færslu afoxarans séu sjálfsprottin.",
+  "november": "Ef þessari röksemdafærslu er beitt á listann yfir staðalraftroðsspennur í [[xref:fs-idm42585168]], sem raðað er eftir tölugildi, sést að listinn er einnig í röð eftir minnkandi oxunarstyrk hvarfefnis hálfhvarfsins, frá sterkasta oxara (jákvæðasta [[i:E]]°) til veikasta oxara (neikvæðasta [[i:E]]°). Þá er auðvelt að spá fyrir um sjálfgengi oxunar-afoxunarhvarfa við staðalaðstæður með því einfaldlega að bera saman stöðu færslna þeirra í töflunni. Samkvæmt skilgreiningu er [[i:E]]°[[sub:ker]] jákvætt þegar [[i:E]]°[[sub:katóða]] > [[i:E]]°[[sub:anóða]], og því er spáð að öll oxunar-afoxunarhvörf þar sem færsla oxarans er fyrir ofan færslu afoxarans séu sjálfgeng.",
+  "novStatus": "refused-markers",
+  "target": "Ef þessari röksemdafærslu er beitt á listann yfir staðalraftroðsspennur í [[xref:fs-idm42585168]], sem raðað er eftir tölugildi, sést að listinn er einnig í röð eftir minnkandi oxunarstyrk hvarfefnis hálfhvarfsins, frá sterkasta oxara (jákvæðasta [[i:E]]°) til veikasta oxara (neikvæðasta [[i:E]]°). Þá er auðvelt að spá fyrir um sjálfgengi oxunar-afoxunarhvarfa við staðalaðstæður með því einfaldlega að bera saman stöðu færslna þeirra í töflunni. Samkvæmt skilgreiningu er [[i:E]]°[[sub:cell]] jákvætt þegar [[i:E]]°[[sub:katóða]] > [[i:E]]°[[sub:anóða]], og því er spáð að öll oxunar-afoxunarhvörf þar sem færsla oxarans er fyrir ofan færslu afoxarans séu sjálfgeng.",
+  "prose": "November, indexes set as ruled",
+  "deterministic": null,
+  "check": {
+   "problem": null,
+   "wantSubs": "[\"sub:anóða\",\"sub:cell\",\"sub:katóða\"]",
+   "gotSubs": "[\"sub:anóða\",\"sub:cell\",\"sub:katóða\"]",
+   "words": []
+  }
+ },
+ {
+  "id": "m68823:para:fs-idm223903632",
+  "stem": "m68823",
+  "en": "Reconsideration of the two redox reactions in [[xref:fs-idm10620896]] provides support for this fact. The entry for the silver(I)/silver(0) half-reaction is above that for the copper(II)/copper(0) half-reaction, and so the oxidation of Cu by Ag[[sup:+]] is predicted to be spontaneous ([[i:E]]°[[sub:cathode]] > [[i:E]]°[[sub:anode]] and so [[i:E]]°[[sub:cell]] > 0). Conversely, the entry for the lead(II)/lead(0) half-cell is beneath that for copper(II)/copper(0), and the oxidation of Cu by Pb[[sup:2+]] is nonspontaneous ([[i:E]]°[[sub:cathode]] &lt; [[i:E]]°[[sub:anode]] and so [[i:E]]°[[sub:cell]] &lt; 0).",
+  "sent": "Endurskoðun á efnahvörfunum tveimur í [[xref:fs-idm10620896]] styður þessa staðreynd. Færslan fyrir silfur(I)/silfur(0) hálfhvarfið er fyrir ofan færsluna fyrir kopar(II)/kopar(0) hálfhvarfið og því er spáð að oxun Cu með Ag[[sup:+]] sé sjálfsprottin ([[i:E]]°[[sub:bakskaut]] > [[i:E]]°[[sub:forskaut]] og því [[i:E]]°[[sub:ker]] > 0). Aftur á móti er færsla fyrir blý(II)/blý(0) hálfkerið fyrir neðan færsluna fyrir kopar(II)/kopar(0) og oxun Cu með Pb[[sup:2+]] er ekki sjálfsprottin ([[i:E]]°[[sub:bakskaut]] < [[i:E]]°[[sub:forskaut]] og því [[i:E]]°[[sub:ker]] < 0).",
+  "served": "Endurskoðun á efnahvörfunum tveimur í [[xref:fs-idm10620896]] styður þessa staðreynd. Færslan fyrir silfur(I)/silfur(0) hálfhvarfið er fyrir ofan færsluna fyrir kopar(II)/kopar(0) hálfhvarfið og því er spáð að oxun Cu með Ag[[sup:+]] sé sjálfsprottin ([[i:E]]°[[sub:bakskaut]] > [[i:E]]°[[sub:forskaut]] og því [[i:E]]°[[sub:ker]] > 0). Aftur á móti er færsla fyrir blý(II)/blý(0) hálfkerið fyrir neðan færsluna fyrir kopar(II)/kopar(0) og oxun Cu með Pb[[sup:2+]] er ekki sjálfsprottin ([[i:E]]°[[sub:bakskaut]] < [[i:E]]°[[sub:forskaut]] og því [[i:E]]°[[sub:ker]] < 0).",
+  "november": "Þegar oxunar-afoxunarhvörfin tvö í [[xref:fs-idm10620896]] eru skoðuð á ný fæst stuðningur við þessa staðreynd. Færslan fyrir silfur(I)/silfur(0)-hálfhvarfið er fyrir ofan færsluna fyrir kopar(II)/kopar(0)-hálfhvarfið og því er spáð að oxun Cu með Ag[[sup:+]] sé sjálfgeng ([[i:E]]°[[sub:katóða]] > [[i:E]]°[[sub:anóða]] og því [[i:E]]°[[sub:ker]] > 0). Aftur á móti er færslan fyrir blý(II)/blý(0)-hálfkerið fyrir neðan færsluna fyrir kopar(II)/kopar(0) og oxun Cu með Pb[[sup:2+]] er ósjálfgeng ([[i:E]]°[[sub:katóða]] < [[i:E]]°[[sub:anóða]] og því [[i:E]]°[[sub:ker]] < 0).",
+  "novStatus": "refused-markers",
+  "target": "Þegar oxunar-afoxunarhvörfin tvö í [[xref:fs-idm10620896]] eru skoðuð á ný fæst stuðningur við þessa staðreynd. Færslan fyrir silfur(I)/silfur(0)-hálfhvarfið er fyrir ofan færsluna fyrir kopar(II)/kopar(0)-hálfhvarfið og því er spáð að oxun Cu með Ag[[sup:+]] sé sjálfgeng ([[i:E]]°[[sub:katóða]] > [[i:E]]°[[sub:anóða]] og því [[i:E]]°[[sub:cell]] > 0). Aftur á móti er færslan fyrir blý(II)/blý(0)-hálfkerið fyrir neðan færsluna fyrir kopar(II)/kopar(0) og oxun Cu með Pb[[sup:2+]] er ósjálfgeng ([[i:E]]°[[sub:katóða]] < [[i:E]]°[[sub:anóða]] og því [[i:E]]°[[sub:cell]] < 0).",
+  "prose": "November, indexes set as ruled",
+  "deterministic": null,
+  "check": {
+   "problem": null,
+   "wantSubs": "[\"sub:anóða\",\"sub:anóða\",\"sub:cell\",\"sub:cell\",\"sub:katóða\",\"sub:katóða\"]",
+   "gotSubs": "[\"sub:anóða\",\"sub:anóða\",\"sub:cell\",\"sub:cell\",\"sub:katóða\",\"sub:katóða\"]",
+   "words": []
+  }
+ },
+ {
+  "id": "m68823:para:fs-idp43740416",
+  "stem": "m68823",
+  "en": "The property of potential, [[i:E]], is the energy associated with the separation/transfer of charge. In electrochemistry, the potentials of cells and half-cells are thermodynamic quantities that reflect the driving force or the spontaneity of their redox processes. The cell potential of an electrochemical cell is the difference in between its cathode and anode. To permit easy sharing of half-cell potential data, the standard hydrogen electrode (SHE) is assigned a potential of exactly 0 V and used to define a single electrode potential for any given half-cell. The electrode potential of a half-cell, [[i:E[[sub:X]]]], is the cell potential of said half-cell acting as a cathode when connected to a SHE acting as an anode. When the half-cell is operating under standard state conditions, its potential is the standard electrode potential, [[i:E]]°[[sub:X]]. Standard electrode potentials reflect the relative oxidizing strength of the half-reaction’s reactant, with stronger oxidants exhibiting larger (more positive) [[i:E°[[sub:X]]]] values. Tabulations of standard electrode potentials may be used to compute standard cell potentials, [[i:E°[[sub:cell]]]], for many redox reactions. The arithmetic sign of a cell potential indicates the spontaneity of the cell reaction, with positive values for spontaneous reactions and negative values for nonspontaneous reactions (spontaneous in the reverse direction).",
+  "sent": "Eiginleikinn spenna, [[i:E]], er orkan sem tengist aðskilnaði/flutningi hleðslu. Í rafefnafræði er spenna kera og hálfkera varmafræðileg stærð sem endurspeglar drifkraft eða sjálfsprottni efnahvarfa þeirra. Kerspenna rafefnafræðilegs kers er mismunurinn á bakskauti þess og forskauti. Til að auðvelda miðlun gagna um hálfkersspennu er staðalvetnisrafskautinu (SHE) gefin spenna sem er nákvæmlega 0 V og það er notað til að skilgreina staka rafskautsspennu fyrir hvaða hálfker sem er. Rafskautsspenna hálfkers, [[i:E[[sub:X]]]], er kerspenna þess hálfkers sem virkar sem bakskaut þegar það er tengt við SHE sem virkar sem forskaut. Þegar hálfkerið starfar við staðalaðstæður er spenna þess staðalrafskautsspenna, [[i:E]]°[[sub:X]]. Staðalrafskautsspennur endurspegla hlutfallslegan oxunarstyrk hvarfefnis hálfhvarfsins, þar sem sterkari oxarar sýna stærri (jákvæðari) [[i:E°[[sub:X]]]] gildi. Hægt er að nota töflur yfir staðalrafskautsspennur til að reikna út staðalkerspennur, [[i:E°[[sub:ker]]]], fyrir mörg efnahvörf. Formerki kerspennu gefur til kynna sjálfsprottni kerhvarfsins, með jákvæðum gildum fyrir sjálfsprottin hvörf og neikvæðum gildum fyrir ósjálfsprottin hvörf (sjálfsprottin í öfuga átt).",
+  "served": "Eiginleikinn spenna, [[i:E]], er orkan sem tengist aðskilnaði/flutningi hleðslu. Í rafefnafræði er spenna kera og hálfkera varmafræðileg stærð sem endurspeglar drifkraft eða sjálfgengi oxunar-afoxunarferla þeirra. Kerspenna rafefnafræðilegs kers er spennumunurinn á milli katóðu þess og anóðu. Til að auðvelda miðlun gagna um spennu hálfkera er staðalvetnisraftroðinu (SHE) gefin spennan nákvæmlega 0 V og það er notað til að skilgreina staka raftroðsspennu fyrir hvaða hálfker sem er. Raftroðsspenna hálfkers, [[i:E[[sub:X]]]], er kerspennan þegar hálfkerið virkar sem katóða og er tengt við SHE sem virkar sem anóða. Þegar hálfkerið starfar við staðalaðstæður er spenna þess staðalraftroðsspenna, [[i:E]]°[[sub:X]]. Staðalraftroðsspennur endurspegla hlutfallslegan oxunarstyrk hvarfefnis hálfhvarfsins og sterkari oxarar hafa hærri (jákvæðari) [[i:E°[[sub:X]]]]-gildi. Hægt er að nota töflur yfir staðalraftroðsspennur til að reikna út staðalkerspennur, [[i:E°[[sub:ker]]]], fyrir mörg oxunar-afoxunarhvörf. Formerki kerspennu gefur til kynna sjálfgengi kerhvarfsins: gildin eru jákvæð fyrir sjálfgeng hvörf og neikvæð fyrir ósjálfgeng hvörf (sem eru sjálfgeng í öfuga átt).",
+  "november": "Eiginleikinn spenna, [[i:E]], er orkan sem tengist aðskilnaði/flutningi hleðslu. Í rafefnafræði er spenna kera og hálfkera varmafræðileg stærð sem endurspeglar drifkraft eða sjálfgengi oxunar-afoxunarferla þeirra. Kerspenna rafefnafræðilegs kers er spennumunurinn á milli katóðu þess og anóðu. Til að auðvelda miðlun gagna um spennu hálfkera er staðalvetnisraftroðinu (SHE) gefin spennan nákvæmlega 0 V og það er notað til að skilgreina staka raftroðsspennu fyrir hvaða hálfker sem er. Raftroðsspenna hálfkers, [[i:E[[sub:X]]]], er kerspennan þegar hálfkerið virkar sem katóða og er tengt við SHE sem virkar sem anóða. Þegar hálfkerið starfar við staðalaðstæður er spenna þess staðalraftroðsspenna, [[i:E]]°[[sub:X]]. Staðalraftroðsspennur endurspegla hlutfallslegan oxunarstyrk hvarfefnis hálfhvarfsins og sterkari oxarar hafa hærri (jákvæðari) [[i:E°[[sub:X]]]]-gildi. Hægt er að nota töflur yfir staðalraftroðsspennur til að reikna út staðalkerspennur, [[i:E°[[sub:ker]]]], fyrir mörg oxunar-afoxunarhvörf. Formerki kerspennu gefur til kynna sjálfgengi kerhvarfsins: gildin eru jákvæð fyrir sjálfgeng hvörf og neikvæð fyrir ósjálfgeng hvörf (sem eru sjálfgeng í öfuga átt).",
+  "novStatus": "edited",
+  "target": "Eiginleikinn spenna, [[i:E]], er orkan sem tengist aðskilnaði/flutningi hleðslu. Í rafefnafræði er spenna kera og hálfkera varmafræðileg stærð sem endurspeglar drifkraft eða sjálfgengi oxunar-afoxunarferla þeirra. Kerspenna rafefnafræðilegs kers er spennumunurinn á milli katóðu þess og anóðu. Til að auðvelda miðlun gagna um spennu hálfkera er staðalvetnisraftroðinu (SHE) gefin spennan nákvæmlega 0 V og það er notað til að skilgreina staka raftroðsspennu fyrir hvaða hálfker sem er. Raftroðsspenna hálfkers, [[i:E[[sub:X]]]], er kerspennan þegar hálfkerið virkar sem katóða og er tengt við SHE sem virkar sem anóða. Þegar hálfkerið starfar við staðalaðstæður er spenna þess staðalraftroðsspenna, [[i:E]]°[[sub:X]]. Staðalraftroðsspennur endurspegla hlutfallslegan oxunarstyrk hvarfefnis hálfhvarfsins og sterkari oxarar hafa hærri (jákvæðari) [[i:E°[[sub:X]]]]-gildi. Hægt er að nota töflur yfir staðalraftroðsspennur til að reikna út staðalkerspennur, [[i:E°[[sub:cell]]]], fyrir mörg oxunar-afoxunarhvörf. Formerki kerspennu gefur til kynna sjálfgengi kerhvarfsins: gildin eru jákvæð fyrir sjálfgeng hvörf og neikvæð fyrir ósjálfgeng hvörf (sem eru sjálfgeng í öfuga átt).",
+  "prose": "November, indexes set as ruled",
+  "deterministic": null,
+  "check": {
+   "problem": null,
+   "wantSubs": "[\"sub:X\",\"sub:X\",\"sub:X\",\"sub:cell\"]",
+   "gotSubs": "[\"sub:X\",\"sub:X\",\"sub:X\",\"sub:cell\"]",
+   "words": []
+  }
+ },
+ {
+  "id": "m68824:para:fs-idp72968608",
+  "stem": "m68824",
+  "en": "For the cell schematic below, identify values for [[i:n]] and [[i:Q]], and calculate the cell potential, [[i:E]][[sub:cell]].",
+  "sent": "Fyrir kersteikninguna hér að neðan, finndu gildi fyrir [[i:n]] og [[i:Q]] og reiknaðu kerspennuna, [[i:E]][[sub:ker]].",
+  "served": "Fyrir kersteikninguna hér að neðan, finndu gildi fyrir [[i:n]] og [[i:Q]] og reiknaðu kerspennuna, [[i:E]][[sub:ker]].",
+  "november": "Finndu gildi [[i:n]] og [[i:Q]] fyrir kertáknunina hér að neðan og reiknaðu kerspennuna, [[i:E]][[sub:cell]].",
+  "novStatus": "refused-markers",
+  "target": "Finndu gildi [[i:n]] og [[i:Q]] fyrir kertáknunina hér að neðan og reiknaðu kerspennuna, [[i:E]][[sub:cell]].",
+  "prose": "November, unchanged",
+  "deterministic": null,
+  "check": {
+   "problem": null,
+   "wantSubs": "[\"sub:cell\"]",
+   "gotSubs": "[\"sub:cell\"]",
+   "words": []
+  }
+ },
+ {
+  "id": "m68824:para:fs-idp34686320",
+  "stem": "m68824",
+  "en": "[[i:n]] = 6; [[i:Q]] = 1440; [[i:E]][[sub:cell]] = +1.97 V, spontaneous.",
+  "sent": "[[i:n]] = 6; [[i:Q]] = 1440; [[i:E]][[sub:ker]] = +1,97 V, sjálfsprottið.",
+  "served": "[[i:n]] = 6; [[i:Q]] = 1440; [[i:E]][[sub:ker]] = +1,97 V, sjálfsprottið.",
+  "november": "[[i:n]] = 6; [[i:Q]] = 1440; [[i:E]][[sub:cell]] = +1,97 V, sjálfgengt.",
+  "novStatus": "refused-markers",
+  "target": "[[i:n]] = 6; [[i:Q]] = 1440; [[i:E]][[sub:cell]] = +1,97 V, sjálfgengt.",
+  "prose": "November, unchanged",
+  "deterministic": null,
+  "check": {
+   "problem": null,
+   "wantSubs": "[\"sub:cell\"]",
+   "gotSubs": "[\"sub:cell\"]",
+   "words": []
+  }
+ },
+ {
+  "id": "m68824:para:fs-idp47526144",
+  "stem": "m68824",
+  "en": "The positive value for cell potential indicates the overall cell reaction (see above) is spontaneous. This spontaneous reaction is one in which the zinc ion concentration in the cathode falls (it is reduced to elemental zinc) while that in the anode rises (it is produced by oxidation of the zinc anode). A greater driving force for zinc reduction is present in the cathode, where the zinc(II) ion concentration is greater ([[i:E]][[sub:cathode]] > [[i:E]][[sub:anode]]).",
+  "sent": "Jákvætt gildi kerspennunnar gefur til kynna að heildarhvarf kersins (sjá hér að ofan) sé sjálfsprottið. Þetta sjálfsprotta hvarf er þannig að styrkur sinkjóna í bakskautinu minnkar (hún afoxast í frumefnið sink) á meðan hann eykst í forskautinu (hún myndast við oxun á sinkforskautinu). Meiri drifkraftur fyrir afoxun sinks er til staðar í bakskautinu, þar sem styrkur sink(II)jónarinnar er meiri ([[i:E]][[sub:bakskaut]] > [[i:E]][[sub:forskaut]]).",
+  "served": "Jákvætt gildi kerspennunnar gefur til kynna að heildarhvarf kersins (sjá hér að ofan) sé sjálfsprottið. Þetta sjálfsprotta hvarf er þannig að styrkur sinkjóna í bakskautinu minnkar (hún afoxast í frumefnið sink) á meðan hann eykst í forskautinu (hún myndast við oxun á sinkforskautinu). Meiri drifkraftur fyrir afoxun sinks er til staðar í bakskautinu, þar sem styrkur sink(II)jónarinnar er meiri ([[i:E]][[sub:bakskaut]] > [[i:E]][[sub:forskaut]]).",
+  "november": "Jákvætt gildi kerspennunnar gefur til kynna að heildarhvarf kersins (sjá hér að ofan) sé sjálfgengt. Þetta sjálfgenga hvarf er þannig að styrkur sinkjóna í katóðunni minnkar (þær afoxast í frumefnið sink) á meðan hann eykst í anóðunni (þær myndast við oxun á sinkanóðunni). Meiri drifkraftur fyrir afoxun sinks er til staðar í katóðunni, þar sem styrkur sink(II)jóna er meiri ([[i:E]][[sub:cathode]] > [[i:E]][[sub:anode]]).",
+  "novStatus": "refused-markers",
+  "target": "Jákvætt gildi kerspennunnar gefur til kynna að heildarhvarf kersins (sjá hér að ofan) sé sjálfgengt. Þetta sjálfgenga hvarf er þannig að styrkur sinkjóna í katóðunni minnkar (þær afoxast í frumefnið sink) á meðan hann eykst í anóðunni (þær myndast við oxun á sinkanóðunni). Meiri drifkraftur fyrir afoxun sinks er til staðar í katóðunni, þar sem styrkur sink(II)jóna er meiri ([[i:E]][[sub:katóða]] > [[i:E]][[sub:anóða]]).",
+  "prose": "November, indexes set as ruled",
+  "deterministic": null,
+  "check": {
+   "problem": null,
+   "wantSubs": "[\"sub:anóða\",\"sub:katóða\"]",
+   "gotSubs": "[\"sub:anóða\",\"sub:katóða\"]",
+   "words": []
+  }
+ },
+ {
+  "id": "m68824:para:fs-idp18466656",
+  "stem": "m68824",
+  "en": "[[i:E]][[sub:cell]] = 0.000 V; [Zn[[sup:2+]]][[sub:cathode]] = [Zn[[sup:2+]]][[sub:anode]] = 0.30 [[i:M]]",
+  "sent": "[[i:E]][[sub:ker]] = 0,000 V; [Zn[[sup:2+]]][[sub:bakskaut]] = [Zn[[sup:2+]]][[sub:forskaut]] = 0,30 [[i:M]]",
+  "served": "[[i:E]][[sub:ker]] = 0,000 V; [Zn[[sup:2+]]][[sub:bakskaut]] = [Zn[[sup:2+]]][[sub:forskaut]] = 0,30 [[i:M]]",
+  "november": "[[i:E]][[sub:cell]] = 0,000 V; [Zn[[sup:2+]]][[sub:cathode]] = [Zn[[sup:2+]]][[sub:anode]] = 0,30 [[i:M]]",
+  "novStatus": "refused-markers",
+  "target": "[[i:E]][[sub:cell]] = 0,000 V; [Zn[[sup:2+]]][[sub:katóða]] = [Zn[[sup:2+]]][[sub:anóða]] = 0,30 [[i:M]]",
+  "prose": "November, indexes set as ruled",
+  "deterministic": null,
+  "check": {
+   "problem": null,
+   "wantSubs": "[\"sub:anóða\",\"sub:cell\",\"sub:katóða\"]",
+   "gotSubs": "[\"sub:anóða\",\"sub:cell\",\"sub:katóða\"]",
+   "words": []
+  }
+ },
+ {
+  "id": "m68824:entry:auto-80",
+  "stem": "m68824",
+  "en": "Δ[[i:G]] = −[[i:nFE]][[sub:cell]]",
+  "sent": "Δ[[i:G]] = −[[i:nFE]][[sub:ker]]",
+  "served": "Δ[[i:G]] = −[[i:nFE]][[sub:ker]]",
+  "november": "Δ[[i:G]] = −[[i:nFE]][[sub:cell]]",
+  "novStatus": "refused-markers",
+  "target": "Δ[[i:G]] = −[[i:nFE]][[sub:cell]]",
+  "prose": "November, unchanged",
+  "deterministic": null,
+  "check": {
+   "problem": null,
+   "wantSubs": "[\"sub:cell\"]",
+   "gotSubs": "[\"sub:cell\"]",
+   "words": []
+  }
+ }
+]
