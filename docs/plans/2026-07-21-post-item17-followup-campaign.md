@@ -93,6 +93,48 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-14, late afternoon (#999 is merged on [USER]'s word, by the peer session, as `205542e7d`, and `main` is merged into this branch; #1002's answers file stops naming a private page; [USER]'s count for chapter 10's picture passed; the merge and deploy plan for the open pull requests in both repos, agreed with the peer session; nothing else merged, deployed or synced) — RECORDS A MERGE, A FIX, A COUNT AND A PLAN; ANNOTATES THE ENTRY BELOW AND THE ENTRY FOR #1002
+
+- **Asked, [USER], 2026-12-14, in turn:**
+  - "Review all open PRs in both namsbokasafn-efni and namsbokasafn-vefur repos and show me a merge and deploy plan for them. Coordinate with the other session."
+  - "Yes: remove the page id from #1002's answers file and push that fix, then merge main into #1001's branch with the tested resolution, record #999's merge there, push it, and roll the dashboard as db after the peer's after message."
+- **#999 is merged,** on [USER]'s word to the peer session, which merged it at 16:00:19Z with a merge commit, pinned to its head `b42d47442`. Merge commit `205542e7d`, parents `d966748d0` and `b42d47442`; GitHub reads the PR as merged.
+  - GitHub deleted its branch on merge: the repository deletes a PR's branch when the PR merges, so this branch goes the same way when #1001 merges.
+  - The peer session's 9 later register commits are held locally on [USER]'s decision of 2026-12-14. When [USER] releases them they go out on a new branch name, since a push to the old name would bring the merged branch back.
+- **`main` is merged into this branch** (`e61dbff87`). The two sides conflicted in this file only: each adds entries where the newest go. Resolved by writing time, newest first: this branch's entries down to the "29 decisions ruled" entry (13 December, 10:00Z), then #999's entry (13 December, 03:23Z to 09:41Z), then #996's "`d966748d0` is deployed" entry (13 December, 00:49Z).
+  - A line count without regard to order finds every line each side added in the result: 22 from #999, 583 from this branch, none missing.
+  - The merged tree is byte for byte the one tested below (tree `87de855fb`).
+- **#1002 stops naming a private page.** Its answers file, `page-answers-2026-12-14T1102Z.json`, carried the targets page's id as a `page` field: a bare id of a private page, the kind #982 removes. `fa631a3ec` drops that one key and changes nothing else (the JSON parses to the same object less `page`). Nothing reads the field and no recorded hash covers the file. #1002's head is now `fa631a3ec`, and CI runs again on it.
+- **[USER]'s count for chapter 10's picture passed** (`prod-check/ch10-figure-count.sh`, sha256 `65c1d454…56e3`, as the entry below sets it out). `db_file` names production's `sessions.db`; `figure_review` reads 0 for this figure and 1 in all; `figure_block_edit` reads 0 and 0; each of the four paths reads `tracked 1, uncommitted 0, unpushed 0`. Every condition for merging #1005 holds.
+- **The review.** Every open efni PR's checks pass; #985 is a draft.
+  - **Conflicts:** `git merge-tree` over every pair of the 13 efni heads open this afternoon finds only #999 against #996, #1000 and #1001, all in this file. #996, #1000 and #1001 are a stack: each contains the one before, and all three are based on `main`, so merging #1001 brings the other two and nothing needs retargeting.
+  - **Both batches together:** `main` at `d966748d0` with #997, #1003, #1004, #998 (at `04d42f7e0`, before its approval commit), #1002, #1005, #996, #1000, #1001, #982 and #983 merged in that order, without conflict. `npm test` passes (795 files), as do lint, `format:check`, `validate`, `docs:check`, `figure-sidecar-rulings.js --check` (549 entries in 208 figures) and `study-freeze.js check` (170 of 170 units, against `freeze-efnafraedi-2e-2026-12-14`). The tree was unchanged after them.
+  - **The release tree:** `main` at `205542e7d` with #1001 (the resolution above), #998 at `25bb376f4`, #1002 at `40215b688`, #1005, #982 and #983. The same checks pass, `npm test` on 794 files, and the tree was unchanged after them. #1002's fix came after this run and touches one field nothing reads.
+  - **Deploy impact:** no PR adds a migration or changes a lockfile or the deploy script. Server code changes only in the editor batch: #997 (`localization-editor.js`), #1003 and #1004 (the segment editor's script, route and page, and `ui-strings.js`).
+  - **Private references:** of the lines each open efni PR adds, only #1002's held a private page's id (fixed above). None adds a claude.ai link or the production server's address.
+  - **vefur:** five Dependabot PRs. #475 and #476 pass. #477's browser job failed installing Playwright's browsers: a 403 from Microsoft's package server, not the version bump. #457 and #458 fail to build: `@vite-pwa/sveltekit` 2 has no `SvelteKitPWA` export, so `vite.config.ts` does not load.
+- **The plan.** Claude's, agreed with the peer session, which proposed four changes, all taken. Every merge and deploy is [USER]'s. Every efni PR merges as a merge commit, never squashed: the register and the rulings check cite commits by hash.
+  - **The release batch:**
+    1. #999: merged.
+    2. #1001, with #996 and #1000 inside it, once its checks pass on the new head.
+    3. #998 at `25bb376f4`, before #1003, which cites that commit seven times.
+    4. #1002 and #1005.
+    5. #982 and #983: docs only, optional.
+    - Then fetch `main` again, since production's content cron can move it; [USER]'s deploy; `study-freeze.js check` on production.
+    - Then the steps the 2026-12-14 entry for the vefur merges lists: the release checkout, the dry run, the redirect check, the website's runs and group 5's checks on vefur `main`; the evidence (26, 27); [USER]'s preview (28); the teachers' message (29); [USER]'s written lift of the hold; the sync with the one vefur deploy.
+  - **The editor batch:** #1003, #1004 and #997, the last by 22 December and at the latest 28 December (ruled 2026-12-12, Pass 1 first).
+    - The note build follows #1003 whenever [USER] releases it, since its PR carries the resolution against #1003. #997 does not wait for it.
+    - The two batches share no file, but the release batch adds tools and tests, so each editor PR is checked again on the new `main` before it merges: fresh CI, or the peer session's combined build rebuilt there.
+    - [USER]'s "Don't merge" for #1003 and #1004 stands until [USER] says otherwise.
+    - By the wide rule, #1002 and #1005 change `tools/` and count against the B1 freeze. So the release deploy is not B1's: the calibration, B1's deploy and the stopwatch re-run come after the editor batch.
+  - **Not merged:** #985, a draft and [USER]'s. In vefur, no Dependabot PR before the sync's deploy. A PR for redirect rows may be needed if the redirect check finds any. #475, #476 and #477 can go out afterwards as their own deploy, #477 after a re-run. #457 and #458 are not part of this release (the 2026-12-13 sync rulings); they belong with SvelteKit 3's train, or can be closed.
+- **Not done:** #1001, #998, #1002, #1005, #982 and #983 are not merged; the editor batch is not merged; nothing deployed or synced; `study-freeze.js check` has not run on production against `freeze-efnafraedi-2e-2026-12-14`.
+- **Next:**
+  - **[USER]'s:** the release batch in the order above, then the deploy and `study-freeze.js check` on production.
+  - **After that,** the steps the plan lists, to the sync with the one vefur deploy.
+- **Dashboard:** o05 and the "other" card follow this entry, as roll db, built on the peer session's roll da.
+- **This entry is on `docs/register-2026-12-13-website-built`** (#1001), with the entries below. Its PR is docs only, and the merge is [USER]'s.
+
 ### ⏭ 2026-12-14, afternoon, latest (chapter 10's table picture writes „etýlenglýkól“, opened as efni [#1005](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1005), to be merged as a merge commit, never squashed; [USER]'s count on production comes first; not merged, deployed or synced) — RECORDS THE PICTURE AND THE PR; ANNOTATES THE ENTRY BELOW
 
 - **Asked, [USER], 2026-12-14, in turn:**
@@ -121,13 +163,13 @@
   - Locally on the branch: `npm test` (793 files), `validate` and `docs:check` exit 0 on `b8ed289d1`; lint, `format:check` and `docs:check` exit 0 on `2a3cfa415`. The browser tests were not run, because the branch changes no server or page code.
 - **Shown to [USER] before the PR,** on a private page: drawn in Chromium beside OpenStax's English and live's picture. Live's copy was fetched from the reader site's content path (200, 195,683 bytes); a nonsense name in the same folder returned 404, which is the control.
 - **[#1005](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1005),** against `main`, not a draft; GitHub reads it as mergeable. Its body opens with the merge rule and why: `RULING_COMMITS` names `ae5db627b`, so a squash or rebase would fail the rulings check. CI scheduled five workflows on `2a3cfa415`; they were running when this was written, and their verdict is on the PR's checks.
-- **Before the merge, [USER]'s count on production:** `prod-check/ch10-figure-count.sh` in the evidence folder (sha256 `65c1d454…56e3`). It is read-only and prints counts only.
+- **Before the merge, [USER]'s count on production:** `prod-check/ch10-figure-count.sh` in the evidence folder (sha256 `65c1d454…56e3`). It is read-only and prints counts only. ✏️ *2026-12-14, late afternoon: run by [USER]; every condition held (the entry above).*
   - **Safe to merge when** `this_figure` is 0 in `figure_review` and in `figure_block_edit`, `db_file` names production's `sessions.db` with `figure_review.all` above 0, and each of the four lines reads `tracked 1, uncommitted 0, unpushed 0`.
   - The script was tested on a planted throwaway database: it counted the planted row for this basename, left out a lookalike name, and named the planted file.
 - **Found, not changed:** this picture's alt text gives acetone diethyl ether's formula (C₂H₅OC₂H₅). OpenStax's English alt has the same slip. A candidate for the editors' list for January.
 - **Not done:** #1002 and #1005 are not merged; nothing deployed or synced; `study-freeze.js check` has not run on production against `freeze-efnafraedi-2e-2026-12-14`.
 - **Next:**
-  - **[USER]'s:** the count on production, then the merge of #1005 and of #1002, each as a merge commit; the deploy; then `study-freeze.js check` on production.
+  - **[USER]'s:** the count on production, then the merge of #1005 and of #1002, each as a merge commit; the deploy; then `study-freeze.js check` on production. ✏️ *2026-12-14, late afternoon: the count passed; the merges follow the entry above's plan.*
   - **After that,** the steps the entry four below lists, to the sync with the one vefur deploy.
 - **Dashboard:** o05 and the "other" card follow this entry, as roll cy, built on the peer session's roll cx.
 - **This entry is on `docs/register-2026-12-13-website-built`** (#1001), with the entries below. Its PR is docs only, and the merge is [USER]'s.
@@ -135,7 +177,7 @@
 ### ⏭ 2026-12-14, afternoon, later (the run's branch is pushed and opened as efni [#1002](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1002), to be merged as a merge commit, never squashed; not merged, deployed or synced) — RECORDS THE PR; ANNOTATES THE ENTRY BELOW ✏️ *2026-12-14, latest: chapter 10's picture is redrawn and opened as #1005; the entry above records it.*
 
 - **Asked, [USER], 2026-12-14:** "Yes: push feat/ch17-subscript-rerequest as it stands and open the efni PR from it, saying in the body that it must be merged as a merge commit, never squashed. Then record the PR on #1001's branch and roll the dashboard as cw."
-- **Pushed** as it stands: `feat/ch17-subscript-rerequest` at `40215b688`, the 13 commits the two entries below list, on `origin/main` `d966748d0` with nothing between. No rebase, amend or squash.
+- **Pushed** as it stands: `feat/ch17-subscript-rerequest` at `40215b688`, the 13 commits the two entries below list, on `origin/main` `d966748d0` with nothing between. No rebase, amend or squash. ✏️ *2026-12-14, late afternoon: the branch is now at `fa631a3ec`, one commit more, which drops a private page's id from the answers file (the entry two above).*
 - **[#1002](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1002)**, against `main`, not a draft; GitHub reads it as mergeable. Its body opens with the merge rule and why: each run's `run.json`, the Fable layer's `writtenBy` and the new `freeze.json`'s `baseCommit` name commits on the branch, which a squash or rebase would leave `main` without. It also gives the commits, the run each unit takes, the cost, the count, the census, the known stale second copies and the residue warning, and the steps after merge.
 - **CI:** GitHub scheduled five workflows on `40215b688` for the PR (Documentation Check, Lint, Tests with its browser job, Security Audit, Validate); they were running when this was written. Their verdict is on the PR's checks, not here.
 - **Not done:** #1002 is not merged; nothing deployed or synced; chapter 10's picture is not redrawn; `study-freeze.js check` has not run on production against `freeze-efnafraedi-2e-2026-12-14`.
