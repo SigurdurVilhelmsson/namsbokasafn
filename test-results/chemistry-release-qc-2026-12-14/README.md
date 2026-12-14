@@ -4,7 +4,7 @@
 
 On 2026-12-13 [USER] ruled on group 5 of the decisions before the chemistry sync (23 to 27, `test-results/chemistry-sync-decisions-2026-12-13/`). Those answers rested on runs at `d966748d0`. The release then opened again for chapter 17's run and chapter 10's picture, so the register asked for the checks again at the commit that ships (its ⏭ 2026-12-13 entry for the rulings, "What the rulings change"). That commit is `d2b20edd3`, `main` after the release batch of 2026-12-14, deployed to the editing server the same day.
 
-**Result:** every check gives what it gave on 13 December. The only movement is in chapter 17's terms, each towards the ruled word. Nothing new goes to [USER].
+**Result:** every check gives what it gave on 13 December. The only movement is in chapter 17's terms, each towards the ruled word. Nothing new about the release goes to [USER]. One thing is new about an instrument: the equation audit does not read the pages (below). The register's ⏭ 2026-12-14 entry for group 5 asks [USER] about it, and to confirm that the 13 December answers carry to `d2b20edd3`.
 
 ## What ran, and where
 
@@ -38,7 +38,7 @@ The audit's header says it also scans the rendered pages. It does not: it reads 
 [USER] accepted the page audit's issues partly because live gives the same kinds, and because the missing ids break no link. Both are measured again here, at `d2b20edd3`, so the comparison does not depend on a live site that the sync will replace.
 
 - **The live copy** is vefur's static content for the book, measured byte-identical to the live site in all 256 files on 2026-12-14 (the ⏭ 2026-12-14 entry for the deploy).
-- **`scripts/audit-replica.py`** is 13 December's replica with its paths made arguments. The audit tool reads only the efni tree, so the replica repeats its two main checks (element counts and id preservation) in a form that can read either tree. On the release it reproduces the tool's 388 issues of those two kinds exactly; the tool's other 3 are image warnings in the appendices, which the replica does not repeat.
+- **`scripts/audit-replica.py`** is 13 December's replica with its paths made arguments. For its control it reads the tool's own output from `<out dir>/rel/<chapter>.json`, the folder saved here as `out/audit-render-output/`. The audit tool reads only the efni tree, so the replica repeats its two main checks (element counts and id preservation) in a form that can read either tree. On the release it reproduces the tool's 388 issues of those two kinds exactly; the tool's other 3 are image warnings in the appendices, which the replica does not repeat.
 - **`scripts/link-targets.py`** is new. It finds every `<a>` whose `href` points to a place on a page and checks that an element with that id is on the target page. It counts `<a>` elements only.
 - The release has one missing id fewer than live (12,690 against 12,691), as on 13 December. Its one extra link is the link from section 2.3 to a place in Appendix A, which live does not have. 13 December counted links on the release only.
 - About 108,000 of the pages' fragment `href`s are MathJax's internal `<use>` references; the link check leaves them out.
