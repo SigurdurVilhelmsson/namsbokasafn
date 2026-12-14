@@ -4,7 +4,7 @@
 set -euo pipefail
 BASE=ae833a0d1bf042f0818867b245f0739d7178eedd
 REPO=/home/siggi/dev/repos/namsbokasafn-efni/.claude/worktrees/c46-bundle
-OUT=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni--claude-worktrees-c46-bundle/65cf454c-c38e-4656-b54a-f1df1c1536f4/scratchpad/cut-extract
+OUT=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni--claude-worktrees-c46-bundle/00000008-0000-0000-0000-000000000008/scratchpad/cut-extract
 B=books/efnafraedi-2e
 paths=(package.json server/package.json tools server/lib "$B/book-config.json" "$B/01-source/collection-order.json"
        "$B/02-for-mt" "$B/02-structure" "$B/02-mt-output")

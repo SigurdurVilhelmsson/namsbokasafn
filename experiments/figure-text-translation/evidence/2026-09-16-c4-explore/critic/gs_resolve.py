@@ -14,7 +14,7 @@ Output: critic/gs_resolve.jsonl (one line per figure) + critic/gs_resolve.txt (s
 """
 import collections, json, os, sys, time
 REPO='/home/siggi/dev/repos/namsbokasafn-efni'; FIG=REPO+'/experiments/figure-text-translation'
-S='/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore'
+S='/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore'
 os.environ.setdefault('FIGTEXT_PYLIBS', FIG+'/pylibs')
 os.environ.setdefault('FIGTEXT_OUT', S+'/critic/_unused_out')
 sys.path[:0]=[FIG+'/pylibs', FIG]

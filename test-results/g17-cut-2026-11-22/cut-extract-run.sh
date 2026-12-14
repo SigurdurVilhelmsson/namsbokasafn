@@ -3,7 +3,7 @@
 # tree, so BOOKS_DIR and logBackup resolve there), never with --output-dir. Logs per chapter; a start stamp for the
 # mtime control. Then cut-extract-verify.cjs compares.
 set -uo pipefail
-S=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni--claude-worktrees-c46-bundle/65cf454c-c38e-4656-b54a-f1df1c1536f4/scratchpad
+S=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni--claude-worktrees-c46-bundle/00000008-0000-0000-0000-000000000008/scratchpad
 OUT=$S/cut-extract
 LOGS=$S/cut-extract-logs
 rm -rf "$LOGS"; mkdir -p "$LOGS"

@@ -43,7 +43,7 @@ import numpy as np
 from scipy import ndimage as ndi
 from PIL import Image
 
-SP = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/d293cd29-19d8-4ccc-a2b3-244bf111501b/scratchpad')
+SP = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000016-0000-0000-0000-000000000016/scratchpad')
 EXP = Path('/home/siggi/dev/repos/namsbokasafn-efni/experiments/figure-text-translation')
 SIDECARS = Path('/home/siggi/dev/repos/namsbokasafn-efni/books/efnafraedi-2e/figure-text')
 sys.path.insert(0, str(EXP))

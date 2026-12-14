@@ -46,9 +46,9 @@ This section is newer than everything below it. Where they disagree, this one ho
 >
 > | Branch (worktree) | Commit | Patch | What |
 > |---|---|---|---|
-> | `ia2-one-assignee` (`/tmp/claude-0/-home-user-namsbokasafn-efni/cd915628-981c-5707-8f89-deda848010df/scratchpad/ia2-wt`) | `07fd8af7` | `/tmp/claude-0/-home-user-namsbokasafn-efni/cd915628-981c-5707-8f89-deda848010df/scratchpad/ia2-one-assignee.patch` | IA-2, answer 9: a chapter has one assignee; choosing another replaces the first, on Úthlutanir and in Stjórnandi's user dialog. |
-> | `sec-followup-names` (`/tmp/claude-0/-home-user-namsbokasafn-efni/cd915628-981c-5707-8f89-deda848010df/scratchpad/sec-wt`) | `cd7c69d4` | `/tmp/claude-0/-home-user-namsbokasafn-efni/cd915628-981c-5707-8f89-deda848010df/scratchpad/sec-followup-names.patch` | Answers 5 to 8: the activity log follows the reader's books; a guest reads the glossary and the pipeline status without names; the add-user dialog's note. Its own decision record is in the commit. |
-> | `ia3-glossary-dialog` (`/tmp/claude-0/-home-user-namsbokasafn-efni/cd915628-981c-5707-8f89-deda848010df/scratchpad/ia3-wt`) | `30914cb4` | `/tmp/claude-0/-home-user-namsbokasafn-efni/cd915628-981c-5707-8f89-deda848010df/scratchpad/ia3-glossary-dialog.patch` | IA-3 (TE-01, TE-02, TE-04) and the correction rule [USER] chose: a translation is corrected by its proposer or a head editor until approved, never in place once approved. Its decision record is in the commit. |
+> | `ia2-one-assignee` (`/tmp/claude-0/-home-user-namsbokasafn-efni/00000015-0000-0000-0000-000000000015/scratchpad/ia2-wt`) | `07fd8af7` | `/tmp/claude-0/-home-user-namsbokasafn-efni/00000015-0000-0000-0000-000000000015/scratchpad/ia2-one-assignee.patch` | IA-2, answer 9: a chapter has one assignee; choosing another replaces the first, on Úthlutanir and in Stjórnandi's user dialog. |
+> | `sec-followup-names` (`/tmp/claude-0/-home-user-namsbokasafn-efni/00000015-0000-0000-0000-000000000015/scratchpad/sec-wt`) | `cd7c69d4` | `/tmp/claude-0/-home-user-namsbokasafn-efni/00000015-0000-0000-0000-000000000015/scratchpad/sec-followup-names.patch` | Answers 5 to 8: the activity log follows the reader's books; a guest reads the glossary and the pipeline status without names; the add-user dialog's note. Its own decision record is in the commit. |
+> | `ia3-glossary-dialog` (`/tmp/claude-0/-home-user-namsbokasafn-efni/00000015-0000-0000-0000-000000000015/scratchpad/ia3-wt`) | `30914cb4` | `/tmp/claude-0/-home-user-namsbokasafn-efni/00000015-0000-0000-0000-000000000015/scratchpad/ia3-glossary-dialog.patch` | IA-3 (TE-01, TE-02, TE-04) and the correction rule [USER] chose: a translation is corrected by its proposer or a head editor until approved, never in place once approved. Its decision record is in the commit. |
 >
 > To publish one: once #679 is merged, restart `claude/wizardly-cori-itcxht` from `main`, cherry-pick the
 > commit (or `git am` the patch), push, open a draft pull request. The follow-up shows what was open, so merge
@@ -89,8 +89,8 @@ for guests, names on the pipeline-status read, and a visitor who is added as an 
 ### IA-1 and ED-10 are built, on a LOCAL branch that is not pushed
 
 - Branch `ia1-unsaved-text`, five commits on top of PR #678's tip `7f8b39c4`, in the worktree
-  `/tmp/claude-0/-home-user-namsbokasafn-efni/0a351631-b77a-4e18-affb-43458475071b/scratchpad/ia1-wt`.
-- The same five commits as a patch: `/tmp/claude-0/-home-user-namsbokasafn-efni/0a351631-b77a-4e18-affb-43458475071b/scratchpad/ia1-unsaved-text.patch` (sent to [USER] as a file).
+  `/tmp/claude-0/-home-user-namsbokasafn-efni/00000001-0000-0000-0000-000000000001/scratchpad/ia1-wt`.
+- The same five commits as a patch: `/tmp/claude-0/-home-user-namsbokasafn-efni/00000001-0000-0000-0000-000000000001/scratchpad/ia1-unsaved-text.patch` (sent to [USER] as a file).
   Checked: `git am` on `7f8b39c4` gives the same tree as the branch. **If the container is gone,
   the patch is the only copy.**
 - It is not pushed because the session may push to one branch only, and that branch carries PR
@@ -174,9 +174,9 @@ not cheap: about two million tokens each. Decide with [USER] before running anot
 | What | Where | State |
 |---|---|---|
 | The audit report | `docs/audit/2026-11-13-interface-walkthrough-audit.md` | On disk, **not committed**. Frozen evidence, taken at `main` `e387f308`. |
-| The private security note | `/tmp/claude-0/-home-user-namsbokasafn-efni/cd915628-981c-5707-8f89-deda848010df/scratchpad/report/security-findings-private-2026-11-13.md` | Outside the repository. [USER] has a copy. |
+| The private security note | `/tmp/claude-0/-home-user-namsbokasafn-efni/00000015-0000-0000-0000-000000000015/scratchpad/report/security-findings-private-2026-11-13.md` | Outside the repository. [USER] has a copy. |
 | Four security commits | branch `claude/wizardly-cori-itcxht`, on top of `e387f308` | Pushed 2026-11-13 on [USER]'s word; draft pull request [SigurdurVilhelmsson/namsbokasafn-efni#678](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/678). Whether it is merged and deployed: read the pull request, not this line. See §2. |
-| The same four commits as a patch | `/tmp/claude-0/-home-user-namsbokasafn-efni/cd915628-981c-5707-8f89-deda848010df/scratchpad/security-fixes-2026-11-13.patch`, also sent to [USER] as a file | Checked: `git am` on `e387f308` gives the same tree as the branch. Use it if the container is gone. |
+| The same four commits as a patch | `/tmp/claude-0/-home-user-namsbokasafn-efni/00000015-0000-0000-0000-000000000015/scratchpad/security-fixes-2026-11-13.patch`, also sent to [USER] as a file | Checked: `git am` on `e387f308` gives the same tree as the branch. Use it if the container is gone. |
 | Screenshots from the walkthrough | `server/test-results/interface-audit-2026-11-13/` (git-ignored) | 175 images, with page text. Lost if the container is reclaimed. |
 
 **The report's finding ids** are `SH` (whole application), `HM` (Heim), `ED` (Ritill), `LO`

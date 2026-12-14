@@ -48,7 +48,7 @@ for ch, c in agg.items():
     out[ch] = o
 json.dump(out, open(os.path.join(HERE, 'my_perchapter.json'), 'w'), indent=1)
 # compare with theirs
-T = json.load(open('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/c32360c3-1089-4c20-a265-f77815e24ff3/scratchpad/plan-facts/carryover/perchapter_values.json'))
+T = json.load(open('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000014-0000-0000-0000-000000000014/scratchpad/plan-facts/carryover/perchapter_values.json'))
 tv = {x['chapter']: x['values'] for x in (T if isinstance(T, list) else T.get('perChapter', T.get('rows', [])))} if not isinstance(T, dict) or 'ch01' not in T else T
 fields = ['newSegments','class1','class2_recovered','class2_unrecoverable','class3','class4_alt','class4_tableSummary','class4_alignedEntries','carried','clean','fallback','cleanNeedingConversion','strictCarriable_c1c3','strictClean_c1c3','pctSegmentsClean','newEnProseChars','pctEnCharsClean','pctEnCharsClean_exclAltSummary','cleanEnCharsDifferingFromNewIS','handRepairWouldUndo']
 mism = collections.Counter(); exact = 0; total = 0; details = []

@@ -7,7 +7,7 @@ Controls per figure: (i') ours := src text ink pasted onto the browser artwork -
 import sys, json, math, time
 from pathlib import Path
 import numpy as np
-SP = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/d293cd29-19d8-4ccc-a2b3-244bf111501b/scratchpad')
+SP = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000016-0000-0000-0000-000000000016/scratchpad')
 sys.path.insert(0, str(SP / 'tools'))
 import fidelity as F
 OUT = SP / 'proto/data/bscores_mixed.jsonl'

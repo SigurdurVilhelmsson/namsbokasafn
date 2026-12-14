@@ -6,7 +6,7 @@ silently reconciled. Writes render/later_paint_basenames.json.
 import json
 from pathlib import Path
 
-SCRATCH = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore')
+SCRATCH = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore')
 CENSUS_RESULTS = SCRATCH / 'census/results.jsonl'
 NONTEXT_TSV = SCRATCH / 'census/figures-with-nontext-in-bt.tsv'
 OUT = SCRATCH / 'render/later_paint_basenames.json'

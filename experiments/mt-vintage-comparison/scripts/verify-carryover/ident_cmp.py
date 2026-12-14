@@ -10,7 +10,7 @@ for (ch, mod), p in files.items():
     d, _ = parse_first(D['new']['is'][pair_path(p)])
     for k, v in d.items(): NI[(ch, mod, k.split(':', 1)[1])] = v
 th = {}
-for l in open('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/c32360c3-1089-4c20-a265-f77815e24ff3/scratchpad/plan-facts/carryover/classification.jsonl'):
+for l in open('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000014-0000-0000-0000-000000000014/scratchpad/plan-facts/carryover/classification.jsonl'):
     r = json.loads(l); th[(r['chdir'], r['module'], r['key'])] = r
 mine = {}
 for l in open(os.path.join(HERE, 'my_classes_gated-newen.jsonl')):

@@ -1,4 +1,4 @@
-# compare_lists p1  A=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/a901acde-477b-4e70-a45e-0244553d346e/scratchpad/c6b/before  B=../../books/efnafraedi-2e/media
+# compare_lists p1  A=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000012-0000-0000-0000-000000000012/scratchpad/c6b/before  B=../../books/efnafraedi-2e/media
 CNX_Chem_03_01_alsulfatemass_img         texts=26/26 diffs=0
 CNX_Chem_03_01_aspirin                   texts=26/26 diffs=0
 CNX_Chem_03_01_brain-ec0b                texts=3/3 diffs=0

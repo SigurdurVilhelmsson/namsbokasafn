@@ -1,5 +1,5 @@
 --- experiments/figure-text-translation/compose.py	2026-09-08 08:11:27.347813935 +0000
-+++ /tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/d293cd29-19d8-4ccc-a2b3-244bf111501b/scratchpad/proto/compose.py	2026-09-13 09:09:41.824931002 +0000
++++ /tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000016-0000-0000-0000-000000000016/scratchpad/proto/compose.py	2026-09-13 09:09:41.824931002 +0000
 @@ -13,7 +13,7 @@
  with '|' between lines.  Blocks are keyed by CONTENT, not position, so the file
  survives re-extraction.

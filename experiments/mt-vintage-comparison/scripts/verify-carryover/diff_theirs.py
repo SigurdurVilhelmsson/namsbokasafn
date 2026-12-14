@@ -1,6 +1,6 @@
 import sys, os, json, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
-THEIRS = '/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/c32360c3-1089-4c20-a265-f77815e24ff3/scratchpad/plan-facts/carryover/classification.jsonl'
+THEIRS = '/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000014-0000-0000-0000-000000000014/scratchpad/plan-facts/carryover/classification.jsonl'
 mine = {}
 for l in open(os.path.join(HERE, sys.argv[1] if len(sys.argv) > 1 else 'my_classes_gated-newen.jsonl')):
     r = json.loads(l); r['_src_ext'] = r.get('src_ext'); mine[(r['ch'], r['mod'], r['key'].split(':',1)[1])] = r

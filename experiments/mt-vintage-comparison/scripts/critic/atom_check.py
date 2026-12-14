@@ -1,6 +1,6 @@
 import sys, json, re, importlib.util, collections
 sys.dont_write_bytecode = True
-HERE='/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/c32360c3-1089-4c20-a265-f77815e24ff3/scratchpad/plan-facts'
+HERE='/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000014-0000-0000-0000-000000000014/scratchpad/plan-facts'
 src=open(HERE+'/critic/bookwide_increment.py').read()
 pre=src.split("def count(")[0]          # loads M, C, CLS, builds segs (june/new/hybrid)
 exec(pre)

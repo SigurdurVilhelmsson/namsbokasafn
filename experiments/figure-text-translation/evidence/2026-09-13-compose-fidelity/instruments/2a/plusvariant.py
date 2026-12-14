@@ -6,7 +6,7 @@
 CONTROL: all three off -> <text> list identical to the prototype SVG.  -> proto/plus/<b>/plus-<mode>.svg"""
 import sys, json, re, base64, io
 from pathlib import Path
-SP = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/d293cd29-19d8-4ccc-a2b3-244bf111501b/scratchpad')
+SP = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000016-0000-0000-0000-000000000016/scratchpad')
 sys.path.insert(0, str(SP / 'proto'))
 import figtext as FT
 import svgout as SO

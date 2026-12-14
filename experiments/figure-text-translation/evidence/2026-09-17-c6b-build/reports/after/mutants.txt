@@ -1,4 +1,4 @@
-# mutants of svgout.write_svg vs test_svgout.py; golden copy /tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/a901acde-477b-4e70-a45e-0244553d346e/scratchpad/c6b/mutants/svgout.golden.py
+# mutants of svgout.write_svg vs test_svgout.py; golden copy /tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000012-0000-0000-0000-000000000012/scratchpad/c6b/mutants/svgout.golden.py
 
 ## control (no mutation)
   exit=0 last='ALL PASS' restored_byte_identical=True round_ok=True

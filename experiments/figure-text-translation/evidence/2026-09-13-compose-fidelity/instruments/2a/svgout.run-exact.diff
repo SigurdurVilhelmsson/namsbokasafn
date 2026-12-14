@@ -1,5 +1,5 @@
 --- experiments/figure-text-translation/svgout.py	2026-09-03 08:31:31.277523624 +0000
-+++ /tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/d293cd29-19d8-4ccc-a2b3-244bf111501b/scratchpad/proto/svgout.py	2026-09-13 09:09:53.112932783 +0000
++++ /tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000016-0000-0000-0000-000000000016/scratchpad/proto/svgout.py	2026-09-13 09:09:53.112932783 +0000
 @@ -13,9 +13,11 @@
  from pathlib import Path
  import _deps

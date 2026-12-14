@@ -16,7 +16,7 @@ from pathlib import Path
 
 REPO = Path('/home/siggi/dev/repos/namsbokasafn-efni')
 FIGTEXT = REPO / 'experiments/figure-text-translation'
-SCRATCH = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore')
+SCRATCH = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore')
 PAGECENSUS = FIGTEXT / 'evidence/2026-09-16-c7-explore/data/pagecensus.jsonl.gz'
 BOUGHT_TSV = FIGTEXT / 'evidence/2026-09-16-c7-build/reports/after/summary.tsv'
 N2O5_EPS = Path('/home/siggi/dev/repos/Myndir/chemistry-2e/base/Ch_18/Source_File/CNX_Chem_18_07_N2O5.eps')

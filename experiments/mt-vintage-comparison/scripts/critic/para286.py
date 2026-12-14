@@ -1,6 +1,6 @@
 import subprocess,re,json,collections
 REPO='/home/siggi/dev/repos/namsbokasafn-efni'; OLD,NEW='9a69414d5','98a5fe2ff'
-CARRY='/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/c32360c3-1089-4c20-a265-f77815e24ff3/scratchpad/plan-facts/carryover/classification.jsonl'
+CARRY='/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000014-0000-0000-0000-000000000014/scratchpad/plan-facts/carryover/classification.jsonl'
 cls={}
 for l in open(CARRY):
     r=json.loads(l); cls[(r['module'],r['key'])]=r['class']

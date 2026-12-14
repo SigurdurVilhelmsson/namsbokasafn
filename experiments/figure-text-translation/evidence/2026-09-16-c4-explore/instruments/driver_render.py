@@ -30,7 +30,7 @@ import readlayer  # noqa: E402
 GS_ARGV = readlayer.GS_ARGV
 STAGE_TIMEOUT = 300
 
-SCRATCH = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore')
+SCRATCH = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore')
 PDF_TMP = SCRATCH / 'render/pdf_tmp'
 PNG_TMP = SCRATCH / 'render/png_tmp'
 CROPS = SCRATCH / 'render/crops'

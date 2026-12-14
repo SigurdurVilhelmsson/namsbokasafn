@@ -42,7 +42,7 @@
 
 ```bash
 cd /home/siggi/dev/repos/namsbokasafn-efni
-SP=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c6a-build
+SP=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c6a-build
 mkdir -p $SP
 git worktree add $SP/before-tree ff00d5fbbb3fc013f2b3eaaca1103d2ea1cc423c
 ln -s /home/siggi/dev/repos/namsbokasafn-efni/experiments/figure-text-translation/pylibs $SP/before-tree/experiments/figure-text-translation/pylibs
@@ -114,7 +114,7 @@ if __name__ == '__main__':
 ```bash
 cd /home/siggi/dev/repos/namsbokasafn-efni
 B=experiments/figure-text-translation/evidence/2026-09-17-c6a-build
-SP=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c6a-build
+SP=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c6a-build
 mkdir -p $B/reports/before
 python3 -u $B/instruments/compose34.py --tree $SP/before-tree --out $SP/before > $B/reports/before/compose34.log 2>&1
 tail -2 $B/reports/before/compose34.log
@@ -455,7 +455,7 @@ Expected: every check `PASS`, `ALL PASS`. If 2e fails because the official cmap 
 
 ```bash
 cd /home/siggi/dev/repos/namsbokasafn-efni/experiments/figure-text-translation
-SP=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c6a-build
+SP=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c6a-build
 cp figsym.py $SP/figsym.golden.py
 python3 - <<'EOF'
 p='figsym.py'; s=open(p).read()

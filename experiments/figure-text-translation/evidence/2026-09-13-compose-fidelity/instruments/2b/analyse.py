@@ -13,7 +13,7 @@ sys.path.insert(0, str(HERE / 'lib'))
 import figtext as FT
 from blockkey import block_key
 
-S = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/d293cd29-19d8-4ccc-a2b3-244bf111501b/scratchpad')
+S = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000016-0000-0000-0000-000000000016/scratchpad')
 PREP = S / 'prep'
 SIDECAR = Path('/home/siggi/dev/repos/namsbokasafn-efni/books/efnafraedi-2e/figure-text')
 OUTJ = S / 'findings' / '2b-translated.jsonl'
