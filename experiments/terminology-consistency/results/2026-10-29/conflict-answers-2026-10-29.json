@@ -1,6 +1,6 @@
 {
  "schema": "glossary-ruling-conflict-answers/1",
- "about": "[USER]'s decisions on the 35 headwords where the chemistry glossary (glossary-unified.json) and the 2026-10-26 ruling set give different Icelandic. Collected 2026-10-29 on a private review page (Artifact ApMnBC8QLJpyS1MUCetePu, page db collection `conflicts`); each answer is copied verbatim from that store. `clarifications` are [USER]'s follow-up answers in the session the same day, which amend three answers. Evidence, never status: see docs/decisions/2026-10-29-glossary-ruling-conflicts-resolved.md.",
+ "about": "[USER]'s decisions on the 35 headwords where the chemistry glossary (glossary-unified.json) and the 2026-10-26 ruling set give different Icelandic. Collected 2026-10-29 on a private review page (page db collection `conflicts`); each answer is copied verbatim from that store. `clarifications` are [USER]'s follow-up answers in the session the same day, which amend three answers. Evidence, never status: see docs/decisions/2026-10-29-glossary-ruling-conflicts-resolved.md.",
  "rulingSet": "experiments/terminology-consistency/results/2026-10-26/ruling-set-2026-10-26.json",
  "glossary": "books/efnafraedi-2e/glossary/glossary-unified.json",
  "answers": {
