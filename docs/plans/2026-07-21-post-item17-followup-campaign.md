@@ -93,7 +93,46 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
-### ⏭ 2026-12-14, afternoon, later (the run's branch is pushed and opened as efni [#1002](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1002), to be merged as a merge commit, never squashed; not merged, deployed or synced) — RECORDS THE PR; ANNOTATES THE ENTRY BELOW
+### ⏭ 2026-12-14, afternoon, latest (chapter 10's table picture writes „etýlenglýkól“, opened as efni [#1005](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1005), to be merged as a merge commit, never squashed; [USER]'s count on production comes first; not merged, deployed or synced) — RECORDS THE PICTURE AND THE PR; ANNOTATES THE ENTRY BELOW
+
+- **Asked, [USER], 2026-12-14, in turn:**
+  - "Go ahead with chapter 10's picture: change „etýlen glýkól“ to „etýlenglýkól“ in CNX_Chem_10_02_Question4_img's sidecar in its own commit, then RULING_COMMITS, figure-label-status.json and the recompose. Show me the redrawn picture before any PR."
+  - "Yes: once the checks are green, push feat/ch10-etylenglykol-figure and open the efni PR, saying it must be merged as a merge commit, never squashed. Give me the count-only production check for CNX_Chem_10_02_Question4_img, then record the PR on #1001's branch and roll the dashboard as cy."
+- **The ruling it carries out:** decision 2 of 2026-12-13 ("Mend both before the sync"), its second fault. The first, chapter 17's indexes, is #1002.
+- **Built on `feat/ch10-etylenglykol-figure`,** from `main` `d966748d0`, at 0 ISK:
+
+  | Commit | What |
+  |---|---|
+  | `ae5db627b` | The sidecar alone: the label's words, `composerVersion` '6', `renderHash` recomputed (the shape of §C140 ㉕'s `4e52722f0`). `figure-run.js` never recomputes `renderHash`, so without it every later `--stale` run would redraw the picture again. |
+  | `ff1c330dd` | `RULING_COMMITS` names `ae5db627b` `recommendation-accepted`; `figure-label-status.json` gains one provisional entry, written with `--write` |
+  | `088a79fd6` | The recompose, `figure-run.js --stale --figure CNX_Chem_10_02_Question4_img`: MT spawned for 0 figures |
+  | `b8ed289d1` | Chapter 10's mt-preview render: one file, the published copy of the picture |
+  | `2a3cfa415` | Evidence: `experiments/figure-text-translation/evidence/2026-12-14-ch10-etylenglykol/` (on #1005's branch) |
+
+- **The picture changes in two lines.**
+  - The label's text, and its `x` by +1.25 pt: half a space at 9 pt. The label is centred over its formula and keeps its centre.
+  - The regular weight's embedded font subset, which loses its space glyph: that label held the only space set in that weight.
+  - The formula line, the viewBox and the other 39 labels are byte-identical.
+- **Predictions,** written before each step: 6 of 7 held. The miss is the two-line diff above; the prediction had a left-set label and an unchanged font.
+- **Checks:**
+  - Before any edit, a forced recompose of the untouched tree changed no byte; that is the control. After the recompose, a second `--stale` run read the figure current and changed nothing.
+  - `figure-sidecar-rulings.js --check` refused the block between the first two commits and passes after them: 549 entries in 208 figures.
+  - No sidecar and no rendered page writes „etýlen glýkól“ any longer.
+  - Locally on the branch: `npm test` (793 files), `validate` and `docs:check` exit 0 on `b8ed289d1`; lint, `format:check` and `docs:check` exit 0 on `2a3cfa415`. The browser tests were not run, because the branch changes no server or page code.
+- **Shown to [USER] before the PR,** on a private page: drawn in Chromium beside OpenStax's English and live's picture. Live's copy was fetched from the reader site's content path (200, 195,683 bytes); a nonsense name in the same folder returned 404, which is the control.
+- **[#1005](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1005),** against `main`, not a draft; GitHub reads it as mergeable. Its body opens with the merge rule and why: `RULING_COMMITS` names `ae5db627b`, so a squash or rebase would fail the rulings check. CI scheduled five workflows on `2a3cfa415`; they were running when this was written, and their verdict is on the PR's checks.
+- **Before the merge, [USER]'s count on production:** `prod-check/ch10-figure-count.sh` in the evidence folder (sha256 `65c1d454…56e3`). It is read-only and prints counts only.
+  - **Safe to merge when** `this_figure` is 0 in `figure_review` and in `figure_block_edit`, `db_file` names production's `sessions.db` with `figure_review.all` above 0, and each of the four lines reads `tracked 1, uncommitted 0, unpushed 0`.
+  - The script was tested on a planted throwaway database: it counted the planted row for this basename, left out a lookalike name, and named the planted file.
+- **Found, not changed:** this picture's alt text gives acetone diethyl ether's formula (C₂H₅OC₂H₅). OpenStax's English alt has the same slip. A candidate for the editors' list for January.
+- **Not done:** #1002 and #1005 are not merged; nothing deployed or synced; `study-freeze.js check` has not run on production against `freeze-efnafraedi-2e-2026-12-14`.
+- **Next:**
+  - **[USER]'s:** the count on production, then the merge of #1005 and of #1002, each as a merge commit; the deploy; then `study-freeze.js check` on production.
+  - **After that,** the steps the entry four below lists, to the sync with the one vefur deploy.
+- **Dashboard:** o05 and the "other" card follow this entry, as roll cy, built on the peer session's roll cx.
+- **This entry is on `docs/register-2026-12-13-website-built`** (#1001), with the entries below. Its PR is docs only, and the merge is [USER]'s.
+
+### ⏭ 2026-12-14, afternoon, later (the run's branch is pushed and opened as efni [#1002](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1002), to be merged as a merge commit, never squashed; not merged, deployed or synced) — RECORDS THE PR; ANNOTATES THE ENTRY BELOW ✏️ *2026-12-14, latest: chapter 10's picture is redrawn and opened as #1005; the entry above records it.*
 
 - **Asked, [USER], 2026-12-14:** "Yes: push feat/ch17-subscript-rerequest as it stands and open the efni PR from it, saying in the body that it must be merged as a merge commit, never squashed. Then record the PR on #1001's branch and roll the dashboard as cw."
 - **Pushed** as it stands: `feat/ch17-subscript-rerequest` at `40215b688`, the 13 commits the two entries below list, on `origin/main` `d966748d0` with nothing between. No rebase, amend or squash.
@@ -102,7 +141,7 @@
 - **Not done:** #1002 is not merged; nothing deployed or synced; chapter 10's picture is not redrawn; `study-freeze.js check` has not run on production against `freeze-efnafraedi-2e-2026-12-14`.
 - **Next:**
   - **[USER]'s:** the merge of #1002, as a merge commit; the deploy; then `study-freeze.js check` on production. If wanted, the count again just before the deploy.
-  - **Claude's:** chapter 10's picture, as the entry three below has it; it does not wait for #1002.
+  - **Claude's:** chapter 10's picture, as the entry three below has it; it does not wait for #1002. ✏️ *Done: #1005, the entry above.*
   - **After that,** the steps the entry three below lists, to the sync with the one vefur deploy.
 - **Dashboard:** o05 and the "other" card follow this entry, as roll cw (after the peer session's roll cv).
 - **This entry is on `docs/register-2026-12-13-website-built`** (#1001), with the entries below. Its PR is docs only, and the merge is [USER]'s.
@@ -274,7 +313,7 @@
     - the count on production, before the re-cut.
   - **Then:**
     - the run, the layer, the re-cut, `CAP_USD` back to 100, the re-render and an efni PR;
-    - chapter 10's picture, which does not depend on the route: „etýlen glýkól“ to „etýlenglýkól“ in `CNX_Chem_10_02_Question4_img`'s sidecar, in a commit of its own that `RULING_COMMITS` (`tools/lib/figure-sidecar-rulings.js`) then classifies, `figure-label-status.json` written from it, and the picture recomposed, as #990 did for its line breaks (`dedd0dc82`, `bd8db2ec3`). `heldBlockValues` is not the route, since it refuses a block the sidecar already holds.
+    - chapter 10's picture, which does not depend on the route: „etýlen glýkól“ to „etýlenglýkól“ in `CNX_Chem_10_02_Question4_img`'s sidecar, in a commit of its own that `RULING_COMMITS` (`tools/lib/figure-sidecar-rulings.js`) then classifies, `figure-label-status.json` written from it, and the picture recomposed, as #990 did for its line breaks (`dedd0dc82`, `bd8db2ec3`). `heldBlockValues` is not the route, since it refuses a block the sidecar already holds. ✏️ *2026-12-14, latest: done as written here, with a chapter 10 re-render besides; opened as #1005 (the ⏭ 2026-12-14, afternoon, latest entry).*
   - **After that, as the entry for the sync rulings has it:**
     - [USER]'s merge of that PR, the deploy and `study-freeze.js check` on production;
     - the release checkout, the dry run, the redirect check, the website's runs on vefur `main` and group 5's checks again;
