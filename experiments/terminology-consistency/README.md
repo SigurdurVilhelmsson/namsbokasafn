@@ -480,3 +480,45 @@ where it is present.
 
 These are measurements, not a verdict: whether they settle 1.8's term-consistency leg is
 [USER]'s ruling.
+
+## At the commit the release ships, 2026-12-14
+
+Measured again at `d2b20edd3`, `main` after the release batch of 2026-12-14 merged and the commit
+deployed to the editing server, from which the chemistry sync is to be taken. The method, the old
+side (`9a69414d5`), the layer (`--new-layer 02-mt-fable`) and the code are those of the 2026-12-12
+run above; only `--new-ref` moved.
+
+Since `75f49acba` the Fable layer changed in two places. On 2026-12-12 ch07's key-terms entry for
+*lattice energy* (`m68741`) was requested again and now reads *grindarorka*. On 2026-12-14 the
+chapter 17 run (#1002) changed 11 segments in `m68822`, `m68823` and `m68824` (17.2 to 17.4):
+*bakskaut* and *forskaut* became *katóða* and *anóða*, and the E-cell subscript became *cell*.
+
+Files in `results/2026-12-14-d2b20edd3/`: `classified-common.json`, `classified-all.json`,
+`classify-*.txt` and `decomposition-common.txt`, as above. Each classified file records
+`"newRef"` as `d2b20edd3…` and `"newLayer": "02-mt-fable"`. The live check was not repeated: the
+old side and the live site are the same as on 2026-12-12.
+
+| population | consistent taught terms, July MT → Fable layer |
+|---|---|
+| common ids (headline) | **401 → 542 of 607** |
+| all segments | 404 → 546 of 610 |
+
+- **All 21 chapters are better**; none is worse or unchanged.
+- **The net gain of 141 is 145 terms gained and 4 lost** (`decomposition-common.txt`): the same
+  gains by class as on 2026-12-12, and the losses without *lattice energy*, which is no longer lost.
+  The four are ch01 *atom*, ch04 *stoichiometry*, ch07 *resonance* and ch11 *suspension*, with the
+  agreements of the table above.
+- **Against the same measurement at `d966748d0`** (made on 2026-12-13, off-repo, for [USER]'s
+  ruling on the term condition), the classification is value for value the same outside chapter 17,
+  and no term in chapter 17 changes class. Six chapter 17 terms change by value, each towards the
+  ruled word: the share of *cathode*'s uses that carry its entry rises from 0.91 to 0.98, *anode*'s
+  from 0.80 to 0.85, *electrode potential*'s from 0.92 to 1.0 and *standard electrode potential*'s
+  from 0.88 to 1.0; *cell potential*'s entry reads `kerspenna ([[i:E]][[sub:cell]])` where it read
+  `[[sub:ker]]`; and *half cell* changes in its stored counts only. Chapter 17 was 22 of 22
+  consistent before and after, so the totals do not move.
+- Across the book (common ids) the classes are: 398 STABLE, 155 LOW-N, 78 KEYTERM-FIXED,
+  55 TEXT-GAIN, 26 TEXT-RENAMED, 22 RULED-APPLIED, 16 KEYTERM-OTHER, 6 KEYTERM-SPLIT, 4 TEXT-DRIFT,
+  3 RULING-BROKEN-BOTH and 0 RULING-BROKEN-NEW.
+
+[USER] ruled on 2026-12-13 that the term condition is met (542 of 607 against 401 on live). This
+run shows the same numbers at the commit that ships.
