@@ -50,6 +50,9 @@ export const RULING_COMMITS = Object.freeze({
   bf542d78c29d39ce79d2b87f46eecfbecfc0ed5a: 'recommendation-accepted',
   // [USER] 2026-12-12, the five open faults ruled fix: a line break in three labels (no word is changed).
   dedd0dc82d9ea99cf4c9baea06a318ef89f8770b: 'recommendation-accepted',
+  // [USER] 2026-12-13, sync decision 2 (the recommendation, "Mend both before the sync"): chapter 10's
+  // table picture writes "etýlenglýkól" in one word, as the text does.
+  ae5db627b90b1c873592b0f96c2d1cd198cb79d2: 'recommendation-accepted',
 });
 
 /**

@@ -2193,6 +2193,15 @@
         "bought": "Háræðafráhrinding"
       }
     },
+    "CNX_Chem_10_02_Question4_img": {
+      "ethylene glycol|CH2(OH)CH2(OH)": {
+        "value": "etýlenglýkól CH2(OH)CH2(OH)",
+        "reviewStatus": "provisional",
+        "origin": "recommendation-accepted",
+        "commit": "ae5db627b90b1c873592b0f96c2d1cd198cb79d2",
+        "bought": "etýlen glýkól CH2(OH)CH2(OH)"
+      }
+    },
     "CNX_Chem_10_03_HeatCurve": {
       "Amount of heat added": {
         "value": "Viðbætt varmamagn",
