@@ -1,0 +1,333 @@
+[
+  {
+    "moduleId": "m68743",
+    "htmlFile": "8-0-introduction.html",
+    "issues": [
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "1 ID(s) missing from output",
+        "details": [
+          "fs-idp76967904"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 6,
+        "outputIds": 7,
+        "missingCount": 1
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68744",
+    "htmlFile": "8-1-kenning-um-gildistengi.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 equations missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/8 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "57 ID(s) missing from output",
+        "details": [
+          "fs-idp39719248",
+          "fs-idp75347888",
+          "fs-idp92578528",
+          "fs-idp213482864",
+          "fs-idp98308768",
+          "fs-idp111264480",
+          "fs-idp52352272",
+          "fs-idp52122896",
+          "fs-idp92773152",
+          "fs-idp39612288"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 4,
+          "tables": 1,
+          "equations": 1,
+          "examples": 1,
+          "exercises": 8,
+          "notes": 1,
+          "sections": 2,
+          "glossaryTerms": 5
+        },
+        "output": {
+          "figures": 4,
+          "tables": 1,
+          "equations": 0,
+          "examples": 1,
+          "exercises": 0,
+          "notes": 1,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 91,
+        "outputIds": 56,
+        "missingCount": 57
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68745",
+    "htmlFile": "8-2-blendingssvigrum-atoma.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 equations missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/14 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/7 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "128 ID(s) missing from output",
+        "details": [
+          "fs-idm125701968",
+          "fs-idp165066496",
+          "fs-idm63468032",
+          "fs-idp197645472",
+          "fs-idm10342640",
+          "fs-idp175210624",
+          "fs-idm5465792",
+          "fs-idp19295472",
+          "fs-idp5254576",
+          "fs-idm125953968"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 16,
+          "tables": 0,
+          "equations": 1,
+          "examples": 2,
+          "exercises": 14,
+          "notes": 3,
+          "sections": 7,
+          "glossaryTerms": 7
+        },
+        "output": {
+          "figures": 16,
+          "tables": 0,
+          "equations": 0,
+          "examples": 2,
+          "exercises": 0,
+          "notes": 3,
+          "sections": 6,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 204,
+        "outputIds": 116,
+        "missingCount": 128
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68746",
+    "htmlFile": "8-3-margfold-tengi.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/9 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "71 ID(s) missing from output",
+        "details": [
+          "fs-idp21744512",
+          "fs-idp201403520",
+          "fs-idp46978352",
+          "fs-idp112665792",
+          "fs-idp4433648",
+          "fs-idp38327968",
+          "fs-idp78398192",
+          "fs-idp19779216",
+          "fs-idp80061792",
+          "fs-idm17509584"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 5,
+          "tables": 0,
+          "equations": 0,
+          "examples": 1,
+          "exercises": 9,
+          "notes": 1,
+          "sections": 2,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 5,
+          "tables": 0,
+          "equations": 0,
+          "examples": 1,
+          "exercises": 0,
+          "notes": 1,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 93,
+        "outputIds": 34,
+        "missingCount": 71
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68747",
+    "htmlFile": "8-4-sameindasvigrumakenningin.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/19 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/16 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "154 ID(s) missing from output",
+        "details": [
+          "CNX_Chem_08_00_LiqO2",
+          "fs-idm166075136",
+          "fs-idm181597760",
+          "fs-idm78961584",
+          "fs-idm189517056",
+          "fs-idm151833152",
+          "fs-idm136311776",
+          "fs-idm42063808",
+          "fs-idm17917232",
+          "fs-idp43355056"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 14,
+          "tables": 3,
+          "equations": 5,
+          "examples": 3,
+          "exercises": 19,
+          "notes": 9,
+          "sections": 7,
+          "glossaryTerms": 16
+        },
+        "output": {
+          "figures": 14,
+          "tables": 2,
+          "equations": 4,
+          "examples": 3,
+          "exercises": 0,
+          "notes": 9,
+          "sections": 4,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 273,
+        "outputIds": 399,
+        "missingCount": 154
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  }
+]

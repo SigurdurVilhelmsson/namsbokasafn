@@ -1,0 +1,343 @@
+[
+  {
+    "moduleId": "m68699",
+    "htmlFile": "3-0-introduction.html",
+    "issues": [
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "1 ID(s) missing from output",
+        "details": [
+          "fs-idp99819248"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 3,
+        "outputIds": 5,
+        "missingCount": 1
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68700",
+    "htmlFile": "3-1-formulumassi-og-molhugtakid.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/31 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/4 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "232 ID(s) missing from output",
+        "details": [
+          "fs-idp71460256",
+          "fs-idp41603456",
+          "fs-idm4901808",
+          "fs-idm272620112",
+          "fs-idm24308080",
+          "fs-idm47391008",
+          "fs-idm20298688",
+          "fs-idp71769904",
+          "fs-idp18792480",
+          "fs-idp1413072"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 9,
+          "tables": 1,
+          "equations": 7,
+          "examples": 8,
+          "exercises": 31,
+          "notes": 10,
+          "sections": 6,
+          "glossaryTerms": 4
+        },
+        "output": {
+          "figures": 9,
+          "tables": 1,
+          "equations": 7,
+          "examples": 8,
+          "exercises": 0,
+          "notes": 10,
+          "sections": 5,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 353,
+        "outputIds": 313,
+        "missingCount": 232
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68702",
+    "htmlFile": "3-2-akvordun-reynsluformula-og-sameindaformula.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 tables missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/12 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/2 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "74 ID(s) missing from output",
+        "details": [
+          "fs-idm114759824",
+          "fs-idm156718064",
+          "fs-idm183208576",
+          "fs-idm130412048",
+          "fs-idm171937152",
+          "fs-idm151713456",
+          "fs-idm115920688",
+          "fs-idm175734160",
+          "fs-idm219427632",
+          "fs-idm130496608"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 3,
+          "tables": 1,
+          "equations": 30,
+          "examples": 5,
+          "exercises": 12,
+          "notes": 6,
+          "sections": 8,
+          "glossaryTerms": 2
+        },
+        "output": {
+          "figures": 3,
+          "tables": 0,
+          "equations": 30,
+          "examples": 5,
+          "exercises": 0,
+          "notes": 6,
+          "sections": 5,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 183,
+        "outputIds": 633,
+        "missingCount": 74
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68703",
+    "htmlFile": "3-3-molstyrkur.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 tables missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/25 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/9 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "164 ID(s) missing from output",
+        "details": [
+          "fs-idm63360640",
+          "fs-idm69003664",
+          "fs-idp133169776",
+          "fs-idm102255792",
+          "fs-idm67554336",
+          "fs-idm92499152",
+          "fs-idm107608448",
+          "fs-idm106693616",
+          "fs-idm100698576",
+          "fs-idm66121488"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 3,
+          "tables": 1,
+          "equations": 22,
+          "examples": 8,
+          "exercises": 25,
+          "notes": 9,
+          "sections": 5,
+          "glossaryTerms": 9
+        },
+        "output": {
+          "figures": 3,
+          "tables": 0,
+          "equations": 22,
+          "examples": 8,
+          "exercises": 0,
+          "notes": 9,
+          "sections": 2,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 276,
+        "outputIds": 430,
+        "missingCount": 164
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68704",
+    "htmlFile": "3-4-adrar-einingar-fyrir-styrk-lausna.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 tables missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/12 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "67 ID(s) missing from output",
+        "details": [
+          "fs-idm21370256",
+          "fs-idp12420736",
+          "fs-idm10006048",
+          "fs-idm6539664",
+          "fs-idm5081808",
+          "fs-idm3018432",
+          "fs-idp14147136",
+          "fs-idm39120864",
+          "fs-idm27367376",
+          "fs-idp3249520"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 3,
+          "tables": 1,
+          "equations": 9,
+          "examples": 4,
+          "exercises": 12,
+          "notes": 4,
+          "sections": 7,
+          "glossaryTerms": 5
+        },
+        "output": {
+          "figures": 3,
+          "tables": 0,
+          "equations": 9,
+          "examples": 4,
+          "exercises": 0,
+          "notes": 4,
+          "sections": 4,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 131,
+        "outputIds": 253,
+        "missingCount": 67
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  }
+]

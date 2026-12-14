@@ -1,0 +1,318 @@
+[
+  {
+    "moduleId": "m68796",
+    "htmlFile": "13-0-introduction.html",
+    "issues": [
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "1 ID(s) missing from output",
+        "details": [
+          "fs-idm45772400"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 4,
+        "outputIds": 5,
+        "missingCount": 1
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68797",
+    "htmlFile": "13-1-efnajafnvaegi.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/2 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "31 ID(s) missing from output",
+        "details": [
+          "fs-idp272099696",
+          "fs-idp224130880",
+          "fs-idp74803760",
+          "fs-idp62938640",
+          "fs-idp125631520",
+          "fs-idp157340304",
+          "fs-idp156600272",
+          "fs-idp161308576",
+          "fs-idp78194656",
+          "fs-idp117378016"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 3,
+          "tables": 0,
+          "equations": 4,
+          "examples": 0,
+          "exercises": 5,
+          "notes": 0,
+          "sections": 2,
+          "glossaryTerms": 2
+        },
+        "output": {
+          "figures": 3,
+          "tables": 0,
+          "equations": 4,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 49,
+        "outputIds": 62,
+        "missingCount": 31
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68798",
+    "htmlFile": "13-2-jafnvaegisfastar.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/25 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "159 ID(s) missing from output",
+        "details": [
+          "fs-idp134344480",
+          "fs-idp62217296",
+          "fs-idp284371824",
+          "fs-idp165520928",
+          "fs-idp116522496",
+          "fs-idp116522752",
+          "fs-idp16341104",
+          "fs-idp109971312",
+          "fs-idp60916480",
+          "fs-idp60916736"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 2,
+          "tables": 2,
+          "equations": 48,
+          "examples": 5,
+          "exercises": 25,
+          "notes": 5,
+          "sections": 6,
+          "glossaryTerms": 5
+        },
+        "output": {
+          "figures": 2,
+          "tables": 1,
+          "equations": 48,
+          "examples": 5,
+          "exercises": 0,
+          "notes": 5,
+          "sections": 3,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 326,
+        "outputIds": 1059,
+        "missingCount": 159
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68799",
+    "htmlFile": "13-3-tilfaersla-jafnvaegis-logmal-le-chteliers.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/19 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "130 ID(s) missing from output",
+        "details": [
+          "fs-idp24901184",
+          "fs-idp272099696",
+          "fs-idp114972544",
+          "fs-idm26332112",
+          "fs-idp7945600",
+          "fs-idm7256160",
+          "fs-idp6498944",
+          "fs-idp58018304",
+          "fs-idp736656",
+          "fs-idp25940960"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 3,
+          "tables": 0,
+          "equations": 18,
+          "examples": 0,
+          "exercises": 19,
+          "notes": 2,
+          "sections": 5,
+          "glossaryTerms": 1
+        },
+        "output": {
+          "figures": 3,
+          "tables": 0,
+          "equations": 18,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 2,
+          "sections": 3,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 203,
+        "outputIds": 305,
+        "missingCount": 130
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68801",
+    "htmlFile": "13-4-jafnvaegisutreikningar.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/40 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "266 ID(s) missing from output",
+        "details": [
+          "fs-idp54423808",
+          "fs-idp223439168",
+          "fs-idp116836368",
+          "fs-idp165437392",
+          "fs-idp139975888",
+          "fs-idp178328384",
+          "fs-idp59993168",
+          "fs-idp249227584",
+          "fs-idp129244128",
+          "fs-idp78266176"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 0,
+          "tables": 0,
+          "equations": 50,
+          "examples": 5,
+          "exercises": 40,
+          "notes": 6,
+          "sections": 5,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 0,
+          "tables": 0,
+          "equations": 50,
+          "examples": 5,
+          "exercises": 0,
+          "notes": 6,
+          "sections": 3,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 394,
+        "outputIds": 865,
+        "missingCount": 266
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  }
+]

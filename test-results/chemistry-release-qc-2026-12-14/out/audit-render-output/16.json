@@ -1,0 +1,333 @@
+[
+  {
+    "moduleId": "m68815",
+    "htmlFile": "16-0-introduction.html",
+    "issues": [
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "1 ID(s) missing from output",
+        "details": [
+          "fs-idp257130400"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 4,
+        "outputIds": 5,
+        "missingCount": 1
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68816",
+    "htmlFile": "16-1-sjalfgengi.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/2 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "40 ID(s) missing from output",
+        "details": [
+          "fs-idp34729504",
+          "fs-idp24588688",
+          "fs-idp117381408",
+          "fs-idp106848832",
+          "fs-idm3905664",
+          "fs-idp205626528",
+          "fs-idp205751344",
+          "fs-idp119937936",
+          "fs-idp129007792",
+          "fs-idp114103472"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 5,
+          "tables": 0,
+          "equations": 4,
+          "examples": 1,
+          "exercises": 5,
+          "notes": 1,
+          "sections": 3,
+          "glossaryTerms": 2
+        },
+        "output": {
+          "figures": 5,
+          "tables": 0,
+          "equations": 4,
+          "examples": 1,
+          "exercises": 0,
+          "notes": 1,
+          "sections": 1,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 75,
+        "outputIds": 88,
+        "missingCount": 40
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68817",
+    "htmlFile": "16-2-oreida.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 tables missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/14 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/3 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "89 ID(s) missing from output",
+        "details": [
+          "fs-idm106556080",
+          "fs-idm219643568",
+          "CNX_Chem_16_02_Gas",
+          "fs-idm215022256",
+          "fs-idm211323008",
+          "fs-idm187243744",
+          "fs-idm190770944",
+          "fs-idm166431584",
+          "fs-idm12417328",
+          "fs-idm1916912"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 5,
+          "tables": 1,
+          "equations": 4,
+          "examples": 2,
+          "exercises": 14,
+          "notes": 3,
+          "sections": 5,
+          "glossaryTerms": 3
+        },
+        "output": {
+          "figures": 5,
+          "tables": 0,
+          "equations": 4,
+          "examples": 2,
+          "exercises": 0,
+          "notes": 3,
+          "sections": 2,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 155,
+        "outputIds": 210,
+        "missingCount": 89
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68818",
+    "htmlFile": "16-3-annad-og-thridja-logmal-varmafraedinnar.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/10 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/4 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "79 ID(s) missing from output",
+        "details": [
+          "fs-idp113461024",
+          "fs-idp139289936",
+          "fs-idp116042384",
+          "fs-idp50875552",
+          "fs-idm53180608",
+          "fs-idp47425392",
+          "fs-idm9244848",
+          "fs-idp50899456",
+          "fs-idp33735696",
+          "fs-idp19329728"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 0,
+          "tables": 3,
+          "equations": 20,
+          "examples": 3,
+          "exercises": 10,
+          "notes": 3,
+          "sections": 5,
+          "glossaryTerms": 4
+        },
+        "output": {
+          "figures": 0,
+          "tables": 2,
+          "equations": 20,
+          "examples": 3,
+          "exercises": 0,
+          "notes": 3,
+          "sections": 2,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 146,
+        "outputIds": 402,
+        "missingCount": 79
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68819",
+    "htmlFile": "16-4-frjals-orka.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/37 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/3 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "240 ID(s) missing from output",
+        "details": [
+          "fs-idm123583264",
+          "fs-idm275434144",
+          "fs-idm247894944",
+          "fs-idm220227936",
+          "fs-idm197297904",
+          "fs-idm248576000",
+          "fs-idm233991504",
+          "fs-idm162318800",
+          "fs-idm192331888",
+          "fs-idm124956736"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 3,
+          "tables": 5,
+          "equations": 60,
+          "examples": 7,
+          "exercises": 37,
+          "notes": 7,
+          "sections": 8,
+          "glossaryTerms": 3
+        },
+        "output": {
+          "figures": 3,
+          "tables": 4,
+          "equations": 60,
+          "examples": 7,
+          "exercises": 0,
+          "notes": 7,
+          "sections": 5,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 420,
+        "outputIds": 1369,
+        "missingCount": 240
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  }
+]

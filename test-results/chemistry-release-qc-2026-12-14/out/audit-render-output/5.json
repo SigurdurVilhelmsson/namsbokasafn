@@ -1,0 +1,259 @@
+[
+  {
+    "moduleId": "m68723",
+    "htmlFile": "5-0-introduction.html",
+    "issues": [
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "1 ID(s) missing from output",
+        "details": [
+          "fs-idm65754480"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 1,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 6,
+        "outputIds": 8,
+        "missingCount": 1
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68724",
+    "htmlFile": "5-1-grundvallaratridi-orku.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/13 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/14 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "107 ID(s) missing from output",
+        "details": [
+          "fs-idp12477984",
+          "fs-idp14208336",
+          "fs-idm1349856",
+          "fs-idp22234128",
+          "fs-idm7390640",
+          "fs-idp21196832",
+          "fs-idm67222368",
+          "fs-idm14724048",
+          "fs-idp14304832",
+          "fs-idm333536464"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 9,
+          "tables": 2,
+          "equations": 12,
+          "examples": 2,
+          "exercises": 13,
+          "notes": 6,
+          "sections": 5,
+          "glossaryTerms": 14
+        },
+        "output": {
+          "figures": 9,
+          "tables": 1,
+          "equations": 12,
+          "examples": 2,
+          "exercises": 0,
+          "notes": 6,
+          "sections": 2,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 202,
+        "outputIds": 321,
+        "missingCount": 107
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68726",
+    "htmlFile": "5-2-varmamaelingar.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/25 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/6 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "127 ID(s) missing from output",
+        "details": [
+          "fs-idp17874784",
+          "fs-idm11505008",
+          "fs-idm53300432",
+          "fs-idm50825408",
+          "fs-idm68801008",
+          "fs-idm20337008",
+          "fs-idm30928704",
+          "fs-idp22458144",
+          "fs-idm70103536",
+          "fs-idm31992064"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 8,
+          "tables": 0,
+          "equations": 22,
+          "examples": 5,
+          "exercises": 25,
+          "notes": 11,
+          "sections": 2,
+          "glossaryTerms": 6
+        },
+        "output": {
+          "figures": 8,
+          "tables": 0,
+          "equations": 22,
+          "examples": 5,
+          "exercises": 0,
+          "notes": 11,
+          "sections": 1,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 254,
+        "outputIds": 609,
+        "missingCount": 127
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68727",
+    "htmlFile": "5-3-vermi.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/48 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/12 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "285 ID(s) missing from output",
+        "details": [
+          "fs-idp1427264",
+          "fs-idp164506448",
+          "CNX_Chem_05_02_BombCalor",
+          "fs-idm11576944",
+          "fs-idp165042832",
+          "fs-idm35882976",
+          "fs-idm72030880",
+          "fs-idm3605664",
+          "fs-idp157749040",
+          "fs-idp167165312"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 6,
+          "tables": 2,
+          "equations": 58,
+          "examples": 8,
+          "exercises": 48,
+          "notes": 11,
+          "sections": 6,
+          "glossaryTerms": 12
+        },
+        "output": {
+          "figures": 6,
+          "tables": 1,
+          "equations": 58,
+          "examples": 8,
+          "exercises": 0,
+          "notes": 11,
+          "sections": 4,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 506,
+        "outputIds": 1896,
+        "missingCount": 285
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  }
+]

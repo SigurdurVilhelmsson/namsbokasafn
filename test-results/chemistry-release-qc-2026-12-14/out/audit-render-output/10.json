@@ -1,0 +1,476 @@
+[
+  {
+    "moduleId": "m68760",
+    "htmlFile": "10-0-introduction.html",
+    "issues": [
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "1 ID(s) missing from output",
+        "details": [
+          "fs-idp34998992"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 4,
+        "outputIds": 5,
+        "missingCount": 1
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68761",
+    "htmlFile": "10-1-millisameindakraftar.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/21 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/8 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "136 ID(s) missing from output",
+        "details": [
+          "fs-idp1251008",
+          "fs-idp51997104",
+          "fs-idp136258192",
+          "fs-idm297424",
+          "fs-idp52348576",
+          "fs-idm29590512",
+          "fs-idp79180464",
+          "fs-idp12575856",
+          "fs-idp29073168",
+          "fs-idm21286928"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 13,
+          "tables": 1,
+          "equations": 0,
+          "examples": 3,
+          "exercises": 21,
+          "notes": 7,
+          "sections": 6,
+          "glossaryTerms": 8
+        },
+        "output": {
+          "figures": 13,
+          "tables": 1,
+          "equations": 0,
+          "examples": 3,
+          "exercises": 0,
+          "notes": 7,
+          "sections": 4,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 220,
+        "outputIds": 85,
+        "missingCount": 136
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68764",
+    "htmlFile": "10-2-eiginleikar-vokva.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/8 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "63 ID(s) missing from output",
+        "details": [
+          "fs-idm87904672",
+          "fs-idm162957840",
+          "fs-idm60357712",
+          "fs-idm172871296",
+          "fs-idp30571392",
+          "fs-idm60323520",
+          "fs-idm141860432",
+          "fs-idm72910144",
+          "fs-idm161069280",
+          "fs-idm31673664"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 8,
+          "tables": 4,
+          "equations": 2,
+          "examples": 1,
+          "exercises": 8,
+          "notes": 2,
+          "sections": 3,
+          "glossaryTerms": 5
+        },
+        "output": {
+          "figures": 7,
+          "tables": 2,
+          "equations": 2,
+          "examples": 1,
+          "exercises": 0,
+          "notes": 2,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 103,
+        "outputIds": 84,
+        "missingCount": 63
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68768",
+    "htmlFile": "10-3-fasabreytingar.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/24 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/13 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "143 ID(s) missing from output",
+        "details": [
+          "fs-idm103231072",
+          "fs-idm211797072",
+          "fs-idm188874672",
+          "fs-idm183436304",
+          "fs-idm137978064",
+          "fs-idm195457584",
+          "fs-idm63916320",
+          "fs-idm120231984",
+          "fs-idm147145776",
+          "fs-idm196349008"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 8,
+          "tables": 2,
+          "equations": 21,
+          "examples": 6,
+          "exercises": 24,
+          "notes": 6,
+          "sections": 9,
+          "glossaryTerms": 13
+        },
+        "output": {
+          "figures": 8,
+          "tables": 1,
+          "equations": 21,
+          "examples": 6,
+          "exercises": 0,
+          "notes": 6,
+          "sections": 6,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 265,
+        "outputIds": 582,
+        "missingCount": 143
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68769",
+    "htmlFile": "10-4-fasarit.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/10 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/4 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "82 ID(s) missing from output",
+        "details": [
+          "fs-idm57234192",
+          "fs-idp24684528",
+          "fs-idm142599808",
+          "fs-idp19576624",
+          "fs-idm185557312",
+          "fs-idm115619344",
+          "fs-idm140720928",
+          "fs-idm39505456",
+          "fs-idm183316720",
+          "fs-idm278580384"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 7,
+          "tables": 1,
+          "equations": 0,
+          "examples": 3,
+          "exercises": 10,
+          "notes": 5,
+          "sections": 3,
+          "glossaryTerms": 4
+        },
+        "output": {
+          "figures": 7,
+          "tables": 1,
+          "equations": 0,
+          "examples": 3,
+          "exercises": 0,
+          "notes": 5,
+          "sections": 1,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 144,
+        "outputIds": 78,
+        "missingCount": 82
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68770",
+    "htmlFile": "10-5-fastur-efnishamur.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "tables: 1/3 (33% preserved)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/11 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/8 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "110 ID(s) missing from output",
+        "details": [
+          "fs-idp38645936",
+          "fs-idp143208400",
+          "fs-idp147302624",
+          "fs-idp25271680",
+          "fs-idm63258736",
+          "fs-idp152449872",
+          "fs-idp76108928",
+          "fs-idp125807232",
+          "fs-idp137961072",
+          "fs-idp41417328"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 9,
+          "tables": 3,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 11,
+          "notes": 1,
+          "sections": 8,
+          "glossaryTerms": 8
+        },
+        "output": {
+          "figures": 9,
+          "tables": 1,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 1,
+          "sections": 6,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 150,
+        "outputIds": 41,
+        "missingCount": 110
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68773",
+    "htmlFile": "10-6-grindargerdir-i-kristalkenndum-fastefnum.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 tables missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/31 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/18 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "197 ID(s) missing from output",
+        "details": [
+          "fs-idp111181360",
+          "fs-idp75647456",
+          "fs-idp759920",
+          "fs-idm54718224",
+          "fs-idp131181888",
+          "fs-idp131155392",
+          "fs-idp64550784",
+          "fs-idp31732224",
+          "fs-idp9696",
+          "fs-idm35041920"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 21,
+          "tables": 1,
+          "equations": 9,
+          "examples": 6,
+          "exercises": 31,
+          "notes": 8,
+          "sections": 9,
+          "glossaryTerms": 18
+        },
+        "output": {
+          "figures": 21,
+          "tables": 0,
+          "equations": 9,
+          "examples": 6,
+          "exercises": 0,
+          "notes": 8,
+          "sections": 6,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 360,
+        "outputIds": 556,
+        "missingCount": 197
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  }
+]

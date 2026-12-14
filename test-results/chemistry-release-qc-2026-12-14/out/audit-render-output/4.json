@@ -1,0 +1,402 @@
+[
+  {
+    "moduleId": "m68709",
+    "htmlFile": "4-1-ad-skrifa-og-stilla-efnajofnur.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/11 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/9 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "109 ID(s) missing from output",
+        "details": [
+          "fs-idp26251152",
+          "fs-idp178489152",
+          "fs-idp114420064",
+          "fs-idp43480096",
+          "fs-idm23851744",
+          "fs-idp56139840",
+          "fs-idp76428336",
+          "fs-idp53525312",
+          "fs-idm15480208",
+          "fs-idm10510096"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 2,
+          "tables": 7,
+          "equations": 27,
+          "examples": 2,
+          "exercises": 11,
+          "notes": 3,
+          "sections": 5,
+          "glossaryTerms": 9
+        },
+        "output": {
+          "figures": 2,
+          "tables": 7,
+          "equations": 27,
+          "examples": 2,
+          "exercises": 0,
+          "notes": 3,
+          "sections": 3,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 208,
+        "outputIds": 600,
+        "missingCount": 109
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68710",
+    "htmlFile": "4-2-flokkun-efnahvarfa.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/30 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/23 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "287 ID(s) missing from output",
+        "details": [
+          "fs-idp29197296",
+          "fs-idp103294384",
+          "fs-idp185890880",
+          "fs-idm1349584",
+          "fs-idm122004144",
+          "CNX_Chem_04_00_Rocket",
+          "fs-idm51046320",
+          "fs-idp3143536",
+          "fs-idp218612096",
+          "fs-idm9107808"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 6,
+          "tables": 3,
+          "equations": 44,
+          "examples": 5,
+          "exercises": 30,
+          "notes": 9,
+          "sections": 6,
+          "glossaryTerms": 23
+        },
+        "output": {
+          "figures": 6,
+          "tables": 3,
+          "equations": 44,
+          "examples": 5,
+          "exercises": 0,
+          "notes": 9,
+          "sections": 5,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 513,
+        "outputIds": 982,
+        "missingCount": 287
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68713",
+    "htmlFile": "4-3-hlutfallaefnafraedi-efnahvarfa.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/18 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/2 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "105 ID(s) missing from output",
+        "details": [
+          "fs-idp52310320",
+          "fs-idp53443040",
+          "fs-idp103197840",
+          "fs-idp102563712",
+          "fs-idm3728016",
+          "fs-idm1445952",
+          "fs-idp166618800",
+          "fs-idp148234256",
+          "fs-idp87549088",
+          "fs-idp84195488"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 3,
+          "tables": 0,
+          "equations": 15,
+          "examples": 4,
+          "exercises": 18,
+          "notes": 5,
+          "sections": 2,
+          "glossaryTerms": 2
+        },
+        "output": {
+          "figures": 3,
+          "tables": 0,
+          "equations": 15,
+          "examples": 4,
+          "exercises": 0,
+          "notes": 5,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 168,
+        "outputIds": 334,
+        "missingCount": 105
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68714",
+    "htmlFile": "4-4-heimtur-efnahvarfa.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 tables missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/18 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "105 ID(s) missing from output",
+        "details": [
+          "fs-idm59912944",
+          "fs-idp182564432",
+          "fs-idp994368",
+          "fs-idm64875168",
+          "fs-idm5314032",
+          "fs-idp36036608",
+          "fs-idm49138160",
+          "fs-idm72007808",
+          "fs-idp58837040",
+          "fs-idp158025632"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 3,
+          "tables": 1,
+          "equations": 18,
+          "examples": 2,
+          "exercises": 18,
+          "notes": 4,
+          "sections": 5,
+          "glossaryTerms": 5
+        },
+        "output": {
+          "figures": 3,
+          "tables": 0,
+          "equations": 18,
+          "examples": 2,
+          "exercises": 0,
+          "notes": 4,
+          "sections": 2,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 173,
+        "outputIds": 388,
+        "missingCount": 105
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68716",
+    "htmlFile": "4-5-magnbundin-efnagreining.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/18 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/10 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "101 ID(s) missing from output",
+        "details": [
+          "fs-idp38472096",
+          "fs-idp79829856",
+          "fs-idp46838688",
+          "fs-idp138667680",
+          "fs-idp61279744",
+          "fs-idp47287072",
+          "fs-idm9962448",
+          "fs-idp13645104",
+          "fs-idm47784592",
+          "fs-idm186096"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 3,
+          "tables": 0,
+          "equations": 14,
+          "examples": 3,
+          "exercises": 18,
+          "notes": 3,
+          "sections": 4,
+          "glossaryTerms": 10
+        },
+        "output": {
+          "figures": 3,
+          "tables": 0,
+          "equations": 14,
+          "examples": 3,
+          "exercises": 0,
+          "notes": 3,
+          "sections": 2,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 175,
+        "outputIds": 352,
+        "missingCount": 101
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68730",
+    "htmlFile": "4-0-introduction.html",
+    "issues": [
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "1 ID(s) missing from output",
+        "details": [
+          "fs-idm139266960"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 4,
+        "outputIds": 5,
+        "missingCount": 1
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  }
+]

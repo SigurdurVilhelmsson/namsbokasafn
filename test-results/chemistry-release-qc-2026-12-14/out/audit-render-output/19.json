@@ -1,0 +1,259 @@
+[
+  {
+    "moduleId": "m68841",
+    "htmlFile": "19-0-introduction.html",
+    "issues": [
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "1 ID(s) missing from output",
+        "details": [
+          "fs-idm106313312"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 6,
+        "outputIds": 7,
+        "missingCount": 1
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68842",
+    "htmlFile": "19-1-tilvist-framleidsla-og-eiginleikar-hlidarmalma-og.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/25 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/15 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "199 ID(s) missing from output",
+        "details": [
+          "fs-idm272821040",
+          "fs-idm66260560",
+          "fs-idm178431040",
+          "fs-idm192179024",
+          "fs-idm163227936",
+          "fs-idm120335456",
+          "fs-idm126130592",
+          "fs-idm52979024",
+          "fs-idm70129552",
+          "fs-idm58938992"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 10,
+          "tables": 0,
+          "equations": 33,
+          "examples": 3,
+          "exercises": 25,
+          "notes": 7,
+          "sections": 13,
+          "glossaryTerms": 15
+        },
+        "output": {
+          "figures": 10,
+          "tables": 0,
+          "equations": 33,
+          "examples": 3,
+          "exercises": 0,
+          "notes": 7,
+          "sections": 11,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 369,
+        "outputIds": 737,
+        "missingCount": 199
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68843",
+    "htmlFile": "19-2-girdiefnafraedi-hlidarmalma.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/10 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/16 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "138 ID(s) missing from output",
+        "details": [
+          "fs-idp7404384",
+          "fs-idp231200048",
+          "fs-idp225513984",
+          "fs-idp39737888",
+          "fs-idp57882256",
+          "fs-idp157070928",
+          "fs-idp159515584",
+          "fs-idp127345808",
+          "fs-idp42483712",
+          "fs-idp151577024"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 21,
+          "tables": 5,
+          "equations": 0,
+          "examples": 3,
+          "exercises": 10,
+          "notes": 6,
+          "sections": 6,
+          "glossaryTerms": 16
+        },
+        "output": {
+          "figures": 21,
+          "tables": 5,
+          "equations": 0,
+          "examples": 3,
+          "exercises": 0,
+          "notes": 6,
+          "sections": 5,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 243,
+        "outputIds": 137,
+        "missingCount": 138
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68844",
+    "htmlFile": "19-3-litrofs-og-seguleiginleikar-girdisambanda.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/13 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/11 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "93 ID(s) missing from output",
+        "details": [
+          "fs-idm66208576",
+          "fs-idm60644512",
+          "fs-idp121040160",
+          "fs-idp121039616",
+          "fs-idm121536352",
+          "fs-idp126145168",
+          "fs-idp186352736",
+          "fs-idm31475376",
+          "fs-idm106302704",
+          "fs-idm138698112"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 8,
+          "tables": 0,
+          "equations": 3,
+          "examples": 3,
+          "exercises": 13,
+          "notes": 4,
+          "sections": 5,
+          "glossaryTerms": 11
+        },
+        "output": {
+          "figures": 8,
+          "tables": 0,
+          "equations": 3,
+          "examples": 3,
+          "exercises": 0,
+          "notes": 4,
+          "sections": 3,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 171,
+        "outputIds": 196,
+        "missingCount": 93
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  }
+]

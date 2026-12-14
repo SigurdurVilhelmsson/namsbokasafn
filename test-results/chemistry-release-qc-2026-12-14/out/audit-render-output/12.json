@@ -1,0 +1,555 @@
+[
+  {
+    "moduleId": "m68785",
+    "htmlFile": "12-0-introduction.html",
+    "issues": [
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "1 ID(s) missing from output",
+        "details": [
+          "fs-idm5395072"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 6,
+        "outputIds": 7,
+        "missingCount": 1
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68786",
+    "htmlFile": "12-1-hvarfhradi-efnahvarfa.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 3 tables missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/6 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "51 ID(s) missing from output",
+        "details": [
+          "fs-idp13735104",
+          "fs-idp329500576",
+          "fs-idp35718480",
+          "fs-idm83425632",
+          "fs-idp13680896",
+          "fs-idp145842032",
+          "fs-idp13917664",
+          "fs-idm87178096",
+          "fs-idp53700320",
+          "fs-idm16361552"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 4,
+          "tables": 3,
+          "equations": 23,
+          "examples": 2,
+          "exercises": 6,
+          "notes": 3,
+          "sections": 4,
+          "glossaryTerms": 5
+        },
+        "output": {
+          "figures": 4,
+          "tables": 0,
+          "equations": 23,
+          "examples": 2,
+          "exercises": 0,
+          "notes": 3,
+          "sections": 1,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 128,
+        "outputIds": 461,
+        "missingCount": 51
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68787",
+    "htmlFile": "12-2-thaettir-sem-hafa-ahrif-a-hvarfhrada.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "32 ID(s) missing from output",
+        "details": [
+          "fs-idm108837008",
+          "fs-idm66889568",
+          "fs-idm70094032",
+          "fs-idm63455008",
+          "fs-idm87447680",
+          "fs-idm30837936",
+          "fs-idm121876480",
+          "fs-idm151736608",
+          "fs-idm111554432",
+          "fs-idm120667552"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 2,
+          "tables": 0,
+          "equations": 3,
+          "examples": 0,
+          "exercises": 5,
+          "notes": 3,
+          "sections": 7,
+          "glossaryTerms": 1
+        },
+        "output": {
+          "figures": 2,
+          "tables": 0,
+          "equations": 3,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 3,
+          "sections": 5,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 60,
+        "outputIds": 69,
+        "missingCount": 32
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68789",
+    "htmlFile": "12-3-hradalogmal.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "tables: 5/14 (36% preserved)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/20 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "144 ID(s) missing from output",
+        "details": [
+          "fs-idm204213280",
+          "fs-idp221247360",
+          "fs-idm59663552",
+          "fs-idm10220816",
+          "fs-idm45955472",
+          "fs-idm287583408",
+          "fs-idm272297280",
+          "fs-idm187825008",
+          "fs-idm253983824",
+          "fs-idm137061360"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 14,
+          "equations": 31,
+          "examples": 3,
+          "exercises": 20,
+          "notes": 4,
+          "sections": 3,
+          "glossaryTerms": 5
+        },
+        "output": {
+          "figures": 1,
+          "tables": 5,
+          "equations": 31,
+          "examples": 3,
+          "exercises": 0,
+          "notes": 4,
+          "sections": 1,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 239,
+        "outputIds": 691,
+        "missingCount": 144
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68791",
+    "htmlFile": "12-4-heildud-hradalogmal.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "tables: 6/13 (46% preserved)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/18 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/2 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "102 ID(s) missing from output",
+        "details": [
+          "CNX_Chem_12_01_KDataH2O2",
+          "fs-idm90898176",
+          "fs-idp4978176",
+          "fs-idp16234496",
+          "fs-idp157593168",
+          "fs-idm83598000",
+          "fs-idm63099680",
+          "fs-idm85329552",
+          "fs-idp258559744",
+          "fs-idm150818384"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 4,
+          "tables": 13,
+          "equations": 31,
+          "examples": 7,
+          "exercises": 18,
+          "notes": 7,
+          "sections": 10,
+          "glossaryTerms": 2
+        },
+        "output": {
+          "figures": 4,
+          "tables": 6,
+          "equations": 31,
+          "examples": 7,
+          "exercises": 0,
+          "notes": 7,
+          "sections": 7,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 242,
+        "outputIds": 727,
+        "missingCount": 102
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68793",
+    "htmlFile": "12-5-arekstrakenningin.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "tables: 2/5 (40% preserved)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/17 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/6 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "105 ID(s) missing from output",
+        "details": [
+          "fs-idm136564352",
+          "fs-idm124479808",
+          "fs-idm122867808",
+          "fs-idm101946976",
+          "fs-idp10189104",
+          "fs-idm214984320",
+          "fs-idp9885216",
+          "fs-idm92128240",
+          "fs-idm197754848",
+          "fs-idp2946768"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 4,
+          "tables": 5,
+          "equations": 12,
+          "examples": 1,
+          "exercises": 17,
+          "notes": 1,
+          "sections": 4,
+          "glossaryTerms": 6
+        },
+        "output": {
+          "figures": 4,
+          "tables": 2,
+          "equations": 12,
+          "examples": 1,
+          "exercises": 0,
+          "notes": 1,
+          "sections": 1,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 166,
+        "outputIds": 286,
+        "missingCount": 105
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68794",
+    "htmlFile": "12-6-hvarfgangar.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 tables missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/9 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/8 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "88 ID(s) missing from output",
+        "details": [
+          "fs-idp70495312",
+          "fs-idp96445120",
+          "fs-idp145811120",
+          "fs-idp240124176",
+          "fs-idm483184",
+          "fs-idm14620304",
+          "fs-idp30088816",
+          "fs-idp78909952",
+          "fs-idp146992064",
+          "fs-idp164463488"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 2,
+          "tables": 1,
+          "equations": 25,
+          "examples": 1,
+          "exercises": 9,
+          "notes": 1,
+          "sections": 6,
+          "glossaryTerms": 8
+        },
+        "output": {
+          "figures": 2,
+          "tables": 0,
+          "equations": 25,
+          "examples": 1,
+          "exercises": 0,
+          "notes": 1,
+          "sections": 4,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 173,
+        "outputIds": 430,
+        "missingCount": 88
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68795",
+    "htmlFile": "12-7-hvotun.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/9 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/2 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "70 ID(s) missing from output",
+        "details": [
+          "fs-idm260543264",
+          "fs-idm190322192",
+          "fs-idm119181376",
+          "fs-idm154188336",
+          "fs-idm183187728",
+          "fs-idm189806768",
+          "fs-idm235790144",
+          "fs-idm181838416",
+          "fs-idm186233248",
+          "fs-idm32536608"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 7,
+          "tables": 1,
+          "equations": 8,
+          "examples": 1,
+          "exercises": 9,
+          "notes": 7,
+          "sections": 4,
+          "glossaryTerms": 2
+        },
+        "output": {
+          "figures": 7,
+          "tables": 1,
+          "equations": 8,
+          "examples": 1,
+          "exercises": 0,
+          "notes": 7,
+          "sections": 3,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 137,
+        "outputIds": 176,
+        "missingCount": 70
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  }
+]

@@ -1,0 +1,407 @@
+[
+  {
+    "moduleId": "m68728",
+    "htmlFile": "6-0-introduction.html",
+    "issues": [
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "1 ID(s) missing from output",
+        "details": [
+          "fs-idp86676592"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        },
+        "output": {
+          "figures": 1,
+          "tables": 0,
+          "equations": 0,
+          "examples": 0,
+          "exercises": 0,
+          "notes": 0,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 4,
+        "outputIds": 5,
+        "missingCount": 1
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68729",
+    "htmlFile": "6-1-rafsegulorka.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 tables missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/15 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/17 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "115 ID(s) missing from output",
+        "details": [
+          "fs-idm45951264",
+          "fs-idm60605232",
+          "fs-idm89554432",
+          "fs-idm27705696",
+          "fs-idp197502992",
+          "fs-idm3218544",
+          "fs-idm1457312",
+          "fs-idp43359520",
+          "fs-idp24199824",
+          "fs-idp105328"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 12,
+          "tables": 1,
+          "equations": 8,
+          "examples": 3,
+          "exercises": 15,
+          "notes": 7,
+          "sections": 7,
+          "glossaryTerms": 17
+        },
+        "output": {
+          "figures": 12,
+          "tables": 0,
+          "equations": 8,
+          "examples": 3,
+          "exercises": 0,
+          "notes": 7,
+          "sections": 4,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 225,
+        "outputIds": 224,
+        "missingCount": 115
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68732",
+    "htmlFile": "6-2-likan-bohrs.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "error",
+        "message": "All 1 tables missing from output"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/15 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/4 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "77 ID(s) missing from output",
+        "details": [
+          "fs-idp29515312",
+          "fs-idp153188464",
+          "fs-idp4059248",
+          "fs-idp119487440",
+          "fs-idp212850576",
+          "fs-idp53264832",
+          "fs-idp230795648",
+          "fs-idp63973552",
+          "fs-idp163164256",
+          "fs-idp105537776"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 2,
+          "tables": 1,
+          "equations": 15,
+          "examples": 2,
+          "exercises": 15,
+          "notes": 2,
+          "sections": 3,
+          "glossaryTerms": 4
+        },
+        "output": {
+          "figures": 2,
+          "tables": 0,
+          "equations": 15,
+          "examples": 2,
+          "exercises": 0,
+          "notes": 2,
+          "sections": 0,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 132,
+        "outputIds": 264,
+        "missingCount": 77
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68733",
+    "htmlFile": "6-3-throun-skammtakenningarinnar.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/15 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/17 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "127 ID(s) missing from output",
+        "details": [
+          "fs-idm91841872",
+          "fs-idm68754864",
+          "fs-idm29319408",
+          "fs-idp33771488",
+          "fs-idp30549440",
+          "fs-idm165672208",
+          "fs-idm313200",
+          "fs-idm149251120",
+          "fs-idm7831072",
+          "fs-idm55472464"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 8,
+          "tables": 4,
+          "equations": 9,
+          "examples": 4,
+          "exercises": 15,
+          "notes": 7,
+          "sections": 6,
+          "glossaryTerms": 17
+        },
+        "output": {
+          "figures": 8,
+          "tables": 3,
+          "equations": 9,
+          "examples": 4,
+          "exercises": 0,
+          "notes": 7,
+          "sections": 4,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 245,
+        "outputIds": 337,
+        "missingCount": 127
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68734",
+    "htmlFile": "6-4-rafeindabygging-atoma-rafeindaskipan.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/21 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/7 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "148 ID(s) missing from output",
+        "details": [
+          "fs-idp15990608",
+          "fs-idp160912656",
+          "fs-idp114572608",
+          "fs-idp160965360",
+          "fs-idp108836512",
+          "fs-idp104721920",
+          "fs-idp19121552",
+          "fs-idp164262336",
+          "fs-idp170978096",
+          "fs-idp6359712"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 6,
+          "tables": 0,
+          "equations": 1,
+          "examples": 2,
+          "exercises": 21,
+          "notes": 2,
+          "sections": 6,
+          "glossaryTerms": 7
+        },
+        "output": {
+          "figures": 6,
+          "tables": 0,
+          "equations": 1,
+          "examples": 2,
+          "exercises": 0,
+          "notes": 2,
+          "sections": 4,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 233,
+        "outputIds": 128,
+        "missingCount": 148
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  },
+  {
+    "moduleId": "m68735",
+    "htmlFile": "6-5-lotubundnar-breytingar-a-eiginleikum-frumefna.html",
+    "issues": [
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "exercises: 0/20 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "element-count",
+        "severity": "warning",
+        "message": "glossaryTerms: 0/5 in output (may be in excluded sections: summary, exercises, key-equations)"
+      },
+      {
+        "check": "id-preservation",
+        "severity": "error",
+        "message": "99 ID(s) missing from output",
+        "details": [
+          "fs-idm144132800",
+          "fs-idm164235920",
+          "fs-idm119556048",
+          "fs-idm130209312",
+          "fs-idp85824640",
+          "fs-idm80294800",
+          "fs-idp4924224",
+          "fs-idm92804752",
+          "fs-idm85407248",
+          "fs-idp42367872"
+        ]
+      }
+    ],
+    "details": {
+      "elementCounts": {
+        "source": {
+          "figures": 6,
+          "tables": 2,
+          "equations": 4,
+          "examples": 2,
+          "exercises": 20,
+          "notes": 3,
+          "sections": 6,
+          "glossaryTerms": 5
+        },
+        "output": {
+          "figures": 6,
+          "tables": 2,
+          "equations": 4,
+          "examples": 2,
+          "exercises": 0,
+          "notes": 3,
+          "sections": 4,
+          "glossaryTerms": 0
+        }
+      },
+      "idPreservation": {
+        "sourceIds": 158,
+        "outputIds": 117,
+        "missingCount": 99
+      },
+      "placeholderLeaks": 0,
+      "equationIssues": 0,
+      "missingImages": 0,
+      "manifest": {
+        "exists": true,
+        "sourceHashMatch": true
+      }
+    }
+  }
+]
