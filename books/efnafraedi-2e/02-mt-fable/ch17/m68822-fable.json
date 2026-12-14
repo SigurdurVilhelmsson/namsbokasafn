@@ -10,6 +10,23 @@
       "requestKeys": [
         "ch17/m68822/001"
       ]
+    },
+    {
+      "runId": "20261214T111117Z-3c7986d4",
+      "used": true,
+      "reason": "Chapter 17's subscript re-request (route a): the key-terms entry for cell potential writes the index of E as cell, as the equations do, by [USER]'s sync rulings of 2026-12-13 (decisions 2 and 3; test-results/chemistry-sync-decisions-2026-12-13/). Try 1 of 2026-12-14; its answer equals the approved target. Re-cut on [USER]'s word, after their count on production of 2026-12-14 (0 rows for m68822, m68823 and m68824)",
+      "segments": [
+        "m68822:glossary-term:fs-idm153779040-term"
+      ],
+      "requestKeys": [
+        "ch17/m68822/s001"
+      ],
+      "rulingSet": {
+        "path": "experiments/terminology-consistency/results/2026-12-05/ruling-set-2026-12-05.json",
+        "sha256": "668c17890976150a6851663bda50be8fdd21a49b41ad5339ddfbf3225d26c1ad"
+      },
+      "harnessCommit": "9fae7012c59169a2578f2a3b0047bbf71ce02832",
+      "termsRule": "all-matching"
     }
   ],
   "model": "claude-fable-5-2",
@@ -34,16 +51,16 @@
   "rerequested": [],
   "counts": {
     "segments": 80,
-    "changed": 41,
+    "changed": 42,
     "meaning": 5,
-    "refusedMarkers": 1
+    "refusedMarkers": 0
   },
   "files": {
-    "segmentsSha256": "7acd6e23328a63744e67085b71a68eb7134b789fe217724bc5fa9a4384fed9d3",
-    "tagsSha256": "8e472a9374fc6f0f960d551e753cb2a80bf25dcd6e80f8d759de46c5c19c3cf1"
+    "segmentsSha256": "c5cd03bae3d9014df6a957a2598ae9b4e686948f47ebb6245df0215513a41b11",
+    "tagsSha256": "2adbb6bf385e96327eadfe3ce10a0e4fdc977322ddaaaf7e1223f118663c60c7"
   },
   "writtenBy": {
     "tool": "tools/promote-fable-layer.js",
-    "commit": "eb25236bbe01b5f704717c81ad56361b58cb6a33"
+    "commit": "043b043be0370760c49242d56d239abe50a6a741"
   }
 }

@@ -10,6 +10,42 @@
       "requestKeys": [
         "ch17/m68823/001"
       ]
+    },
+    {
+      "runId": "20261214T111117Z-3c7986d4",
+      "used": false,
+      "reason": "Try 1 of 2026-12-14, not used: under the earlier ruling set every answer of this unit with the cell index kept ker (refused by the marker check, or missing the ruling), so the unit was re-requested whole as try 2",
+      "segments": [
+        "m68823:para:fs-idm173091280",
+        "m68823:para:fs-idm172543920",
+        "m68823:para:fs-idm225182656",
+        "m68823:para:fs-idm223903632",
+        "m68823:para:fs-idp43740416"
+      ],
+      "requestKeys": [
+        "ch17/m68823/s001"
+      ]
+    },
+    {
+      "runId": "20261214T114255Z-192f83b4",
+      "used": true,
+      "reason": "Chapter 17's subscript re-request (route a): 17.3 writes the indexes of E as cell, katóða and anóða, as the equations do, by [USER]'s sync rulings of 2026-12-13 (decisions 2 and 3; test-results/chemistry-sync-decisions-2026-12-13/), with the ruling set of 2026-12-14 (cell's gloss keeps the index cell). Try 2 of 2026-12-14; [USER] accepted its five answers as Fable wrote them. Re-cut on [USER]'s word, after their count on production of 2026-12-14 (0 rows for m68822, m68823 and m68824)",
+      "segments": [
+        "m68823:para:fs-idm173091280",
+        "m68823:para:fs-idm172543920",
+        "m68823:para:fs-idm225182656",
+        "m68823:para:fs-idm223903632",
+        "m68823:para:fs-idp43740416"
+      ],
+      "requestKeys": [
+        "ch17/m68823/s001"
+      ],
+      "rulingSet": {
+        "path": "experiments/terminology-consistency/results/2026-12-14/ruling-set-2026-12-14.json",
+        "sha256": "c7ff33940ab357fa9ef8ca15e4c54aefcd84f4812148851e9d094e790b1c106a"
+      },
+      "harnessCommit": "ac4627066144d1e9bf7aeffb4ac49421b994d394",
+      "termsRule": "all-matching"
     }
   ],
   "model": "claude-fable-5-2",
@@ -34,16 +70,16 @@
   "rerequested": [],
   "counts": {
     "segments": 155,
-    "changed": 47,
-    "meaning": 13,
-    "refusedMarkers": 3
+    "changed": 50,
+    "meaning": 15,
+    "refusedMarkers": 0
   },
   "files": {
-    "segmentsSha256": "767cbb4cbc6acbdd9514ca04fa5da76b1dfe4d75f12a8ad61a7437cb7c7cf4cc",
-    "tagsSha256": "64b039eeb9a7012b724cdfc371ed3ecc41dac3212a9120168b38745af2e9f81a"
+    "segmentsSha256": "6317e097191b82cfb201b2e354010575a38c88438a9fdb2ae9b59a26b3a61dc6",
+    "tagsSha256": "de764fab4ba951dc6039d6bbd46c624fc5a1fc3ee494f8ff55fd7949bfed28fb"
   },
   "writtenBy": {
     "tool": "tools/promote-fable-layer.js",
-    "commit": "eb25236bbe01b5f704717c81ad56361b58cb6a33"
+    "commit": "043b043be0370760c49242d56d239abe50a6a741"
   }
 }
