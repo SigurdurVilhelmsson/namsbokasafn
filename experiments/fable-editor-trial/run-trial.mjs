@@ -49,6 +49,7 @@ import {
   estimateInputTokens,
   parseAnswer,
   TERMS_RULES,
+  loadSubscriptSubstitutions,
 } from './lib.mjs';
 
 /** The SDK refuses a non-streaming call above this max_tokens unless a timeout is given. */
@@ -74,6 +75,7 @@ export function parseCli(argv) {
       chapter: { type: 'string', default: 'ch10' },
       module: { type: 'string', multiple: true },
       segment: { type: 'string', multiple: true },
+      'sub-substitutions': { type: 'string' },
       records: { type: 'string' },
       mode: { type: 'string', default: 'interactive' },
       effort: { type: 'string', default: DEFAULT_EFFORT },
@@ -102,11 +104,15 @@ export function parseCli(argv) {
   }
   if (values.resume && values.mode !== 'batch') throw new Error('--resume needs --mode batch');
   if (values.segment && values.module) throw new Error('give --segment or --module, not both');
+  if (values['sub-substitutions'] && !values.segment) {
+    throw new Error('--sub-substitutions needs --segment: it applies to named segments only');
+  }
   return {
     help: values.help,
     chapter: values.chapter,
     modules: values.module ?? null,
     segments: values.segment ?? null,
+    subSubstitutions: values['sub-substitutions'] ?? null,
     records: values.records ?? null,
     mode: values.mode,
     effort: values.effort,
@@ -137,13 +143,15 @@ function booksStatus(git) {
 }
 
 const HELP = `usage: node ${TRIAL_DIR}/run-trial.mjs [--chapter ch10]
-  [--module mNNNNN ... | --segment <segment id> ...]
+  [--module mNNNNN ... | --segment <segment id> ... [--sub-substitutions <repo-relative file>]]
   [--records <absolute dir outside the repo>] [--mode interactive|batch] [--effort high]
   [--max-tokens 64000] [--timeout-ms N] [--cap-usd 40] [--char-budget 30000]
   [--show-request <file>] [--resume <runId>] [--yes]
 Without --yes nothing is sent. See docs/plans/2026-11-14-fable-editor-trial-plan.md §5.4.
 --segment sends only the named segments (keys sNNN), each request with every ruling that matches
-them (§C292; docs/superpowers/specs/2026-12-05-c292-fable-segment-rerequest-design.md).`;
+them (§C292; docs/superpowers/specs/2026-12-05-c292-fable-segment-rerequest-design.md).
+--sub-substitutions names a dated allowance file: the exact subscript substitutions the marker
+check admits in the segments it lists, for this run only. Every named segment must be listed.`;
 
 export async function main(argv, deps = {}) {
   const out = deps.stdout ?? process.stdout;
@@ -156,6 +164,15 @@ export async function main(argv, deps = {}) {
 
   const { inputs, tp, fingerprints, enDrift } = readPinnedInputs(opts.chapter, deps.inputOptions);
   const rulingSet = loadRulingSet(RULING_SET_PATH);
+  const subs = opts.subSubstitutions ? loadSubscriptSubstitutions(opts.subSubstitutions) : null;
+  if (subs) {
+    const unlisted = opts.segments.filter((id) => !subs.segments.includes(id));
+    if (unlisted.length) {
+      throw new Error(
+        `fable-trial: ${subs.path} does not list ${unlisted.join(', ')}; it applies to its own segments only`
+      );
+    }
+  }
   const prompt = fs.readFileSync(path.join(REPO_ROOT, PROMPT_PATH), 'utf8');
   const requests = buildRequests({
     chapterDir: opts.chapter,
@@ -189,6 +206,15 @@ export async function main(argv, deps = {}) {
     );
   }
   const segs = requests.reduce((n, r) => n + r.keys.length, 0);
+  if (subs) {
+    out.write(
+      `subscript allowance ${subs.path} (sha256 ${subs.sha256.slice(0, 12)}…): ` +
+        Object.entries(subs.substitutions)
+          .map(([a, b]) => `${a} → ${b}`)
+          .join(', ') +
+        `, in the ${opts.segments.length} named of its ${subs.segments.length} listed segments\n`
+    );
+  }
   out.write(
     `${requests.length} requests, ${segs} segments. Worst case if every answer used all of ` +
       `max_tokens: ~$${worst.toFixed(2)} (the cap is $${opts.cap}; the harness counts real tokens first).\n`
@@ -203,7 +229,12 @@ export async function main(argv, deps = {}) {
   }
 
   const recordsDir = assertOutsideRepo(opts.records);
-  const dirty = cleanTrackedProblems(git, [PROMPT_PATH, RULING_SET_PATH, ...CODE_PATHS]);
+  const dirty = cleanTrackedProblems(git, [
+    PROMPT_PATH,
+    RULING_SET_PATH,
+    ...CODE_PATHS,
+    ...(subs ? [subs.path] : []),
+  ]);
   if (dirty.length) throw new Error(`fable-trial: commit these first:\n  ${dirty.join('\n  ')}`);
   const before = booksStatus(git);
   if (before) throw new Error(`fable-trial: books/ has uncommitted changes; refusing:\n${before}`);
@@ -237,6 +268,7 @@ export async function main(argv, deps = {}) {
     modules: opts.modules,
     segments: opts.segments,
     termsRule: opts.segments ? TERMS_RULES.segments : TERMS_RULES.unit,
+    subscriptSubstitutions: subs,
     requests: requests.map((r) => ({ key: r.key, stem: r.stem, keys: r.keys })),
   };
 

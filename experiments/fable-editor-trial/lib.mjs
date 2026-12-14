@@ -418,11 +418,29 @@ export function markerSignature(text) {
   return sig.sort();
 }
 
-/** Null when an edit keeps every marker's fixed part, else a short description. */
-export function markerProblem(before, after) {
+const sameList = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+
+/**
+ * Null when an edit keeps every marker's fixed part, else a short description.
+ *
+ * `subs` ({ body: newBody }) is a subscript allowance (`loadSubscriptSubstitutions`), passed only
+ * for a segment its run's trial record lists. It admits one more signature: the sent one with EVERY
+ * `sub` body it names replaced. A partial substitution, a substitution it does not name and any
+ * other frozen change are refused as before.
+ */
+export function markerProblem(before, after, subs = null) {
   const a = markerSignature(before);
   const b = markerSignature(after);
-  if (a.length === b.length && a.every((x, i) => x === b[i])) return null;
+  if (sameList(a, b)) return null;
+  if (subs) {
+    const target = a
+      .map((x) => {
+        const body = x.startsWith('sub:') ? x.slice(4) : null;
+        return body !== null && Object.hasOwn(subs, body) ? `sub:${subs[body]}` : x;
+      })
+      .sort();
+    if (sameList(target, b)) return null;
+  }
   const count = (list) => list.reduce((m, x) => m.set(x, (m.get(x) || 0) + 1), new Map());
   const ca = count(a);
   const cb = count(b);
@@ -432,6 +450,49 @@ export function markerProblem(before, after) {
     if (d) diff.push(`${k} ${d > 0 ? '+' : ''}${d}`);
   }
   return diff.join(', ');
+}
+
+export const SUBSCRIPT_SUBSTITUTIONS_SCHEMA = 'fable-subscript-substitutions/1';
+/** Characters a subscript body in an allowance may not hold (they would end or split a marker). */
+const SUB_BODY_FORBIDDEN = /[[\]|]/;
+
+/**
+ * Check a subscript allowance (a dated file: which `sub` bodies one re-request may substitute, in
+ * which segments) and return { record, substitutions, segments }. Throws on anything else: no
+ * identity, no chain (a value that is also a key), no character that would end or split a marker.
+ */
+export function parseSubscriptSubstitutions(doc) {
+  const bad = (why) => {
+    throw new Error(`fable-trial: subscript allowance: ${why}`);
+  };
+  if (doc?.schema !== SUBSCRIPT_SUBSTITUTIONS_SCHEMA)
+    bad(`schema must be ${SUBSCRIPT_SUBSTITUTIONS_SCHEMA}`);
+  if (typeof doc.record !== 'string' || !doc.record.trim()) bad('record must name the ruling');
+  const subs = doc.substitutions;
+  if (!subs || typeof subs !== 'object' || Array.isArray(subs) || !Object.keys(subs).length)
+    bad('substitutions must be a non-empty object');
+  for (const [from, to] of Object.entries(subs)) {
+    if (typeof to !== 'string' || !from || !to) bad(`an empty body: ${JSON.stringify([from, to])}`);
+    if (SUB_BODY_FORBIDDEN.test(from) || SUB_BODY_FORBIDDEN.test(to))
+      bad(`a forbidden character in ${JSON.stringify([from, to])}`);
+    if (from === to) bad(`${from} substitutes itself`);
+    if (Object.hasOwn(subs, to)) bad(`a chain: ${from} → ${to} → ${subs[to]}`);
+  }
+  const segs = doc.segments;
+  if (!Array.isArray(segs) || !segs.length || segs.some((s) => typeof s !== 'string' || !s))
+    bad('segments must be a non-empty list of segment ids');
+  if (new Set(segs).size !== segs.length) bad('a segment is listed twice');
+  return { record: doc.record, substitutions: { ...subs }, segments: [...segs] };
+}
+
+/** Read and check a repo-relative allowance file; adds its path and sha256 for the trial record. */
+export function loadSubscriptSubstitutions(repoRel) {
+  const text = fs.readFileSync(path.join(REPO_ROOT, repoRel), 'utf8');
+  return {
+    path: repoRel,
+    sha256: fileSha256(repoRel),
+    ...parseSubscriptSubstitutions(JSON.parse(text)),
+  };
 }
 
 // ── Answers ──────────────────────────────────────────────────────────────────────────────────

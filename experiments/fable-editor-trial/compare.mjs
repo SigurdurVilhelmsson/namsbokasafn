@@ -72,6 +72,11 @@ export function buildRows({ trialRoot, runId, bookDir = BOOK_DIR, inputOptions }
     trial.requests.filter((r) => answers.find((a) => a.key === r.key)?.usable).map((r) => r.key)
   );
 
+  // A subscript allowance applies only to the run whose trial record carries it, and only to the
+  // segments it lists (run-trial.mjs --sub-substitutions); every other run is checked as before.
+  const allowance = trial.subscriptSubstitutions ?? null;
+  const subsFor = (segmentId) =>
+    allowance?.segments.includes(segmentId) ? allowance.substitutions : null;
   const rows = [];
   const units = [];
   for (const unit of inputs) {
@@ -87,7 +92,7 @@ export function buildRows({ trialRoot, runId, bookDir = BOOK_DIR, inputOptions }
       let status = answeredStems.has(req.key) ? 'unchanged' : 'unanswered';
       let problem = null;
       if (e && e.text !== s.is) {
-        problem = markerProblem(s.is, e.text);
+        problem = markerProblem(s.is, e.text, subsFor(s.segmentId));
         if (problem) status = 'refused-markers';
         else {
           fe = e.text;

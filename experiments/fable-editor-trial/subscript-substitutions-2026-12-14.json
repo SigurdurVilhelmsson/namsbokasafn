@@ -1,0 +1,24 @@
+{
+  "schema": "fable-subscript-substitutions/1",
+  "about": "Exact subscript substitutions the marker check admits in the listed segments of ONE re-request, chapter 17's of decisions 2 and 3. run-trial.mjs --sub-substitutions reads this file (with --segment only, and every named segment must be listed), checks it is tracked and clean, and copies it into the run's trial record; compare.mjs then applies it to that run's rows for the listed segments, and to no other run. An answer passes the check only if its subscripts are exactly the sent ones with every listed body substituted, or are unchanged. The rulings are provisional (docs/decisions/2026-12-05-chemistry-rulings-provisional-and-reversible.md): a reversal is a new dated file and a new run, never an edit to this one.",
+  "record": "[USER]'s answers to decisions 2 and 3 of 2026-12-13 (test-results/chemistry-sync-decisions-2026-12-13/rulings.json, on #1001's branch until it merges), and [USER]'s choice of route (a) on 2026-12-14 (the register's 2026-12-14 entry, same branch).",
+  "substitutions": {
+    "bakskaut": "katóða",
+    "forskaut": "anóða",
+    "skaut": "katóða",
+    "ker": "cell"
+  },
+  "segments": [
+    "m68822:glossary-term:fs-idm153779040-term",
+    "m68823:para:fs-idm173091280",
+    "m68823:para:fs-idm172543920",
+    "m68823:para:fs-idm225182656",
+    "m68823:para:fs-idm223903632",
+    "m68823:para:fs-idp43740416",
+    "m68824:para:fs-idp72968608",
+    "m68824:para:fs-idp34686320",
+    "m68824:para:fs-idp47526144",
+    "m68824:para:fs-idp18466656",
+    "m68824:entry:auto-80"
+  ]
+}
