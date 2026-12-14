@@ -93,6 +93,33 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-14, night (#1006, #985 and #1007 merged on [USER]'s word once CI passed, each as a merge commit at its checked head; `main` is `ba6b9985a`, which changes nothing under `books/` since `d2b20edd3`; nothing deployed; nothing synced) — RECORDS THE MERGES
+
+- **Asked, [USER], 2026-12-14:** "Once CI is green, merge #1006 and #985 as merge commits and #1007 however you like, then record the merges in the register and roll the dashboard as df after the peer's after message."
+- **CI at each checked head, before the merge:** every check passed.
+  - #1006 at `596aee0c2`: lint, test, e2e and audit.
+  - #985 at `9d73d2215`: lint, test, e2e and audit.
+  - #1007 at `6aaf64191`: lint, test, e2e, audit and check-docs.
+- **Checked before merging:** every pair of the three merges cleanly (`git merge-tree`), and none touches `books/`.
+- **The merges,** each with `gh pr merge --merge --match-head-commit` at the head CI passed. #1007 is a merge commit too, though it could have merged any way.
+
+  | PR | Head | Merge commit | When (UTC) |
+  |---|---|---|---|
+  | #1006, the register entries and group 5's evidence and decision records | `596aee0c2` | `45167c421` | 18:27:43 |
+  | #985, the term-consistency measurement with its run at `d2b20edd3` | `9d73d2215` | `f611b9803` | 18:27:53 |
+  | #1007, the equation audit's header comment | `6aaf64191` | `ba6b9985a` | 18:28:04 |
+
+- **After merging:**
+  - `main` is `ba6b9985a`, and `git diff d2b20edd3 ba6b9985a -- books/` is empty. So the release's pages, and group 5's checks at `d2b20edd3`, still describe `main`'s chemistry, and the release checkout at `d2b20edd3` still holds the pages the sync takes.
+  - Every commit the register, the two group 5 decision records and the dashboard cite is in `main`: `0eec5986b`, `c2502a9bf`, `c876b17da`, `c5fc5a4b2`, `34186609d`, `2c0526b8d`, `b394a37eb`, `596aee0c2`, `ec99dde59` and `9d73d2215`.
+- ⚠️ **Production is still at `d2b20edd3`, three merges behind `main`.** Per CLAUDE.md § Content delivery, a push to `main` can strand the content backup until the next deploy. No code the server runs changed; #1007 changes a comment in a command-line tool. So the next efni deploy is [USER]'s to time; until then a content tick that has content to push may be rejected, and the deploy's rebase re-bases it.
+- **Not done:** nothing synced; nothing deployed since `d2b20edd3`; #982, #983 and the editor batch are not merged.
+- **Next:**
+  - **[USER]'s:** the preview (28); the teachers' message (29), which Claude drafts in Icelandic first; the written lift of the hold; then the sync with the one vefur deploy. An efni deploy of `main` whenever [USER] wishes; it does not hold the release up.
+  - **Apart from the release:** the editor batch, by 22 December and at the latest 28 December, each re-tested on this `main` first.
+- **Dashboard:** o05 and the "other" card follow this entry, as roll df, built on roll de.
+- **This entry is on `docs/register-2026-12-14-group5-merged`,** a docs-only PR. Merge it just before the next deploy, since it puts production one more commit behind `main`.
+
 ### ⏭ 2026-12-14, evening, last ([USER] confirms that the 13 December answers on group 5 carry to `d2b20edd3` and rules that the equation audit's scope changes nothing; a superseding decision record; #985 ready for review; the equation audit's header fixed as PR #1007; nothing synced) — RECORDS [USER]'S TWO ANSWERS
 
 - **[USER], 2026-12-14:** "Yes: my 13 Dec answers carry to d2b20edd3, and the equation audit's scope changes nothing. Write the superseding decision record on #1006's branch, then mark #985 ready for review and open the small PR fixing the equation audit's header comment."
@@ -104,8 +131,10 @@
   - It documents `--book`, which the parser reads, and says `--fix-check` is accepted and changes nothing; no code reads it.
   - Comment only. The tool's output on `efnafraedi-2e` is byte-identical before and after, and with and without `--fix-check`. eslint, prettier and `docs:check` pass. Nothing cites it by hash, so it may merge any way.
 - **Not done:** nothing synced; #985, #1006 and #1007 are not merged; #982, #983 and the editor batch are not merged.
+  ✏️ *2026-12-14, night: #1006, #985 and #1007 are merged, as merge commits (the ⏭ 2026-12-14, night entry, above).*
 - **Next:**
   - **[USER]'s:** the preview (28); the teachers' message (29), which Claude drafts in Icelandic first; the written lift of the hold; then the sync with the one vefur deploy. #985, #1006 and #1007 whenever [USER] wishes; none holds the release up.
+    ✏️ *2026-12-14, night: #985, #1006 and #1007 are merged on [USER]'s word (the ⏭ 2026-12-14, night entry, above).*
   - **Apart from the release:** the editor batch, by 22 December and at the latest 28 December, each re-tested on this `main` first.
 - **Dashboard:** o05 and the "other" card follow this entry, as roll de, built on roll dd.
 - **This entry is on `docs/register-2026-12-14-release-batch-deployed`** (#1006). ⚠️ #1006 merges as a merge commit, never squashed.
