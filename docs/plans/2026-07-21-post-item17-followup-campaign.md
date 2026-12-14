@@ -93,6 +93,26 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-14, night, later (the teachers' message, decision 29, is drafted in Icelandic and [USER] has reviewed it; it waits for the sync date and is [USER]'s to send; nothing synced) — RECORDS THE DRAFT
+
+- **Asked, [USER], 2026-12-14:** "Draft the teachers' message (decision 29) in Icelandic for me to review, announcing the chemistry release a few days before the sync." Then: "Keep the Villur sentence as written. Put the sync date as [dagsetning] for now, sign it [with [USER]'s first name], save it as drog-2.md, then record in the register on #1008's branch that the teachers' message is drafted and roll the dashboard as dg."
+- **The draft is off-repo, not committed:** `drog-2.md` beside its source notes. It is [USER]'s message to send, a few days before the sync (decision 29: "one short message a few days before"). The sync date is still the placeholder `[dagsetning]`.
+- **What it tells teachers,** each point re-measured at `d2b20edd3` against the live copy (byte-identical to the live site in all 256 files) before it went in:
+  - **The text:** almost every page's text changes, now credited as „vélþýðing yfirfarin af gervigreind“ (vefur #468's wording); teachers have not yet reviewed it, and that review starts in January. Measured: 211 of the 225 pages at an unchanged address differ in visible text, and 26 more are renamed.
+  - **Terms:** four renamed headings as examples, live → release: frumeind → atóm (chapter 2's title, „Atóm, sameindir og jónir“, from efni's `status.json`), kolvetni → vetniskolefni (20.1), hraðajöfnur → hraðalögmál (12.3), rafefnafrumur → galvaníker (17.2). The terms may still change in review.
+  - **Pictures:** the Icelandic text in most pictures is reworked, and a few are new in Icelandic. Measured: 676 translated pictures shown on a page differ from live, in every chapter and the appendices. Live already shows 691 translated pictures (the release 701), so the message does not say pictures are newly in Icelandic.
+  - **Addresses:** 20 sections get a new address. Old links redirect and the reader's bookmarks follow (vefur `sectionRenames.ts`). Chapter and section numbers stay; every rename keeps its number.
+  - **Highlights:** a highlight finds its place by its exact words (vefur `textAnchor.ts`), so where the text changed its colour goes from the page, while the marked text and notes stay under „Athugasemdir“.
+  - **Errors:** check doubtful points against the English original, and report with „Tilkynna villu“ or by replying.
+- ⚖️ **[USER] kept the „Villur“ sentence as written (2026-12-14).** It asks readers to check doubtful points against the English original, which goes further than the reader's banner (that names only translation errors). This bears on the notice-duty question vefur #468 left to [USER]; the teachers' message is where [USER] chose to say it. The banner is unchanged.
+- **Not verified:** that every chemistry section shows „Tilkynna villu“ after the sync. It shows on every section the table of contents marks as not reviewed, which should be all of chemistry.
+- **Not done:** nothing synced; the message not sent; nothing deployed since `d2b20edd3`.
+- **Next:**
+  - **[USER]'s:** the preview (28); the sync date, then sending the message a few days before it; the written lift of the hold; then the sync with the one vefur deploy. An efni deploy of `main` whenever [USER] wishes.
+  - **Apart from the release:** the editor batch, by 22 December and at the latest 28 December, each re-tested on `main` first.
+- **Dashboard:** o05 and the "other" card follow this entry, as roll dg, built on roll df.
+- **This entry is on `docs/register-2026-12-14-group5-merged`** (#1008), with the entry below. Docs only; merge it just before the next deploy, as a merge commit.
+
 ### ⏭ 2026-12-14, night (#1006, #985 and #1007 merged on [USER]'s word once CI passed, each as a merge commit at its checked head; `main` is `ba6b9985a`, which changes nothing under `books/` since `d2b20edd3`; nothing deployed; nothing synced) — RECORDS THE MERGES
 
 - **Asked, [USER], 2026-12-14:** "Once CI is green, merge #1006 and #985 as merge commits and #1007 however you like, then record the merges in the register and roll the dashboard as df after the peer's after message."
@@ -116,6 +136,7 @@
 - **Not done:** nothing synced; nothing deployed since `d2b20edd3`; #982, #983 and the editor batch are not merged.
 - **Next:**
   - **[USER]'s:** the preview (28); the teachers' message (29), which Claude drafts in Icelandic first; the written lift of the hold; then the sync with the one vefur deploy. An efni deploy of `main` whenever [USER] wishes; it does not hold the release up.
+    ✏️ *2026-12-14, night, later: the teachers' message is drafted (the ⏭ 2026-12-14, night, later entry, above).*
   - **Apart from the release:** the editor batch, by 22 December and at the latest 28 December, each re-tested on this `main` first.
 - **Dashboard:** o05 and the "other" card follow this entry, as roll df, built on roll de.
 - **This entry is on `docs/register-2026-12-14-group5-merged`,** a docs-only PR. Merge it just before the next deploy, since it puts production one more commit behind `main`.
