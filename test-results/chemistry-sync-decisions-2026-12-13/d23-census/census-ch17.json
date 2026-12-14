@@ -1,0 +1,173 @@
+{
+ "pages": {
+  "17-3-raftrods-og-kerspenna.html": [
+   {
+    "kind": "sub",
+    "text": "ker",
+    "id": "term-00001"
+   },
+   {
+    "kind": "sub",
+    "text": "bakskaut",
+    "id": "fs-idm172543920"
+   },
+   {
+    "kind": "sub",
+    "text": "forskaut",
+    "id": "fs-idm172543920"
+   },
+   {
+    "kind": "sub",
+    "text": "ker",
+    "id": "term-00002"
+   },
+   {
+    "kind": "sub",
+    "text": "ker",
+    "id": "fs-idm225182656"
+   },
+   {
+    "kind": "sub",
+    "text": "skaut",
+    "id": "fs-idm225182656"
+   },
+   {
+    "kind": "sub",
+    "text": "anóða",
+    "id": "fs-idm225182656"
+   },
+   {
+    "kind": "sub",
+    "text": "bakskaut",
+    "id": "fs-idm223903632"
+   },
+   {
+    "kind": "sub",
+    "text": "forskaut",
+    "id": "fs-idm223903632"
+   },
+   {
+    "kind": "sub",
+    "text": "ker",
+    "id": "fs-idm223903632"
+   },
+   {
+    "kind": "sub",
+    "text": "bakskaut",
+    "id": "fs-idm223903632"
+   },
+   {
+    "kind": "sub",
+    "text": "forskaut",
+    "id": "fs-idm223903632"
+   },
+   {
+    "kind": "sub",
+    "text": "ker",
+    "id": "fs-idm223903632"
+   }
+  ],
+  "17-4-kerspenna-frjals-orka-og-jafnvaegi.html": [
+   {
+    "kind": "sub",
+    "text": "cell",
+    "id": "fs-idm648263408"
+   },
+   {
+    "kind": "sub",
+    "text": "cell",
+    "id": "fs-idm242158160"
+   },
+   {
+    "kind": "sub",
+    "text": "cell",
+    "id": "fs-idm241340256"
+   },
+   {
+    "kind": "sub",
+    "text": "ker",
+    "id": "fs-idp72968608"
+   },
+   {
+    "kind": "sub",
+    "text": "ker",
+    "id": "fs-idp34686320"
+   },
+   {
+    "kind": "word",
+    "text": "bakskautinu",
+    "id": "fs-idp47526144"
+   },
+   {
+    "kind": "word",
+    "text": "forskautinu",
+    "id": "fs-idp47526144"
+   },
+   {
+    "kind": "word",
+    "text": "sinkforskautinu",
+    "id": "fs-idp47526144"
+   },
+   {
+    "kind": "word",
+    "text": "bakskautinu",
+    "id": "fs-idp47526144"
+   },
+   {
+    "kind": "sub",
+    "text": "bakskaut",
+    "id": "fs-idp47526144"
+   },
+   {
+    "kind": "sub",
+    "text": "forskaut",
+    "id": "fs-idp47526144"
+   },
+   {
+    "kind": "sub",
+    "text": "ker",
+    "id": "fs-idp18466656"
+   },
+   {
+    "kind": "sub",
+    "text": "bakskaut",
+    "id": "fs-idp18466656"
+   },
+   {
+    "kind": "sub",
+    "text": "forskaut",
+    "id": "fs-idp18466656"
+   }
+  ],
+  "17-key-equations.html": [
+   {
+    "kind": "sub",
+    "text": "ker",
+    "id": null
+   }
+  ],
+  "17-key-terms.html": [
+   {
+    "kind": "sub",
+    "text": "ker",
+    "id": "fs-idm153779040"
+   }
+  ],
+  "17-summary.html": [
+   {
+    "kind": "sub",
+    "text": "ker",
+    "id": "fs-idp43740416"
+   }
+  ]
+ },
+ "totals": {
+  "sub:anóða": 1,
+  "sub:bakskaut": 5,
+  "sub:cell": 3,
+  "sub:forskaut": 5,
+  "sub:ker": 11,
+  "sub:skaut": 1,
+  "word:bakskaut/forskaut": 4
+ }
+}

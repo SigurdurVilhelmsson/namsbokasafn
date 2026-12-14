@@ -93,6 +93,88 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-14 (vefur #468 and #470 to #474 are merged on [USER]'s word, each at the head the entry below records as checked; nothing is deployed; [USER] rules that the website goes out as one deploy of vefur `main` with the chemistry sync, which replaces decision 4's two deploys, and rules the cost cap, the scope and the re-cut for chapter 17's Fable run; the segments of decisions 2 and 3 are counted, with a 15th place the page did not show; and the run as ruled cannot land, because the Fable check refuses any change inside a subscript, and [USER] then chooses route (a), a narrow test-first change to that check, the cap and the re-request, with the targets shown before any paid call; nothing raised or paid yet) — RECORDS SIX MERGES, FIVE RULINGS, A COUNT AND A BLOCKER; SUPERSEDES DECISION 4 OF THE SYNC RULINGS; ANNOTATES THE TWO ENTRIES BELOW AND THE ENTRY FOR THE SYNC RULINGS
+
+- **Asked, [USER], 2026-12-14, in turn:**
+  - "Resume the release track for the Fable 5.2 reviewed text and reworked images. Check what has been merged on both repos (namsbokasafn-efni and -vefur) and continue."
+  - "1: one vefur deploy of main together with the chemistry sync. 2: yes, raise CAP_USD to 150 on the run's branch for the chapter 17 run only, and back to 100 afterwards. 3: yes, fix E°skaut in 17.3 in the same run. 4: I'll run the count; once it shows 0 rows, re-cut 17.2, 17.3 and 17.4. Record the merges and these rulings on #1001's branch and roll the dashboard."
+  - "Route (a): build the narrow test-first change to the marker check in experiments/fable-editor-trial/lib.mjs that admits only the ruled subscript substitutions (bakskaut→katóða, forskaut→anóða, skaut→katóða, ker→cell) in the 11 segments, then raise CAP_USD to 150 on the run's branch and prepare chapter 17's re-request. Show me the targets before any paid call."
+- **The merges,** all six from [USER]'s account. Each head is the one the entry below records as checked:
+
+  | PR | Merged (UTC) | Merge commit | Head |
+  |---|---|---|---|
+  | #468 | 09:55:29 | `2a06bf1` | `c29fd4c` |
+  | #470 | 09:56:22 | `e9c32bf` | `07ccee5` |
+  | #471 | 09:56:46 | `d9b45f6` | `434d396` |
+  | #472 | 09:57:27 | `ba6db29` | `719a8d7` |
+  | #473 | 09:57:47 | `6c88764` | `942a1b6` |
+  | #474 | 09:58:03 | `74f4bf2` | `5891d7b` |
+
+  - **vefur CI on `main`:** each of the six merge commits passed all three jobs (security, lint-and-test, e2e); the last finished at 10:32:55Z. Each security job also carries one "exit code 1" annotation, from the full-tree audit step, which is informational by design (`continue-on-error`); the blocking production audit passed.
+- **#468's three extra changes** went into `main` with its merge. The entry below left them to [USER] to keep or drop: `LICENSE`'s line on the method, the teachers' page's two-digit chapter addresses, and „Vélþýtt efni“ heard as two words.
+- **Nothing is deployed.** Live's `/_app/version.json` reads `1796636872263`, the build of train 19 (7 December), and so does the deploy lane's build at `79afbca`. A path that does not exist gives 404, as the control.
+- **Why decision 4 needed a new answer.** Decision 4 was two deploys: #470 and #471 (with #474) first, then #472 and #468 with the content. #468 merged first, so no commit on vefur `main` holds the first deploy's set without #468, and the deploy lane is a clone of `main`. Deploying `main` before the sync would have put two things on live that were meant to wait for the content:
+  - **#468's words.** Chemistry's credit says „Textinn sem hér birtist er vélþýðing yfirfarin af gervigreind“, unconditionally. Live's chemistry is still the older machine translation, so this would have been untrue until the sync.
+  - **#472's cap.** Its `span.scaled-down img` rule matches 72 drawings on 10 of live's chemistry pages, counted in the lane's copy of live's content. Each carries the class `scaled-down` alone, so live's `.media-inline.scaled-down` cap reaches none of them. None was measured on live's text, so how many the cap would narrow is not known: the look before the first deploy (the entry below) measured #471 with #474, not #472.
+- **[USER]'s rulings:**
+  1. **One deploy:** vefur `main` goes out together with the chemistry sync. This replaces decision 4.
+     - #470, #471, #473 and #474 now reach readers with the content, not before it.
+     - The look's four faults go out with that deploy, as ruled on 2026-12-13 (the entry below).
+     - #472's new rules reach no image in the three paused books: 0 `span.scaled-down` drawings, 0 images directly in a paragraph and 0 in a table cell on any of their live pages. So of the stylesheet, the one deploy brings them only what the look measured there.
+  2. **The cost cap:** `CAP_USD` goes to USD 150 on the run's branch, for chapter 17's run only, and back to USD 100 afterwards, as for chapter 7's lattice-energy run (`docs/decisions/2026-12-12-cap-usd-back-to-100-after-lattice-run.md`). The trial's ledger stands at USD 135.63.
+  3. **The scope:** the same run fixes *E*°<sub>skaut</sub> in 17.3 (below).
+  4. **The re-cut:** [USER] runs the count on production; once it shows 0 rows, Claude re-cuts the study freeze for 17.2, 17.3 and 17.4.
+- **The count for decisions 2 and 3** (evidence: [`test-results/chemistry-sync-decisions-2026-12-13/d23-census/`](../../test-results/chemistry-sync-decisions-2026-12-13/d23-census/README.md)). It was made on the rendered chapter 17 pages at `d966748d0`, before any paid call.
+  - **Both numbers hold:** 14 electrode places (10 indexes and 4 words: `bakskautinu` twice, `forskautinu` and `sinkforskautinu`), 11 „ker“ and 3 „cell“.
+  - ⚠️ **A 15th place:** 17.3's paragraph `fs-idm225182656` writes *E*°<sub>skaut</sub> > *E*°<sub>anóða</sub>, where the English has *cathode*. It is in the run by ruling 3.
+  - **Three units, not two:** one of the 11 „ker“ is 17.2's key term (`m68822`), so the run touches 11 segments in `m68822`, `m68823` and `m68824`. All three carry a study-freeze marker.
+  - ⚠️ **`m68824`'s pure MT and Fable layer hold three segment ids twice;** its English holds each once. Two of those ids are in the run. The run and the layer change must handle the repeats.
+  - **Outside the rulings, and not touched:** two figure alt texts write forskaut and bakskaut, chapter 1's fuel cell and chapter 18's Downs cell. Chapter 17's figures draw katóða and anóða.
+  - **The count before the re-cut** is `recut-count.cjs` in the same folder, in the scope of the m68741 count of 2026-12-12. It prints counts only, and was tested on a made-up database, never on real data.
+- ⚠️ **The run as ruled cannot land: a re-request would be paid for and then refused.**
+  - **The gate:** the Fable trial's marker check freezes the whole body of every `sub` marker (`FROZEN_BODY` in `experiments/fable-editor-trial/lib.mjs`). `markerProblem` therefore refuses any edit that changes `[[sub:bakskaut]]` to `[[sub:katóða]]` or `[[sub:ker]]` to `[[sub:cell]]`, and `tools/promote-fable-layer.js` keeps the MT for a refused segment. Every one of the 11 segments needs such a change, so a re-request would buy refusals. Chapter 7's lattice-energy run landed only because its subscript came back unchanged.
+  - **It has already happened once.** In chapter 17's run of 2026-11-24 (`20261124T164235Z-deca4a7f`, `results/…/segments.jsonl`), 9 of the 11 segments are `refused-markers`:
+    - In 4 of them the proposal's subscripts are exactly the ruled set, all `ker` to `cell`: 17.2's key term, `fs-idp72968608`, `fs-idp34686320` and `auto-80`.
+    - In 3, in 17.3, the electrodes change as ruled (`skaut` too, in `fs-idm225182656`) but „ker“ stays: `fs-idm172543920`, `fs-idm225182656` and `fs-idm223903632`. Decision 3 did not exist in November.
+    - In 2, in 17.4, the proposal has the English `cathode` and `anode`: `fs-idp47526144` and `fs-idp18466656`.
+    - The other 2 (`fs-idm173091280`, `fs-idp43740416`) were edited with „ker“ kept.
+    - This is how the pages came to keep the MT's subscripts beside Fable's „katóða“ and „anóða“ in the prose: the gate refused every proposal that changed a subscript, and two of those proposals were English anyway.
+    - Counted by comparing each proposal's subscripts with the ruled substitutions applied to the Fable text's.
+  - **The prompt and the gate disagree.** `prompt-v1.md` forbids changing a `sub` or `sup` marker's contents only where it "holds formula parts", so it allowed these index edits, which the gate then refused.
+  - **The decision page's options assumed the run could land** ("in the same Fable run as decision 2"), so rulings 2 to 4 rest on a premise the code contradicts. Nothing was raised, sent or paid: `CAP_USD` is still USD 100 on `main`.
+  - **The routes, as put to [USER]:**
+    - **(a) A test-first change to the check** that admits only the ruled index substitutions in these segments (`bakskaut` to `katóða`, `forskaut` to `anóða`, `skaut` to `katóða`, `ker` to `cell`, inside a `sub` marker), then the re-request under ruling 2. The gate protects a study layer, so the change and its scope are [USER]'s. Each segment then needs its target written out, compared as a whole value. November's proposals hold the full ruled set of subscripts for 4 segments; whether those or a new run supply them is part of the choice.
+    - **(b) The editors' layer** from the first week of January, with 17.3 and 17.4 first on the editors' list: decision 2's "accept" option, which [USER] did not choose on 2026-12-13.
+  - **[USER] chose (a)** (the third ask above). The targets are shown to [USER] before any paid call.
+  - ⚠️ **Three things could make a paid try miss, all checkable for free before it:**
+    - **The request may tell Fable the opposite.** The ruling set in force (`ruling-set-2026-12-05.json`) has `cell` to „ker“, and its sense includes "a cell in cell notation or cell potential". A segment request carries every ruling that matches its English, so the request for *E*<sub>cell</sub> may ask for „ker“. Nothing in the set carries decision 3. The prompt cannot change, because promote refuses a segment run whose prompt differs from the base run's.
+    - **`expect` is a whole value** (§C292 design §5.4), and nine of the 11 segments are paragraphs. Chapter 7's precedent was a one-line key term.
+    - **`m68824`'s repeated ids:** `expect` is keyed by segment id, and promote requires every occurrence to equal it.
+  - ⚠️ **Either way:** `m68824`'s pure MT and Fable layer hold three segment ids twice, two of them in the run. Which copy the layer tool and inject read is not yet checked.
+- **Not done:** nothing deployed, synced, raised or paid for. No change to the check yet, no run, no re-cut, and chapter 10's picture is not redrawn.
+- **Next:**
+  - **Claude's, in a fresh worktree from `origin/main`:**
+    - the check change, test-first. The substitutions are dated data, not a constant in `lib.mjs`, and the allowance applies to the re-request only, so chapter 17's base build stays byte for byte as committed;
+    - `CAP_USD` to USD 150, with its decision record;
+    - the free dry run for the three units, with the request each sends;
+    - the 11 targets, shown to [USER] with the three points above.
+  - **[USER]'s:**
+    - the targets, before any paid call;
+    - the count on production, before the re-cut.
+  - **Then:**
+    - the run, the layer, the re-cut, `CAP_USD` back to 100, the re-render and an efni PR;
+    - chapter 10's picture, which does not depend on the route: „etýlen glýkól“ to „etýlenglýkól“ in `CNX_Chem_10_02_Question4_img`'s sidecar, in a commit of its own that `RULING_COMMITS` (`tools/lib/figure-sidecar-rulings.js`) then classifies, `figure-label-status.json` written from it, and the picture recomposed, as #990 did for its line breaks (`dedd0dc82`, `bd8db2ec3`). `heldBlockValues` is not the route, since it refuses a block the sidecar already holds.
+  - **After that, as the entry for the sync rulings has it:**
+    - [USER]'s merge of that PR, the deploy and `study-freeze.js check` on production;
+    - the release checkout, the dry run, the redirect check, the website's runs on vefur `main` and group 5's checks again;
+    - the evidence (26, 27);
+    - [USER]'s preview (28);
+    - the teachers' message (29);
+    - [USER]'s written lift of the hold;
+    - the sync, with the one vefur deploy.
+- **Dashboard:** o05 and the "other" card follow this entry, as roll cr.
+- **This entry is on `docs/register-2026-12-13-website-built`** (#1001), with the two entries below. Its PR is docs only, and the merge is [USER]'s. ⚠️ Merging it puts production behind `main`, so it is best merged just before the next deploy. If you read it on `main`, its PR has merged.
+
 ### ⏭ 2026-12-13 (the look before the first deploy is done: vefur #470, #471 and #474 on live's own text, in all four books, in Chromium; they mend what they were built to mend, and every change the sweep could trace comes from a commit meant to make it, but on live's text some of those changes bring four new faults, which are [USER]'s to weigh before the merges; nothing merged, deployed or synced) — RECORDS A MEASUREMENT; ANNOTATES THE ENTRY BELOW AND THE ENTRY FOR THE SYNC RULINGS ✏️ *2026-12-13, later: [USER] has ruled that none of the four faults holds the first deploy, and that they wait for a later PR, so this entry records that ruling too (the note under the four faults below).*
 
 - **Asked, [USER], 2026-12-13, in turn:**
@@ -228,7 +310,9 @@
     - the merges: #470, then #471, with #474, for the first deploy; #472 and #468 only with the content (4); #473 with any deploy;
       ✏️ *2026-12-13, later: the look before the first deploy found four new faults on live's text, and whether any of them holds the first deploy is [USER]'s to rule first (the entry above).*
       ✏️ *2026-12-13, later: ruled: none of the four holds the first deploy; they wait for a later PR (the entry above).*
+      ✏️ *2026-12-14: all six merged by [USER]. There is no first deploy now: [USER] has ruled one deploy of vefur `main` together with the chemistry sync (see the ⏭ 2026-12-14 entry above).*
     - from the entry below: the cost cap and the re-cut for chapter 17's run, and the written lift of the hold.
+      ✏️ *2026-12-14: the cap and the re-cut are ruled, but the run as ruled cannot land: the Fable check refuses any change inside a subscript, and [USER] chose a narrow test-first change to that check, with the targets shown before any paid call (see the ⏭ 2026-12-14 entry above). The lift is still [USER]'s.*
   - **Claude's:**
     - #468's CI at `c29fd4c`;
       ✏️ *2026-12-13, later: it passed (run 49122241365), with the browser tests at 470 passed and 21 skipped, as at `bfddd92`.*
@@ -266,6 +350,7 @@
        - All 50 equations with this index write „cell“, by [USER]'s ruling of 4 September, and that ruling stands.
        - The running text writes „ker“ in 11 places (17.3, 17.4, the key equations, the key terms and the summary) and „cell“ in 3.
     4. *Website fixes first, or everything at once* (rec.): "Two deploys: #470 and #471 first, then the content with #472 and #468". This settles the ⚠️ in part 3 of the 2026-12-11 list, where three sources disagreed.
+       ✏️ *2026-12-14: superseded. [USER] merged all six website PRs, #468 first, so no commit on vefur `main` held the first deploy's set, and then ruled one deploy of vefur `main` together with the chemistry sync (see the ⏭ 2026-12-14 entry above).*
     5. *SvelteKit 3* (rec.): "After the content, as its own deploy".
     6. *A separate agreement with the AI provider:* "No, there is no separate agreement". So the public terms that `docs/decisions/2026-10-28-ai-provider-output-terms.md` pins govern, and the one point that record left unchecked is answered.
     7. *The credit sentence* (rec.): "Yes, on the front page only". It goes into the project description on the website's front page, in a small website PR of its own. The sentence is in the private funding companion. The book's pages get it with the first chapter an editor has reviewed, and this release has none.
@@ -317,6 +402,7 @@
   - The written lift of the hold.
   - [USER]'s word on the cost cap for the Fable run that decisions 2 and 3 ask for. The trial's ledger stands above the ceiling `CAP_USD` (→ see `tools/ai-review/config.js`), so a paid run is refused until it is ruled again (`docs/decisions/2026-12-12-cap-usd-back-to-100-after-lattice-run.md`). The answer "mend" is not that word.
   - The freeze re-cut for that run.
+    ✏️ *2026-12-14: ruled: `CAP_USD` to USD 150 on the run's branch for this run only, then back to 100; the re-cut of 17.2, 17.3 and 17.4 once [USER]'s count on production shows 0 rows. But the run as ruled cannot land, because the Fable check refuses any change inside a subscript, and [USER] chose a narrow test-first change to that check; nothing raised or paid yet (see the ⏭ 2026-12-14 entry above).*
   - The efni deploy after the run.
   - The merges of the efni PR that carries the run, of the viewer change (18) and of the credit sentence's PR (7). Decision 14 covers only #470 and #471.
 - **What the rulings change:**
@@ -361,6 +447,7 @@
         ✏️ *2026-12-13, later: [USER] has since said "Leave the merges to me", so these merges are [USER]'s (the ⏭ 2026-12-13 entry for the website builds).*
       - [USER]'s merge of the viewer change;
       - [USER]'s first deploy.
+      ✏️ *2026-12-14: all six website PRs are merged, and there is no first deploy: the website goes out with the sync, in one deploy of vefur `main` (see the ⏭ 2026-12-14 entry above).*
     - **The content:**
       - [USER]'s merge of the efni PR, the deploy and `study-freeze.js check` on production;
       - the release checkout, the dry run, the redirect check and the website runs again, and group 5's checks again;
