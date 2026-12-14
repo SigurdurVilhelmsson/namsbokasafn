@@ -1,7 +1,7 @@
 # Decision: the chemistry release meets 1.8's quality-check leg and its term condition, at `d2b20edd3`
 
 - **Date:** 2026-12-14
-- **Status:** Accepted
+- **Status:** Superseded by `docs/decisions/2026-12-14-chemistry-release-qc-group5-confirmed.md` ([USER] confirmed on 2026-12-14 that the 13 December answers carry to `d2b20edd3`, and ruled that the equation audit's scope changes nothing)
 - **Context owners:** [USER] (ruled decisions 23 to 27 on 2026-12-13, on a private review page); [CODE] ran the checks at `d2b20edd3` on [USER]'s word of 2026-12-14 and found nothing the 13 December answers did not cover
 - **Supersedes:** none
 - **Related:**
