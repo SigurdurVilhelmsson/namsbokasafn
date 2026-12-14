@@ -1,0 +1,43 @@
+{
+  "segments": 5,
+  "answers": {
+    "total": 1,
+    "usable": 1
+  },
+  "outcomes": {
+    "succeeded": 1
+  },
+  "status": {
+    "edited": 5
+  },
+  "tpChanged": 1,
+  "feChanged": 5,
+  "bothChanged": 1,
+  "meanDistanceFromMT": {
+    "TP": 34,
+    "FE": 28
+  },
+  "charsChangedShare": {
+    "TP": 0.04358974358974359,
+    "FE": 0.1794871794871795
+  },
+  "tpIntroducedWordsCarriedByFE": {
+    "introduced": 3,
+    "carried": 3
+  },
+  "tags": {
+    "terminology": 5,
+    "grammar": 1,
+    "fluency": 1,
+    "meaning": 0,
+    "register": 0,
+    "punctuation": 0
+  },
+  "usage": {
+    "costUsd": 0.149752,
+    "inputTokens": 7574,
+    "outputTokens": 2229,
+    "thinkingTokens": 1568
+  },
+  "hu": null
+}

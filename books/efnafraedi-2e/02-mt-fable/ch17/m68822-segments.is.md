@@ -221,7 +221,7 @@ kerritun (skýringarmynd)
 táknræn framsetning á íhlutum og hvörfum í rafefnakeri
 
 <!-- SEG:m68822:glossary-term:fs-idm153779040-term -->
-kerspenna ([[i:E]][[sub:ker]])
+kerspenna ([[i:E]][[sub:cell]])
 
 <!-- SEG:m68822:glossary-def:fs-idm153779040-def -->
 spennumunur katóðu- og anóðuhálfkeranna

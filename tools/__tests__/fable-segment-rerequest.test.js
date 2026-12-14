@@ -39,8 +39,12 @@ import {
   readPinnedInputs,
   buildRequests,
   unitSegments,
+  markerSignature,
+  parseSubscriptSubstitutions,
+  loadSubscriptSubstitutions,
 } from '../../experiments/fable-editor-trial/lib.mjs';
 import { main, parseCli } from '../../experiments/fable-editor-trial/run-trial.mjs';
+import { segmentRun } from './helpers/fable-segment-fixture.js';
 
 /** Read the "then" English as the English now (fable-editor-trial.test.js's NO_HISTORY). */
 const NO_HISTORY = {
@@ -375,4 +379,131 @@ describe('the trial record names what a run selected and its term rule', () => {
       ['chapter-metadata'],
     ]);
   });
+});
+
+// A subscript allowance: a dated file naming exact subscript substitutions for the listed segments of
+// one re-request (chapter 17's, of decisions 2 and 3). The validator is tested on made-up values; the
+// dated file is a frozen artifact, so the tests below read its values from it and never restate one.
+const CH17_SUBS = 'experiments/fable-editor-trial/subscript-substitutions-2026-12-14.json';
+/** The input with every subscript the allowance names substituted, as the allowance's own values. */
+const substituted = (input, subs) =>
+  input.replace(/\[\[sub:([^[\]]*)\]\]/g, (m, body) =>
+    Object.hasOwn(subs, body) ? `[[sub:${subs[body]}]]` : m
+  );
+
+describe('a subscript allowance', () => {
+  const good = {
+    schema: 'fable-subscript-substitutions/1',
+    record: 'r',
+    substitutions: { foo: 'bar' },
+    segments: ['m1:para:a'],
+  };
+  it('parses a well-formed one', () => {
+    expect(parseSubscriptSubstitutions(good)).toEqual({
+      record: 'r',
+      substitutions: { foo: 'bar' },
+      segments: ['m1:para:a'],
+    });
+  });
+  it('refuses a malformed one', () => {
+    for (const [bad, re] of [
+      [{ ...good, schema: 'x' }, /schema/],
+      [{ ...good, record: '' }, /record/],
+      [{ ...good, substitutions: {} }, /substitutions/],
+      [{ ...good, substitutions: { foo: '' } }, /empty/],
+      [{ ...good, substitutions: { foo: 'foo' } }, /itself/],
+      [{ ...good, substitutions: { foo: 'bar', bar: 'baz' } }, /chain/],
+      [{ ...good, substitutions: { 'f]o': 'bar' } }, /character/],
+      [{ ...good, substitutions: { foo: 'b|r' } }, /character/],
+      [{ ...good, segments: [] }, /segments/],
+      [{ ...good, segments: ['a', 'a'] }, /twice/],
+    ]) {
+      expect(() => parseSubscriptSubstitutions(bad), JSON.stringify(bad)).toThrow(re);
+    }
+  });
+  it('the dated chapter 17 file loads, and each segment it lists carries a subscript it names', () => {
+    const subs = loadSubscriptSubstitutions(CH17_SUBS);
+    expect(subs.path).toBe(CH17_SUBS);
+    expect(subs.sha256).toMatch(/^[0-9a-f]{64}$/);
+    for (const id of subs.segments) {
+      const input = inputOf('ch17', id.split(':')[0], id);
+      const named = markerSignature(input).filter(
+        (x) => x.startsWith('sub:') && Object.hasOwn(subs.substitutions, x.slice(4))
+      );
+      expect(named.length, id).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe('the CLI with --sub-substitutions', () => {
+  it('refuses it without --segment', () => {
+    expect(() => parseCli(['--sub-substitutions', CH17_SUBS])).toThrow(/--segment/);
+    expect(() => parseCli(['--module', 'm68824', '--sub-substitutions', CH17_SUBS])).toThrow(
+      /--segment/
+    );
+  });
+  it('refuses a named segment the allowance does not list', async () => {
+    await expect(
+      main(
+        [
+          '--chapter',
+          'ch17',
+          '--segment',
+          'm68824:para:fs-idp101579952',
+          '--sub-substitutions',
+          CH17_SUBS,
+        ],
+        { stdout: { write() {} }, inputOptions: NO_HISTORY }
+      )
+    ).rejects.toThrow(/does not list/);
+  });
+  it('a run records the allowance it used; control: a run without one records none', async () => {
+    const id = 'm68824:entry:auto-80';
+    const a = await mockRun([
+      '--chapter',
+      'ch17',
+      '--segment',
+      id,
+      '--sub-substitutions',
+      CH17_SUBS,
+    ]);
+    expect(a.code, a.text).toBe(0);
+    expect(a.trial.subscriptSubstitutions).toEqual(loadSubscriptSubstitutions(CH17_SUBS));
+    const b = await mockRun(['--chapter', 'ch17', '--segment', id]);
+    expect(b.code, b.text).toBe(0);
+    expect(b.trial.subscriptSubstitutions).toBe(null);
+  });
+});
+
+describe('a re-request carrying an allowance, through the runner, promote and report', () => {
+  it('admits the substitution it names; control: the same answer without it is refused', async () => {
+    const subs = loadSubscriptSubstitutions(CH17_SUBS);
+    const id = 'm68824:entry:auto-80';
+    const input = inputOf('ch17', 'm68824', id);
+    const answer = substituted(input, subs.substitutions);
+    expect(answer).not.toBe(input); // the answer really changes a subscript
+    const root = tmp('root');
+    const rowsOf = (runId) =>
+      fs
+        .readFileSync(path.join(root, 'results', runId, 'segments.jsonl'), 'utf8')
+        .trim()
+        .split('\n')
+        .map((l) => JSON.parse(l));
+    const run = (extraArgs) =>
+      segmentRun({
+        trialRoot: root,
+        chapter: 'ch17',
+        segments: [id],
+        edits: { [id]: answer },
+        recordsDir: tmp('records'),
+        inputOptions: NO_HISTORY,
+        extraArgs,
+      });
+    const before = booksStatus();
+    const withIt = await run(['--sub-substitutions', CH17_SUBS]);
+    const without = await run([]);
+    expect(rowsOf(withIt).map((r) => [r.status, r.fe])).toEqual([['edited', answer]]);
+    expect(rowsOf(without).map((r) => [r.status, r.fe])).toEqual([['refused-markers', input]]);
+    expect(booksStatus()).toBe(before);
+  }, 60_000);
 });
