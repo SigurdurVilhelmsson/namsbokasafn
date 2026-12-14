@@ -148,13 +148,17 @@ const UI = {
     contestedRejected: 'Breytingu var hafnað — vélþýðingin stendur óbreytt.',
     contestedSuperseded: 'Fyrri breyting var dregin til baka — vélþýðingin stendur óbreytt.',
     discussBlocked: 'Umræða er opin — leysa þarf úr henni áður en hægt er að staðfesta.',
+    // The two notices for an unchanged save that carries a category or note: wording approved by [USER] 2026-12-13,
+    // the same in UI.fableLabels below except for the name of the starting text and its button.
     unchangedNothingSaved:
-      'Textinn er óbreyttur — engin breyting er vistuð og flokkur/athugasemd fylgja ekki með.\n\n' +
-      'Ef vélþýðingin er rétt eins og hún er, notaðu „Staðfesta MT".',
+      'Textinn er óbreyttur — engin breyting er vistuð. ' +
+      'Flokkur/athugasemd fylgja ekki með staðfestingu, aðeins með breytingu á textanum.\n\n' +
+      'Ef vélþýðingin er rétt eins og hún er, taktu flokkinn og athugasemdina út og ' +
+      'notaðu svo „Staðfesta MT".',
     unchangedWithdrawConfirm:
       'Textinn er aftur eins og upprunalega — breytingin í bið verður dregin til baka og ' +
       'flokkur/athugasemd falla niður.\n\n' +
-      'Ef vélþýðingin er rétt eins og hún er, notaðu „Staðfesta MT".\n\nHalda áfram?',
+      'Ef hætt er við helst breytingin í bið eins og hún er.\n\nHalda áfram?',
     // §C262 (ruled 2026-11-28): Ctrl+Enter on an unchanged pane accepts nothing; it says so and points at the key
     // that would. Shown only where Ctrl+Shift+Enter would accept the row.
     unchangedCtrlEnterHint:
@@ -163,9 +167,10 @@ const UI = {
   },
 
   // ── The same labels on a Fable-served unit (chemistry) ─────
-  // Wording approved by [USER] 2026-11-25 (option A), recorded in the serving spec's dated note of that day.
-  // The term is the approved source label's "upphafstexti" (masculine: réttur … hann, óbreyttur). The client
-  // reads these, and the MT ones above, only through editorLabels() in segment-editor.js.
+  // Wording approved by [USER] 2026-11-25 (option A), recorded in the serving spec's dated note of that day; the
+  // two unchanged-text notices were reworded on [USER]'s approval of 2026-12-13 (the spec's dated note of
+  // 2026-12-14). The term is the approved source label's "upphafstexti" (masculine: réttur … hann, óbreyttur). The
+  // client reads these, and the MT ones above, only through editorLabels() in segment-editor.js.
   fableLabels: {
     acceptButton: 'Staðfesta upphafstexta',
     acceptTooltip: 'Staðfesta að upphafstextinn sé réttur eins og hann er (Ctrl+Shift+Enter)',
@@ -175,12 +180,14 @@ const UI = {
       return contestedWaiting(n) + ' Smelltu á „Staðfesta upphafstexta" í þeim röðum.';
     },
     unchangedNothingSaved:
-      'Textinn er óbreyttur — engin breyting er vistuð og flokkur/athugasemd fylgja ekki með.\n\n' +
-      'Ef upphafstextinn er réttur eins og hann er, notaðu „Staðfesta upphafstexta".',
+      'Textinn er óbreyttur — engin breyting er vistuð. ' +
+      'Flokkur/athugasemd fylgja ekki með staðfestingu, aðeins með breytingu á textanum.\n\n' +
+      'Ef upphafstextinn er réttur eins og hann er, taktu flokkinn og athugasemdina út og ' +
+      'notaðu svo „Staðfesta upphafstexta".',
     unchangedWithdrawConfirm:
       'Textinn er aftur eins og upprunalega — breytingin í bið verður dregin til baka og ' +
       'flokkur/athugasemd falla niður.\n\n' +
-      'Ef upphafstextinn er réttur eins og hann er, notaðu „Staðfesta upphafstexta".\n\nHalda áfram?',
+      'Ef hætt er við helst breytingin í bið eins og hún er.\n\nHalda áfram?',
     unchangedCtrlEnterHint:
       'Textinn er óbreyttur — engin breyting er vistuð. ' +
       'Ef upphafstextinn er réttur eins og hann er, ýttu á Ctrl+Shift+Enter til að staðfesta hann.',
