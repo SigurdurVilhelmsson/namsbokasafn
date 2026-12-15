@@ -126,7 +126,7 @@
 - **Next:** as in the entries below (the changes before the freeze, the calibration on `main`, [USER]'s stopwatch re-run, then the freeze PR), with the freeze PR built from the new snapshot.
 - **Dashboard:** s09 follows this entry, as roll dt.
 
-### ⏭ 2026-12-15, morning, e5e45060b deployed (#1018 merged on [USER]'s word as a merge commit at its checked head once CI passed; [USER] deployed its merge commit `e5e45060b`, and the check Claude ran on production at [USER]'s word passes; production is level with `main` until this entry's own PR merges) — RECORDS A MERGE AND A DEPLOY
+### ⏭ 2026-12-15, morning, e5e45060b deployed (#1018 merged on [USER]'s word as a merge commit at its checked head once CI passed; [USER] deployed its merge commit `e5e45060b`, and the check Claude ran on production at [USER]'s word passes; production is level with `main` until this entry's own PR merges; on [USER]'s word the release checkout is removed, the content checklist's step 10) — RECORDS A MERGE, A DEPLOY AND THE CHECKLIST'S LAST STEP
 
 - **Asked, [USER], 2026-12-15:** "Merge #1018 as a merge commit pinned to its checked head once CI is green, then tell me to deploy its merge commit."
 - **Merged by Claude on that word:** #1018 (`1c893373f` → `e5e45060b`, parents `190a78642` and `1c893373f`), at 10:00:28Z, with `gh pr merge --merge --match-head-commit`, after its CI on that head passed. Its earlier run, on `8c78d2bbb`, failed only on a 10-second time limit in one test's setup (`terminologyService.test.js`'s `beforeAll`, which builds a fresh database), while every test passed; the PR changes only the register.
@@ -140,10 +140,9 @@
 - **Production is level with `main`,** so the next content-backup tick can push.
 - ⚠️ **This entry's own PR is again a docs push to `main`.** Once merged, production is one docs commit behind `main` until the next efni deploy, so merge it just before that deploy (CLAUDE.md § Content delivery).
 - **On the vefur side,** vefur PR #479 records the content checklist's first run in `docs/guides/deployment.md` and the new build in vefur's `CLAUDE.md`; not merged.
-- **Not done:**
-  - the content checklist's step 10 (remove the release checkout) waits for [USER]'s word;
-  - 17.4's free-energy term goes to the editors, as [USER] ruled (the entry "morning, later").
-- **Dashboard:** o05 and the "other" card follow this entry, as roll dr.
+- **[USER], 2026-12-15:** "Yes: remove the release checkout (~/dev/repos/namsbokasafn-efni-release) as the content checklist's step 10, and keep the before-copy." Before removing it Claude checked it: a detached `190a78642`, with nothing changed, untracked or ignored, so nothing outside git was lost. Claude ran step 10's own command, `git -C ~/dev/repos/namsbokasafn-efni worktree remove ~/dev/repos/namsbokasafn-efni-release`; the folder is gone and git lists no such worktree. The before-copy, `~/.cache/content-deploy/2026-12-15-efnafraedi-2e-before` (2,481 files, the chemistry live before the sync), is kept, as the checklist says, until the release has been live for a while. So the content checklist's first run is complete. A later release check needs a new checkout, by step 1.
+- **Not done:** 17.4's free-energy term goes to the editors, as [USER] ruled (the entry "morning, later").
+- **Dashboard:** o05 and the "other" card follow this entry, as roll dr, and the checkout's removal as roll ds.
 
 ### ⏭ 2026-12-15, morning, synced (chemistry is synced to readers: [USER] lifted the hold in writing, and Claude deployed vefur `e16ffa0` with efni `190a78642` on [USER]'s word, as the one vefur deploy of ruling 1, after the checks at `190a78642`, the deploy lane's checks and vefur's CI on that pair passed; live matches the build) — RECORDS THE SYNC
 
