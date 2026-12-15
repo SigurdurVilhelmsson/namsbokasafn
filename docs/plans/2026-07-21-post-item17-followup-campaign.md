@@ -93,6 +93,26 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-15, morning, #1008 merged (#1008 merged on [USER]'s word as a merge commit at its checked head once CI passed; `main` is `dee37fb1a`, the commit to deploy; nothing synced) — RECORDS A MERGE
+
+- **Asked, [USER], 2026-12-15:** the request quoted in the entry below ("morning, after the merges").
+- **Merged by Claude on that word:** #1008 (`a10d64a25` → `dee37fb1a`), with `gh pr merge --merge --match-head-commit`, after its CI on that head passed. It merged last, as that entry says, so all three PRs are now on `main`: #1016 (`89b712c89`), #1009 (`60a18b4ba`) and #1008 (`dee37fb1a`).
+- **What a deploy of `dee37fb1a` carries beyond production's `7cd5eeec1`,** measured with `git diff --name-only 7cd5eeec1 dee37fb1a`:
+  - `books/`: the Downs cell picture's two copies, and nothing else;
+  - `experiments/figure-text-translation/`: the drawing config, the figure register and #1016's evidence folder;
+  - `tools/__tests__/figure-text-config.test.js`;
+  - the register.
+
+  No `server/` or `scripts/` file, and no package file, so no server code changes. The picture reaches readers only with the sync.
+- **The condition in the entry "morning, latest" holds for `dee37fb1a`:** `git diff --name-only d2b20edd3 dee37fb1a -- books/` lists exactly the picture's two copies.
+- **Not done:** nothing synced; vefur #478 not merged; `dee37fb1a` not yet deployed.
+- **Next:**
+  - **[USER]'s:** the deploy of `dee37fb1a`, then the same check on production as for `d2b20edd3`, with the new commit.
+  - **Then, on [USER]'s word:** the release checkout moves from `d2b20edd3` to `dee37fb1a`; the condition is run there and the sync's dry run repeated.
+  - **[USER]'s:** merging vefur #478; the sync date, then the teachers' message a few days before it; the written lift of the hold; the sync with the one vefur deploy.
+- **Dashboard:** o05 and the "other" card follow this entry, as roll dn, built on roll dm.
+- **This entry is a docs-only PR of its own,** because #1008 cannot name its own merge commit.
+
 ### ⏭ 2026-12-15, morning, after the merges (efni #1016 and #1009 merged on [USER]'s word, each as a merge commit at its checked head once CI passed; this PR, #1008, merges next the same way, and its merge commit is the `main` to deploy; nothing synced) — RECORDS TWO MERGES
 
 - **Asked, [USER], 2026-12-15:** "Once CI is green, merge #1016 as a merge commit pinned to its checked head, then #1008 and #1009 in the agreed order, record the merges in the register and roll the dashboard as dn after the peer's AFTER message. Tell me when to deploy."
