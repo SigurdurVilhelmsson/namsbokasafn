@@ -2,6 +2,7 @@
 const http = require('http');
 const { test, expect } = require('@playwright/test');
 const { loginAs, getTestToken } = require('./helpers/auth');
+const { SESSION_ID, TICK_MS, CAPTURE, REFUSAL, stubResearch } = require('./helpers/research');
 const segmentValidation = require('../public/js/segment-validation');
 
 /**
@@ -30,46 +31,9 @@ const CHAPTER = '1';
 const MODULE = 'm68664';
 const MODULE_URL = `/api/segment-editor/${BOOK}/${CHAPTER}/${MODULE}`;
 const GLOSSARY_BOOK = 'efnafraedi-2e';
-const SESSION_ID = '5e551011d0000000000000000000a13b';
 const SESSION_ID_2 = '5e551022d0000000000000000000b24c';
-const TICK_MS = 500;
-const CAPTURE = {
-  capture: true,
-  sessionId: SESSION_ID,
-  tickMs: TICK_MS,
-  idleCapMs: 600000,
-  retryMs: 300000,
-  queueMax: 720,
-  beaconMaxBytes: 60000,
-  prevSessionsMax: 20,
-  ack: [],
-};
-const REFUSAL = { capture: false, retryMs: 300000 };
 const SUFFIX = ' t13-ticks';
 const STUB_SAVED = { success: true, editId: 1, updated: false, termWarnings: [], qaFindings: [] };
-
-/**
- * Stub the two research routes for this page's context. The session answers `answer`; every ticks POST the page
- * sends while it is open is recorded and answered 204 (a beacon sent as the page is left is not: see the header).
- * Resolves to the arrays the requests' bodies land in.
- */
-async function stubResearch(page, answer) {
-  const sessions = [];
-  const ticks = [];
-  await page.context().route('**/api/research/session', async (route) => {
-    sessions.push(route.request().postDataJSON());
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify(answer),
-    });
-  });
-  await page.context().route('**/api/research/ticks', async (route) => {
-    ticks.push(route.request().postDataJSON());
-    await route.fulfill({ status: 204 });
-  });
-  return { sessions, ticks };
-}
 
 /** The two append-safe rows with a translation nearest the module's middle (siblings claim the ends). */
 async function middleRows(page) {

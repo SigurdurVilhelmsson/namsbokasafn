@@ -550,8 +550,17 @@
         line-height: 1.6;
         white-space: pre-wrap;
         word-break: break-word;
+      }
+
+      /* A row open for editing keeps the limit on its old Icelandic text, so the box is not pushed down. */
+      .segment-row.editing .col-is .segment-content {
         max-height: 200px;
         overflow-y: auto;
+      }
+
+      /* Scrolling to a row or a box stops below the sticky bar (IR-05, IR-07). */
+      html {
+        scroll-padding-top: calc(var(--topbar-height) + var(--spacing-md));
       }
 
       /* --- Diff display --- */
@@ -642,6 +651,9 @@
            stood at 1.2:1 in the dark theme (interface audit 2026-11-13, ED-10). */
         caret-color: var(--text-primary);
         -webkit-text-fill-color: transparent;
+        /* A block, not inline: an inline box leaves a descender's gap below it, so the backdrop (as tall as the
+           wrapper) was taller than the box and stood apart from it at the end of a scrolled text (IR-08). */
+        display: block;
       }
       .editor-overlay-wrap textarea::selection {
         background: rgba(120, 160, 210, 0.35);
@@ -670,6 +682,28 @@
         padding: inherit;
         border: 1px solid transparent;
         box-sizing: border-box;
+        /* Where the box scrolls (a browser without field-sizing), both keep a scrollbar's room, so their lines
+           break at the same width (IR-08). */
+        scrollbar-gutter: stable;
+      }
+      /* IR-02: the box grows and shrinks with its text (min-height still holds), so it never scrolls and shows no
+         scrollbar. A drag would set a height and stop the growth. The wrapper's width does not follow its text, so a
+         long link cannot widen the column. */
+      @supports (field-sizing: content) {
+        .editor-overlay-wrap {
+          contain: inline-size;
+        }
+        .editor-overlay-wrap textarea {
+          field-sizing: content;
+          overflow: hidden;
+          resize: none;
+        }
+        /* A box that grows never scrolls, so the room kept for a scrollbar would only narrow both layers' lines:
+           neither keeps it here (IR-08). */
+        .marker-backdrop,
+        .editor-overlay-wrap textarea {
+          scrollbar-gutter: auto;
+        }
       }
       .marker-hl {
         border-radius: 2px;
@@ -680,10 +714,10 @@
         color: #1a1a1a;
         box-shadow: 0 0 0 1px #e8a86a inset;
       }
+      /* Not bold: the textarea above it is not, and a wider glyph moved the words away from the caret (IR-08). */
       .marker-hl-delim {
         background: #d7e7f5;
         color: #2d5b86;
-        font-weight: 600;
       }
 
       .edit-controls {
@@ -1738,6 +1772,18 @@
         margin-left: auto;
         font-size: var(--text-xs);
         color: var(--text-muted);
+      }
+
+      /* --- The recording line (IR-01): its space is kept from the start, so the rows below do not move when
+         activity-ticks.js shows it, and stay where they are when nothing is recorded. The script switches it
+         only by `hidden`; a hidden line keeps its box (common.css's [hidden] rule is outranked here) and is
+         invisible, and so still hidden to assistive technology. --- */
+      #research-capture-line {
+        min-height: 1lh;
+      }
+      #research-capture-line[hidden] {
+        display: block !important;
+        visibility: hidden;
       }
 
       /* --- Per-segment save indicators --- */

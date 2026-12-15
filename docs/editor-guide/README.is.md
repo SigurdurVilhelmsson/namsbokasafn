@@ -182,8 +182,9 @@ Fyrir ofan töfluna eru síur: hvað á að sýna (*Sýna*), staða (*Staða*: �
 |---|---|
 | Ctrl+S | Vista breytinguna sem er opin |
 | Ctrl+Enter | Vista breytinguna sem er opin og opna næsta textabút sem hefur hvorki breytingu né staðfestingu, en sleppa línum sem síurnar fela. Ef textinn er óbreyttur er ekkert vistað og ritillinn bendir þér á Ctrl+Shift+Enter í staðinn. Aðalritstjórar og stjórnendur: utan textareits færir hann bendilinn að næstu breytingu sem þú mátt samþykkja, án þess að samþykkja neitt. |
-| Esc | Henda óvistuðum texta (ritillinn spyr fyrst); ýttu aftur til að loka breytingarglugganum |
-| Ctrl+Shift+Enter | Staðfesta og halda áfram: staðfestir texta auðkennda textabútsins og fer í þann næsta sem hægt er að staðfesta. Ef enginn textabútur er auðkenndur er sá næsti auðkenndur fyrst. Textabútum sem þegar hafa breytingu eða staðfestingu er sleppt. |
+| Esc | Loka hugtakaglugganum ef hann er opinn. Annars: Henda óvistuðum texta (ritillinn spyr fyrst); ýttu aftur til að loka breytingarglugganum |
+| Enter | Opnar auðkennda textabútinn til breytinga, eða þann sem þú smelltir á. Virkar ekki þegar reitur, hnappur eða listi er virkur. |
+| Ctrl+Shift+Enter | Staðfesta og halda áfram: staðfestir texta auðkennda textabútsins og fer í þann næsta sem hægt er að staðfesta. Ef enginn textabútur er auðkenndur er sá næsti auðkenndur fyrst. Textabútum sem þegar hafa breytingu eða staðfestingu er sleppt. Ef þú ert í opnum textabút er það hann sem er staðfestur, nema þar sé óvistaður texti. Textabútum sem síurnar fela er sleppt. |
 
 ### Sniðmerki
 

@@ -136,6 +136,11 @@ const UI = {
     conflict:
       'Innihald bútsins hefur breyst eða bútur er með virka breytingu í ferli. Endurhleð...',
     noneLeft: 'Engir óyfirfarnir bútar eftir í einingunni.',
+    // IR-04: Ctrl+Shift+Enter with rows left for it, none of which the filters show.
+    noneShown: 'Síurnar sýna enga fleiri óyfirfarna búta.',
+    // IR-04 (R8): Ctrl+Shift+Enter in an open box holding a new note or category. One text for both label sets.
+    noteNotConfirmed:
+      'Ekkert var staðfest: flokkur/athugasemd fylgja ekki með staðfestingu, aðeins með breytingu á textanum.\n\nEf textinn er réttur eins og hann er, taktu flokkinn og athugasemdina út og staðfestu svo.',
     // MTA-R3: the keyboard stream deliberately skips rows with edit history, so
     // "none left" must not imply the module is done while accept buttons are
     // still on screen.
@@ -356,6 +361,11 @@ const UI = {
     button: 'Breyta aftur',
     tooltip:
       'Þessi þýðing er þegar birt. Breyting býr til nýja útgáfu sem þarf samþykki og „Vista + Birta“ til að birtast — eldri útgáfan helst í sögunni.',
+  },
+
+  // ── Edit row (the plain "Breyta") ───────────────────────────
+  editRow: {
+    tooltip: 'Breyta bútnum (Enter þegar hann er auðkenndur)',
   },
 
   // ── Segment editor specific ─────────────────────────────────
