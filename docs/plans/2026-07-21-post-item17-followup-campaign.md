@@ -100,7 +100,7 @@
   - #1022, the flaky fold test's test-only fix (the entry below), `abc049a4e` → `be946d676` (parents `bdc7f55e7` and `abc049a4e`), at 15:20:13Z. Its `e2e` job ran the fixed test, now at line 259, and passed it: 770 passed, 1 skipped.
   - #1021, the entry below with its two corrections, `2ca5ed02b` → `21323f710` (parents `be946d676` and `2ca5ed02b`), at 15:31:12Z. Rechecked against the moved `main` first: #1021 changes only this file and #1022 only the spec file, `git merge-tree` merged them cleanly, and `main`'s new tree equals that predicted tree.
 - **What the deploy carried beyond `bdc7f55e7`:** `git diff --name-only bdc7f55e7 21323f710` lists `server/e2e/figure-panel-fold.spec.js`, which production never runs, and this file. So no server code and no content changed.
-- **CI on `main` at `21323f710`:** Lint and Security Audit passed; Tests was still running when this entry was written.
+- **CI on `main` at `21323f710`:** all passed on the first attempt: Lint, Security Audit, and Tests' `test` job and `e2e` job (770 passed, 1 skipped; the calibration 16 of 16), the `e2e` job finishing at 15:41:10Z.
 - **[USER], 2026-12-15:** "I've deployed 21323f710. Run the read-only production check and tell me if production is level with main and the study freeze holds." Claude ran the read-only check on production at 15:32–15:33Z:
   - `pipeline-output/.deployed-commit`: upstream and head both `21323f710c0544ee947630cb2699f027d83e85d8`;
   - `HEAD 21323f710`, the merge of #1021, on `main`: 0 ahead and 0 behind `origin/main`, uncommitted 0;
