@@ -53,7 +53,7 @@ const signIn = (page, person) =>
 const typedText = (sentinel) => `${FAITHFUL} ${sentinel}`;
 
 /**
- * The one alert of an open that could not ask who is signed in (R12c): edLoadModule's own failure alert, with an
+ * The one alert of an open that could not ask who is signed in (R12c): edOpen's own failure alert, with an
  * existing string as its cause. A missing key would make both sides "…undefined", so its presence is asserted.
  */
 function unknownAlert() {
@@ -436,7 +436,7 @@ test.describe('§C218: unsaved localization text stays with the person who typed
     expect(unitGets, 'requests to the unit endpoint').toEqual([]);
     expect(me.count).toBeGreaterThan(0); // the page did ask, and got no answer
     await expect(page.locator('#editor-container')).toBeHidden();
-    // ...the page said so once, with edLoadModule's own failure alert, and offered no draft...
+    // ...the page said so once, with edOpen's own failure alert, and offered no draft...
     expect(askedSince(asked, beforeOpen)).toEqual([unknownAlert()]);
     // ...and A's draft is as A's page left it.
     expect(await stored(page, keyA)).toBe(valueA);
@@ -604,7 +604,7 @@ test.describe('§C218: unsaved localization text stays with the person who typed
     const reloaded = historyAnswered(page);
     const beforeSave = asked.length;
     await page.locator('#btn-save-all').click();
-    await unitFetch.arrived; // the reload has emptied the pending changes and asks for the unit
+    await unitFetch.arrived; // the reload asks for the unit; the pane is still the one before it
     const tickedDuringReload = await tickDrafts(page);
     unitFetch.release();
     await reloaded;
@@ -621,9 +621,9 @@ test.describe('§C218: unsaved localization text stays with the person who typed
         m.endsWith('(Óvistaðar breytingar þínar verða geymdar sem drög.)')
       )
     ).toHaveLength(1);
-    // The reload stopped the draft timer before it emptied the pending changes, so the tick found none live; the
-    // control: once the unit is open again, its new timer ticks and stores the restored text.
-    expect(tickedDuringReload).toBe(0);
+    // The draft timer ran on during the reload, with the pending changes still there, so its tick stored them again.
+    // Once the unit is open again there is one timer still, and it stores the restored text.
+    expect(tickedDuringReload).toBe(1);
     expect(await tickDrafts(page)).toBe(1);
     expect(await draftKeysHolding(page, sentinel)).toHaveLength(1);
     expect([captured.save, captured.saveAll]).toEqual([[], []]);

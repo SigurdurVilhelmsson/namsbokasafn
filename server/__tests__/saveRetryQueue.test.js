@@ -343,7 +343,7 @@ describe('saveRetry key policies: replays marked, refused or exhausted replays p
     });
   });
 
-  it("control: a key with no policy replays byte-identical (the Pass 2 editor's keys)", async () => {
+  it('control: a key with no policy replays byte-identical (loc:, which the Pass 2 editor queued under until §C218 D16)', async () => {
     const h = makeHarness();
     h.sr.setKeyPolicy('seg:', { markReplayed: true });
     h.setFetchScript([h.fail500(), h.ok()]);
@@ -364,7 +364,7 @@ describe('saveRetry key policies: replays marked, refused or exhausted replays p
     const replays = Object.fromEntries(h.fetchCalls.slice(3).map((c) => [c.url, c.options.body]));
     expect(JSON.parse(replays['/api/seg'])).toEqual({ ...JSON.parse(BODY), replayed: true });
     expect(JSON.parse(replays['/api/acc'])).toEqual({ ...JSON.parse(BODY), replayed: true });
-    expect(replays['/api/loc']).toBe(BODY); // control: the Pass 2 editor's key replays byte-identical
+    expect(replays['/api/loc']).toBe(BODY); // control: a key with no policy replays byte-identical
   });
 
   it('the browser wiring registers DEFAULT_KEY_POLICIES before it schedules processQueue', () => {
