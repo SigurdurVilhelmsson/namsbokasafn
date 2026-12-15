@@ -93,6 +93,107 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-15, morning, after the merges (efni #1016 and #1009 merged on [USER]'s word, each as a merge commit at its checked head once CI passed; this PR, #1008, merges next the same way, and its merge commit is the `main` to deploy; nothing synced) — RECORDS TWO MERGES
+
+- **Asked, [USER], 2026-12-15:** "Once CI is green, merge #1016 as a merge commit pinned to its checked head, then #1008 and #1009 in the agreed order, record the merges in the register and roll the dashboard as dn after the peer's AFTER message. Tell me when to deploy."
+- **Merged by Claude on that word,** each with `gh pr merge --merge --match-head-commit`, at a head whose CI had passed:
+  - **#1016** (`3ae9ee711` → `89b712c89`), 18.2's Downs cell picture;
+  - **#1009** (`94f13f055` → `60a18b4ba`), the other session's register entries, docs only. It merged onto the moved `main` without conflict, and the other session held its branch still meanwhile.
+- **Order:** #1009 merged before #1008 so that the interleave is made on this branch, never on the other session's. This branch then took `main` in, with the order agreed with that session:
+  1. #1008's 15 December entries, this one first;
+  2. #1009's "2026-12-15, early" and "2026-12-14, night, after #1008's entries", verbatim;
+  3. #1008's three 14 December entries;
+  4. `main`'s.
+
+  Every line of both sides is kept, except the two lines this branch dates in notes; outside the one conflict git merged the rest, which also brought in #982's removal of a bare page id. The resolution is the merge commit just below this entry's commit.
+- **The condition in the entry below ("morning, latest") holds for `main` at `60a18b4ba`,** measured: `git diff --name-only d2b20edd3 60a18b4ba -- books/` lists exactly `CNX_Chem_18_02_DownsCell_IS.svg` in `media/` and in chapter 18's published images.
+- **#1008 merges next,** as a merge commit at the head carrying this entry, once its CI passes. An entry cannot name the commit that merges it, so #1008's merge commit and the deploy go in the next register entry.
+- **Not done:** nothing synced; vefur #478 not merged; nothing deployed since `7cd5eeec1`.
+- **Next:**
+  - **[USER]'s:** the deploy of #1008's merge commit.
+  - **Then, on [USER]'s word:** the release checkout moves from `d2b20edd3` to that commit; the condition is run there and the sync's dry run repeated.
+  - **[USER]'s:** merging vefur #478; the sync date, then the teachers' message a few days before it; the written lift of the hold; the sync with the one vefur deploy.
+- **Dashboard:** o05 and the "other" card follow this entry, as roll dn, built on roll dm.
+
+### ⏭ 2026-12-15, morning, latest ([USER] rules that the group 5 answers carry to the commit that ships with efni #1016, which under `books/` changes only the Downs cell picture; [USER]'s count on production for #1016 passes; #1016 not merged; nothing synced) — RECORDS A RULING AND A PRODUCTION CHECK
+
+- **Asked, [USER], 2026-12-15:** "Yes: my group 5 answers carry to the commit that ships with #1016. Record that in the register on #1008's branch and roll the dashboard as dm after the peer's AFTER message."
+- **Ruled, [USER], 2026-12-15: the group 5 answers carry to the commit that ships with #1016.** The 13 December answers on group 5 were carried to `d2b20edd3` on 14 December (`docs/decisions/2026-12-14-chemistry-release-qc-group5-confirmed.md`). That record says a change to chemistry's prepared pages, its Fable layer or its English before the sync asks for the checks again on the new commit. #1016 changes none of the three. This ruling settles that the one picture it changes does not ask for them either. The record stays frozen and names `d2b20edd3`; this entry extends it to the release commit.
+- **What the carry rests on, measured:**
+  - Under `books/`, #1016 changes exactly two files against `d2b20edd3`: `CNX_Chem_18_02_DownsCell_IS.svg` in `media/` and in chapter 18's published images. No page's HTML, no sidecar, nothing under `02-*` or `03-*` changes.
+  - Of group 5's instruments (`test-results/chemistry-release-qc-2026-12-14/`), only the page audit (`tools/audit-render-output.js`) touches images, and only to check that each `<img>` file exists. The picture keeps its name. The others read page HTML, `02-structure/` or CNXML.
+  - Chapter 18's page audit at #1016's head (`3ae9ee711`) is byte-identical to the committed output at `d2b20edd3` (13 records).
+- **The condition, checkable before the sync:** the carry holds for the commit the sync ships from only if `git diff --name-only d2b20edd3 <that commit> -- books/` lists exactly those two files. Anything else under `books/` goes to [USER] before the sync.
+- **[USER]'s count on production for #1016 passed (2026-12-15),** with the script at the committed copy's hash (`f0a50274…`): `this_figure` 0 in `figure_review` and in `figure_block_edit`; `db_file` is production's `sessions.db`; `figure_review.all` is 1; and the sidecar, both copies of the picture and `figure-text.config.json` each read `tracked 1, uncommitted 0, unpushed 0`.
+- **Not done:** nothing synced; efni #1016 and vefur #478 not merged.
+- **Next:**
+  - **[USER]'s:** merging efni #1016 once CI passes, before #1008, then #1008 and #1009, and a deploy; merging vefur #478 for the one vefur deploy; the sync date, then the teachers' message a few days before it; the written lift of the hold; then the sync with the one vefur deploy.
+  - **Before the sync:** move the release checkout from `d2b20edd3` to the new `main`, run the condition above, and repeat the sync's dry run. A sync from `d2b20edd3` would ship the old picture.
+- **Dashboard:** o05 and the "other" card follow this entry, as roll dm, built on roll dl.
+- **This entry is on `docs/register-2026-12-14-group5-merged`** (#1008), above its "2026-12-15, morning, later" entry. The agreed order with #1009 is unchanged: this entry heads #1008's block.
+
+### ⏭ 2026-12-15, morning, later ([USER] answers both faults live lacks: 17.4's two names for free energy are accepted in writing, the term going to the editors after the sync, and 18.2's Downs cell label is ruled fixed, drawn above its line in efni #1016, not merged; nothing synced) — RECORDS TWO RULINGS AND AN EFNI PR
+
+- **Asked, [USER], 2026-12-15:** "I accept 17.4's two names for free energy in writing; the term goes to the editors after the sync. For 18.2, fix it: add a placement that moves the „Inntak fyrir NaCl" block above the line in CNX_Chem_18_02_DownsCell, redraw the picture and show it to me before any PR." Then: "Yes: once the full test suite passes, push feat/ch18-downscell-inntak-placement and open the efni PR, saying it must be merged as a merge commit, never squashed. Write the register entry on #1008's branch with my 17.4 acceptance and the 18.2 ruling, roll the dashboard as dl after the peer's AFTER message, and give me the count-only production check for CNX_Chem_18_02_DownsCell."
+- **Ruled, [USER], 2026-12-15: 17.4 is accepted in writing.** 17.4 ships with both names for Gibbs free energy, „frjáls(ri) ork-“ 12 times and „-fríork-“ 5 times in its visible text, as the entry below counted them. The term goes to the editors after the sync. Like every chemistry wording ruling it is provisional. Nothing is re-requested and nothing re-cut for it.
+- **Ruled, [USER], 2026-12-15: 18.2's label is fixed,** by a placement that draws „Inntak fyrir NaCl" above its pointer line.
+- **Built: efni #1016** (`feat/ch18-downscell-inntak-placement`, on `main` `7cd5eeec1`). Not merged. 0 ISK; nothing went to the MT.
+  - `ed8a465bf`: `labelPlacements` gains the figure's `Inlet for|NaCl` block, set right at the picture's edge as the English is, and broken as the English is, so it reads „Inntak fyrir“ over „NaCl“ (it read „Inntak“ / „fyrir NaCl“). „NaCl“ sits just right of the line's end and „Inntak fyrir“ above the line.
+  - `COMPOSER_TABLES_PIN` is re-pinned under '6' for `labelPlacements` only, outside both of its legal responses, on this ruling, the same way the 12 December five were. Its comment says so, says it is not a precedent, and says how to undo it.
+  - `4cd24b788` redraws the figure by name (`--stale --force`, since a placement never makes a figure stale), `f5bed550f` re-renders chapter 18's mt-preview, and `2d85a0759` adds a dated note to the figure register, which said this picture "needed only a line break". `3ae9ee711` holds the predictions, the result, a comparison picture and the production check (`experiments/figure-text-translation/evidence/2026-12-15-ch18-downscell/`).
+- **Measured:**
+  - Before the entry was in place, a forced redraw of the untouched tree changed no byte.
+  - All four predictions held. In the SVG only the label's two text lines change; the other 13 text elements, every path, the viewBox and the font subset are byte-identical, and the sidecar does not move. A second `--stale` run redraws nothing. The chapter render changes one file, the published copy, which then equals `media/`'s byte for byte.
+  - Drawn in Chromium, the label's ink ends 0.5 pt inside the picture's right edge. Live's copy runs „fyrir“ past its edge (fetched over HTTPS, 200; control, a nonsense name in the same folder, 404).
+  - [USER] was shown the picture beside the release's and live's before the PR.
+- **Against `d2b20edd3`,** the commit group 5's checks and decision 28's preview were measured on, this changes one picture under `books/`, in its two copies, and nothing else. Once #1016 merges, the release ships from the new `main`, not `d2b20edd3`.
+- **Before the merge, [USER]'s:** the count on production, read-only and counts only (`prod-check/ch18-figure-count.sh` in that evidence folder). It is safe to merge when `this_figure` is 0 in `figure_review` and `figure_block_edit`, `db_file` names production's `sessions.db`, `figure_review.all` is above 0, and each of its four lines reads `tracked 1, uncommitted 0, unpushed 0`. After the merge comes a deploy, so prod's content cron is not left behind `main`.
+- **What this settles:** both notes on decision 28's preview that live lacks are answered, so no fault found on the preview holds the sync. 17.3's missing glossary links and chapter 7's flat English subscript stay as the entry below left them: after the sync.
+- **Not done:** nothing synced; efni #1016 and vefur #478 not merged.
+- **Next:**
+  - **[USER]'s:** the count on production for the picture; merging efni #1016 and deploying it; merging vefur #478 for the one vefur deploy; the sync date, then the teachers' message a few days before it; the written lift of the hold; then the sync with the one vefur deploy.
+  - **After the sync, for the editors:** 17.4's two names for free energy.
+- **Dashboard:** o05 and the "other" card follow this entry, as roll dl, built on roll dk.
+- **This entry is on `docs/register-2026-12-14-group5-merged`** (#1008), above its "2026-12-15, morning" entry. The agreed merge order with #1009 is unchanged: this entry heads #1008's block.
+
+### ⏭ 2026-12-15, morning (route (b) for the gloss case is built as vefur #478, not merged: the reader adds no English to a term the text already glosses right after it, and 14.1 and 19.2 print each term once on the preview; [USER]'s 16 preview answers carry no blocking note, but two notes are faults live lacks, 17.4's two names for free energy and the label „Inntak“ under a line in 18.2's Downs cell picture, so by the display-case rule each is fixed or accepted in writing before the sync; nothing synced) — RECORDS A RULING, A VEFUR PR AND DECISION 28'S ANSWERS
+
+- **Asked, [USER], 2026-12-14:** "Route (b) for the gloss case: build the test-first vefur change so the reader skips adding "(e. …)" to a dfn.term[data-en] when the text right after it already starts with "(e. ", on its own branch, then rebuild the preview and show me 14.1 and 19.2 before any PR." Then: "Also check my answers on the preview page." On 2026-12-15: "Yes: push fix/term-en-skip-when-gloss-follows and open the vefur PR, then write the register entry on #1008's branch (route (b), the 16 preview answers and your reading of the five notes) and roll the dashboard as dk after the peer's AFTER message."
+- **Ruled, [USER], 2026-12-14: route (b) for the gloss case** (the entry below gives both routes). The reader changes, and efni's pages stay as they are.
+- **Built: vefur #478** (`fix/term-en-skip-when-gloss-follows`, commit `7462612` on vefur `main` `74f4bf2`). Not merged.
+  - **The change:** `renderGlosses()` in `src/lib/actions/glossaryTerms.ts` adds no „ (e. …)“ to a `<dfn>` when the text right after the element already opens „(e. “. The new helper `glossFollows()` reads the following siblings' text, so a gloss wrapped by bionic reading or a highlight still counts. A key-terms `<dt>` is unchanged.
+  - **How narrow it is,** by a parser census of the release's HTML: of chemistry's 1,615 terms with `data-en`, the text right after the term opens „(e. “ for exactly the 3 in question, with none across a tag. 155 terms followed by an ordinary bracket („(einni“, „(Mynd“) keep the reader's English, and a test pins that.
+  - **Tests:** 6 new ones, 3 of them red before the change; the action's suite 50/50 and the whole unit suite pass; lint and `check` are clean; three mutants are each killed by the test aimed at it; `e2e/glossary.spec.ts` passes 4/4. The full e2e suite was not run locally; CI runs it on the PR.
+  - **Ship order:** with the chemistry sync, in the one vefur deploy [USER] ruled for it on 14 December. On today's live content it changes nothing, since live's HTML has no gloss after a term.
+- **Measured on the preview,** which since 2026-12-14 20:21Z serves efni `d2b20edd3` on vefur `74f4bf2` plus `7462612` (the review page says so). The browser-test runner rebuilt the site during the session, so every check below was repeated on the build being served.
+  - Across all 216 chapter pages, the reader adds English to 94 terms and shows none twice, against 97 and 3 before. Only 14.1 (2 → 0) and 19.2 (1 → 0) changed.
+  - A scan of every page's visible text finds no two glosses in a row, of 1,516 „(e. “ groups; it found these 3 before.
+  - With bionic reading on, 14.1 and 19.2 still print each term once.
+  - 14.1 now reads „…kallaðar tvíhegða (e. amphiprotic) eða, almennar, tvíhegða (e. amphoteric), en …“, and 19.2 „Hugtakið klóefni (e. chelate, borið fram „KEY-late“), úr …“. [USER] was shown both before the PR.
+- **What this settles:** the gloss case ruled fix on 12 December is fixed in code. Readers get it only when #478 merges and goes out in the one deploy.
+- **Not changed, and older than this:** the search index lifts each term's `data-en` into its text (vefur `htmlToPlainText`), so its text holds the English twice for these three terms and for every term whose English is also in the page text. That is by design, so that a search for the English finds the page. A search snippet can show it; the page does not.
+- **Decision 28, [USER]'s 16 answers on the review page:** no blocking note. 11 pages look right (the front page and credit, the old addresses, 2.3, 4.3, 10.6, 11.4, 17.1, 20.1, 21.1, and chapter 10's exercises); 5 carry a note; none blocks; the overall comment is empty. The answers are saved off-repo with sha256 prefix `fe6f45a2fefd7ff3`, beside Claude's reading of the notes and its corrections, under `~/.cache/namsbokasafn-audit/2026-12-14-preview/answers/`.
+- **The five notes, as read** (the measurements are in that reading):
+  - **The glosses, "Fix it":** route (b), above.
+  - 🔴 **17.4, "The chapter uses both "frjáls orka" and "fríorka" for Gibbs free energy." New against live.** Compared 17.4 with 17.4, visible text: live has 17 „frjáls(ri) ork-“ and no „-fríork-“; the release has 12 and 5 (*staðalfríorkan*, *-breyting*, *-breytingar*, *-breytingin*, *-breytingu*).
+    - The five came in with `243cdcdc4` (6 December, the preview track rebuilt from the Fable layer). The 17.4 re-request of 14 December (`af8ab11f3`) changed neither count.
+    - *staðalfríorkubreyting (ΔG°)* is the glossary's term and chapter 16's; chapter 16 has 56 „-fríork-“ and no „frjáls ork-“.
+    - 17.4's shown title is „Spenna, frjáls orka og jafnvægi“, but its address (`17-4-kerspenna-frjals-orka-og-jafnvaegi`) does not follow the shown title, so a change of title keeps the address.
+    - Live lacks the mix, so by the display-case rule it is fixed or accepted in writing before the sync. The term is a wording ruling, provisional like every chemistry ruling. The routes: a written acceptance now with the term left to the editors' layer after the sync, or a ruling and a recorded Fable re-request for 17.4 before it (paid; 17.4 was re-cut on 14 December, and a re-cut is [USER]'s decision). The choice is [USER]'s.
+  - 🔴 **18.2, the Downs cell picture, "„Inntak" is covered by the line pointing at the equipment. The text (both lines) could be moved above the line." New against live.** The release picture draws the leader line through „Inn“ of „Inntak / fyrir NaCl“; live's touches the „I“. The 12 December ruling gave this picture a line break only (`experiments/figure-text-translation/REGISTER.md`, the five ruled on later, `dedd0dc82`), so this is a fault found later: fixed or accepted in writing before the sync. The route exists: a placement for the label's block, then the picture drawn again, as three pictures of that ruling got. The figure register takes the case once a route is chosen.
+  - **17.3, "Neither term (Kerspenna or Staðalkerspenna) have a hover link to the glossary." Live misses them too.** The reader matches „kerspenna, Ecell“ as a whole against the glossary's „kerspenna (Ecell)“, and its English „cell potentials, Ecell“ against „cell potential (Ecell)“; none of its four tiers splits at the comma.
+    - A census of the preview: 852 terms in sections, 709 linked, 143 not. Of the 143, 68 are people's names or English-only; 8 have the „term, symbol“ shape (6.5, 13.2, 14.1, 14.3, 16.4, and three in 17.3); 67 were not sorted further.
+    - The routes: the reader also tries the part before „, “, or efni gives each term an explicit glossary key (the reader's first tier). After the sync.
+  - **Chapter 7, ""lattice" is not subscript in the english term." Live is worse:** it shows „(δhlattice)“, flat and lowercased.
+    - An attribute cannot carry markup, so every English gloss is flat text. Of 52 terms whose Icelandic carries a subscript or superscript, 39 have a gloss in efni's HTML that has lost it (22 `dfn`, 17 `dt`); the ones the reader adds come from `data-en` and are flat by construction.
+    - A fix in efni's render is a hypothesis: that code was not read. Such a change re-renders about 39 glosses, which asks for group 5's checks again. After the sync.
+    - The *grindar*/*grind* subscript on the same entry stays as the 12 December entry left it: whether [USER]'s answer there is the written acceptance is still open.
+- **Not done:** nothing synced; #478 not merged; the 17.4 and 18.2 cases not answered. [USER] deployed efni `7cd5eeec1` on 15 December (#1009's entry); it changes nothing under `books/` and nothing the reader serves. Measured over HTTPS while writing this: the editing server's `ui-strings.js`, `segment-editor.js` and `localization-editor.js` equal `7cd5eeec1`'s byte for byte and differ from `d2b20edd3`'s; control, a made-up `/js/` path returns 404.
+- **Next:**
+  - **[USER]'s:** a written answer, fix or accept, for 17.4's two names and for 18.2's label; the merge of vefur #478 for the one deploy; the sync date, then the teachers' message a few days before it; the written lift of the hold; then the sync with the one vefur deploy.
+- **Dashboard:** o05 and the "other" card follow this entry, as roll dk, built on roll dj.
+- **This entry is on `docs/register-2026-12-14-group5-merged`** (#1008), above its other entries. It was written after #1009's entries of 14 and 15 December, so whichever PR merges second keeps this one on top. Docs only; merge it just before the next deploy, as a merge commit.
+
 ### ⏭ 2026-12-15, early (#1003, #1004 and #997 are merged on [USER]'s word, in that order, each as a merge commit at its re-tested head, and [USER] deploys them; the first deploy since `d2b20edd3` that carries server code) — RECORDS THREE MERGES AND A DEPLOY
 
 - **[USER], 2026-12-15:** "Merge #1003, #1004 and #997 now, in that order, each as a merge commit pinned with --match-head-commit, rechecking each against the moved main before the next, and tell the release session. Don't deploy."
@@ -144,6 +245,79 @@
 - **Dashboard:** o29 records the merges and keeps its two open decisions; o05, s32, s33 and the skerfur card follow this entry too. All as roll di, built on roll dh.
 - **This entry is on `docs/register-2026-12-14-982-983-editor-retest`**, opened from `main` at `9ba5974a5`. It goes where #1008's entries go, so whichever of the two merges second takes both, in date order. ⚠️ It merges as a merge commit, never squashed.
 
+### ⏭ 2026-12-14, night, latest (decision 28's preview is built: `d2b20edd3`'s chemistry on vefur `main` (`74f4bf2`), served locally, with a private review page of 16 pages to open, each with a choice and a comment; one page case ruled fix on 12 December still shows: three English glosses printed twice in 14.1 and 19.2, which #990 took out of efni's HTML and the reader puts back; nothing synced) — RECORDS THE PREVIEW AND A FINDING; ANNOTATES THREE OLDER LINES
+
+- **Asked, [USER], 2026-12-14:** "Build the preview for decision 28: a review page with the ~15 pages to open on the final version, with a choice and comment per page saved in it." Then: "Yes: record the preview and the doubled-gloss finding in the register on #1008's branch and roll the dashboard as dh after the peer's after message."
+- **The preview:** a detached vefur worktree at `74f4bf2` (vefur `main`, with #468 and #470 to #474), with chemistry synced from a clean checkout of efni `d2b20edd3` (on `main`; nothing under `books/` has changed since). `npm run build` gives 0 errors and 38 warnings, each "Section renamed but not redirected" for a slug-map rename whose old page was never live. `vite preview` serves it on `127.0.0.1:4191`, only while the session that started it runs; the restart command is on the review page. The 8 December preview worktree is untouched.
+- **The review page** is a private artifact; [USER] has its URL, which stays out of the repo. Its 16 pages come in four groups: the website's own pages (3), the five pictures ruled fix on 12 December (5), text and pictures changed since 8 December (5), and the new reader code at work (3). Each page has three choices (looks right; a note, not blocking; blocking, hold the sync) and a comment, saved in the page's own store. The answer for decision 28 is one sentence: "no blocking note", or the pages that block.
+- **Checked on the preview, so not on the page.** Instruments and records are off-repo under `~/.cache/namsbokasafn-audit/2026-12-14-preview/`.
+  - **Served content:** 2,503 of the release's 2,504 chemistry files are served byte for byte (sha256 over HTTP). The one left out is `chapters/.gitkeep`, which the sync does not copy. Controls: 17.3 is served with `d2b20edd3`'s bytes, not `d966748d0`'s, and a made-up content file returns 404.
+  - **„Tilkynna villu“:** the banner's report link (`aside.preview-banner a.preview-banner__report`) is on all 216 chapter pages: 114 sections, 21 introductions, 21 glossaries, 18 key-equation pages, 21 summaries and 21 exercise pages. Control: the front page, the book's home page, the licence page and the teachers' page lack it. A first count, keyed on the wrong element, found it on 0 pages; the count above is keyed on the banner's own element.
+  - **Old addresses:** all 22 chemistry rows of vefur's redirect list land on their new page, in Chromium. Control: a made-up address in chapter 16 shows „Síða fannst ekki“.
+  - **The other page case ruled fix on 12 December,** 20.1's page count moving while it is read: 53 page turns in paged reading (`?lestur=sidur`), and the count never moves, by the 12 December evidence's `pagecount.mjs`.
+  - **17.3 and 17.4** write katóða and anóða as ruled, with no bakskaut or forskaut. 17.4's heading is „Spenna, frjáls orka og jafnvægi“ at `15e2d9865`, `d966748d0` and `d2b20edd3` alike.
+  - **At 390 px,** 17.1 has no formula cut at the edge, since each wide formula sits in a scroll box; live cuts 50. **The dark theme** applies, and 20.1's small structural formula opens when tapped, on a white ground (vefur #474). Whether live opens it was not measured: the live probe found that picture drawn 0×0, not yet loaded.
+  - **Print, A4 width:** 2.3's Tafla 2.4 prints whole in smaller type, and 37 of its 37 formulas print.
+- 🔴 **One page case ruled fix on 12 December still shows: three English glosses printed twice.** 14.1 reads „tvíhegða (e. amphiprotic) (e. amphiprotic)“, and the same for amphoteric. 19.2 reads „klóefni (e. chelate) (e. chelate, borið fram „KEY-late“)“. Live prints each once.
+  - **Measured on the page as the reader draws it,** across all of chemistry: of the 97 terms the reader adds English to, these 3 show it twice, and no other page does, the key-terms pages included.
+  - **Why #990's check did not see it.** #990 took the English out of the term in efni's HTML, and its check read efni's HTML. In the release each of the three is `<dfn class="term" data-en="…">`, with the gloss after the element, as the Fable text writes it. The reader (vefur `src/lib/actions/glossaryTerms.ts`) appends „ (e. …)“ inside any `dfn.term[data-en]` whose own text does not end in a gloss, so the page shows two. Live's pages carry no `data-en`, so live adds none. Turning off „Enskt heiti hugtaka“ in the reader's settings hides the added copy.
+  - **[USER]'s ruling of 12 December, fix, stands** unless [USER] accepts the case in writing. By the display-case rule, a case live lacks is fixed or accepted in writing before the sync.
+  - **Two routes, neither paid.** (a) efni's render leaves `data-en` off a term the text already glosses, and chapters 14 and 19 are rendered again: an efni PR, which the sync carries. It changes chemistry's pages, so group 5's checks are asked for again at the new commit (the group 5 entry below). (b) The reader also looks at the text right after a term: a vefur PR, which the one deploy carries; efni's pages stay as they are. Either way the touched pages need a fresh look before the sync. The route is [USER]'s.
+- **Not done:** nothing synced; nothing deployed since `d2b20edd3`; the gloss case not fixed; [USER]'s look at the 16 pages not yet taken.
+- **Next:**
+  - **[USER]'s:** the look at the 16 pages on the review page (28); a route for the gloss case, or its written acceptance; the sync date, then the teachers' message a few days before it; the written lift of the hold; then the sync with the one vefur deploy. An efni deploy of `main` whenever [USER] wishes.
+  - **Apart from the release:** as in the entry below.
+- **Dashboard:** o05 and the "other" card follow this entry, as roll dh, built on roll dg.
+- **This entry is on `docs/register-2026-12-14-group5-merged`** (#1008), with the two entries below. Docs only; merge it just before the next deploy, as a merge commit.
+
+### ⏭ 2026-12-14, night, later (the teachers' message, decision 29, is drafted in Icelandic and [USER] has reviewed it; it waits for the sync date and is [USER]'s to send; nothing synced) — RECORDS THE DRAFT
+
+- **Asked, [USER], 2026-12-14:** "Draft the teachers' message (decision 29) in Icelandic for me to review, announcing the chemistry release a few days before the sync." Then: "Keep the Villur sentence as written. Put the sync date as [dagsetning] for now, sign it [with [USER]'s first name], save it as drog-2.md, then record in the register on #1008's branch that the teachers' message is drafted and roll the dashboard as dg."
+- **The draft is off-repo, not committed:** `drog-2.md` beside its source notes. It is [USER]'s message to send, a few days before the sync (decision 29: "one short message a few days before"). The sync date is still the placeholder `[dagsetning]`.
+- **What it tells teachers,** each point re-measured at `d2b20edd3` against the live copy (byte-identical to the live site in all 256 files) before it went in:
+  - **The text:** almost every page's text changes, now credited as „vélþýðing yfirfarin af gervigreind“ (vefur #468's wording); teachers have not yet reviewed it, and that review starts in January. Measured: 211 of the 225 pages at an unchanged address differ in visible text, and 26 more are renamed.
+  - **Terms:** four renamed headings as examples, live → release: frumeind → atóm (chapter 2's title, „Atóm, sameindir og jónir“, from efni's `status.json`), kolvetni → vetniskolefni (20.1), hraðajöfnur → hraðalögmál (12.3), rafefnafrumur → galvaníker (17.2). The terms may still change in review.
+  - **Pictures:** the Icelandic text in most pictures is reworked, and a few are new in Icelandic. Measured: 676 translated pictures shown on a page differ from live, in every chapter and the appendices. Live already shows 691 translated pictures (the release 701), so the message does not say pictures are newly in Icelandic.
+  - **Addresses:** 20 sections get a new address. Old links redirect and the reader's bookmarks follow (vefur `sectionRenames.ts`). Chapter and section numbers stay; every rename keeps its number.
+  - **Highlights:** a highlight finds its place by its exact words (vefur `textAnchor.ts`), so where the text changed its colour goes from the page, while the marked text and notes stay under „Athugasemdir“.
+  - **Errors:** check doubtful points against the English original, and report with „Tilkynna villu“ or by replying.
+- ⚖️ **[USER] kept the „Villur“ sentence as written (2026-12-14).** It asks readers to check doubtful points against the English original, which goes further than the reader's banner (that names only translation errors). This bears on the notice-duty question vefur #468 left to [USER]; the teachers' message is where [USER] chose to say it. The banner is unchanged.
+- **Not verified:** that every chemistry section shows „Tilkynna villu“ after the sync. It shows on every section the table of contents marks as not reviewed, which should be all of chemistry. ✏️ *2026-12-14, night, latest: verified on the preview of `d2b20edd3`, on all 216 chapter pages, with pages that lack the banner as the control (the entry above).*
+- **Not done:** nothing synced; the message not sent; nothing deployed since `d2b20edd3`.
+- **Next:**
+  - **[USER]'s:** the preview (28); the sync date, then sending the message a few days before it; the written lift of the hold; then the sync with the one vefur deploy. An efni deploy of `main` whenever [USER] wishes.
+  - **Apart from the release:** the editor batch, by 22 December and at the latest 28 December, each re-tested on `main` first.
+- **Dashboard:** o05 and the "other" card follow this entry, as roll dg, built on roll df.
+- **This entry is on `docs/register-2026-12-14-group5-merged`** (#1008), with the entry below. Docs only; merge it just before the next deploy, as a merge commit.
+
+### ⏭ 2026-12-14, night (#1006, #985 and #1007 merged on [USER]'s word once CI passed, each as a merge commit at its checked head; `main` is `ba6b9985a`, which changes nothing under `books/` since `d2b20edd3`; nothing deployed; nothing synced) — RECORDS THE MERGES
+
+- **Asked, [USER], 2026-12-14:** "Once CI is green, merge #1006 and #985 as merge commits and #1007 however you like, then record the merges in the register and roll the dashboard as df after the peer's after message."
+- **CI at each checked head, before the merge:** every check passed.
+  - #1006 at `596aee0c2`: lint, test, e2e and audit.
+  - #985 at `9d73d2215`: lint, test, e2e and audit.
+  - #1007 at `6aaf64191`: lint, test, e2e, audit and check-docs.
+- **Checked before merging:** every pair of the three merges cleanly (`git merge-tree`), and none touches `books/`.
+- **The merges,** each with `gh pr merge --merge --match-head-commit` at the head CI passed. #1007 is a merge commit too, though it could have merged any way.
+
+  | PR | Head | Merge commit | When (UTC) |
+  |---|---|---|---|
+  | #1006, the register entries and group 5's evidence and decision records | `596aee0c2` | `45167c421` | 18:27:43 |
+  | #985, the term-consistency measurement with its run at `d2b20edd3` | `9d73d2215` | `f611b9803` | 18:27:53 |
+  | #1007, the equation audit's header comment | `6aaf64191` | `ba6b9985a` | 18:28:04 |
+
+- **After merging:**
+  - `main` is `ba6b9985a`, and `git diff d2b20edd3 ba6b9985a -- books/` is empty. So the release's pages, and group 5's checks at `d2b20edd3`, still describe `main`'s chemistry, and the release checkout at `d2b20edd3` still holds the pages the sync takes.
+  - Every commit the register, the two group 5 decision records and the dashboard cite is in `main`: `0eec5986b`, `c2502a9bf`, `c876b17da`, `c5fc5a4b2`, `34186609d`, `2c0526b8d`, `b394a37eb`, `596aee0c2`, `ec99dde59` and `9d73d2215`.
+- ⚠️ **Production is still at `d2b20edd3`, three merges behind `main`.** Per CLAUDE.md § Content delivery, a push to `main` can strand the content backup until the next deploy. No code the server runs changed; #1007 changes a comment in a command-line tool. So the next efni deploy is [USER]'s to time; until then a content tick that has content to push may be rejected, and the deploy's rebase re-bases it.
+- **Not done:** nothing synced; nothing deployed since `d2b20edd3`; #982, #983 and the editor batch are not merged.
+- **Next:**
+  - **[USER]'s:** the preview (28); the teachers' message (29), which Claude drafts in Icelandic first; the written lift of the hold; then the sync with the one vefur deploy. An efni deploy of `main` whenever [USER] wishes; it does not hold the release up.
+    ✏️ *2026-12-14, night, later: the teachers' message is drafted (the ⏭ 2026-12-14, night, later entry, above).*
+  - **Apart from the release:** the editor batch, by 22 December and at the latest 28 December, each re-tested on this `main` first.
+- **Dashboard:** o05 and the "other" card follow this entry, as roll df, built on roll de.
+- **This entry is on `docs/register-2026-12-14-group5-merged`,** a docs-only PR. Merge it just before the next deploy, since it puts production one more commit behind `main`.
+
 ### ⏭ 2026-12-14, evening, last ([USER] confirms that the 13 December answers on group 5 carry to `d2b20edd3` and rules that the equation audit's scope changes nothing; a superseding decision record; #985 ready for review; the equation audit's header fixed as PR #1007; nothing synced) — RECORDS [USER]'S TWO ANSWERS
 
 - **[USER], 2026-12-14:** "Yes: my 13 Dec answers carry to d2b20edd3, and the equation audit's scope changes nothing. Write the superseding decision record on #1006's branch, then mark #985 ready for review and open the small PR fixing the equation audit's header comment."
@@ -155,8 +329,10 @@
   - It documents `--book`, which the parser reads, and says `--fix-check` is accepted and changes nothing; no code reads it.
   - Comment only. The tool's output on `efnafraedi-2e` is byte-identical before and after, and with and without `--fix-check`. eslint, prettier and `docs:check` pass. Nothing cites it by hash, so it may merge any way.
 - **Not done:** nothing synced; #985, #1006 and #1007 are not merged; #982, #983 and the editor batch are not merged.
+  ✏️ *2026-12-14, night: #1006, #985 and #1007 are merged, as merge commits (the ⏭ 2026-12-14, night entry, above).*
 - **Next:**
   - **[USER]'s:** the preview (28); the teachers' message (29), which Claude drafts in Icelandic first; the written lift of the hold; then the sync with the one vefur deploy. #985, #1006 and #1007 whenever [USER] wishes; none holds the release up.
+    ✏️ *2026-12-14, night: #985, #1006 and #1007 are merged on [USER]'s word (the ⏭ 2026-12-14, night entry, above).*
   - **Apart from the release:** the editor batch, by 22 December and at the latest 28 December, each re-tested on this `main` first.
 - **Dashboard:** o05 and the "other" card follow this entry, as roll de, built on roll dd.
 - **This entry is on `docs/register-2026-12-14-release-batch-deployed`** (#1006). ⚠️ #1006 merges as a merge commit, never squashed.
@@ -1039,7 +1215,7 @@
   - The wording is provisional, as all of chemistry's wording is (CLAUDE.md § Chemistry's wording rulings are provisional), and is recorded as rulings in `tools/lib/figure-sidecar-rulings.js`.
 - **Built** on `fix/chem-display-rulings-2026-12-12`, cut from `c89d2f6ee`, 0 ISK. If you read this on `main`, its PR has merged. ✏️ *2026-12-12, later: merged as `8e4a778e0` (the ⏭ 2026-12-12 entry for #990's and #994's merge).*
   - **Pictures:** 153 drawn again (135 with new words, 14 with only a new line break or spacing, 4 where only a table entry or the source drawing changed; the five pictures ruled on later are among the 135), and two retired to OpenStax's own (6.21's orbital shapes, and Exercise 02 in chapter 12's answers). How the drawing tool changed, and why its version did not: figure register ㉓.
-  - **Pages:** a term that the text already glosses no longer gets a second gloss (14.1 twice, 19.2 once); and a picture outside a figure now takes its declared height from the drawing's unrounded size, which moved 175 heights by 1 or 2 px. Three more heights changed because MassSpec, Hlevels and 4.3's second mole-ratio chart are made from another drawing.
+  - **Pages:** a term that the text already glosses no longer gets a second gloss (14.1 twice, 19.2 once); and a picture outside a figure now takes its declared height from the drawing's unrounded size, which moved 175 heights by 1 or 2 px. Three more heights changed because MassSpec, Hlevels and 4.3's second mole-ratio chart are made from another drawing. ✏️ *2026-12-14, night: the first point holds for efni's HTML only. The reader adds the English back inside the term, so the page still shows two (the ⏭ 2026-12-14, night, latest entry).*
   - **Found and left alone:** a picture inside a figure still rounds its width and its height separately. 12 of the 701 published drawings are declared more than half a pixel off, the worst 0.93 (12.4's AmDecomK). It is older than the branch, and no section's page count moved for it in the preview.
   - **Not changed:** the Fable text, the pure MT, the study units and every address. `study-freeze.js check` passes.
 - **The website's checks, started at 15:01Z to 15:04Z,** each against efni's `main` of that hour. All five fail, on the same single test and nothing else: `e2e/pagination.spec.ts:341`, "the page count does not change while a page is read" (section 20.1, page 8: "af 13" becomes "af 14"). The security and the lint-and-test jobs passed in all five. ✏️ *2026-12-13: run again against `d966748d0`: all five pass, this test included (the ⏭ 2026-12-13 entry for the `d966748d0` deploy).*
@@ -1630,7 +1806,7 @@
     - The graduated cylinders (`CylRebar`) carry the 28 June repair and render clean in Chromium; the copy from before the repair, as the control, shows the old corruption.
     - Labels are cut at the figure edge (57 flagged; of the six worst, five are real cuts), and labels are drawn over other labels (`VapPress1`, and `HPerDcmp` in §12.4, newly translated).
     - 33 labels in 21 figures use a word a ruling says to avoid.
-    - §14.1's amphiprotic and amphoteric are now one word, *tvíhegða*, each with its English term shown twice; §19.2's *klóefni* shows two glosses. The cause is the Fable layer's added brackets, and that layer changes only by a new recorded run.
+    - §14.1's amphiprotic and amphoteric are now one word, *tvíhegða*, each with its English term shown twice; §19.2's *klóefni* shows two glosses. The cause is the Fable layer's added brackets, and that layer changes only by a new recorded run. ✏️ *2026-12-14, night: the second copy comes from our own code, not from the Fable text, as the 12 December ruling found. #990 removed efni's copy, and the reader still adds one (the ⏭ 2026-12-14, night, latest entry).*
     - Key terms where one Icelandic word now stands for two English terms: new *rúmhverfur* and *tvíhegða*; *massaprósenta* and *styrkur* already on live.
   - **Images:** 12 groups. For example, 619 translated figures are drawn at their print size, which is [USER]'s 19 September ruling. Also: 26 English pictures swapped for translated figures, 7 translated figures retired to the English original, and inline images left-aligned.
   - **Better than live, no verdict needed:** 49 rows, such as 41 blocks that scroll less than on live.
