@@ -82,7 +82,7 @@ When you encounter a term that seems wrong or unclear:
 1. Check [terminology.md](terminology.md)
 2. Check the glossary in `glossary/terminology-en-is.csv`
 3. Search [Íðorðabankinn](https://idord.arnastofnun.is/)
-4. If still unsure, add an editor note on the segment and flag for discussion
+4. If still unsure, ask the Head Editor
 
 ---
 
@@ -160,11 +160,6 @@ Before submitting your review:
 
 ### Questions and Communication
 
-**During review:**
-- Add editor notes directly on segments in the segment editor
-- Mark urgency in your notes: [QUESTION], [URGENT], [DISCUSS]
-
-**For broader issues:**
 - Contact the Head Editor
 - Terminology discussions should be documented at `/terminology`
 

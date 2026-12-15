@@ -160,7 +160,7 @@ Before running it, read `sources.py`'s `resolve_detail` and `load_trees` signatu
 
 ```bash
 cd /home/siggi/dev/repos/namsbokasafn-efni/experiments/figure-text-translation
-SP=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-build
+SP=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-build
 mkdir -p $SP
 FIGTEXT_PYLIBS=./pylibs python3 -u evidence/2026-09-17-c4-build/instruments/svg_arms.py --label before --twice --keep $SP/svg-keep \
   > evidence/2026-09-17-c4-build/reports/before/svg-arms.log 2>&1; tail -8 evidence/2026-09-17-c4-build/reports/before/svg-arms.log
@@ -644,7 +644,7 @@ Expected: every check `PASS` (or `SKIP 6` only if the source tree is absent — 
 
 ```bash
 cd /home/siggi/dev/repos/namsbokasafn-efni/experiments/figure-text-translation
-SP=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-build
+SP=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-build
 mkdir -p $SP && cp strip-text.py $SP/strip-text.golden.py
 # Mutation: stop keeping state (drop allowlisted ops like the shipped rule)
 python3 - <<'EOF'
@@ -696,7 +696,7 @@ git commit -m "fix(figures): §C140 ④ — the strip keeps graphics state set i
 
 Start from a copy of `evidence/2026-09-16-c4-explore/instruments/driver_render.py` and `strip_variants.py`, and change exactly these things (read both files fully first):
 1. **Arms by whole module, never by replacing a function.** Load two modules with `importlib.util.spec_from_file_location`: `BEFORE` from `instruments/strip_text_before.py`, `AFTER` from `experiments/figure-text-translation/strip-text.py`. The variants are `BEFORE` (call `BEFORE.strip_text(pdf)`) and `AFTER` (call `AFTER.strip_text(pdf)`); no PERSIST/NONTEXT. A `TextObjectOperatorRefused` from AFTER is recorded as `status: refused` with the message, never swallowed.
-2. **Paths:** SCRATCH = `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-build/render`; results to `reports/after/render-results.jsonl` in this evidence folder; crops (only for figures that change) to SCRATCH, with the combustion and Egeom stacks copied into `reports/after/crops/`.
+2. **Paths:** SCRATCH = `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-build/render`; results to `reports/after/render-results.jsonl` in this evidence folder; crops (only for figures that change) to SCRATCH, with the combustion and Egeom stacks copied into `reports/after/crops/`.
 3. **Population:** read `population.py`'s builder, but take the census TSV and summary.tsv paths from the frozen exploration folder (`evidence/2026-09-16-c4-explore/census/figures-with-nontext-in-bt.tsv`) and this build's `reports/before/summary.tsv`; 533 figures.
 4. **Keep:** the SERIALISER control (BEFORE stripped twice, 0 px), the PLANTED control (a drawn rectangle detected), the per-figure "direction toward source" measurement for changed figures, and the `DONE n=` terminal line.
 
@@ -808,7 +808,7 @@ Write the three outputs into `reports/after/keys-identity.txt`.
 
 ```bash
 cd /home/siggi/dev/repos/namsbokasafn-efni/experiments/figure-text-translation
-SP=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-build
+SP=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-build
 FIGTEXT_PYLIBS=./pylibs python3 -u evidence/2026-09-17-c4-build/instruments/svg_arms.py --label after --keep $SP/svg-keep \
   > evidence/2026-09-17-c4-build/reports/after/svg-arms.log 2>&1; tail -8 evidence/2026-09-17-c4-build/reports/after/svg-arms.log
 python3 - <<'EOF'
@@ -836,7 +836,7 @@ Python: the nine-suite loop from Task 2 Step 7, output to `reports/after/python-
 
 ```bash
 cd /home/siggi/dev/repos/namsbokasafn-efni
-SP=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-build
+SP=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-build
 timeout 3000 npx vitest run --reporter=json --outputFile=$SP/vitest-after.json > $SP/vitest-after.out 2>&1; echo "exit=$?"
 node experiments/figure-text-translation/evidence/2026-09-16-c7-build/instruments/npm_compare.cjs 2>/dev/null | head -1 || true
 ```

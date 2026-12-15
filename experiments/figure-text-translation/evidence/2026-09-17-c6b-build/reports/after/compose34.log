@@ -1,4 +1,4 @@
-tree=/home/siggi/dev/repos/namsbokasafn-efni composer_dir=/home/siggi/dev/repos/namsbokasafn-efni/experiments/figure-text-translation out=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/a901acde-477b-4e70-a45e-0244553d346e/scratchpad/c6b/after figures=34 skip_prep=True
+tree=/home/siggi/dev/repos/namsbokasafn-efni composer_dir=/home/siggi/dev/repos/namsbokasafn-efni/experiments/figure-text-translation out=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000012-0000-0000-0000-000000000012/scratchpad/c6b/after figures=34 skip_prep=True
 CNX_Chem_03_01_alsulfatemass_img         compose rc=0 secs=0.5
 CNX_Chem_03_01_aspirin                   compose rc=0 secs=0.5
 CNX_Chem_03_01_brain-ec0b                compose rc=0 secs=0.5

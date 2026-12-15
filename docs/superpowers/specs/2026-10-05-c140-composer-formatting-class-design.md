@@ -57,7 +57,7 @@
 
 ### [USER]'s verdicts, quoted verbatim from the register
 
-From the 2026-10-04 per-figure verdicts (review page `XDA4dwD64t7knou47KSawJ`):
+From the 2026-10-04 per-figure verdicts (review page):
 - `05_01_SolTherm1` — **fix-in-review**: *"Keep the June copy as base, align left for each split term and use Útblástursgufa for Exhaust steam."*
 - `05_02_FoodLabel` — **fix-in-review**: *"The June copy is better despite some layout problems. Here is the page with official instructions for labelling. A couple of images contain the correct phrases. https://www.mast.is/is/matvaelafyrirtaeki/merkingar/naeringargildi#hvad-a-ad-koma-fram-i-naeringaryfirlysingu"*
 - `05_03_Systemqw` — **fix-in-review**: *"Use June as base (the font on the symbols doesn't look right, it appears OpenStax uses sans serif in the lables, but serif in symbols and formulas). qout - qút qin - qinn won - wá wby - waf"*
@@ -66,7 +66,7 @@ From the 2026-10-04 per-figure verdicts (review page `XDA4dwD64t7knou47KSawJ`):
 - `14_02_phscale` — **fix-in-review**: *"Fix the wrapping as suggested. Bleach should be "bleikiklór"."*
 - `18_07_Nitrogen` — **fix-in-review**: *"Alignment in the current (new) image is fine, except for the superscript. […]"*
 
-From the 2026-10-04 22:14–22:23Z answers (review page `TUtuTf1uqJ8xWEysBETJeX`):
+From the 2026-10-04 22:14–22:23Z answers (review page):
 - phscale **problem**: *"(edik) is on the wrong line - moved down one / vatn is also on the wrong line"*.
 - Nitrogen **problem**: *"Ion charges are not in superscript"*.
 - FoodLabel R1 **"% af RDS (RDS is ráðlagður dagskammtur)"**; FoodLabel rows **apply**; FoodLabel bullets **yes**.

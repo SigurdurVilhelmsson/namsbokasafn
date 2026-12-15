@@ -11,7 +11,7 @@
 
 # AMENDMENT SET — full organic, the source refresh, the upstream lookups, and the licence-keyed guard
 
-Assembled 2026-08-17 from four design lanes. **Repo not modified** — `git status --porcelain` = 0 lines at start and finish. Everything below is proposed text for the controller to apply. Durable copy: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/6f742c16-4311-4f8c-9cfb-66b2a58b3234/scratchpad/assembly/AMENDMENT-SET-2026-08-17.md`
+Assembled 2026-08-17 from four design lanes. **Repo not modified** — `git status --porcelain` = 0 lines at start and finish. Everything below is proposed text for the controller to apply. Durable copy: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000010-0000-0000-0000-000000000010/scratchpad/assembly/AMENDMENT-SET-2026-08-17.md`
 
 ---
 

@@ -1,5 +1,5 @@
 import json, collections, sys
-S='/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore'
+S='/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore'
 out=[]
 def p(*a): out.append(' '.join(str(x) for x in a))
 C=[json.loads(l) for l in open(f'{S}/census/results.jsonl')]

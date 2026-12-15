@@ -18,7 +18,7 @@
 - **Out-of-scope finds** (anything not server/editor) → register (`docs/plans/2026-06-28-pipeline-architecture-implementation-plan.md`) + memory. (Design §4.5)
 - **Ops gates on the fan-out:** check `agents_error` and the journal before trusting any empty result; grep transcripts for `"type":"fallback"`; main session hand-spot-checks top findings. (Design §5)
 - **Model/effort:** subagents inherit the session model (Fable 5). Finders + synth `effort:'high'`; skeptics `medium`; mechanical stages `low`.
-- **Scratchpad root for intermediate artifacts:** `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/0f8a1aa0-d1bd-4b9c-a9e9-62f5c41fd512/scratchpad/server-review/` (referred to below as `SCRATCH/`).
+- **Scratchpad root for intermediate artifacts:** `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000002-0000-0000-0000-000000000002/scratchpad/server-review/` (referred to below as `SCRATCH/`).
 
 ---
 
@@ -58,7 +58,7 @@
 - [ ] **Step 1: Create the scratch directory and confirm a clean, correct starting environment**
 
 ```bash
-SCRATCH="/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/0f8a1aa0-d1bd-4b9c-a9e9-62f5c41fd512/scratchpad/server-review"
+SCRATCH="/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000002-0000-0000-0000-000000000002/scratchpad/server-review"
 mkdir -p "$SCRATCH"
 cd <repo>
 git status --short          # expect: clean (design doc + this plan already committed)

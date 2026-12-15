@@ -3,7 +3,7 @@
 import html, json
 from pathlib import Path
 
-S = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/6e86c963-0346-4f9d-9a80-00bb96f92a1f/scratchpad')
+S = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000009-0000-0000-0000-000000000009/scratchpad')
 rows = {json.loads(l)['basename']: json.loads(l) for l in (S / 't3/t3.jsonl').read_text().splitlines() if l.strip()}
 IMG = S / 't9/site/img'
 

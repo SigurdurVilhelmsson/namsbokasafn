@@ -5,7 +5,7 @@ import json, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
-SP = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/d293cd29-19d8-4ccc-a2b3-244bf111501b/scratchpad')
+SP = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000016-0000-0000-0000-000000000016/scratchpad')
 def dark(p):
     a = np.asarray(Image.open(p).convert('L')).astype(np.int16)
     return a < 128

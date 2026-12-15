@@ -5,7 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const REPO = '/home/siggi/dev/repos/namsbokasafn-efni/.claude/worktrees/c46-bundle';
-const S = '/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni--claude-worktrees-c46-bundle/65cf454c-c38e-4656-b54a-f1df1c1536f4/scratchpad';
+const S = '/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni--claude-worktrees-c46-bundle/00000008-0000-0000-0000-000000000008/scratchpad';
 const OUT = path.join(S, 'cut-extract');
 const { listStudyUnits } = require(path.join(REPO, 'server/lib/studyUnits.js'));
 const start = Number(fs.readFileSync(path.join(S, 'cut-extract-logs/start-epoch'), 'utf8')) * 1000;

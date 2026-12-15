@@ -60,7 +60,7 @@ Both controls ran first after each commit. The verifier re-ran them with its own
 - A value without `\n` composes byte-identically with and without `7af1d82`.
 - Each of the six arms rebuilds byte-identically from its inputs. The photo, the table frame, the arrow, circle 6 and the rules are byte-identical to `comb-ruled` in every arm.
 
-## Put to [USER] (rulings page `T2VLFfbLLFGQPq1fUT68u4`, new cards, 2026-10-05 evening)
+## Put to [USER] (rulings page, new cards, 2026-10-05 evening)
 - **R-15a2:** may the circle column move left with the bands (with an optional longer arrow)?
 - **R-15w:** under widening, the original wordings or the fallback wordings?
 - **R-15g2:** three lines (needs a spacing design) or the source's two lines?

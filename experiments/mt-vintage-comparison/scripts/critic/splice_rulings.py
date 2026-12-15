@@ -5,7 +5,7 @@ burden's corpus cache, then counts ruling breaks (NEW carries the ruling target,
 ruling fixes in the spliced segments. Read-only."""
 import sys, json, re, importlib.util, collections
 sys.dont_write_bytecode = True
-HERE = '/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/c32360c3-1089-4c20-a265-f77815e24ff3/scratchpad/plan-facts'
+HERE = '/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000014-0000-0000-0000-000000000014/scratchpad/plan-facts'
 spec = importlib.util.spec_from_file_location('mcopy', HERE + '/critic/measure_copy.py')
 M = importlib.util.module_from_spec(spec); spec.loader.exec_module(M)
 C = json.load(open(HERE + '/burden/corpus.json'))

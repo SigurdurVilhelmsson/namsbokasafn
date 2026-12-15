@@ -181,8 +181,9 @@ Above the table, filters narrow the list by what to show (*Sýna*), by status (*
 |------|--------------|
 | Ctrl+S | Save the open edit |
 | Ctrl+Enter | Save the open edit and open the next segment that has no edit or confirmation yet, skipping rows the filters hide. If the text is unchanged, nothing is saved, and the editor points you to Ctrl+Shift+Enter instead. Head editors and admins: outside an edit box, it moves to the next edit you may approve, without approving anything. |
-| Esc | Throw away unsaved text (the editor asks first); press again to close the edit pane |
-| Ctrl+Shift+Enter | Confirm and move on: confirms the highlighted segment's starting text and moves to the next one that can be confirmed. If no segment is highlighted, the first press highlights the next one. Segments that already have an edit or a confirmation are skipped. |
+| Esc | Close the term box if it is open. Otherwise: Throw away unsaved text (the editor asks first); press again to close the edit pane |
+| Enter | Opens the highlighted segment for editing, or the one you clicked. It does nothing while a field, button or list is active. |
+| Ctrl+Shift+Enter | Confirm and move on: confirms the highlighted segment's starting text and moves to the next one that can be confirmed. If no segment is highlighted, the first press highlights the next one. Segments that already have an edit or a confirmation are skipped. If you are in an open segment, that segment is the one confirmed, unless it holds unsaved text. Segments the filters hide are skipped. |
 
 ### Formatting Markers
 
@@ -334,8 +335,7 @@ uses. Where two answers are equally good, both are listed. Click a result to ins
 word into the edit box. *Ekkert fannst* means nothing was found.
 
 Highlighted terms in the text open a popup with their translations and a link to Orðasafn
-(*Opna í orðasafni →*). If you think a term is wrong or missing, add an editor note on the segment
-and tell a head editor.
+(*Opna í orðasafni →*). If you think a term is wrong or missing, tell a head editor.
 
 ### The Book's Glossary (Orðasafn bókar)
 
@@ -406,7 +406,7 @@ You can submit feedback about:
 ### "I don't know how to translate this term"
 
 1. Use the term lookup in Ritill (*Fletta upp hugtaki…*), or search **Orðasafn**
-2. If the term is not there, or you doubt it, add an editor note on the segment and ask a head editor
+2. If the term is not there, or you doubt it, ask a head editor
 3. Head editors decide the book's terms in **Orðasafn bókar**
 
 ### "The starting text is very wrong"
@@ -438,7 +438,7 @@ If a module will not open and the editor says „Texti gervigreindar fyrir þess
 
 ### Getting Help
 
-1. **Translation questions** — Add an editor note on the segment
+1. **Translation questions** — Ask a head editor
 2. **Terminology questions** — Ask a head editor
 3. **Technical problems** — Contact the admin
 4. **General questions** — Ask at the team meeting

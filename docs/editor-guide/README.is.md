@@ -182,8 +182,9 @@ Fyrir ofan töfluna eru síur: hvað á að sýna (*Sýna*), staða (*Staða*: �
 |---|---|
 | Ctrl+S | Vista breytinguna sem er opin |
 | Ctrl+Enter | Vista breytinguna sem er opin og opna næsta textabút sem hefur hvorki breytingu né staðfestingu, en sleppa línum sem síurnar fela. Ef textinn er óbreyttur er ekkert vistað og ritillinn bendir þér á Ctrl+Shift+Enter í staðinn. Aðalritstjórar og stjórnendur: utan textareits færir hann bendilinn að næstu breytingu sem þú mátt samþykkja, án þess að samþykkja neitt. |
-| Esc | Henda óvistuðum texta (ritillinn spyr fyrst); ýttu aftur til að loka breytingarglugganum |
-| Ctrl+Shift+Enter | Staðfesta og halda áfram: staðfestir texta auðkennda textabútsins og fer í þann næsta sem hægt er að staðfesta. Ef enginn textabútur er auðkenndur er sá næsti auðkenndur fyrst. Textabútum sem þegar hafa breytingu eða staðfestingu er sleppt. |
+| Esc | Loka hugtakaglugganum ef hann er opinn. Annars: Henda óvistuðum texta (ritillinn spyr fyrst); ýttu aftur til að loka breytingarglugganum |
+| Enter | Opnar auðkennda textabútinn til breytinga, eða þann sem þú smelltir á. Virkar ekki þegar reitur, hnappur eða listi er virkur. |
+| Ctrl+Shift+Enter | Staðfesta og halda áfram: staðfestir texta auðkennda textabútsins og fer í þann næsta sem hægt er að staðfesta. Ef enginn textabútur er auðkenndur er sá næsti auðkenndur fyrst. Textabútum sem þegar hafa breytingu eða staðfestingu er sleppt. Ef þú ert í opnum textabút er það hann sem er staðfestur, nema þar sé óvistaður texti. Textabútum sem síurnar fela er sleppt. |
 
 ### Sniðmerki
 
@@ -334,8 +335,7 @@ notar. Þar sem tveir kostir eru jafngóðir eru báðir sýndir. Smelltu á ni�
 íslenska orðið inn í textareitinn. *Ekkert fannst* þýðir að ekkert fannst.
 
 Auðkennd hugtök í textanum opna glugga með þýðingum sínum og tengli á Orðasafn
-(*Opna í orðasafni →*). Ef þér finnst hugtak rangt eða vanta, bættu við athugasemd við textabútinn
-og láttu aðalritstjóra vita.
+(*Opna í orðasafni →*). Ef þér finnst hugtak rangt eða vanta, láttu aðalritstjóra vita.
 
 ### Orðasafn bókar
 
@@ -406,7 +406,7 @@ Síðan **Ábendingar** er opið eyðublað — engin innskráning nauðsynleg �
 ### „Ég veit ekki hvernig ég á að þýða þetta hugtak“
 
 1. Notaðu hugtakaleitina í Ritli (*Fletta upp hugtaki…*), eða leitaðu í **Orðasafni**
-2. Ef hugtakið finnst ekki, eða þú ert í vafa, bættu við athugasemd við textabútinn og spurðu aðalritstjóra
+2. Ef hugtakið finnst ekki, eða þú ert í vafa, spurðu aðalritstjóra
 3. Aðalritstjórar ákveða hugtök bókarinnar í **Orðasafni bókar**
 
 ### „Textinn sem ég fékk er mjög rangur“
@@ -438,7 +438,7 @@ Ef eining opnast ekki og ritillinn segir „Texti gervigreindar fyrir þessa ein
 
 ### Að fá hjálp
 
-1. **Spurningar um þýðingar** — Bættu við athugasemd við textabútinn
+1. **Spurningar um þýðingar** — Spurðu aðalritstjóra
 2. **Spurningar um hugtök** — Spurðu aðalritstjóra
 3. **Tæknileg vandamál** — Hafðu samband við stjórnanda
 4. **Almennar spurningar** — Berðu þær upp á teymisfundi

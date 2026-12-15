@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from segs import *
 from norm import *
 HERE = os.path.dirname(os.path.abspath(__file__))
-THEIRS = '/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/c32360c3-1089-4c20-a265-f77815e24ff3/scratchpad/plan-facts/carryover/classification.jsonl'
+THEIRS = '/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000014-0000-0000-0000-000000000014/scratchpad/plan-facts/carryover/classification.jsonl'
 D = load(); A = json.load(open(os.path.join(HERE, 'raw', 'astrans.json')))
 files = {}
 for p in D['new']['en']:

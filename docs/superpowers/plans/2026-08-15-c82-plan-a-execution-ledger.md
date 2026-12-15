@@ -50,7 +50,7 @@ tools/__tests__/inject-roundtrip.test.js
 tools/__tests__/inject-roundtrip-corpus.test.js
 ```
 **Backed up outside the repo** at
-`/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/ece90853-6bda-4e9d-a45b-89665a105464/scratchpad/task9-draft/`
+`/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000017-0000-0000-0000-000000000017/scratchpad/task9-draft/`
 (plus a copy of this ledger). That directory survives `git clean`; `/tmp` does not survive a reboot.
 
 **What is known about them:** written by `impl-task9`, which then **died** without committing, verifying, or reporting. Verified since, by the controller only: they are textually faithful to the brief, and `npx vitest run tools/__tests__/inject-roundtrip.test.js` passes **5/5**. **Nothing else has been checked** — the corpus sweep, the mandatory discrimination check, the full suite, lint/format, the commit and the report are all still owed.

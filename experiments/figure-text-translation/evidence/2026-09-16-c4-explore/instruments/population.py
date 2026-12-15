@@ -11,7 +11,7 @@ from pathlib import Path
 
 FIGTEXT = Path('/home/siggi/dev/repos/namsbokasafn-efni/experiments/figure-text-translation')
 SUMMARY_TSV = FIGTEXT / 'evidence/2026-09-16-c7-build/reports/after/summary.tsv'
-SCRATCH = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore')
+SCRATCH = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore')
 NONTEXT_TSV = SCRATCH / 'census/figures-with-nontext-in-bt.tsv'
 
 

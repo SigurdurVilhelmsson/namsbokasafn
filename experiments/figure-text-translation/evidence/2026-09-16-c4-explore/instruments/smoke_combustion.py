@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import strip_variants as sv  # noqa: E402
 import render_diff as rd  # noqa: E402
 
-SCRATCH = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore')
+SCRATCH = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore')
 SRC = Path('/home/siggi/dev/repos/Myndir/chemistry-2e/base/Ch_04/Source_File/CNX_Chem_04_05_combustion.pdf')
 TMP = SCRATCH / 'render' / 'pdf_tmp' / 'smoke_combustion'
 TMP.mkdir(parents=True, exist_ok=True)

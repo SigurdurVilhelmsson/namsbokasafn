@@ -1,4 +1,4 @@
-# compare before=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/a901acde-477b-4e70-a45e-0244553d346e/scratchpad/c6b/census-before after=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/a901acde-477b-4e70-a45e-0244553d346e/scratchpad/c6b/census-stripped
+# compare before=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000012-0000-0000-0000-000000000012/scratchpad/c6b/census-before after=/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000012-0000-0000-0000-000000000012/scratchpad/c6b/census-stripped
 items whose rendered length changed, by path: {}
 non-layout items whose rendered length changed: 0
 layout items changed WITH a kern pair: 0; WITHOUT one: 0

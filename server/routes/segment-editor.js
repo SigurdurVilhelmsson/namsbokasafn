@@ -171,9 +171,11 @@ const { readableLogBooks } = require('../lib/activityScope');
 const { PASS1_CATEGORIES: VALID_CATEGORIES, VALID_TRACKS } = require('../constants');
 const {
   figureReviewClosed,
+  pipelineHold,
   refuseHeldForNonAdmins,
   rolesRefused,
 } = require('../lib/heldBookWrites');
+const { faithfulWriteHold } = require('../lib/applyHold');
 const { refuseClosedBookForNonAdmins } = require('../lib/editorScope');
 const userService = require('../services/userService');
 const { lookupBookTerms } = require('../services/bookTermLookup');
@@ -524,6 +526,10 @@ router.get(
         otherPendingSegments: rows.otherPendingSegments,
         // The reader's own latest "Merkja sem lokið" in this unit (register §C222); never anyone else's.
         myLastDoneAt: lastDoneAt(req.user, req.params.book, req.chapterNum, req.params.moduleId),
+        // IR-09: the book's holds, from the functions the guards use, so the page hides the panels the server would
+        // refuse. Settings of the book: no time, nothing about a person. The apply hold refuses admins too.
+        pipelineRefusedFor: rolesRefused(pipelineHold, req.params.book),
+        applyHeld: faithfulWriteHold(req.params.book),
       });
     } catch (err) {
       if (err.code === 'FABLE_LAYER_MISSING') {

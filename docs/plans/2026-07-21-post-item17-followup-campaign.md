@@ -172,6 +172,57 @@
 - **Dashboard:** o05 and the "other" card follow this entry, as roll dk, built on roll dj.
 - **This entry is on `docs/register-2026-12-14-group5-merged`** (#1008), above its other entries. It was written after #1009's entries of 14 and 15 December, so whichever PR merges second keeps this one on top. Docs only; merge it just before the next deploy, as a merge commit.
 
+### ⏭ 2026-12-15, early (#1003, #1004 and #997 are merged on [USER]'s word, in that order, each as a merge commit at its re-tested head, and [USER] deploys them; the first deploy since `d2b20edd3` that carries server code) — RECORDS THREE MERGES AND A DEPLOY
+
+- **[USER], 2026-12-15:** "Merge #1003, #1004 and #997 now, in that order, each as a merge commit pinned with --match-head-commit, rechecking each against the moved main before the next, and tell the release session. Don't deploy."
+- **Merged:**
+  - #1003 (design 1) as `7e1e0337d` at 06:40:52Z, pinned to `6713ac94b`;
+  - #1004 (the Vista wordings) as `d59efff47` at 06:41:16Z, pinned to `5aa2ec166`;
+  - #997 (the Pass 2 save guard) as `7cd5eeec1` at 06:41:39Z, pinned to `093a66c77`.
+  - Each head is the one the entry below re-tested, and each is in `main`'s history. GitHub deleted the three branches; their local copies had nothing unpushed.
+- **Checked:**
+  - Before the first merge, the three merged in order onto `9ba5974a5` in a scratch commit differ from the re-test build only by #982's and #983's own change: the two diffs are byte-identical.
+  - Before each merge, the PR merged cleanly onto the `main` the previous merge had moved, both locally and on GitHub.
+  - After the last, `main`'s tree equals that scratch commit's tree.
+- **[USER], 2026-12-15:** "Deploy has been run on prod".
+- **Production serves `7cd5eeec1`'s editor scripts.** Checked over HTTPS, with no shell on the server:
+  - `/api/health` answers `ok`, every check ok.
+  - The three changed scripts under `/js/` (`ui-strings.js`, `segment-editor.js`, `localization-editor.js`) are byte-identical to `main`'s, and each differs from `d2b20edd3`'s. A nonsense path under `/js/` returns 404, as the control.
+  - ⚠️ **The limits:** the health check names no commit; a static file shows what is on disk, not that the server restarted. #1003's route and page sit behind sign-in and were not fetched.
+- ⚠️ **This deploy carries server code**, the first since `d2b20edd3`. The five merges between them changed only docs, evidence and one tool's header comment. These three change five files the server serves:
+  - `server/routes/segment-editor.js` and `server/views/segment-editor.html` (#1003);
+  - `server/public/js/segment-editor.js` and `server/public/js/ui-strings.js` (#1003 and #1004);
+  - `server/public/js/localization-editor.js` (#997).
+
+  Their tests and browser specs change too. There is no migration, no dependency or lockfile change, and nothing under `books/`.
+- **Next, [USER]'s:**
+  - the merges of #1008 and #1009, each as a merge commit;
+  - the two decisions the entry below lists.
+- **[USER], 2026-12-15:** "Yes: add a commit to #1009 recording the #1003, #1004 and #997 merges and that the next deploy carries server code, then roll the dashboard as dj after telling the release session. Don't merge."
+- **Dashboard:** s32, s33, o05 and the skerfur card follow this entry, as roll dj, built on roll di. The deploy is recorded in the same roll.
+- **This entry is on `docs/register-2026-12-14-982-983-editor-retest`** (#1009), above the night entry it follows. ⚠️ It merges as a merge commit, never squashed.
+
+### ⏭ 2026-12-14, night, after #1008's entries (#982 and #983 are merged on [USER]'s word, each as a merge commit at its checked head; the editor batch, #1003, #1004 and #997, passes a re-test on the current `main`, on a local build; nothing deployed) — RECORDS TWO MERGES AND A RE-TEST
+
+- **[USER], 2026-12-14:** "Merge #982 and #983 now with merge commits, each pinned with --match-head-commit, and tell the release session. Don't deploy."
+- **Merged:**
+  - #982 as `f59e39380` at 20:13:35Z, pinned to `34f0aac84`; #983 as `9ba5974a5` at 20:13:55Z, pinned to `8cda481dc`. Both heads are in `main`'s history. Before #983 merged, GitHub showed it clean against the `main` that #982 had just moved. GitHub deleted both branches; their local copies had nothing unpushed.
+  - **Still complete when merged:** on `ba6b9985a`, #982's page ids occurred only in the four files it edits, and the Claude session ids in temporary-folder paths were the ones #983 replaces; the newer numeric-folder form was already a placeholder (`246e30375`). The lines added to `main` since #982's base hold no new token of the page-id shape: five candidates, all fragments of embedded binary data. That scan sees only the 22-character shape, not a page id written as a UUID.
+  - **After:** on `9ba5974a5`, #982's page ids occur nowhere, and every session id in a Claude temporary-folder path is one of #983's placeholders.
+- **Not deployed.** Production stays at `d2b20edd3`. `main` has five merges since (#1006, #985, #1007, #982, #983). Nothing under `books/` changed; outside `docs/`, `experiments/`, `test-results/` and `logs/`, only the header comment of `tools/audit-equation-notation.js`. Until the next deploy, production's content backup cannot fast-forward (CLAUDE.md § Content delivery).
+- **[USER], 2026-12-14:** "Re-test #1003, #1004 and #997 on the current main: rebuild the local merged test build on origin/main with #1003, #1004 and #997, then run lint, the format check, the full unit suite and the full E2E with calibration on it. Don't push, don't merge."
+- **The editor batch, re-tested on `ba6b9985a`:**
+  - The build is the local branch `integrate/editor-batch-on-ba6b9985a`, never pushed: #1003 at `6713ac94b` (merged as `5ce54397f`), #1004 at `5aa2ec166` (`07dcec2b1`) and #997 at `093a66c77` (`901d9d843`), in the plan's order, each without a conflict. The note build is not in it. The earlier test build, `integrate/design1-vista-note` (`3ca8282b8`), is kept.
+  - Lint, the format check, the full unit suite and the full browser suite with calibration: all clean. The unit suite ran every test file in the tree. The browser run matched its listed tests file by file, with one test that skips itself on `main` too (`concurrent-editing.spec.js:30`). Against the earlier build's list, the note build's spec is absent and #997's `localization-save-overlap.spec.js` is new; nothing else moved.
+  - `main` has since gained only #982 and #983, which share no file with the three PRs.
+- **Next, [USER]'s:** the merges of #1003, #1004 and #997, in that order, each as a merge commit (#1003's records cite commits), by 22 December and at the latest 28 December. ✏️ *2026-12-15: merged on [USER]'s word, in that order, and deployed by [USER]; see the entry above.*
+- **Still open, [USER]'s, from the entries on #981 and #983:**
+  - whether #981's test also covers `claude.site` and `claudeusercontent.com`;
+  - whether the frozen READMEs that call files #983 edits "verbatim" or "as run", or say they name the scratch paths they ran in, get a dated note. For the README of the B3 and B9 measurements, [USER] ruled no on 12 December.
+- **[USER], 2026-12-14:** "You record them: on a new register branch from main, add an entry for the #982 and #983 merges and the editor-batch re-test on integrate/editor-batch-on-ba6b9985a, open it as a docs-only PR, and roll the dashboard as di after telling the release session. Don't merge."
+- **Dashboard:** o29 records the merges and keeps its two open decisions; o05, s32, s33 and the skerfur card follow this entry too. All as roll di, built on roll dh.
+- **This entry is on `docs/register-2026-12-14-982-983-editor-retest`**, opened from `main` at `9ba5974a5`. It goes where #1008's entries go, so whichever of the two merges second takes both, in date order. ⚠️ It merges as a merge commit, never squashed.
+
 ### ⏭ 2026-12-14, night, latest (decision 28's preview is built: `d2b20edd3`'s chemistry on vefur `main` (`74f4bf2`), served locally, with a private review page of 16 pages to open, each with a choice and a comment; one page case ruled fix on 12 December still shows: three English glosses printed twice in 14.1 and 19.2, which #990 took out of efni's HTML and the reader puts back; nothing synced) — RECORDS THE PREVIEW AND A FINDING; ANNOTATES THREE OLDER LINES
 
 - **Asked, [USER], 2026-12-14:** "Build the preview for decision 28: a review page with the ~15 pages to open on the final version, with a choice and comment per page saved in it." Then: "Yes: record the preview and the doubled-gloss finding in the register on #1008's branch and roll the dashboard as dh after the peer's after message."
@@ -10969,7 +11020,7 @@ The preview is local vefur, synced from `content/c2-whole-book-reinject` (`48dbb
 
 ### ⏭ SINGLE NEXT ACTION — **[CODE]: the implementation plan for '6' from the spec + [USER]'s 34 rulings** (the 31 below plus R-15a2/R-15w/R-15g2, all answered 2026-10-06; implement-then-extract, test-first in a scratch worktree; the per-mechanism patches, their red-first tests and the R-15 prototype already exist off-repo). The plan must carry: the `artworkEdits` step ported from the REPO's validator (the scratch tree's differs); `renderHash` not seeing `artworkEdits` (a later edit to an entry triggers no recompose); the editor half of R-5a's explicit line break (the review panel's text field deletes it); and the arrow lengthening, measured before the content run. **[USER]'s R-22 closes prod figure review until '6' deploys** — nothing to do on prod now (0 approvals on 2026-10-05), but no figure review should be invited meanwhile.
 
-- ⚖️ **[USER]'s rulings, 2026-10-05 — ALL 31 ANSWERED** (page `T2VLFfbLLFGQPq1fUT68u4`, `verdicts` collection, read back 31 of 31; exported off-repo `…/c140-composer-design/user-verdicts/`). Labels are the page's option labels; quotes are [USER]'s own notes. **R-22 = close prod figure review until '6' deploys.** Two answers open new design work the spec did not measure: **R-15a** (widen FoodLabel's coloured comment boxes outward so the margin labels fit, wording as the fallback) and **R-15g** (bullet split into three lines). R-8d sets new wording (feminine *súr, hlutlaus, basísk*, to agree with *Sýnislausn*).
+- ⚖️ **[USER]'s rulings, 2026-10-05 — ALL 31 ANSWERED** (review page, `verdicts` collection, read back 31 of 31; exported off-repo `…/c140-composer-design/user-verdicts/`). Labels are the page's option labels; quotes are [USER]'s own notes. **R-22 = close prod figure review until '6' deploys.** Two answers open new design work the spec did not measure: **R-15a** (widen FoodLabel's coloured comment boxes outward so the margin labels fit, wording as the fallback) and **R-15g** (bullet split into three lines). R-8d sets new wording (feminine *súr, hlutlaus, basísk*, to agree with *Sýnislausn*).
   - **R-22** Close figure review on the live site until version 6 deploys
   - **R-21** Redraw under version 6 with your 7 ruled values, bullets and R-15 wordings
   - **R-17** Amend the rule: a spaces-only line is not a line

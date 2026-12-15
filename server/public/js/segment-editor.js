@@ -143,6 +143,8 @@
       : '';
     // A row whose pane holds unsaved text is not counted by the review bar (spec §10), so the bar follows this set.
     renderReviewBar();
+    // ... and its green button waits for Vista or Hætta við (IR-03).
+    refreshAcceptButtons();
   }
 
   // ================================================================
@@ -1669,7 +1671,13 @@
         })
       );
       ta.dispatchEvent(new Event('input', { bubbles: true }));
-      ta.focus();
+      // The new text is in the box: the preview above it is drawn now, not by the input's timer, so the box stands
+      // where it stays when it is shown (IR-05). refreshSuggestionView draws only a row with suggestions.
+      const previewEl = document.getElementById('preview-' + cssId(segmentId));
+      if (previewEl) previewEl.innerHTML = panePreviewHtml(segmentId, ta.value);
+      refreshSuggestionView(segmentId);
+      ta.focus({ preventScroll: true });
+      showOpenBox(segmentId);
       if (discardsKept) saveDraft(); // the draft holds the new text now, not the kept one (PR1 review C12)
     }
   }
@@ -2091,6 +2099,29 @@
     cursorSegmentId = next;
     paintCursor();
     return true;
+  }
+
+  /**
+   * The row Enter opens (IR-12): the row of a focused text cell, or, with the focus on the page body, the painted
+   * highlight. Only a row that offers a Breyta and holds no open pane. Any other focus (a field, button, link, select)
+   * is the focused thing's own, so it yields none. None while no unit is open, and none that is not drawn: Back
+   * (leaveModule) hides the table but leaves its rows and the painted highlight in the page, and a box opened there
+   * would be found by the next Escape on the module list.
+   * @param {Element|null} el the focused element
+   * @returns {string|null} a segmentId
+   */
+  function enterTargetRow(el) {
+    if (!moduleData) return null;
+    let row = null;
+    if (!el || el === document.body) {
+      row = document.querySelector('#segments-body tr.kbd-cursor');
+    } else if (el.classList && el.classList.contains('segment-content')) {
+      row = el.closest('#segments-body tr');
+    }
+    if (!row || !row.querySelector('.btn-edit') || row.querySelector('.edit-panel.active'))
+      return null;
+    if (row.getClientRects().length === 0) return null;
+    return row.getAttribute('data-segment-id') || null;
   }
 
   /**
@@ -2702,6 +2733,7 @@
     }
     ta.dispatchEvent(new Event('input', { bubbles: true }));
     refreshSuggestionView(segmentId);
+    showOpenBox(segmentId); // the pane's text changed after it opened, so its box may have grown (IR-05)
   }
 
   function renderSegmentRow(seg) {
@@ -2941,7 +2973,7 @@
           ${
             canEdit
               ? `
-            <button class="btn btn-sm btn-secondary btn-edit" data-action="openEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}" style="margin-top: 0.25rem;"${isPublished ? ` title="${UI.editAgain.tooltip}"` : ''}>
+            <button class="btn btn-sm btn-secondary btn-edit" data-action="openEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}" style="margin-top: 0.25rem;" title="${isPublished ? UI.editAgain.tooltip : UI.editRow.tooltip}">
               ${isPublished ? UI.editAgain.button : 'Breyta'}
             </button>
           `
@@ -2999,7 +3031,7 @@
     if (!latestEdit) {
       const precededByAcceptanceUi = !!acceptance || !blockReason;
       actionsHtml += `
-          <button class="btn btn-sm btn-secondary btn-edit" data-action="openEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}"${precededByAcceptanceUi ? ' style="margin-top: 0.25rem;"' : ''}>
+          <button class="btn btn-sm btn-secondary btn-edit" data-action="openEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}"${precededByAcceptanceUi ? ' style="margin-top: 0.25rem;"' : ''} title="${UI.editRow.tooltip}">
             Breyta
           </button>
         `;
@@ -3095,13 +3127,15 @@
   /**
    * The Ctrl+Shift+Enter rapid-accept stream — virgin MT rows only.
    *
-   * Deliberately NARROWER than accept-eligibility (MTA-R3). A row carrying a
-   * head editor's rejection may be attested, but with a deliberate click and
-   * its history on screen. The keyboard flow is a motor rhythm — read, press,
-   * read, press — built for rows whose only judgment is "is this sentence
-   * fine"; sweeping contested rows into it is exactly where blind attestation
-   * happens. The facet above intentionally disagrees, and says so in the
+   * Deliberately NARROWER than accept-eligibility (MTA-R3). The stream (the key with the focus outside any open box,
+   * on the highlighted row) skips every row with an edit history, contested rows included: it is a motor rhythm —
+   * read, press, read, press — built for rows whose only judgment is "is this sentence fine", and sweeping contested
+   * rows into it is where blind attestation happens. The facet above intentionally disagrees, and says so in the
    * exhausted-stream toast.
+   *
+   * The key pressed with the focus inside a row's open box is not the stream and does not ask this: it confirms the
+   * row the box belongs to whenever that row offers its green button, whatever its history, contested rows included
+   * (IR-04, R9). Both are recorded as acceptOrigin 'keyboard-stream'.
    */
   function isKeyboardAcceptTarget(seg) {
     return (
@@ -3111,11 +3145,12 @@
     );
   }
 
-  /** Next keyboard-acceptable segment AFTER the given one (document order). */
+  /** Next keyboard-acceptable segment AFTER the given one (document order) that the stream sees (streamRowShown). */
   function nextUnhandledAfter(segmentId) {
     const segs = moduleData?.segments || [];
     const start = segs.findIndex((s) => s.segmentId === segmentId);
     for (let i = start + 1; i < segs.length; i++) {
+      if (!streamRowShown(segs[i].segmentId)) continue;
       if (isKeyboardAcceptTarget(segs[i])) return segs[i].segmentId;
     }
     return null;
@@ -3130,7 +3165,10 @@
     const row = document.getElementById('row-' + cssId(cursorSegmentId));
     if (row) {
       row.classList.add('kbd-cursor');
-      row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      // A row taller than the window less the scroll padding cannot be centred: start it at the padding.
+      const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const tall = row.getBoundingClientRect().height > window.innerHeight - padding;
+      row.scrollIntoView({ block: tall ? 'start' : 'center', behavior: 'smooth' });
     }
   }
 
@@ -3229,20 +3267,47 @@
 
   /** Accept a segment and advance the cursor to the next unhandled row. */
   async function acceptSegmentAndAdvance(segmentId, acceptOrigin = 'single') {
+    // R7: never over text that is not saved yet (its green button is grey, IR-03); the toast says why.
+    if (rowHoldsUnsavedText(segmentId)) {
+      saveRetry.showToast(UI.save.unsaved(1), 'info');
+      return;
+    }
     cursorSegmentId = nextUnhandledAfter(segmentId);
     await acceptSegment(segmentId, acceptOrigin);
   }
 
   /**
-   * Keyboard entry point (Ctrl/Cmd+Shift+Enter): first press positions the
-   * visible cursor on the first unhandled row; a press with the cursor on an
-   * unhandled row accepts it and advances. Never blind-accepts a row the
-   * editor hasn't seen highlighted.
+   * Keyboard entry point (Ctrl/Cmd+Shift+Enter). In an open box (the focus inside an active pane) it acts on that
+   * box's row and never on the highlighted one (R9). Otherwise: a press with the cursor on an unhandled row the
+   * stream sees accepts it and advances; any other press moves the visible cursor to the next such row after it,
+   * from the top when none follows, and accepts nothing (R10). Never blind-accepts a row the editor hasn't seen
+   * highlighted, or one the filters hide.
    */
   function acceptAtCursor() {
     if (!moduleData?.segments) return;
+    const focused = document.activeElement;
+    const box =
+      focused && typeof focused.closest === 'function'
+        ? focused.closest('.edit-panel.active')
+        : null;
+    if (box) {
+      // R9, in this order. A row that offers no green button at all (drawn, enabled or not): nothing, said or done.
+      const row = box.closest('tr');
+      const segmentId = row && row.getAttribute('data-segment-id');
+      if (!segmentId || !row.querySelector('.btn-accept[data-mode="single"]')) return;
+      if (rowHoldsUnsavedText(segmentId)) {
+        saveRetry.showToast(UI.save.unsaved(1), 'info'); // R7
+        return;
+      }
+      if (paneHoldsNewNote(segmentId)) {
+        showAlert(UI.acceptance.noteNotConfirmed); // R8
+        return;
+      }
+      acceptSegmentAndAdvance(segmentId, 'keyboard-stream');
+      return;
+    }
     const cur = cursorSegmentId && moduleData.segments.find((s) => s.segmentId === cursorSegmentId);
-    if (cur && isKeyboardAcceptTarget(cur)) {
+    if (cur && isKeyboardAcceptTarget(cur) && streamRowShown(cur.segmentId)) {
       acceptSegmentAndAdvance(cur.segmentId, 'keyboard-stream');
       return;
     }
@@ -3257,7 +3322,13 @@
       );
       return;
     }
-    cursorSegmentId = first.segmentId;
+    // R10: rows are left, but perhaps not where the editor can see them.
+    const next = nextUnhandledAfter(cursorSegmentId) || nextUnhandledAfter(null);
+    if (!next) {
+      saveRetry.showToast(UI.acceptance.noneShown, 'info');
+      return;
+    }
+    cursorSegmentId = next;
     paintCursor();
   }
 
@@ -3294,7 +3365,6 @@
       const textarea = document.getElementById('textarea-' + cssId(segmentId));
       if (textarea) {
         textarea._segmentId = segmentId;
-        if (focus) textarea.focus();
 
         // P1: Skip listener attachment if already bound (prevents accumulation on open/close/open)
         if (!textarea._listenersAttached) {
@@ -3345,7 +3415,15 @@
           previewEl.innerHTML = panePreviewHtml(segmentId, textarea.value);
         }
         refreshBackdrop(segmentId);
+        // The preview above the box is drawn, so the box stands where it stays: focus it without the browser's own
+        // scroll, then bring it and its Vista into the window (IR-05).
+        if (focus) {
+          textarea.focus({ preventScroll: true });
+          showOpenBox(segmentId);
+        }
       }
+      // A box opened again can still hold the note or category it was closed with (Hætta við resets the text only).
+      refreshAcceptButtons();
     }
   }
 
@@ -3388,6 +3466,32 @@
     updateSaveStatusBar();
     saveDraft(); // a discarded text leaves the draft now, not at the next tick (PR1 review C12)
     pauseSuggestionButtons(); // the rows below moved up; Ctrl+S on a pane with nothing to save comes with no click
+  }
+
+  /**
+   * IR-05: scroll the window, instantly, so that the open pane's box top and its Vista's bottom lie between the
+   * scroll padding (below the sticky bar) and the window's bottom. Nothing moves when they lie there already. When
+   * both cannot fit, the box's top goes to the padding: the box wins over the rest of the row.
+   * @param {string} segmentId
+   */
+  function showOpenBox(segmentId) {
+    const box = openBox(segmentId);
+    if (!box) return;
+    const vista = box
+      .closest('.edit-panel')
+      .querySelector('.edit-controls [data-action="saveEdit"]');
+    // A Vista with no box of its own (not drawn) leaves the box's bottom as the end to show.
+    const end = vista && vista.getClientRects().length > 0 ? vista : box;
+    const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const windowBottom = document.documentElement.clientHeight;
+    const top = box.getBoundingClientRect().top;
+    const bottom = end.getBoundingClientRect().bottom;
+    if (top >= padding && bottom <= windowBottom) return;
+    const by =
+      top < padding || bottom - top > windowBottom - padding
+        ? Math.floor(top - padding)
+        : Math.ceil(bottom - windowBottom);
+    window.scrollBy({ top: by, behavior: 'instant' });
   }
 
   /**
@@ -3537,7 +3641,9 @@
     // Withdraw-branch honesty (item 20b, spec §6): an unchanged save that
     // carries a category/note is NOT an edit — the server's withdraw branch
     // would silently drop the annotation (and delete a pending edit).
-    // Explain, and point at Staðfesta MT. Server behavior unchanged.
+    // With no pending edit, explain and say to take the category and note out
+    // before confirming the starting text; with one, ask before withdrawing it
+    // (cancelling keeps it). Server behavior unchanged.
     if (editedContent === shownIs && (category || editorNote)) {
       if (!hasPendingEdit) {
         showAlert(editorLabels().unchangedNothingSaved);
@@ -3606,6 +3712,7 @@
     }
 
     savesInFlight.add(segmentId);
+    refreshAcceptButtons(); // its row's green button waits for the answer (IR-03)
     const assistsSent = paneAssists(segmentId).length; // what the body above carries; later ones are not in it
     /** The pane's box, only while the pane is still open and dirty: closed or reset meanwhile, it holds no typing. */
     const boxNow = () => (dirtyEdits.has(segmentId) ? openBox(segmentId) : null);
@@ -3677,6 +3784,7 @@
         clearPaneState(segmentId);
       }
       savesInFlight.delete(segmentId); // the answer is applied: the next Vista need not wait for the reload
+      refreshAcceptButtons();
       lastServerSaveTime = Date.now();
       recentlySaved.add(segmentId);
       setTimeout(() => {
@@ -3692,6 +3800,7 @@
       return !typedOn;
     } catch (err) {
       savesInFlight.delete(segmentId); // answered: the next Vista need not wait for the reload below
+      refreshAcceptButtons();
       // Revert per-segment indicator on error
       if (savingInd) {
         savingInd.textContent = UI.save.changed;
@@ -3736,6 +3845,7 @@
       }
     } finally {
       savesInFlight.delete(segmentId);
+      refreshAcceptButtons();
     }
   }
 
@@ -4152,6 +4262,65 @@
     return dirtyEdits.has(segmentId) || heldDrafts.has(segmentId) || !!(st && st.refused);
   }
 
+  /** IR-03, IR-04: the row holds text that is not saved yet, or whose save has not been answered. */
+  function rowHoldsUnsavedText(segmentId) {
+    return keepsRowInPlace(segmentId) || savesInFlight.has(segmentId);
+  }
+
+  /**
+   * IR-03: a row's green button ("Staðfesta MT") is grey while its row holds unsaved text or its open box holds a new
+   * note or category, until Vista or Hætta við. renderSegmentRow always draws the button enabled, so this runs
+   * wherever that state can change: the status line's update, a save sent and answered, a pane opened, a note or a
+   * category changed.
+   */
+  function refreshAcceptButtons() {
+    const buttons = document.querySelectorAll('#segments-body .btn-accept[data-mode="single"]');
+    for (const button of buttons) {
+      const id = button.getAttribute('data-segment-id');
+      button.disabled = rowHoldsUnsavedText(id) || paneHoldsNewNote(id);
+    }
+  }
+
+  /**
+   * IR-04 (R10): the Ctrl+Shift+Enter stream sees a row only while it is drawn and its green button would be enabled
+   * (IR-03): it holds no unsaved text, and its open box holds no new note or category. So with the focus outside such
+   * a box the key neither confirms that row, which would lose the note with the pane, nor highlights it.
+   */
+  function streamRowShown(segmentId) {
+    return (
+      !!rowElement(segmentId) && !rowHoldsUnsavedText(segmentId) && !paneHoldsNewNote(segmentId)
+    );
+  }
+
+  /**
+   * R8: the row's open pane holds a note or a category the editor added. A confirmation carries neither, so it would
+   * lose them. A note or category the pane opened with (the editor's own older edit's) is stored with that edit and
+   * does not count. A category list's opening value is its `defaultSelected` option's, else its first option's: a
+   * placeholder with no `selected` attribute is selected but not defaultSelected, in every untouched fresh pane.
+   * False when the row has no open pane.
+   */
+  function paneHoldsNewNote(segmentId) {
+    const pane = document.getElementById('edit-' + cssId(segmentId));
+    if (!pane || !pane.classList.contains('active')) return false;
+    const note = document.getElementById('note-' + cssId(segmentId));
+    const noteText = note ? note.value.trim() : '';
+    if (noteText !== '' && noteText !== note.defaultValue.trim()) return true;
+    const category = document.getElementById('cat-' + cssId(segmentId));
+    if (!category || category.value === '') return false;
+    const options = [...category.options];
+    const opening = options.find((option) => option.defaultSelected) || options[0];
+    return category.value !== (opening ? opening.value : '');
+  }
+
+  // IR-03: a note typed or a category chosen in an open pane greys or frees its row's green button.
+  for (const type of ['input', 'change']) {
+    document.addEventListener(type, (e) => {
+      const field = e.target;
+      if (!(field instanceof Element) || !/^(note|cat)-/.test(field.id)) return;
+      if (field.closest('#segments-body .edit-panel')) refreshAcceptButtons();
+    });
+  }
+
   /**
    * Redraw the shown rows of these segments from moduleData with renderSegmentRow, each where it stands: no filter is
    * applied, so a row that no longer matches the filters stays until the next full render (plan ruling 5), and a row
@@ -4199,6 +4368,9 @@
       paneState.delete(id); // its pane closed with the row; it held no unsaved text (keepsRowInPlace)
     }
     if (redrawn) pauseSuggestionButtons(); // rows below may have moved on a server answer, with no click
+    // A row redrawn while its save is on its way is drawn with its green button enabled (IR-03). The in-place
+    // refresh calls this with no status-line update after it.
+    if (redrawn) refreshAcceptButtons();
   }
 
   /** Side-panel refresh delay after an in-place update: one refresh after a burst of actions (spec §5). */
@@ -4751,9 +4923,13 @@
   let applyRenderTimer = null;
 
   function showPipelinePanel() {
-    const isHeadEditor = ['head-editor', 'admin'].includes(getEffectiveRole());
+    const role = getEffectiveRole();
+    // IR-09: not for a role the server's pipeline guard refuses on this book (the unit's answer names them). Read
+    // null-safely: the roleVisibilityChanged listener can run after Back, when moduleData is null.
+    const refused = (moduleData && moduleData.pipelineRefusedFor) || [];
+    const shown = ['head-editor', 'admin'].includes(role) && !refused.includes(role);
     const panel = document.getElementById('pipeline-panel');
-    panel.style.display = isHeadEditor ? 'block' : 'none';
+    panel.style.display = shown ? 'block' : 'none';
   }
 
   document.getElementById('btn-inject').addEventListener('click', () => {
@@ -4998,10 +5174,14 @@
   // ================================================================
 
   function showApplyPanel() {
-    const isHeadEditor = ['head-editor', 'admin'].includes(getEffectiveRole());
+    const role = getEffectiveRole();
+    // IR-09: the faithful-write hold refuses every role, admins included. On a held book an admin still sees the
+    // panel, which shows the hold's text, and no other role does. Null-safe, as showPipelinePanel.
+    const applyHeld = (moduleData && moduleData.applyHeld) || null;
+    const shown = ['head-editor', 'admin'].includes(role) && !(applyHeld && role !== 'admin');
     const panel = document.getElementById('apply-panel');
-    panel.style.display = isHeadEditor ? 'block' : 'none';
-    if (isHeadEditor) {
+    panel.style.display = shown ? 'block' : 'none';
+    if (shown) {
       loadApplyStatus();
     }
   }
@@ -5019,12 +5199,15 @@
   });
 
   async function loadApplyStatus() {
+    // Nothing is fetched for a panel nobody sees (schedulePanelRefresh and the apply runs call this too).
+    if (document.getElementById('apply-panel').style.display === 'none') return;
     const statusEl = document.getElementById('apply-status');
     const btnApply = document.getElementById('btn-apply');
     const btnApplyRender = document.getElementById('btn-apply-render');
     const badge = document.getElementById('apply-badge');
 
-    statusEl.textContent = UI.apply.loading;
+    // A held book's text is known from the unit's answer, so the panel starts with it rather than "loading".
+    statusEl.textContent = (moduleData && moduleData.applyHeld) || UI.apply.loading;
     btnApply.disabled = true;
     btnApplyRender.disabled = true;
     badge.style.display = 'none';
@@ -5719,6 +5902,17 @@
         return;
       }
 
+      // IR-06: the term box closes next, before the pane behind it is touched
+      const termPopup = document.getElementById('term-popup');
+      if (termPopup && termPopup.classList.contains('active')) {
+        closeTermPopup();
+        return;
+      }
+
+      // IR-06: an open window (the version history, a dialog) is the key's to answer. Escape closes a dialog on
+      // its own, so the row behind it is left alone and the default is not prevented.
+      if (historyOverlayOpen() || document.querySelector('dialog[open]')) return;
+
       // If focused in an edit textarea, revert its content to last saved state
       const focused = document.activeElement;
       if (
@@ -5767,6 +5961,9 @@
           saveDraft(); // a discarded text leaves the draft now, not at the next tick (PR1 review C12)
         }
         pauseSuggestionButtons(); // the rows below moved up, by a key rather than a click (G1.23 guard)
+        // IR-12: the row's Icelandic cell takes the focus, so Enter reopens the same row; nothing scrolls or moves.
+        const cell = segId && document.getElementById('is-' + cssId(segId));
+        if (cell) cell.focus({ preventScroll: true });
       }
     }
 
@@ -5791,6 +5988,25 @@
           }
         }
       }
+    }
+
+    // IR-04: a held Ctrl/Cmd+Shift+Enter confirms one row, not one after another.
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.shiftKey && e.repeat) {
+      e.preventDefault();
+      return;
+    }
+
+    // Nor while a dialog (the discussion window, opened modal) covers the table: the highlighted row is behind it,
+    // out of sight, as under the version history in the block below. A block of its own, as the one above: the block
+    // below is pinned as it stands.
+    if (
+      e.key === 'Enter' &&
+      (e.ctrlKey || e.metaKey) &&
+      e.shiftKey &&
+      document.querySelector('dialog[open]')
+    ) {
+      e.preventDefault();
+      return;
     }
 
     // Ctrl/Cmd+Shift+Enter: accept-and-advance (Staðfesta MT, item 20b)
@@ -5820,6 +6036,28 @@
         // Only when it moved: otherwise the key does what it did before. A focused button or link owns it
         // (focusOwnsKey), and the open version history does too (historyOverlayOpen, §C262).
         e.preventDefault();
+      }
+    }
+
+    // IR-12: a plain Enter opens the row whose text has the focus, or the highlighted row when the focus is the page.
+    if (
+      e.key === 'Enter' &&
+      !e.ctrlKey &&
+      !e.metaKey &&
+      !e.altKey &&
+      !e.shiftKey &&
+      !e.repeat &&
+      !e.isComposing &&
+      !historyOverlayOpen() &&
+      !document.querySelector('dialog[open]')
+    ) {
+      const focused = document.activeElement;
+      const target = focusOwnsKey(focused) ? null : enterTargetRow(focused);
+      if (target) {
+        e.preventDefault();
+        openEditPanel(target);
+        pauseSuggestionButtons(); // a redraw by a key rather than a click (G1.23 guard)
+        return;
       }
     }
 

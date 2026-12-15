@@ -712,7 +712,7 @@ gs -q -dNOPAUSE -dBATCH -dSAFER -dEPSCrop -sDEVICE=pdfwrite -sOutputFile=<out>/a
 
 gs 10.06.0 is installed; **7 of 7 real ch04 EPS convert in ~0.23 s each.**
 
-- [ ] **Step 5: Commit the fixture.** `fixtures/make_fixture.py` regenerates `fixture_figure.pdf` byte-for-byte using **the standard library only** (raw PDF bytes, ~50 lines). A working generator is at `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/a14335b8-192d-4c29-9cc6-d2a67f9048b6/scratchpad/m5-verify/make_fixture.py`.
+- [ ] **Step 5: Commit the fixture.** `fixtures/make_fixture.py` regenerates `fixture_figure.pdf` byte-for-byte using **the standard library only** (raw PDF bytes, ~50 lines). A working generator is at `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000011-0000-0000-0000-000000000011/scratchpad/m5-verify/make_fixture.py`.
 
 The fixture MUST contain, or the positive control is not a control:
 - `/Resources /Font` with **explicit `/FirstChar` `/LastChar` `/Widths`** — reportlab supplies none in either path and `extract.py` dies with `AttributeError: /FirstChar`, so **the obvious recipe does not work**

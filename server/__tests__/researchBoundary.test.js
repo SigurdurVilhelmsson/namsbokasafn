@@ -120,6 +120,9 @@ describe('T17 (PR1): the editing columns the module route sends are an allowlist
 //
 // `approvable` (G1.21, spec §5 and §6) is a boolean on each edit row: whether this reader may approve it. It is drawn
 // from the edit's status and author and the reader's role and book, and carries no time and no research field.
+//
+// `pipelineRefusedFor` (an array of role names) and `applyHeld` (a string or null) (Pass 1 design 2026-12-13, IR-09)
+// are settings of the book, from the functions the hold guards use: no time and nothing about a person.
 const MODULE_JSON_ALLOWED = Object.freeze({
   top: [
     'book',
@@ -140,6 +143,8 @@ const MODULE_JSON_ALLOWED = Object.freeze({
     'acceptances',
     'otherPendingSegments',
     'myLastDoneAt',
+    'pipelineRefusedFor',
+    'applyHeld',
   ],
   segment: [
     'segmentId',

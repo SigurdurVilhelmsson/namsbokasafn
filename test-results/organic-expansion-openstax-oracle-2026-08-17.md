@@ -391,4 +391,4 @@ A **recurring** gate is the wrong shape: our copies are frozen and openstax.org 
 
 ---
 
-*Brief also saved at `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/6f742c16-4311-4f8c-9cfb-66b2a58b3234/scratchpad/DECISION-BRIEF-organic-and-openstax-oracle.md`. Repo untouched: `git status --porcelain` returned 0 lines at start and at finish.*
+*Brief also saved at `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000010-0000-0000-0000-000000000010/scratchpad/DECISION-BRIEF-organic-and-openstax-oracle.md`. Repo untouched: `git status --porcelain` returned 0 lines at start and at finish.*

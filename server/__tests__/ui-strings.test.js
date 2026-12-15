@@ -288,3 +288,29 @@ describe('the unchanged-pane Ctrl+Enter hint (§C262, ruled 2026-11-28)', () => 
     expect(js).toMatch(/editorLabels\(\)\.unchangedCtrlEnterHint/);
   });
 });
+
+describe('the Ctrl+Shift+Enter texts of IR-04 (approved 2026-12-13)', () => {
+  const source = readFileSync(join(publicJs, 'ui-strings.js'), 'utf-8');
+  const UI = new Function(`${source}; return UI;`)();
+
+  it('noneShown: rows are left for the key, and the filters show none of them', () => {
+    expect(UI.acceptance.noneShown).toBe('Síurnar sýna enga fleiri óyfirfarna búta.');
+  });
+
+  it('noteNotConfirmed: the key in a box holding a new note or category, two paragraphs', () => {
+    expect(UI.acceptance.noteNotConfirmed).toBe(
+      'Ekkert var staðfest: flokkur/athugasemd fylgja ekki með staðfestingu, aðeins með breytingu á textanum.' +
+        '\n\n' +
+        'Ef textinn er réttur eins og hann er, taktu flokkinn og athugasemdina út og staðfestu svo.'
+    );
+  });
+});
+
+describe('editRow tooltip (IR-12)', () => {
+  const source = readFileSync(join(publicJs, 'ui-strings.js'), 'utf-8');
+  const UI = new Function(`${source}; return UI;`)();
+
+  it('carries the Icelandic text [USER] approved on 2026-12-13, byte for byte', () => {
+    expect(UI.editRow.tooltip).toBe('Breyta bútnum (Enter þegar hann er auðkenndur)');
+  });
+});

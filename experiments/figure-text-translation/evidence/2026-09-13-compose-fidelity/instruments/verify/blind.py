@@ -13,7 +13,7 @@ Resumable: verify-pi/data/blind.jsonl, one row per (figure, block, defect).
 """
 import sys, json, math, re
 from pathlib import Path
-SP = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/d293cd29-19d8-4ccc-a2b3-244bf111501b/scratchpad')
+SP = Path('/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000016-0000-0000-0000-000000000016/scratchpad')
 sys.path.insert(0, str(SP / 'tools'))
 import fidelity as F, runexact_png as R   # noqa: E402
 

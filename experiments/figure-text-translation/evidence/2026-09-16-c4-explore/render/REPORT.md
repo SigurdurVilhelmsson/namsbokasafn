@@ -71,9 +71,9 @@ Per-variant render/strip status (each figure contributes one line per variant):
 - NONTEXT vs ORIG: {'size_match': True, 'shape': [837, 1200, 3], 'count_gt40': 227, 'count_gt0': 268, 'bbox_gt40': [795, 816, 202, 225], 'bbox_gt0': [795, 816, 202, 225]}
 - direction (PERSIST): {'mean_dist_ORIG_to_SOURCE': 125.29397962503423, 'mean_dist_PERSIST_to_SOURCE': 0.0, 'moves_toward_source': True}
 - direction (NONTEXT): {'mean_dist_ORIG_to_SOURCE': 125.29397962503423, 'mean_dist_NONTEXT_to_SOURCE': 0.0, 'moves_toward_source': True}
-- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_01_03_HazDiamond.png`
-- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_01_03_HazDiamond_stack.png`
-- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_01_03_HazDiamond_tight.png`
+- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_01_03_HazDiamond.png`
+- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_01_03_HazDiamond_stack.png`
+- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_01_03_HazDiamond_tight.png`
 - **description**: The radiation-hazard trefoil symbol. SOURCE/PERSIST/NONTEXT: black. ORIG: a medium/royal blue. Same mechanism as combustion (a persisted `k` fill-colour deleted with its BT..ET), opposite colour direction -- here black is LOST and the ambient colour that shows through is blue, not the reverse. mean_dist(PERSIST,SOURCE) = 0.0.
 
 ### `CNX_Chem_01_03_PeriodicPU`
@@ -81,9 +81,9 @@ Per-variant render/strip status (each figure contributes one line per variant):
 - NONTEXT vs ORIG: {'size_match': True, 'shape': [1016, 1300, 3], 'count_gt40': 839, 'count_gt0': 965, 'bbox_gt40': [859, 1000, 126, 318], 'bbox_gt0': [858, 1000, 125, 318]}
 - direction (PERSIST): {'mean_dist_ORIG_to_SOURCE': 215.4384642093673, 'mean_dist_PERSIST_to_SOURCE': 0.0, 'moves_toward_source': True}
 - direction (NONTEXT): {'mean_dist_ORIG_to_SOURCE': 215.4384642093673, 'mean_dist_NONTEXT_to_SOURCE': 0.0, 'moves_toward_source': True}
-- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_01_03_PeriodicPU.png`
-- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_01_03_PeriodicPU_stack.png`
-- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_01_03_PeriodicPU_tight.png`
+- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_01_03_PeriodicPU.png`
+- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_01_03_PeriodicPU_stack.png`
+- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_01_03_PeriodicPU_tight.png`
 - **description**: A small periodic-table swatch/cell. Tiny diff (242 px component). Shares its EXACT largest-component bbox ([980,1000,145,170]) with CNX_Chem_19_01_PeriodicEConfig -- the same base periodic-table artwork is reused across chapters 1 and 19 with different overlays, and both carry the identical defect at the identical location, consistent with one shared source asset. Not individually viewed at pixel level beyond the shared-bbox evidence; the pattern (a small swatch losing a persisted fill colour) matches every other figure in this set.
 
 ### `CNX_Chem_01_05_SigDigits4_img`
@@ -91,9 +91,9 @@ Per-variant render/strip status (each figure contributes one line per variant):
 - NONTEXT vs ORIG: {'size_match': True, 'shape': [228, 1067, 3], 'count_gt40': 444, 'count_gt0': 560, 'bbox_gt40': [28, 131, 120, 858], 'bbox_gt0': [28, 131, 119, 859]}
 - direction (PERSIST): {'mean_dist_ORIG_to_SOURCE': 209.90922948738287, 'mean_dist_PERSIST_to_SOURCE': 0.0, 'moves_toward_source': True}
 - direction (NONTEXT): {'mean_dist_ORIG_to_SOURCE': 209.90922948738287, 'mean_dist_NONTEXT_to_SOURCE': 0.0, 'moves_toward_source': True}
-- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_01_05_SigDigits4_img.png`
-- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_01_05_SigDigits4_img_stack.png`
-- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_01_05_SigDigits4_img_tight.png`
+- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_01_05_SigDigits4_img.png`
+- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_01_05_SigDigits4_img_stack.png`
+- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_01_05_SigDigits4_img_tight.png`
 - **description**: A single small connected diff component (tens to ~170 px), consistent with the same persisted-fill-colour-deleted mechanism measured directly on combustion/HazDiamond/OxyacTorch/IcePack/Egeom/Damage1/Damage2 -- not individually viewed at crop level; results.jsonl carries this figure's own count_gt40/count_gt0/bbox and direction_vs_source (PERSIST/NONTEXT mean_dist_to_SOURCE=0.0 in every one of these, per the aggregate).
 
 ### `CNX_Chem_04_05_combustion` **[bought]**
@@ -101,9 +101,9 @@ Per-variant render/strip status (each figure contributes one line per variant):
 - NONTEXT vs ORIG: {'size_match': True, 'shape': [321, 1300, 3], 'count_gt40': 2121, 'count_gt0': 2523, 'bbox_gt40': [151, 176, 78, 1160], 'bbox_gt0': [150, 177, 78, 1160]}
 - direction (PERSIST): {'mean_dist_ORIG_to_SOURCE': 132.77792432109365, 'mean_dist_PERSIST_to_SOURCE': 0.0, 'moves_toward_source': True}
 - direction (NONTEXT): {'mean_dist_ORIG_to_SOURCE': 132.77792432109365, 'mean_dist_NONTEXT_to_SOURCE': 0.0, 'moves_toward_source': True}
-- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_04_05_combustion.png`
-- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_04_05_combustion_stack.png`
-- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_04_05_combustion_tight.png`
+- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_04_05_combustion.png`
+- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_04_05_combustion_stack.png`
+- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_04_05_combustion_tight.png`
 - **description**: The 7 arrowheads in a combustion-reaction map. SOURCE/PERSIST/NONTEXT: black. ORIG: blue-grey (mean channel [91,142,171] at the sampled pixel vs source's [102,102,103]). Mechanism: a fill-colour `k 0.698 0.675 0.639 0.74` set inside a BT..ET is deleted along with the text object; the 7 arrowhead fills painted just after inherit whatever colour was ambient instead (a light blue-grey). PERSIST/NONTEXT mean_dist_to_SOURCE = 0.0 in the changed region (pixel-identical restore).
 
 ### `CNX_Chem_05_01_OxyacTorch`
@@ -111,9 +111,9 @@ Per-variant render/strip status (each figure contributes one line per variant):
 - NONTEXT vs ORIG: {'size_match': True, 'shape': [557, 1300, 3], 'count_gt40': 5575, 'count_gt0': 6264, 'bbox_gt40': [122, 168, 747, 1001], 'bbox_gt0': [122, 169, 747, 1001]}
 - direction (PERSIST): {'mean_dist_ORIG_to_SOURCE': 167.73820293305252, 'mean_dist_PERSIST_to_SOURCE': 0.0, 'moves_toward_source': True}
 - direction (NONTEXT): {'mean_dist_ORIG_to_SOURCE': 167.73820293305252, 'mean_dist_NONTEXT_to_SOURCE': 0.0, 'moves_toward_source': True}
-- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_05_01_OxyacTorch.png`
-- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_05_01_OxyacTorch_stack.png`
-- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_05_01_OxyacTorch_tight.png`
+- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_05_01_OxyacTorch.png`
+- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_05_01_OxyacTorch_stack.png`
+- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_05_01_OxyacTorch_tight.png`
 - **description**: The word "COL" (a label) in an oxyacetylene-torch figure. SOURCE/PERSIST/NONTEXT: solid blue. ORIG: the first glyph ("C") renders solid BLACK while the rest stays blue -- i.e. losing the persisted blue fill for that one glyph's drawing exposes a black ambient fill underneath. This is the mirror image of HazDiamond: which colour is lost and which shows through depends on what was set immediately before the affected BT block at the same q/Q scope, and that differs per figure. mean_dist(PERSIST,SOURCE) = 0.0.
 
 ### `CNX_Chem_05_02_HeatMeas`
@@ -121,9 +121,9 @@ Per-variant render/strip status (each figure contributes one line per variant):
 - NONTEXT vs ORIG: {'size_match': True, 'shape': [650, 1300, 3], 'count_gt40': 529, 'count_gt0': 662, 'bbox_gt40': [280, 456, 49, 878], 'bbox_gt0': [279, 457, 48, 878]}
 - direction (PERSIST): {'mean_dist_ORIG_to_SOURCE': 213.53249168662995, 'mean_dist_PERSIST_to_SOURCE': 0.0, 'moves_toward_source': True}
 - direction (NONTEXT): {'mean_dist_ORIG_to_SOURCE': 213.53249168662995, 'mean_dist_NONTEXT_to_SOURCE': 0.0, 'moves_toward_source': True}
-- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_05_02_HeatMeas.png`
-- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_05_02_HeatMeas_stack.png`
-- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_05_02_HeatMeas_tight.png`
+- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_05_02_HeatMeas.png`
+- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_05_02_HeatMeas_stack.png`
+- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_05_02_HeatMeas_tight.png`
 - **description**: A black diagonal line/arrow in a calorimetry diagram. Viewed directly: no clearly visible difference across the four panels at this crop size -- another small (114 px), measured-but-not-eyeballable shift, same family as sp3d.
 
 ### `CNX_Chem_05_02_IcePack`
@@ -131,9 +131,9 @@ Per-variant render/strip status (each figure contributes one line per variant):
 - NONTEXT vs ORIG: {'size_match': True, 'shape': [797, 975, 3], 'count_gt40': 13702, 'count_gt0': 14995, 'bbox_gt40': [186, 260, 136, 544], 'bbox_gt0': [186, 260, 136, 545]}
 - direction (PERSIST): {'mean_dist_ORIG_to_SOURCE': 176.75617452556588, 'mean_dist_PERSIST_to_SOURCE': 0.0, 'moves_toward_source': True}
 - direction (NONTEXT): {'mean_dist_ORIG_to_SOURCE': 176.75617452556588, 'mean_dist_NONTEXT_to_SOURCE': 0.0, 'moves_toward_source': True}
-- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_05_02_IcePack.png`
-- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_05_02_IcePack_stack.png`
-- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_05_02_IcePack_tight.png`
+- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_05_02_IcePack.png`
+- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_05_02_IcePack_stack.png`
+- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_05_02_IcePack_tight.png`
 - **description**: A cold-pack/droplet icon. SOURCE/PERSIST/NONTEXT: a saturated indigo/blue fill. ORIG: the SAME shape rendered almost white -- a very pale washed-out lavender, i.e. the fill is nearly gone rather than merely shifted. Largest single diff region among the 34 changed figures other than ChnReact1 (14,995 px > 0, 13,702 px > 40). mean_dist(PERSIST,SOURCE) = 0.0.
 
 ### `CNX_Chem_05_03_Systemqw`
@@ -141,9 +141,9 @@ Per-variant render/strip status (each figure contributes one line per variant):
 - NONTEXT vs ORIG: {'size_match': True, 'shape': [438, 650, 3], 'count_gt40': 336, 'count_gt0': 442, 'bbox_gt40': [142, 239, 224, 425], 'bbox_gt0': [142, 239, 223, 425]}
 - direction (PERSIST): {'mean_dist_ORIG_to_SOURCE': 167.80571318560038, 'mean_dist_PERSIST_to_SOURCE': 0.0, 'moves_toward_source': True}
 - direction (NONTEXT): {'mean_dist_ORIG_to_SOURCE': 167.80571318560038, 'mean_dist_NONTEXT_to_SOURCE': 0.0, 'moves_toward_source': True}
-- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_05_03_Systemqw.png`
-- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_05_03_Systemqw_stack.png`
-- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_05_03_Systemqw_tight.png`
+- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_05_03_Systemqw.png`
+- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_05_03_Systemqw_stack.png`
+- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_05_03_Systemqw_tight.png`
 - **description**: A black diagonal arrow over a landscape icon (a thermodynamic system diagram). Viewed directly: the ORIG arrowhead area looks slightly faded/whitish compared to SOURCE/PERSIST/NONTEXT's cleaner black tip -- a milder version of Egeom's 'bond nearly vanishes' pattern, component size 114 px.
 
 ### `CNX_Chem_07_06_Egeom`
@@ -151,9 +151,9 @@ Per-variant render/strip status (each figure contributes one line per variant):
 - NONTEXT vs ORIG: {'size_match': True, 'shape': [1200, 1300, 3], 'count_gt40': 1381, 'count_gt0': 1633, 'bbox_gt40': [378, 670, 331, 1210], 'bbox_gt0': [377, 671, 331, 1210]}
 - direction (PERSIST): {'mean_dist_ORIG_to_SOURCE': 258.66564860239436, 'mean_dist_PERSIST_to_SOURCE': 0.0, 'moves_toward_source': True}
 - direction (NONTEXT): {'mean_dist_ORIG_to_SOURCE': 258.66564860239436, 'mean_dist_NONTEXT_to_SOURCE': 0.0, 'moves_toward_source': True}
-- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_07_06_Egeom.png`
-- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_07_06_Egeom_stack.png`
-- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_07_06_Egeom_tight.png`
+- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_07_06_Egeom.png`
+- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_07_06_Egeom_stack.png`
+- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_07_06_Egeom_tight.png`
 - **description**: A wedge/dash bond (with an "F" substituent label) in a molecular-geometry figure. SOURCE/PERSIST/NONTEXT: solid black wedge. ORIG: the wedge is almost INVISIBLE -- rendered so pale it nearly disappears into the page background. This is the most visually severe instance found (a bond vanishing, not just recolouring) -- pedagogically the worst outcome in the changed set, since the bond geometry itself becomes hard to read. mean_dist(PERSIST,SOURCE) = 0.0.
 
 ### `CNX_Chem_08_02_sp3Geom`
@@ -161,9 +161,9 @@ Per-variant render/strip status (each figure contributes one line per variant):
 - NONTEXT vs ORIG: {'size_match': True, 'shape': [1117, 1300, 3], 'count_gt40': 32, 'count_gt0': 50, 'bbox_gt40': [475, 480, 1138, 1143], 'bbox_gt0': [474, 481, 1137, 1144]}
 - direction (PERSIST): {'mean_dist_ORIG_to_SOURCE': 95.82453064487287, 'mean_dist_PERSIST_to_SOURCE': 0.0, 'moves_toward_source': True}
 - direction (NONTEXT): {'mean_dist_ORIG_to_SOURCE': 95.82453064487287, 'mean_dist_NONTEXT_to_SOURCE': 0.0, 'moves_toward_source': True}
-- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_08_02_sp3Geom.png`
-- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_08_02_sp3Geom_stack.png`
-- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_08_02_sp3Geom_tight.png`
+- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_08_02_sp3Geom.png`
+- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_08_02_sp3Geom_stack.png`
+- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_08_02_sp3Geom_tight.png`
 - **description**: A black X/cross mark (an sp3 orbital-geometry diagram). Viewed directly: no clearly visible difference across the four panels -- too-small-to-see-by-eye category, component size 50 px.
 
 ### `CNX_Chem_11_01_Icepack`
@@ -171,9 +171,9 @@ Per-variant render/strip status (each figure contributes one line per variant):
 - NONTEXT vs ORIG: {'size_match': True, 'shape': [800, 975, 3], 'count_gt40': 13832, 'count_gt0': 14927, 'bbox_gt40': [187, 261, 136, 544], 'bbox_gt0': [186, 261, 136, 544]}
 - direction (PERSIST): {'mean_dist_ORIG_to_SOURCE': 181.18758526667673, 'mean_dist_PERSIST_to_SOURCE': 0.0, 'moves_toward_source': True}
 - direction (NONTEXT): {'mean_dist_ORIG_to_SOURCE': 181.18758526667673, 'mean_dist_NONTEXT_to_SOURCE': 0.0, 'moves_toward_source': True}
-- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_11_01_Icepack.png`
-- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_11_01_Icepack_stack.png`
-- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_11_01_Icepack_tight.png`
+- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_11_01_Icepack.png`
+- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_11_01_Icepack_stack.png`
+- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_11_01_Icepack_tight.png`
 - **description**: The SAME cold-pack/droplet icon as CNX_Chem_05_02_IcePack, reused in a different chapter (its own diff bbox and largest component are close but not identical, consistent with a slightly different crop/placement of the same base artwork). Same washed-out-to-near-white pattern, viewed directly. mean_dist(PERSIST,SOURCE) = 0.0.
 
 ### `CNX_Chem_19_01_PeriodicEConfig`
@@ -181,9 +181,9 @@ Per-variant render/strip status (each figure contributes one line per variant):
 - NONTEXT vs ORIG: {'size_match': True, 'shape': [1016, 1300, 3], 'count_gt40': 839, 'count_gt0': 965, 'bbox_gt40': [859, 1000, 126, 318], 'bbox_gt0': [858, 1000, 125, 318]}
 - direction (PERSIST): {'mean_dist_ORIG_to_SOURCE': 215.4384642093673, 'mean_dist_PERSIST_to_SOURCE': 0.0, 'moves_toward_source': True}
 - direction (NONTEXT): {'mean_dist_ORIG_to_SOURCE': 215.4384642093673, 'mean_dist_NONTEXT_to_SOURCE': 0.0, 'moves_toward_source': True}
-- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_19_01_PeriodicEConfig.png`
-- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_19_01_PeriodicEConfig_stack.png`
-- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_19_01_PeriodicEConfig_tight.png`
+- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_19_01_PeriodicEConfig.png`
+- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_19_01_PeriodicEConfig_stack.png`
+- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_19_01_PeriodicEConfig_tight.png`
 - **description**: See CNX_Chem_01_03_PeriodicPU -- identical bbox, same shared periodic-table artwork reused across chapters.
 
 ### `CNX_Chem_21_04_ChnReact1`
@@ -191,9 +191,9 @@ Per-variant render/strip status (each figure contributes one line per variant):
 - NONTEXT vs ORIG: {'size_match': True, 'shape': [1375, 1300, 3], 'count_gt40': 2761, 'count_gt0': 3410, 'bbox_gt40': [137, 1217, 67, 1227], 'bbox_gt0': [137, 1217, 66, 1227]}
 - direction (PERSIST): {'mean_dist_ORIG_to_SOURCE': 201.4213424692369, 'mean_dist_PERSIST_to_SOURCE': 0.0, 'moves_toward_source': True}
 - direction (NONTEXT): {'mean_dist_ORIG_to_SOURCE': 201.4213424692369, 'mean_dist_NONTEXT_to_SOURCE': 0.0, 'moves_toward_source': True}
-- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_21_04_ChnReact1.png`
-- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_21_04_ChnReact1_stack.png`
-- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_21_04_ChnReact1_tight.png`
+- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_21_04_ChnReact1.png`
+- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_21_04_ChnReact1_stack.png`
+- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_21_04_ChnReact1_tight.png`
 - **description**: A nuclear chain-reaction "starburst" diagram (green sunburst with radiating black arrows/lines) -- the largest (106 MB) figure in the population, 3140 /Form XObjects. 19 separate small diff components scattered across the whole starburst (bbox spans almost the entire page, rows 137-1217 of 1375, cols 67-1227 of 1300), each a few dozen to ~180 px -- consistent with many individual radiating arrow-lines each independently carrying their own small persisted-colour BT..ET, rather than one single element. mean_dist(ORIG,SOURCE) = 201 (the largest of any figure measured, reflecting how many elements are affected at once); mean_dist(PERSIST,SOURCE) = 0.0.
 
 ### `CNX_Chem_21_06_Damage1`
@@ -201,9 +201,9 @@ Per-variant render/strip status (each figure contributes one line per variant):
 - NONTEXT vs ORIG: {'size_match': True, 'shape': [393, 975, 3], 'count_gt40': 443, 'count_gt0': 535, 'bbox_gt40': [64, 81, 293, 827], 'bbox_gt0': [64, 81, 293, 828]}
 - direction (PERSIST): {'mean_dist_ORIG_to_SOURCE': 189.00511908331862, 'mean_dist_PERSIST_to_SOURCE': 0.0, 'moves_toward_source': True}
 - direction (NONTEXT): {'mean_dist_ORIG_to_SOURCE': 189.00511908331862, 'mean_dist_NONTEXT_to_SOURCE': 0.0, 'moves_toward_source': True}
-- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_21_06_Damage1.png`
-- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_21_06_Damage1_stack.png`
-- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_21_06_Damage1_tight.png`
+- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_21_06_Damage1.png`
+- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_21_06_Damage1_stack.png`
+- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_21_06_Damage1_tight.png`
 - **description**: A black rightward arrow in a radiation-damage diagram. SOURCE/PERSIST/NONTEXT: solid black. ORIG: the arrow renders in a bright teal/turquoise. Same persisted-colour-lost mechanism as HazDiamond (black lost, a saturated colour shows through). mean_dist(PERSIST,SOURCE) = 0.0.
 
 ### `CNX_Chem_21_06_Damage2`
@@ -211,9 +211,9 @@ Per-variant render/strip status (each figure contributes one line per variant):
 - NONTEXT vs ORIG: {'size_match': True, 'shape': [450, 1300, 3], 'count_gt40': 289, 'count_gt0': 359, 'bbox_gt40': [145, 210, 787, 1274], 'bbox_gt0': [145, 211, 787, 1275]}
 - direction (PERSIST): {'mean_dist_ORIG_to_SOURCE': 187.74791908687143, 'mean_dist_PERSIST_to_SOURCE': 0.0, 'moves_toward_source': True}
 - direction (NONTEXT): {'mean_dist_ORIG_to_SOURCE': 187.74791908687143, 'mean_dist_NONTEXT_to_SOURCE': 0.0, 'moves_toward_source': True}
-- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_21_06_Damage2.png`
-- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_21_06_Damage2_stack.png`
-- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/225e3674-11df-4e10-af8c-00cd5cb3d62c/scratchpad/c4-explore/render/crops/CNX_Chem_21_06_Damage2_tight.png`
+- crop (first-pass, may be squished for a wide bbox): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_21_06_Damage2.png`
+- post-pass vertical stack crop: `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_21_06_Damage2_stack.png`
+- post-pass tight crop (largest connected diff component): `/tmp/claude-1000/-home-siggi-dev-repos-namsbokasafn-efni/00000005-0000-0000-0000-000000000005/scratchpad/c4-explore/render/crops/CNX_Chem_21_06_Damage2_tight.png`
 - **description**: The SAME black-arrow-turns-teal pattern as CNX_Chem_21_06_Damage1, viewed directly (not inferred) -- a second, adjacent figure in the same chapter reusing a similar arrow asset. mean_dist(PERSIST,SOURCE) = 0.0.
 
 ## Figures with a nonzero but SUB-40 diff (count_gt0>0, count_gt40==0)
