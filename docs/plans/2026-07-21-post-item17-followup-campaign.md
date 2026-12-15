@@ -115,14 +115,14 @@
     - **Reproduced:** a change to one block made after the page opened, injected on disk or at the route, fails the unchanged test 10 of 10 with CI's error. Waiting for the reopened unit alone, under the route injection, still fails 10 of 10, so a wait is not the fix.
   - **No earlier failure on record:** of the last seven failed Tests runs (back to 2026-11-30), five failed in e2e and none on this test. The test came in with the figure fold of 2026-12-12 (`9a8adc25d`, `7b90493c6`).
   - **To do, a test-only change:** before reading the fold, wait for something only the reopened unit can show, and confirm by repeated runs. Nothing points at the editor itself, and nothing deployed changes. (✏️ *2026-12-15, later: a wait alone is not the fix, as measured above.*)
-  - ✏️ **Built test-first (2026-12-15, later), on local branch `test/e2e-figure-fold-reopen-wait`, `abc049a4e`, not pushed.** The test pins the unit's figure list to the first answer it gets, so another spec's saves cannot reach its page, and it keeps the wait: it reads the fold only after a card only the reopened unit can draw.
+  - ✏️ **Built test-first (2026-12-15, later), on local branch `test/e2e-figure-fold-reopen-wait`, `abc049a4e`, not pushed.** The test pins the unit's figure list to the first answer it gets, so another spec's saves cannot reach its page, and it keeps the wait: it reads the fold only after a card only the reopened unit can draw. (✏️ *2026-12-15, later still: pushed by name and opened as test-only PR #1022 at `abc049a4e`; not merged.*)
     - Under the on-disk injection it passes 10 of 10; alone, 20 of 20; the whole file, 42 of 42 (3 repeats, both Chromium projects CI runs); with `figure-review.spec.js` once on 2 workers, 22 of 22.
     - Two editor mutants that break the fold's reset (`loadFigures` no longer folds a newly opened unit; `leaveModule` no longer forgets the unit) each fail it 3 of 3.
   - ✏️ **Open, [USER]'s (2026-12-15, later):**
     - whether a block another writer saves should read as the viewer's own unsaved text, which is how the page treats it today (not measured beyond this test);
     - two more tests in the file reload the fixture unit's figures ("figure text typed and not saved opens the fold when it is restored", "figure text typed just before the unit is loaded again is kept") and may share the exposure (not measured).
 - ⚠️ **This entry's own PR is a docs push to `main`.** Once merged, production is one docs commit behind `main` until the next efni deploy, so merge it just before that deploy (CLAUDE.md § Content delivery).
-- **Not done:** 17.4's free-energy term goes to the editors (the entry "morning, later"); the flaky test's fix (✏️ *2026-12-15, later: built on a local branch, not pushed; see above*).
+- **Not done:** 17.4's free-energy term goes to the editors (the entry "morning, later"); the flaky test's fix (✏️ *2026-12-15, later: built on a local branch, not pushed; see above*; ✏️ *later still: now PR #1022, not merged*).
 - **Dashboard:** o05 and the "other" card follow this entry, as roll dz.
 
 ### ⏭ 2026-12-15, afternoon, G1.4: version 4 of the consent draft and a background letter sent to the privacy law office (nothing merged, deployed or listed) — RECORDS A SEND
