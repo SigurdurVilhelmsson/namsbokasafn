@@ -93,6 +93,24 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-15, morning, deployed (`190a78642` deployed on production by [USER] and checked: production is at `main`, clean, and the study freeze holds; it carries no server code; nothing synced) — RECORDS A DEPLOY
+
+- **Asked, [USER], 2026-12-15:** "Yes: once CI is green, merge #1017 as a merge commit pinned to its checked head, then tell me to deploy its merge commit." #1017 merged as `190a78642`, pinned to `0d8d31733` after its CI passed.
+- **[USER], 2026-12-15:** "The deploy has run." The post-deploy check [USER] ran on production reads:
+  - `.deployed-commit`: upstream and head both `190a78642fc94e0a81a6586028021f2d4abbfdff`;
+  - `HEAD 190a78642 2026-12-15 09:05:04 +0000`, the merge of #1017;
+  - `dee37fb1a` is in HEAD, with 2 commits on top of it (#1017's entry and its merge);
+  - uncommitted 0, unpushed 0;
+  - `STUDY FREEZE CHECK: PASS`: 170 of 170 units hold the freeze marker (manifest `freeze-efnafraedi-2e-2026-12-14`); 170 units compared by English and MT file hash and 22,591 segments by served hash.
+- **What the deploy carried beyond `7cd5eeec1`** is listed in the entry below ("#1008 merged"): the Downs cell picture's two copies, its drawing config and evidence, one test and the register. No `server/`, `scripts/` or package file, so no server code changed. The picture is on production's disk now; it reaches readers only with the sync.
+- **The condition of the entry "morning, latest" holds at `190a78642`:** `git diff --name-only d2b20edd3 190a78642 -- books/` lists exactly the picture's two copies.
+- ⚠️ **This entry's own PR is a docs push to `main`.** Once merged, production is one docs commit behind `main`, so a content-backup tick that has content to push is rejected until the next deploy (CLAUDE.md § Content delivery). Merging it just before the next efni deploy avoids that.
+- **Not done:** nothing synced; vefur #478 not merged.
+- **Next:**
+  - **On [USER]'s word:** the release checkout moves from `d2b20edd3` to `190a78642`; the condition is run there, and the sync's dry run, the redirect check and the website's checks are repeated. Against the run at `d2b20edd3`, the dry run should differ by the one picture.
+  - **[USER]'s:** merging vefur #478; the sync date, then the teachers' message a few days before it; the written lift of the hold; the sync with the one vefur deploy.
+- **Dashboard:** o05 and the "other" card follow this entry, as roll dp.
+
 ### ⏭ 2026-12-15, morning, #1008 merged (#1008 merged on [USER]'s word as a merge commit at its checked head once CI passed; `main` is `dee37fb1a`, the commit to deploy; nothing synced) — RECORDS A MERGE
 
 - **Asked, [USER], 2026-12-15:** the request quoted in the entry below ("morning, after the merges").
