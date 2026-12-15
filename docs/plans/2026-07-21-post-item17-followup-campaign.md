@@ -93,6 +93,28 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-15, morning, after the merges (efni #1016 and #1009 merged on [USER]'s word, each as a merge commit at its checked head once CI passed; this PR, #1008, merges next the same way, and its merge commit is the `main` to deploy; nothing synced) — RECORDS TWO MERGES
+
+- **Asked, [USER], 2026-12-15:** "Once CI is green, merge #1016 as a merge commit pinned to its checked head, then #1008 and #1009 in the agreed order, record the merges in the register and roll the dashboard as dn after the peer's AFTER message. Tell me when to deploy."
+- **Merged by Claude on that word,** each with `gh pr merge --merge --match-head-commit`, at a head whose CI had passed:
+  - **#1016** (`3ae9ee711` → `89b712c89`), 18.2's Downs cell picture;
+  - **#1009** (`94f13f055` → `60a18b4ba`), the other session's register entries, docs only. It merged onto the moved `main` without conflict, and the other session held its branch still meanwhile.
+- **Order:** #1009 merged before #1008 so that the interleave is made on this branch, never on the other session's. This branch then took `main` in, with the order agreed with that session:
+  1. #1008's 15 December entries, this one first;
+  2. #1009's "2026-12-15, early" and "2026-12-14, night, after #1008's entries", verbatim;
+  3. #1008's three 14 December entries;
+  4. `main`'s.
+
+  Every line of both sides is kept, except the two lines this branch dates in notes; outside the one conflict git merged the rest, which also brought in #982's removal of a bare page id. The resolution is the merge commit just below this entry's commit.
+- **The condition in the entry below ("morning, latest") holds for `main` at `60a18b4ba`,** measured: `git diff --name-only d2b20edd3 60a18b4ba -- books/` lists exactly `CNX_Chem_18_02_DownsCell_IS.svg` in `media/` and in chapter 18's published images.
+- **#1008 merges next,** as a merge commit at the head carrying this entry, once its CI passes. An entry cannot name the commit that merges it, so #1008's merge commit and the deploy go in the next register entry.
+- **Not done:** nothing synced; vefur #478 not merged; nothing deployed since `7cd5eeec1`.
+- **Next:**
+  - **[USER]'s:** the deploy of #1008's merge commit.
+  - **Then, on [USER]'s word:** the release checkout moves from `d2b20edd3` to that commit; the condition is run there and the sync's dry run repeated.
+  - **[USER]'s:** merging vefur #478; the sync date, then the teachers' message a few days before it; the written lift of the hold; the sync with the one vefur deploy.
+- **Dashboard:** o05 and the "other" card follow this entry, as roll dn, built on roll dm.
+
 ### ⏭ 2026-12-15, morning, latest ([USER] rules that the group 5 answers carry to the commit that ships with efni #1016, which under `books/` changes only the Downs cell picture; [USER]'s count on production for #1016 passes; #1016 not merged; nothing synced) — RECORDS A RULING AND A PRODUCTION CHECK
 
 - **Asked, [USER], 2026-12-15:** "Yes: my group 5 answers carry to the commit that ships with #1016. Record that in the register on #1008's branch and roll the dashboard as dm after the peer's AFTER message."
