@@ -39,6 +39,24 @@ async function listFigures(page, unit) {
   return (await res.json()).figures;
 }
 
+/**
+ * Pin the unit's figure list to the first answer this page gets. Register it before the unit is opened.
+ *
+ * figure-review.spec.js saves real figure blocks on the fixture's m68664, and in CI it runs beside this file. A block
+ * it changes while this page is open is not noise here: the rebuild after a save keeps the old text on screen as the
+ * editor's own unsaved text, stores it as a draft, and the unit then opens with its fold open to show that text
+ * (figRestoreDraft). That is the state a fold test reads, so the figures this page sees must not move under it.
+ */
+async function pinFigures(page, unit) {
+  let pinned = null;
+  await page.route(`**${apiOf(unit)}/figures`, async (route) => {
+    if (pinned) return route.fulfill({ json: pinned });
+    const res = await route.fetch();
+    pinned = await res.json();
+    return route.fulfill({ response: res, json: pinned });
+  });
+}
+
 const oneLine = (s) => s.replace(/\s+/g, ' ').trim();
 
 test('a unit opens with the figures folded to one line, and asks for no picture until it is opened', async ({
@@ -242,6 +260,7 @@ test('the fold stays open through a save and a reload of the unit, and closes wh
   page,
 }) => {
   await loginAs(page, 'admin');
+  await pinFigures(page, FIXTURE);
   await openUnit(page, FIXTURE);
   await line(page).click();
   expect(await isOpen(page)).toBe(true);
@@ -273,11 +292,20 @@ test('the fold stays open through a save and a reload of the unit, and closes wh
   await expect(page.locator('[data-figure-card]').first()).toBeVisible();
   expect(await isOpen(page)).toBe(true);
 
-  // Left and opened again: folded, as every unit opens.
+  // Left and opened again: folded, as every unit opens. The cards on screen are marked first, so the read below
+  // waits for a card only the reopened unit can draw: by then the page has handled that unit's figures in full.
+  await page
+    .locator('[data-figure-card]')
+    .evaluateAll((cards) =>
+      cards.forEach((card) => card.setAttribute('data-e2e-before-leave', ''))
+    );
   await page.getByRole('button', { name: 'Til baka' }).click();
   answered = again();
   await page.locator(`.module-card[title^="${FIXTURE.module}"]`).click();
   await answered;
+  await expect(
+    page.locator('[data-figure-card]:not([data-e2e-before-leave])').first()
+  ).toBeAttached(); // inside the fold, so hidden while it is closed
   await expect(line(page)).toBeVisible();
   expect(await isOpen(page)).toBe(false);
 });
