@@ -93,6 +93,22 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-15, afternoon, G1.4: version 4 of the consent draft and a background letter sent to the privacy law office (nothing merged, deployed or listed) — RECORDS A SEND
+
+- **Told, [USER], 2026-12-15:** the background letter went to the law office that advises the school on privacy today, with version 4 of the private consent draft attached.
+- **Why a version 4.** The data protection officer forwarded version 3 (sent 2026-11-26) to that office, which asked for background on the study: who may take part, and its aims. Version 3 does not describe active-time recording, one of B1's two measures, because it was written before G1.3 was designed; G1.3 has run on production since 2026-11-30 (#852).
+- **What version 4 changes** (private, in `docs/grants/`, where the notes file's Version 4 section gives each reason). Item numbers are unchanged, with one item added:
+  - item 1a, the active-time recording;
+  - item 5, [USER] counts in the groups of three (the midday entry below);
+  - item 16 names the withdraw button on the `/research` page. That is the clause the 2026-11-29 entry required "before listing", so that condition is met in the draft, subject to the review;
+  - a row in section 5's table, and gender-neutral pronouns for participants;
+  - fixes from an independent proofread of the draft and the letter (Fable 5.2), checked by Claude and chosen by [USER].
+- **What the letter adds:** the project and the study's aims, who may take part, [USER]'s two roles, that editing starts in the first or second week of January 2027, and four questions: the two legal-basis brackets, whether an impact assessment is needed, and whether consent is a valid basis given [USER]'s dual role. The questions had been drafted for the 26 November cover email and were not sent with it.
+- **Pinned.** The Word file sent has sha256 `d1b0cde0a7043a34d39dd82c49d4e16e7afa75e318d2bf091acbc953c9d43030`, built from Markdown `e7e49b40d5a40726fbf9dfe5d0f3f229eb65c5cd3fbc5957782947b747e9137d`. **Any change from here is a version 5**, so the text listed in step 4 of B1's order (the ⏭ 2026-12-12 entry) can be matched to the one that was reviewed.
+- **What it changes:** nothing in B1's order. Step 4 still waits on the reply. [USER] had expected it 17 to 19 December, a date given before the office asked for background; it has not been restated.
+- **Not done:** nothing merged, deployed or listed. The legal-basis brackets stay open until the reply.
+- **Dashboard:** s03, and the Skerfur and Fable cards' blockers, follow this entry, as roll dv.
+
 ### ⏭ 2026-12-15, midday, P15 item 4 changed (B1: [USER] now counts in the pooled figures, superseding the 2026-12-02 answer; nothing merged, deployed or frozen) — RECORDS A RULING
 
 - **Asked, [USER], 2026-12-15:** "Change my P15 item 4 ruling to stratum-pooled (included in pooled figures, with a run without me as a sensitivity check), record why, and update the v4 consent text and the letter to match."
