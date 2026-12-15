@@ -93,6 +93,52 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-15, morning, synced (chemistry is synced to readers: [USER] lifted the hold in writing, and Claude deployed vefur `e16ffa0` with efni `190a78642` on [USER]'s word, as the one vefur deploy of ruling 1, after the checks at `190a78642`, the deploy lane's checks and vefur's CI on that pair passed; live matches the build) — RECORDS THE SYNC
+
+- **Asked, [USER], 2026-12-15:** "Yes: move the release checkout from d2b20edd3 to 190a78642, check the two-file books/ condition, and repeat the sync's dry run, the redirect check and the website's checks there. Show me how the dry run differs from the d2b20edd3 one."
+- **The written lift of the hold, [USER], 2026-12-15, about 09:12Z:** "#478 is merged. I've already notified the teachers that an update will be run during the holidays, so I authorize the sync immediately."
+  - So the sync date is 2026-12-15, and the teachers were told by [USER]'s own notice before it (decision 29).
+  - Vefur #478 merged at 09:09:52Z as `e16ffa0` (head `74626127b`). With it, vefur `main` holds the PRs merged on 14 December and #478, which is the one deploy of ruling 1 in the entry "2026-12-14 (vefur #468 and #470 to #474 are merged…)".
+- **The release checkout** moved from `d2b20edd3` to `190a78642`, with no local change. `git diff --name-only d2b20edd3 190a78642 -- books/` lists exactly the Downs cell picture's two copies, so the condition of the entry "morning, latest" holds. The picture is 64,487 bytes at both commits.
+- **The sync's dry run** (a copy of the deploy lane's chemistry, vefur `e16ffa0`) is identical to the one at `d2b20edd3` once the check folder's path is normalised: 0 differing lines, the same 29 deletions.
+  - It cannot show the change. rsync's quick check compares size and time, the picture keeps its size, and the dry run lists it in both runs.
+  - **A real sync into two throwaway copies** of the site, one from `d2b20edd3` and one from `190a78642`, differs in exactly two files: the Downs cell picture (`be41d77c` against `5dc7b4e5`; live then served `c84fdb9f`) and `sync-stamp.json` (its commit and time).
+- **The redirect check at `190a78642`** is byte for byte the one of 14 December: 188 modules before and after; 26 renamed, 0 deleted; 22 rows checked, 0 stale; "every removed page has its redirect". Its control (the rows before vefur #453) fails with 20 STOP lines, as then.
+- **The content-deploy checklist** (vefur `docs/guides/deployment.md`), its first run, from the deploy lane:
+  - **Stop conditions:** the hold lifted in writing (above); `190a78642` on `origin/main`, the release checkout clean; the redirect rows on vefur `main`; `git grep 'D20: proposed'` over `src` and `scripts` finds nothing.
+  - **Before the sync:** live chemistry and the lane's copy match by checksum, 2,481 of 2,481 files. The lane moved from `79afbca` to `e16ffa0` with no package change, and the book was copied as it was, to be kept.
+  - **The sync**, from the release checkout: its dry run equals the check tree's; the real sync printed "Regenerating toc.json", no failed regeneration and no conflict. The stamp names `190a78642`, `onOriginMain: true`, `dirty: false`, vefur `e16ffa0`.
+  - **The redirect check on the synced tree** gives the result above.
+  - **The build** passes, and validate-content reports 0 errors and 38 warnings. Each warning names an address that "now 404s". None of them is or was a live page: none is a file in the copy of live's book or an address in live's sitemap, and the same lookup finds all 26 renamed live pages, the control. They come from `slug-map.mt-preview.json`, which keeps the whole render history.
+  - **Against the server:** 908 files changed, 53 added and 27 removed, all under `chapters/` or the data files the checklist allows.
+    - The 26 removed pages and the 26 added pages are exactly the redirect check's renames.
+    - The one other removal is the retired figure `CNX_Chem_07_04_Ques11ans_img_IS.svg` (efni `8ebdf1a4f`, [USER]'s §C163 ruling); no built page names it.
+    - The other additions are 26 translated figures and the stamp.
+  - **`deploy.js`'s dry run:** 1,333 files to send and 27 to delete, those 27. The service worker's runtime keeps its name. Each of the 20 renamed sections has a stub naming its new page (the six appendices keep their letter addresses), and the sitemap swaps exactly those 20 addresses, 367 on each side.
+  - **Chemistry's offline download** grows from 345 MB to 467 MB, with 1,400 files in both.
+- **Vefur's CI on that pair:** run 49504721300 on `e16ffa0`, whose content checkout logged efni `190a78642`, passed its three jobs before the apply. The lane's rule is that the apply waits for the browser tests on the exact tree it built.
+- **[USER], 2026-12-15:** "You run the backup and apply". Claude ran, on the web server:
+  - **the backup:** "the backup matches the live build", folder `~/backups/namsbokasafn-build-2026-12-15-v1796636872263`, 4,264 files;
+  - **the apply:** 1,333 files sent and 27 deleted, the same 27 as its dry run; build `1797326145572`.
+- **Live checks after the apply:**
+  - `/_app/version.json` reads `1797326145572`, the build's;
+  - the live `sync-stamp.json` is identical to the build's (efni `190a78642`);
+  - every live chemistry file matches the build by checksum, 2,507 of 2,507;
+  - 18.2's content file returns 200, 172,870 bytes, with one module block; a made-up page and the deleted old 18.2 file return 404 (162 bytes); organic returns 404;
+  - the Downs cell picture is `5dc7b4e5` live, the build's;
+  - the `/_app/immutable/` files load: 30 of 30 on the front page and 47 of 47 on 18.2's page;
+  - the sitemap is identical to the build's;
+  - in a headless browser, the old 18.2 and 17.2 addresses land on their new pages, „Tilvist og framleiðsla aðalflokkamálma“ and „Galvaníker“, each with its module block.
+- **Evidence,** off-repo: `~/.cache/namsbokasafn-audit/2026-12-15-release-check/` and `~/.cache/deploy-check/2026-12-15-content/`.
+- **Corrected:** the entry below said "vefur #478 not merged". It was true when written; #478 merged minutes later. That line now says so.
+- **Not done:**
+  - This entry's PR (#1018) is still a docs push to `main`; merging it just before the next efni deploy avoids stranding a content backup, as the entry below says.
+  - The checklist's step 10 (remove the release checkout) waits for [USER]'s word.
+- **Next:**
+  - 17.4's free-energy term goes to the editors, as [USER] ruled (the entry "morning, later").
+  - On vefur's next CI run, `section-rename-migration.spec.ts`'s "active" test should run instead of skipping, now that the renamed pages are live.
+- **Dashboard:** o05 and the "other" card follow this entry, as roll dq.
+
 ### ⏭ 2026-12-15, morning, deployed (`190a78642` deployed on production by [USER] and checked: production is at `main`, clean, and the study freeze holds; it carries no server code; nothing synced) — RECORDS A DEPLOY
 
 - **Asked, [USER], 2026-12-15:** "Yes: once CI is green, merge #1017 as a merge commit pinned to its checked head, then tell me to deploy its merge commit." #1017 merged as `190a78642`, pinned to `0d8d31733` after its CI passed.
@@ -105,7 +151,7 @@
 - **What the deploy carried beyond `7cd5eeec1`** is listed in the entry below ("#1008 merged"): the Downs cell picture's two copies, its drawing config and evidence, one test and the register. No `server/`, `scripts/` or package file, so no server code changed. The picture is on production's disk now; it reaches readers only with the sync.
 - **The condition of the entry "morning, latest" holds at `190a78642`:** `git diff --name-only d2b20edd3 190a78642 -- books/` lists exactly the picture's two copies.
 - ⚠️ **This entry's own PR is a docs push to `main`.** Once merged, production is one docs commit behind `main`, so a content-backup tick that has content to push is rejected until the next deploy (CLAUDE.md § Content delivery). Merging it just before the next efni deploy avoids that.
-- **Not done:** nothing synced; vefur #478 not merged.
+- **Not done:** nothing synced; vefur #478 not merged when this entry was written (✏️ *2026-12-15: it merged at 09:09:52Z, minutes later, as `e16ffa0`; the entry above records it*).
 - **Next:**
   - **On [USER]'s word:** the release checkout moves from `d2b20edd3` to `190a78642`; the condition is run there, and the sync's dry run, the redirect check and the website's checks are repeated. Against the run at `d2b20edd3`, the dry run should differ by the one picture.
   - **[USER]'s:** merging vefur #478; the sync date, then the teachers' message a few days before it; the written lift of the hold; the sync with the one vefur deploy.
