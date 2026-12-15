@@ -108,7 +108,13 @@
   - `/api/health`: `ok`, with all 11 checks true; the content backup's last run (`no_changes`) was about 2 hours old and not stale;
   - `STUDY FREEZE CHECK: PASS`: 170 of 170 units hold the freeze marker (manifest `freeze-efnafraedi-2e-2026-12-14`); 170 units compared by English and MT file hash and 22,591 segments by served hash.
 - **Production is level with `main`,** so the next content-backup tick can push.
-- **Still open, [USER]'s, from the entry below:** whether a figure block another writer saves should read as the viewer's own unsaved text, which is how the page treats it today; and the two more tests in `figure-panel-fold.spec.js` that reload the fixture unit's figures and may share the exposure (neither measured). And 17.4's term goes to the editors.
+- **Measured on [USER]'s word (2026-12-15): the two other tests do not share the exposure.** The entry below left open whether "figure text typed and not saved opens the fold when it is restored" and "figure text typed just before the unit is loaded again is kept" share it. The same on-disk probe that reproduced CI's failure (WaterDom's "Element" block changed after the first open, the file restored afterwards) was put in both, on local branch `test/e2e-fold-exposure-measure` at `21323f710`, one worker:
+  - each passes 10 of 10 under the probe (and 5 of 5 without it); the positive control, the test #1022 fixed with its pin removed, fails 10 of 10 with CI's error (`Expected: false`, `Received: true`);
+  - a passive observer shows the probe reached both pages (every figures answer after the injection carried the change: 1 of 1 in each, 3 of 3 in the control) and that both took the server's new value, not marked unsaved, where the control kept the old text marked unsaved;
+  - so the old text is kept as unsaved only in the rebuild after a figure save, which only the fixed test does; the first test reloads with a full page load, the second reloads the whole unit after a segment save.
+  - **Not measured:** a change to the very block a test types into; the database overlay that `figure-review.spec.js`'s saves actually write (the probe changes the figure-text file; both reach the page in the same figures answer); CI's two-worker timing.
+  - Evidence: `experiments/e2e-fold-exposure/` (the probe spec as it ran, and a README with the method, the observer's lines and these limits), `2fcae0251`.
+- **Still open, [USER]'s, from the entry below:** whether a figure block another writer saves should read as the viewer's own unsaved text, which is how the page treats it today. And 17.4's term goes to the editors.
 - ⚠️ **This entry's own PR is a docs push to `main`.** Once merged, production is one docs commit behind `main` until the next efni deploy, so merge it just before that deploy (CLAUDE.md § Content delivery).
 - **Dashboard:** o05 and the "other" card follow this entry, as roll ef.
 
@@ -139,7 +145,7 @@
     - Two editor mutants that break the fold's reset (`loadFigures` no longer folds a newly opened unit; `leaveModule` no longer forgets the unit) each fail it 3 of 3.
   - ✏️ **Open, [USER]'s (2026-12-15, later):**
     - whether a block another writer saves should read as the viewer's own unsaved text, which is how the page treats it today (not measured beyond this test);
-    - two more tests in the file reload the fixture unit's figures ("figure text typed and not saved opens the fold when it is restored", "figure text typed just before the unit is loaded again is kept") and may share the exposure (not measured).
+    - two more tests in the file reload the fixture unit's figures ("figure text typed and not saved opens the fold when it is restored", "figure text typed just before the unit is loaded again is kept") and may share the exposure (not measured). (✏️ *2026-12-15, after the 21323f710 deploy: measured, neither shares it; see the entry above and `experiments/e2e-fold-exposure/`.*)
 - ⚠️ **This entry's own PR is a docs push to `main`.** Once merged, production is one docs commit behind `main` until the next efni deploy, so merge it just before that deploy (CLAUDE.md § Content delivery).
 - **Not done:** 17.4's free-energy term goes to the editors (the entry "morning, later"); the flaky test's fix (✏️ *2026-12-15, later: built on a local branch, not pushed; see above*; ✏️ *later still: now PR #1022, not merged*).
 - **Dashboard:** o05 and the "other" card follow this entry, as roll dz.
