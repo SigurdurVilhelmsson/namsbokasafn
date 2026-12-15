@@ -236,13 +236,20 @@ describe('figure-text-config (§C140 ㊵)', () => {
     // redraw only copies that hash; commit that, name the commit in RULING_COMMITS
     // (tools/lib/figure-sidecar-rulings.js) and run tools/figure-sidecar-rulings.js --write; recompose the
     // five by name; and re-render chapters 4, 10, 11, 18 and 21.
+    // 🔴 AND ONCE MORE, 2026-12-15: [USER] ruled "fix" on a fault found after those rulings, in
+    // CNX_Chem_18_02_DownsCell, where the pointer line ran through „Inntak“ (the register's entry of that
+    // date quotes the ruling). labelPlacements gains that figure's "Inlet for|NaCl", drawn above the line.
+    // Only that figure is recomposed, by name (`node tools/figure-run.js --book efnafraedi-2e --chapter 18
+    // --figure CNX_Chem_18_02_DownsCell --stale --force`), and COMPOSER_VERSION stays '6'. Not a precedent
+    // for response 2. To undo it: remove the entry, pin 'c94b7fe55f37ab2c' again, recompose the figure by
+    // name and re-render chapter 18.
     6: {
       heldBlockValues: '17769c441323814e',
       artworkEdits: 'b9b4742c27b1f66f',
       anchorExclusions: 'f1a929f8f6199a57',
       sourceAlignedBoxes: '2ca51092578564eb',
       maskSupersample: '0a692c3f118ad2e5',
-      labelPlacements: 'c94b7fe55f37ab2c',
+      labelPlacements: 'af640d246226f0cb',
       artworkPins: 'cc970e4b6dc42e23',
     },
   };
