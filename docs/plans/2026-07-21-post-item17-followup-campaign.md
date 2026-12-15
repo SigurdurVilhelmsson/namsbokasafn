@@ -93,6 +93,29 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-15, afternoon, bdc7f55e7 deployed (#1020 and #1019 merged on [USER]'s word, each as a merge commit at its checked head once CI passed; [USER] deployed their merge commit `bdc7f55e7`, and the check Claude ran on production passes: production is level with `main` and the study freeze holds; one e2e test failed once on `main`'s CI and passed on a rerun) — RECORDS TWO MERGES, A DEPLOY AND A FLAKY TEST
+
+- **Asked, [USER], 2026-12-15:** "Merge #1020 at 0ad761197 with a merge commit pinned with --match-head-commit, then rebase #1019's register entry onto the new main keeping both dated entries (newer on top), and roll the dashboard as dx. Don't deploy." Then: "Merge #1019 at a89a670a4 with a merge commit pinned with --match-head-commit once its CI is green, and roll the dashboard as dy. Don't deploy."
+- **Merged by Claude on that word,** each with `gh pr merge --merge --match-head-commit` after its CI on that head passed:
+  - #1020 (`0ad761197` → `2c7755a34`, parents `e5e45060b` and `0ad761197`), at 13:00:18Z;
+  - #1019, first rebased onto `2c7755a34` (`c50296aca` → `a89a670a4`, both new dated entries kept, newer on top, and pushed with a lease on the old head), then merged as `bdc7f55e7` (parents `2c7755a34` and `a89a670a4`), at 13:17:18Z.
+- **What the deploy carried beyond `e5e45060b`:** 7 commits, all in this register file: the entries "afternoon, G1.4" and "midday" (#1020), "morning, e5e45060b deployed" (#1019), and the two merges. `git diff --name-only e5e45060b bdc7f55e7` lists only this file, so no server code and no content changed.
+- **CI on `main` at `bdc7f55e7`:** Lint and Security Audit passed. Tests' first attempt failed on one e2e test (below); a rerun of the failed job passed (770 passed, 1 skipped), and the unit job passed on the first attempt. `bdc7f55e7` has the same tree as `a89a670a4` (`627c524a1`), where all four checks had passed.
+- **[USER], 2026-12-15:** "I've deployed bdc7f55e7. Run the read-only production check and tell me if production is level with main and the study freeze holds." Claude ran the read-only check on production at 13:52Z:
+  - `.deployed-commit`: upstream and head both `bdc7f55e747690f24ee5ac8975baca48b9921859`;
+  - `HEAD bdc7f55e7 2026-12-15 13:17:17 +0000`, the merge of #1019, on `main`: 0 ahead and 0 behind `origin/main`, uncommitted 0;
+  - reflog: `rebase (finish)` to `bdc7f55e7` at 13:33:49Z; the service active since 13:51:20Z, after the pull (no reboot since 2026-12-08);
+  - `/api/health`: `ok`, with all 11 checks true;
+  - `STUDY FREEZE CHECK: PASS`: 170 of 170 units hold the freeze marker (manifest `freeze-efnafraedi-2e-2026-12-14`); 170 units compared by English and MT file hash and 22,591 segments by served hash.
+- **Production is level with `main`,** so the next content-backup tick can push (the last healthy one: 12:00:10Z).
+- ⚠️ **A flaky e2e test, found on `main`'s CI.** `server/e2e/figure-panel-fold.spec.js:241` ("the fold stays open through a save and a reload of the unit, and closes when the unit is left") failed once, at line 282: after the unit was left and opened again, the fold was still open (`Expected: false`, `Received: true`). The same tree passed it on `a89a670a4`, and the rerun on `bdc7f55e7` passed it, so it is intermittent.
+  - **Likely cause, not measured:** the test's last step registers `waitForResponse` for the unit's `/figures` URL only after clicking "Til baka", so a response still in flight from the earlier save can satisfy the wait before the reopened unit has loaded, and the test then reads the old fold.
+  - **No earlier failure on record:** of the last seven failed Tests runs (back to 2026-11-30), five failed in e2e and none on this test. The test came in with the figure fold of 2026-12-12 (`9a8adc25d`, `7b90493c6`).
+  - **To do, a test-only change:** before reading the fold, wait for something only the reopened unit can show, and confirm by repeated runs. Nothing points at the editor itself, and nothing deployed changes.
+- ⚠️ **This entry's own PR is a docs push to `main`.** Once merged, production is one docs commit behind `main` until the next efni deploy, so merge it just before that deploy (CLAUDE.md § Content delivery).
+- **Not done:** 17.4's free-energy term goes to the editors (the entry "morning, later"); the flaky test's fix.
+- **Dashboard:** o05 and the "other" card follow this entry, as roll dz.
+
 ### ⏭ 2026-12-15, afternoon, G1.4: version 4 of the consent draft and a background letter sent to the privacy law office (nothing merged, deployed or listed) — RECORDS A SEND
 
 - **Told, [USER], 2026-12-15:** the background letter went to the law office that advises the school on privacy today, with version 4 of the private consent draft attached.
