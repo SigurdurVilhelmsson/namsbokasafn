@@ -149,7 +149,7 @@ If you encounter a term not in the glossary:
 **"I don't know how to translate this term"**
 1. Check the terminology database at `/terminology`
 2. If not found, propose a new term
-3. Add an editor note on the segment explaining your uncertainty
+3. If you are still unsure, ask the Head Editor
 
 **"The machine translation is very wrong"**
 - That's expected! Your job is to fix it
@@ -166,7 +166,7 @@ If you encounter a term not in the glossary:
 - Don't change established terminology without approval
 
 ### Getting Help
-1. **Translation questions**: Add an editor note on the segment
+1. **Translation questions**: Ask the Head Editor
 2. **Terminology questions**: Propose a term at `/terminology`
 3. **Technical problems**: Contact the admin
 4. **General questions**: Ask at the team meeting

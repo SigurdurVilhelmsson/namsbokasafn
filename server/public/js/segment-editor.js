@@ -3641,7 +3641,9 @@
     // Withdraw-branch honesty (item 20b, spec §6): an unchanged save that
     // carries a category/note is NOT an edit — the server's withdraw branch
     // would silently drop the annotation (and delete a pending edit).
-    // Explain, and point at Staðfesta MT. Server behavior unchanged.
+    // With no pending edit, explain and say to take the category and note out
+    // before confirming the starting text; with one, ask before withdrawing it
+    // (cancelling keeps it). Server behavior unchanged.
     if (editedContent === shownIs && (category || editorNote)) {
       if (!hasPendingEdit) {
         showAlert(editorLabels().unchangedNothingSaved);

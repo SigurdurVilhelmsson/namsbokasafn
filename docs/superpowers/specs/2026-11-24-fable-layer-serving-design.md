@@ -79,6 +79,41 @@
 > change that makes `pipelineService`, `publicationService` and the command-line inject follow the setting is
 > register §C291. Pure MT stays frozen underneath.
 
+> ✏️ **AMENDED 2026-12-14: the two unchanged-text notices are reworded, in both label sets** ([USER] approved the
+> wording on 2026-12-13). They answer a save whose text is unchanged but which carries a category or a note. The
+> nothing-saved notice (no edit pending) pointed at the accept button while the category and note were still in the
+> box, and confirming loses them; it now says they go only with a change to the text, and to take them out before
+> confirming. The withdraw confirm (an edit pending) no longer points at the accept button; it says that cancelling
+> keeps the pending edit, and it is one text in both sets. This supersedes the 2026-11-25 table's "Unchanged text"
+> row; the rest of that note stands. The strings, as `UI.fableLabels` and `UI.acceptance` hold them, are pinned in
+> `server/__tests__/fableAcceptLabels.test.js`.
+>
+> Nothing saved, on a Fable-served unit:
+>
+> ```text
+> Textinn er óbreyttur — engin breyting er vistuð. Flokkur/athugasemd fylgja ekki með staðfestingu, aðeins með breytingu á textanum.
+>
+> Ef upphafstextinn er réttur eins og hann er, taktu flokkinn og athugasemdina út og notaðu svo „Staðfesta upphafstexta".
+> ```
+>
+> Nothing saved, on every other unit:
+>
+> ```text
+> Textinn er óbreyttur — engin breyting er vistuð. Flokkur/athugasemd fylgja ekki með staðfestingu, aðeins með breytingu á textanum.
+>
+> Ef vélþýðingin er rétt eins og hún er, taktu flokkinn og athugasemdina út og notaðu svo „Staðfesta MT".
+> ```
+>
+> The withdraw confirm, on every unit:
+>
+> ```text
+> Textinn er aftur eins og upprunalega — breytingin í bið verður dregin til baka og flokkur/athugasemd falla niður.
+>
+> Ef hætt er við helst breytingin í bið eins og hún er.
+>
+> Halda áfram?
+> ```
+
 ## 1. What this is for
 
 [USER] ruled on 2026-11-24 that chemistry's editors start from Fable's edit of the frozen MT, that pure MT stays
