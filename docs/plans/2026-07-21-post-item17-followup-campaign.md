@@ -187,7 +187,7 @@
   - The checklist's step 10 (remove the release checkout) waits for [USER]'s word.
 - **Next:**
   - 17.4's free-energy term goes to the editors, as [USER] ruled (the entry "morning, later").
-  - On vefur's next CI run, `section-rename-migration.spec.ts`'s "active" test should run instead of skipping, now that the renamed pages are live.
+  - On vefur's next CI run, `section-rename-migration.spec.ts`'s "active" test should run instead of skipping, now that the renamed pages are live. (✏️ *2026-12-15, later: wrong premise. Vefur CI builds its content from efni `main`, not from the live site, so the sync plays no part. Both "active" tests have run and passed in vefur CI since efni #945 merged at 09:41Z on 8 Dec: the same vefur commit `2f56470` skipped at 06:49Z and passed at 13:54Z that day. The test that skips is the "inert" one, by design: no rename in CI's content has an unpublished new page and a published old one (chemistry's 22 all have their new pages; physics is withheld). Its rule is unit-tested in vefur (`sectionRenames.test.ts`, "applies a row whose target is published and skips one whose target is not"), so it needs no fix. The premise came from vefur's hold note, step 5, corrected the same day.*)
 - **Dashboard:** o05 and the "other" card follow this entry, as roll dq.
 
 ### ⏭ 2026-12-15, morning, deployed (`190a78642` deployed on production by [USER] and checked: production is at `main`, clean, and the study freeze holds; it carries no server code; nothing synced) — RECORDS A DEPLOY
