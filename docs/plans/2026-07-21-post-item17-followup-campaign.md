@@ -93,6 +93,39 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-15, afternoon, G1.4: version 4 of the consent draft and a background letter sent to the privacy law office (nothing merged, deployed or listed) — RECORDS A SEND
+
+- **Told, [USER], 2026-12-15:** the background letter went to the law office that advises the school on privacy today, with version 4 of the private consent draft attached.
+- **Why a version 4.** The data protection officer forwarded version 3 (sent 2026-11-26) to that office, which asked for background on the study: who may take part, and its aims. Version 3 does not describe active-time recording, one of B1's two measures, because it was written before G1.3 was designed; G1.3 has run on production since 2026-11-30 (#852).
+- **What version 4 changes** (private, in `docs/grants/`, where the notes file's Version 4 section gives each reason). Item numbers are unchanged, with one item added:
+  - item 1a, the active-time recording;
+  - item 5, [USER] counts in the groups of three (the midday entry below);
+  - item 16 names the withdraw button on the `/research` page. That is the clause the 2026-11-29 entry required "before listing", so that condition is met in the draft, subject to the review;
+  - a row in section 5's table, and gender-neutral pronouns for participants;
+  - fixes from an independent proofread of the draft and the letter (Fable 5.2), checked by Claude and chosen by [USER].
+- **What the letter adds:** the project and the study's aims, who may take part, [USER]'s two roles, that editing starts in the first or second week of January 2027, and four questions: the two legal-basis brackets, whether an impact assessment is needed, and whether consent is a valid basis given [USER]'s dual role. The questions had been drafted for the 26 November cover email and were not sent with it.
+- **Pinned.** The Word file sent has sha256 `d1b0cde0a7043a34d39dd82c49d4e16e7afa75e318d2bf091acbc953c9d43030`, built from Markdown `e7e49b40d5a40726fbf9dfe5d0f3f229eb65c5cd3fbc5957782947b747e9137d`. **Any change from here is a version 5**, so the text listed in step 4 of B1's order (the ⏭ 2026-12-12 entry) can be matched to the one that was reviewed.
+- **What it changes:** nothing in B1's order. Step 4 still waits on the reply. [USER] had expected it 17 to 19 December, a date given before the office asked for background; it has not been restated.
+- **Not done:** nothing merged, deployed or listed. The legal-basis brackets stay open until the reply.
+- **Dashboard:** s03, and the Skerfur and Fable cards' blockers, follow this entry, as roll dv.
+
+### ⏭ 2026-12-15, midday, P15 item 4 changed (B1: [USER] now counts in the pooled figures, superseding the 2026-12-02 answer; nothing merged, deployed or frozen) — RECORDS A RULING
+
+- **Asked, [USER], 2026-12-15:** "Change my P15 item 4 ruling to stratum-pooled (included in pooled figures, with a run without me as a sensitivity check), record why, and update the v4 consent text and the letter to match."
+- **The change.** P15 item 4, whether [USER] is a participant: from `stratum-out` (2026-12-02: consent, captured under a declared stratum, left out of every published figure) to `stratum-pooled` (consent, declared stratum, counted in the pooled figures, and every figure also computed without [USER] as a sensitivity check).
+- **Why.** Two editors besides [USER] are enrolled so far. P10 requires every published cell to hold units from at least three editors, so with [USER] left out the study could publish nothing until a third editor consents. Pooled, [USER] counts toward the floor.
+- **Cost.** The investigator's own work enters the published figures. That is the bias the 2026-12-02 answer was chosen to avoid: [USER] knows the hypotheses and built the instrument (the ruling page's reason). While there are three editors, [USER] is a third of every cell.
+- **Conditions, which the freeze PR writes into the protocol:**
+  - The run without [USER] is published only where it too holds units from at least three editors. With two other editors it is computed and not published, because it would be a two-editor cell.
+  - P10 bars complementary cells. The pooled figure and the figure without [USER] differ by [USER] alone, so P10 gains a line that this pair may expose [USER]'s own figure, by [USER]'s consent.
+  - [USER]'s units count only when [USER] owns them as a head editor of the study book (B-8, PR #841, deployed). An admin account keeps `bypass-role` and cannot be assigned.
+  - P9's line on [USER]'s own edits, still `[RULING NEEDED]` in the draft, takes this answer.
+- **Where it is recorded.** The ruling page's `rulings/p04`, version 2: its `note` holds the reason and conditions, and `supersedes` keeps the 2026-12-02 choice. A superseding off-repo snapshot, `~/.cache/namsbokasafn-audit/2026-12-15-p15-item4-amendment/`: 21 of the 22 documents byte-identical, `p04.json` replaced, `rulings.json` sha256 `2b2a411ffa9198306d70e9a652c1b1271b57def7a74ee3d36c6c52c6dd085c57`. The 2026-12-02 snapshot, and the hash the 2026-12-02 entry gives for it, are unchanged. **The freeze PR builds from the 2026-12-15 snapshot.**
+- **The private consent draft (G1.4) follows the change.** Its version 4 says in item 5 that [USER] also edits and counts toward the groups of three, and that figures without [USER] are published only where that group also has three editors. The private background note for the privacy review says the same.
+- **Not done:** nothing merged, deployed or frozen. The protocol is still the draft, and its P15 table is filled by the freeze PR.
+- **Next:** as in the entries below (the changes before the freeze, the calibration on `main`, [USER]'s stopwatch re-run, then the freeze PR), with the freeze PR built from the new snapshot.
+- **Dashboard:** s09 follows this entry, as roll dt.
+
 ### ⏭ 2026-12-15, morning, synced (chemistry is synced to readers: [USER] lifted the hold in writing, and Claude deployed vefur `e16ffa0` with efni `190a78642` on [USER]'s word, as the one vefur deploy of ruling 1, after the checks at `190a78642`, the deploy lane's checks and vefur's CI on that pair passed; live matches the build) — RECORDS THE SYNC
 
 - **Asked, [USER], 2026-12-15:** "Yes: move the release checkout from d2b20edd3 to 190a78642, check the two-file books/ condition, and repeat the sync's dry run, the redirect check and the website's checks there. Show me how the dry run differs from the d2b20edd3 one."
