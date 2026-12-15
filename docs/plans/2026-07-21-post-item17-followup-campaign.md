@@ -93,6 +93,31 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-15, afternoon, later, 21323f710 deployed (#1022 and #1021 merged on [USER]'s word, each as a merge commit at its checked head once CI passed, #1022 first; [USER] deployed their merge commit `21323f710`, and the check Claude ran on production passes: production is level with `main` and the study freeze holds) — RECORDS TWO MERGES AND A DEPLOY
+
+- **Asked, [USER], 2026-12-15:** "Merge #1021 at 2ca5ed02b and #1022 at abc049a4e, each as a merge commit pinned with --match-head-commit once its CI is green, #1022 first, rechecking against the moved main before the second, and roll the dashboard as ee. Don't deploy."
+- **Merged by Claude on that word,** each with `gh pr merge --merge --match-head-commit` after all four checks on that head passed (Lint, Security Audit, and Tests' `test` and `e2e`):
+  - #1022, the flaky fold test's test-only fix (the entry below), `abc049a4e` → `be946d676` (parents `bdc7f55e7` and `abc049a4e`), at 15:20:13Z. Its `e2e` job ran the fixed test, now at line 259, and passed it: 770 passed, 1 skipped.
+  - #1021, the entry below with its two corrections, `2ca5ed02b` → `21323f710` (parents `be946d676` and `2ca5ed02b`), at 15:31:12Z. Rechecked against the moved `main` first: #1021 changes only this file and #1022 only the spec file, `git merge-tree` merged them cleanly, and `main`'s new tree equals that predicted tree.
+- **What the deploy carried beyond `bdc7f55e7`:** `git diff --name-only bdc7f55e7 21323f710` lists `server/e2e/figure-panel-fold.spec.js`, which production never runs, and this file. So no server code and no content changed.
+- **CI on `main` at `21323f710`:** all passed on the first attempt: Lint, Security Audit, and Tests' `test` job and `e2e` job (770 passed, 1 skipped; the calibration 16 of 16), the `e2e` job finishing at 15:41:10Z.
+- **[USER], 2026-12-15:** "I've deployed 21323f710. Run the read-only production check and tell me if production is level with main and the study freeze holds." Claude ran the read-only check on production at 15:32–15:33Z:
+  - `pipeline-output/.deployed-commit`: upstream and head both `21323f710c0544ee947630cb2699f027d83e85d8`;
+  - `HEAD 21323f710`, the merge of #1021, on `main`: 0 ahead and 0 behind `origin/main`, uncommitted 0;
+  - reflog: `rebase (finish)` to `21323f710` at 15:32:10Z; the service active since 15:32:19Z, after the pull, with no restarts since;
+  - `/api/health`: `ok`, with all 11 checks true; the content backup's last run (`no_changes`) was about 2 hours old and not stale;
+  - `STUDY FREEZE CHECK: PASS`: 170 of 170 units hold the freeze marker (manifest `freeze-efnafraedi-2e-2026-12-14`); 170 units compared by English and MT file hash and 22,591 segments by served hash.
+- **Production is level with `main`,** so the next content-backup tick can push.
+- **Measured on [USER]'s word (2026-12-15): the two other tests do not share the exposure.** The entry below left open whether "figure text typed and not saved opens the fold when it is restored" and "figure text typed just before the unit is loaded again is kept" share it. The same on-disk probe that reproduced CI's failure (WaterDom's "Element" block changed after the first open, the file restored afterwards) was put in both, on local branch `test/e2e-fold-exposure-measure` at `21323f710`, one worker:
+  - each passes 10 of 10 under the probe (and 5 of 5 without it); the positive control, the test #1022 fixed with its pin removed, fails 10 of 10 with CI's error (`Expected: false`, `Received: true`);
+  - a passive observer shows the probe reached both pages (every figures answer after the injection carried the change: 1 of 1 in each, 3 of 3 in the control) and that both took the server's new value, not marked unsaved, where the control kept the old text marked unsaved;
+  - so the old text is kept as unsaved only in the rebuild after a figure save, which only the fixed test does; the first test reloads with a full page load, the second reloads the whole unit after a segment save.
+  - **Not measured:** a change to the very block a test types into; the database overlay that `figure-review.spec.js`'s saves actually write (the probe changes the figure-text file; both reach the page in the same figures answer); CI's two-worker timing.
+  - Evidence: `experiments/e2e-fold-exposure/` (the probe spec as it ran, and a README with the method, the observer's lines and these limits), `2fcae0251`.
+- **Still open, [USER]'s, from the entry below:** whether a figure block another writer saves should read as the viewer's own unsaved text, which is how the page treats it today. And 17.4's term goes to the editors.
+- ⚠️ **This entry's own PR is a docs push to `main`.** Once merged, production is one docs commit behind `main` until the next efni deploy, so merge it just before that deploy (CLAUDE.md § Content delivery).
+- **Dashboard:** o05 and the "other" card follow this entry, as roll ef.
+
 ### ⏭ 2026-12-15, afternoon, bdc7f55e7 deployed (#1020 and #1019 merged on [USER]'s word, each as a merge commit at its checked head once CI passed; [USER] deployed their merge commit `bdc7f55e7`, and the check Claude ran on production passes: production is level with `main` and the study freeze holds; one e2e test failed once on `main`'s CI and passed on a rerun) — RECORDS TWO MERGES, A DEPLOY AND A FLAKY TEST
 
 - **Asked, [USER], 2026-12-15:** "Merge #1020 at 0ad761197 with a merge commit pinned with --match-head-commit, then rebase #1019's register entry onto the new main keeping both dated entries (newer on top), and roll the dashboard as dx. Don't deploy." Then: "Merge #1019 at a89a670a4 with a merge commit pinned with --match-head-commit once its CI is green, and roll the dashboard as dy. Don't deploy."
@@ -120,7 +145,7 @@
     - Two editor mutants that break the fold's reset (`loadFigures` no longer folds a newly opened unit; `leaveModule` no longer forgets the unit) each fail it 3 of 3.
   - ✏️ **Open, [USER]'s (2026-12-15, later):**
     - whether a block another writer saves should read as the viewer's own unsaved text, which is how the page treats it today (not measured beyond this test);
-    - two more tests in the file reload the fixture unit's figures ("figure text typed and not saved opens the fold when it is restored", "figure text typed just before the unit is loaded again is kept") and may share the exposure (not measured).
+    - two more tests in the file reload the fixture unit's figures ("figure text typed and not saved opens the fold when it is restored", "figure text typed just before the unit is loaded again is kept") and may share the exposure (not measured). (✏️ *2026-12-15, after the 21323f710 deploy: measured, neither shares it; see the entry above and `experiments/e2e-fold-exposure/`.*)
 - ⚠️ **This entry's own PR is a docs push to `main`.** Once merged, production is one docs commit behind `main` until the next efni deploy, so merge it just before that deploy (CLAUDE.md § Content delivery).
 - **Not done:** 17.4's free-energy term goes to the editors (the entry "morning, later"); the flaky test's fix (✏️ *2026-12-15, later: built on a local branch, not pushed; see above*; ✏️ *later still: now PR #1022, not merged*).
 - **Dashboard:** o05 and the "other" card follow this entry, as roll dz.
