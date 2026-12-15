@@ -93,6 +93,36 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-15, early (#1003, #1004 and #997 are merged on [USER]'s word, in that order, each as a merge commit at its re-tested head, and [USER] deploys them; the first deploy since `d2b20edd3` that carries server code) — RECORDS THREE MERGES AND A DEPLOY
+
+- **[USER], 2026-12-15:** "Merge #1003, #1004 and #997 now, in that order, each as a merge commit pinned with --match-head-commit, rechecking each against the moved main before the next, and tell the release session. Don't deploy."
+- **Merged:**
+  - #1003 (design 1) as `7e1e0337d` at 06:40:52Z, pinned to `6713ac94b`;
+  - #1004 (the Vista wordings) as `d59efff47` at 06:41:16Z, pinned to `5aa2ec166`;
+  - #997 (the Pass 2 save guard) as `7cd5eeec1` at 06:41:39Z, pinned to `093a66c77`.
+  - Each head is the one the entry below re-tested, and each is in `main`'s history. GitHub deleted the three branches; their local copies had nothing unpushed.
+- **Checked:**
+  - Before the first merge, the three merged in order onto `9ba5974a5` in a scratch commit differ from the re-test build only by #982's and #983's own change: the two diffs are byte-identical.
+  - Before each merge, the PR merged cleanly onto the `main` the previous merge had moved, both locally and on GitHub.
+  - After the last, `main`'s tree equals that scratch commit's tree.
+- **[USER], 2026-12-15:** "Deploy has been run on prod".
+- **Production serves `7cd5eeec1`'s editor scripts.** Checked over HTTPS, with no shell on the server:
+  - `/api/health` answers `ok`, every check ok.
+  - The three changed scripts under `/js/` (`ui-strings.js`, `segment-editor.js`, `localization-editor.js`) are byte-identical to `main`'s, and each differs from `d2b20edd3`'s. A nonsense path under `/js/` returns 404, as the control.
+  - ⚠️ **The limits:** the health check names no commit; a static file shows what is on disk, not that the server restarted. #1003's route and page sit behind sign-in and were not fetched.
+- ⚠️ **This deploy carries server code**, the first since `d2b20edd3`. The five merges between them changed only docs, evidence and one tool's header comment. These three change five files the server serves:
+  - `server/routes/segment-editor.js` and `server/views/segment-editor.html` (#1003);
+  - `server/public/js/segment-editor.js` and `server/public/js/ui-strings.js` (#1003 and #1004);
+  - `server/public/js/localization-editor.js` (#997).
+
+  Their tests and browser specs change too. There is no migration, no dependency or lockfile change, and nothing under `books/`.
+- **Next, [USER]'s:**
+  - the merges of #1008 and #1009, each as a merge commit;
+  - the two decisions the entry below lists.
+- **[USER], 2026-12-15:** "Yes: add a commit to #1009 recording the #1003, #1004 and #997 merges and that the next deploy carries server code, then roll the dashboard as dj after telling the release session. Don't merge."
+- **Dashboard:** s32, s33, o05 and the skerfur card follow this entry, as roll dj, built on roll di. The deploy is recorded in the same roll.
+- **This entry is on `docs/register-2026-12-14-982-983-editor-retest`** (#1009), above the night entry it follows. ⚠️ It merges as a merge commit, never squashed.
+
 ### ⏭ 2026-12-14, night, after #1008's entries (#982 and #983 are merged on [USER]'s word, each as a merge commit at its checked head; the editor batch, #1003, #1004 and #997, passes a re-test on the current `main`, on a local build; nothing deployed) — RECORDS TWO MERGES AND A RE-TEST
 
 - **[USER], 2026-12-14:** "Merge #982 and #983 now with merge commits, each pinned with --match-head-commit, and tell the release session. Don't deploy."
@@ -106,7 +136,7 @@
   - The build is the local branch `integrate/editor-batch-on-ba6b9985a`, never pushed: #1003 at `6713ac94b` (merged as `5ce54397f`), #1004 at `5aa2ec166` (`07dcec2b1`) and #997 at `093a66c77` (`901d9d843`), in the plan's order, each without a conflict. The note build is not in it. The earlier test build, `integrate/design1-vista-note` (`3ca8282b8`), is kept.
   - Lint, the format check, the full unit suite and the full browser suite with calibration: all clean. The unit suite ran every test file in the tree. The browser run matched its listed tests file by file, with one test that skips itself on `main` too (`concurrent-editing.spec.js:30`). Against the earlier build's list, the note build's spec is absent and #997's `localization-save-overlap.spec.js` is new; nothing else moved.
   - `main` has since gained only #982 and #983, which share no file with the three PRs.
-- **Next, [USER]'s:** the merges of #1003, #1004 and #997, in that order, each as a merge commit (#1003's records cite commits), by 22 December and at the latest 28 December.
+- **Next, [USER]'s:** the merges of #1003, #1004 and #997, in that order, each as a merge commit (#1003's records cite commits), by 22 December and at the latest 28 December. ✏️ *2026-12-15: merged on [USER]'s word, in that order, and deployed by [USER]; see the entry above.*
 - **Still open, [USER]'s, from the entries on #981 and #983:**
   - whether #981's test also covers `claude.site` and `claudeusercontent.com`;
   - whether the frozen READMEs that call files #983 edits "verbatim" or "as run", or say they name the scratch paths they ran in, get a dated note. For the README of the B3 and B9 measurements, [USER] ruled no on 12 December.
