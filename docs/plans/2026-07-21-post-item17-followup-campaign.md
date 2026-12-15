@@ -126,6 +126,25 @@
 - **Next:** as in the entries below (the changes before the freeze, the calibration on `main`, [USER]'s stopwatch re-run, then the freeze PR), with the freeze PR built from the new snapshot.
 - **Dashboard:** s09 follows this entry, as roll dt.
 
+### ⏭ 2026-12-15, morning, e5e45060b deployed (#1018 merged on [USER]'s word as a merge commit at its checked head once CI passed; [USER] deployed its merge commit `e5e45060b`, and the check Claude ran on production at [USER]'s word passes; production is level with `main` until this entry's own PR merges) — RECORDS A MERGE AND A DEPLOY
+
+- **Asked, [USER], 2026-12-15:** "Merge #1018 as a merge commit pinned to its checked head once CI is green, then tell me to deploy its merge commit."
+- **Merged by Claude on that word:** #1018 (`1c893373f` → `e5e45060b`, parents `190a78642` and `1c893373f`), at 10:00:28Z, with `gh pr merge --merge --match-head-commit`, after its CI on that head passed. Its earlier run, on `8c78d2bbb`, failed only on a 10-second time limit in one test's setup (`terminologyService.test.js`'s `beforeAll`, which builds a fresh database), while every test passed; the PR changes only the register.
+- **What the deploy carried beyond `190a78642`:** the register's entries "morning, deployed" and "morning, synced" below, and #1018's merge. No server code changed.
+- **[USER], 2026-12-15:** "The deploy has run. You run the production check." Claude ran the read-only check on production:
+  - `.deployed-commit`: upstream and head both `e5e45060bb76203a3ed8956bafb0bf526121a439`;
+  - `HEAD e5e45060b 2026-12-15 10:00:28 +0000`, the merge of #1018;
+  - `190a78642` is in HEAD, with 3 commits on top of it (`8c78d2bbb`, `1c893373f` and the merge);
+  - uncommitted 0, unpushed 0;
+  - `STUDY FREEZE CHECK: PASS`: 170 of 170 units hold the freeze marker (manifest `freeze-efnafraedi-2e-2026-12-14`); 170 units compared by English and MT file hash and 22,591 segments by served hash.
+- **Production is level with `main`,** so the next content-backup tick can push.
+- ⚠️ **This entry's own PR is again a docs push to `main`.** Once merged, production is one docs commit behind `main` until the next efni deploy, so merge it just before that deploy (CLAUDE.md § Content delivery).
+- **On the vefur side,** vefur PR #479 records the content checklist's first run in `docs/guides/deployment.md` and the new build in vefur's `CLAUDE.md`; not merged.
+- **Not done:**
+  - the content checklist's step 10 (remove the release checkout) waits for [USER]'s word;
+  - 17.4's free-energy term goes to the editors, as [USER] ruled (the entry "morning, later").
+- **Dashboard:** o05 and the "other" card follow this entry, as roll dr.
+
 ### ⏭ 2026-12-15, morning, synced (chemistry is synced to readers: [USER] lifted the hold in writing, and Claude deployed vefur `e16ffa0` with efni `190a78642` on [USER]'s word, as the one vefur deploy of ruling 1, after the checks at `190a78642`, the deploy lane's checks and vefur's CI on that pair passed; live matches the build) — RECORDS THE SYNC
 
 - **Asked, [USER], 2026-12-15:** "Yes: move the release checkout from d2b20edd3 to 190a78642, check the two-file books/ condition, and repeat the sync's dry run, the redirect check and the website's checks there. Show me how the dry run differs from the d2b20edd3 one."
