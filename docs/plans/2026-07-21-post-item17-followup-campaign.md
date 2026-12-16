@@ -93,6 +93,38 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-16, morning, 33d76289c deployed (the six Dependabot PRs #1010–#1015 merged on [USER]'s word, each as a merge commit at its checked head once CI passed; [USER] rules that dependency bumps may merge before the last editor change; [USER] deployed `33d76289c`, and the check Claude ran on production passes: production is level with `main` and the study freeze holds; nginx's duplicate security headers removed) — RECORDS SIX MERGES, A RULING, A DEPLOY AND A SERVER CHANGE
+
+- **Asked, [USER], 2026-12-15:** "Review all Dependabot PRs in the repo and advice on which to merge." Then: "build one local integration branch on main with #1010–#1015, then run lint, the format check, the full unit suite and the full E2E with the B1 calibration on it. Don't push, don't merge."
+- **The six PRs:** #1010 express-rate-limit 8.7.5 → 8.7.6, #1011 nodemailer 10.6.3 → 10.6.6 and #1012 helmet 8.3.0 → 9.0.0 (all in `server/`, installed on production); #1013 `@playwright/test` 1.65.2 → 1.66.0 (`server/`, dev only: the e2e runner and the B1 calibration's browser, Chromium 160); #1014 eslint, eslint-config-prettier and lint-staged (root, dev only); #1015 mammoth 1.13.0 → 1.13.1 (root, installed on production; its one consumer is `tools/docx-import.js`, which calls `extractRawText`). No Dependabot alert was open, so none was a security fix.
+- **Measured before merging:** helmet 9.0.0 and 8.3.0, given `server/index.js`'s exact options, set the same 12 headers with the same values and warn about nothing; express-rate-limit 8.7.6's new limit check runs on each request's resolved limit and logs, never throws; nodemailer is exercised in CI by `sendEmailSmtpSink.test.js`.
+- **Tested together, locally:** the branch `integrate/dependabot-on-4017c8f23` (not pushed) merged all six onto `main` at `4017c8f23`. #1012 conflicted with #1010 on adjacent lines in `server/package.json` and its lockfile; both versions were kept. On the result, `7f90267e3`: `npm ci` rewrote neither lockfile; lint and the format check pass; the unit suite passes (795 of 795 files; 16,786 tests passed, 1 expected fail, 3 skipped); the e2e passes under Playwright 1.66 (770 passed, 1 skipped); the B1 calibration passes 16 of 16.
+- **[USER], 2026-12-15, the ruling.** Claude asked: "Do the runtime dependency bumps in efni (#1010 express-rate-limit, #1011 nodemailer, #1012 helmet) count against the B1 freeze, or may they merge before the last editor change?" [USER]: "Merge them". Then, asked whether to merge #1013–#1015 too: "Yes". [USER] states the ruling as: **dependency bumps may merge before the last editor change.** The wide rule above (the ⏭ 2026-12-12 entry) names code paths, not dependency files, so this fills a gap it left; the paths it names still count against the freeze.
+- **Merged by Claude on that word,** each with `gh pr merge --merge --match-head-commit` after all four checks on that head passed, in order, checking after each merge that `main`'s tree equals the integration branch's tree at the same step:
+  - #1010 `fb4c2ca64` → `1ff425f51` (parents `4017c8f23` and `fb4c2ca64`), at 19:27:18Z;
+  - #1011 `c1702ccdd` → `5237600a8`, at 19:27:49Z;
+  - #1012 conflicted after #1011, as predicted. Asked to rebase (`@dependabot rebase`), Dependabot moved it from `8493f5ab5` to `a773e64aa`: helmet still 9.0.0, and its tree identical to the tested integration step. Merged as `4de2f13d7` at 19:49:58Z;
+  - #1013 `edbbae579` → `3fb4d306b`, at 20:32:25Z; #1014 `26e6d919a` → `6690d1772`, at 20:32:47Z; #1015 `606eb8903` → `33d76289c`, at 20:33:08Z.
+  - So `main` at `33d76289c` has exactly the tree that passed the local runs above.
+- **CI on `main` at `33d76289c`:** all passed on the first attempt: Lint, Security Audit, and Tests' `test` job and `e2e` job (770 passed, 1 skipped; the calibration 16 of 16, on Chromium 160).
+- **This is not the deploy B1's order waits for:** that one follows the last editor change. The calibration that counts will run on Playwright 1.66.
+- **[USER], 2026-12-16:** "I've deployed 33d76289c. Run the read-only production check, tell me if production is level with main and the study freeze holds, and compare the live response headers with the 12 you measured." Claude ran the read-only check on production at 08:00Z:
+  - `.deployed-commit`: upstream and head both `33d76289ce2c94fac72575a9467de8ccd7ecedb7`;
+  - `HEAD 33d76289c` on `main`: 0 ahead and 0 behind `origin/main`, uncommitted 0;
+  - reflog: `rebase (finish)` to `33d76289c` at 07:59:51Z; the service active since 07:59:59Z, after the pull, with no restarts;
+  - installed: helmet 9.0.0, express-rate-limit 8.7.6, nodemailer 10.6.6, mammoth 1.13.1 (the dev tools are omitted on production, as expected);
+  - `/api/health`: `ok`, with all 11 checks true;
+  - `STUDY FREEZE CHECK: PASS`: 170 of 170 units hold the freeze marker (manifest `freeze-efnafraedi-2e-2026-12-14`); 170 units compared by English and MT file hash and 22,591 segments by served hash.
+- **Production is level with `main`,** so the next content-backup tick can push.
+- **The headers, and a server change it led to.** Read from the app itself on the server (`/login` and `/api/health`), all 12 headers equal the measured values, with no `X-Powered-By`. Read through the public address, 4 of them came twice: nginx's site file for the editor (`/etc/nginx/sites-available/ritstjorn.namsbokasafn.is`, lines 37–41) added its own `X-Frame-Options "SAMEORIGIN"`, `X-Content-Type-Options "nosniff"`, `X-XSS-Protection "1; mode=block"` and `Referrer-Policy "no-referrer-when-downgrade"`, all with `always`.
+  - Browsers apply the last valid `Referrer-Policy` value, so the policy in force on production was nginx's `no-referrer-when-downgrade`, not helmet's `no-referrer`: editor pages sent their full address to the HTTPS sites they load from, Google Fonts among them.
+  - It predates this deploy: the file was last changed on 2026-11-30, and nothing under `/etc/nginx` changed in the two days before the deploy.
+  - **[USER], 2026-12-16, deleted those five lines and reloaded nginx** (the file changed at 08:09:20Z). Claude read the public headers again at 08:09:53Z: on `/login` and `/api/health` all 12 appear exactly once with helmet's values and no header repeats; both answer 200; the research-log block (the `/api/research` location and its `access_log off`) is intact; nginx and the service are active.
+  - ⚠️ **nginx's config is not in git, so this entry is the record of that change.** [USER] kept a backup in `/root`, which Claude's account cannot read.
+- **Still open, [USER]'s:** whether a figure block another writer saves should read as the viewer's own unsaved text; and 17.4's term goes to the editors.
+- ⚠️ **This entry's own PR is a docs push to `main`.** Once merged, production is one docs commit behind `main` until the next efni deploy, so merge it just before that deploy (CLAUDE.md § Content delivery).
+- **Dashboard:** o05 and the "other" card follow this entry, as roll ej.
+
 ### ⏭ 2026-12-15, afternoon, later, 21323f710 deployed (#1022 and #1021 merged on [USER]'s word, each as a merge commit at its checked head once CI passed, #1022 first; [USER] deployed their merge commit `21323f710`, and the check Claude ran on production passes: production is level with `main` and the study freeze holds) — RECORDS TWO MERGES AND A DEPLOY
 
 - **Asked, [USER], 2026-12-15:** "Merge #1021 at 2ca5ed02b and #1022 at abc049a4e, each as a merge commit pinned with --match-head-commit once its CI is green, #1022 first, rechecking against the moved main before the second, and roll the dashboard as ee. Don't deploy."
@@ -5300,7 +5332,7 @@
   - a `capture: true` answer with a malformed limit is treated as a refusal, though its session row exists;
   - measured absent in Chromium 159, not measured elsewhere: a blur around a native dialog would turn every dialog
     into an away;
-  - the consent line's link relies on helmet's default `Referrer-Policy`.
+  - the consent line's link relies on helmet's default `Referrer-Policy`. ✏️ *2026-12-16: on production that did not hold until today. nginx added its own `Referrer-Policy: no-referrer-when-downgrade`, and browsers apply the last value; since nginx's copy was removed, helmet's `no-referrer` is in force (the ⏭ 2026-12-16 entry).*
 - **The consent page (`/research`):**
   - an OK answer with an unknown state shows the read-failed line; no test covers that branch;
   - a 2xx withdraw answer with an unparseable body is shown as a failure, though the withdrawal may have happened
