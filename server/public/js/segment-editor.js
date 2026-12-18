@@ -3868,6 +3868,21 @@
    * its other book-wide occurrences. Manual — the O(book) scan runs only here,
    * never on an ordinary save. (Item O)
    */
+  /**
+   * Design two, IR-16: why a propagation can write nothing, by the preview's skip reasons, for propagateNothingWritten.
+   * A reason this client does not know is counted as a place the page cannot write in.
+   */
+  function nothingWrittenCounts(skipped) {
+    const counts = { same: 0, notYours: 0, edited: 0, cannot: 0 };
+    for (const s of skipped) {
+      if (s && s.reason === 'already-matches') counts.same++;
+      else if (s && s.reason === 'not-your-chapter') counts.notYours++;
+      else if (s && s.reason === 'conflict') counts.edited++;
+      else counts.cannot++;
+    }
+    return counts;
+  }
+
   /** Counts the G1.13 scope skips in a propagation `skipped` list (spec §6.3). */
   function scopeSkipCounts(skipped) {
     const list = Array.isArray(skipped) ? skipped : [];
@@ -3907,17 +3922,20 @@
       );
       if (openUnit() !== unit) return;
       if (!pv || !pv.eligible || pv.eligible.length === 0) {
-        // G1.13: occurrences the scope guards skip are not "nowhere else" — say where they are.
-        const scope = scopeSkipCounts(pv && pv.skipped);
+        // Design two, IR-16: an occurrence the page may not, or need not, write is not "nowhere else", so say why
+        // nothing can be written. Only a text with no other occurrence at all finds "nowhere else".
+        const skipped = pv && Array.isArray(pv.skipped) ? pv.skipped : [];
         saveRetry.showToast(
-          scope.notYours || scope.notEditable
-            ? UI.segmentEditor.propagateNoneScoped(scope.notYours, scope.notEditable)
+          skipped.length
+            ? UI.segmentEditor.propagateNothingWritten(nothingWrittenCounts(skipped))
             : UI.segmentEditor.propagateNone,
           'info'
         );
         return;
       }
-      if (!askConfirm('propagation', UI.segmentEditor.propagateConfirm(pv.eligible.length))) return;
+      const where = pv.eligible.map((e) => e && e.chapter); // IR-16: the question names the chapters
+      if (!askConfirm('propagation', UI.segmentEditor.propagateConfirm(pv.eligible.length, where)))
+        return;
       const pr = await fetchJson(
         `${API_BASE}/${currentBook}/${currentChapter}/${currentModuleId}/propagate`,
         {

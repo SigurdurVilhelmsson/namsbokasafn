@@ -213,8 +213,10 @@ const refuseClosedReviewBook = refuseClosedBookForNonAdmins(bookFromReviewId, 'r
 const refuseClosedAcceptanceBook = refuseClosedBookForNonAdmins(bookFromAcceptanceId, 'row');
 
 /**
- * Per-request "may this caller write chapter N of this book", memoised per chapter (G1.13, spec
- * §6.3). It may throw ASSIGNMENT_TABLE_UNAVAILABLE, which `sendAssignmentUnavailable` answers.
+ * Per-request "may this caller propagate into chapter N of this book", memoised per chapter (G1.13,
+ * spec §6.3; design two, IR-16: only chapters the caller holds, head editors included, and every
+ * chapter for an admin). Propagation's preview and apply are its only callers. It may throw
+ * ASSIGNMENT_TABLE_UNAVAILABLE, which `sendAssignmentUnavailable` answers.
  */
 function chapterWriter(req) {
   const memo = new Map();
@@ -222,7 +224,7 @@ function chapterWriter(req) {
     if (!memo.has(chapter)) {
       memo.set(
         chapter,
-        userService.canWriteChapter({ user: req.user, book: req.params.book, chapter })
+        userService.canPropagateInto({ user: req.user, book: req.params.book, chapter })
       );
     }
     return memo.get(chapter);

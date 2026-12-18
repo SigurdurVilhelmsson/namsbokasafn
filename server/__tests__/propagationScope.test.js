@@ -59,7 +59,7 @@ describe('scopeOccurrences', () => {
     ]);
   });
 
-  it('the head editor reaches 2, 3 and -1, and ch0 is still skipped', () => {
+  it('a caller who may write every chapter reaches 2, 3 and -1, and ch0 is still skipped', () => {
     const { inScope, skipped } = scopeOccurrences([occ(2), occ(3), occ(0), occ(-1)], () => true);
     expect(inScope.map((o) => o.chapter)).toEqual([2, 3, -1]);
     expect(skipped).toEqual([
@@ -79,6 +79,53 @@ describe('scopeOccurrences', () => {
   it('inScope keeps the input objects themselves', () => {
     const o = occ(2);
     expect(scopeOccurrences([o], () => true).inScope[0]).toBe(o);
+  });
+});
+
+// Design two, IR-16 (row 2; approved by [USER] 2026-12-18, question 7): "Beita víðar" writes only in chapters the
+// caller holds, head editors included, and a chapter nobody holds is closed too. Only an admin reaches every chapter.
+// The rule is its own helper; canWriteChapter, the middleware's rule for a single chapter, stays as it is.
+describe('canPropagateInto (design two, IR-16)', () => {
+  const user = (over) => ({ id: 'u-skop', role: 'editor', books: [], ...over });
+  const head = (over) => user({ role: 'head-editor', books: [CHEM], ...over });
+
+  it('an admin may propagate into any chapter, held or not', () => {
+    expect(
+      userService.canPropagateInto({ user: user({ role: 'admin' }), book: CHEM, chapter: 5 })
+    ).toBe(true);
+  });
+
+  it('a head editor of the book reaches only the chapters they hold', () => {
+    plantAssignment(db, { userId: dbId, book: CHEM, chapter: 2 });
+    expect(userService.canPropagateInto({ user: head(), book: CHEM, chapter: 2 })).toBe(true);
+    expect(userService.canPropagateInto({ user: head(), book: CHEM, chapter: 3 })).toBe(false);
+  });
+
+  it('a head editor of the book who holds no chapter gets nothing', () => {
+    for (const chapter of [1, 2, 5, -1]) {
+      expect(userService.canPropagateInto({ user: head(), book: CHEM, chapter })).toBe(false);
+    }
+  });
+
+  it('the old rule stays for everything else: canWriteChapter still lets that head editor write chapter 5', () => {
+    expect(userService.canWriteChapter({ user: head(), book: CHEM, chapter: 5 })).toBe(true);
+  });
+
+  it('an editor is decided as canWriteChapter decides them', () => {
+    plantAssignment(db, { userId: dbId, book: CHEM, chapter: 2 });
+    expect(userService.canPropagateInto({ user: user(), book: CHEM, chapter: 2 })).toBe(true);
+    expect(userService.canPropagateInto({ user: user(), book: CHEM, chapter: 3 })).toBe(false);
+  });
+
+  it('a head editor token with no users row may not', () => {
+    expect(
+      userService.canPropagateInto({ user: head({ id: 'u-enginn' }), book: CHEM, chapter: 2 })
+    ).toBe(false);
+  });
+
+  it('chapter -1 (appendices) is a chapter a head editor can hold', () => {
+    plantAssignment(db, { userId: dbId, book: CHEM, chapter: -1 });
+    expect(userService.canPropagateInto({ user: head(), book: CHEM, chapter: -1 })).toBe(true);
   });
 });
 
