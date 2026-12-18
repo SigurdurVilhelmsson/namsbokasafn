@@ -1947,9 +1947,15 @@ describe('saveRetry browser wiring (§C218, R1): uses window.userStorage, and fa
   function loadPage({ withUserStorage }) {
     const store = new Map();
     const timers = [];
+    // The DOM calls the notice frame makes (IR-18): it is made at load with role and aria-atomic, and a notice is
+    // looked for among the frame's children before a box is added.
     const element = () => ({
       style: {},
-      classList: { remove() {} },
+      dataset: {},
+      children: [],
+      classList: { add() {}, remove() {}, contains: () => false },
+      setAttribute() {},
+      addEventListener() {},
       remove() {},
       appendChild() {},
     });
@@ -1958,6 +1964,7 @@ describe('saveRetry browser wiring (§C218, R1): uses window.userStorage, and fa
         readyState: 'complete',
         getElementById: () => null,
         createElement: element,
+        createTextNode: () => ({}),
         body: { appendChild() {} },
         addEventListener() {},
       },
