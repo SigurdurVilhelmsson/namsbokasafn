@@ -93,7 +93,7 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
-### ⏭ 2026-12-18 ([USER] approves design two with approach 1: yes to its questions 1, 3, 4, 5 and 7, and the IR-11 and IR-16 wordings as written; row 1, IR-18's messages, is built on its own local branch; nothing pushed) — RECORDS A RULING
+### ⏭ 2026-12-18 ([USER] approves design two with approach 1: yes to its questions 1, 3, 4, 5 and 7, and the IR-11 and IR-16 wordings as written; row 1, IR-18's messages, is built, in PR #1026; this entry in PR #1027; neither merged) — RECORDS A RULING
 
 - **Ruled, [USER], 2026-12-18:** "I approve design two, approach 1: yes to questions 1, 3, 4, 5 and 7, and the IR-11 and IR-16 wordings as written. Record that in the register and roll the dashboard, then start building row 1 (IR-18 messages) on its own branch. Don't push."
 - **The design** is `docs/superpowers/specs/2026-12-13-pass1-messages-undo-returned-rows-design.md` (IR-10, IR-11 and IR-13 to IR-19), on `main` since #998. Its banner records this approval, in its own commit on this branch (`fd6effc37`).
@@ -108,17 +108,17 @@
 - **Not answered, and not needed until their rows:** question 2, the change view without its second copy of the English (row 9); question 6, a reviewer's small correction in someone else's text, which the design recommends building after the study; question 8, formulas under the text (row 7); the wordings for IR-14's count (row 5) and IR-15's button (row 8). None of design three's questions is answered. Two of them touch this design's order: its question 1 (IR-26 before row 5, and IR-22 and IR-21 before rows 7 to 9) and its question 4 (which row IR-15's button offers; row 8). The preface, which the protocol counts and the editor cannot open (the ⏭ 2026-12-13 entry on the guard), is still [USER]'s, and needs an answer before the freeze.
 - **Claude's reading, not ruled:** by the design's own estimates, which can be wrong both ways, rows 1 to 4 are about 4 to 4.5 days of work. Counted from 18 December, about two and a half working days remain to 22 December and about five to 28 December (24 December counted as half a day, 25 to 27 December as holidays). So rows 1 to 4 fit by 28 December, not by 22 December, and rows 5 to 9 fit only if the work goes faster than estimated. (Claude's first reading, given on 16 December, put rows 1 to 4 by 22 December; it did not count the days that had passed.)
 - **Next, Claude's:** row 1, IR-18's messages, test-first, on its own local branch `feat/ir18-messages`, cut from `main` at `ca315106a`. Not pushed. Row 2 after it.
-- **Row 1 built, 18 December (Claude), local, not pushed.** IR-18 part A on `feat/ir18-messages`, in two commits: `eea40749d` (the notices, with `server/e2e/notices.spec.js`; the 16 existing checks that counted notice boxes to prove a message came once now also read how often its box showed it) and `3616c56b8` (the DOM stand-in of `saveRetryQueue.test.js`'s wiring block, which loads the real `saveRetry.js`; the trace expected that file to be untouched). What ran on the branch:
+- **Row 1 built, 18 December (Claude), in PR #1026, not merged.** IR-18 part A on `feat/ir18-messages`, in two commits: `eea40749d` (the notices, with `server/e2e/notices.spec.js`; the 16 existing checks that counted notice boxes to prove a message came once now also read how often its box showed it) and `3616c56b8` (the DOM stand-in of `saveRetryQueue.test.js`'s wiring block, which loads the real `saveRetry.js`; the trace expected that file to be untouched). What ran on the branch:
   - the notices spec, 14 of 14, all 14 watched failing on the old code first;
   - the full e2e suite with the calibration, 800 passed and 1 skipped (run before one notices test was narrowed to measure the English text rather than its cell; that test then passed alone and in its spec);
   - lint and format, clean on the final tree;
   - `npm test` once in full: 4 failures, all in that stand-in, fixed by the second commit, after which the file passed 107 of 107. The full suite was not run again.
 
-  Pushing it as a PR is [USER]'s decision. The calibration that counts is the one on `main` after the last row. Row 2 has not started.
+  [USER] had it pushed as PR #1026 on 18 December, not to be merged without their go-ahead. The calibration that counts is the one on `main` after the last row. Row 2 has not started.
 - **B1's order** (the ⏭ 2026-12-12 entry) does not change: this is its step 1.
 - ⚠️ **This entry's own PR is a docs push to `main`.** Once merged, production falls one more docs commit behind `main` until the next efni deploy, so merge it just before that deploy (CLAUDE.md § Content delivery).
 - **Dashboard:** s33, the skerfur card and the page's date follow this entry, as roll ep; the corrected reading of what fits, as roll eq; row 1 built, as roll er.
-- **This entry is on `docs/register-2026-12-18-design-two-approved`**, cut from `main` at `ca315106a`, local, not pushed.
+- **This entry is on `docs/register-2026-12-18-design-two-approved`**, cut from `main` at `ca315106a`, in PR #1027 (docs only), not merged.
 
 ### ⏭ 2026-12-16, later, #1024 merged; vefur's Dependabot round (#475–#477 merged in vefur on [USER]'s word, each as a merge commit at its checked head once CI passed, and recorded in vefur by #480) — RECORDS ONE MERGE HERE AND FOUR IN VEFUR
 
