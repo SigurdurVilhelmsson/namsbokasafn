@@ -160,7 +160,7 @@ Fyrir ofan töfluna eru síur: hvað á að sýna (*Sýna*), staða (*Staða*: �
 **Til að breyta textabút:**
 
 1. Smelltu á **Breyta** í línu textabútsins
-2. Gerðu leiðréttingu þína. Á tækjastikunni fyrir ofan textareitinn eru **B** feitletrun (Ctrl+B), **I** skáletrun (Ctrl+I), **T** hugtak (Ctrl+T), **U** undirstrikun, og niðurskrift og uppskrift
+2. Gerðu leiðréttingu þína. Á tækjastikunni fyrir ofan textareitinn eru **B** feitletrun (Ctrl+B), **I** skáletrun (Ctrl+I), **T** hugtak (Ctrl+T), **U** undirstrikun, og niðurskrift og uppskrift. Ctrl+Z tekur sniðið af aftur.
 3. Veldu **flokk** fyrir breytinguna þína (*Flokkur*):
    - **Hugtök** — Skipt um hugtak eða stöðlun
    - **Nákvæmni** — Staðreyndaleiðrétting eða lagfæring á rangþýðingu
@@ -208,7 +208,7 @@ breytingarnar inn í breytinguna þína, aðeins á skjánum, og ekkert er sent 
 eins og hverja aðra breytingu.
 
 **Fleiri hjálpartæki í ritlinum:**
-- **Hugtakaleit** (*Fletta upp hugtaki…*) — flettu upp hugtaki í orðasafni bókarinnar án þess að fara af síðunni, og smelltu á niðurstöðu til að setja íslenska orðið inn í textareitinn (sjá [Orðasafn í Ritli](#orðasafn-í-ritli))
+- **Hugtakaleit** (*Fletta upp hugtaki…*) — flettu upp hugtaki í orðasafni bókarinnar án þess að fara af síðunni, og smelltu á niðurstöðu til að setja íslenska orðið inn í opna textareitinn (Ctrl+Z tekur það út aftur); sé enginn textareitur opinn er orðið afritað í staðinn (sjá [Orðasafn í Ritli](#orðasafn-í-ritli))
 - **Samhengisleit** — leitaðu í áður samþykktum þýðingum
 - **Þegar samþykkt í …** — sami texti hefur þegar verið samþykktur annars staðar; **Nota þessa þýðingu** endurnýtir hann
 - **Beita víðar** — beittu þýðingunni þinni á eins textabúta annars staðar í bókinni

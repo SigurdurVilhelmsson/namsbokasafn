@@ -160,7 +160,7 @@ Above the table, filters narrow the list by what to show (*Sýna*), by status (*
 **To edit a segment:**
 
 1. Click **Breyta** (Edit) in the segment's row
-2. Make your correction. The toolbar above the text box has **B** bold (Ctrl+B), **I** italic (Ctrl+I), **T** term (Ctrl+T), **U** underline, and subscript and superscript
+2. Make your correction. The toolbar above the text box has **B** bold (Ctrl+B), **I** italic (Ctrl+I), **T** term (Ctrl+T), **U** underline, and subscript and superscript. Ctrl+Z takes a format off again.
 3. Select a **category** for your edit (*Flokkur*):
    - **Hugtök** (terminology) — Term replacement or standardization
    - **Nákvæmni** (accuracy) — Factual correction or mistranslation fix
@@ -207,7 +207,7 @@ puts the changes into your edit on the screen only, and nothing is sent until yo
 like any other change.
 
 **Other help in the editor:**
-- **Term lookup** (*Fletta upp hugtaki…*) — look up a term in the book's glossary without leaving the page, and click a result to insert the Icelandic word into the edit box (see [Terminology in Ritill](#terminology-in-ritill))
+- **Term lookup** (*Fletta upp hugtaki…*) — look up a term in the book's glossary without leaving the page, and click a result to insert the Icelandic word into the open edit box (Ctrl+Z takes it out again); with no box open, the word is copied instead (see [Terminology in Ritill](#terminology-in-ritill))
 - **Samhengisleit** (context search) — search earlier approved translations
 - **Þegar samþykkt í …** — the same text was already approved elsewhere; **Nota þessa þýðingu** reuses it
 - **Beita víðar** — apply your translation to identical segments in the book
