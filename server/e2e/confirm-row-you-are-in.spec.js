@@ -280,6 +280,10 @@ test.describe('IR-03: the green button waits for unsaved text, a new note or a n
     await expect(page.locator('#toast-container .toast', { hasText: UNSAVED_ONE })).toHaveText([
       UNSAVED_ONE,
     ]);
+    await expect(page.locator('#toast-container .toast', { hasText: UNSAVED_ONE })).toHaveAttribute(
+      'data-shown',
+      '1'
+    ); // once: the same text again adds no box (IR-18)
     expect(dialogs).toEqual([]);
     await controlClick(page, posts, rows.b);
   });
@@ -454,6 +458,10 @@ test.describe('IR-04: Ctrl+Shift+Enter acts on the row you are in', () => {
     await expect(page.locator('#toast-container .toast', { hasText: UNSAVED_ONE })).toHaveText([
       UNSAVED_ONE,
     ]);
+    await expect(page.locator('#toast-container .toast', { hasText: UNSAVED_ONE })).toHaveAttribute(
+      'data-shown',
+      '1'
+    ); // once: the same text again adds no box (IR-18)
     await expect(cursorRow(page)).toHaveCount(0); // it never falls through to the stream
     expect(dialogs).toEqual([]);
     await controlClick(page, posts, rows.b);
@@ -606,6 +614,10 @@ test.describe('IR-04: Ctrl+Shift+Enter acts on the row you are in', () => {
     await expect(page.locator('#toast-container .toast', { hasText: NONE_SHOWN })).toHaveText([
       NONE_SHOWN,
     ]);
+    await expect(page.locator('#toast-container .toast', { hasText: NONE_SHOWN })).toHaveAttribute(
+      'data-shown',
+      '1'
+    ); // once: the same text again adds no box (IR-18)
     await expect(cursorRow(page)).toHaveCount(0);
     await page.locator('#filter-status').selectOption('all');
     await controlClick(page, posts, rows.b);

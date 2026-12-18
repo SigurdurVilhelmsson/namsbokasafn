@@ -65,6 +65,12 @@ const indicator = (page, segmentId = SEG) => page.locator(`#ind-${cssId(segmentI
 const picker = (page, segmentId = SEG) => page.locator(`#cat-${cssId(segmentId)}`);
 const statusText = (page) => page.locator('#save-status-text');
 const toasts = (page, type) => page.locator(`#toast-container .toast-${type}`);
+/**
+ * How often each box of a type said its text. The same text shown again while its box is on the page adds no box
+ * (IR-18): the box counts it in data-shown. So a count of boxes alone cannot see a message shown twice.
+ */
+const timesShown = (page, type) =>
+  toasts(page, type).evaluateAll((els) => els.map((e) => e.getAttribute('data-shown')));
 
 /** A promise and the function that resolves it. */
 function deferred() {
@@ -956,6 +962,7 @@ test.describe('a save that failed is tried again', () => {
       await tries[3].arrived;
       tries[3].answer(500);
       await expect(toasts(page, 'error')).toHaveText([TRYING_AGAIN, GAVE_UP]);
+      expect(await timesShown(page, 'error')).toEqual(['1', '1']);
       await settled(page);
       expect(await due(page, 'edTryAgain')).toEqual([]);
       expect(server.sentTexts()).toEqual([OLDER, OLDER, OLDER, OLDER]);
@@ -982,6 +989,7 @@ test.describe('a save that failed is tried again', () => {
       await landedAndAnswered(page, server, [OLDER]);
 
       await expect(toasts(page, 'success')).toHaveText([SAVED_LATER]);
+      expect(await timesShown(page, 'success')).toEqual(['1']);
       await expect(statusText(page)).toHaveText(UI.save.allSaved);
       await expect(row(page)).toHaveClass('segment-row saved');
       expect(await storedDraft(page)).toBeNull();
@@ -1180,6 +1188,7 @@ test.describe('a save that failed is tried again', () => {
       first.answer(500);
       await tryAgain(page);
       await expect(toasts(page, 'error')).toHaveText([TRYING_AGAIN, NOT_SAVED]);
+      expect(await timesShown(page, 'error')).toEqual(['1', '1']);
       await settled(page);
       expect(await due(page, 'edTryAgain')).toEqual([]);
       expect(server.sentTexts()).toEqual([OLDER]);
@@ -1396,6 +1405,7 @@ test.describe('a unit that is left', () => {
       await settled(page);
       expect(server.sentTexts()).toEqual([OLDER]);
       await expect(toasts(page, 'error')).toHaveText([TRYING_AGAIN]); // the question said it: nothing more to say
+      expect(await timesShown(page, 'error')).toEqual(['1']);
     });
 
     test(`saved by ${sender}: one that fails only after the unit was left is told with its name, and is not sent again`, async ({
@@ -1407,6 +1417,7 @@ test.describe('a unit that is left', () => {
       dialogs.length = 0;
       first.answer(500);
       await expect(toasts(page, 'error')).toHaveText([`${MODULE}: ${NOT_SAVED}`]);
+      expect(await timesShown(page, 'error')).toEqual(['1']);
       await settled(page);
       expect(await due(page, 'edTryAgain')).toEqual([]);
       expect(server.sentTexts()).toEqual([OLDER]);
@@ -1450,6 +1461,7 @@ test.describe('a unit that is left', () => {
         dialogs.length = 0;
         first.answer('ok'); // the server refuses it: the file has changed
         await expect(toasts(page, 'error')).toHaveText([`${MODULE}: ${CONFLICT}`]);
+        expect(await timesShown(page, 'error')).toEqual(['1']);
         await settled(page);
         expect(dialogs).toEqual([]);
         if (where === 'the unit list shows') {
@@ -1773,6 +1785,7 @@ test.describe('a version restore and an approval write the unit too', () => {
 
     held.answer();
     await expect(toasts(page, 'success')).toHaveCount(1);
+    expect(await timesShown(page, 'success')).toEqual(['1']);
     await settled(page);
     await expect(box(page, SEG_2)).toHaveValue(NEWER);
     await expect(statusText(page)).toHaveText(UI.save.unsaved(1));
@@ -1790,6 +1803,7 @@ test.describe('a version restore and an approval write the unit too', () => {
     await page.locator('#btn-back').dispatchEvent('click');
     held.answer();
     await expect(toasts(page, 'success')).toHaveCount(1);
+    expect(await timesShown(page, 'success')).toEqual(['1']);
     await settled(page);
     await expect(page.locator('#editor-container')).toBeHidden();
     expect(server.opened).toEqual([MODULE]);
@@ -1889,6 +1903,7 @@ test.describe('a version restore and an approval write the unit too', () => {
     held.answer();
     await expect.poll(() => server.opened.length).toBe(3);
     await expect(toasts(page, 'success')).toHaveCount(2);
+    expect(await timesShown(page, 'success')).toEqual(['1', '1']);
     await expect(box(page)).toHaveValue(RESTORED);
     const before = questions().length;
     await box(page).fill(NEWER);

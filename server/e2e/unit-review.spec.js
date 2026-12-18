@@ -290,6 +290,7 @@ test.describe.serial('G1.21 + s25: rows in place and the unit review (fixture m6
       await expect(statusOf(pageB, sentBack.segmentId)).toHaveText('Umræða');
       await expect(bar).toBeHidden();
       await expect(toast(pageB, '2 breytingar samþykktar.')).toHaveCount(1);
+      await expect(toast(pageB, '2 breytingar samþykktar.')).toHaveAttribute('data-shown', '1'); // the same text again adds no box (IR-18)
       expect(gets, 'the discussion and the unit approval fetched the unit again').toHaveLength(1);
       expect(errors).toEqual([]);
     } finally {
@@ -362,6 +363,9 @@ test.describe.serial('G1.21 + s25: rows in place and the unit review (fixture m6
       await expect(
         toast(pageB, 'Ekki samþykkt: textanum var breytt eftir að hann birtist þér (1).')
       ).toHaveCount(1);
+      await expect(
+        toast(pageB, 'Ekki samþykkt: textanum var breytt eftir að hann birtist þér (1).')
+      ).toHaveAttribute('data-shown', '1');
 
       // The row as redrawn carries the new hash, so B's ✓ on it now approves A's new text.
       const single = nextPost(pageB, `${API}/edit/${changedId}/approve`);
@@ -533,7 +537,8 @@ test.describe.serial('G1.21 + s25: rows in place and the unit review (fixture m6
     await row.locator('.btn-edit').click();
     await row.locator('textarea').focus();
     await row.locator('textarea').press('Control+Enter');
-    await expect(toast(page, HINT_MT)).toHaveCount(1); // one: the control row above showed none
+    await expect(toast(page, HINT_MT)).toHaveCount(1);
+    await expect(toast(page, HINT_MT)).toHaveAttribute('data-shown', '1'); // once: the control row above showed none (IR-18: the same text again adds no box)
     await expect(row.locator('.edit-panel.active')).toHaveCount(0);
     await expect(page.locator('#segments-body .edit-panel.active')).toHaveCount(0);
     await expect(row).toHaveClass(/kbd-cursor/);

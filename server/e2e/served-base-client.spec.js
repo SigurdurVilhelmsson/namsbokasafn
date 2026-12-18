@@ -758,6 +758,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
 
     await row.locator('.btn-propagate').click();
     await expect(errorToasts).toHaveCount(1);
+    await expect(errorToasts).toHaveAttribute('data-shown', '1'); // the same text again adds no box (IR-18)
     await expect(errorToasts.last()).toHaveText(await toastText(REFUSAL_MESSAGES.DUPLICATE_ID));
     await expect(errorToasts.filter({ hasText: 'DUPLICATE_ID' })).toHaveCount(0);
 

@@ -726,9 +726,25 @@
 
   // ── Browser wiring: real deps + the existing DOM toast ──
   if (typeof root !== 'undefined' && typeof root.document !== 'undefined') {
-    const TOAST_SUCCESS_MS = 5000;
+    // IR-18 part A (design two, row 1; approved by [USER] 2026-12-18). A passing notice stays 5 s, or 65 ms for each
+    // character when that is longer, and at most 12 s. A lasting one stays until it is closed.
+    const TOAST_MIN_MS = 5000;
+    const TOAST_MS_PER_CHAR = 65;
+    const TOAST_MAX_MS = 12000;
+    const TOAST_FADE_MS = 400;
     let toastContainer = null;
+    const toastText = new WeakMap(); // box → the text it shows
+    const toastTimer = new WeakMap(); // box → the timer that takes it away
 
+    function toastDuration(text) {
+      return Math.min(TOAST_MAX_MS, Math.max(TOAST_MIN_MS, TOAST_MS_PER_CHAR * text.length));
+    }
+
+    // The frame lies across the top of the window, over the title bar, which never holds row text. It lies above the
+    // two-tabs banner (tabGuard.js, z-index 9999) and lets clicks through; only a close button takes one. It has no
+    // transform: a transform would make it the window of the fixed notices inside it, and squeeze each one to its
+    // longest word. Inside it a notice is an ordinary block (common.css, #toast-container .toast). It is on the page from
+    // the start as a status region; aria-atomic="false" has a screen reader read the notice that came, not all of them.
     function ensureContainer() {
       if (toastContainer) return toastContainer;
       toastContainer = document.getElementById('toast-container');
@@ -736,30 +752,90 @@
         toastContainer = document.createElement('div');
         toastContainer.id = 'toast-container';
         toastContainer.style.cssText =
-          'position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2000;display:flex;flex-direction:column;gap:0.5rem;align-items:center;';
+          'position:fixed;top:4px;left:0;right:0;z-index:10000;display:flex;flex-direction:column;gap:0.5rem;align-items:center;pointer-events:none;';
         document.body.appendChild(toastContainer);
       }
+      toastContainer.setAttribute('role', 'status');
+      toastContainer.setAttribute('aria-atomic', 'false');
       return toastContainer;
+    }
+
+    function dismissToast(toast) {
+      clearTimeout(toastTimer.get(toast));
+      toastTimer.delete(toast);
+      toast.classList.remove('show');
+      setTimeout(function () {
+        toast.remove();
+      }, TOAST_FADE_MS);
+    }
+
+    // A lasting notice gets a close button: a cross drawn by common.css, so the notice's text stays what it says. Its
+    // label is read now, not when this script ran: ui-strings.js loads after saveRetry.js.
+    function makeLasting(toast) {
+      clearTimeout(toastTimer.get(toast));
+      toastTimer.delete(toast);
+      if (toast.classList.contains('toast-lasting')) return;
+      toast.classList.add('toast-lasting');
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'toast-close';
+      if (typeof UI !== 'undefined' && UI.discussion)
+        close.setAttribute('aria-label', UI.discussion.close);
+      close.addEventListener('click', function () {
+        dismissToast(toast);
+      });
+      toast.appendChild(close);
+    }
+
+    // The same text, while its box is still shown, adds no box: that box counts it (data-shown) and its time starts
+    // again. Each text kept from a refused save also has its own message in its row, so nothing is lost.
+    function shownBox(container, text, kind) {
+      for (const el of container.children) {
+        if (
+          el.classList.contains('show') &&
+          el.classList.contains('toast-' + kind) &&
+          toastText.get(el) === text
+        ) {
+          return el;
+        }
+      }
+      return null;
     }
 
     function domToast(message, type, persistent) {
       const container = ensureContainer();
-      const toast = document.createElement('div');
-      toast.className = 'toast toast-' + (type || 'info') + ' show';
-      toast.textContent = message;
-      container.appendChild(toast);
+      const text = String(message);
+      const kind = type || 'info';
+      let toast = shownBox(container, text, kind);
+      if (toast) {
+        toast.dataset.shown = String(Number(toast.dataset.shown) + 1);
+      } else {
+        toast = document.createElement('div');
+        toast.className = 'toast toast-' + kind + ' show';
+        toast.dataset.shown = '1';
+        toast.appendChild(document.createTextNode(text));
+        toastText.set(toast, text);
+        container.appendChild(toast);
+      }
 
-      if (!persistent) {
-        setTimeout(function () {
-          toast.classList.remove('show');
+      if (persistent || toast.classList.contains('toast-lasting')) {
+        makeLasting(toast);
+      } else {
+        clearTimeout(toastTimer.get(toast));
+        toastTimer.set(
+          toast,
           setTimeout(function () {
-            toast.remove();
-          }, 400);
-        }, TOAST_SUCCESS_MS);
+            dismissToast(toast);
+          }, toastDuration(text))
+        );
       }
 
       return toast;
     }
+
+    // The frame is on the page before its first notice (this script runs at the end of the body).
+    if (document.body) ensureContainer();
+    else document.addEventListener('DOMContentLoaded', ensureContainer);
 
     // Fail closed when the userStorage helper did not load: no id, so nothing is queued or replayed.
     const owner = root.userStorage || {
