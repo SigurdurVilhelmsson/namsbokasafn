@@ -5488,7 +5488,8 @@
       if (openUnit() !== unit) return;
       badge.textContent = UI.pipeline.failed;
       badge.className = 'pipeline-status-badge failed';
-      showAlert(UI.common.errorPrefix + err.message);
+      // E4 (M3): not for a 401, whose move to sign-in has already started (htmlUtils.js); an alert could only race it.
+      if (err.status !== 401) showAlert(UI.common.errorPrefix + err.message);
       btnApply.disabled = false;
       btnApplyRender.disabled = false;
     }

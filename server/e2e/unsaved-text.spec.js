@@ -1253,6 +1253,20 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
     });
     return seen;
   };
+  /** The apply panel's status as one approved edit waiting, so both "Vista" buttons are enabled. */
+  const stubApplyStatus = (page) =>
+    page.route(`**${MODULE_URL}/apply-status`, (route) =>
+      route.fulfill({
+        json: {
+          held: null,
+          unapplied_count: 1,
+          unapplied_acceptances: 0,
+          total_approved: 1,
+          can_rebuild: false,
+          applied_acceptances: 0,
+        },
+      })
+    );
   /** The keys of this origin's stored items that hold `text`: where the page kept a draft of it. */
   const keptWith = (page, text) =>
     page.evaluate(
@@ -1282,23 +1296,23 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
   });
 
   test('"Vista" of the approved edits answered 401: no alert', async ({ page }) => {
-    await page.route(`**${MODULE_URL}/apply-status`, (route) =>
-      route.fulfill({
-        json: {
-          held: null,
-          unapplied_count: 1,
-          unapplied_acceptances: 0,
-          total_approved: 1,
-          can_rebuild: false,
-          applied_acceptances: 0,
-        },
-      })
-    );
+    await stubApplyStatus(page);
     await page.route(`**${MODULE_URL}/apply`, (route) => route.fulfill(UNAUTHORIZED));
     await openModule(page);
     await expect(page.locator('#btn-apply')).toBeEnabled();
     const seen = recordDialogs(page);
     await page.locator('#btn-apply').click();
+    await page.waitForURL(SIGN_IN);
+    expect(seen).toEqual([]);
+  });
+
+  test('"Vista + Birta" answered 401: no alert (E4)', async ({ page }) => {
+    await stubApplyStatus(page);
+    await page.route(`**${MODULE_URL}/apply-and-render`, (route) => route.fulfill(UNAUTHORIZED));
+    await openModule(page);
+    await expect(page.locator('#btn-apply-render')).toBeEnabled();
+    const seen = recordDialogs(page);
+    await page.locator('#btn-apply-render').click();
     await page.waitForURL(SIGN_IN);
     expect(seen).toEqual([]);
   });
