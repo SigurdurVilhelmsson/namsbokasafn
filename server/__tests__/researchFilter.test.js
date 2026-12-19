@@ -109,6 +109,7 @@ describe("the vocabularies are the spec's, exactly", () => {
       'ai-suggestion',
       'rule-suggestion',
       'draft-restore',
+      'returned-restore',
     ]);
     expect(vocab.ITEM_CLAIMS).toEqual(['validated', 'unverified', 'mismatch']);
     expect(vocab.ITEM_OUTCOME_BY_EVENT).toEqual({

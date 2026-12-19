@@ -490,3 +490,163 @@ it('suggestionItems output keeps its suggestion fields through claimAssistItems 
     claim: 'mismatch', // without `saved` in place the check cannot validate; the fields are what this test is about
   });
 });
+
+describe("returned-restore (design two, IR-11): the editor's own returned text, put back by the row's button", () => {
+  // Driven through the real writes: a save, a head editor's return, then the author's next save, which supersedes
+  // the returned row (saveSegmentEdit's supersedeOwnStale) and hands back its id. The item is checked against the
+  // rows THAT save superseded, so only the saver's own returned text, on this segment, can be validated.
+  const service = require('../services/segmentEditorService');
+  const SEG = 'm97001:para:b';
+  const placeFor = (saved, editedContent) => ({ ...AT, segmentId: SEG, saved, editedContent });
+  const restore = (text, over = {}) => ({
+    itemType: 'returned-restore',
+    source: null,
+    clientTimeMs: 7,
+    detail: { text },
+    ...over,
+  });
+  let n = 0;
+  /** One editor's save on SEG, returned by a head editor with `verb`; then that editor's next save. */
+  function returnedThenSaved({ editorId, first, next, verb = 'rejectEdit' }) {
+    n += 1;
+    const base = { book: AT.book, chapter: AT.chapter, moduleId: AT.moduleId, segmentId: SEG + n };
+    const one = service.saveSegmentEdit({
+      ...base,
+      originalContent: 'Frum.',
+      editedContent: first,
+      editorId,
+      editorUsername: editorId,
+    });
+    service[verb](one.id, 'p-head', 'head', 'Ástæðan.');
+    const saved = service.saveSegmentEdit({
+      ...base,
+      originalContent: 'Frum.',
+      editedContent: next,
+      editorId,
+      editorUsername: editorId,
+    });
+    return { saved, segmentId: base.segmentId, returnedId: one.id };
+  }
+
+  it("is validated when its text is the saver's own returned text that this save superseded", () => {
+    const { saved, segmentId, returnedId } = returnedThenSaved({
+      editorId: 'u-r1',
+      first: 'Fyrsta tillaga.',
+      next: 'Fyrsta tillaga, löguð.',
+    });
+    expect(saved.supersededEditIds).toEqual([returnedId]);
+    const out = E.claimAssistItems([restore('Fyrsta tillaga.')], {
+      ...placeFor(saved, 'Fyrsta tillaga, löguð.'),
+      segmentId,
+    });
+    expect(out.droppedCount).toBe(0);
+    expect(out.items).toEqual([
+      {
+        itemType: 'returned-restore',
+        source: null,
+        clientTimeMs: 7,
+        detail: { text: 'Fyrsta tillaga.', textSha256: sha256Text('Fyrsta tillaga.') },
+        claim: 'validated',
+      },
+    ]);
+  });
+
+  it('a question (Ræða) returns the text the same way', () => {
+    const { saved, segmentId } = returnedThenSaved({
+      editorId: 'u-r2',
+      first: 'Spurð tillaga.',
+      next: 'Svarað.',
+      verb: 'markForDiscussion',
+    });
+    const [item] = E.claimAssistItems([restore('Spurð tillaga.')], {
+      ...placeFor(saved, 'Svarað.'),
+      segmentId,
+    }).items;
+    expect(item.claim).toBe('validated');
+  });
+
+  it('is mismatch when its text is not a text this save superseded', () => {
+    const { saved, segmentId } = returnedThenSaved({
+      editorId: 'u-r3',
+      first: 'Upprunaleg.',
+      next: 'Ný.',
+    });
+    const [item] = E.claimAssistItems([restore('Eitthvað annað.')], {
+      ...placeFor(saved, 'Ný.'),
+      segmentId,
+    }).items;
+    expect(item.claim).toBe('mismatch');
+  });
+
+  it("is mismatch for another editor's returned text: that row is not the saver's, so this save superseded nothing", () => {
+    n += 1;
+    const base = { book: AT.book, chapter: AT.chapter, moduleId: AT.moduleId, segmentId: SEG + n };
+    const theirs = service.saveSegmentEdit({
+      ...base,
+      originalContent: 'Frum.',
+      editedContent: 'Texti annars.',
+      editorId: 'u-other',
+      editorUsername: 'other',
+    });
+    service.rejectEdit(theirs.id, 'p-head', 'head', 'Nei.');
+    const mine = service.saveSegmentEdit({
+      ...base,
+      originalContent: 'Frum.',
+      editedContent: 'Minn texti.',
+      editorId: 'u-me',
+      editorUsername: 'me',
+      baseEditId: theirs.id,
+    });
+    expect(mine.supersededEditIds).toEqual([]);
+    const [item] = E.claimAssistItems([restore('Texti annars.')], {
+      ...placeFor(mine, 'Minn texti.'),
+      segmentId: base.segmentId,
+    }).items;
+    expect(item.claim).toBe('mismatch');
+  });
+
+  it('is mismatch without a save to check against', () => {
+    const [item] = E.claimAssistItems([restore('Hvaða texti sem er.')], AT).items;
+    expect(item.claim).toBe('mismatch');
+  });
+
+  it('is unverified when the text was too long to keep (nothing to compare)', () => {
+    const { saved, segmentId } = returnedThenSaved({
+      editorId: 'u-r4',
+      first: 'Stutt.',
+      next: 'Annað.',
+    });
+    const [item] = E.claimAssistItems([restore('x'.repeat(10_001))], {
+      ...placeFor(saved, 'Annað.'),
+      segmentId,
+    }).items;
+    expect(item.detail).toEqual({ textLength: 10_001, textDropped: true });
+    expect(item.claim).toBe('unverified');
+  });
+
+  it('keeps only the text: any other detail field and any source are dropped', () => {
+    const { saved, segmentId } = returnedThenSaved({
+      editorId: 'u-r5',
+      first: 'Halda.',
+      next: 'Haldið.',
+    });
+    const [item] = E.claimAssistItems(
+      [restore('Halda.', { source: 'tm', detail: { text: 'Halda.', editId: 3, book: 'x' } })],
+      {
+        ...placeFor(saved, 'Haldið.'),
+        segmentId,
+      }
+    ).items;
+    expect(item.source).toBe(null);
+    expect(item.detail).toEqual({ text: 'Halda.', textSha256: sha256Text('Halda.') });
+  });
+
+  it("the client's own item reaches the record whole: one item, none dropped, and record accepts its row", () => {
+    const S = require('../public/js/segment-save-state');
+    const built = S.assistItem('returned-restore', null, 11, { text: 'Fyrsta tillaga.' });
+    const out = E.claimAssistItems([built], AT);
+    expect(out.droppedCount).toBe(0);
+    expect(out.items.map((i) => i.itemType)).toEqual(['returned-restore']);
+    expect(buildItemRows('edit-save', out.items)[0].item_type).toBe('returned-restore');
+  });
+});

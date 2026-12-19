@@ -14,6 +14,17 @@
 > no status. If it disagrees with the active register, the register wins. Do not sync it or edit it in place.
 > Supersede it with a new record instead.
 
+> **✏️ AMENDED 2026-12-19: a seventh item type, `returned-restore` (§5.10).** [USER] approved one new kind of record
+> on 2026-12-18 with interface design two (its question 3; `docs/superpowers/specs/2026-12-13-pass1-messages-undo-returned-rows-design.md`,
+> §4 and §6): a returned row's button puts the editor's own returned text back in the box. It is the editor's own work,
+> not machine help, and a whole-text item, so the words typed in the first round are not counted again in the second.
+> Its source is `null` and its detail is the whole-text detail (`text` and `textSha256`, or `textLength` and
+> `textDropped`), as a restored draft's. Its claim is checked: `validated` when its text is the `edited_content` of a
+> row this save superseded (the saver's own discuss or rejected rows on the segment, `saveSegmentEdit`'s
+> `supersededEditIds`), `mismatch` otherwise or with no save to check against, `unverified` when no text was kept.
+> The name, the source and the check are Claude's calls, made on 2026-12-19 and not yet seen by [USER] (the register's
+> entry of 2026-12-18, night).
+
 > **✏️ AMENDED 2026-11-28: an approval of changed text is refused, and `edit-approve` gains `detail.via`.** The
 > block sits in §5.18, under the table row it amends (the approve, reject and discuss bodies).
 

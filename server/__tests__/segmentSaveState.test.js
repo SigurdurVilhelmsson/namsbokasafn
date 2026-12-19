@@ -242,12 +242,13 @@ describe('assist items (§5.10)', () => {
     expect(() => S.assistItem('rule-suggestion', 'rule', 3, {})).toThrow(TypeError); // server-only type
   });
 
-  it('ITEM_SOURCES is exactly the four client types', () => {
+  it('ITEM_SOURCES is exactly the five client types', () => {
     expect(S.ITEM_SOURCES).toEqual({
       'repetition-insert': ['tm'],
       'term-insert': ['termbase'],
       'markup-wrap': ['toolbar', 'keyboard'],
       'ai-suggestion': ['ai'],
+      'returned-restore': [null],
     });
   });
 
@@ -860,5 +861,19 @@ describe('AI suggestion items (G1.23)', () => {
     expect(
       S.buildSaveBody({ segmentId: 's1', row: {}, editedContent: 't' }).acceptedSuggestions
     ).toEqual([]);
+  });
+});
+
+describe("returned-restore (design two, IR-11): the button that puts the editor's own returned text back", () => {
+  it('assistItem builds it with no source, like a draft restore', () => {
+    expect(S.assistItem('returned-restore', null, 9, { text: 'tillaga' })).toEqual({
+      itemType: 'returned-restore',
+      source: null,
+      clientTimeMs: 9,
+      detail: { text: 'tillaga' },
+    });
+  });
+  it('it names no source: one is refused, as for every type', () => {
+    expect(() => S.assistItem('returned-restore', 'tm', 9, { text: 'tillaga' })).toThrow(TypeError);
   });
 });

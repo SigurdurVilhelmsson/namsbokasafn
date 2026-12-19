@@ -44,6 +44,8 @@ const ITEM_TYPES = Object.freeze([
   'ai-suggestion',
   'rule-suggestion',
   'draft-restore',
+  // Design two, IR-11 (approved 2026-12-18): the row's button puts the editor's own returned text back in the box.
+  'returned-restore',
 ]);
 
 /** How far the server could check what the client claimed about an item. */

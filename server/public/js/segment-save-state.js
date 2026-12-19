@@ -48,6 +48,8 @@
     'term-insert': ['termbase'],
     'markup-wrap': ['toolbar', 'keyboard'],
     'ai-suggestion': ['ai'],
+    // Design two, IR-11: the row's button that puts the editor's own returned text back (own work, no source).
+    'returned-restore': [null],
   };
 
   /** express.json({ limit: '1mb' }) (server/index.js:206) counts BYTES; '1mb' is 1,048,576. */

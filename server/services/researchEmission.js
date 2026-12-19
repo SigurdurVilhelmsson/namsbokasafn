@@ -34,6 +34,7 @@ const ITEM_SOURCES = Object.freeze({
   'ai-suggestion': Object.freeze(['ai']),
   'rule-suggestion': Object.freeze(['rule']),
   'draft-restore': Object.freeze([null]),
+  'returned-restore': Object.freeze([null]),
 });
 
 /** A non-empty string of at most `max` characters, else null ('' is null: it would merge dedupe keys). */
@@ -111,6 +112,7 @@ const DETAIL = {
     moduleId: str(d.moduleId, 64),
   }),
   'draft-restore': (d) => ({ ...wholeText(d), ...(d.legacy === true ? { legacy: true } : {}) }),
+  'returned-restore': (d) => ({ ...wholeText(d) }),
   'term-insert': (d) => {
     const term = str(d.term, 200);
     return term === null ? {} : { term, termSha256: sha256Text(term) };
@@ -138,6 +140,28 @@ function validateRepetition(item, at) {
   if (!offered) return 'mismatch';
   return sha256Text(offered.is_text) === item.detail.textSha256 ? 'validated' : 'mismatch';
 }
+/**
+ * Validated when the text is one of the saver's own returned texts that THIS save superseded (design two, IR-11):
+ * saveSegmentEdit hands back those rows' ids as supersededEditIds (the saver's own discuss/rejected rows on this
+ * segment). Another editor's returned text is never among them. With no save to check against the claim is false,
+ * as for a suggestion; with no text kept (too long), there is nothing to compare, so it is unverified.
+ */
+function validateReturned(item, at) {
+  if (typeof item.detail.textSha256 !== 'string') return 'unverified';
+  const ids =
+    at.saved && Array.isArray(at.saved.supersededEditIds) ? at.saved.supersededEditIds : [];
+  for (const id of ids) {
+    const row = segmentEditor.getEditById(id);
+    if (
+      row &&
+      typeof row.edited_content === 'string' &&
+      sha256Text(row.edited_content) === item.detail.textSha256
+    ) {
+      return 'validated';
+    }
+  }
+  return 'mismatch';
+}
 // The server cannot check these, whichever segment the client attributes them to (Review Focus 30).
 const unverified = () => 'unverified';
 // No rule suggestion is ever offered, so a claim to have accepted one is false (spec §5.10: "a failed check is
@@ -150,6 +174,7 @@ const CLAIM_VALIDATORS = Object.freeze({
   'term-insert': unverified,
   'markup-wrap': unverified,
   'draft-restore': unverified,
+  'returned-restore': validateReturned,
   'ai-suggestion': (item, at) => at.suggestionCheck(item),
   'rule-suggestion': noSuggestionOffered,
 });
