@@ -2594,6 +2594,13 @@ a:focus-visible,
   gap: 0.5rem;
 }
 
+/* The box is as wide as its longest line, and a line the assign gate refuses carries its reason, so without a cap
+   the buttons beside it pushed the table past a 1280 px window. Only a name shows in the closed box; the open list
+   still shows every line whole. */
+.assign-cell .assign-select {
+  max-width: 20rem;
+}
+
 .assign-actions {
   display: inline-flex;
   gap: 0.4rem;

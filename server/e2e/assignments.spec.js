@@ -165,6 +165,13 @@ test.describe('Úthlutanir: one assignee per chapter', () => {
     // No name is shown as the choice made while two hold the chapter.
     await expect(shownIn(page, 9)).toHaveText('— Veldu einn —');
 
+    // "Hætta við" here puts back a line that cannot be chosen, and the note stays.
+    await selectFor(page, 9).selectOption({ label: EDITOR_B });
+    await cancelIn(page, 9).click();
+    await expect(shownIn(page, 9)).toHaveText('— Veldu einn —');
+    await expect(note).toContainText(EDITOR_B);
+    expect(await holders(page, 9)).toEqual([EDITOR_A, EDITOR_B]);
+
     await choose(page, 9, EDITOR_A);
     await expect(shownIn(page, 9)).toHaveText(EDITOR_A);
     await expect(
@@ -480,5 +487,19 @@ test.describe('Úthlutanir: one assignee per chapter', () => {
       'E2E: villa í gömlu svari'
     );
     await expect(otherBookBoxes(page)).toHaveCount(1);
+  });
+
+  test('the page does not scroll sideways at 1280 px with the buttons beside the boxes', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await openAssignments(page);
+    await selectFor(page, 13).selectOption({ label: EDITOR_A });
+    await expect(saveIn(page, 13)).toBeVisible();
+
+    const sideways = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(sideways).toBe(0);
   });
 });
