@@ -22,6 +22,8 @@ const activityLog = require('../services/activityLog');
 const dashboardReadModel = require('../services/dashboardReadModel');
 const userService = require('../services/userService');
 const resolveDbPath = require('../lib/dbPath');
+const { headedBooks } = require('../lib/activityScope');
+const { isEditorWritableBook } = require('../lib/editorScope');
 
 // Database path (same as other services)
 const DB_PATH = resolveDbPath();
@@ -108,6 +110,23 @@ function formatReturned(r) {
     excerpt: excerptOf(r.edited_content),
     editorUrl: buildEditorUrl(r.book, r.chapter, r.module_id, null, r.segment_id),
   };
+}
+
+/**
+ * The books whose waiting edits Heim counts as the reader's to decide (IR-21): every book for an admin, as
+ * Yfirlestrar has it; for a head editor, the books they HEAD that are open to editors.
+ *
+ * ⚠️ Narrower than Yfirlestrar on purpose. Yfirlestrar lists every book the reader works in (activityScope's
+ * readableLogBooks, the activity log's rule): a head editor who also edits a chapter in a book they do not
+ * head sees that book's units there, but deciding them is not theirs, so Heim does not count them.
+ * heimCounts.test.js shows the two side by side.
+ *
+ * @param {{role: string, books?: string[]}} user  `req.user`
+ * @returns {string[]|null} `null` means every book
+ */
+function decidableBooks(user) {
+  const headed = headedBooks(user);
+  return headed === null ? null : headed.filter(isEditorWritableBook);
 }
 
 /**
@@ -293,7 +312,6 @@ router.get('/today', requireAuth, (req, res) => {
 
     // Every returned row the reader can still act on (IR-21): read without a limit, not filtered out of the
     // newest decisions, so an older one stays however many approvals come after it.
-    const recentReviews = getUserRecentReviews(username, 20);
     const changesRequested = dashboardReadModel.getUserReturnedEdits(req.user.id).map((r) => ({
       ...formatReturned(r),
       type: 'changes_requested',
@@ -313,26 +331,26 @@ router.get('/today', requireAuth, (req, res) => {
     // Needs attention: changes requested (for alert banner)
     const needsAttention = changesRequested;
 
-    // Quick stats
-    const pendingSubmissions = getUserPendingSubmissions(username);
+    // Quick stats, counted in the database (IR-21): "Bíður yfirlestrar" stopped at 50, and the week's
+    // approvals were counted among the 20 newest decisions only.
+    const counts = dashboardReadModel.getUserHeadlineCounts(username);
     const proposedTerms = getUserProposedTerms(username);
 
-    // Calculate completed this week
-    const weekAgo = new Date();
-    weekAgo.setDate(weekAgo.getDate() - 7);
-    const completedThisWeek = recentReviews.filter(
-      (r) => r.status === 'approved' && new Date(r.reviewed_at) >= weekAgo
-    ).length;
-
-    // Role-aware admin counter (audit F1, F2). Single source of truth via
-    // dashboardReadModel — counts pending segment_edits directly, no
-    // module_reviews wrapper required.
+    // What a reviewer can decide (IR-21): the number Yfirlestrar's units add up to, over decidableBooks,
+    // without the reader's own edits where self-approval is refused. Ready-to-apply is held to the same books.
     let adminStats = null;
     if (req.user.role === 'admin' || req.user.role === 'head-editor') {
       try {
+        const books = decidableBooks(req.user);
+        const units = dashboardReadModel.getModulesWithPendingEdits({
+          books,
+          excludeOwnFor: { userId: req.user.id },
+        });
         adminStats = {
-          globalPendingCount: dashboardReadModel.getAdminHeadlineCount(),
-          readyToApplyCount: dashboardReadModel.getReadyToApply().length,
+          globalPendingCount: units.reduce((n, u) => n + u.pendingCount, 0),
+          readyToApplyCount: dashboardReadModel
+            .getReadyToApply()
+            .filter((r) => books === null || books.includes(r.book)).length,
         };
       } catch (err) {
         log.error({ err }, 'Failed to compute adminStats');
@@ -352,8 +370,8 @@ router.get('/today', requireAuth, (req, res) => {
       quickStats: {
         totalTasks: allTasks.length,
         changesRequested: changesRequested.length,
-        pendingReview: pendingSubmissions.length,
-        completedThisWeek,
+        pendingReview: counts.pendingReview,
+        completedThisWeek: counts.completedThisWeek,
         proposedTerms: proposedTerms.length,
       },
       adminStats,
