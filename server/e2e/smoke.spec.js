@@ -178,6 +178,19 @@ test.describe('Authenticated pages (admin)', () => {
 
     const singular = await page.evaluate(fn, { r: true, p: 1, k: 0 });
     expect(singular.body).toContain('1 breyting bíður');
+
+    // IR-21: never a celebration while answers wait, or when a reviewer's numbers could not be read.
+    const answersWait = await page.evaluate(fn, { r: true, p: 0, k: 0, c: { answersWaiting: 2 } });
+    expect(answersWait.celebrate).toBeFalsy();
+    expect(answersWait.heading).toBe('Engin ritstjórnarverkefni í dag');
+    const unreadable = await page.evaluate(fn, {
+      r: true,
+      p: 0,
+      k: 0,
+      c: { countsUnreadable: true },
+    });
+    expect(unreadable.celebrate).toBeFalsy();
+    expect(unreadable.actionHref).toBe('/editor?view=reviews');
   });
 });
 
