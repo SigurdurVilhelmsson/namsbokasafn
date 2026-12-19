@@ -93,7 +93,17 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
-### ⏭ 2026-12-19 ([USER] rules the seventeen open questions of designs two and three, all as recommended, and approves design three; rows 2 to 4 merged in row order, not yet deployed) — RECORDS A RULING
+### ⏭ 2026-12-19, morning (rows 2 and 3 found deployed, row 4 not; Claude carries on alone while [USER] is away, on local branches; nothing pushed, merged or deployed) — RECORDS NO RULING
+
+- **Asked, [USER], 2026-12-19:** "I'm stepping away again. After the merges, continue working as previously." Claude reads "as previously" as the overnight entry's terms: each item test-first on its own local branch from `main`; local branches and commits only, so nothing pushed, no PRs, nothing merged or deployed; a decision that needs [USER] is written down here, and the work goes on to the next item that does not depend on it.
+- **The merges are done:** #1031, with the entry below, merged as `7414fc87f` after the three rows. Lint, Tests and Security Audit passed on `main` after it.
+- **Production, read-only at 05:34 UTC:** on `88a54cd95`, #1029's merge (rows 2 and 3), pulled at 04:24 UTC with the service restarted at 04:24:08. Health is ok, and there are 17 stashes, as before. The served Pass 1 script carries row 3 and not row 4, and the served strings carry row 2. Claude did not deploy. The entry below first said that production stayed on `3bc9d3de7`: that line was written without looking, and this commit corrects it.
+- **Still to deploy:** row 4 (#1030) and the two register merges (#1031 and this one). The deploy is [USER]'s.
+- **Work, in this order:** the protocol's sentence (ruling 1); the two flaky browser tests; IR-26, then design two's row 5. Each is listed here as it is done.
+- **Decisions for [USER]:** none yet.
+- **Dashboard:** rolled to this entry (roll fc).
+
+### ⏭ 2026-12-19 ([USER] rules the seventeen open questions of designs two and three, all as recommended, and approves design three; rows 2 to 4 merged in row order; rows 2 and 3 deployed) — RECORDS A RULING
 
 - **Ruled, [USER], 2026-12-19:** "All as recommended, 1 to 17. Record the rulings in the register and roll the dashboard." Claude had put the open questions to [USER] as one numbered list, each with its recommendation; the numbers below are that list's. They cover N3 to N7 and N9 of the overnight entry below, and every question of designs two and three that was still open.
 - **The designs** are `docs/superpowers/specs/2026-12-13-pass1-messages-undo-returned-rows-design.md` (design two) and `docs/superpowers/specs/2026-12-13-other-pages-design.md` (design three). Both banners record these rulings, in their own commit on this branch (`56e26b48b`).
@@ -119,9 +129,9 @@
 - **Rows 2 to 4, merged** at [USER]'s word, in row order, each only once CI on `main` had passed for the one before: #1028 (row 2) as `41b1449fc`, #1029 (row 3) as `88a54cd95` and #1030 (row 4) as `85b8b5b67`.
   - **After #1030 one browser test failed on `main`:** `localization-save-overlap.spec.js:1615` (Pass 2, an expired sign-in): `page.waitForURL` was aborted (`net::ERR_ABORTED`), and the check after it ran out of time. It is an older flaky test, not rows 2 to 4. `main`'s tree is the one that passed every check overnight, and the test passes 25 of 25 alone. Under load (6 workers) it fails 3 of 60 on `main` and 2 of 120 on `3bc9d3de7`, from before rows 2 to 4, with the same error. The failed job was re-run and passed, so `main` passes every check.
   - **Found, test-only to fix, no decision needed:** why the page's move to sign-in is aborted is not known yet. It can fail in CI again until it is fixed.
-- **Not deployed:** production stays on `3bc9d3de7` until [USER] runs the deploy. This entry merges with #1031 just before it.
+- **Deployed in part:** [USER] deployed `88a54cd95` (rows 2 and 3) at 04:24 UTC, before row 4 was merged. Row 4 and this entry wait for the next deploy (the entry above). This entry merged with #1031 as `7414fc87f`.
 - **Next:**
-  - [USER]: the deploy, so rows 2 to 4 reach the editors.
+  - [USER]: the deploy, so row 4 reaches the editors (rows 2 and 3 are live; the entry above).
   - Claude: the protocol's sentence (1); the two flaky tests, `served-base-client.spec.js:1001` (the overnight entry's "Found") and `localization-save-overlap.spec.js:1615` (above); then IR-26 and row 5, each on its own branch.
   - Still [USER]'s, from other entries: the lawyer's reply on consent v4 (G1.4); the Paris buckets, the log limits, the B1 freeze and the 12-month cap.
 - **Dashboard:** rolled to this entry (roll fc).
