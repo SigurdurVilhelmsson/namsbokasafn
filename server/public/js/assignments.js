@@ -20,6 +20,10 @@
   let refusalMessages = {};
   // The value of the dropdown's "choose one" line, shown (disabled) while a chapter holds several assignees.
   const CHOOSE_ONE = '__choose';
+  // Choices made in a box and not yet saved with that row's "Vista" (IR-22), by chapter: the line chosen and who held
+  // the chapter when it was chosen. A redraw puts a choice back only while the same people hold the chapter and the
+  // line can still be chosen; a row's own save, refusal or "Hætta við" ends it, and a change of book drops them all.
+  let unsaved = {};
 
   // ================================================================
   // TOAST
@@ -99,6 +103,14 @@
       const isAssigned = assignees.length > 0;
       const several = assignees.length > 1;
       const only = assignees.length === 1 ? assignees[0] : null;
+      // What the box shows when nothing unsaved is chosen, and who holds the chapter, for a redraw to compare.
+      const savedValue = several ? CHOOSE_ONE : only ? String(only.user_id) : '';
+      const holders = assignees
+        .map(function (a) {
+          return a.user_id;
+        })
+        .sort()
+        .join(',');
       const rowClass = isAssigned ? '' : ' class="row-unassigned"';
 
       const title = ch.titleIs || ch.title || chapterLabel.full(ch.chapter);
@@ -160,9 +172,25 @@
         ' data-chapter="' +
         escapeHtml(String(ch.chapter)) +
         '"' +
+        ' data-saved="' +
+        escapeHtml(savedValue) +
+        '"' +
+        ' data-holders="' +
+        escapeHtml(holders) +
+        '"' +
         ' onchange="window._assignmentsPage.handleAssignChange(this)">' +
         options +
         '</select>';
+
+      // "Vista" and "Hætta við" keep their space while hidden (`visibility`), so nothing moves when they appear,
+      // and a hidden button takes no Tab stop.
+      const actions =
+        '<span class="assign-actions">' +
+        '<button type="button" class="btn btn-primary btn-sm"' +
+        ' onclick="window._assignmentsPage.saveRow(this)">Vista</button>' +
+        '<button type="button" class="btn btn-secondary btn-sm"' +
+        ' onclick="window._assignmentsPage.cancelRow(this)">Hætta við</button>' +
+        '</span>';
 
       const editorLink =
         '<a href="/editor?book=' +
@@ -182,7 +210,10 @@
         escapeHtml(title) +
         '</td>' +
         '<td>' +
+        '<div class="assign-cell">' +
         select +
+        actions +
+        '</div>' +
         severalNote +
         '</td>' +
         '<td class="col-progress">' +
@@ -237,48 +268,122 @@
   // ASSIGNMENT HANDLER
   // ================================================================
 
+  /** The box of a chapter's row, or null when the table no longer has that chapter. */
+  function boxFor(chapter) {
+    return document.querySelector(
+      'select.assign-select[data-chapter="' + CSS.escape(String(chapter)) + '"]'
+    );
+  }
+
+  /** Show a row's "Vista" and "Hætta við" while its box differs from what is saved, and hide them otherwise. */
+  function showActions(selectEl) {
+    const actions = selectEl.closest('tr').querySelector('.assign-actions');
+    actions.classList.toggle('is-shown', selectEl.value !== selectEl.dataset.saved);
+  }
+
   /**
-   * Handle a change on an assignment dropdown.
-   * POSTs or DELETEs from the assignment API, then reloads.
+   * A change in a chapter's box saves nothing (IR-22): it shows the row's "Vista" and "Hætta við", or hides them
+   * when the saved line is chosen again.
    * @param {HTMLSelectElement} selectEl
    */
   function handleAssignChange(selectEl) {
+    const chapter = selectEl.dataset.chapter;
+    if (selectEl.value === selectEl.dataset.saved) {
+      delete unsaved[chapter];
+    } else {
+      unsaved[chapter] = { value: selectEl.value, holders: selectEl.dataset.holders };
+    }
+    showActions(selectEl);
+  }
+
+  /** "Hætta við": the saved choice back in the box, the buttons hidden, the focus left in the box. */
+  function cancelRow(button) {
+    const selectEl = button.closest('tr').querySelector('select.assign-select');
+    selectEl.value = selectEl.dataset.saved;
+    delete unsaved[selectEl.dataset.chapter];
+    showActions(selectEl);
+    selectEl.focus();
+  }
+
+  /** The message after a save: whom a replacement took the chapter from, as Stjórnandi's user dialog says it. */
+  function savedMessage(replaced) {
+    if (replaced.length === 0) return 'Úthlutun uppfærð';
+    return (
+      'Úthlutun uppfærð. ' +
+      (replaced.length === 1 ? 'Fyrri yfirlesari: ' : 'Fyrri yfirlesarar: ') +
+      replaced
+        .map(function (u) {
+          return u.name || 'Notandi ' + u.id;
+        })
+        .join(', ')
+    );
+  }
+
+  /**
+   * "Vista": POSTs the chosen editor, or DELETEs for "— Óúthlutað —", then reloads the table and returns the focus
+   * to the same row's box.
+   * @param {HTMLButtonElement} button
+   */
+  function saveRow(button) {
+    const selectEl = button.closest('tr').querySelector('select.assign-select');
     const book = selectEl.dataset.book;
     const chapter = selectEl.dataset.chapter;
     const userId = selectEl.value;
+    delete unsaved[chapter];
+    button
+      .closest('.assign-actions')
+      .querySelectorAll('button')
+      .forEach(function (b) {
+        b.disabled = true;
+      });
 
-    let promise;
-    if (userId) {
-      promise = fetchJson(
-        '/api/admin/assignments/' + encodeURIComponent(book) + '/' + encodeURIComponent(chapter),
-        {
+    const url =
+      '/api/admin/assignments/' + encodeURIComponent(book) + '/' + encodeURIComponent(chapter);
+    const request = userId
+      ? fetchJson(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           credentials: 'same-origin',
           body: JSON.stringify({ userId: parseInt(userId, 10) }),
-        }
-      );
-    } else {
-      promise = fetchJson(
-        '/api/admin/assignments/' + encodeURIComponent(book) + '/' + encodeURIComponent(chapter),
-        {
-          method: 'DELETE',
-          credentials: 'same-origin',
-        }
-      );
-    }
+        })
+      : fetchJson(url, { method: 'DELETE', credentials: 'same-origin' });
 
-    promise
-      .then(function () {
-        showToast('Úthlutun uppfærð');
-        loadAssignments(currentBook);
+    request
+      .then(function (data) {
+        // Only a POST replaces anyone; the DELETE's answer names nobody.
+        showToast(savedMessage((userId && data && data.replaced) || []));
       })
       .catch(function (err) {
         // A refused assign (409 ASSIGNMENT_REFUSED) carries the reason in Icelandic as `message`.
         showToast((err.data && err.data.message) || err.message || 'Villa við vistun', 'error');
-        // Reload to restore correct state
-        loadAssignments(currentBook);
+      })
+      .then(function () {
+        // Reload either way, so the table shows what the server holds.
+        return loadAssignments(currentBook);
+      })
+      .then(function () {
+        const box = book === currentBook ? boxFor(chapter) : null;
+        if (box) box.focus();
       });
+  }
+
+  /** After a redraw: put back each unsaved choice whose chapter has the same holders and whose line can be chosen. */
+  function restoreUnsaved() {
+    Object.keys(unsaved).forEach(function (chapter) {
+      const choice = unsaved[chapter];
+      const selectEl = boxFor(chapter);
+      const line =
+        selectEl &&
+        Array.prototype.find.call(selectEl.options, function (o) {
+          return o.value === choice.value;
+        });
+      if (!line || line.disabled || selectEl.dataset.holders !== choice.holders) {
+        delete unsaved[chapter];
+        return;
+      }
+      selectEl.value = choice.value;
+      showActions(selectEl);
+    });
   }
 
   // ================================================================
@@ -375,11 +480,13 @@
   // ================================================================
 
   /**
-   * Fetch assignments and chapter list in parallel, merge, and render.
+   * Fetch assignments and chapter list in parallel, merge, and render. An answer, or an error, for a book that is no
+   * longer the chosen one is dropped (IR-22).
    * @param {string} book - Book slug
+   * @returns {Promise<void>} settles once the table is drawn, or the answer dropped
    */
   function loadAssignments(book) {
-    if (!book) return;
+    if (!book) return Promise.resolve();
     currentBook = book;
 
     const loadingEl = document.getElementById('assignments-loading');
@@ -387,7 +494,7 @@
     loadingEl.style.display = '';
     contentEl.style.display = 'none';
 
-    Promise.all([
+    return Promise.all([
       fetchJson('/api/admin/assignments/' + encodeURIComponent(book), {
         credentials: 'same-origin',
       }),
@@ -396,6 +503,7 @@
       }),
     ])
       .then(function (results) {
+        if (book !== currentBook) return;
         const adminData = results[0];
         const chapterList = results[1];
 
@@ -442,12 +550,14 @@
 
         renderStats(chapters);
         renderTable(chapters, book);
+        restoreUnsaved();
         renderEditorStatus(currentEditors);
 
         loadingEl.style.display = 'none';
         contentEl.style.display = '';
       })
       .catch(function (err) {
+        if (book !== currentBook) return;
         loadingEl.textContent = 'Villa: ' + (err.message || 'Gat ekki sótt gögn');
       });
   }
@@ -468,6 +578,8 @@
 
     // Listen for book changes (including auto-selection from bookSelector.js)
     bookSelect.addEventListener('change', function () {
+      // A choice not saved belongs to the book it was made in (IR-22).
+      unsaved = {};
       if (bookSelect.value) {
         loadAssignments(bookSelect.value);
       }
@@ -509,5 +621,7 @@
 
   window._assignmentsPage = {
     handleAssignChange: handleAssignChange,
+    saveRow: saveRow,
+    cancelRow: cancelRow,
   };
 })();

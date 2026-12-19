@@ -195,7 +195,7 @@ try {
   // The two editors of server/e2e/assignments.spec.js (one assignee per chapter, [USER] 2026-11-14), and the
   // state that spec settles: efnafraedi-2e chapter 9 held by BOTH, as rows written before the rule could be.
   // Nobody signs in as either (no helper token uses these provider ids), so they open no module. That spec
-  // owns chapters 7, 8 and 9 of the book's assignments; no other spec may assign them.
+  // owns chapters 3 and 7 to 21 of the book's assignments; no other spec may assign them.
   const addAssignEditor = db.prepare(
     `INSERT INTO users (provider_id, provider_username, display_name, role, created_by)
      VALUES (?, ?, ?, 'editor', 'e2e')`

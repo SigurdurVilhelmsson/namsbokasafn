@@ -2586,6 +2586,24 @@ a:focus-visible,
   padding: 0.25rem 0.5rem;
 }
 
+/* A chapter's box with its "Vista" and "Hætta við" (IR-22). The buttons keep their space while hidden, so nothing
+   moves when they appear, and a hidden button takes no Tab stop. */
+.assign-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.assign-actions {
+  display: inline-flex;
+  gap: 0.4rem;
+  visibility: hidden;
+}
+
+.assign-actions.is-shown {
+  visibility: visible;
+}
+
 /* Under the table: why an editor may be missing from the dropdowns. */
 .assign-hint {
   margin-top: 0.75rem;
