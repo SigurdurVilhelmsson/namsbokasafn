@@ -93,6 +93,29 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-19, late evening (E1 to E4 ruled as recommended; E4 (a) and E2 (a) built on M3's local branch, four commits there, nothing of it pushed; the evening entry pushed to #1039) — RECORDS FOUR RULINGS
+
+- **Ruled, [USER], 2026-12-19:** "E1 to E4: all as recommended. Build E2 (a) on fix/m3-no-alert-on-401 test-first before its PR, and add "Vista + Birta" (E4 a) there too. Push the register commit cf278ef83 to #1039's branch. Don't push the M3 branch yet." So:
+  - **E1: (a).** A save answered 401 after the editor left its unit keeps the text as that unit's draft, and then drops its alert; test-first on Pass 1 before the freeze, Pass 2 after. **Not built yet.**
+  - **E2: (a).** Built, below.
+  - **E3: keep the approval's guard,** `c1dc6dd49`. The evening entry named it by its earlier hash, `acd5f0cff`; corrected there.
+  - **E4: (a) now,** built below; **(b), one guard for every alert, after the study.**
+- **Pushed:** `cf278ef83` to `docs/register-2026-12-19-morning`, so #1039 carries the evening entry.
+- **Built, local only, on `fix/m3-no-alert-on-401`:** two more commits, four in all, not pushed.
+  - `2a1418c45` (E4 a): no "Villa: …" when "Vista + Birta" is answered 401, as for "Vista" beside it.
+  - `66d489338` (E2 a): a request that an editor's press sends carries the time of the press. `htmlUtils.js` starts the move to sign-in again for such a request answered 401 when it was pressed after the last move started, and fires `auth-expired` again first, as the first move does. Carried by: Pass 1's row save, "Vista" and "Vista + Birta"; Pass 2's own-button save and "Vista allt" (not the autosave); both requests of a Pass 2 approval press. **The press, not the send:** Pass 2's saves and approvals wait in the unit's line, so a press made before the move can be sent after it, and it asks nothing more. Two saves answered 401 together ask once, and a request a timer sends carries no press time and never asks again by itself.
+- **Checks on the branch:**
+  - the tests let the sign-in expire as the server does: every `/api` request is answered 401 and "who is signed in" says nobody. So an approval is refused at its first request, the GET of the pending edits; one more test refuses only its POST;
+  - each "asks again" test failed on `2a1418c45` for the missing second question alone, and the two that must hold either way (two saves ask once; Heim still goes to sign-in) passed there;
+  - an approval and a save that waited in Pass 2's line while the move started ask nothing more, each with a check that the waiting request was sent and answered 401. Both tests failed when the time of the send counted, as the first build of `e03a2669d` had it: a review found that hole before anything was pushed;
+  - each rule and each press time, removed alone or read at the send, turns its test red, the file restored from a golden copy and compared after every round. **One survives, on the final tests too: firing `auth-expired` again.** Both pages' leave handlers also keep the draft whenever they ask, so the kept-text checks hold without it;
+  - Pass 1's retries are replays, and `replayOptions` (`saveRetry.js`) rebuilds a `seg:` save's options without the press time: read from the code, not tested;
+  - the M3 and E2 tests pass 3 times each with every dialog answer delayed 300 ms;
+  - `npm test` passes; lint and the format check are clean; the full browser suite passes, the B1 calibration included.
+- **For [USER]: the approval's press time is a reading,** as E3 was: the ruling said "a save". Without it, after "stay" an approval press says nothing. **Recommendation: keep it.**
+- **Next:** [USER] says whether `fix/m3-no-alert-on-401` may go out as a PR, and whether this entry may be pushed to #1039. Then E1 (a), test-first on Pass 1, and then design two's row 7 (question 8: a formula stands under the text), each on a local branch.
+- **Dashboard:** rolled to this entry (roll fm).
+
 ### ⏭ 2026-12-19, evening (M3 (a) built on a local branch, two commits, nothing pushed; two of the five save alerts left in place, because there the alert is the only notice that text was lost; four decisions for [USER], one of which, E2, blocks M3's PR) — RECORDS FOUR DECISIONS
 
 - **Asked, [USER], 2026-12-19:** "Yes, build M3 (a): no save-error alert when a save is answered 401, on both Pass 1 and Pass 2, test-first on its own local branch from main. Don't push."
@@ -119,7 +142,7 @@
     - (c) accept it: a reload goes to sign-in.
 
     **Recommendation: (a), added to M3's branch before its PR**, since M3 as built is what makes these saves silent. It changes `htmlUtils.js`, which every page loads.
-  - **E3. The approval's alert: a reading, built in its own commit.** M3's words were "a save". The `:1598` alert M3 named is the approval's ("Villa: …"), and it races the move to sign-in in the same way (measured above). A 401 leaves the edit waiting on the server, so nothing is lost. **Recommendation: keep `acd5f0cff`.**
+  - **E3. The approval's alert: a reading, built in its own commit.** M3's words were "a save". The `:1598` alert M3 named is the approval's ("Villa: …"), and it races the move to sign-in in the same way (measured above). A 401 leaves the edit waiting on the server, so nothing is lost. **Recommendation: keep `c1dc6dd49`.** (Corrected in the late-evening entry: this said `acd5f0cff`, the commit's hash before its message was reworded.)
   - **E4. Other alerts a 401 can raise: found, not changed.** By reading the code: at least 12 more on Pass 1 (each "Villa: …" catch, and the two for figures) and at least 10 more on Pass 2 (each "Villa: …" catch). "Vista + Birta", beside the guarded "Vista", is one of them. None was measured. Options:
     - (a) guard "Vista + Birta" too, in M3's branch, so the two buttons in one panel behave alike;
     - (b) one guard for all of them, in each page's alert helper, using the same signal E2 (a) needs;
