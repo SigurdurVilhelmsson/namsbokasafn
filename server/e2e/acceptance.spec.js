@@ -144,12 +144,29 @@ test.describe('MT acceptance', () => {
     await revoke.click();
     await expect.poll(() => row.locator('.btn-accept').count(), { timeout: 10000 }).toBe(1);
 
+    // With the acceptance revoked, the row is the reader's own returned row (this admin saved the edit and rejected
+    // it): it says who returned it and why, through the real save, rejection and unit GET above, and it offers no
+    // "Opna aftur" (design two, IR-11 and question 5).
+    await expect(row.locator('.returned-block .returned-head')).toHaveText(/^Hafnað af \S/);
+    await expect(row.locator('.returned-block .returned-reason')).toHaveText(
+      'Athugasemd: MTA-R3 próf'
+    );
+    await expect(row.locator('button:has-text("Opna aftur")')).toHaveCount(0);
+
     // Cleanup, ASSERTED — a silent teardown failure leaves a permanent rejected
     // edit on this shared fixture module and makes every other spec's view of
     // its early rows order-dependent. deleteSegmentEdit refuses anything but a
-    // pending edit, so the rejected row must be reopened first.
-    await row.locator('button:has-text("Opna aftur")').click();
-    await expect(row.locator('.edit-status.pending')).toBeVisible({ timeout: 10000 });
+    // pending edit, so the rejected row must be reopened first: through the route
+    // "Opna aftur" calls, since the row no longer offers that button here.
+    const returnedState = await (
+      await page.request.get(`/api/segment-editor/${BOOK}/${CHAPTER}/${MODULE}`)
+    ).json();
+    const returnedEdit = (returnedState.edits[MTA_R3_ROWS.target] || [])[0];
+    expect(returnedEdit?.status).toBe('rejected');
+    const reopened = await page.request.post(
+      `/api/segment-editor/edit/${returnedEdit.id}/return-to-pending`
+    );
+    expect(reopened.status(), 'teardown reopen must succeed').toBe(200);
 
     const data = await (
       await page.request.get(`/api/segment-editor/${BOOK}/${CHAPTER}/${MODULE}`)

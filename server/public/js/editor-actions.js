@@ -30,6 +30,7 @@
     ]),
     toggleFableComparison: Object.freeze([['rowSegmentId', 'string']]),
     insertRepetition: Object.freeze([['segmentId', 'string']]),
+    useReturnedText: Object.freeze([['segmentId', 'string']]),
     openEditPanel: Object.freeze([['segmentId', 'string']]),
     saveEdit: Object.freeze([['segmentId', 'string']]),
     propagateSegment: Object.freeze([['segmentId', 'string']]),

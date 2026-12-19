@@ -247,6 +247,12 @@ Athugasemd aðalritstjóra berst þér á heimasíðunni undir **Breytingar ósk
 með **Senda svar**. Svar breytir ekki stöðu breytingarinnar; aðalritstjórinn ákveður áfram.
 Breytingu sem á umræðu er ekki hægt að eyða; breyttu henni frekar.
 
+Lína í ritlinum með breytingu þinni sem var hafnað eða merkt **Ræða** sýnir þér líka hver skilaði
+henni (*Hafnað af …* eða *Spurning frá …*), athugasemdina og orðin sem þú lagðir til, merkt miðað
+við textann sem nú er birtur. Hnappurinn **Nota þessa þýðingu** setur þau orð aftur í reitinn, svo
+þú getir lagað þau í stað þess að slá þau inn aftur. Aðalritstjóri fær ekki hnappinn
+**Opna aftur** á slíkri línu með eigin breytingu: hann myndi eyða athugasemdinni.
+
 ### Fyrir aðalritstjóra
 
 - **Yfirlestrarstikan.** Fyrir ofan töfluna telur *Yfirlestur: N breytingar bíða samþykktar* breytingarnar sem bíða þín. **Samþykkja allar N** samþykkir allar breytingar sem bíða og sjást í töflunni, eftir að þú hefur staðfest; þær breytingar sem hún sleppir eru nefndar.

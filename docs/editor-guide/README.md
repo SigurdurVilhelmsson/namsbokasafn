@@ -247,6 +247,13 @@ you can answer there with **Senda svar** (Send reply). Replying does not change 
 status — the Head Editor still decides. An edit that has a discussion cannot be deleted; revise
 it instead.
 
+In the editor, a row with your edit that was rejected or marked **Ræða** also shows you who
+returned it (*Hafnað af …*, Rejected by …, or *Spurning frá …*, Question from …), the note, and
+the words you proposed, marked against the text now served. **Nota þessa þýðingu** (Use this
+translation) puts those words back in the box, so you can correct them instead of typing them
+again. A Head Editor does not get **Opna aftur** (Reopen) on such a row with their own edit: it
+would clear the note.
+
 ### For Head Editors
 
 - **The review bar.** Above the table, *Yfirlestur: N breytingar bíða samþykktar* counts the edits waiting for you. **Samþykkja allar N** (Approve all N) approves every waiting edit visible in the table, after asking you to confirm; the edits it leaves out are named.

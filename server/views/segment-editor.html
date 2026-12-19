@@ -1220,6 +1220,38 @@
         white-space: pre-wrap;
       }
 
+      /* --- A returned row (design two, IR-11 and IR-19) --- */
+      .returned-block {
+        margin-top: 0.35rem;
+        padding: 0.4rem 0.55rem;
+        border-radius: var(--radius-md);
+        background: var(--warning-subtle, #fff6e5);
+        border-left: 3px solid var(--warning, #c98a00);
+        font-size: var(--text-xs);
+        line-height: 1.35;
+      }
+      .returned-head {
+        font-weight: 600;
+        margin-bottom: 0.2rem;
+      }
+      .returned-reason {
+        margin-bottom: 0.2rem;
+        white-space: pre-wrap;
+      }
+      .returned-words {
+        color: var(--text-secondary, #444);
+        margin-bottom: 0.35rem;
+        white-space: pre-wrap;
+      }
+      .returned-block del {
+        background: var(--danger-subtle, #fdd);
+        text-decoration: line-through;
+      }
+      .returned-block ins {
+        background: var(--success-subtle, #dfd);
+        text-decoration: none;
+      }
+
       /* --- Concordance search panel --- */
       .concordance-panel {
         margin: 0.75rem 0;

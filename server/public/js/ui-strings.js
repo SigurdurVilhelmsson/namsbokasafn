@@ -742,6 +742,14 @@ const UI = {
   },
 
   // ── Discussion thread on an edit marked "Ræða" (§C210) ──────
+  // Design two, IR-11 (approved by [USER] 2026-12-18; the four labels are Heim's, the button is the repetition hint's).
+  returnedRow: {
+    rejectedBy: (name) => 'Hafnað af ' + name,
+    questionFrom: (name) => 'Spurning frá ' + name,
+    reasonLabel: 'Athugasemd:',
+    useButton: 'Nota þessa þýðingu',
+  },
+
   discussion: {
     open: 'Umræða',
     openTitle: 'Skoða umræðuefnið og svara',
