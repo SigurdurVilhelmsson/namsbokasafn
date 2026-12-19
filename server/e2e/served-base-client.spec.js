@@ -1030,9 +1030,18 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
       return route.continue();
     });
     const bodies = [];
+    let newerArrived;
+    const newerSent = new Promise((resolve) => (newerArrived = resolve));
     await page.route(`**${MODULE_URL}/edit`, async (route) => {
       const body = route.request().postDataJSON();
+      // The replay reaches this stub server only after save 2 has. saveRetry's first backoff is 1 s, and between the
+      // error toast and the second click this test selects, presses Ctrl+I and types, so under load the replay was
+      // sometimes sent first (measured: older, older replayed, newer). To the page this is a slow network for the
+      // replay; its answer still waits for the reload save 2's refusal starts, below.
+      if (body.replayed)
+        await Promise.race([newerSent, new Promise((resolve) => setTimeout(resolve, 15000))]);
       bodies.push(body);
+      if (!body.replayed && body.editedContent === newer) newerArrived();
       if (body.replayed) {
         await refusalReload;
         return route.fulfill({
