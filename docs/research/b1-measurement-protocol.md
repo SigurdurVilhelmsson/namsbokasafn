@@ -312,7 +312,10 @@ The event log keeps three vocabularies apart (the served-version design, §5.10)
 
 Assists are labelled by type and reported as their own category. Hand effort is measured from the text after the last
 whole-text assist (P4). Since the 2026-11-24 record, the term pass is no longer shown to editors, so some item types
-may never occur; each is reported as found.
+may never occur; each is reported as found. An item stays in the record when its characters are taken out again with
+Ctrl+Z, which since design two (IR-17) works after a format button and after a term from the lookup: the item records
+that the help was used, and the saved text shows whether its words were kept. A term from the lookup goes only into a
+box whose pane is open; with none open it is copied, and no item is recorded.
 
 ## P8. Data quality
 

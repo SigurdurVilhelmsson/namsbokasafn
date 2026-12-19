@@ -5793,19 +5793,23 @@
   });
 
   function insertTermFromLookup(icelandicTerm) {
-    // Insert into the last-focused edit textarea (clicking lookup moves focus away)
+    // Insert into the last-focused edit textarea (clicking lookup moves focus away: at the click the lookup's own
+    // field has it). Design two, IR-17: only while that box's pane is open. A closed pane keeps its box in the page,
+    // and a term put there was a change nobody could see; with no open box the term is copied instead.
     const ta = lastFocusedTextarea;
-    if (ta && ta.id?.startsWith('textarea-') && document.body.contains(ta)) {
+    if (
+      ta &&
+      ta.id?.startsWith('textarea-') &&
+      document.body.contains(ta) &&
+      ta.closest('.edit-panel.active')
+    ) {
       const start = ta.selectionStart;
       const end = ta.selectionEnd;
-      const text = ta.value;
       // G1.16 ([USER] 2026-11-08): the plain word. The `__term__` wrapper this used to add was probed
       // and does not survive inject and render: in a segment carrying any new-format marker readers get
       // the underscores, and in one without, a <dfn class="term"> key term the editor never asked for
       // (cnxml-inject.js converts `__x__` only when hasApiMarkers is false). Disabled until it survives.
       const insertion = icelandicTerm;
-      ta.value = text.slice(0, start) + insertion + text.slice(end);
-      ta.selectionStart = ta.selectionEnd = start + insertion.length;
       if (ta._segmentId) {
         addAssist(
           ta._segmentId,
@@ -5814,7 +5818,8 @@
           })
         );
       }
-      ta.dispatchEvent(new Event('input', { bubbles: true }));
+      // IR-17: one Ctrl+Z takes the term out again. The item stays in the record (the protocol, P7).
+      replaceStretch(ta, start, end, insertion);
       if (ta._segmentId) refreshBackdrop(ta._segmentId);
       termLookupInput.value = '';
       termLookupResults.classList.remove('active');
@@ -5847,6 +5852,37 @@
   // ================================================================
 
   /**
+   * Design two, IR-17: put `text` in place of the box's characters from `start` to `end` with the browser's own insert
+   * command, so one Ctrl+Z takes it out again (setting `value` empties the box's undo). When the box does not then hold
+   * exactly what it should (a browser without the command, or one that did something else), the value is set as before
+   * and the input event the command would have sent is sent. The caret ends after the text. For a stretch only: "Nota
+   * þessa þýðingu", a restored draft and "Endurstilla" still set the whole value, because hand effort is measured from
+   * that text (P4), and so they stay out of Ctrl+Z's reach.
+   * @param {HTMLTextAreaElement} ta
+   * @param {number} start
+   * @param {number} end
+   * @param {string} text
+   * @returns {boolean} whether the browser's command did it
+   */
+  function replaceStretch(ta, start, end, text) {
+    const expected = ta.value.slice(0, start) + text + ta.value.slice(end);
+    if (document.activeElement !== ta) ta.focus();
+    ta.setSelectionRange(start, end);
+    let done = false;
+    try {
+      done = document.execCommand('insertText', false, text) === true && ta.value === expected;
+    } catch {
+      done = false;
+    }
+    if (!done) {
+      ta.value = expected;
+      ta.selectionStart = ta.selectionEnd = start + text.length;
+      ta.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    return done;
+  }
+
+  /**
    * Wrap the current selection in a textarea with prefix/suffix markers.
    * If no selection, inserts both markers and places cursor between them.
    * Fires an input event so live preview and dirty tracking update.
@@ -5870,9 +5906,10 @@
     const { lead, core, trail } = markerIntegrity.edgeSplit(text.slice(start, end));
 
     const before = text.slice(0, start) + lead;
-    const after = trail + text.slice(end);
 
-    ta.value = before + prefix + core + suffix + after;
+    // IR-17: through the browser's insert command, so one Ctrl+Z takes the code off again. It sends the input event
+    // that live preview and dirty tracking listen for.
+    replaceStretch(ta, start, end, lead + prefix + core + suffix + trail);
 
     // Place cursor: around the wrapped text if there was a selection, between the markers if not
     if (core) {
@@ -5882,8 +5919,6 @@
       ta.selectionStart = ta.selectionEnd = before.length + prefix.length;
     }
 
-    // Trigger input event for live preview and dirty tracking
-    ta.dispatchEvent(new Event('input', { bubbles: true }));
     if (ta._segmentId) {
       addAssist(
         ta._segmentId,
