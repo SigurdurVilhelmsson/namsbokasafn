@@ -61,9 +61,11 @@ const planted = (
  * Open the unit as this spec's reader (an admin, so a head editor), with every row virgin except: `own` (the reader's
  * own rejected edit), `ownQuestion` (the reader's own edit in discussion), `theirs` (another editor's rejected
  * edit), `ownAccepted` (the reader's own rejected edit on a row with an active acceptance) and `markup` (the reader's
- * own rejected edit whose reason and words hold markup). Resolves to those rows and the writes the page tried.
+ * own rejected edit whose reason and words hold markup) and `theirsQuestion` (another editor's edit in discussion).
+ * `questionWords(seg)`, given, replaces the words of `ownQuestion`'s edit. Every discussion's comments GET answers an
+ * empty thread. Resolves to those rows and the writes the page tried.
  */
-async function setUp(page) {
+async function setUp(page, { questionWords } = {}) {
   await loginAs(page, 'admin', USER_ID, { username: USERNAME });
   const res = await page.request.get(MODULE_URL);
   expect(res.ok()).toBe(true);
@@ -72,8 +74,8 @@ async function setUp(page) {
     (/** @type {any} */ s) =>
       s.hasTranslation && s.is && s.segmentType === 'para' && !/[[\]{}]/.test(s.en + s.is)
   );
-  expect(text.length, 'rows to choose from').toBeGreaterThanOrEqual(5);
-  const [own, ownQuestion, theirs, ownAccepted, markup] = text;
+  expect(text.length, 'rows to choose from').toBeGreaterThanOrEqual(6);
+  const [own, ownQuestion, theirs, ownAccepted, markup, theirsQuestion] = text;
   const writes = [];
   await page.route(`**${MODULE_URL}`, async (route) => {
     if (route.request().method() !== 'GET') return route.continue();
@@ -82,7 +84,15 @@ async function setUp(page) {
     json.otherPendingSegments = [];
     json.edits = {
       [own.segmentId]: [planted(own, 987701, 'rejected')],
-      [ownQuestion.segmentId]: [planted(ownQuestion, 987702, 'discuss', { note: QUESTION })],
+      [ownQuestion.segmentId]: [
+        planted(ownQuestion, 987702, 'discuss', {
+          note: QUESTION,
+          ...(questionWords ? { proposed: questionWords(ownQuestion) } : {}),
+        }),
+      ],
+      [theirsQuestion.segmentId]: [
+        planted(theirsQuestion, 987706, 'discuss', { note: QUESTION, editor: 'e2e-someone-else' }),
+      ],
       [theirs.segmentId]: [planted(theirs, 987703, 'rejected', { editor: 'e2e-someone-else' })],
       [ownAccepted.segmentId]: [planted(ownAccepted, 987704, 'rejected')],
       [markup.segmentId]: [
@@ -107,6 +117,14 @@ async function setUp(page) {
     writes.push({ url: route.request().url(), body: route.request().postDataJSON() });
     return route.fulfill({ status: 500, contentType: 'application/json', body: '{}' });
   });
+  // Registered last, so it answers before the routes above: the planted edits have no thread on the server.
+  await page.route('**/api/segment-editor/edit/*/comments', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ comments: [] }),
+    })
+  );
   const background = Promise.all([
     page.waitForResponse((r) => r.url().endsWith(`${MODULE_URL}/terms`)),
     page.waitForResponse((r) => r.url().endsWith(`${MODULE_URL}/repetitions`)),
@@ -115,7 +133,7 @@ async function setUp(page) {
   await expect(page.locator('#editor-container')).toBeVisible({ timeout: 15000 });
   await expect(page.locator('#segments-body tr').first()).toBeVisible({ timeout: 10000 });
   await background;
-  return { own, ownQuestion, theirs, ownAccepted, markup, writes };
+  return { own, ownQuestion, theirs, ownAccepted, markup, theirsQuestion, writes };
 }
 
 test.describe('IR-11 a returned row says why', () => {
@@ -208,5 +226,68 @@ test.describe('IR-11 a returned row says why', () => {
     expect(items).toHaveLength(1);
     expect(items[0].source).toBe(null);
     expect(items[0].detail).toEqual({ text: `${own.is}${PROPOSED}` });
+  });
+});
+
+test.describe('IR-19 the discussion window shows the text it is about', () => {
+  /** Open `seg`'s discussion window from its row; resolves to the window's block. */
+  async function openWindow(page, seg) {
+    await rowOf(page, seg.segmentId).locator('[data-action="openDiscussion"]').click();
+    const dlg = page.locator('#discussion-dialog');
+    await expect(dlg).toBeVisible();
+    await expect(dlg.locator('.discussion-empty')).toHaveText(UI.discussion.noReplies);
+    return dlg.locator('.returned-block.in-window');
+  }
+
+  test('the window shows the English and the proposed words marked, under its unchanged topic', async ({
+    page,
+  }) => {
+    const { ownQuestion, writes } = await setUp(page);
+    const block = await openWindow(page, ownQuestion);
+    const dlg = page.locator('#discussion-dialog');
+    await expect(dlg.locator('.discussion-topic')).toHaveText(`${REVIEWER}: ${QUESTION}`);
+    await expect(block).toHaveCount(1);
+    // The English as the row's English cell renders it.
+    const rowEnglish = await rowOf(page, ownQuestion.segmentId)
+      .locator('td.col-en .segment-content')
+      .textContent();
+    await expect(block.locator('.returned-en')).toHaveText((rowEnglish || '').trim());
+    await expect(block.locator('.returned-words ins')).toHaveText(PROPOSED);
+    await expect(block.locator('.returned-words')).toHaveText(`${ownQuestion.is}${PROPOSED}`);
+    // The topic line already names who asked and why, and the box is in the row: the window repeats neither.
+    await expect(
+      block.locator('.returned-head, .returned-reason, [data-action="useReturnedText"]')
+    ).toHaveCount(0);
+    expect(writes).toEqual([]);
+  });
+
+  test("another editor's discussed edit: the window shows its words too, as it shows its topic (§C210)", async ({
+    page,
+  }) => {
+    const { theirsQuestion } = await setUp(page);
+    await expect(blockOf(page, theirsQuestion.segmentId)).toHaveCount(0); // the row's block is the author's
+    const block = await openWindow(page, theirsQuestion);
+    await expect(block.locator('.returned-words ins')).toHaveText(PROPOSED);
+  });
+
+  test('a long text scrolls in its own box, and the reply box stays in view', async ({ page }) => {
+    const { ownQuestion } = await setUp(page, {
+      questionWords: (seg) => seg.is + ' orð'.repeat(900),
+    });
+    const block = await openWindow(page, ownQuestion);
+    await expect(block).toHaveCount(1);
+    await expect(page.locator('#discussion-reply')).toBeInViewport();
+    await expect(page.locator('#discussion-send')).toBeInViewport();
+    const scrolls = await block.evaluate((el) => el.scrollHeight > el.clientHeight + 1);
+    expect(scrolls, 'the words box scrolls on its own').toBe(true);
+    // A box that scrolls can take the focus when the window opens; the thread's load must not drop it to the page.
+    expect(await page.evaluate(() => !!document.activeElement?.closest('dialog[open]'))).toBe(true);
+  });
+
+  test('markup in the proposed words is shown as text in the window', async ({ page }) => {
+    const { ownQuestion } = await setUp(page, { questionWords: (seg) => `${seg.is} <b>feitt</b>` });
+    const block = await openWindow(page, ownQuestion);
+    await expect(block.locator('.returned-words ins')).toHaveText(' <b>feitt</b>');
+    await expect(block.locator('b')).toHaveCount(0);
   });
 });

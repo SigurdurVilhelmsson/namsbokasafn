@@ -2417,12 +2417,20 @@
    * own returned row it would erase the reason). One predicate for both, so the two never disagree.
    */
   function ownReturnedEdit(latestEdit, acceptance) {
+    return returnedEdit(latestEdit, acceptance) && latestEdit.editor_username === userName;
+  }
+
+  /**
+   * A row's newest edit, rejected or questioned and not applied, on a row with no active acceptance (design two §7.4):
+   * the condition for the returned block wherever it is drawn. The discussion window (IR-19) is every reader's
+   * (§C210), so it asks only this; the row's block and its button ask ownReturnedEdit.
+   */
+  function returnedEdit(latestEdit, acceptance) {
     return (
       !!latestEdit &&
       (latestEdit.status === 'rejected' || latestEdit.status === 'discuss') &&
       !latestEdit.applied_at &&
-      !acceptance &&
-      latestEdit.editor_username === userName
+      !acceptance
     );
   }
 
@@ -2452,7 +2460,8 @@
   function returnedBlockHtml(seg, edit, { inWindow = false } = {}) {
     const words = `<div class="returned-words">${returnedDiffHtml(seg, edit)}</div>`;
     if (inWindow) {
-      return `<div class="returned-block in-window"><div class="returned-en">${escapeHtml(seg.en || '')}</div>${words}</div>`;
+      // The English as the row's English cell renders it (renderMarkdownPreview escapes first).
+      return `<div class="returned-block in-window"><div class="returned-en">${renderMarkdownPreview(seg.en || '')}</div>${words}</div>`;
     }
     const who = edit.reviewer_username || UI.discussion.reviewerFallback;
     const head =
@@ -4099,6 +4108,22 @@
     return null;
   }
 
+  /**
+   * IR-19: the window's returned block for `edit`, or '' when the edit is not its row's newest returned edit (the
+   * window then shows what it showed before: the topic and the thread).
+   */
+  function discussionTextHtml(edit) {
+    if (!edit || !moduleData) return '';
+    const latest = moduleData.edits?.[edit.segment_id]?.[0];
+    if (!latest || latest.id !== edit.id) return '';
+    if (!returnedEdit(latest, moduleData.acceptances?.[edit.segment_id] || null)) return '';
+    const seg = moduleData.segments.find((s) => s.segmentId === edit.segment_id);
+    return seg ? returnedBlockHtml(seg, latest, { inWindow: true }) : '';
+  }
+
+  /** The HTML the discussion window's text holds now (IR-19); null before the window is first drawn. */
+  let shownDiscussionText = null;
+
   function discussionDialog() {
     let dlg = document.getElementById('discussion-dialog');
     if (dlg) return dlg;
@@ -4108,6 +4133,7 @@
     dlg.innerHTML = `
       <h3>${escapeHtml(UI.discussion.heading)}</h3>
       <div class="discussion-topic"></div>
+      <div class="discussion-text"></div>
       <ol class="discussion-thread"></ol>
       <textarea id="discussion-reply" rows="3" placeholder="${escapeHtml(UI.discussion.replyPlaceholder)}"></textarea>
       <div class="discussion-actions">
@@ -4130,6 +4156,15 @@
       who,
       document.createTextNode(': ' + ((edit && edit.reviewer_note) || UI.discussion.noTopic))
     );
+    // IR-19: the text the discussion is about, the English and the proposed words marked. Every value in the block is
+    // escaped (returnedBlockHtml), so it goes in through innerHTML.
+    // Written only when it changes: the thread's load renders the window again, and a long text's box scrolls, so the
+    // browser may have focused it when the window opened; writing it again would drop the focus to the page behind.
+    const textHtml = discussionTextHtml(edit);
+    if (textHtml !== shownDiscussionText) {
+      dlg.querySelector('.discussion-text').innerHTML = textHtml;
+      shownDiscussionText = textHtml;
+    }
 
     const list = dlg.querySelector('.discussion-thread');
     list.textContent = '';

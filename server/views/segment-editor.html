@@ -1251,6 +1251,17 @@
         background: var(--success-subtle, #dfd);
         text-decoration: none;
       }
+      /* IR-19: in the discussion window the text has a height of its own, so a long one never pushes the reply away. */
+      .returned-block.in-window {
+        margin: 0 0 0.75rem;
+        max-height: 25vh;
+        overflow-y: auto;
+        font-size: var(--text-sm);
+      }
+      .returned-en {
+        margin-bottom: 0.35rem;
+        white-space: pre-wrap;
+      }
 
       /* --- Concordance search panel --- */
       .concordance-panel {
