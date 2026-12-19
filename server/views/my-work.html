@@ -1467,7 +1467,7 @@
 
       // Render lists
       renderSubmissions(detailedData.pendingSubmissions);
-      renderChangesRequested(detailedData.recentReviews.filter(function(r) { return r.status === 'rejected' || r.status === 'discuss'; }));
+      renderChangesRequested(detailedData.changesRequested || []);
       renderTerms(detailedData.proposedTerms);
       renderEditorActivity(detailedData.recentActivity);
     }

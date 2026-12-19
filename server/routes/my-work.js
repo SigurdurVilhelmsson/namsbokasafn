@@ -89,6 +89,28 @@ function reviewKind(status) {
 }
 
 /**
+ * One returned row as Heim and the detailed view show it (HM-03, HM-04): the kind, the first words of the
+ * text, the reviewer's note, and a link that opens the row.
+ */
+function formatReturned(r) {
+  return {
+    id: r.id,
+    book: r.book,
+    bookLabel: BOOK_LABELS[r.book] || r.book,
+    chapter: r.chapter,
+    section: r.module_id,
+    status: r.status,
+    reviewedBy: r.reviewer_username,
+    reviewedAt: r.reviewed_at,
+    notes: r.reviewer_note,
+    hasNotes: !!r.reviewer_note,
+    kind: reviewKind(r.status),
+    excerpt: excerptOf(r.edited_content),
+    editorUrl: buildEditorUrl(r.book, r.chapter, r.module_id, null, r.segment_id),
+  };
+}
+
+/**
  * The chapters assigned to the reader, each with a link into the editor (HM-01). Looked up by the session's
  * account row; a session with no row (a guest) has none.
  */
@@ -214,6 +236,11 @@ router.get('/', requireAuth, async (req, res) => {
       editorUrl: buildEditorUrl(r.book, r.chapter, r.section, null, r.segment_id),
     }));
 
+    // The returned rows: the same read as Heim's card (IR-21), so the two never disagree.
+    const changesRequested = dashboardReadModel
+      .getUserReturnedEdits(req.user.id)
+      .map(formatReturned);
+
     // Get proposed terminology
     const proposedTerms = getUserProposedTerms(username);
     const formattedTerms = proposedTerms.map((t) => ({
@@ -237,13 +264,12 @@ router.get('/', requireAuth, async (req, res) => {
       },
       pendingSubmissions: formattedSubmissions,
       recentReviews: formattedReviews,
+      changesRequested,
       proposedTerms: formattedTerms,
       recentActivity,
       summary: {
         pendingSubmissionsCount: formattedSubmissions.length,
-        changesRequestedCount: formattedReviews.filter(
-          (r) => r.status === 'rejected' || r.status === 'discuss'
-        ).length,
+        changesRequestedCount: changesRequested.length,
         proposedTermsCount: formattedTerms.length,
       },
     });
@@ -265,35 +291,24 @@ router.get('/today', requireAuth, (req, res) => {
   try {
     const username = req.user.username;
 
-    // Get rejected/discuss edits (highest priority — need editor attention)
+    // Every returned row the reader can still act on (IR-21): read without a limit, not filtered out of the
+    // newest decisions, so an older one stays however many approvals come after it.
     const recentReviews = getUserRecentReviews(username, 20);
-    const changesRequested = recentReviews
-      .filter((r) => r.status === 'rejected' || r.status === 'discuss')
-      .map((r) => ({
-        id: r.id,
-        type: 'changes_requested',
-        book: r.book,
-        bookLabel: BOOK_LABELS[r.book] || r.book,
-        chapter: r.chapter,
-        section: r.section,
-        reviewedBy: r.reviewed_by_username,
-        reviewedAt: r.reviewed_at,
-        notes: r.review_notes,
-        kind: reviewKind(r.status),
-        excerpt: excerptOf(r.edited_content),
-        editorUrl: buildEditorUrl(r.book, r.chapter, r.section, null, r.segment_id),
-        priority: 1,
-        // (read and approved by [USER] on 2026-11-14)
-        priorityLabel: r.status === 'discuss' ? 'Spurning frá yfirlesara' : 'Breytingu hafnað',
-      }));
+    const changesRequested = dashboardReadModel.getUserReturnedEdits(req.user.id).map((r) => ({
+      ...formatReturned(r),
+      type: 'changes_requested',
+      priority: 1,
+      // (read and approved by [USER] on 2026-11-14)
+      priorityLabel: r.status === 'discuss' ? 'Spurning frá yfirlesara' : 'Breytingu hafnað',
+    }));
 
     const allTasks = changesRequested;
 
     // Current task is the most urgent
     const currentTask = allTasks.length > 0 ? allTasks[0] : null;
 
-    // Up next is the rest (limit to 5)
-    const upNext = allTasks.slice(1, 6);
+    // Up next is every task after the first (IR-21): it used to stop at five.
+    const upNext = allTasks.slice(1);
 
     // Needs attention: changes requested (for alert banner)
     const needsAttention = changesRequested;
