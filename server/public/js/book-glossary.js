@@ -607,6 +607,11 @@
 
   function renderLookup(english, data) {
     clear(lookupResult);
+    // IR-10: the English word the answer is for, on its own line. The page ignores upper and lower
+    // case, so it can differ from what was typed; `.bg-winner` keeps its own text as it was.
+    const answeredFor = el('p', 'bg-answered-for');
+    answeredFor.appendChild(el('span', 'bg-en', english));
+    lookupResult.appendChild(answeredFor);
     const r = data.resolution;
     const own = r.reason === 'book-entry';
     // The winner has its own slot, so a test (or a reader) never has to find it in prose.
@@ -689,8 +694,10 @@
       ) {
         return;
       }
-      looked = { english: english, data: data };
-      keepingFocus(lookupResult, () => renderLookup(english, data));
+      // IR-10: the stored spelling the server answered for, so every dialog, its title and its
+      // write use it. A stubbed answer without the field falls back to the typed word.
+      looked = { english: data.english || english, data: data };
+      keepingFocus(lookupResult, () => renderLookup(looked.english, data));
     } catch (err) {
       if (ticket !== latest.lookup) return;
       lookupBusy = false;
