@@ -218,7 +218,7 @@ test.describe.serial('G1.21 + s25: rows in place and the unit review (fixture m6
       String((data.stats.accepted || 0) + 1)
     );
     await expect(page.locator('#module-progress-text')).toHaveText(
-      `${handledBefore + 2}/${data.segments.length} bútar breytt`
+      `${handledBefore + 2}/${data.segments.length} bútar afgreiddir`
     );
     expect(errors).toEqual([]);
   });
