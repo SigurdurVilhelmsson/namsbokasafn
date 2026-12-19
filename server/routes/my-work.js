@@ -113,6 +113,24 @@ function formatReturned(r) {
 }
 
 /**
+ * One answer as Heim lists it for the person who asked (IR-19): the first words of the newest reply, who wrote
+ * it (the sign-in address, as Heim names reviewers today), and a link to the row.
+ */
+function formatAnswer({ edit, reply }) {
+  return {
+    id: edit.id,
+    book: edit.book,
+    bookLabel: BOOK_LABELS[edit.book] || edit.book,
+    chapter: edit.chapter,
+    section: edit.module_id,
+    excerpt: excerptOf(reply.comment),
+    answeredBy: reply.username,
+    answeredAt: reply.created_at,
+    editorUrl: buildEditorUrl(edit.book, edit.chapter, edit.module_id, null, edit.segment_id),
+  };
+}
+
+/**
  * The books whose waiting edits Heim counts as the reader's to decide (IR-21): every book for an admin, as
  * Yfirlestrar has it; for a head editor, the books they HEAD that are open to editors.
  *
@@ -376,6 +394,7 @@ router.get('/today', requireAuth, (req, res) => {
       },
       adminStats,
       allTasks,
+      answers: dashboardReadModel.getAnswersForAsker(req.user.id).map(formatAnswer),
       assignedChapters: getAssignedChapters(req.user),
     });
   } catch (err) {

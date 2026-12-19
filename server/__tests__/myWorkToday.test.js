@@ -371,3 +371,153 @@ describe('IR-21: Heim lists every returned row the reader can still act on', () 
     );
   });
 });
+
+// ─── IR-19: an answer reaches the person who asked ─────────────────────────────────────────────────────────
+
+/**
+ * IR-19, the rest (design three, 2026-12-13; approved with its question 3 on 2026-12-19). The answer to a
+ * reviewer's question was shown only inside the unit. Heim now lists, for the person who asked, each question
+ * whose newest reply is someone else's: the first words of that reply, who wrote it, and a link to the row. At
+ * the same time the question leaves the author's Heim, and comes back when the asker, or anyone else, writes.
+ */
+describe('IR-19: answers reach the person who asked, and leave the author until someone writes again', () => {
+  const ASKER = { id: 'p-heim-asker', username: 'heim.asker@skoli.example', role: 'head-editor' };
+  const AUTHOR = { id: 'p-heim-author', username: 'heim.author@skoli.example', role: 'editor' };
+  const THIRD = { id: 'p-heim-third', username: 'heim.third@skoli.example', role: 'editor' };
+  const ASKED_AT = '2026-11-20 10:00:00';
+
+  beforeAll(() => {
+    const Database = require('better-sqlite3');
+    const db = new Database(process.env.SESSIONS_DB_PATH);
+    const addEdit = db.prepare(
+      `INSERT INTO segment_edits (book, chapter, module_id, segment_id, original_content, edited_content,
+         status, editor_id, editor_username, reviewer_id, reviewer_username, reviewer_note, reviewed_at, created_at)
+       VALUES (?, 6, 'm77777', ?, 'original', ?, ?, ?, ?, ?, ?, 'Spurning', ?, ?)`
+    );
+    const ids = {};
+    const edit = (
+      seg,
+      {
+        by = AUTHOR,
+        status = 'discuss',
+        asker = ASKER,
+        reviewedAt = ASKED_AT,
+        createdAt = '2026-11-20 09:00:00',
+      } = {}
+    ) => {
+      ids[seg] = Number(
+        addEdit.run(
+          BOOK,
+          `m77777:para:${seg}`,
+          `Texti ${seg}`,
+          status,
+          by.id,
+          by.username,
+          asker ? asker.id : null,
+          asker ? asker.username : null,
+          reviewedAt,
+          createdAt
+        ).lastInsertRowid
+      );
+    };
+    const addReply = db.prepare(
+      `INSERT INTO segment_discussions (segment_edit_id, user_id, username, comment, created_at)
+       VALUES (?, ?, ?, ?, ?)`
+    );
+    const reply = (seg, who, at, text = `Svar ${who.username}`) =>
+      addReply.run(ids[seg], who.id, who.username, text, at);
+
+    edit('answered');
+    reply(
+      'answered',
+      AUTHOR,
+      '2026-11-20 11:00:00',
+      'Þetta á að vera í [[i:nútíð]], eins og í fyrri kafla og víðar í bókinni þar sem talað er um sama efni'
+    );
+    edit('unanswered');
+    edit('asker-wrote-last');
+    reply('asker-wrote-last', AUTHOR, '2026-11-20 11:00:00');
+    reply('asker-wrote-last', ASKER, '2026-11-20 12:00:00');
+    edit('reply-before-question');
+    reply('reply-before-question', AUTHOR, '2026-11-19 10:00:00');
+    edit('third-wrote-last');
+    reply('third-wrote-last', AUTHOR, '2026-11-20 11:00:00');
+    reply('third-wrote-last', THIRD, '2026-11-20 12:30:00');
+    edit('same-second', {});
+    reply('same-second', ASKER, '2026-11-20 11:00:00');
+    reply('same-second', AUTHOR, '2026-11-20 11:00:00');
+    edit('own-question', { by: ASKER });
+    reply('own-question', ASKER, '2026-11-20 11:00:00');
+    edit('own-question-answered', { by: ASKER });
+    reply('own-question-answered', AUTHOR, '2026-11-20 11:00:00');
+    edit('edited-since');
+    reply('edited-since', AUTHOR, '2026-11-20 11:00:00');
+    edit('edited-since', {
+      by: THIRD,
+      status: 'pending',
+      asker: null,
+      reviewedAt: null,
+      createdAt: '2026-11-21 09:00:00',
+    });
+    edit('decided', { status: 'approved' });
+    reply('decided', AUTHOR, '2026-11-20 11:00:00');
+    db.close();
+  });
+
+  const segs = (rows) =>
+    (rows || []).map((t) => new URL(t.editorUrl, 'http://x').searchParams.get('segment'));
+  const seg = (s) => `m77777:para:${s}`;
+
+  it("lists for the asker each question whose newest reply is someone else's, newest answer first", async () => {
+    const { answers } = await today(ASKER);
+    expect(segs(answers)).toEqual([seg('third-wrote-last'), seg('same-second'), seg('answered')]);
+  });
+
+  it('carries the first words of the answer, who wrote it, and a link to the row', async () => {
+    const { answers } = await today(ASKER);
+    const a = answers.find((x) => x.editorUrl.includes('answered'));
+    expect(a.excerpt.startsWith('Þetta á að vera í nútíð, eins og')).toBe(true);
+    expect(a.excerpt).not.toContain('[[');
+    expect(a.excerpt.endsWith('…')).toBe(true);
+    expect(a.answeredBy).toBe(AUTHOR.username);
+    const url = new URL(a.editorUrl, 'http://x');
+    expect(url.searchParams.get('module')).toBe('m77777');
+  });
+
+  it('a reply made before the question belongs to an earlier one, and the asker writing last takes it back', async () => {
+    const { answers } = await today(ASKER);
+    expect(segs(answers)).not.toContain(seg('reply-before-question'));
+    expect(segs(answers)).not.toContain(seg('asker-wrote-last'));
+    expect(segs(answers)).not.toContain(seg('unanswered'));
+  });
+
+  it("lists no question on the asker's own edit, none on an edited-since row, and none already decided", async () => {
+    const { answers } = await today(ASKER);
+    expect(segs(answers)).not.toContain(seg('own-question'));
+    expect(segs(answers)).not.toContain(seg('own-question-answered'));
+    expect(segs(answers)).not.toContain(seg('edited-since'));
+    expect(segs(answers)).not.toContain(seg('decided'));
+  });
+
+  it("the author's Heim drops a question they answered, and keeps it once anyone else writes again", async () => {
+    const tasks = segs((await today(AUTHOR)).allTasks);
+    expect(tasks).not.toContain(seg('answered'));
+    expect(tasks).not.toContain(seg('same-second'));
+    expect(tasks).toEqual(
+      expect.arrayContaining([
+        seg('unanswered'),
+        seg('asker-wrote-last'),
+        seg('reply-before-question'),
+        seg('third-wrote-last'),
+      ])
+    );
+  });
+
+  it('a question a head editor asked on their own edit stays on their Heim, as today', async () => {
+    expect(segs((await today(ASKER)).allTasks)).toContain(seg('own-question'));
+  });
+
+  it('an editor who asked nothing gets an empty list', async () => {
+    expect((await today(THIRD)).answers).toEqual([]);
+  });
+});
