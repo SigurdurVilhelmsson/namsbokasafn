@@ -291,7 +291,11 @@ counted by P4's word definition.
 The event log keeps three vocabularies apart (the served-version design, §5.10):
 - **the write path**, set by the server: `editor-save`, `propagation`, `re-attach`, and reserved values for later
   routes. `propagation` (today's repetition route) and `propagated` (B3's term propagation in inflected forms) are
-  different write paths and are never merged in analysis;
+  different write paths and are never merged in analysis. `propagation` writes only into chapters the propagating
+  person holds, head editors included, and only an admin's reaches every chapter (design two, IR-16), so nobody else
+  can change another editor's starting text this way. A press on "Beita víðar" that finds nothing it may write
+  propagates nothing: no propagated edit, no propagation event and no modal record. A pane with unsaved text is saved
+  first, as an ordinary `editor-save`, before the button looks;
 - **the item type**, claimed by the client for each item in a save: `repetition-insert`, `term-insert`,
   `markup-wrap`, `ai-suggestion`, `rule-suggestion`, `draft-restore`;
 - **the acceptance origin** of a machine-translation acceptance: `single` or `keyboard-stream`. What each covers is

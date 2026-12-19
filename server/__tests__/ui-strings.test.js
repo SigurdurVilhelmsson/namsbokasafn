@@ -139,12 +139,6 @@ describe('propagateResult (SR-OOS-2 FIX6c)', () => {
     expect(msg).toContain('1 þegar breytt');
   });
 
-  it('G1.13: with no eligible target, the scoped none-message does not say the text occurs nowhere', () => {
-    const msg = UI.segmentEditor.propagateNoneScoped(3, 0);
-    expect(msg).toContain('3 í köflum sem þú ritstýrir ekki');
-    expect(msg).not.toContain('hvergi');
-  });
-
   it('G1.13: a count of 1 not-your-chapter skip reads "í kafla", 2 reads "í köflum"', () => {
     expect(UI.segmentEditor.propagateResult(1, 1, 0, 1, 0)).toContain(
       '1 í kafla sem þú ritstýrir ekki'
@@ -163,23 +157,74 @@ describe('propagateResult (SR-OOS-2 FIX6c)', () => {
     );
   });
 
-  it('G1.13: the scoped none-message is singular for 1 and plural for 2, for both phrases', () => {
-    expect(UI.segmentEditor.propagateNoneScoped(1, 0)).toContain('1 í kafla sem þú ritstýrir ekki');
-    expect(UI.segmentEditor.propagateNoneScoped(2, 0)).toContain(
-      '2 í köflum sem þú ritstýrir ekki'
-    );
-    expect(UI.segmentEditor.propagateNoneScoped(0, 1)).toContain(
-      '1 í kafla sem ekki er hægt að ritstýra'
-    );
-    expect(UI.segmentEditor.propagateNoneScoped(0, 2)).toContain(
-      '2 í köflum sem ekki er hægt að ritstýra'
+  it('G1.13: the editor routes scope skips into the result message', () => {
+    const js = readFileSync(join(publicJs, 'segment-editor.js'), 'utf-8');
+    expect(js).toMatch(/structureBlockedCount,\s*applyScope\.notYours,\s*applyScope\.notEditable/);
+  });
+});
+
+// Design two, IR-16 (row 2): the question names the chapters, and when nothing can be written the message says why
+// instead of "finnst hvergi annars staðar". The table's wordings were approved by [USER] on 2026-12-18 as written; the
+// forms the table does not show (one chapter, three or more, the appendices) are Claude's, logged for [USER] in the
+// register's ⏭ 2026-12-18, night entry.
+describe('Beita víðar: the question and the nothing-written message (design two, IR-16)', () => {
+  const source = readFileSync(join(publicJs, 'ui-strings.js'), 'utf-8');
+  const UI = new Function(`${source}; return UI;`)();
+  const S = UI.segmentEditor;
+
+  it('the question, as approved: three places in chapters 3 and 5', () => {
+    expect(S.propagateConfirm(3, [3, 5, 5])).toBe(
+      'Þessi texti birtist á 3 öðrum stað/stöðum (í köflum 3 og 5). Beita þýðingunni þar líka?'
     );
   });
 
-  it('G1.13: the editor routes scope skips into both messages', () => {
-    const js = readFileSync(join(publicJs, 'segment-editor.js'), 'utf-8');
-    expect(js).toMatch(/propagateNoneScoped\(scope\.notYours, scope\.notEditable\)/);
-    expect(js).toMatch(/structureBlockedCount,\s*applyScope\.notYours,\s*applyScope\.notEditable/);
+  it('one chapter takes the singular', () => {
+    expect(S.propagateConfirm(2, [4, 4])).toBe(
+      'Þessi texti birtist á 2 öðrum stað/stöðum (í kafla 4). Beita þýðingunni þar líka?'
+    );
+  });
+
+  it('three or more chapters: commas, then "og", in order', () => {
+    expect(S.propagateConfirm(3, [5, 2, 3])).toBe(
+      'Þessi texti birtist á 3 öðrum stað/stöðum (í köflum 2, 3 og 5). Beita þýðingunni þar líka?'
+    );
+  });
+
+  it('the appendices (chapter -1) are named as the pages name them, after the numbered chapters', () => {
+    expect(S.propagateConfirm(2, [-1, 3])).toBe(
+      'Þessi texti birtist á 2 öðrum stað/stöðum (í kafla 3 og í viðaukum). Beita þýðingunni þar líka?'
+    );
+    expect(S.propagateConfirm(1, [-1])).toBe(
+      'Þessi texti birtist á 1 öðrum stað/stöðum (í viðaukum). Beita þýðingunni þar líka?'
+    );
+  });
+
+  it('with no chapters known, the question has no parenthesis', () => {
+    expect(S.propagateConfirm(1)).toBe(
+      'Þessi texti birtist á 1 öðrum stað/stöðum. Beita þýðingunni þar líka?'
+    );
+    expect(S.propagateConfirm(1, [undefined])).toBe(
+      'Þessi texti birtist á 1 öðrum stað/stöðum. Beita þýðingunni þar líka?'
+    );
+  });
+
+  it('nothing written, as approved, with the places that cannot be written in the same message', () => {
+    expect(S.propagateNothingWritten({ same: 5, notYours: 3, edited: 2, cannot: 2 })).toBe(
+      'Þessi texti birtist víðar en engu var breytt: 5 þegar með sömu þýðingu, 3 í köflum sem þú ritstýrir ekki, 2 þegar breytt, 2 sem ekki er hægt að breyta.'
+    );
+  });
+
+  it('nothing written names only the parts that apply', () => {
+    expect(S.propagateNothingWritten({ same: 0, notYours: 1, edited: 0, cannot: 0 })).toBe(
+      'Þessi texti birtist víðar en engu var breytt: 1 í kafla sem þú ritstýrir ekki.'
+    );
+    expect(S.propagateNothingWritten({ same: 2, notYours: 0, edited: 0, cannot: 0 })).toBe(
+      'Þessi texti birtist víðar en engu var breytt: 2 þegar með sömu þýðingu.'
+    );
+  });
+
+  it('the text found nowhere else keeps its message', () => {
+    expect(S.propagateNone).toBe('Þessi texti finnst hvergi annars staðar.');
   });
 });
 

@@ -210,7 +210,7 @@ like any other change.
 - **Term lookup** (*Fletta upp hugtaki…*) — look up a term in the book's glossary without leaving the page, and click a result to insert the Icelandic word into the edit box (see [Terminology in Ritill](#terminology-in-ritill))
 - **Samhengisleit** (context search) — search earlier approved translations
 - **Þegar samþykkt í …** — the same text was already approved elsewhere; **Nota þessa þýðingu** reuses it
-- **Beita víðar** — apply your translation to identical segments in the book
+- **Beita víðar** — apply your translation to identical segments in the book, only in chapters you hold (the question names them)
 - **Forskoðun** (Preview) — see how the module will look to readers
 
 ### What to Fix (and What to Leave)

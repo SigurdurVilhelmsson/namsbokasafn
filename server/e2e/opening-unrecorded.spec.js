@@ -887,7 +887,8 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
     await page.waitForTimeout(1000);
     expect(previews).toEqual([]);
     expect(propagated).toEqual([]);
-    expect(asked).not.toContain(UI.segmentEditor.propagateConfirm(1));
+    // IR-16: the question now names chapters, so match its fixed end, not one whole wording.
+    expect(asked.filter((q) => q.endsWith('Beita þýðingunni þar líka?'))).toEqual([]);
     page.off('dialog', acceptAll);
 
     // Control: on the unit opened again, the same steps (a typed pane, its save answered 200, a real reload) do reach

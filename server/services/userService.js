@@ -977,6 +977,27 @@ function canWriteChapter({ user, book, chapter }) {
   return hasChapterAccess(dbUser ? dbUser.id : null, book, chapter);
 }
 
+/**
+ * May this caller propagate ("Beita víðar") into chapter `chapter` of `book`? Design two, IR-16 (approved by [USER]
+ * on 2026-12-18, its question 7): only into a chapter the caller holds, head editors included. Only an admin reaches
+ * every chapter, so nobody else can change another editor's starting text this way. This reverses G1.13 §6.3's
+ * head-editor reach for propagation alone (that design's dated amendment 11); `canWriteChapter`, the middleware's rule
+ * for a single chapter, is unchanged.
+ *
+ * Everyone but an admin is decided by `hasChapterAccess` on the caller's users row, as an editor always was. In a
+ * study book that is enforced, so a chapter nobody holds is closed and a head editor who holds no chapter gets nothing.
+ * (A book under the legacy model stays fail-open for a caller with no rows there; no such book is open to editors.)
+ * May throw `ASSIGNMENT_TABLE_UNAVAILABLE`, which the routes answer 503.
+ *
+ * @param {{user: {id: string, role: string, books?: string[]}, book: string, chapter: number}} args
+ * @returns {boolean}
+ */
+function canPropagateInto({ user, book, chapter }) {
+  if (user.role === ROLES.ADMIN) return true;
+  const dbUser = findByProviderId(user.id);
+  return hasChapterAccess(dbUser ? dbUser.id : null, book, chapter);
+}
+
 module.exports = {
   // Query
   findByProviderId,
@@ -1002,6 +1023,7 @@ module.exports = {
   // Chapter assignments
   hasChapterAccess,
   canWriteChapter,
+  canPropagateInto,
   isAssignmentEnforced,
   setAssignmentEnforced,
   assignChapter,

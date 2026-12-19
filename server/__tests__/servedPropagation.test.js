@@ -44,6 +44,13 @@ const DUP = 'm96101:para:d';
 const PLAIN = 'm96101:para:c';
 const LAYERLESS = 'm96103:para:n';
 const NARROW = Object.freeze({ id: 'u-ed2', username: 'editor2', role: 'editor', books: [] });
+// Design two, IR-16: head editors of chemistry, propagating. HEAD_ONE holds chapter 1 (the source's), HEAD_NONE holds no
+// chapter, HEAD_BOTH holds 1 and 2. ADMIN holds nothing and reaches every chapter.
+const head = (id) => Object.freeze({ id, username: id, role: 'head-editor', books: [CHEM] });
+const HEAD_ONE = head('u-he1');
+const HEAD_NONE = head('u-he0');
+const HEAD_BOTH = head('u-he2');
+const ADMIN = Object.freeze({ id: 'u-adm', username: 'admin1', role: 'admin', books: [] });
 
 let root;
 let realBooksDir;
@@ -160,18 +167,25 @@ beforeAll(() => {
   db = new Database(dbPath);
   // G1.13 (spec §6.2): chemistry is assignment-enforced. EDITOR holds chapters 1 and 2, the
   // chapters the fixtures' modules sit in; NARROW holds only chapter 1.
-  const addEditor = (providerId) =>
+  const addEditor = (providerId, role = 'editor') =>
     Number(
       db
         .prepare(
-          "INSERT INTO users (display_name, role, provider_id, provider_username) VALUES (?, 'editor', ?, ?)"
+          'INSERT INTO users (display_name, role, provider_id, provider_username) VALUES (?, ?, ?, ?)'
         )
-        .run(providerId, providerId, providerId).lastInsertRowid
+        .run(providerId, role, providerId, providerId).lastInsertRowid
     );
   const wide = addEditor(EDITOR.id);
   const narrow = addEditor(NARROW.id);
   for (const chapter of [1, 2]) plantAssignment(db, { userId: wide, book: CHEM, chapter });
   plantAssignment(db, { userId: narrow, book: CHEM, chapter: 1 });
+  // IR-16's head editors (G1.13 amendment 9: in a study book a head editor holds a row for the chapters they own).
+  const headOne = addEditor(HEAD_ONE.id, 'head-editor');
+  addEditor(HEAD_NONE.id, 'head-editor');
+  const headBoth = addEditor(HEAD_BOTH.id, 'head-editor');
+  plantAssignment(db, { userId: headOne, book: CHEM, chapter: 1 });
+  for (const chapter of [1, 2]) plantAssignment(db, { userId: headBoth, book: CHEM, chapter });
+  addEditor(ADMIN.id, 'admin');
 });
 
 afterAll(() => {
@@ -409,6 +423,65 @@ describe('propagation checks each target chapter (G1.13, spec §6.3; T6)', () =>
   });
 });
 
+// Design two, IR-16 (row 2; approved by [USER] 2026-12-18, question 7): "Beita víðar" writes only in chapters the caller
+// holds, head editors included, and a chapter nobody holds is closed too. This reverses G1.13 §6.3's head-editor reach
+// (that design's dated amendment 11). The source is in chapter 1, its plain target in chapter 2 (m96002) and its
+// duplicated target in chapter 2 too (m96003).
+describe('a head editor propagates only into chapters they hold (design two, IR-16)', () => {
+  const notYours = (body) =>
+    body.skipped.filter((x) => x.reason === 'not-your-chapter').map((x) => [x.moduleId, x.chapter]);
+
+  it('a head editor holding only the source chapter: chapter 2 is not-your-chapter on the preview and the apply, and nothing is written', async () => {
+    const p = await previewOf(SOURCE, { moduleId: 'm96001', user: HEAD_ONE });
+    expect(p.status).toBe(200);
+    expect(p.body.eligible).toEqual([]);
+    expect(notYours(p.body)).toEqual([
+      ['m96002', 2],
+      ['m96003', 2],
+      ['m96003', 2],
+    ]);
+
+    const before = snapshot();
+    const r = await post({ segmentId: SOURCE, editedContent: 'Texti.' }, { user: HEAD_ONE });
+    expect(r.status).toBe(200);
+    expect(r.body.created).toEqual([]);
+    expect(notYours(r.body)).toEqual([
+      ['m96002', 2],
+      ['m96003', 2],
+      ['m96003', 2],
+    ]);
+    expect(snapshot()).toEqual(before);
+  });
+
+  it('a head editor holding no chapter gets nothing from the button, preview or apply', async () => {
+    const p = await previewOf(SOURCE, { moduleId: 'm96001', user: HEAD_NONE });
+    expect(p.status).toBe(200);
+    expect(p.body.eligible).toEqual([]);
+    expect(notYours(p.body).map(([m]) => m)).toEqual(['m96002', 'm96003', 'm96003']);
+
+    const before = snapshot();
+    const r = await post({ segmentId: SOURCE, editedContent: 'Texti.' }, { user: HEAD_NONE });
+    expect(r.status).toBe(200);
+    expect(r.body.created).toEqual([]);
+    expect(snapshot()).toEqual(before);
+  });
+
+  it('control: a head editor holding chapter 2 writes the target there', async () => {
+    const p = await previewOf(SOURCE, { moduleId: 'm96001', user: HEAD_BOTH });
+    expect(p.body.eligible.map((e) => [e.moduleId, e.chapter])).toEqual([['m96002', 2]]);
+    const r = await post({ segmentId: SOURCE, editedContent: 'Texti.' }, { user: HEAD_BOTH });
+    expect(r.body.created).toEqual([{ moduleId: 'm96002', segmentId: T }]);
+    expect(editRows().filter((row) => row.module_id === 'm96002')).toHaveLength(1);
+  });
+
+  it('control: an admin who holds no chapter still reaches chapter 2', async () => {
+    const p = await previewOf(SOURCE, { moduleId: 'm96001', user: ADMIN });
+    expect(p.body.eligible.map((e) => [e.moduleId, e.chapter])).toEqual([['m96002', 2]]);
+    const r = await post({ segmentId: SOURCE, editedContent: 'Texti.' }, { user: ADMIN });
+    expect(r.body.created).toEqual([{ moduleId: 'm96002', segmentId: T }]);
+  });
+});
+
 // G1.13 (spec §6.3): when a target chapter cannot be checked, propagation answers 503, as
 // requireBookAccess does when assignments cannot be evaluated, and writes nothing.
 describe('propagation answers 503 when a target chapter cannot be checked (G1.13, spec §6.3)', () => {
@@ -441,6 +514,15 @@ describe('propagation answers 503 when a target chapter cannot be checked (G1.13
     expect([r.status, r.body]).toEqual([503, UNAVAILABLE]);
   });
 
+  // IR-16: a head editor is now checked against the assignment table too, so they get the same 503. Before IR-16 the
+  // head editor of the book never reached the table on this path.
+  it('a head editor of the book: the preview answers 503 too', async () => {
+    const r = await withoutAssignmentTable(() =>
+      previewOf(SOURCE, { moduleId: 'm96001', user: HEAD_BOTH })
+    );
+    expect([r.status, r.body]).toEqual([503, UNAVAILABLE]);
+  });
+
   it('the apply answers 503 and writes nothing', async () => {
     const before = snapshot();
     const r = await withoutAssignmentTable(() =>
@@ -455,9 +537,9 @@ describe('propagation answers 503 when a target chapter cannot be checked (G1.13
   // mapping of the per-target throw.
   it('the apply through its whole chain: the source chapter allowed, the target chapter unverifiable, answers 503 and writes nothing', async () => {
     const userService = require('../services/userService');
-    const real = userService.canWriteChapter;
+    const real = userService.canPropagateInto;
     const asked = [];
-    vi.spyOn(userService, 'canWriteChapter').mockImplementation((args) => {
+    vi.spyOn(userService, 'canPropagateInto').mockImplementation((args) => {
       asked.push(args.chapter);
       if (args.chapter === 2) {
         throw Object.assign(new Error('assignments unavailable'), {

@@ -10,6 +10,22 @@
 
 // "í kafla" (dative singular) for a count of 1, "í köflum" (dative plural) otherwise.
 const inChapters = (n) => (n === 1 ? 'í kafla' : 'í köflum');
+// Design two, IR-16 (approved by [USER] 2026-12-18): the chapters "Beita víðar" would write in, named in its question.
+// Numbered chapters in order, then the appendices (chapter -1) as the pages name them; '' when none is known. The forms
+// for one chapter, three or more and the appendices are Claude's, logged for [USER] (register, ⏭ 2026-12-18, night).
+const propagationChapterNote = (chapters) => {
+  const known = [...new Set((Array.isArray(chapters) ? chapters : []).filter(Number.isInteger))];
+  const numbered = known.filter((c) => c > 0).sort((a, b) => a - b);
+  const parts = [];
+  if (numbered.length) {
+    const last = numbered[numbered.length - 1];
+    const list =
+      numbered.length === 1 ? String(last) : `${numbered.slice(0, -1).join(', ')} og ${last}`;
+    parts.push(`${inChapters(numbered.length)} ${list}`);
+  }
+  if (known.includes(-1)) parts.push('í viðaukum');
+  return parts.length ? ` (${parts.join(' og ')})` : '';
+};
 
 // "Engir ósnertir bútar eftir — N bút(ur|ar) … bíð(ur|a) staðfestingar." Icelandic number agreement follows
 // the LAST digit: 21/31/101 take the singular, 11 takes the plural. Noun and verb are both in the switched
@@ -415,8 +431,9 @@ const UI = {
     propagateButton: 'Beita víðar',
     propagateTooltip: 'Beita þessari þýðingu á aðra eins búta í bókinni',
     propagateNone: 'Þessi texti finnst hvergi annars staðar.',
-    propagateConfirm: (n) =>
-      `Þessi texti birtist á ${n} öðrum stað/stöðum. Beita þýðingunni þar líka?`,
+    // Design two, IR-16: the question names the chapters (wording approved by [USER] 2026-12-18).
+    propagateConfirm: (n, chapters) =>
+      `Þessi texti birtist á ${n} öðrum stað/stöðum${propagationChapterNote(chapters)}. Beita þýðingunni þar líka?`,
     // SR-OOS-2 FIX6c: structure_blocked skips used to fall into the generic
     // "(þegar breytt)" bucket with every other skip reason — give them an
     // explicit label so an editor isn't told a propagation-blocking
@@ -441,14 +458,17 @@ const UI = {
       }
       return msg;
     },
-    // G1.13: no eligible target, but some occurrences exist where this editor may not write. Say that, not that
-    // the text "finds nowhere else".
-    propagateNoneScoped: (notYours, notEditable) => {
+    // Design two, IR-16 (wording approved by [USER] 2026-12-18): no target can be written, though the text occurs
+    // elsewhere. Say why, naming only the parts that apply, instead of "finnst hvergi annars staðar". `cannot` counts
+    // the places the page cannot write in (chapter 0, a duplicated id, a module with no layer). This replaces G1.13's
+    // scoped message, which named only the chapters the editor does not hold.
+    propagateNothingWritten: ({ same, notYours, edited, cannot }) => {
       const parts = [];
+      if (same) parts.push(`${same} þegar með sömu þýðingu`);
       if (notYours) parts.push(`${notYours} ${inChapters(notYours)} sem þú ritstýrir ekki`);
-      if (notEditable)
-        parts.push(`${notEditable} ${inChapters(notEditable)} sem ekki er hægt að ritstýra`);
-      return `Þessi texti birtist annars staðar (${parts.join(', ')}), en þú mátt ekki breyta þar.`;
+      if (edited) parts.push(`${edited} þegar breytt`);
+      if (cannot) parts.push(`${cannot} sem ekki er hægt að breyta`);
+      return `Þessi texti birtist víðar en engu var breytt: ${parts.join(', ')}.`;
     },
     propagateError: (msg) => 'Villa við fjölgun: ' + msg,
     // spec §5.4 (G1.1 + G1.2 PR2): a serve whose opening could not be recorded answers 503 OPENING_UNRECORDED.

@@ -43,6 +43,16 @@
 > 10. **Item 7(a) now covers promotion to admin only.** A row held by someone made head editor of the study book stays
 >    legitimate: they are an owner.
 
+> ✏️ **AMENDED 2026-12-18, by design two's IR-16** (`docs/superpowers/specs/2026-12-13-pass1-messages-undo-returned-rows-design.md`
+> §7 point 2; approved by [USER] on 2026-12-18, that design's question 7).
+> 11. **Propagation reaches only the chapters the caller holds, head editors included.** §6.3's helper let the head
+>    editor of the book write every target chapter. Propagation now asks `canPropagateInto` instead: an admin reaches
+>    every chapter, and everyone else is decided by `hasChapterAccess`, so in a study book a chapter nobody holds is
+>    closed and a head editor who holds no chapter gets nothing from "Beita víðar". `canWriteChapter` and the
+>    middleware's head-editor bypass are unchanged on every other route. T6's head-editor half now reads: the head
+>    editor's propagation reaches only the chapters they hold, and still skips ch0. The suggestion half of [USER]'s
+>    2026-12-12 IR-16 ruling waits until after the study.
+
 **Sources:** the Skerfur plan's G1.13 row and its 2026-11-03 dated note
 (`docs/plans/2026-10-23-skerfur-development-plan.md`); rulings R6 and the consent/licence condition
 (`docs/decisions/2026-11-03-research-capture-consent-and-retention-rulings.md`); the G1.1 + G1.2 design's §5.14 and

@@ -211,7 +211,7 @@ eins og hverja aðra breytingu.
 - **Hugtakaleit** (*Fletta upp hugtaki…*) — flettu upp hugtaki í orðasafni bókarinnar án þess að fara af síðunni, og smelltu á niðurstöðu til að setja íslenska orðið inn í textareitinn (sjá [Orðasafn í Ritli](#orðasafn-í-ritli))
 - **Samhengisleit** — leitaðu í áður samþykktum þýðingum
 - **Þegar samþykkt í …** — sami texti hefur þegar verið samþykktur annars staðar; **Nota þessa þýðingu** endurnýtir hann
-- **Beita víðar** — beittu þýðingunni þinni á eins textabúta annars staðar í bókinni
+- **Beita víðar** — beittu þýðingunni þinni á eins textabúta annars staðar í bókinni, en aðeins í köflum sem þú ritstýrir (spurningin nefnir kaflana)
 - **Forskoðun** — sjáðu hvernig einingin mun líta út fyrir lesendur
 
 ### Hvað á að laga (og hvað ekki)
