@@ -1,6 +1,8 @@
 # The other pages: Heim, Yfirlestrar, Framvinda, Úthlutanir and the preview (IR-21 to IR-30, and the rest of IR-19)
 
-> **Proposed 2026-12-13. Not approved, and nothing in it is built.** Status lives in the register
+> **Proposed 2026-12-13, and approved by [USER] on 2026-12-19, all as recommended in §6: yes to questions 1 to 5 and 8;
+> question 6, the Aðlögun link, waits until after the study; question 7, the grey, now, as the last change; the wordings
+> and my calls as written. Nothing in it is built yet.** Status lives in the register
 > (`docs/plans/2026-07-21-post-item17-followup-campaign.md`). On 2026-12-12 [USER] moved IR-21 to IR-30 to before the B1
 > freeze, with Pass 1 always first. This follows
 > [the first design](2026-12-13-pass1-rows-box-keys-design.md) (IR-01 to IR-09, and IR-12) and
