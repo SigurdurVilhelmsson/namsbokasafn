@@ -693,11 +693,16 @@
   const bookSelect = document.getElementById('book-select');
   const chapterSelect = document.getElementById('chapter-select');
 
+  // IR-26: the newest run of the book box's change handler owns the chapter box. A link that names a book starts
+  // three runs (bookSelector's init, its second init in autoLoadFromParams, the dispatch after the value is set), and
+  // each used to append its list when its answer came, so the box held the list three times, at first another book's.
+  let chapterListRun = 0;
   bookSelect.addEventListener('change', async () => {
     // A session is bound to its book (§7.2): another book ends it, and the next unit load asks for the new book's.
     // Only a real switch: bookSelector.js dispatches `change` again whenever it repopulates, keeping the value.
     if (bookSelect.value !== currentBook) stopTicks();
     currentBook = bookSelect.value;
+    const run = ++chapterListRun;
     chapterSelect.disabled = !currentBook;
     chapterSelect.innerHTML = '<option value="">' + UI.common.loadingChapter + '</option>';
     document.getElementById('modules-list').style.display = 'none';
@@ -707,6 +712,7 @@
         const data = await fetchJson(`${API_BASE}/${currentBook}/chapters`, {
           credentials: 'include',
         });
+        if (run !== chapterListRun) return; // a later run owns the box
         for (const ch of data.chapters) {
           const opt = document.createElement('option');
           // ch is now an object { chapter, title, titleIs } from the enriched API
@@ -718,6 +724,7 @@
           chapterSelect.appendChild(opt);
         }
       } catch (err) {
+        if (run !== chapterListRun) return; // also after a failed request
         console.error('Failed to load chapters:', err);
       }
       // Restore placeholder if no chapters loaded (fetch failed or empty)
