@@ -22,6 +22,8 @@ const activityLog = require('../services/activityLog');
 const dashboardReadModel = require('../services/dashboardReadModel');
 const userService = require('../services/userService');
 const resolveDbPath = require('../lib/dbPath');
+const { headedBooks } = require('../lib/activityScope');
+const { isEditorWritableBook } = require('../lib/editorScope');
 
 // Database path (same as other services)
 const DB_PATH = resolveDbPath();
@@ -86,6 +88,63 @@ function excerptOf(text, max = 80) {
  */
 function reviewKind(status) {
   return status === 'discuss' ? 'question' : 'rejected';
+}
+
+/**
+ * One returned row as Heim and the detailed view show it (HM-03, HM-04): the kind, the first words of the
+ * text, the reviewer's note, and a link that opens the row.
+ */
+function formatReturned(r) {
+  return {
+    id: r.id,
+    book: r.book,
+    bookLabel: BOOK_LABELS[r.book] || r.book,
+    chapter: r.chapter,
+    section: r.module_id,
+    status: r.status,
+    reviewedBy: r.reviewer_username,
+    reviewedAt: r.reviewed_at,
+    notes: r.reviewer_note,
+    hasNotes: !!r.reviewer_note,
+    kind: reviewKind(r.status),
+    excerpt: excerptOf(r.edited_content),
+    editorUrl: buildEditorUrl(r.book, r.chapter, r.module_id, null, r.segment_id),
+  };
+}
+
+/**
+ * One answer as Heim lists it for the person who asked (IR-19): the first words of the newest reply, who wrote
+ * it (the sign-in address, as Heim names reviewers today), and a link to the row.
+ */
+function formatAnswer({ edit, reply }) {
+  return {
+    id: edit.id,
+    book: edit.book,
+    bookLabel: BOOK_LABELS[edit.book] || edit.book,
+    chapter: edit.chapter,
+    section: edit.module_id,
+    excerpt: excerptOf(reply.comment),
+    answeredBy: reply.username,
+    answeredAt: reply.created_at,
+    editorUrl: buildEditorUrl(edit.book, edit.chapter, edit.module_id, null, edit.segment_id),
+  };
+}
+
+/**
+ * The books whose waiting edits Heim counts as the reader's to decide (IR-21): every book for an admin, as
+ * Yfirlestrar has it; for a head editor, the books they HEAD that are open to editors.
+ *
+ * ⚠️ Narrower than Yfirlestrar on purpose. Yfirlestrar lists every book the reader works in (activityScope's
+ * readableLogBooks, the activity log's rule): a head editor who also edits a chapter in a book they do not
+ * head sees that book's units there, but deciding them is not theirs, so Heim does not count them.
+ * heimCounts.test.js shows the two side by side.
+ *
+ * @param {{role: string, books?: string[]}} user  `req.user`
+ * @returns {string[]|null} `null` means every book
+ */
+function decidableBooks(user) {
+  const headed = headedBooks(user);
+  return headed === null ? null : headed.filter(isEditorWritableBook);
 }
 
 /**
@@ -214,6 +273,11 @@ router.get('/', requireAuth, async (req, res) => {
       editorUrl: buildEditorUrl(r.book, r.chapter, r.section, null, r.segment_id),
     }));
 
+    // The returned rows: the same read as Heim's card (IR-21), so the two never disagree.
+    const changesRequested = dashboardReadModel
+      .getUserReturnedEdits(req.user.id)
+      .map(formatReturned);
+
     // Get proposed terminology
     const proposedTerms = getUserProposedTerms(username);
     const formattedTerms = proposedTerms.map((t) => ({
@@ -237,13 +301,12 @@ router.get('/', requireAuth, async (req, res) => {
       },
       pendingSubmissions: formattedSubmissions,
       recentReviews: formattedReviews,
+      changesRequested,
       proposedTerms: formattedTerms,
       recentActivity,
       summary: {
         pendingSubmissionsCount: formattedSubmissions.length,
-        changesRequestedCount: formattedReviews.filter(
-          (r) => r.status === 'rejected' || r.status === 'discuss'
-        ).length,
+        changesRequestedCount: changesRequested.length,
         proposedTermsCount: formattedTerms.length,
       },
     });
@@ -265,59 +328,47 @@ router.get('/today', requireAuth, (req, res) => {
   try {
     const username = req.user.username;
 
-    // Get rejected/discuss edits (highest priority — need editor attention)
-    const recentReviews = getUserRecentReviews(username, 20);
-    const changesRequested = recentReviews
-      .filter((r) => r.status === 'rejected' || r.status === 'discuss')
-      .map((r) => ({
-        id: r.id,
-        type: 'changes_requested',
-        book: r.book,
-        bookLabel: BOOK_LABELS[r.book] || r.book,
-        chapter: r.chapter,
-        section: r.section,
-        reviewedBy: r.reviewed_by_username,
-        reviewedAt: r.reviewed_at,
-        notes: r.review_notes,
-        kind: reviewKind(r.status),
-        excerpt: excerptOf(r.edited_content),
-        editorUrl: buildEditorUrl(r.book, r.chapter, r.section, null, r.segment_id),
-        priority: 1,
-        // (read and approved by [USER] on 2026-11-14)
-        priorityLabel: r.status === 'discuss' ? 'Spurning frá yfirlesara' : 'Breytingu hafnað',
-      }));
+    // Every returned row the reader can still act on (IR-21): read without a limit, not filtered out of the
+    // newest decisions, so an older one stays however many approvals come after it.
+    const changesRequested = dashboardReadModel.getUserReturnedEdits(req.user.id).map((r) => ({
+      ...formatReturned(r),
+      type: 'changes_requested',
+      priority: 1,
+      // (read and approved by [USER] on 2026-11-14)
+      priorityLabel: r.status === 'discuss' ? 'Spurning frá yfirlesara' : 'Breytingu hafnað',
+    }));
 
     const allTasks = changesRequested;
 
     // Current task is the most urgent
     const currentTask = allTasks.length > 0 ? allTasks[0] : null;
 
-    // Up next is the rest (limit to 5)
-    const upNext = allTasks.slice(1, 6);
+    // Up next is every task after the first (IR-21): it used to stop at five.
+    const upNext = allTasks.slice(1);
 
     // Needs attention: changes requested (for alert banner)
     const needsAttention = changesRequested;
 
-    // Quick stats
-    const pendingSubmissions = getUserPendingSubmissions(username);
+    // Quick stats, counted in the database (IR-21): "Bíður yfirlestrar" stopped at 50, and the week's
+    // approvals were counted among the 20 newest decisions only.
+    const counts = dashboardReadModel.getUserHeadlineCounts(username);
     const proposedTerms = getUserProposedTerms(username);
 
-    // Calculate completed this week
-    const weekAgo = new Date();
-    weekAgo.setDate(weekAgo.getDate() - 7);
-    const completedThisWeek = recentReviews.filter(
-      (r) => r.status === 'approved' && new Date(r.reviewed_at) >= weekAgo
-    ).length;
-
-    // Role-aware admin counter (audit F1, F2). Single source of truth via
-    // dashboardReadModel — counts pending segment_edits directly, no
-    // module_reviews wrapper required.
+    // What a reviewer can decide (IR-21): the number Yfirlestrar's units add up to, over decidableBooks,
+    // without the reader's own edits where self-approval is refused. Ready-to-apply is held to the same books.
     let adminStats = null;
     if (req.user.role === 'admin' || req.user.role === 'head-editor') {
       try {
+        const books = decidableBooks(req.user);
+        const units = dashboardReadModel.getModulesWithPendingEdits({
+          books,
+          excludeOwnFor: { userId: req.user.id },
+        });
         adminStats = {
-          globalPendingCount: dashboardReadModel.getAdminHeadlineCount(),
-          readyToApplyCount: dashboardReadModel.getReadyToApply().length,
+          globalPendingCount: units.reduce((n, u) => n + u.pendingCount, 0),
+          readyToApplyCount: dashboardReadModel
+            .getReadyToApply()
+            .filter((r) => books === null || books.includes(r.book)).length,
         };
       } catch (err) {
         log.error({ err }, 'Failed to compute adminStats');
@@ -337,12 +388,13 @@ router.get('/today', requireAuth, (req, res) => {
       quickStats: {
         totalTasks: allTasks.length,
         changesRequested: changesRequested.length,
-        pendingReview: pendingSubmissions.length,
-        completedThisWeek,
+        pendingReview: counts.pendingReview,
+        completedThisWeek: counts.completedThisWeek,
         proposedTerms: proposedTerms.length,
       },
       adminStats,
       allTasks,
+      answers: dashboardReadModel.getAnswersForAsker(req.user.id).map(formatAnswer),
       assignedChapters: getAssignedChapters(req.user),
     });
   } catch (err) {

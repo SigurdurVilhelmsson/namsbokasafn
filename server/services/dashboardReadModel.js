@@ -132,6 +132,139 @@ function getUserActionableEdits(username, limit = 50) {
 }
 
 /**
+ * A question's newest reply made at or after it was asked, or null. Replies are compared by time, then id
+ * (CURRENT_TIMESTAMP is 1-second granular). A reply made before `reviewed_at` belongs to an earlier question:
+ * "Opna aftur" keeps the thread.
+ *
+ * @param {import('better-sqlite3').Statement} repliesOf  (segment_edit_id, since) → replies
+ * @param {{id: number, reviewed_at: string|null}} edit
+ * @returns {{id: number, user_id: string, username: string, comment: string, created_at: string}|null}
+ */
+function newestReplySinceAsked(repliesOf, edit) {
+  let latest = null;
+  for (const r of repliesOf.all(edit.id, edit.reviewed_at || '')) {
+    if (
+      !latest ||
+      r.created_at > latest.created_at ||
+      (r.created_at === latest.created_at && r.id > latest.id)
+    ) {
+      latest = r;
+    }
+  }
+  return latest;
+}
+
+function repliesStatement(conn) {
+  return tableExists(conn, 'segment_discussions')
+    ? conn.prepare(
+        `SELECT id, user_id, username, comment, created_at FROM segment_discussions
+         WHERE segment_edit_id = ? AND created_at >= ?`
+      )
+    : null;
+}
+
+/**
+ * The reader's returned rows (IR-21, design three 2026-12-13; approved with its question 2 on 2026-12-19):
+ * every edit of theirs that a reviewer rejected or asked about, newest decision first, with NO limit. Heim
+ * used to read the 20 newest decisions and only then look for returned rows among them, so after 20
+ * approvals an older returned row was gone.
+ *
+ * - The author is compared by account id (isSameAuthor, numeric-aware), never by sign-in address.
+ * - A rejected row leaves once its segment has an active confirmation ("Staðfesta"). A saved edit
+ *   supersedes the segment's active confirmation (acceptanceService.supersedeForEdit), so an active one
+ *   was made after this row: the reader has answered the rejection by confirming the text. A question
+ *   stays; a confirmation does not answer it.
+ * - A question leaves once the reader's own reply is its newest since it was asked (question 3): it is then
+ *   on the asker's Heim (getAnswersForAsker), and it comes back when the asker, or anyone else, writes. A
+ *   question the reader asked on their own edit stays, as before; otherwise it would be on nobody's Heim.
+ * - Any returned row leaves once someone else has since edited the same segment (question 2): Heim would
+ *   open the row on a newer edit that shows no reason. "Since" is editRecency's isNewer; the segment key is
+ *   (book, module_id, segment_id), the unit GET's. The reader's own newer save needs no rule here: it
+ *   supersedes their returned rows on the segment (segmentEditorService's supersedeOwnStale).
+ *
+ * @param {string|number} userId  `req.user.id`
+ * @returns {Array<object>} segment_edits rows, newest decision first
+ */
+function getUserReturnedEdits(userId) {
+  const conn = getDb();
+  if (!tableExists(conn, 'segment_edits')) return [];
+  const own = conn
+    .prepare(
+      `SELECT id, book, chapter, module_id, segment_id, status, edited_content, editor_id,
+              reviewer_id, reviewer_username, reviewer_note, reviewed_at, created_at
+       FROM segment_edits
+       WHERE status IN ('rejected', 'discuss')
+       ORDER BY reviewed_at DESC, id DESC`
+    )
+    .all()
+    .filter((r) => isSameAuthor(r.editor_id, userId));
+  if (own.length === 0) return [];
+
+  const confirmed = tableExists(conn, 'segment_acceptances')
+    ? conn.prepare(
+        `SELECT 1 FROM segment_acceptances
+         WHERE status = 'active' AND book = ? AND module_id = ? AND segment_id = ?`
+      )
+    : null;
+  const editsOn = conn.prepare(
+    `SELECT id, editor_id, created_at FROM segment_edits
+     WHERE book = ? AND module_id = ? AND segment_id = ?`
+  );
+  const repliesOf = repliesStatement(conn);
+  return own.filter((r) => {
+    if (r.status === 'rejected' && confirmed?.get(r.book, r.module_id, r.segment_id)) return false;
+    if (r.status === 'discuss' && repliesOf && !isSameAuthor(r.reviewer_id, userId)) {
+      const reply = newestReplySinceAsked(repliesOf, r);
+      if (reply && isSameAuthor(reply.user_id, userId)) return false;
+    }
+    return !editsOn
+      .all(r.book, r.module_id, r.segment_id)
+      .some((e) => !isSameAuthor(e.editor_id, userId) && isNewer(e, r));
+  });
+}
+
+/**
+ * The answers waiting for the person who asked (IR-19, the rest; design three 2026-12-13, approved with its
+ * question 3 on 2026-12-19). One row per question the reader asked ("Ræða") on an edit someone else wrote,
+ * still open (`discuss`) and still the newest edit on its segment (editRecency's isNewer), whose newest reply
+ * since it was asked is not the reader's. When the asker writes again it leaves their list and returns to the
+ * author's (getUserReturnedEdits); when anyone else writes, it stays here.
+ *
+ * @param {string|number} userId  `req.user.id`
+ * @returns {Array<{edit: object, reply: object}>} newest answer first
+ */
+function getAnswersForAsker(userId) {
+  const conn = getDb();
+  if (!tableExists(conn, 'segment_edits')) return [];
+  const repliesOf = repliesStatement(conn);
+  if (!repliesOf) return [];
+  const asked = conn
+    .prepare(
+      `SELECT id, book, chapter, module_id, segment_id, editor_id, reviewer_id, reviewed_at, created_at
+       FROM segment_edits WHERE status = 'discuss'`
+    )
+    .all()
+    .filter((e) => isSameAuthor(e.reviewer_id, userId) && !isSameAuthor(e.editor_id, userId));
+  const editsOn = conn.prepare(
+    `SELECT id, created_at FROM segment_edits WHERE book = ? AND module_id = ? AND segment_id = ?`
+  );
+  const out = [];
+  for (const e of asked) {
+    if (editsOn.all(e.book, e.module_id, e.segment_id).some((o) => isNewer(o, e))) continue;
+    const reply = newestReplySinceAsked(repliesOf, e);
+    if (!reply || isSameAuthor(reply.user_id, userId)) continue;
+    out.push({ edit: e, reply });
+  }
+  return out.sort((x, y) =>
+    x.reply.created_at === y.reply.created_at
+      ? y.reply.id - x.reply.id
+      : x.reply.created_at < y.reply.created_at
+        ? 1
+        : -1
+  );
+}
+
+/**
  * Aggregate counts for the editor's three home-page tiles.
  * @param {string} username
  * @returns {{actionable:number, pendingReview:number, completedThisWeek:number}}
@@ -339,6 +472,8 @@ module.exports = {
   getModulesWithPendingEdits,
   getAdminHeadlineCount,
   getUserActionableEdits,
+  getUserReturnedEdits,
+  getAnswersForAsker,
   getUserHeadlineCounts,
   getEditorWorkload,
   getReadyToApply,

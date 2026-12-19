@@ -230,6 +230,10 @@
 
     .item-title { font-weight: 500; }
 
+    /* IR-19: an answer's author and first words, under the row's place. */
+    .item-content.item-answer { flex-direction: column; align-items: flex-start; gap: 0.125rem; }
+    .item-answer-text { font-size: var(--text-sm); color: var(--text-secondary); }
+
     .item-badge {
       font-size: var(--text-xs);
       padding: 0.125rem var(--spacing-sm);
@@ -887,6 +891,13 @@
         <div class="up-next-list" id="up-next-list"></div>
       </div>
 
+      <!-- Answers to the reader's questions (IR-19, design three 2026-12-13). "Svör við spurningum þínum"
+           is design three's wording (approved by [USER] on 2026-12-19). -->
+      <div class="up-next-section" id="answers-section" style="display: none;">
+        <div class="section-label">Sv&ouml;r vi&#240; spurningum &thorn;&iacute;num <span class="count-badge" id="answers-count">0</span></div>
+        <div class="up-next-list" id="answers-list"></div>
+      </div>
+
       <!-- The reader's chapters (interface audit 2026-11-13, HM-01: no page listed an editor's chapters).
            "Kaflarnir þínir" (read and approved by [USER] on 2026-11-14). -->
       <div class="up-next-section" id="my-chapters-section" style="display: none;">
@@ -1151,9 +1162,10 @@
         var subtitle;
         var role = todayData.user && todayData.user.role;
         if (totalTasks === 0) {
-          // Only a reviewer with nothing waiting is congratulated: a guest and an editor with nothing assigned
-          // used to read "vel gert!" on their first day (HM-01). The card below says what applies to them.
-          subtitle = role === 'admin' || role === 'head-editor' ? 'Engin verkefni í dag \u2013 vel gert!' : '';
+          // The subtitle and the card below take one answer (IR-21), so "vel gert" stands only where the card
+          // celebrates: a reviewer with nothing waiting, whose numbers were read. A guest and an editor with
+          // nothing assigned used to read "vel gert!" on their first day (HM-01).
+          subtitle = emptyTaskMessageFor(todayData).celebrate ? 'Engin verkefni í dag \u2013 vel gert!' : '';
         } else if (totalTasks === 1) {
           subtitle = 'Þú ert með 1 verkefni';
         } else {
@@ -1184,6 +1196,9 @@
 
         // Render up next
         renderUpNext(todayData.upNext);
+
+        // Answers to the reader's questions (IR-19). A server older than IR-19 has no such field.
+        renderAnswers(todayData.answers);
 
         // The reader's chapters (HM-01)
         renderMyChapters(todayData.assignedChapters || []);
@@ -1222,7 +1237,9 @@
     // ========================================================================
 
     // B-2: decide the empty-"Today" message. Pure — unit-tested via page.evaluate.
-    // `context`: { isGuest, assignedCount } (interface audit 2026-11-13, HM-01 and SH-12). A guest and an editor
+    // `context`: { isGuest, assignedCount, answersWaiting, countsUnreadable }. IR-21 (design three, 2026-12-13): it
+    // never celebrates while answers to the reader's questions wait (IR-19), or when a reviewer's numbers could not be
+    // read; both cases reuse texts shown today. Interface audit 2026-11-13, HM-01 and SH-12: a guest and an editor
     // with nothing assigned used to read "Þú hefur lokið öllum verkefnum"; that message is now a reviewer's only.
     // New texts (read and approved by [USER] on 2026-11-14), except the guest's, which is Um mig's.
     function buildEmptyTaskMessage(isReviewer, pendingCount, readyCount, context) {
@@ -1231,6 +1248,14 @@
         return {
           heading: 'Þú ert gestur',
           body: 'Þú getur skoðað kerfið en ekki breytt neinu. Enginn notendaaðgangur er stofnaður fyrir gesti.',
+        };
+      }
+      if (isReviewer && ctx.countsUnreadable) {
+        return {
+          heading: 'Engin ritstjórnarverkefni í dag',
+          body: '',
+          actionLabel: 'Skoða úrlausnir',
+          actionHref: '/editor?view=reviews',
         };
       }
       if (isReviewer && pendingCount > 0) {
@@ -1248,6 +1273,9 @@
           actionLabel: 'Skoða úrlausnir',
           actionHref: '/editor?view=reviews',
         };
+      }
+      if (isReviewer && ctx.answersWaiting > 0) {
+        return { heading: 'Engin ritstjórnarverkefni í dag', body: '' };
       }
       if (!isReviewer && !(ctx.assignedCount > 0)) {
         return {
@@ -1271,22 +1299,30 @@
     }
     window.buildEmptyTaskMessage = buildEmptyTaskMessage;
 
+    // The one empty-"Today" answer for this page's data, shared by the subtitle and the card (IR-21). A
+    // reviewer is known by role; numbers that could not be read (no adminStats) are said, not counted as zero.
+    function emptyTaskMessageFor(todayData) {
+      var stats = (todayData && todayData.adminStats) || null;
+      var role = todayData && todayData.user && todayData.user.role;
+      var isReviewer = role === 'admin' || role === 'head-editor';
+      return buildEmptyTaskMessage(
+        isReviewer,
+        stats ? (stats.globalPendingCount || 0) : 0,
+        stats ? (stats.readyToApplyCount || 0) : 0,
+        {
+          isGuest: role === 'viewer',
+          assignedCount: ((todayData && todayData.assignedChapters) || []).length,
+          answersWaiting: ((todayData && todayData.answers) || []).length,
+          countsUnreadable: isReviewer && !stats,
+        }
+      );
+    }
+
     function renderCurrentTask(task, todayData) {
       var container = document.getElementById('current-task-card');
 
       if (!task) {
-        var stats = (todayData && todayData.adminStats) || null;
-        var role = todayData && todayData.user && todayData.user.role;
-        var isReviewer = !!stats && (role === 'admin' || role === 'head-editor');
-        var msg = buildEmptyTaskMessage(
-          isReviewer,
-          stats ? (stats.globalPendingCount || 0) : 0,
-          stats ? (stats.readyToApplyCount || 0) : 0,
-          {
-            isGuest: role === 'viewer',
-            assignedCount: ((todayData && todayData.assignedChapters) || []).length,
-          }
-        );
+        var msg = emptyTaskMessageFor(todayData);
         var action = msg.actionHref
           ? '<a href="' + msg.actionHref + '" class="btn btn-primary btn-sm">' + escapeHtml(msg.actionLabel) + '</a>'
           : '';
@@ -1294,7 +1330,7 @@
           '<div class="empty-task">' +
             (msg.celebrate ? '<div class="empty-icon">🎉</div>' : '') +
             '<h3>' + escapeHtml(msg.heading) + '</h3>' +
-            '<p>' + escapeHtml(msg.body) + '</p>' +
+            (msg.body ? '<p>' + escapeHtml(msg.body) + '</p>' : '') +
             action +
           '</div>';
         return;
@@ -1355,6 +1391,28 @@
     // ========================================================================
     // UP NEXT RENDERING
     // ========================================================================
+
+    // IR-19: the answers to the reader's questions, each with who wrote it and its first words, opening the row.
+    function renderAnswers(answers) {
+      var section = document.getElementById('answers-section');
+      var container = document.getElementById('answers-list');
+      if (!answers || answers.length === 0) {
+        section.style.display = 'none';
+        return;
+      }
+      section.style.display = 'block';
+      document.getElementById('answers-count').textContent = answers.length;
+      container.innerHTML = answers.map(function(a) {
+        var title = a.bookLabel + ' ' + chapterLabel.compact(a.chapter) + '/' + a.section;
+        return '<a href="' + escapeHtml(a.editorUrl) + '" class="up-next-item">' +
+          '<div class="item-content item-answer">' +
+            '<span class="item-title">' + escapeHtml(title) + '</span>' +
+            '<span class="item-answer-text">' + escapeHtml(a.answeredBy || '') + ': \u201E' + escapeHtml(a.excerpt || '') + '\u201C</span>' +
+          '</div>' +
+          '<span class="item-arrow">\u2192</span>' +
+        '</a>';
+      }).join('');
+    }
 
     function renderUpNext(tasks) {
       var section = document.getElementById('up-next-section');
@@ -1467,7 +1525,7 @@
 
       // Render lists
       renderSubmissions(detailedData.pendingSubmissions);
-      renderChangesRequested(detailedData.recentReviews.filter(function(r) { return r.status === 'rejected' || r.status === 'discuss'; }));
+      renderChangesRequested(detailedData.changesRequested || []);
       renderTerms(detailedData.proposedTerms);
       renderEditorActivity(detailedData.recentActivity);
     }
