@@ -650,6 +650,40 @@ test.describe('the book glossary page', () => {
     await undo(one.id);
   });
 
+  // IR-10 (design two §5, item 8): the look-up ignores upper and lower case, shows the stored
+  // spelling it answered for on its own line, and the dialog's title and write use that spelling.
+  test('a look-up in another casing answers for the stored spelling, and the write carries it', async ({
+    page,
+  }) => {
+    await loginAs(page, 'head-editor');
+    await cleanSaltBridge(page);
+    await page.goto(PAGE);
+    await lookUp(page, 'Salt Bridge');
+    await expect(winnerText(page)).toHaveText(SALT_IS);
+    await expect(page.locator('#bg-lookup-result .bg-answered-for .bg-en')).toHaveText(SALT);
+    await expect(page.locator('#bg-lookup-result [data-action="history"]')).toHaveAttribute(
+      'data-english',
+      SALT
+    );
+    await page.locator('#bg-lookup-result [data-action="exclude-headword"]').click();
+    await expect(page.locator('#bg-action-title')).toHaveText('Útiloka orðið: ' + SALT);
+    await page.locator('#bg-reason').fill('E2E: IR-10');
+    const sent = page.waitForRequest(
+      (r) => r.method() === 'POST' && new URL(r.url()).pathname === `${LAYER}/exclusions`
+    );
+    const answered = page.waitForResponse(
+      (r) => r.request().method() === 'POST' && new URL(r.url()).pathname === `${LAYER}/exclusions`
+    );
+    await page.locator('#bg-submit').click();
+    expect((await sent).postDataJSON()).toMatchObject({ english: SALT, conceptId: 0 });
+    const added = await (await answered).json();
+    expect(added.status).toBe('added');
+    const undone = await page.request.post(`${LAYER}/exclusions/${added.id}/undo`, {
+      data: { reason: 'E2E: IR-10, tekið til baka' },
+    });
+    expect(undone.status()).toBe(200);
+  });
+
   test('look up, replace, see the worklist row, undo', async ({ page }) => {
     await loginAs(page, 'head-editor');
     await cleanSaltBridge(page);
@@ -1064,6 +1098,19 @@ test.describe('the book glossary page', () => {
     await expect(page.locator('#bg-lookup-result')).toContainText('saltbrúin');
   });
 
+  // IR-10: the answer names the stored spelling, and the quiet re-read asks for that spelling, so an
+  // unchanged answer must stay in place whatever casing was typed.
+  test('a quiet re-read after a look-up in another casing leaves the answer in place', async ({
+    page,
+  }) => {
+    const answer = { ...lookupAnswer([]), english: SALT };
+    const scene = await quietRedrawScene(page, [answer], 'Salt Bridge');
+    await expect(page.locator('#bg-lookup-result .bg-answered-for .bg-en')).toHaveText(SALT);
+    await markWinnerNode(page);
+    await scene.settle();
+    expect(await winnerNodeMarked(page)).toBe(true);
+  });
+
   test('a quiet redraw of the layer keeps focus on the same button', async ({ page }) => {
     const scene = await quietRedrawScene(page, [lookupAnswer([])]);
     const button = page.locator(
@@ -1292,12 +1339,12 @@ function lookupAnswer(/** @type {object[]} */ alsoInScope) {
 }
 
 /**
- * §C244 N6's scene: one entry pending until `settle()`, SALT looked up on a stubbed look-up that
- * answers `answers` in turn (the last one repeating), and the page's clock installed so the next
- * re-read comes on demand. `settle()` resolves once the redrawn layer and the quiet look-up it
- * starts have both been answered.
+ * §C244 N6's scene: one entry pending until `settle()`, SALT looked up (or `typed`, IR-10) on a
+ * stubbed look-up that answers `answers` in turn (the last one repeating), and the page's clock
+ * installed so the next re-read comes on demand. `settle()` resolves once the redrawn layer and
+ * the quiet look-up it starts have both been answered.
  */
-async function quietRedrawScene(page, /** @type {object[]} */ answers) {
+async function quietRedrawScene(page, /** @type {object[]} */ answers, typed = SALT) {
   await loginAs(page, 'head-editor');
   let settled = false;
   let lookups = 0;
@@ -1312,7 +1359,7 @@ async function quietRedrawScene(page, /** @type {object[]} */ answers) {
   });
   await page.clock.install();
   await page.goto(PAGE);
-  await lookUp(page, SALT);
+  await lookUp(page, typed);
   await expect(winnerText(page)).toHaveText(SALT_IS);
   const forms = String(
     await page.evaluate(

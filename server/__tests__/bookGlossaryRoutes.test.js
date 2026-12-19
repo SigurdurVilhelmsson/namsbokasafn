@@ -309,6 +309,97 @@ describe('GET /lookup', () => {
   });
 });
 
+// IR-10 (design two §5, item 8): the look-up ignores upper and lower case. The typed spelling
+// first, if it answers; else the only stored spelling with the same matchKey that answers in this
+// book; else the only one this book has any row for; else the typed spelling. The answer names the
+// spelling in `english`, and the page's dialogs and writes use it. The resolver is not touched.
+describe('GET /lookup: upper and lower case (IR-10)', () => {
+  const look = async (english) =>
+    (await get(`/api/book-glossary/${BOOK}/lookup?english=${encodeURIComponent(english)}`)).body;
+  const said = (body) => ({
+    english: body.english,
+    winner: body.resolution.winner ? body.resolution.winner.conceptId : null,
+  });
+  const byAccount = () => {
+    db.prepare(
+      "INSERT OR IGNORE INTO users (provider_id, provider_username, display_name, role) VALUES ('reikningur-ir10', 'h@skoli.example', 'Halla', 'head-editor')"
+    ).run();
+    return 'reikningur-ir10';
+  };
+
+  it('Pressure and PRESSURE answer the stored pressure, and name it', async () => {
+    const p = addPair('chemistry', 'pressure', 'þrýstingur');
+    expect([said(await look('Pressure')), said(await look('PRESSURE'))]).toEqual([
+      { english: 'pressure', winner: p.id },
+      { english: 'pressure', winner: p.id },
+    ]);
+  });
+
+  it("a lower-case look-up finds a capitalised headword: avogadro's number", async () => {
+    const a = addPair('chemistry', "Avogadro's number", 'Avogadrosartala');
+    expect(said(await look("avogadro's number"))).toEqual({
+      english: "Avogadro's number",
+      winner: a.id,
+    });
+  });
+
+  it('the answer does not echo the typed spelling, so two casings give the same answer', async () => {
+    addPair('chemistry', 'pressure', 'þrýstingur');
+    expect(await look('Pressure')).toEqual(await look('pressure'));
+  });
+
+  it('a spelling stored only outside the book does not block the one that answers in it', async () => {
+    addPair('mathematics', 'Zpress', 'zstærð');
+    const z = addPair('chemistry', 'zpress', 'zþrýst');
+    expect(said(await look('ZPRESS'))).toEqual({ english: 'zpress', winner: z.id });
+  });
+
+  it('a spelling the book has only out of scope is still the one answered for', async () => {
+    addPair('mathematics', 'pressure', 'þrýstingur');
+    const body = await look('Pressure');
+    expect({ ...said(body), outOfScope: body.resolution.outOfScope.map((o) => o.text) }).toEqual({
+      english: 'pressure',
+      winner: null,
+      outOfScope: ['þrýstingur'],
+    });
+  });
+
+  it('a spelling whose every row this book excluded is still the one answered for', async () => {
+    const p = addPair('chemistry', 'pressure', 'þrýstingur');
+    layer.addExclusion(db, {
+      ...write,
+      book: BOOK,
+      english: 'pressure',
+      conceptId: p.id,
+      by: byAccount(),
+    });
+    expect(said(await look('Pressure'))).toEqual({ english: 'pressure', winner: null });
+  });
+
+  it('symbols stay exact: AS answers neither As nor as, and Gas does not find gas', async () => {
+    addPair('chemistry', 'As', 'arsen');
+    addPair('chemistry', 'as', 'sem');
+    addPair('chemistry', 'gas', 'gas');
+    expect([said(await look('AS')), said(await look('Gas'))]).toEqual([
+      { english: 'AS', winner: null },
+      { english: 'Gas', winner: null },
+    ]);
+  });
+
+  it('two spellings that both answer make no choice for a third casing; an exact one wins', async () => {
+    const upper = addPair('chemistry', 'X-ray', 'röntgengeisli');
+    addPair('physics', 'x-ray', 'röntgengeislun');
+    expect([said(await look('X-RAY')), said(await look('X-ray'))]).toEqual([
+      { english: 'X-RAY', winner: null },
+      { english: 'X-ray', winner: upper.id },
+    ]);
+  });
+
+  it('a word stored nowhere is answered for as typed', async () => {
+    expect(said(await look('Zekkert'))).toEqual({ english: 'Zekkert', winner: null });
+  });
+});
+
 describe('GET /history', () => {
   it('returns rows newest first, with display names', async () => {
     const added = layer.addExclusion(db, { ...write, book: BOOK, english: 'zhist', by: 'tester' });
