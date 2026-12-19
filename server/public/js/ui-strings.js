@@ -742,7 +742,9 @@ const UI = {
   },
 
   // ── Discussion thread on an edit marked "Ræða" (§C210) ──────
-  // Design two, IR-11 (approved by [USER] 2026-12-18; the four labels are Heim's, the button is the repetition hint's).
+  // Design two, IR-11: its wording table (approved 2026-12-18 as written) lists four labels from Heim. Three are drawn
+  // here; the fourth, 'Frá …', is not, since beside 'Hafnað af …' it would name the reviewer twice (a choice the
+  // register's overnight entry puts to [USER]). The button's text is the repetition hint's.
   returnedRow: {
     rejectedBy: (name) => 'Hafnað af ' + name,
     questionFrom: (name) => 'Spurning frá ' + name,

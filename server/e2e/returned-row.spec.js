@@ -62,10 +62,10 @@ const planted = (
  * own rejected edit), `ownQuestion` (the reader's own edit in discussion), `theirs` (another editor's rejected
  * edit), `ownAccepted` (the reader's own rejected edit on a row with an active acceptance) and `markup` (the reader's
  * own rejected edit whose reason and words hold markup) and `theirsQuestion` (another editor's edit in discussion).
- * `questionWords(seg)`, given, replaces the words of `ownQuestion`'s edit. Every discussion's comments GET answers an
- * empty thread. Resolves to those rows and the writes the page tried.
+ * `questionWords(seg)`, given, replaces the words of `ownQuestion`'s edit. Every discussion's comments GET answers
+ * `comments` (an empty thread by default). Resolves to those rows and the writes the page tried.
  */
-async function setUp(page, { questionWords } = {}) {
+async function setUp(page, { questionWords, comments = [] } = {}) {
   await loginAs(page, 'admin', USER_ID, { username: USERNAME });
   const res = await page.request.get(MODULE_URL);
   expect(res.ok()).toBe(true);
@@ -122,7 +122,7 @@ async function setUp(page, { questionWords } = {}) {
     route.fulfill({
       status: 200,
       contentType: 'application/json',
-      body: JSON.stringify({ comments: [] }),
+      body: JSON.stringify({ comments }),
     })
   );
   const background = Promise.all([
@@ -235,7 +235,9 @@ test.describe('IR-19 the discussion window shows the text it is about', () => {
     await rowOf(page, seg.segmentId).locator('[data-action="openDiscussion"]').click();
     const dlg = page.locator('#discussion-dialog');
     await expect(dlg).toBeVisible();
-    await expect(dlg.locator('.discussion-empty')).toHaveText(UI.discussion.noReplies);
+    await expect(dlg.locator('.discussion-thread li').first()).not.toHaveText(
+      UI.discussion.loading
+    );
     return dlg.locator('.returned-block.in-window');
   }
 
@@ -258,6 +260,7 @@ test.describe('IR-19 the discussion window shows the text it is about', () => {
     await expect(
       block.locator('.returned-head, .returned-reason, [data-action="useReturnedText"]')
     ).toHaveCount(0);
+    await expect(page.locator('#discussion-reply')).toBeFocused(); // as before IR-19
     expect(writes).toEqual([]);
   });
 
@@ -280,8 +283,24 @@ test.describe('IR-19 the discussion window shows the text it is about', () => {
     await expect(page.locator('#discussion-send')).toBeInViewport();
     const scrolls = await block.evaluate((el) => el.scrollHeight > el.clientHeight + 1);
     expect(scrolls, 'the words box scrolls on its own').toBe(true);
-    // A box that scrolls can take the focus when the window opens; the thread's load must not drop it to the page.
-    expect(await page.evaluate(() => !!document.activeElement?.closest('dialog[open]'))).toBe(true);
+    // A box that scrolls could take the focus when the window opens; the reply box keeps it, as before IR-19.
+    await expect(page.locator('#discussion-reply')).toBeFocused();
+
+    // A reply loads the thread again; the text is not written again, so where the reader had scrolled it stays.
+    const top = await block.evaluate((el) => {
+      el.scrollTop = el.scrollHeight;
+      return el.scrollTop;
+    });
+    expect(top).toBeGreaterThan(0);
+    await page.route('**/api/segment-editor/edit/*/comment', (route) =>
+      route.fulfill({ status: 200, contentType: 'application/json', body: '{}' })
+    );
+    const reloaded = page.waitForResponse((r) => r.url().endsWith('/comments'));
+    await page.locator('#discussion-reply').fill('Svar.');
+    await page.locator('#discussion-send').click();
+    await reloaded;
+    await expect(page.locator('#discussion-reply')).toHaveValue('');
+    expect(await block.evaluate((el) => el.scrollTop)).toBe(top);
   });
 
   test('markup in the proposed words is shown as text in the window', async ({ page }) => {
@@ -289,5 +308,55 @@ test.describe('IR-19 the discussion window shows the text it is about', () => {
     const block = await openWindow(page, ownQuestion);
     await expect(block.locator('.returned-words ins')).toHaveText(' <b>feitt</b>');
     await expect(block.locator('b')).toHaveCount(0);
+  });
+});
+
+test.describe('IR-19 the reply box stays in view on a small screen', () => {
+  test('a long text and a long thread at 1024 × 600: the reply box and Send are in view', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1024, height: 600 });
+    const comments = Array.from({ length: 30 }, (_, i) => ({
+      id: 990000 + i,
+      username: 'e2e-someone-else',
+      comment: `Svar númer ${i + 1}, nokkuð langt svo að það taki pláss í þræðinum.`,
+      created_at: '2026-12-02 10:00:00',
+    }));
+    const { ownQuestion } = await setUp(page, {
+      questionWords: (seg) => seg.is + ' orð'.repeat(900),
+      comments,
+    });
+    await rowOf(page, ownQuestion.segmentId).locator('[data-action="openDiscussion"]').click();
+    const dlg = page.locator('#discussion-dialog');
+    await expect(dlg.locator('.discussion-comment')).toHaveCount(30);
+    await expect(dlg.locator('.returned-block.in-window')).toHaveCount(1);
+    await expect(page.locator('#discussion-reply')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('#discussion-send')).toBeInViewport({ ratio: 1 });
+  });
+});
+
+test.describe('IR-11 the button asks before it replaces changed text', () => {
+  test('a box with changed text asks first: cancelled it keeps the text, confirmed it puts the words back', async ({
+    page,
+  }) => {
+    const { own } = await setUp(page);
+    const row = rowOf(page, own.segmentId);
+    await row.locator('.btn-edit').click();
+    const typed = `${own.is} breytt`;
+    await row.locator('textarea').fill(typed);
+    const asked = [];
+    let answer = false;
+    page.on('dialog', (d) => {
+      asked.push(d.message());
+      return answer ? d.accept() : d.dismiss();
+    });
+    const button = blockOf(page, own.segmentId).locator('[data-action="useReturnedText"]');
+    await button.click();
+    await expect.poll(() => asked).toEqual([UI.confirm.discardChanges]);
+    await expect(row.locator('textarea')).toHaveValue(typed);
+    answer = true;
+    await button.click();
+    await expect(row.locator('textarea')).toHaveValue(`${own.is}${PROPOSED}`);
+    expect(asked).toEqual([UI.confirm.discardChanges, UI.confirm.discardChanges]);
   });
 });

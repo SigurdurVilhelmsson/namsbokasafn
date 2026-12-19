@@ -1251,6 +1251,33 @@
         background: var(--success-subtle, #dfd);
         text-decoration: none;
       }
+      /* Past the diff's budget the two texts come whole: served struck through, proposed marked as an insertion. */
+      .returned-block .fable-diff-before {
+        background: var(--danger-subtle, #fdd);
+        text-decoration: line-through;
+      }
+      .returned-block .fable-diff-after {
+        background: var(--success-subtle, #dfd);
+        margin-top: 0.2rem;
+      }
+      /* IR-19: the open window is a column no taller than the screen allows. The text and the thread give way (each
+         scrolls in itself), so the reply box and its buttons stay in view however long both are. */
+      .discussion-dialog[open] {
+        display: flex;
+        flex-direction: column;
+      }
+      .discussion-dialog[open] > * {
+        flex: none;
+      }
+      .discussion-dialog[open] > .discussion-text,
+      .discussion-dialog[open] > .discussion-thread {
+        flex: 0 1 auto;
+        min-height: 0;
+      }
+      .discussion-text {
+        display: flex;
+        flex-direction: column;
+      }
       /* IR-19: in the discussion window the text has a height of its own, so a long one never pushes the reply away. */
       .returned-block.in-window {
         margin: 0 0 0.75rem;

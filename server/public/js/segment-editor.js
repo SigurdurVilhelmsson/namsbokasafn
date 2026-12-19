@@ -1648,7 +1648,8 @@
   // Put a whole text into a segment's edit box, as a button beside the row offers it (the repetition hint's and the
   // returned row's), still saved through the normal QA path (no silent auto-apply). It replaces the whole text, so a
   // kept text asks first and, replaced, takes its notice, its block and its draft entry with it (PR1 review C10).
-  // `itemFor(text)` builds the save's assist item from the text as it stands in the box.
+  // `itemFor(text)` builds the save's assist item from the text as given, as insertRepetition always did (the box may
+  // normalise its line ends; the item keeps the text its source gave, which the server's check hashes).
   function putWholeText(segmentId, text, itemFor) {
     // It replaces the pane's whole text: a kept text asks its own question, any other changed text asks
     // discardChanges (interface audit ED-18; it used to ask only about a kept text).
@@ -1659,7 +1660,7 @@
     if (ta) {
       if (discardsKept) clearPaneState(segmentId); // the pane starts afresh, as Endurstilla leaves it
       ta.value = text;
-      addAssist(segmentId, itemFor(ta.value));
+      addAssist(segmentId, itemFor(text));
       ta.dispatchEvent(new Event('input', { bubbles: true }));
       // The new text is in the box: the preview above it is drawn now, not by the input's timer, so the box stands
       // where it stays when it is shown (IR-05). refreshSuggestionView draws only a row with suggestions.
@@ -2457,7 +2458,7 @@
    * proposed words marked, and the button that puts them back. In the window: the English and the marked words (the
    * window's own topic line already names who asked and why). Every value is escaped, so it is set with innerHTML.
    */
-  function returnedBlockHtml(seg, edit, { inWindow = false } = {}) {
+  function returnedBlockHtml(seg, edit, { inWindow = false, button = true } = {}) {
     const words = `<div class="returned-words">${returnedDiffHtml(seg, edit)}</div>`;
     if (inWindow) {
       // The English as the row's English cell renders it (renderMarkdownPreview escapes first).
@@ -2474,7 +2475,7 @@
             <div class="returned-head">${escapeHtml(head)}</div>
             ${reason}
             ${words}
-            <button type="button" class="btn btn-sm btn-secondary" data-action="useReturnedText" data-segment-id="${escapeHtml(seg.segmentId)}">${escapeHtml(UI.returnedRow.useButton)}</button>
+            ${button ? `<button type="button" class="btn btn-sm btn-secondary" data-action="useReturnedText" data-segment-id="${escapeHtml(seg.segmentId)}">${escapeHtml(UI.returnedRow.useButton)}</button>` : ''}
           </div>`;
   }
 
@@ -2968,11 +2969,6 @@
           </div>`;
     }
 
-    // IR-11: the reader's own returned row says who returned it, why, and what was proposed (design two, row 4).
-    const returnedHtml = ownReturnedEdit(latestEdit, acceptance)
-      ? returnedBlockHtml(seg, latestEdit)
-      : '';
-
     const isHeadEditor = ['head-editor', 'admin'].includes(getEffectiveRole());
 
     // Determine whether editing is allowed:
@@ -2987,6 +2983,12 @@
     //   faithful file as the baseline, so other segments' edits are preserved.
     const isPublished = !!(latestEdit && latestEdit.status === 'approved' && latestEdit.applied_at);
     const canEdit = segmentEditAllowed(latestEdit);
+
+    // IR-11: the reader's own returned row says who returned it, why, and what was proposed (design two, row 4). Its
+    // button is drawn where the row's edit button is (canEdit; for a returned row that is always, today).
+    const returnedHtml = ownReturnedEdit(latestEdit, acceptance)
+      ? returnedBlockHtml(seg, latestEdit, { button: canEdit })
+      : '';
 
     // G1.23: a row without suggestions gets renderMarkdownPreview(displayIs) and no ruling lines, as before.
     // The suggestion buttons appear only where the row offers editing (spec §7).
@@ -4201,6 +4203,8 @@
     dlg.querySelector('#discussion-reply').value = '';
     renderDiscussion(dlg, findEditById(editId), null);
     if (!dlg.open) dlg.showModal();
+    // The reply box takes the focus, as it did before IR-19: a long text's box scrolls, and the browser would focus it.
+    dlg.querySelector('#discussion-reply').focus();
     try {
       await loadDiscussion(dlg, editId);
     } catch (err) {
