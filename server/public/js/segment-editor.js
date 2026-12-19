@@ -3702,6 +3702,7 @@
    * @returns {Promise<boolean|'unchanged'|undefined>}
    */
   async function saveEdit(segmentId) {
+    const pressedAt = performance.now(); // E2: when the editor asked for this save (htmlUtils.js)
     // O3: Guard against null moduleData if user navigated away mid-save
     if (!moduleData?.segments) return;
     // One save per segment at a time: a second one sent before the first's answer would name the displayed pair
@@ -3780,6 +3781,7 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
+      pressedAt, // E2 (htmlUtils.js); a replay is sent without it (saveRetry.js, replayOptions)
       body: JSON.stringify(
         withTickSession(
           segmentSaveState.buildSaveBody({
@@ -5418,6 +5420,7 @@
   }
 
   async function applyEdits() {
+    const pressedAt = performance.now(); // E2: when the editor asked (htmlUtils.js)
     const badge = document.getElementById('apply-badge');
     const btnApply = document.getElementById('btn-apply');
     const btnApplyRender = document.getElementById('btn-apply-render');
@@ -5435,7 +5438,7 @@
     try {
       const data = await fetchJson(
         `${API_BASE}/${currentBook}/${currentChapter}/${currentModuleId}/apply`,
-        { method: 'POST', credentials: 'include' }
+        { method: 'POST', credentials: 'include', pressedAt }
       );
       if (openUnit() !== unit) return; // the unit was left while the request was out
       badge.textContent = UI.apply.saved(data.appliedCount, data.acceptedCount);
@@ -5454,6 +5457,7 @@
   }
 
   async function applyAndRender() {
+    const pressedAt = performance.now(); // E2: when the editor asked (htmlUtils.js)
     const badge = document.getElementById('apply-badge');
     const btnApply = document.getElementById('btn-apply');
     const btnApplyRender = document.getElementById('btn-apply-render');
@@ -5466,7 +5470,7 @@
     try {
       const data = await fetchJson(
         `${API_BASE}/${currentBook}/${currentChapter}/${currentModuleId}/apply-and-render`,
-        { method: 'POST', credentials: 'include' }
+        { method: 'POST', credentials: 'include', pressedAt }
       );
       if (openUnit() !== unit) return; // the unit was left while the request was out
       showApplyRenderRunning(); // the editor may have left and come back: opening it again hid the badge

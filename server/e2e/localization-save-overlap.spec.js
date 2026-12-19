@@ -1627,6 +1627,183 @@ test.describe('a unit that is left', () => {
     expect(dialogs).toEqual([]); // M3: an alert here raced the move to sign-in (:1615's failures in CI)
   });
 
+  /**
+   * The sign-in expires, as it does on the server: from here every `/api/**` request is answered 401, "who is signed
+   * in" says nobody, and sign-in itself still answers (the test's stub). Registered last, so it comes before the unit's
+   * stubs.
+   */
+  const expireSignIn = (page) =>
+    page.route('**/api/**', (route) => {
+      const path = new URL(route.request().url()).pathname;
+      if (path === '/api/auth/me')
+        return route.fulfill({ json: { authenticated: false, loginUrl: '/api/auth/login' } });
+      if (path.startsWith('/api/auth/login')) return route.fallback();
+      return route.fulfill({
+        status: 401,
+        contentType: 'application/json',
+        body: JSON.stringify({ error: 'Authentication required' }),
+      });
+    });
+
+  test('after "stay" at the leave question, the next "Vista allt" asks again (E2)', async ({
+    page,
+  }) => {
+    await page.route('**/api/auth/login*', (route) =>
+      route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Innskráning</title>' })
+    );
+    const { dialogs, answers } = await openUnit(page, { localized: true });
+    answers.accept = false; // "stay"
+    await box(page).fill(NEWER);
+    await expireSignIn(page);
+    await SENDERS['"Vista allt"'](page);
+    await expect.poll(() => dialogs).toEqual(['beforeunload:']);
+    await expect(page.locator('#editor-container')).toBeVisible();
+    await expect(page.locator('#btn-save-all')).toBeEnabled();
+    answers.accept = true;
+    await SENDERS['"Vista allt"'](page);
+    await expect.poll(() => dialogs).toEqual(['beforeunload:', 'beforeunload:']);
+    await page.waitForURL('**/api/auth/login*');
+    current = null;
+  });
+
+  test('after "stay" at the leave question, the next save asks again, and the text typed since is kept (E2)', async ({
+    page,
+  }) => {
+    await page.route('**/api/auth/login*', (route) =>
+      route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Innskráning</title>' })
+    );
+    const { dialogs, answers } = await openUnit(page, { localized: true });
+    answers.accept = false; // "stay"
+    await box(page).fill(NEWER);
+    await expireSignIn(page);
+    await SENDERS['its own button'](page);
+    await expect.poll(() => dialogs).toEqual(['beforeunload:']);
+    await expect(page.locator('#editor-container')).toBeVisible();
+    const typedSince = `${NEWER} Aftur.`;
+    await box(page).fill(typedSince);
+    answers.accept = true;
+    await SENDERS['its own button'](page);
+    await expect.poll(() => dialogs).toEqual(['beforeunload:', 'beforeunload:']);
+    await page.waitForURL('**/api/auth/login*');
+    current = null;
+    const kept = await page.evaluate(
+      (t) => Object.keys(localStorage).filter((k) => (localStorage.getItem(k) || '').includes(t)),
+      typedSince
+    );
+    expect(kept).not.toEqual([]);
+  });
+
+  test('after "stay", the next approval asks again: the sign-in has expired, so its first request is answered 401 (E2)', async ({
+    page,
+  }) => {
+    await page.route('**/api/auth/login*', (route) =>
+      route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Innskráning</title>' })
+    );
+    const { server, dialogs, answers } = await openUnit(page, { localized: true, review: true });
+    await box(page).fill(OLDER);
+    await SENDERS['"Vista allt"'](page);
+    await landedAndAnswered(page, server, [OLDER]);
+    await box(page).fill(NEWER); // unsaved: the leave question is asked
+    await expireSignIn(page);
+    answers.accept = false; // "stay"
+    await page.locator('.loc-approve').click();
+    await expect.poll(() => dialogs).toEqual(['beforeunload:']);
+    await expect(page.locator('#editor-container')).toBeVisible();
+    await expect(page.locator('.loc-approve')).toBeEnabled();
+    answers.accept = true;
+    await page.locator('.loc-approve').click();
+    await expect.poll(() => dialogs).toEqual(['beforeunload:', 'beforeunload:']);
+    await page.waitForURL('**/api/auth/login*');
+    current = null;
+  });
+
+  /** Every answer to a request whose path ends with `tail`, as its status. */
+  const statusesOf = (page, tail) => {
+    const seen = [];
+    page.on('response', (r) => {
+      if (new URL(r.url()).pathname.endsWith(tail)) seen.push(r.status());
+    });
+    return seen;
+  };
+
+  test('an approval pressed before the move to sign-in, and sent after it from the line, asks nothing more (E2)', async ({
+    page,
+  }) => {
+    await page.route('**/api/auth/login*', (route) =>
+      route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Innskráning</title>' })
+    );
+    const { server, dialogs, answers } = await openUnit(page, { localized: true, review: true });
+    await box(page).fill(OLDER);
+    await SENDERS['"Vista allt"'](page);
+    await landedAndAnswered(page, server, [OLDER]);
+    await box(page).fill(NEWER); // unsaved: the leave question is asked
+    const save = server.holdNext();
+    await SENDERS['its own button'](page);
+    await save.arrived;
+    await page.locator('.loc-approve').click(); // waits in the unit's line behind the save
+    await expireSignIn(page);
+    const pending = statusesOf(page, '/pending-edits');
+    answers.accept = false; // "stay"
+    save.answer(401);
+    await expect.poll(() => dialogs).toEqual(['beforeunload:']);
+    // Control: the approval was sent after the move, and refused.
+    await expect.poll(() => pending).toEqual([401]);
+    await page.waitForTimeout(500);
+    expect(dialogs).toEqual(['beforeunload:']);
+  });
+
+  test('a save pressed before the move to sign-in, and sent after it from the line, asks nothing more (E2)', async ({
+    page,
+  }) => {
+    await page.route('**/api/auth/login*', (route) =>
+      route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Innskráning</title>' })
+    );
+    const { server, dialogs, answers } = await openUnit(page, { localized: true });
+    await box(page).fill(NEWER);
+    const first = server.holdNext();
+    await SENDERS['its own button'](page);
+    await first.arrived;
+    await box(page, OTHER).fill(NEWEST);
+    await SENDERS['its own button'](page, OTHER); // waits in the unit's line behind the first
+    await expireSignIn(page);
+    const saves = statusesOf(page, '/save');
+    answers.accept = false; // "stay"
+    first.answer(401);
+    await expect.poll(() => dialogs).toEqual(['beforeunload:']);
+    // Control: the second save was sent after the move, and refused.
+    await expect.poll(() => saves).toEqual([401, 401]);
+    await page.waitForTimeout(500);
+    expect(dialogs).toEqual(['beforeunload:']);
+  });
+
+  test('after "stay", an approval whose own POST is answered 401 asks again (E2, the approval)', async ({
+    page,
+  }) => {
+    await page.route('**/api/auth/login*', (route) =>
+      route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Innskráning</title>' })
+    );
+    const { server, dialogs, answers } = await openUnit(page, { localized: true, review: true });
+    await box(page).fill(OLDER);
+    await SENDERS['"Vista allt"'](page);
+    await landedAndAnswered(page, server, [OLDER]);
+    await box(page).fill(NEWER); // unsaved: the leave question is asked
+    answers.accept = false; // "stay"
+    const judging = server.holdNextJudge();
+    await page.locator('.loc-approve').click();
+    await judging.arrived;
+    judging.answer(401);
+    await expect.poll(() => dialogs).toEqual(['beforeunload:']);
+    await expect(page.locator('#editor-container')).toBeVisible();
+    answers.accept = true;
+    const again = server.holdNextJudge();
+    await page.locator('.loc-approve').click();
+    await again.arrived;
+    again.answer(401);
+    await expect.poll(() => dialogs).toEqual(['beforeunload:', 'beforeunload:']);
+    await page.waitForURL('**/api/auth/login*');
+    current = null;
+  });
+
   test('an expired sign-in, answered to text typed and saved: the page keeps the text and raises no alert (M3)', async ({
     page,
   }) => {

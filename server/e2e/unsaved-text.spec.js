@@ -1244,15 +1244,32 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
     contentType: 'application/json',
     body: JSON.stringify({ error: 'Authentication required' }),
   };
-  /** Every dialog the page opens, as `type:message`, each answered yes. */
-  const recordDialogs = (page) => {
+  /**
+   * Every dialog the page opens, as `type:message`. The browser's leave question is answered by `answers.leave`: false
+   * is "stay". Every other dialog is answered yes.
+   */
+  const recordDialogs = (page, answers = { leave: true }) => {
     const seen = [];
     page.on('dialog', (d) => {
       seen.push(`${d.type()}:${d.message()}`);
-      d.accept().catch(() => {});
+      (d.type() === 'beforeunload' && !answers.leave ? d.dismiss() : d.accept()).catch(() => {});
     });
     return seen;
   };
+  /** Typed after "stay": the draft the page keeps when it asks again must hold it. */
+  const STAYED = ' m3-eftir-kyrrt';
+  /**
+   * The sign-in expires, as it does on the server: from here every `/api/**` request is answered 401, "who is signed
+   * in" says nobody, and sign-in itself still answers (the stub from beforeEach).
+   */
+  const expireSignIn = (page) =>
+    page.route('**/api/**', (route) => {
+      const path = new URL(route.request().url()).pathname;
+      if (path === '/api/auth/me')
+        return route.fulfill({ json: { authenticated: false, loginUrl: '/api/auth/login' } });
+      if (path.startsWith('/api/auth/login')) return route.fallback();
+      return route.fulfill(UNAUTHORIZED);
+    });
   /** The apply panel's status as one approved edit waiting, so both "Vista" buttons are enabled. */
   const stubApplyStatus = (page) =>
     page.route(`**${MODULE_URL}/apply-status`, (route) =>
@@ -1315,6 +1332,101 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
     await page.locator('#btn-apply-render').click();
     await page.waitForURL(SIGN_IN);
     expect(seen).toEqual([]);
+  });
+
+  test('after "stay" at the leave question, the next Vista asks again, and the text typed since is kept (E2)', async ({
+    page,
+  }) => {
+    const target = freeRow(await loadModuleJson(page), 0);
+    await openModule(page);
+    const row = await typeInto(page, target.segmentId, `${target.is}${SUFFIX}`);
+    await expireSignIn(page);
+    const answers = { leave: false };
+    const seen = recordDialogs(page, answers);
+    const vista = row.getByRole('button', { name: 'Vista', exact: true });
+    await vista.click();
+    await expect.poll(() => seen).toEqual(['beforeunload:']);
+    await expect(page.locator('#editor-container')).toBeVisible();
+    await row.locator('textarea').fill(`${target.is}${SUFFIX}${STAYED}`);
+    answers.leave = true;
+    await vista.click();
+    await expect.poll(() => seen).toEqual(['beforeunload:', 'beforeunload:']);
+    await page.waitForURL(SIGN_IN);
+    expect(await keptWith(page, STAYED)).not.toEqual([]);
+  });
+
+  test('two saves answered 401 together ask once (E2)', async ({ page }) => {
+    const data = await loadModuleJson(page);
+    const a = freeRow(data, 0);
+    const b = freeRow(data, 1);
+    await openModule(page);
+    const rowA = await typeInto(page, a.segmentId, `${a.is}${SUFFIX}`);
+    const rowB = await typeInto(page, b.segmentId, `${b.is}${SUFFIX}`);
+    const save = await holdSaves(page, 401, { error: 'Authentication required' });
+    const seen = recordDialogs(page, { leave: false });
+    await rowA.getByRole('button', { name: 'Vista', exact: true }).click();
+    await rowB.getByRole('button', { name: 'Vista', exact: true }).click();
+    await expect.poll(() => save.posts.length).toBe(2);
+    save.release();
+    await expect(rowA.locator('.seg-save-ind')).toHaveText(UI.save.changed);
+    await expect(rowB.locator('.seg-save-ind')).toHaveText(UI.save.changed);
+    expect(seen).toEqual(['beforeunload:']);
+  });
+
+  test('after "stay", a request the editor did not send does not ask again; the next Vista does (E2)', async ({
+    page,
+  }) => {
+    const target = freeRow(await loadModuleJson(page), 0);
+    await openModule(page);
+    const row = await typeInto(page, target.segmentId, `${target.is}${SUFFIX}`);
+    await expireSignIn(page);
+    const answers = { leave: false };
+    const seen = recordDialogs(page, answers);
+    const vista = row.getByRole('button', { name: 'Vista', exact: true });
+    await vista.click();
+    await expect.poll(() => seen).toEqual(['beforeunload:']);
+    // As a timer's request is sent: no press, no mark.
+    const status = await page.evaluate(() =>
+      fetch('/api/m3-not-a-save', { method: 'POST' }).then((r) => r.status)
+    );
+    expect(status).toBe(401);
+    expect(seen).toEqual(['beforeunload:']);
+    answers.leave = true;
+    await vista.click();
+    await expect.poll(() => seen).toEqual(['beforeunload:', 'beforeunload:']);
+    await page.waitForURL(SIGN_IN);
+  });
+
+  for (const [button, endpoint] of [
+    ['#btn-apply', 'apply'],
+    ['#btn-apply-render', 'apply-and-render'],
+  ]) {
+    test(`after "stay", ${button} (${endpoint}) answered 401 asks again (E2)`, async ({ page }) => {
+      await stubApplyStatus(page);
+      const target = freeRow(await loadModuleJson(page), 0);
+      await openModule(page);
+      await typeInto(page, target.segmentId, `${target.is}${SUFFIX}`); // unsaved text: the leave question is asked
+      await expect(page.locator(button)).toBeEnabled();
+      await expireSignIn(page);
+      const answers = { leave: false };
+      const seen = recordDialogs(page, answers);
+      await page.locator(button).click();
+      await expect.poll(() => seen).toEqual(['beforeunload:']);
+      await expect(page.locator(button)).toBeEnabled();
+      answers.leave = true;
+      await page.locator(button).click();
+      await expect.poll(() => seen).toEqual(['beforeunload:', 'beforeunload:']);
+      await page.waitForURL(SIGN_IN);
+    });
+  }
+
+  test('a page that is not an editor still goes to sign-in on a 401 (the first move, as before)', async ({
+    page,
+  }) => {
+    await page.route('**/api/my-work/today', (route) => route.fulfill(UNAUTHORIZED));
+    await page.goto('/');
+    await page.waitForURL(SIGN_IN);
+    expect(new URL(page.url()).searchParams.get('redirect')).toBe('/');
   });
 
   test('control: a save refused with 400 still says so, and the page stays', async ({ page }) => {

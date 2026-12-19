@@ -118,29 +118,43 @@ function withProgress(btn, asyncFn, opts) {
 (function installAuthInterceptor() {
   const _originalFetch = window.fetch;
   let _redirecting = false;
+  // When the move to sign-in last started (performance.now()). E2 (M3, [USER] 2026-12-19): an editor can stop that
+  // move ("stay" at the browser's leave question) and keep working on a page whose sign-in has expired.
+  let _movedAt = -Infinity;
 
-  window.fetch = function () {
+  function moveToSignIn() {
+    _redirecting = true;
+    _movedAt = performance.now();
+
+    // Let editors save drafts before redirect
+    try {
+      window.dispatchEvent(new Event('auth-expired'));
+    } catch {
+      /* ignore */
+    }
+
+    // Clear stale auth cache so layout.js doesn't use old data
+    try {
+      sessionStorage.removeItem('authCache');
+    } catch {
+      /* sessionStorage may be unavailable */
+    }
+
+    // Redirect to OAuth with return URL so user comes back to current page
+    const returnPath = window.location.pathname + window.location.search;
+    window.location.href = '/api/auth/login?redirect=' + encodeURIComponent(returnPath);
+  }
+
+  window.fetch = function (input, init) {
+    // E2: a request sent by an editor's press carries `pressedAt`, performance.now() at the press. Answered 401 when it
+    // was pressed after the move to sign-in started, the editor had stopped that move, so the move starts again and the
+    // browser asks again. The press, not the send: a press that waited in a line while the move started (Pass 2's saves
+    // and approvals do) was made before it, so it asks nothing more, and two saves answered 401 together ask once. A
+    // request a timer sends (activity ticks, job polls, autosave, a replay) carries no press and never asks twice.
+    const pressedAt = init && typeof init.pressedAt === 'number' ? init.pressedAt : -Infinity;
     return _originalFetch.apply(this, arguments).then(function (response) {
-      if (response.status === 401 && !_redirecting && window.location.pathname !== '/login') {
-        _redirecting = true;
-
-        // Let editors save drafts before redirect
-        try {
-          window.dispatchEvent(new Event('auth-expired'));
-        } catch {
-          /* ignore */
-        }
-
-        // Clear stale auth cache so layout.js doesn't use old data
-        try {
-          sessionStorage.removeItem('authCache');
-        } catch {
-          /* sessionStorage may be unavailable */
-        }
-
-        // Redirect to OAuth with return URL so user comes back to current page
-        const returnPath = window.location.pathname + window.location.search;
-        window.location.href = '/api/auth/login?redirect=' + encodeURIComponent(returnPath);
+      if (response.status === 401 && window.location.pathname !== '/login') {
+        if (!_redirecting || pressedAt > _movedAt) moveToSignIn();
       }
       return response;
     });
