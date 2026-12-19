@@ -63,7 +63,8 @@ describe('editorActionArgs', () => {
       Object.isFrozen(EDITOR_ACTIONS) && Object.values(EDITOR_ACTIONS).every(Object.isFrozen)
     ).toBe(true);
   });
-  it('the table has the 19 actions the 27 sites call', () => {
-    expect(Object.keys(EDITOR_ACTIONS)).toHaveLength(19);
+  it('the table has the 20 actions the 28 sites call', () => {
+    // IR-11 added useReturnedText, the returned row's button (one action, one site).
+    expect(Object.keys(EDITOR_ACTIONS)).toHaveLength(20);
   });
 });
