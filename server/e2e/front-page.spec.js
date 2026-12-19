@@ -261,7 +261,7 @@ test.describe('Heim never celebrates while something waits (IR-21), and lists an
     page.on('pageerror', (err) => errors.push(err.message));
     await loginAs(page, 'head-editor');
     await stubToday(page, (b) => {
-      const { answers, ...rest } = b; // the field as an older server sends it: absent
+      const { answers, ...rest } = b; // a server older than IR-19 has no such field
       void answers;
       return { ...rest, adminStats: { globalPendingCount: 0, readyToApplyCount: 0 } };
     });

@@ -521,3 +521,65 @@ describe('IR-19: answers reach the person who asked, and leave the author until 
     expect((await today(THIRD)).answers).toEqual([]);
   });
 });
+
+/**
+ * IR-19 through the real writers. The fixtures above type ids and times by hand; here "Ræða"
+ * (markForDiscussion), a reply (addDiscussionComment) and "Opna aftur" (returnEditToPending) write the rows,
+ * with the ids their routes pass (req.user.id, read in segment-editor.js) and the times SQLite writes
+ * (CURRENT_TIMESTAMP, in whole seconds). The routes are not mounted here; the service functions are what they call.
+ */
+describe('IR-19 through the real writers: ask, answer, reopen and ask again', () => {
+  const ASKER = { id: 'p-real-asker', username: 'real.asker@skoli.example', role: 'head-editor' };
+  const AUTHOR = { id: 'p-real-author', username: 'real.author@skoli.example', role: 'editor' };
+  const SEG = 'm88888:para:real';
+  let editId;
+  let editor;
+  const answerFor = async (who) => ((await today(who)).answers || []).find((a) => a.id === editId);
+  const onAuthorsHeim = async () =>
+    (await today(AUTHOR)).allTasks.some(
+      (t) => new URL(t.editorUrl, 'http://x').searchParams.get('segment') === SEG
+    );
+
+  beforeAll(() => {
+    editor = require('../services/segmentEditorService');
+    const Database = require('better-sqlite3');
+    const db = new Database(process.env.SESSIONS_DB_PATH);
+    editId = Number(
+      db
+        .prepare(
+          `INSERT INTO segment_edits (book, chapter, module_id, segment_id, original_content, edited_content,
+             status, editor_id, editor_username, created_at)
+           VALUES (?, 7, 'm88888', ?, 'original', 'Nýr texti', 'pending', ?, ?, '2026-11-20 09:00:00')`
+        )
+        .run(BOOK, SEG, AUTHOR.id, AUTHOR.username).lastInsertRowid
+    );
+    db.close();
+  });
+
+  it('a question asked with "Ræða" waits on the author\'s Heim, and on nobody\'s answers list', async () => {
+    editor.markForDiscussion(editId, ASKER.id, ASKER.username, 'Nútíð eða þátíð?');
+    expect(await onAuthorsHeim()).toBe(true);
+    expect(await answerFor(ASKER)).toBeUndefined();
+  });
+
+  it("the author's reply reaches the asker's list and leaves the author's Heim", async () => {
+    editor.addDiscussionComment(
+      editId,
+      AUTHOR.id,
+      AUTHOR.username,
+      'Nútíð, eins og í fyrri kafla.'
+    );
+    const answer = await answerFor(ASKER);
+    expect(answer.answeredBy).toBe(AUTHOR.username);
+    expect(answer.excerpt).toBe('Nútíð, eins og í fyrri kafla.');
+    expect(await onAuthorsHeim()).toBe(false);
+  });
+
+  it('after "Opna aftur" and a new question, the old reply belongs to the old question', async () => {
+    editor.returnEditToPending(editId);
+    await new Promise((resolve) => setTimeout(resolve, 1100)); // the next whole second
+    editor.markForDiscussion(editId, ASKER.id, ASKER.username, 'Og hér?');
+    expect(await answerFor(ASKER)).toBeUndefined();
+    expect(await onAuthorsHeim()).toBe(true);
+  });
+});
