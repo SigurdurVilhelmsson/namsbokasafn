@@ -1230,3 +1230,94 @@ test.describe('unsaved text: what leaving rows in place must not break', () => {
     expect(sent).toBe(2);
   });
 });
+
+/**
+ * M3 ([USER]'s ruling of 2026-12-19): a save answered 401 raises no save-error alert while the page moves to sign-in.
+ * htmlUtils.js's fetch wrapper has already started that move, after the page kept its unsaved text as a draft
+ * ('auth-expired'), so the alert could only race it: answered late, it stopped the move. Sign-in is a stub here, on this
+ * origin: the real route goes to Microsoft and is rate-limited, and on this origin the test can read what the page kept.
+ */
+test.describe('an expired sign-in raises no save-error alert over the move to sign-in (M3)', () => {
+  const SIGN_IN = '**/api/auth/login*';
+  const UNAUTHORIZED = {
+    status: 401,
+    contentType: 'application/json',
+    body: JSON.stringify({ error: 'Authentication required' }),
+  };
+  /** Every dialog the page opens, as `type:message`, each answered yes. */
+  const recordDialogs = (page) => {
+    const seen = [];
+    page.on('dialog', (d) => {
+      seen.push(`${d.type()}:${d.message()}`);
+      d.accept().catch(() => {});
+    });
+    return seen;
+  };
+  /** The keys of this origin's stored items that hold `text`: where the page kept a draft of it. */
+  const keptWith = (page, text) =>
+    page.evaluate(
+      (t) => Object.keys(localStorage).filter((k) => (localStorage.getItem(k) || '').includes(t)),
+      text
+    );
+
+  test.beforeEach(async ({ page }) => {
+    await loginAs(page, 'admin', USER_A);
+    await page.route(SIGN_IN, (route) =>
+      route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Innskráning</title>' })
+    );
+  });
+
+  test('a row saved and answered 401: the text is kept, the page asks to leave, and no alert follows', async ({
+    page,
+  }) => {
+    const target = freeRow(await loadModuleJson(page), 0);
+    await openModule(page);
+    const row = await typeInto(page, target.segmentId, `${target.is}${SUFFIX}`);
+    await page.route(`**${MODULE_URL}/edit`, (route) => route.fulfill(UNAUTHORIZED));
+    const seen = recordDialogs(page);
+    await row.getByRole('button', { name: 'Vista', exact: true }).click();
+    await page.waitForURL(SIGN_IN);
+    expect(await keptWith(page, SUFFIX)).not.toEqual([]);
+    expect(seen).toEqual(['beforeunload:']); // the browser's question for the unsaved text, and nothing after it
+  });
+
+  test('"Vista" of the approved edits answered 401: no alert', async ({ page }) => {
+    await page.route(`**${MODULE_URL}/apply-status`, (route) =>
+      route.fulfill({
+        json: {
+          held: null,
+          unapplied_count: 1,
+          unapplied_acceptances: 0,
+          total_approved: 1,
+          can_rebuild: false,
+          applied_acceptances: 0,
+        },
+      })
+    );
+    await page.route(`**${MODULE_URL}/apply`, (route) => route.fulfill(UNAUTHORIZED));
+    await openModule(page);
+    await expect(page.locator('#btn-apply')).toBeEnabled();
+    const seen = recordDialogs(page);
+    await page.locator('#btn-apply').click();
+    await page.waitForURL(SIGN_IN);
+    expect(seen).toEqual([]);
+  });
+
+  test('control: a save refused with 400 still says so, and the page stays', async ({ page }) => {
+    const target = freeRow(await loadModuleJson(page), 0);
+    await openModule(page);
+    const row = await typeInto(page, target.segmentId, `${target.is}${SUFFIX}`);
+    await page.route(`**${MODULE_URL}/edit`, (route) =>
+      route.fulfill({
+        status: 400,
+        contentType: 'application/json',
+        body: JSON.stringify({ error: 'stub' }),
+      })
+    );
+    const seen = recordDialogs(page);
+    await row.getByRole('button', { name: 'Vista', exact: true }).click();
+    await expect.poll(() => seen).toEqual([`alert:${UI.common.errorSaving}stub`]);
+    await expect(page.locator('#editor-container')).toBeVisible();
+    expect(page.url()).not.toContain('/api/auth/login');
+  });
+});

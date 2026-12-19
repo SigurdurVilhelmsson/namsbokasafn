@@ -1329,7 +1329,9 @@
     edUpdateSaveStatusBar();
     save.show('failed');
     if (saveRetry.isRetryable(err)) return 'failed';
-    if (!save.autosave) alert(UI.common.errorSaving + said);
+    // M3: not for a 401, whose move to sign-in has already started (htmlUtils.js) after 'auth-expired' kept the
+    // unit's text as a draft; an alert could only race that move. (Left meanwhile, above, nothing keeps it.)
+    if (!save.autosave && err.status !== 401) alert(UI.common.errorSaving + said);
     return 'over';
   }
 

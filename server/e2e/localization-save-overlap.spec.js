@@ -1612,10 +1612,10 @@ test.describe('a unit that is left', () => {
     expect(questions()).toEqual([]);
   });
 
-  test('an expired sign-in, answered to a row saved as it is: the page asks nothing', async ({
+  test('an expired sign-in, answered to a row saved as it is: the page asks nothing and raises no alert', async ({
     page,
   }) => {
-    const { server, questions } = await openUnit(page, { localized: true });
+    const { server, dialogs, questions } = await openUnit(page, { localized: true });
     const first = server.holdNext();
     await SENDERS['its own button'](page);
     await first.arrived;
@@ -1623,6 +1623,30 @@ test.describe('a unit that is left', () => {
     await page.waitForURL('**/login*');
     current = null;
     expect(questions()).toEqual([]);
+    expect(dialogs).toEqual([]); // M3: an alert here raced the move to sign-in (:1615's failures in CI)
+  });
+
+  test('an expired sign-in, answered to text typed and saved: the page keeps the text and raises no alert (M3)', async ({
+    page,
+  }) => {
+    // Sign-in is a stub on this origin, so the test can read what the page kept.
+    await page.route('**/api/auth/login*', (route) =>
+      route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Innskráning</title>' })
+    );
+    const { server, dialogs } = await openUnit(page, { localized: true });
+    await box(page).fill(NEWER);
+    const first = server.holdNext();
+    await SENDERS['its own button'](page);
+    await first.arrived;
+    first.answer(401);
+    await page.waitForURL('**/api/auth/login*');
+    current = null;
+    const kept = await page.evaluate(
+      (t) => Object.keys(localStorage).filter((k) => (localStorage.getItem(k) || '').includes(t)),
+      NEWER
+    );
+    expect(kept).not.toEqual([]);
+    expect(dialogs.filter((d) => /^alert:/.test(d))).toEqual([]);
   });
 
   test('a no to "Til baka" leaves the next try as it was', async ({ page }) => {

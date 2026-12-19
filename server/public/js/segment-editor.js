@@ -3938,7 +3938,9 @@
         // another editor's save is a kept code and took the branch above (ED-02).
         showAlert(err.message || UI.refusal.generic);
         await loadModule(currentModuleId, { force: true });
-      } else if (!saveRetry.isRetryable(err)) {
+      } else if (!saveRetry.isRetryable(err) && err.status !== 401) {
+        // M3: a 401 has already started the move to sign-in (htmlUtils.js), and 'auth-expired' kept the box's text
+        // as a draft, so an alert here could only race that move. (Left while in flight, above, nothing keeps it.)
         showAlert(UI.common.errorSaving + err.message);
       }
     } finally {
@@ -5444,7 +5446,8 @@
       if (openUnit() !== unit) return;
       badge.textContent = UI.pipeline.failed;
       badge.className = 'pipeline-status-badge failed';
-      showAlert(UI.common.errorSaving + err.message);
+      // M3: not for a 401, whose move to sign-in has already started (htmlUtils.js); an alert could only race it.
+      if (err.status !== 401) showAlert(UI.common.errorSaving + err.message);
       btnApply.disabled = false;
       btnApplyRender.disabled = false;
     }
