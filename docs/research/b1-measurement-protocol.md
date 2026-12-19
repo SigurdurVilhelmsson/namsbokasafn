@@ -74,7 +74,8 @@ A **unit** is one module file (the development plan, "Words used"). The populati
   units, one per chapter, each holding one segment (the chapter's title).
 - **The population is the 134 module files outside chapters 1 and 2:** 120 in chapters 3–21, 1 in chapter 0 (the
   preface) and 13 appendices. This is the contract's 134 (the development plan counts 149 module files, less the 15 of
-  chapters 1–2).
+  chapters 1–2). **The study counts 133 of them, the preface left out:** the editor opens no chapter 0 and no one can
+  be assigned it, because G1.13 closes chapter 0 on purpose (its design's §3 and §6.6) ([USER], 2026-12-19, N4).
 - **Chapters 1 and 2** (15 units) are captured and reported as their own stratum (P9).
 - **The 21 `chapter-metadata` units** are not module files, so they are outside the 134. How they are reported is a
   proposal: `[PROPOSED]` (P15, item 12).
