@@ -190,10 +190,10 @@ segment shows.
 
 **Outputs** (the development plan, §4.1, "Two distance outputs"):
 1. **The contract figure:** the distance from pure to final over every segment of any origin, computed for each of
-   the 134 units, with the final text taken at the end-of-editing tag. It reports *n complete of 134*, plus the
-   reviewed share of the rest. The per-unit values are computed, but published only as aggregates under the cell rule
-   (P10): each unit has one owner, so a per-unit figure would point at an editor, and the contract publishes results
-   only in aggregate (P1).
+   the 133 units the study counts (P2: the preface left out), with the final text taken at the end-of-editing tag.
+   It reports *n complete of 133*, plus the reviewed share of the rest. The per-unit values are computed, but
+   published only as aggregates under the cell rule (P10): each unit has one owner, so a per-unit figure would point
+   at an editor, and the contract publishes results only in aggregate (P1).
 2. **The research decomposition,** by origin and segment type:
    - pure → served, served → final and pure → final;
    - hand effort, measured from the text after the last whole-text assist (P7);
