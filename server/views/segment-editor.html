@@ -1871,6 +1871,28 @@
         color: var(--success);
       }
 
+      /* IR-14: a row's place in the whole unit, above its type */
+      .seg-num {
+        display: block;
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+        font-variant-numeric: tabular-nums;
+        margin-bottom: 0.125rem;
+      }
+      /* IR-14: beside the title, how many rows are handled and whether anything is unsaved */
+      .topbar-status {
+        margin-left: 0.75rem;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+      }
+      .topbar-status.has-unsaved {
+        color: var(--warning, #b45309);
+      }
+
       /* --- Module progress bar --- */
       .module-progress {
         margin-bottom: var(--spacing-md);

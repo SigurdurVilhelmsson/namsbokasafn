@@ -416,7 +416,7 @@ const UI = {
       return 'Merkt sem lokið ' + when;
     },
     progress: function (edited, total) {
-      return edited + '/' + total + ' bútar breytt';
+      return edited + '/' + total + ' bútar afgreiddir';
     },
     filterStatus: 'Staða:',
     filterStatusAll: 'Allir',

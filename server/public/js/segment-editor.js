@@ -119,12 +119,16 @@
   // SAVE STATUS BAR
   // ================================================================
 
+  /** Texts not yet saved: open panes with typing, and kept texts whose row the filters hide (they wait in heldDrafts). */
+  function unsavedCount() {
+    return dirtyEdits.size + [...heldDrafts.keys()].filter((id) => !dirtyEdits.has(id)).length;
+  }
+
   function updateSaveStatusBar() {
+    renderTitleStatus();
     const bar = document.getElementById('save-status-bar');
     if (!bar) return;
-    // A kept text whose row the filters hide is unsaved too (it waits in heldDrafts for its row).
-    const count =
-      dirtyEdits.size + [...heldDrafts.keys()].filter((id) => !dirtyEdits.has(id)).length;
+    const count = unsavedCount();
     bar.classList.remove('has-unsaved', 'all-saved', 'saving');
     if (count > 0) {
       bar.classList.add('has-unsaved');
@@ -912,6 +916,7 @@
       document.getElementById('editor-container').style.display = 'block';
 
       renderModule();
+      nameUnitInAddress(moduleId);
       showPipelinePanel();
       showPreviewPanel();
       showApplyPanel();
@@ -1911,34 +1916,72 @@
     renderSegments();
   }
 
+  /**
+   * Rows handled in the open unit: those with at least one edit (any status) or an active acceptance (item 20b:
+   * edits ∪ acceptances drive the progress bar and, since IR-14, the title bar).
+   * @returns {{ handled: number, total: number }}
+   */
+  function handledCounts() {
+    const total = moduleData.segmentCount || moduleData.segments?.length || 0;
+    let handled = 0;
+    for (const seg of moduleData.segments) {
+      const edits = moduleData.edits[seg.segmentId] || [];
+      if (edits.length > 0 || moduleData.acceptances?.[seg.segmentId]) handled++;
+    }
+    return { handled, total };
+  }
+
+  /**
+   * IR-14: beside the title, not in it (layout.js builds the title bar for every page, so this page adds its own
+   * element and leaveModule removes it): how many rows are handled, and whether anything is unsaved.
+   */
+  function renderTitleStatus() {
+    const existing = document.getElementById('topbar-status');
+    const title = document.getElementById('topbar-title');
+    if (!moduleData || !title) {
+      if (existing) existing.remove();
+      return;
+    }
+    const { handled, total } = handledCounts();
+    if (total === 0) {
+      if (existing) existing.remove();
+      return;
+    }
+    let el = existing;
+    if (!el) {
+      el = document.createElement('span');
+      el.id = 'topbar-status';
+      el.className = 'topbar-status';
+      title.insertAdjacentElement('afterend', el);
+    }
+    const unsaved = unsavedCount();
+    el.textContent =
+      UI.segmentEditor.progress(handled, total) +
+      (unsaved > 0 ? ' · ' + UI.save.unsaved(unsaved) : '');
+    el.classList.toggle('has-unsaved', unsaved > 0);
+  }
+
   function renderProgress() {
     const progressEl = document.getElementById('module-progress');
     const textEl = document.getElementById('module-progress-text');
     const fillEl = document.getElementById('module-progress-fill');
     if (!progressEl || !moduleData) return;
 
-    const total = moduleData.segmentCount || moduleData.segments?.length || 0;
+    const { handled: editedCount, total } = handledCounts();
     if (total === 0) {
       progressEl.style.display = 'none';
+      renderTitleStatus();
       return;
-    }
-
-    // Count segments that have at least one edit (any status) OR an active
-    // acceptance (item 20b: edits ∪ acceptances drive the progress bar)
-    let editedCount = 0;
-    for (const seg of moduleData.segments) {
-      const edits = moduleData.edits[seg.segmentId] || [];
-      if (edits.length > 0 || moduleData.acceptances?.[seg.segmentId]) {
-        editedCount++;
-      }
     }
 
     const pct = Math.round((editedCount / total) * 100);
     textEl.textContent = UI.segmentEditor.progress(editedCount, total);
     fillEl.style.width = pct + '%';
+    renderTitleStatus();
 
-    // Color the bar based on completion
-    if (pct === 100) {
+    // Color the bar based on completion. IR-14: compare the counts, not the rounded percentage, which reached 100 one
+    // row early in a unit of 200 rows or more.
+    if (editedCount === total) {
       fillEl.style.background = 'var(--success)';
     } else if (pct > 0) {
       fillEl.style.background = 'var(--accent)';
@@ -2256,6 +2299,41 @@
    * (rebuildSkippedRow). Always returns true; the return value is kept for jumpToSegment, which used to roll back
    * a declined render.
    */
+  /** IR-14: a row's place in the whole unit, so a filter leaves gaps. Rebuilt when the unit's list changes. */
+  let placeList = null;
+  let placeMap = null;
+  function placeInUnit(segmentId) {
+    if (!moduleData) return '';
+    if (placeList !== moduleData.segments) {
+      placeList = moduleData.segments;
+      placeMap = new Map(placeList.map((s, i) => [s.segmentId, i + 1]));
+    }
+    return placeMap.get(segmentId) ?? '';
+  }
+
+  /**
+   * IR-15: once a unit has loaded, the address names it, so a reload brings it back. segment and view go when the
+   * unit changes. Only from loadModule's success path, never in leaveModule: a failed reload from an open pane leaves
+   * the unit, and F5 must still bring it back. In a try of its own, so the address can never stop a unit opening.
+   * @param {string} moduleId the unit now open
+   */
+  function nameUnitInAddress(moduleId) {
+    try {
+      const url = new URL(window.location.href);
+      const params = url.searchParams;
+      if (params.get('module') !== moduleId) {
+        params.delete('segment');
+        params.delete('view');
+      }
+      params.set('book', currentBook);
+      params.set('chapter', String(currentChapter));
+      params.set('module', moduleId);
+      if (url.href !== window.location.href) history.replaceState(history.state, '', url.href);
+    } catch (err) {
+      console.warn('The address could not name the unit:', err);
+    }
+  }
+
   function renderSegments() {
     // Whoever is typing keeps the focus and the caret: a kept pane re-installed below must not take them.
     const focused = document.activeElement;
@@ -3155,6 +3233,7 @@
     return `
         <tr class="${rowClass}" id="row-${cssId(seg.segmentId)}"${rowAttrs}>
           <td class="col-type">
+            <span class="seg-num">${placeInUnit(seg.segmentId)}</span>
             <span class="segment-type-badge ${seg.segmentType}">${seg.segmentType}</span>
             ${conflictHtml}
           </td>
@@ -4693,6 +4772,9 @@
     if (topbarTitle) {
       topbarTitle.textContent = UI.segmentEditor.title;
     }
+    // IR-14: the status beside it belonged to the unit
+    const topbarStatus = document.getElementById('topbar-status');
+    if (topbarStatus) topbarStatus.remove();
   }
 
   // ================================================================
