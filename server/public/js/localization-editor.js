@@ -782,7 +782,9 @@
         // Approve writes to 04-localized-content/, so reload the module to reflect it
         if (edShowsUnit(unit)) await edReload();
       } catch (err) {
-        alert(UI.common.errorPrefix + err.message);
+        // M3: not for a 401, whose move to sign-in has already started (htmlUtils.js); the edit still waits on the
+        // server, so nothing is lost, and an alert could only race that move.
+        if (err.status !== 401) alert(UI.common.errorPrefix + err.message);
       } finally {
         edJudging.delete(id);
         if (!done) edShowJudging(); // once it is done there is nothing more to press, also if the reload failed

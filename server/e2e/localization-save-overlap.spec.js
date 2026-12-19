@@ -1598,7 +1598,7 @@ test.describe('a unit that is left', () => {
   test('an expired sign-in: the page goes to sign-in and asks nothing when no text is unsaved', async ({
     page,
   }) => {
-    const { server, questions } = await openUnit(page, { localized: true, review: true });
+    const { server, dialogs, questions } = await openUnit(page, { localized: true, review: true });
     await box(page).fill(OLDER);
     await SENDERS['"Vista allt"'](page);
     await landedAndAnswered(page, server, [OLDER]);
@@ -1610,6 +1610,7 @@ test.describe('a unit that is left', () => {
     await page.waitForURL('**/login*');
     current = null;
     expect(questions()).toEqual([]);
+    expect(dialogs).toEqual([]); // M3: nor the approval's alert, which raced the move to sign-in as a save's did
   });
 
   test('an expired sign-in, answered to a row saved as it is: the page asks nothing and raises no alert', async ({
