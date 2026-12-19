@@ -93,6 +93,42 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-19, evening (M3 (a) built on a local branch, two commits, nothing pushed; two of the five save alerts left in place, because there the alert is the only notice that text was lost; four decisions for [USER], one of which, E2, blocks M3's PR) — RECORDS FOUR DECISIONS
+
+- **Asked, [USER], 2026-12-19:** "Yes, build M3 (a): no save-error alert when a save is answered 401, on both Pass 1 and Pass 2, test-first on its own local branch from main. Don't push."
+- **Built, local only:** branch `fix/m3-no-alert-on-401` from `main` (`7414fc87f`), two commits, not pushed.
+  - `302bdb869`: no "Villa við að vista: …" after a 401 in three places, where the page keeps the text: Pass 1's save in the open unit, Pass 1's "Vista" of the approved edits, and Pass 2's save in the open unit.
+  - `c1dc6dd49`: the same for Pass 2's approval (E3 below), in its own commit so it can be dropped.
+- **Measured before building, on `main`:** a save answered 401 starts the move to sign-in in `htmlUtils.js`, which first fires `auth-expired`; there both pages keep the open unit's unsaved text. The save's own catch then raised its alert over that move. The race, with every dialog answer delayed 300 ms: `:1615` fails 5 of 5 runs on `main` (`net::ERR_ABORTED`) and passes 5 of 5 with the save guards; `:1598` fails 5 of 5 with the save guards alone and passes 5 of 5 with the approval guard. Pass 1's tests pass 5 of 5 each with the browser's leave question answered late, so that question does not race.
+- **Checks on the branch:**
+  - each new test failed on the old pages, for the alert alone;
+  - each guard, removed by itself, turns its own test red, with the file restored from a golden copy and compared after every round;
+  - `npm test` passes;
+  - lint and the format check are clean;
+  - the full browser suite passes, the B1 calibration included.
+- **Decisions for [USER]:**
+  - **E1. A save answered 401 after the editor left its unit: the text is lost, and the alert is the only notice. Not built; the branch leaves both alerts in place.** Measured on `main`: at "Til baka", Pass 1 asks nothing, because the row's text is on its way rather than unsaved; Pass 2 asks "Þú átt óvistaðar breytingar. Viltu yfirgefa?". On both, after the move to sign-in nothing in the browser's storage holds the text. The alert still races the move on this path. Options:
+    - (a) keep the text as the unit's draft, as Pass 1 already does for a refused save's text (`keepLeftText`), then drop the alert;
+    - (b) leave it: the alert stays, and so does the race on this path;
+    - (c) drop the alert anyway, so the loss is silent.
+
+    **Recommendation: (a)**, test-first on Pass 1 before the freeze; Pass 2 is not timed, so it can follow.
+  - **E2. Blocks M3's PR: after "stay" at the browser's leave question, a later save that meets the expired sign-in says nothing.** When that first save leaves text unsaved, the browser asks whether to leave. An editor who answers "stay" keeps the page, and `htmlUtils.js` does not try sign-in again in that page. Measured on Pass 1: on `main` each later Vista raised "Villa við að vista: Authentication required"; on the branch the save is sent, is answered 401 and raises nothing, and the row only shows "Breytt". "Stay" is a likely answer, since the editor did not ask to leave. Pass 2 goes through the same `htmlUtils.js` code, but was not measured. Options:
+    - (a) once the page has stayed, let `htmlUtils.js` try sign-in again on a later 401, so each such Vista asks again;
+    - (b) keep the alert when the page did not move, which needs the same detection as (a);
+    - (c) accept it: a reload goes to sign-in.
+
+    **Recommendation: (a), added to M3's branch before its PR**, since M3 as built is what makes these saves silent. It changes `htmlUtils.js`, which every page loads.
+  - **E3. The approval's alert: a reading, built in its own commit.** M3's words were "a save". The `:1598` alert M3 named is the approval's ("Villa: …"), and it races the move to sign-in in the same way (measured above). A 401 leaves the edit waiting on the server, so nothing is lost. **Recommendation: keep `acd5f0cff`.**
+  - **E4. Other alerts a 401 can raise: found, not changed.** By reading the code: at least 12 more on Pass 1 (each "Villa: …" catch, and the two for figures) and at least 10 more on Pass 2 (each "Villa: …" catch). "Vista + Birta", beside the guarded "Vista", is one of them. None was measured. Options:
+    - (a) guard "Vista + Birta" too, in M3's branch, so the two buttons in one panel behave alike;
+    - (b) one guard for all of them, in each page's alert helper, using the same signal E2 (a) needs;
+    - (c) leave them.
+
+    **Recommendation: (a) now; (b) after the study**, since Pass 1 is the timed page.
+- **Next:** [USER] rules E1 to E4 (E2 first, since it blocks M3's PR), and says whether `fix/m3-no-alert-on-401` may be pushed as a PR. Meanwhile Claude goes on to design two's row 7 (question 8: a formula stands under the text), test-first on its own local branch.
+- **Dashboard:** rolled to this entry (roll fk).
+
 ### ⏭ 2026-12-19, morning (rows 2 and 3 found deployed, row 4 not; Claude carries on alone while [USER] is away: the protocol's sentence, IR-26, design two's rows 5 and 6, design three's IR-22 and IR-21 with the rest of IR-19, and the `:1001` test fix built on local branches; IR-21's production totals read; the cause of `:1615` found; six decisions, which [USER] then ruled all as recommended; [USER] deployed row 4 at 18:36 UTC; the eight branches opened as PRs, #1032 to #1038 and this one, none merged) — RECORDS SIX RULINGS AND A DEPLOY
 
 - **Asked, [USER], 2026-12-19:** "I'm stepping away again. After the merges, continue working as previously." Claude reads "as previously" as the overnight entry's terms: each item test-first on its own local branch from `main`; local branches and commits only, so nothing pushed, no PRs, nothing merged or deployed; a decision that needs [USER] is written down here, and the work goes on to the next item that does not depend on it.
