@@ -1220,6 +1220,76 @@
         white-space: pre-wrap;
       }
 
+      /* --- A returned row (design two, IR-11 and IR-19) --- */
+      .returned-block {
+        margin-top: 0.35rem;
+        padding: 0.4rem 0.55rem;
+        border-radius: var(--radius-md);
+        background: var(--warning-subtle, #fff6e5);
+        border-left: 3px solid var(--warning, #c98a00);
+        font-size: var(--text-xs);
+        line-height: 1.35;
+      }
+      .returned-head {
+        font-weight: 600;
+        margin-bottom: 0.2rem;
+      }
+      .returned-reason {
+        margin-bottom: 0.2rem;
+        white-space: pre-wrap;
+      }
+      .returned-words {
+        color: var(--text-secondary, #444);
+        margin-bottom: 0.35rem;
+        white-space: pre-wrap;
+      }
+      .returned-block del {
+        background: var(--danger-subtle, #fdd);
+        text-decoration: line-through;
+      }
+      .returned-block ins {
+        background: var(--success-subtle, #dfd);
+        text-decoration: none;
+      }
+      /* Past the diff's budget the two texts come whole: served struck through, proposed marked as an insertion. */
+      .returned-block .fable-diff-before {
+        background: var(--danger-subtle, #fdd);
+        text-decoration: line-through;
+      }
+      .returned-block .fable-diff-after {
+        background: var(--success-subtle, #dfd);
+        margin-top: 0.2rem;
+      }
+      /* IR-19: the open window is a column no taller than the screen allows. The text and the thread give way (each
+         scrolls in itself), so the reply box and its buttons stay in view however long both are. */
+      .discussion-dialog[open] {
+        display: flex;
+        flex-direction: column;
+      }
+      .discussion-dialog[open] > * {
+        flex: none;
+      }
+      .discussion-dialog[open] > .discussion-text,
+      .discussion-dialog[open] > .discussion-thread {
+        flex: 0 1 auto;
+        min-height: 0;
+      }
+      .discussion-text {
+        display: flex;
+        flex-direction: column;
+      }
+      /* IR-19: in the discussion window the text has a height of its own, so a long one never pushes the reply away. */
+      .returned-block.in-window {
+        margin: 0 0 0.75rem;
+        max-height: 25vh;
+        overflow-y: auto;
+        font-size: var(--text-sm);
+      }
+      .returned-en {
+        margin-bottom: 0.35rem;
+        white-space: pre-wrap;
+      }
+
       /* --- Concordance search panel --- */
       .concordance-panel {
         margin: 0.75rem 0;

@@ -297,7 +297,10 @@ The event log keeps three vocabularies apart (the served-version design, §5.10)
   propagates nothing: no propagated edit, no propagation event and no modal record. A pane with unsaved text is saved
   first, as an ordinary `editor-save`, before the button looks;
 - **the item type**, claimed by the client for each item in a save: `repetition-insert`, `term-insert`,
-  `markup-wrap`, `ai-suggestion`, `rule-suggestion`, `draft-restore`;
+  `markup-wrap`, `ai-suggestion`, `rule-suggestion`, `draft-restore`, `returned-restore`. `returned-restore` (interface
+  design two, card IR-11) is a returned row's own text put back in the box by the row's button: the editor's own work,
+  not machine help, and a whole-text assist. The server marks it `validated` only when its text is one of that editor's
+  returned texts that the save superseded;
 - **the acceptance origin** of a machine-translation acceptance: `single` or `keyboard-stream`. What each covers is
   `[PROPOSED]` (P15, item 23; decision record
   [`2026-12-13-keyboard-stream-covers-in-box-contested-rows.md`](../decisions/2026-12-13-keyboard-stream-covers-in-box-contested-rows.md)):

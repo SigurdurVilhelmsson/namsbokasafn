@@ -55,10 +55,17 @@ describe('the save and the accept read the row, not moduleData (§5.18, T23)', (
   });
 });
 
-describe('assists are recorded at their three sites and sent (§5.10)', () => {
+describe('assists are recorded at their four sites and sent (§5.10)', () => {
   it('each site adds its own item type to the pane that received it', () => {
-    expect(fnBody('insertRepetition', 'highlightQuery')).toMatch(
-      /addAssist\(\s*segmentId,[\s\S]*'repetition-insert',\s*'tm'/
+    // IR-11: the two sites that replace the whole text share putWholeText, which adds the item its caller builds.
+    expect(fnBody('putWholeText', 'insertRepetition')).toMatch(
+      /addAssist\(\s*segmentId,\s*itemFor\(text\)\s*\)/
+    );
+    expect(fnBody('insertRepetition', 'useReturnedText')).toMatch(
+      /putWholeText\(\s*segmentId,[\s\S]*'repetition-insert',\s*'tm'/
+    );
+    expect(fnBody('useReturnedText', 'highlightQuery')).toMatch(
+      /putWholeText\(\s*segmentId,[\s\S]*'returned-restore',\s*null/
     );
     expect(fnBody('insertTermFromLookup', 'wrapSelection')).toMatch(
       /addAssist\(\s*ta\._segmentId,[\s\S]*'term-insert',\s*'termbase'/

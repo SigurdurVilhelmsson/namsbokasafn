@@ -243,9 +243,17 @@ A Head Editor then marks each edit:
 A note from the Head Editor reaches you on the home page under **Breytingar óskast**, with a
 **Laga** (Fix) button. When an edit is marked **Ræða**, its row in the editor shows a
 **💬 Umræða** (Discussion) button: it opens the Head Editor's topic and the replies so far, and
-you can answer there with **Senda svar** (Send reply). Replying does not change the edit's
+you can answer there with **Senda svar** (Send reply). The window also shows the English and the
+proposed words, marked against the text now served. Replying does not change the edit's
 status — the Head Editor still decides. An edit that has a discussion cannot be deleted; revise
 it instead.
+
+In the editor, a row with your edit that was rejected or marked **Ræða** also shows you who
+returned it (*Hafnað af …*, Rejected by …, or *Spurning frá …*, Question from …), the note, and
+the words you proposed, marked against the text now served. **Nota þessa þýðingu** (Use this
+translation) puts those words back in the box, so you can correct them instead of typing them
+again. A Head Editor does not get **Opna aftur** (Reopen) on such a row with their own edit: it
+would clear the note.
 
 ### For Head Editors
 

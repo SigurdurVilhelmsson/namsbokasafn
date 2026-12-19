@@ -1645,13 +1645,12 @@
     await loadFigures(currentModuleId, { preserve: true, justSaved: { basename, note: true } });
   }
 
-  // Insert a repetition suggestion into a segment's edit box (still saved
-  // through the normal QA path — no silent auto-apply). It replaces the whole
-  // text, so a kept text asks first and, replaced, takes its notice, its block
-  // and its draft entry with it (PR1 review C10).
-  function insertRepetition(segmentId) {
-    const rep = repetitionData?.[segmentId];
-    if (!rep?.suggestion) return;
+  // Put a whole text into a segment's edit box, as a button beside the row offers it (the repetition hint's and the
+  // returned row's), still saved through the normal QA path (no silent auto-apply). It replaces the whole text, so a
+  // kept text asks first and, replaced, takes its notice, its block and its draft entry with it (PR1 review C10).
+  // `itemFor(text)` builds the save's assist item from the text as given, as insertRepetition always did (the box may
+  // normalise its line ends; the item keeps the text its source gave, which the server's check hashes).
+  function putWholeText(segmentId, text, itemFor) {
     // It replaces the pane's whole text: a kept text asks its own question, any other changed text asks
     // discardChanges (interface audit ED-18; it used to ask only about a kept text).
     if (!confirmDiscard(segmentId)) return;
@@ -1660,16 +1659,8 @@
     const ta = document.getElementById('textarea-' + cssId(segmentId));
     if (ta) {
       if (discardsKept) clearPaneState(segmentId); // the pane starts afresh, as Endurstilla leaves it
-      ta.value = rep.suggestion.is_text;
-      addAssist(
-        segmentId,
-        segmentSaveState.assistItem('repetition-insert', 'tm', Date.now(), {
-          text: ta.value, // the whole text right after the item (§5.10)
-          book: rep.suggestion.book,
-          chapter: rep.suggestion.chapter,
-          moduleId: rep.suggestion.module_id,
-        })
-      );
+      ta.value = text;
+      addAssist(segmentId, itemFor(text));
       ta.dispatchEvent(new Event('input', { bubbles: true }));
       // The new text is in the box: the preview above it is drawn now, not by the input's timer, so the box stands
       // where it stays when it is shown (IR-05). refreshSuggestionView draws only a row with suggestions.
@@ -1680,6 +1671,31 @@
       showOpenBox(segmentId);
       if (discardsKept) saveDraft(); // the draft holds the new text now, not the kept one (PR1 review C12)
     }
+  }
+
+  // Insert a repetition suggestion into a segment's edit box.
+  function insertRepetition(segmentId) {
+    const rep = repetitionData?.[segmentId];
+    if (!rep?.suggestion) return;
+    putWholeText(segmentId, rep.suggestion.is_text, (text) =>
+      segmentSaveState.assistItem('repetition-insert', 'tm', Date.now(), {
+        text, // the whole text right after the item (§5.10)
+        book: rep.suggestion.book,
+        chapter: rep.suggestion.chapter,
+        moduleId: rep.suggestion.module_id,
+      })
+    );
+  }
+
+  // IR-11: put the reader's own returned words back in the box, to correct them instead of typing them again. The save
+  // lists a returned-restore item with the text, so the words typed in the first round are not counted again.
+  function useReturnedText(segmentId) {
+    const latestEdit = moduleData?.edits?.[segmentId]?.[0];
+    const acceptance = moduleData?.acceptances?.[segmentId] || null;
+    if (!ownReturnedEdit(latestEdit, acceptance)) return;
+    putWholeText(segmentId, latestEdit.edited_content, (text) =>
+      segmentSaveState.assistItem('returned-restore', null, Date.now(), { text })
+    );
   }
 
   // ================================================================
@@ -2391,6 +2407,78 @@
     );
   }
 
+  // ================================================================
+  // RETURNED ROWS (design two, IR-11 and IR-19)
+  // ================================================================
+
+  /**
+   * IR-11 (design two, questions 3 to 5): the reader's own row whose newest edit a head editor rejected or questioned,
+   * on a row with no active acceptance. Its block (who returned it, why, the proposed words and the button that puts
+   * them back) is drawn exactly where this is true, and "Opna aftur" is withheld exactly there (question 5: on your
+   * own returned row it would erase the reason). One predicate for both, so the two never disagree.
+   */
+  function ownReturnedEdit(latestEdit, acceptance) {
+    return returnedEdit(latestEdit, acceptance) && latestEdit.editor_username === userName;
+  }
+
+  /**
+   * A row's newest edit, rejected or questioned and not applied, on a row with no active acceptance (design two §7.4):
+   * the condition for the returned block wherever it is drawn. The discussion window (IR-19) is every reader's
+   * (§C210), so it asks only this; the row's block and its button ask ownReturnedEdit.
+   */
+  function returnedEdit(latestEdit, acceptance) {
+    return (
+      !!latestEdit &&
+      (latestEdit.status === 'rejected' || latestEdit.status === 'discuss') &&
+      !latestEdit.applied_at &&
+      !acceptance
+    );
+  }
+
+  /** The returned words marked against the served text, by edit id; rebuilt only when either text changes. */
+  const returnedDiffCache = new Map();
+
+  /**
+   * The proposed words marked against the served text: seg.is, never baselineTextFor (a returned edit is not in flight,
+   * so that would give seg.is anyway, and design two §7.4 forbids a seventh call). wordDiffLib escapes every token and,
+   * past its cell budget, gives the two texts whole.
+   */
+  function returnedDiffHtml(seg, edit) {
+    const before = typeof seg.is === 'string' ? seg.is : '';
+    const after = typeof edit.edited_content === 'string' ? edit.edited_content : '';
+    const hit = returnedDiffCache.get(edit.id);
+    if (hit && hit.before === before && hit.after === after) return hit.html;
+    const html = window.wordDiffLib.comparisonHtml(before, after);
+    returnedDiffCache.set(edit.id, { before, after, html });
+    return html;
+  }
+
+  /**
+   * One block for the row and the discussion window (design two §7.4). In the row: who returned it, the reason, the
+   * proposed words marked, and the button that puts them back. In the window: the English and the marked words (the
+   * window's own topic line already names who asked and why). Every value is escaped, so it is set with innerHTML.
+   */
+  function returnedBlockHtml(seg, edit, { inWindow = false, button = true } = {}) {
+    const words = `<div class="returned-words">${returnedDiffHtml(seg, edit)}</div>`;
+    if (inWindow) {
+      // The English as the row's English cell renders it (renderMarkdownPreview escapes first).
+      return `<div class="returned-block in-window"><div class="returned-en">${renderMarkdownPreview(seg.en || '')}</div>${words}</div>`;
+    }
+    const who = edit.reviewer_username || UI.discussion.reviewerFallback;
+    const head =
+      edit.status === 'discuss' ? UI.returnedRow.questionFrom(who) : UI.returnedRow.rejectedBy(who);
+    const reason = edit.reviewer_note
+      ? `<div class="returned-reason"><strong>${escapeHtml(UI.returnedRow.reasonLabel)}</strong> ${escapeHtml(edit.reviewer_note)}</div>`
+      : '';
+    return `
+          <div class="returned-block">
+            <div class="returned-head">${escapeHtml(head)}</div>
+            ${reason}
+            ${words}
+            ${button ? `<button type="button" class="btn btn-sm btn-secondary" data-action="useReturnedText" data-segment-id="${escapeHtml(seg.segmentId)}">${escapeHtml(UI.returnedRow.useButton)}</button>` : ''}
+          </div>`;
+  }
+
   /** The served segment, only if it has suggestions; null otherwise. */
   function suggestionSegment(segmentId) {
     const seg = moduleData?.segments?.find((s) => s.segmentId === segmentId);
@@ -2553,6 +2641,7 @@
     rejectSuggestionGroup,
     toggleFableComparison,
     insertRepetition,
+    useReturnedText,
     openEditPanel,
     saveEdit,
     propagateSegment,
@@ -2895,6 +2984,12 @@
     const isPublished = !!(latestEdit && latestEdit.status === 'approved' && latestEdit.applied_at);
     const canEdit = segmentEditAllowed(latestEdit);
 
+    // IR-11: the reader's own returned row says who returned it, why, and what was proposed (design two, row 4). Its
+    // button is drawn where the row's edit button is (canEdit; for a returned row that is always, today).
+    const returnedHtml = ownReturnedEdit(latestEdit, acceptance)
+      ? returnedBlockHtml(seg, latestEdit, { button: canEdit })
+      : '';
+
     // G1.23: a row without suggestions gets renderMarkdownPreview(displayIs) and no ruling lines, as before.
     // The suggestion buttons appear only where the row offers editing (spec §7).
     const suggestionView = suggestionDisplay(seg, displayIs, paneAssists(seg.segmentId), {
@@ -2951,9 +3046,11 @@
           ${
             // Stale discuss/rejected rows: a head-editor can reopen the edit for
             // fresh review without waiting for the editor to submit a new revision.
+            // Not on the reader's own returned row: there it would erase the reason (design two, question 5).
             isHeadEditor &&
             (latestEdit.status === 'discuss' || latestEdit.status === 'rejected') &&
-            !latestEdit.applied_at
+            !latestEdit.applied_at &&
+            !ownReturnedEdit(latestEdit, acceptance)
               ? `
             <button class="btn btn-sm btn-reopen" data-action="reopenEdit" data-edit-id="${latestEdit.id}" style="margin-top: 0.25rem;" title="${UI.tooltips.reopenEdit}">
               &#8634; Opna aftur
@@ -3064,6 +3161,7 @@
             ${fableFlagHtml}
             ${termIssuesHtml}
             ${repetitionHint}
+            ${returnedHtml}
             <div class="edit-panel" id="edit-${cssId(seg.segmentId)}">
               <div class="preview-panel" id="preview-${cssId(seg.segmentId)}"></div>
               <div class="format-toolbar">
@@ -4030,6 +4128,22 @@
     return null;
   }
 
+  /**
+   * IR-19: the window's returned block for `edit`, or '' when the edit is not its row's newest returned edit (the
+   * window then shows what it showed before: the topic and the thread).
+   */
+  function discussionTextHtml(edit) {
+    if (!edit || !moduleData) return '';
+    const latest = moduleData.edits?.[edit.segment_id]?.[0];
+    if (!latest || latest.id !== edit.id) return '';
+    if (!returnedEdit(latest, moduleData.acceptances?.[edit.segment_id] || null)) return '';
+    const seg = moduleData.segments.find((s) => s.segmentId === edit.segment_id);
+    return seg ? returnedBlockHtml(seg, latest, { inWindow: true }) : '';
+  }
+
+  /** The HTML the discussion window's text holds now (IR-19); null before the window is first drawn. */
+  let shownDiscussionText = null;
+
   function discussionDialog() {
     let dlg = document.getElementById('discussion-dialog');
     if (dlg) return dlg;
@@ -4039,6 +4153,7 @@
     dlg.innerHTML = `
       <h3>${escapeHtml(UI.discussion.heading)}</h3>
       <div class="discussion-topic"></div>
+      <div class="discussion-text"></div>
       <ol class="discussion-thread"></ol>
       <textarea id="discussion-reply" rows="3" placeholder="${escapeHtml(UI.discussion.replyPlaceholder)}"></textarea>
       <div class="discussion-actions">
@@ -4061,6 +4176,15 @@
       who,
       document.createTextNode(': ' + ((edit && edit.reviewer_note) || UI.discussion.noTopic))
     );
+    // IR-19: the text the discussion is about, the English and the proposed words marked. Every value in the block is
+    // escaped (returnedBlockHtml), so it goes in through innerHTML.
+    // Written only when it changes: the thread's load renders the window again, and a long text's box scrolls, so the
+    // browser may have focused it when the window opened; writing it again would drop the focus to the page behind.
+    const textHtml = discussionTextHtml(edit);
+    if (textHtml !== shownDiscussionText) {
+      dlg.querySelector('.discussion-text').innerHTML = textHtml;
+      shownDiscussionText = textHtml;
+    }
 
     const list = dlg.querySelector('.discussion-thread');
     list.textContent = '';
@@ -4097,6 +4221,8 @@
     dlg.querySelector('#discussion-reply').value = '';
     renderDiscussion(dlg, findEditById(editId), null);
     if (!dlg.open) dlg.showModal();
+    // The reply box takes the focus, as it did before IR-19: a long text's box scrolls, and the browser would focus it.
+    dlg.querySelector('#discussion-reply').focus();
     try {
       await loadDiscussion(dlg, editId);
     } catch (err) {
