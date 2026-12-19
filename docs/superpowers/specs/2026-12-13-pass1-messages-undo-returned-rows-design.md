@@ -1,8 +1,9 @@
 # Pass 1 editor: messages, undo, returned rows and finding your way (IR-10, IR-11, IR-13 to IR-19)
 
 > **Proposed 2026-12-13, and approved by [USER] on 2026-12-18 with approach 1 of §5: yes to questions 1, 3, 4, 5
-> and 7 in §6, and the IR-11 and IR-16 wordings as written. Questions 2, 6 and 8, and the wordings for IR-14 and IR-15,
-> are not answered yet.** Status lives in the register
+> and 7 in §6, and the IR-11 and IR-16 wordings as written. On 2026-12-19 [USER] answered the rest as recommended:
+> yes to questions 2 and 8, question 6 after the study, and the IR-14 and IR-15 wordings as written.**
+> Status lives in the register
 > (`docs/plans/2026-07-21-post-item17-followup-campaign.md`). [USER] answered "Design it now" to each of these cards on
 > 2026-12-12. It follows [the first design](2026-12-13-pass1-rows-box-keys-design.md) (IR-01 to IR-09, and IR-12) and is
 > built after it.
