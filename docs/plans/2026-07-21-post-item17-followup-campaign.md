@@ -93,7 +93,7 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
-### ⏭ 2026-12-20, mid-morning (V13 to V17 ruled as recommended; V17 (b) built on IR-28's names branch, nothing pushed) — RECORDS A RULING
+### ⏭ 2026-12-20, mid-morning (V13 to V17 ruled as recommended; V17 (b) built on IR-28's names branch; rows 7 to 9, IR-30 and IR-28 out as PRs #1041 to #1046) — RECORDS A RULING
 
 - **[USER]'s rulings, 20 December**, on the morning entry's questions: **V13 to V17, all as recommended.**
   - **V13 (a):** the three Framvinda faults the approved design leaves out (the English tooltip "Faithful file exists"; a badge that counts every line while the list stops at 15; a pending review counted twice) wait until after the study.
@@ -106,7 +106,8 @@
   - **Checks:** Pass 2's nine browser specs pass (312, 1 skipped); `npm test` on `199b6aa49`, in a clean worktree, 802 files, exit 0 (09:07 to 09:21 UTC). Not re-run: the merged run with rows 7 to 9 and IR-30, which carried IR-28's names before this commit.
 - **Still open:** V1 to V12 (the night and early-morning entries below), and the approval's press time on #1040.
 - **Production is still on `7414fc87f`** (checked 09:22 UTC, read-only: clean tree, 17 stashes, `ritstjorn.service` active, health ok). `main` `66c8939e0` waits for [USER]'s deploy.
-- **Next:** [USER]'s answers on V1 to V12. Then rows 7 to 9, IR-30, IR-28's numbers and IR-28's names out as PRs, in that order; V17 no longer blocks IR-28's. On the build side, design three's order 6, IR-24 (the count on the cards and Heim), test-first on its own local branch, on IR-28's names; V12 (b) would change its count.
+- **Out as PRs, 20 December (at [USER]'s word; none merged):** row 7 #1041, row 8 #1042, row 9 #1043, IR-30 #1044, IR-28's numbers #1045 and IR-28's names #1046, in that order, at the heads named above; this register is the docs-only PR after them. Rows 8 and 9 are stacked on row 7, and IR-28's names on its numbers; each targets `main`, so it shows the commits below it until those merge. **Row 9 (#1043) waits for V8 before it merges.**
+- **Next:** [USER]'s answers on V1 to V12, and the merges in that order. On the build side, design three's order 6, IR-24 (the count on the cards and Heim), test-first on its own local branch, on IR-28's names; V12 (b) would change its count.
 - **Dashboard:** rolled to this entry.
 
 ### ⏭ 2026-12-20, morning (design three's IR-28, the names, built on a local branch, four commits on IR-28's numbers; V13 to V17 for [USER]) — RECORDS NO RULING
