@@ -74,7 +74,8 @@ A **unit** is one module file (the development plan, "Words used"). The populati
   units, one per chapter, each holding one segment (the chapter's title).
 - **The population is the 134 module files outside chapters 1 and 2:** 120 in chapters 3–21, 1 in chapter 0 (the
   preface) and 13 appendices. This is the contract's 134 (the development plan counts 149 module files, less the 15 of
-  chapters 1–2).
+  chapters 1–2). **The study counts 133 of them, the preface left out:** the editor opens no chapter 0 and no one can
+  be assigned it, because G1.13 closes chapter 0 on purpose (its design's §3 and §6.6) ([USER], 2026-12-19, N4).
 - **Chapters 1 and 2** (15 units) are captured and reported as their own stratum (P9).
 - **The 21 `chapter-metadata` units** are not module files, so they are outside the 134. How they are reported is a
   proposal: `[PROPOSED]` (P15, item 12).
@@ -189,10 +190,10 @@ segment shows.
 
 **Outputs** (the development plan, §4.1, "Two distance outputs"):
 1. **The contract figure:** the distance from pure to final over every segment of any origin, computed for each of
-   the 134 units, with the final text taken at the end-of-editing tag. It reports *n complete of 134*, plus the
-   reviewed share of the rest. The per-unit values are computed, but published only as aggregates under the cell rule
-   (P10): each unit has one owner, so a per-unit figure would point at an editor, and the contract publishes results
-   only in aggregate (P1).
+   the 133 units the study counts (P2: the preface left out), with the final text taken at the end-of-editing tag.
+   It reports *n complete of 133*, plus the reviewed share of the rest. The per-unit values are computed, but
+   published only as aggregates under the cell rule (P10): each unit has one owner, so a per-unit figure would point
+   at an editor, and the contract publishes results only in aggregate (P1).
 2. **The research decomposition,** by origin and segment type:
    - pure → served, served → final and pure → final;
    - hand effort, measured from the text after the last whole-text assist (P7);
