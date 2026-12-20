@@ -93,6 +93,35 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-20, end of day, later (§C307 A4 and A6 (c) and (d) built locally and stacked on `bd9f45107`; every check passes on each) — RECORDS NO RULING
+
+- **Built, in §C307's order, each on its own branch and test-first. Both are local, not pushed:**
+  - **A4, labels:** `feat/a4-labels` at `82451b980`, on `bd9f45107`.
+    - The edit box is named "Íslenski textinn". U is named and titled "Undirstrikað". Subscript and superscript are named by their titles' words, so no two of the six toolbar buttons share a name.
+    - A row's English cell, and the English in the discussion window, carry `lang="en"`. "Engin enska" stays Icelandic.
+    - Framvinda's book list is named "Bók", the segment editor's own label.
+  - **A6 (c) and (d):** `feat/a6cd-preview-error-and-box` at `721999c37`, on A4.
+    - (c) A preview that fails to render answers one short line, "Ekki tókst að sýna forskoðun.", and no part of the error, which can hold a server path; the log keeps the detail.
+    - (c) The page shows the preview's own 404 line, and that short line for anything else. A guard's 401 or 403 and the app's own 500 carry English. The badge takes its "failed" style.
+    - (d) The edit box and the coloured copy under it share a padding of their own. At rest the box has its border, which focus still recolours, and a background, with the same rounded corners. The colours are today's tokens; A3 changes the palette.
+- **Checks on each commit:**
+  - A4: 7 browser tests, 6 failed on the old code; the seventh guards "Engin enska". 9 mutants, one per attribute, each killed.
+  - A6: 3 unit tests (2 failed on the old code) and 10 browser tests (7 failed on A4's code, 2 more on mutants). 10 mutants, each killed by the test meant for it.
+  - On each: `npm test`, lint, the format check, the full browser suite, the B1 calibration and `docs:check` pass. A6's last change, trusting only the 404's line, ran with its own spec and the preview spec; the full suites run again on the stack's tip.
+- **Found while testing A6 (d):** the box's border colour has a transition, so a style read at once after focus or blur reads a colour on the way. A transparent border passed that way until a mutant that removed the border survived; the measurement now waits for the transitions.
+- **The pace, for W6, by the clock:**
+  - A4: 19:44:45 to 20:20:54 UTC. A6: 20:21:10 to 20:56:56 UTC, and its change to the 404 at about 21:01.
+  - About 24 minutes of each was the full suites.
+  - §C307 sizes A4 at 0.5 and A6 at 0.5, of which (c) and (d) are a part.
+- **For [USER]:**
+  - Claude's wording: "Íslenski textinn" (the edit box), "Undirstrikað" (U) and "Ekki tókst að sýna forskoðun." (the failed preview).
+  - Seen and left, as outside A4: B, I and T are named by their letters; the category list is named only by its title and the note field only by its placeholder; Framvinda's refresh button is named by its symbol. The Icelandic tooltips of the chips inside an English cell are now read as English, like the cell.
+- **A1 is next, and it adds one key to the unit's answer.** The answer's top-level keys are an allowlist in T17's research-boundary test (`researchBoundary.test.js`). A1's "may write in this chapter" goes there on purpose, as V16's key did, and will be listed for [USER] when A1 is built. The verdict comes from the one predicate the chapter guard uses, not a second copy.
+- **Next:**
+  - [USER]: W6 and §7's four questions (§C307); the three wordings above; when A4 and A6 go out as PRs.
+  - Claude: A1, stacked on A6; then A2 under W3 (a).
+- **Dashboard:** rolled to this entry (roll gi).
+
 ### ⏭ 2026-12-20, end of day (`bd9f45107` deployed: #1040 and #1049 are live; every check passes) — RECORDS NO RULING
 
 - **Merged on [USER]'s word** ("Merge #1040 then #1049 into main as soon as their CI passes, re-checking CI on main after each"). Each waited for all four of its checks (audit, lint, test, e2e), and CI on `main` passed on each merge commit (Security Audit, Lint, Tests):
