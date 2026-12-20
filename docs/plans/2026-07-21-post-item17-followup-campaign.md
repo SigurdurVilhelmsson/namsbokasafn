@@ -93,6 +93,19 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-20, mid-afternoon (the dashboard trimmed, roll gb; IR-28 on `main` already does part of IA-8 and PR-01, not deployed) — RECORDS NO RULING
+
+- **Asked by [USER]:** "Review and trim the track dashboard artifact".
+- **Found while trimming, in the code:** IR-28, merged as #1045 and #1046 and not deployed, already does part of two items this register still lists as not built.
+  - IA-8's first half and PR-01's English lines: Framvinda's three attention lines are Icelandic on `main` ("…: 1 hafnað", "…: 1 í umræðu", "…: bíður yfirlestrar"; IR-28's names, slice 4, `00140abcf`). Production, on `7414fc87f`, still builds the English ones.
+  - Framvinda's "Samþ." now counts each reviewed row once, as the unit's badge does (IR-28's numbers, `6b7bc1d86`). This may be what IA-8 meant by "what its badge counts"; it was not checked against the 2026-12-06 note.
+  - Not checked: PR-01's "one edit in discussion is listed twice". It stays open, with IA-10 on the other pages and IA-11.
+- **Dashboard:** roll gb trims every task row to where it stands, what is next and what is yours; the history stays in this register.
+  - s32 and o23 cite this entry.
+  - o28 is dropped: W2 (the early-afternoon entry) took its four colours into A3, so s34 carries them.
+  - The roll now asserts caps: task titles 480 characters, task sources 160, gate notes 320, deadline lines 200.
+- **Not pushed:** this entry is local on `docs/register-2026-12-20-row7`, above `801b8da14`, which #1047 carries.
+
 ### ⏭ 2026-12-20, afternoon (#1041 to #1046 merged in order, CI on `main` green after each; `main` is `a2b7d896f`, not deployed) — RECORDS NO RULING
 
 - **Merged on [USER]'s word** ("Start merging the PRs when appropriate in your plan"), in row order. Each merge waited for CI on `main` to pass for the one before: Lint, Security Audit, and Tests, which runs the unit suite, the browser suite and the B1 calibration.
