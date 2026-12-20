@@ -93,6 +93,43 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-20, before midnight (§C307 A1 built locally and stacked on A6; every check passes on it) — RECORDS NO RULING
+
+- **Built:** A1, read-only for an unassigned chapter. `feat/a1-read-only-unassigned` at `2c0b225f2`, on A6 (`721999c37`). Local, not pushed.
+  - The unit's answer now carries `mayWrite`, from the one rule the write guards use (`bookAccessVerdict` and `bookOpenTo`). A verdict that fails serves the unit read-only.
+  - Where it says false, the page shows "Þú getur lesið þennan kafla en ekki breytt honum." above the rows, and none of these actions, each of which the server refuses that reader:
+    - no Breyta, ✓, "Merkja sem lokið" or "Nota þessa þýðingu", and no edit or acceptance by key;
+    - no head editor's action on a row, no revoke of another reader's acceptance, no review bar.
+  - The apply and pipeline panels and the version history's restore are left as they were, though the server refuses them too (item 5).
+  - Stored drafts, segment and figure, stay stored. The server's own checks are unchanged.
+  - `mayWrite` is now in T17's allowlist (`researchBoundary.test.js`), as the entry below said it would be.
+- **Checks on the commit:**
+  - Unit: `unitMayWrite.test.js`: the eight write routes' guards, 12 readers for whom the answer and the guards agree, the 503, and a verdict that fails.
+  - Browser: `a1-read-only.spec.js`, 19 tests, each read-only case paired with a control.
+  - 24 mutants (7 server, 17 page), each caught.
+  - `npm test`, lint, the format check, `docs:check`, the full browser suite and the B1 calibration pass.
+- **What A1 changed in the suite, and why:**
+  - The suite's everyday sign-ins are readers the server does not let write: the default editor has no users row (chemistry), and the default head editor works in the fixture book, which is closed to editors.
+  - 21 browser tests and one calibration case drove an edit pane with them and answered every write themselves. They now say the reader may write, through one helper, or sign in as an admin. Four unit pins moved with the code.
+  - A temporary census of every test whose page opened read-only found none passing for the wrong reason.
+- **The pace, for W6, by the clock:** A1: 21:04:48 to 23:33:45 UTC, about 2½ hours, against §C307's size of 1.
+  - The full suites took over an hour of it: three runs timed at 63 minutes together, and two earlier runs not timed.
+  - The first run found that the suite's sign-ins are readers. A review then found the row actions above.
+- **For [USER]:**
+  1. **The research modes `review` and `unassigned` now hold reading only, for an editor who is not the book's head editor.**
+     - A1 gives such an editor no edit pane in a chapter they do not hold, so the B1 calibration's review and unassigned visits now read (keys outside a box).
+     - The modes are still stamped from the chapter's holders.
+     - A calibrated case that types in `review` mode would need a reader who may write there, such as a head editor of the calibration book.
+  2. **Left in place, because the server allows them:** a reader who may not write can still revoke their own acceptance and answer a discussion (§C210 lets anyone on the page answer). Remove them too?
+  3. **Now out of reach:** withdrawing one's own pending edit went through the edit pane. A reader who may not write can no longer do it from the page, though the server allows it.
+  4. **The banner's wording**, with a period added: "Þú getur lesið þennan kafla en ekki breytt honum." It also shows in the appendices, which are not a "kafli". Word it differently there?
+  5. **Hide the apply and pipeline panels and the version history's restore too?** On a book closed to editors a head editor still sees them, and the server refuses them. They follow IR-09's own fields; a4-coverage's "head-editor sees both" pins that, and would move to an admin or a book open to editors.
+  6. **For later specs:** the default editor and head-editor sign-ins now read. A spec that opens an edit pane with them needs `e2e/helpers/unit-answer.js` or an admin.
+- **Next:**
+  - [USER]: W6 and §7's four questions (§C307); the wordings here and in the entry below; items 1 to 5 above; when A4, A6 and A1 go out as PRs.
+  - Claude: A2 under W3 (a), stacked on A1.
+- **Dashboard:** rolled to this entry (roll gj).
+
 ### ⏭ 2026-12-20, end of day, later (§C307 A4 and A6 (c) and (d) built locally and stacked on `bd9f45107`; every check passes on each) — RECORDS NO RULING
 
 - **Built, in §C307's order, each on its own branch and test-first. Both are local, not pushed:**
