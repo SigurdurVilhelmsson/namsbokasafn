@@ -12,6 +12,10 @@ missing before you write it"). Another session was changing the editor while thi
 Make the interface simple, easy to read and easy to understand. Earlier design decisions do not bind
 the relaunch, which is a couple of weeks away; rearranging and redesigning are allowed.
 
+**[USER], 2026-12-20: "I want to focus on usability in the editor, not aesthetics."** The palette
+change in §3.3 is there for legibility and clear signals, not looks. Do not spend plan time on visual
+polish beyond it.
+
 **[USER]'s priorities for the plan (2026-12-20):**
 
 | Phase | Content | When |
@@ -72,12 +76,25 @@ stacked buttons.
 2. **No browser pop-ups for errors.** Show save and load errors in the page, next to the paragraph,
    in an `aria-live` region, saying what to do next. Find every `alert(`/`confirm(` in the editor's
    scripts and decide each one.
-3. **Text size and contrast** (`server/public/css/common.css` tokens). Body `--text-base` is 14 px;
-   small text 13 and 12 px; row tags 10 px. Move reading text to 16–17 px. Contrast fails 149 times on
-   the editor page (axe): secondary grey `#9a938a` on `#faf7f2` is 2.8:1; active-menu rust `#a85e2d`
-   on `#f2e8de` is 4.0:1. Measured replacements: `#6e675e` (5.2:1 on `#faf7f2`, 4.6:1 on `#f2e8de`)
-   and `#8f4b20` (5.4:1 on `#f2e8de`). Keep the lighter rust for large headings and fills. Re-run axe
-   after; the login page (dark) has 8 failures of its own.
+3. **Text size, contrast and a neutral palette** (`server/public/css/common.css` tokens). Body
+   `--text-base` is 14 px; small text 13 and 12 px; row tags 10 px. Move reading text to 16–17 px.
+   Contrast fails 149 times on the editor page (axe), e.g. secondary grey `#9a938a` on `#faf7f2` is
+   2.8:1 and active-menu rust `#a85e2d` on `#f2e8de` is 4.0:1.
+   **[USER] 2026-12-20: replace the warm beige/rust scheme with a neutral white/grey/blue one**, the
+   scheme the mockup uses. Contrast measured (WCAG ratio):
+
+   | Role | Value | Contrast |
+   |---|---|---|
+   | Text | `#1f2328` on `#ffffff` | — |
+   | Secondary text | `#57606a` | 6.4:1 on white, 6.0:1 on the panel grey |
+   | Panels, toolbar | `#f6f8fa` | — |
+   | Borders, dividers | `#d0d7de` | — |
+   | Accent (primary button, focus, open paragraph, links) | `#1f5fbf` | 6.1:1 on white; white text on it 6.1:1 |
+   | Open-paragraph tint | `#eaf1fb` | accent on it 5.4:1 |
+
+   Keep green, amber and red only for status (done, changed, error), each paired with a word or icon.
+   Use the sans font for all UI text; the serif headings go. Rust may stay in the logo only. Re-run
+   axe after; the login page (dark) has 8 failures of its own, and the dark theme needs its own pass.
 4. **Labels.** The editing `<textarea>` has no label; the Framvinda book `<select>` has none; toolbar
    button "U" has no name; subscript and superscript both read "x2". Add `aria-label`s. Mark the
    English column `lang="en"` (no `lang="en"` exists in the editor today).
