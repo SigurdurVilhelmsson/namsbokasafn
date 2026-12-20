@@ -498,7 +498,7 @@
       document.getElementById('stat-segments-approved').textContent =
         formatNum(s.segmentsApproved);
       document.getElementById('stat-segments-edited').textContent =
-        formatNum(Math.max(0, s.segmentsEdited - s.segmentsApproved));
+        formatNum(s.segmentsHandled - s.segmentsApproved);
       document.getElementById('stat-percent').textContent =
         s.percentComplete + '%';
 
@@ -533,8 +533,7 @@
       var listEl = document.getElementById('chapter-list');
       listEl.innerHTML = data.chapters.map(function(ch) {
         var label = chapterLabel.compact(ch.chapter);
-        var pctApproved = ch.segmentsTotal > 0
-          ? Math.round(ch.segmentsApproved / ch.segmentsTotal * 100) : 0;
+        var pctApproved = percentDone(ch.segmentsApproved, ch.segmentsTotal);
         var pctEdited = ch.segmentsTotal > 0
           ? Math.round(ch.segmentsEdited / ch.segmentsTotal * 100) : 0;
         var pctColor = pctApproved >= 100 ? 'var(--success)'
@@ -580,8 +579,7 @@
       document.getElementById('detail-editor-link').href =
         '/editor?book=' + progressData.book + '&chapter=' + (chapterNum === -1 ? 'appendices' : chapterNum);
 
-      var pct = ch.segmentsTotal > 0
-        ? Math.round(ch.segmentsApproved / ch.segmentsTotal * 100) : 0;
+      var pct = percentDone(ch.segmentsApproved, ch.segmentsTotal);
       document.getElementById('detail-modules').textContent = ch.modules;
       document.getElementById('detail-segments').textContent = formatNum(ch.segmentsTotal);
       document.getElementById('detail-approved').textContent = formatNum(ch.segmentsApproved);
@@ -593,8 +591,7 @@
       // Module table
       var tbody = document.getElementById('detail-modules-body');
       tbody.innerHTML = (ch.moduleDetails || []).map(function(mod) {
-        var modPct = mod.segmentCount > 0
-          ? Math.round(mod.segmentsApproved / mod.segmentCount * 100) : 0;
+        var modPct = percentDone(mod.segmentsApproved, mod.segmentCount);
         var barColor = mod.status === 'complete' ? 'var(--success)'
           : mod.status === 'in-progress' ? 'var(--info)' : 'var(--bg-elevated)';
 
@@ -620,7 +617,7 @@
             '<span class="module-bar-pct">' + modPct + '%</span>' +
           '</div></td>' +
           '<td class="num">' + mod.segmentCount + '</td>' +
-          '<td class="num">' + mod.segmentsEdited + '</td>' +
+          '<td class="num">' + mod.segmentsHandled + '</td>' +
           '<td class="num">' + mod.segmentsApproved + '</td>' +
           '<td><span class="status-badge ' + statusClass + '">' + statusLabel + '</span></td>' +
           '<td><a href="' + editorUrl + '" class="btn btn-sm btn-secondary" style="padding:2px 8px;font-size:11px">Opna</a></td>' +
@@ -728,6 +725,13 @@
     // ========================================================================
     // UTILITIES
     // ========================================================================
+
+    // IR-28: a whole percentage that reaches 100 only when every row is done, so 201 of 202 reads 99%.
+    function percentDone(done, total) {
+      if (!(total > 0)) return 0;
+      if (done >= total) return 100;
+      return Math.min(99, Math.round(done / total * 100));
+    }
 
     function formatNum(n) {
       return n != null ? n.toLocaleString('is-IS') : '-';

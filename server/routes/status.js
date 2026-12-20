@@ -955,6 +955,8 @@ router.get('/:book/editorial-progress', requireAuth, (req, res) => {
     // `complete` in summary.modulesComplete but `not-started` here — same
     // JSON payload, same page.
     const reviewedByModule = segmentEditorService.getReviewedSegmentsByModule(book);
+    // IR-28: the rows handled (any edit or an active acceptance), as the unit's own progress bar counts them.
+    const handledByModule = segmentEditorService.getHandledSegmentsByModule(book);
 
     // 3. Get pending reviews
     const pendingReviews = segmentEditorService.getPendingModuleReviews(book);
@@ -976,6 +978,7 @@ router.get('/:book/editorial-progress', requireAuth, (req, res) => {
       const chProgress = progress.chapters[chapterNum] || {
         approvedSegments: 0,
         editedSegments: 0,
+        handledSegments: 0,
         totalSegments: 0,
         percentComplete: 0,
       };
@@ -991,7 +994,6 @@ router.get('/:book/editorial-progress', requireAuth, (req, res) => {
         const review = reviewLookup[chapterNum]?.[mod.moduleId];
 
         const edited = edits ? edits.segments_edited : 0;
-        const approved = edits ? edits.approved : 0;
         const rejected = edits ? edits.rejected : 0;
         const pending = edits ? edits.pending : 0;
         const discuss = edits ? edits.discuss : 0;
@@ -1000,6 +1002,7 @@ router.get('/:book/editorial-progress', requireAuth, (req, res) => {
         // (same UNION as getEditorialProgress), so per-module/per-chapter status
         // agrees with the book-wide summary. Was edits-only (approved >= segCount).
         const reviewed = reviewedByModule[chapterNum]?.[mod.moduleId] || 0;
+        const handled = handledByModule[chapterNum]?.[mod.moduleId] || 0;
         let status = 'not-started';
         if (reviewed >= segCount && segCount > 0) {
           status = 'complete';
@@ -1027,7 +1030,10 @@ router.get('/:book/editorial-progress', requireAuth, (req, res) => {
           hasFaithful: mod.hasFaithful,
           segmentCount: segCount,
           segmentsEdited: edited,
-          segmentsApproved: approved,
+          // IR-28: the reviewed rows, as the badge counts them (an approved edit or an active acceptance, each row
+          // once), where this used to count approved edit records.
+          segmentsApproved: reviewed,
+          segmentsHandled: handled,
           pending,
           rejected,
           discuss,
@@ -1045,6 +1051,7 @@ router.get('/:book/editorial-progress', requireAuth, (req, res) => {
         segmentsTotal: chProgress.totalSegments,
         segmentsEdited: chProgress.editedSegments,
         segmentsApproved: chProgress.approvedSegments,
+        segmentsHandled: chProgress.handledSegments,
         percentComplete: chProgress.percentComplete,
         modulesComplete: chModulesComplete,
         modulesInProgress: chModulesInProgress,
@@ -1061,6 +1068,7 @@ router.get('/:book/editorial-progress', requireAuth, (req, res) => {
         totalSegments: progress.summary.totalSegments,
         segmentsEdited: progress.summary.editedSegments,
         segmentsApproved: progress.summary.approvedSegments,
+        segmentsHandled: progress.summary.handledSegments,
         modulesComplete: progress.summary.modulesComplete,
         modulesInProgress: totalModulesInProgress,
         modulesNotStarted: totalModulesNotStarted,
