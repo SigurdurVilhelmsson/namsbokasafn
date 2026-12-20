@@ -418,6 +418,10 @@ const UI = {
     progress: function (edited, total) {
       return edited + '/' + total + ' bútar afgreiddir';
     },
+    // IR-15 (design two, row 8): the row where the editor stopped, by its place in the unit ([USER] 2026-12-19, N5)
+    resumeAt: function (place) {
+      return 'Halda áfram við bút ' + place;
+    },
     filterStatus: 'Staða:',
     filterStatusAll: 'Allir',
     filterStatusUnedited: 'Óbreyttir',
