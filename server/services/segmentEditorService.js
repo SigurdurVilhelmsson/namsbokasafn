@@ -1896,6 +1896,51 @@ function getReviewedSegmentsByModule(book) {
 }
 
 /**
+ * Per-module handled-segment counts: DISTINCT(segment with any edit, whatever its status ∪ segment with an active
+ * acceptance), keyed like getReviewedSegmentsByModule. This is the rule the unit's own progress bar counts by
+ * (`handledCounts()` in public/js/segment-editor.js: a row with an edit or a confirmation), so Framvinda's
+ * "Yfirfarnir" names the number the unit shows (IR-28, interface design three, build note 5; IR-24 is to use it too).
+ * Every reviewed segment is handled, so handled is never below reviewed.
+ *
+ * @param {string} book - Book slug
+ * @returns {Object<number, Object<string, number>>} chapter -> moduleId -> distinct handled segment count (the
+ *   appendices are chapter -1)
+ */
+function getHandledSegmentsByModule(book) {
+  const conn = getDb();
+  const handledByModule = {};
+  for (const row of conn
+    .prepare(
+      `SELECT chapter, module_id, COUNT(DISTINCT segment_id) as handled FROM (
+         SELECT chapter, module_id, segment_id FROM segment_edits
+          WHERE book = ?
+         UNION
+         SELECT chapter, module_id, segment_id FROM segment_acceptances
+          WHERE book = ? AND status = 'active'
+       ) GROUP BY chapter, module_id`
+    )
+    .all(book, book)) {
+    if (!handledByModule[row.chapter]) handledByModule[row.chapter] = {};
+    handledByModule[row.chapter][row.module_id] = row.handled;
+  }
+  return handledByModule;
+}
+
+/**
+ * A percentage of rows done that reaches 100 only when every row is done (IR-28): one decimal, and 99.9 at most while
+ * a row is left, so 1999 of 2000 does not round to 100.
+ *
+ * @param {number} done
+ * @param {number} total
+ * @returns {number}
+ */
+function percentDone(done, total) {
+  if (!(total > 0)) return 0;
+  if (done >= total) return 100;
+  return Math.min(99.9, Math.round((done / total) * 1000) / 10);
+}
+
+/**
  * Get per-chapter and book-wide editorial progress using DISTINCT segment counts.
  *
  * Uses COUNT(DISTINCT segment_id) rather than edit record counts, so that
@@ -1915,19 +1960,30 @@ function getEditorialProgress(book) {
   //    a LEFT JOIN off the edits subquery, because an acceptance-only chapter
   //    (active acceptances, zero segment_edits rows) has no row on the edits
   //    side to join from and would otherwise be dropped entirely.
+  //    IR-28: handled_segments, the rows with any edit or an active acceptance, from the same rows, so it is never
+  //    below approved_segments.
   const editRows = conn
     .prepare(
       `SELECT
          chapter,
          SUM(edited) as edited_segments,
-         SUM(reviewed) as approved_segments
+         SUM(reviewed) as approved_segments,
+         SUM(handled) as handled_segments
        FROM (
-         SELECT chapter, COUNT(DISTINCT segment_id) as edited, 0 as reviewed
+         SELECT chapter, COUNT(DISTINCT segment_id) as edited, 0 as reviewed, 0 as handled
            FROM segment_edits WHERE book = ? GROUP BY chapter
          UNION ALL
-         SELECT chapter, 0 as edited, COUNT(DISTINCT segment_id) as reviewed FROM (
+         SELECT chapter, 0 as edited, COUNT(DISTINCT segment_id) as reviewed, 0 as handled FROM (
            SELECT chapter, segment_id FROM segment_edits
             WHERE book = ? AND status = 'approved'
+           UNION
+           SELECT chapter, segment_id FROM segment_acceptances
+            WHERE book = ? AND status = 'active'
+         ) GROUP BY chapter
+         UNION ALL
+         SELECT chapter, 0 as edited, 0 as reviewed, COUNT(DISTINCT segment_id) as handled FROM (
+           SELECT chapter, segment_id FROM segment_edits
+            WHERE book = ?
            UNION
            SELECT chapter, segment_id FROM segment_acceptances
             WHERE book = ? AND status = 'active'
@@ -1935,7 +1991,7 @@ function getEditorialProgress(book) {
        )
        GROUP BY chapter`
     )
-    .all(book, book, book);
+    .all(book, book, book, book, book);
 
   const editMap = {};
   for (const row of editRows) {
@@ -1948,6 +2004,7 @@ function getEditorialProgress(book) {
   const chapters = {};
   let totalApproved = 0;
   let totalEdited = 0;
+  let totalHandled = 0;
   let totalSegments = 0;
   let modulesComplete = 0;
   let totalModules = 0;
@@ -1974,18 +2031,23 @@ function getEditorialProgress(book) {
       }
     }
 
-    const edits = editMap[chNum] || { approved_segments: 0, edited_segments: 0 };
+    const edits = editMap[chNum] || {
+      approved_segments: 0,
+      edited_segments: 0,
+      handled_segments: 0,
+    };
 
     chapters[chNum] = {
       approvedSegments: edits.approved_segments,
       editedSegments: edits.edited_segments,
+      handledSegments: edits.handled_segments,
       totalSegments: chSegments,
-      percentComplete:
-        chSegments > 0 ? Math.round((edits.approved_segments / chSegments) * 1000) / 10 : 0,
+      percentComplete: percentDone(edits.approved_segments, chSegments),
     };
 
     totalApproved += edits.approved_segments;
     totalEdited += edits.edited_segments;
+    totalHandled += edits.handled_segments;
     totalSegments += chSegments;
   }
 
@@ -1994,11 +2056,11 @@ function getEditorialProgress(book) {
     summary: {
       approvedSegments: totalApproved,
       editedSegments: totalEdited,
+      handledSegments: totalHandled,
       totalSegments,
       totalModules,
       modulesComplete,
-      percentComplete:
-        totalSegments > 0 ? Math.round((totalApproved / totalSegments) * 1000) / 10 : 0,
+      percentComplete: percentDone(totalApproved, totalSegments),
     },
   };
 }
@@ -2065,6 +2127,7 @@ module.exports = {
   // Per-book aggregation
   getBookEditsByModule,
   getEditorialProgress,
+  getHandledSegmentsByModule,
   getReviewedSegmentsByModule,
   // Test helpers
   _setTestDb,
