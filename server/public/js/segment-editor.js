@@ -61,6 +61,13 @@
   let termLookupTimer = null;
   const dirtyEdits = new Set(); // Track segment IDs with unsaved textarea edits
   const savesInFlight = new Set(); // segment ids whose save has been sent and not yet answered (saveEdit)
+  /**
+   * E1: each save sent and not yet answered: the unit it was sent from, its retry key and its body. When the sign-in
+   * expires, 'auth-expired' keeps the text of one whose unit has been left (keepLeftText), before the move to sign-in
+   * starts: the save's own catch may run too late, or not at all. One entry per save, removed by that save alone: a
+   * later save of the same row can start before the earlier one's finally (savesInFlight is cleared on its answer).
+   */
+  const savesOnTheirWay = new Set();
   let draftTimer = null;
   let figDraftTimer = null;
   let lastServerSaveTime = null;
@@ -3816,7 +3823,10 @@
     const assistsSent = paneAssists(segmentId).length; // what the body above carries; later ones are not in it
     /** The pane's box, only while the pane is still open and dirty: closed or reset meanwhile, it holds no typing. */
     const boxNow = () => (dirtyEdits.has(segmentId) ? openBox(segmentId) : null);
+    let onItsWay = null; // this save's entry in savesOnTheirWay (E1)
     try {
+      onItsWay = { unit, key: retryKey, body: saveOptions.body };
+      savesOnTheirWay.add(onItsWay);
       const saveResult = await saveRetry.attempt(retryKey, saveUrl, saveOptions);
 
       // Live terminology QA (non-blocking): warn if the edit contradicts an
@@ -3908,10 +3918,14 @@
       }
       if (openUnit() !== unit) {
         // Left while in flight (R1): no pane, hold or reload. A kept code's text goes to the unit's draft for its
-        // next opening (keepLeftText); any other answer is only reported. A retryable one is queued as before.
+        // next opening (keepLeftText), and so does a 401's, kept by 'auth-expired' (E1); any other answer is only
+        // reported. A retryable one is queued as before.
         if (err.status === 409 && segmentSaveState.keepsText(err.code)) {
           keepLeftText(unit, { key: retryKey, body: saveOptions.body, code: err.code });
           showAlert(refusalAlertText(err));
+        } else if (err.status === 401) {
+          // E1 (a): the sign-in expired, and 'auth-expired' has already kept this text in the unit's draft
+          // (savesOnTheirWay). No alert: it could only race the move to sign-in (htmlUtils.js).
         } else if (!saveRetry.isRetryable(err)) {
           showAlert(UI.common.errorSaving + err.message);
         }
@@ -3942,11 +3956,13 @@
         await loadModule(currentModuleId, { force: true });
       } else if (!saveRetry.isRetryable(err) && err.status !== 401) {
         // M3: a 401 has already started the move to sign-in (htmlUtils.js), and 'auth-expired' kept the box's text
-        // as a draft, so an alert here could only race that move. (Left while in flight, above, nothing keeps it.)
+        // as a draft, so an alert here could only race that move. (Left while in flight, above: 'auth-expired'
+        // keeps it, E1.)
         showAlert(UI.common.errorSaving + err.message);
       }
     } finally {
       savesInFlight.delete(segmentId);
+      savesOnTheirWay.delete(onItsWay);
       refreshAcceptButtons();
     }
   }
@@ -6284,6 +6300,12 @@
   window.addEventListener('auth-expired', function () {
     storeUnwritten();
     if (dirtyEdits.size > 0 || heldDrafts.size > 0) saveDraft();
+    // E1 (a): a save still on its way from a unit already left. Nothing else keeps its text: that unit's panes are
+    // gone, and its answer may arrive after the page has moved on. It goes to that unit's draft as a refused save's
+    // does, with no code of its own, so it comes back unasked with the notice of a save that did not go through.
+    for (const s of savesOnTheirWay) {
+      if (s.unit !== openUnit()) keepLeftText(s.unit, { key: s.key, body: s.body });
+    }
   });
 
   /**
