@@ -93,6 +93,47 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-20, morning (design three's IR-28, the names, built on a local branch, four commits on IR-28's numbers; V13 to V15 for [USER]) — RECORDS NO RULING
+
+- **Built, local only:** IR-28, the names (design three's order 5; its wordings approved 19 December, rulings 2 and 14), on `feat/ir28-names`, four commits on IR-28's numbers (`dfa11e92f`):
+  - **Slice 1** (`9d9019b51`): the lists read a unit's Icelandic title from the reviewed file, else from the Fable layer, never from pure MT, and a title that cannot be read names nothing rather than failing. Chapter titles are read the same way, so the six that differ from the chapters' own change, as design three's section 2 says (measured against the parent commit: chapters 1, 4, 5, 7, 8 and 18, among them "Varmefnafræði" → "Varmaefnafræði").
+  - **Slice 2** (`7ad3e5330`): the cards, Yfirlestrar and the unit's heading name a unit as section 6 does: "9.1 Gasþrýstingur" for a numbered section, the bare title otherwise ("Inngangur"), and "Lýsigögn kafla" for the 21 chapter-metadata units. One file, `server/lib/unitName.js`, holds the rule. The cards stop printing "intro" and the grey number beside the title. The unit's answer carries `name`, and the research-boundary test admits it, with its reason.
+  - **Slice 3** (`1f190d368`): Heim's lists name a unit by its label, which carries the chapter ("Kafli 9, Inngangur"; "9.1 Gasþrýstingur" carries it already). If the titles cannot be read, Heim shows the old text and logs a warning.
+  - **Slice 4** (`00140abcf`): Framvinda's lines that need attention are Icelandic and named ("9.1 Gasþrýstingur: 1 hafnað", "…: 1 í umræðu", "…: bíður yfirlestrar"), and the page stops adding "K9: ". A chapter's table names each unit, with its id in the cell's tooltip. The names are looked up on copies, because the lookup sorts what it is given: on the live list it reorders 2 of chemistry's 23 chapters (measured; a test over every chapter now holds the order).
+  - A title is text that editors change, so every page prints it escaped, in the commit that first shows it. Each slice that shows a name has a browser test with a planted name carrying markup, a quote and a bracket code.
+  - **Tests:** server tests and browser tests seen red first in each slice; 36 mutants killed over slices 2 to 4 (13, 12 and 11). Two existing tests change on purpose: `reviewedCountPerChapter.test.js` pinned the English lines, as build note 7 said it would; `chapterLabelClient.test.js` counted three chapter-label calls in Framvinda's page and now counts two, still forbidding a hand-built "Kafli".
+- **Checks:**
+  - `npm test` on the branch head `00140abcf`, in a clean worktree: 802 files pass, exit 0 (08:17 to 08:31 UTC).
+  - A throwaway merge of row 9's branch (`e5145c9f0`, so rows 7 to 9), IR-30 (`2e7ae1ea6`) and IR-28's names (`test/rows-7-9-ir30-ir28-merged`, local, never to be pushed) passes every check CI runs, one run each, 07:51 to 08:15 UTC: lint, the format check, `npm test` (806 files), the browser suite (877 passed, 1 skipped), the B1 calibration (16 passed), the Documentation Check, and the dependency audit in both trees. `books/` was clean before and after. It is the first merged run to carry IR-30's route-list fix.
+  - IR-28's names merges cleanly with #1040's branch, E1's local branch, IR-30 and row 9 (`git merge-tree`).
+- **Found, nothing changed:**
+  - Framvinda's progress request now reads each unit's title file: on chemistry's 170 units it takes about 79 ms warm against 32 ms before (median), and 135 ms against 56 ms on the first call. A cache is possible later if it matters.
+  - `server/`'s audit reports one moderate advisory (node-semver, ReDoS in range parsing), which CI's `--audit-level=high` does not gate. `main` has it too; nothing here changes a dependency.
+  - The top bar still shows the bare title while the heading shows "9.1 …". Left as it is.
+- **For [USER]:**
+  - **V13. Three Framvinda faults that IR-28's card traces to, and the approved design leaves out.** The walkthrough audit (`docs/audit/2026-11-13-interface-walkthrough-audit.md`) lists the English tooltip "Faithful file exists" on a unit's ✓ (status-29), and a badge that counts every line while the list stops at 15 with nothing saying more exist, with each pending review also counted in a total line (status-24). Design three's IR-28 (sections 2 and 6, build note 7) names none of them, so none is built.
+    - (a) Leave them until after the study.
+    - (b) Fix them in IR-28 now; each needs a wording you approve (the tooltip, and a "fleiri" line).
+    - (c) Only the tooltip now, since it is English on screen.
+
+    **Recommendation: (a).** All three are the audit's lowest severity, and Framvinda is not a page the study times, so they can come later. **Blocks nothing.**
+  - **V14. Where a unit's name carries its chapter.** Section 6 gives "Kafli 9, Inngangur" for a unit with no number. I built that form where the page does not show the chapter beside the unit (Heim's lists and Framvinda's lines), and the bare title where it does (a chapter's cards, Yfirlestrar's rows, the unit's heading and Framvinda's chapter table).
+    - (a) As built.
+    - (b) Section 6's form everywhere, so "Kafli 9, Inngangur" on a chapter's own cards and heading too.
+
+    **Recommendation: (a)**: on a chapter's own page the chapter is already in view. **Blocks IR-28's PR** only in that (b) changes what the browser tests expect; either is a small change.
+  - **V15. IR-28, the names: readings to confirm.** **Recommendation: keep all. Blocks nothing.**
+    - The cards lose the grey number beside the title, since the number is now part of the name.
+    - Heim's detailed view drops the word "hluti" where a label exists; where no title can be read it keeps the old text.
+    - Framvinda's chapter table shows the unit's name, with the id in the tooltip; a unit with no title shows its id as before.
+    - Framvinda's line for a unit with no title keeps its chapter: "Kafli 9, m68750: 1 hafnað".
+    - The unit's answer now carries `name`: a title, with no time, no research field and nothing about a person.
+    - Framvinda's progress request is slower, as measured above.
+  - **Still open from the two entries below:** V1 to V12, and the approval's press time on #1040.
+- **Production is still on `7414fc87f`** (checked 08:33 UTC, read-only: clean tree, 17 stashes, `ritstjorn.service` active, health ok). `main` `66c8939e0` waits for [USER]'s deploy.
+- **Next:** [USER]'s answers on V1 to V15. Then rows 7 to 9, IR-30, IR-28's numbers and IR-28's names out as PRs, in that order. On the build side, design three's order 6, IR-24 (the count on the cards and Heim), test-first on its own local branch, on IR-28's names.
+- **Dashboard:** rolled to this entry.
+
 ### ⏭ 2026-12-20, early morning (design two's rows 7, 8 and 9 built on local branches, each on the one before, and design three's IR-30 and IR-28's numbers, each on its own; V3 to V12 for [USER]) — RECORDS NO RULING
 
 - **Built, local only, each branch on the one before it:**
