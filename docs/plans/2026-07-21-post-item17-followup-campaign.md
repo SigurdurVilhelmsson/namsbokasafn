@@ -93,6 +93,22 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-20, mid-morning (V13 to V17 ruled as recommended; V17 (b) built on IR-28's names branch, nothing pushed) — RECORDS A RULING
+
+- **[USER]'s rulings, 20 December**, on the morning entry's questions: **V13 to V17, all as recommended.**
+  - **V13 (a):** the three Framvinda faults the approved design leaves out (the English tooltip "Faithful file exists"; a badge that counts every line while the list stops at 15; a pending review counted twice) wait until after the study.
+  - **V14 (a):** a unit's name carries its chapter only where the page does not show the chapter beside it (Heim's lists and Framvinda's lines).
+  - **V15:** IR-28's names' readings are kept as built.
+  - **V16 (a):** the unit's answer carries `name`, from one rule in `server/lib/unitName.js`.
+  - **V17 (b):** Pass 2's list of units keeps today's titles until after the study, as design three's section 3 keeps Pass 2's names; Pass 2's chapter box keeps the chapters' own titles, which section 2 has change "in the menus".
+- **Built, local only:** V17 (b), `199b6aa49` on `feat/ir28-names`, which is now five commits on IR-28's numbers (`dfa11e92f`). Pass 2's list route calls the title lookup without a chapter again, so it reads no served title and shows what it showed before IR-28 (measured: "Gas Pressure", not "Gasþrýstingur").
+  - **Tests:** Pass 2's list check now expects the data file's titles, computed rather than pinned, with a control that the served title differs; it was seen red on the previous commit. A new check holds Pass 2's chapter box to the chapters' own titles. Two mutants (the chapter handed back to the list; the chapter box emptied) each turn one red.
+  - **Checks:** Pass 2's nine browser specs pass (312, 1 skipped); `npm test` on `199b6aa49`, in a clean worktree, 802 files, exit 0 (09:07 to 09:21 UTC). Not re-run: the merged run with rows 7 to 9 and IR-30, which carried IR-28's names before this commit.
+- **Still open:** V1 to V12 (the night and early-morning entries below), and the approval's press time on #1040.
+- **Production is still on `7414fc87f`** (checked 09:22 UTC, read-only: clean tree, 17 stashes, `ritstjorn.service` active, health ok). `main` `66c8939e0` waits for [USER]'s deploy.
+- **Next:** [USER]'s answers on V1 to V12. Then rows 7 to 9, IR-30, IR-28's numbers and IR-28's names out as PRs, in that order; V17 no longer blocks IR-28's. On the build side, design three's order 6, IR-24 (the count on the cards and Heim), test-first on its own local branch, on IR-28's names; V12 (b) would change its count.
+- **Dashboard:** rolled to this entry.
+
 ### ⏭ 2026-12-20, morning (design three's IR-28, the names, built on a local branch, four commits on IR-28's numbers; V13 to V17 for [USER]) — RECORDS NO RULING
 
 - **Built, local only:** IR-28, the names (design three's order 5; its wordings approved 19 December, rulings 2 and 14), on `feat/ir28-names`, four commits on IR-28's numbers (`dfa11e92f`):
