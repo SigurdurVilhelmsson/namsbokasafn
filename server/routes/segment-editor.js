@@ -155,7 +155,8 @@ const APPROVAL_REFUSAL_STATUS = Object.freeze({
 });
 
 // ─── Book data lookup (slug → chapter/module metadata) ───────────────
-const { enrichChapters, enrichModules } = require('../services/bookDataLoader');
+const { enrichChapters, enrichModules, sectionOf } = require('../services/bookDataLoader');
+const { unitName } = require('../lib/unitName');
 const { requireAuth } = require('../middleware/requireAuth');
 const {
   requireRole,
@@ -382,7 +383,9 @@ router.get(
   (req, res) => {
     try {
       const modules = segmentParser.listChapterModules(req.params.book, req.chapterNum);
-      enrichModules(req.params.book, modules);
+      enrichModules(req.params.book, modules, req.chapterNum);
+      // IR-28: the card's name, "9.1 Gasþrýstingur" (lib/unitName). Text: the page escapes it.
+      for (const m of modules) m.name = unitName(m);
       res.json({
         book: req.params.book,
         chapter: req.chapterNum,
@@ -434,6 +437,14 @@ router.get(
         req.chapterNum,
         req.params.moduleId
       );
+      // IR-28: the heading says what the unit's card says, "9.1 Gasþrýstingur" (lib/unitName). Before the opening
+      // record below, and never throws.
+      const name = unitName({
+        moduleId: req.params.moduleId,
+        section: sectionOf(req.params.book, req.params.moduleId),
+        titleIs: data.titleIs,
+        title: data.title,
+      });
 
       // G1.1 (spec §5.4 steps 1–3): occurrence and baseSha256 on the response's own segments,
       // and the served versions minted by servedVersions.recordServe (a lock-free read pass, then
@@ -522,6 +533,7 @@ router.get(
       }
       res.json({
         ...data,
+        name,
         edits: rows.edits,
         stats: rows.stats,
         acceptances: rows.acceptances,
@@ -1645,7 +1657,7 @@ router.get('/review-list', requireAuth, requireRole(ROLES.EDITOR), (req, res) =>
     }
     for (const [book, rows] of byBook) {
       try {
-        enrichModules(book, rows);
+        enrichModules(book, rows, (m) => m.chapter);
       } catch (err) {
         log.warn({ err, book }, 'review-list: no section titles for this book');
       }
@@ -1657,6 +1669,8 @@ router.get('/review-list', requireAuth, requireRole(ROLES.EDITOR), (req, res) =>
         chapter: m.chapter,
         moduleId: m.moduleId,
         title: m.titleIs || m.title || null,
+        // IR-28: the name the card gives the unit; the page's own column shows the chapter.
+        name: unitName(m),
         section: m.section || null,
         pendingCount: m.pendingCount,
         oldestAt: m.oldestAt,

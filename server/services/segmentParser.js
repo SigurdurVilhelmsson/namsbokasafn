@@ -567,6 +567,42 @@ function countModuleSegments(book, chapter, moduleId) {
   return matches ? matches.length : 0;
 }
 
+/**
+ * IR-28 (interface design three, build note 7): a unit's Icelandic title as its own heading shows it, for the lists
+ * that name units (the cards, the chapter menu, Yfirlestrar, Heim and Framvinda).
+ *
+ * Read the way loadModuleForEditing reads the heading (the first title segment, paired the same way), from the reviewed
+ * file if there is one, else from the Fable file for a book served from it. Never from pure MT, so a list never names
+ * a unit by raw MT. Never throws: one bad file must not empty a list, so any failure gives null and the caller keeps
+ * the data file's title.
+ *
+ * @param {string} book
+ * @param {number|string} chapter
+ * @param {string} moduleId - a unit id, or 'chapter-metadata' for the chapter's own title
+ * @returns {string|null}
+ */
+function readListTitle(book, chapter, moduleId) {
+  try {
+    const paths = getModulePaths(book, chapter, moduleId);
+    let isPath = null;
+    if (fs.existsSync(paths.faithful)) isPath = paths.faithful;
+    else if (servedLayerFor(book) === FABLE_LAYER && fs.existsSync(paths.fable))
+      isPath = paths.fable;
+    if (!isPath || !fs.existsSync(paths.enSource)) return null;
+    const titleEn = parseSegments(fs.readFileSync(paths.enSource, 'utf-8')).find(
+      (s) => s.segmentType === 'title'
+    );
+    if (!titleEn) return null;
+    const titleIs = parseSegments(fs.readFileSync(isPath, 'utf-8')).find(
+      (s) => s.segmentId === titleEn.segmentId
+    );
+    if (!titleIs) return null;
+    return normalizeTermMarkers(titleEn.content, unescapeMtMarkers(titleIs.content)) || null;
+  } catch {
+    return null;
+  }
+}
+
 /** @internal Test-only: override BOOKS_DIR for isolated tests */
 function _setTestBooksDir(dir) {
   BOOKS_DIR = dir;
@@ -588,6 +624,7 @@ module.exports = {
   listChapters,
   listChapterModules,
   countModuleSegments,
+  readListTitle,
   SEG_MARKER_REGEX,
   PROJECT_ROOT,
   get BOOKS_DIR() {

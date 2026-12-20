@@ -128,6 +128,9 @@ describe('adoption — status.html (final-review must-fix: missed by the I14-R9 
     // that literal escape-sequence byte form, e.g. 'Viðauki'.
     expect(src).not.toMatch(/Vi\\u00f0auki'/);
     expect(src).not.toMatch(/Kafli ' \+/);
-    expect((src.match(/chapterLabel\.(full|compact)\(/g) || []).length).toBeGreaterThanOrEqual(3);
+    // Two sites since IR-28 (interface design three, build note 7): the lines that need attention arrive named by a
+    // label that carries its chapter (lib/unitName's chapterName, pinned to full() in heimUnitLabels.test.js), so the
+    // page stopped adding "K9: " to them.
+    expect((src.match(/chapterLabel\.(full|compact)\(/g) || []).length).toBeGreaterThanOrEqual(2);
   });
 });

@@ -24,6 +24,9 @@ const userService = require('../services/userService');
 const resolveDbPath = require('../lib/dbPath');
 const { headedBooks } = require('../lib/activityScope');
 const { isEditorWritableBook } = require('../lib/editorScope');
+// Through the module, not destructured, so a test can make it fail.
+const bookDataLoader = require('../services/bookDataLoader');
+const { unitLabel } = require('../lib/unitName');
 
 // Database path (same as other services)
 const DB_PATH = resolveDbPath();
@@ -110,6 +113,44 @@ function formatReturned(r) {
     excerpt: excerptOf(r.edited_content),
     editorUrl: buildEditorUrl(r.book, r.chapter, r.module_id, null, r.segment_id),
   };
+}
+
+/**
+ * IR-28: each row's `label`, "9.1 Gasþrýstingur", "Kafli 9, Inngangur" (lib/unitName), with the unit's title read as
+ * its heading reads it. Heim shows no chapter beside a row, so the label carries it. `section` stays the unit's id.
+ *
+ * A row it cannot name gets `label: null`, and the page shows what it showed before. A failure names none of that
+ * book's rows and leaves every list whole and in its order: the units it looks up are copies, because enrichModules
+ * sorts the array it is given.
+ * @template {{book: string, chapter: number, section: string}} T
+ * @param {T[]} rows
+ * @returns {T[]} the same rows, each with `label`
+ */
+function withUnitLabels(rows) {
+  const unitKey = (r) => JSON.stringify([r.book, r.chapter, r.section]);
+  const units = new Map();
+  const byBook = new Map();
+  for (const r of rows) {
+    const key = unitKey(r);
+    if (units.has(key)) continue;
+    const unit = { moduleId: r.section, chapter: r.chapter };
+    units.set(key, unit);
+    if (!byBook.has(r.book)) byBook.set(r.book, []);
+    byBook.get(r.book).push(unit);
+  }
+  const failed = new Set();
+  for (const [book, list] of byBook) {
+    try {
+      bookDataLoader.enrichModules(book, list, (u) => u.chapter);
+    } catch (err) {
+      log.warn({ err, book }, 'Heim: no unit labels for this book');
+      failed.add(book);
+    }
+  }
+  for (const r of rows) {
+    r.label = failed.has(r.book) ? null : unitLabel(units.get(unitKey(r)));
+  }
+  return rows;
 }
 
 /**
@@ -242,18 +283,20 @@ router.get('/', requireAuth, async (req, res) => {
 
     // Get pending submissions (awaiting review)
     const pendingSubmissions = getUserPendingSubmissions(username);
-    const formattedSubmissions = pendingSubmissions.map((s) => ({
-      id: s.id,
-      book: s.book,
-      bookLabel: BOOK_LABELS[s.book] || s.book,
-      chapter: s.chapter,
-      section: s.section,
-      submittedAt: s.submitted_at,
-      daysPending: Math.floor(
-        (Date.now() - new Date(s.submitted_at).getTime()) / (1000 * 60 * 60 * 24)
-      ),
-      editorUrl: buildEditorUrl(s.book, s.chapter, s.section, null),
-    }));
+    const formattedSubmissions = withUnitLabels(
+      pendingSubmissions.map((s) => ({
+        id: s.id,
+        book: s.book,
+        bookLabel: BOOK_LABELS[s.book] || s.book,
+        chapter: s.chapter,
+        section: s.section,
+        submittedAt: s.submitted_at,
+        daysPending: Math.floor(
+          (Date.now() - new Date(s.submitted_at).getTime()) / (1000 * 60 * 60 * 24)
+        ),
+        editorUrl: buildEditorUrl(s.book, s.chapter, s.section, null),
+      }))
+    );
 
     // Get recent review decisions (feedback)
     const recentReviews = getUserRecentReviews(username);
@@ -274,9 +317,9 @@ router.get('/', requireAuth, async (req, res) => {
     }));
 
     // The returned rows: the same read as Heim's card (IR-21), so the two never disagree.
-    const changesRequested = dashboardReadModel
-      .getUserReturnedEdits(req.user.id)
-      .map(formatReturned);
+    const changesRequested = withUnitLabels(
+      dashboardReadModel.getUserReturnedEdits(req.user.id).map(formatReturned)
+    );
 
     // Get proposed terminology
     const proposedTerms = getUserProposedTerms(username);
@@ -330,13 +373,15 @@ router.get('/today', requireAuth, (req, res) => {
 
     // Every returned row the reader can still act on (IR-21): read without a limit, not filtered out of the
     // newest decisions, so an older one stays however many approvals come after it.
-    const changesRequested = dashboardReadModel.getUserReturnedEdits(req.user.id).map((r) => ({
-      ...formatReturned(r),
-      type: 'changes_requested',
-      priority: 1,
-      // (read and approved by [USER] on 2026-11-14)
-      priorityLabel: r.status === 'discuss' ? 'Spurning frá yfirlesara' : 'Breytingu hafnað',
-    }));
+    const changesRequested = withUnitLabels(
+      dashboardReadModel.getUserReturnedEdits(req.user.id).map((r) => ({
+        ...formatReturned(r),
+        type: 'changes_requested',
+        priority: 1,
+        // (read and approved by [USER] on 2026-11-14)
+        priorityLabel: r.status === 'discuss' ? 'Spurning frá yfirlesara' : 'Breytingu hafnað',
+      }))
+    );
 
     const allTasks = changesRequested;
 
@@ -394,7 +439,7 @@ router.get('/today', requireAuth, (req, res) => {
       },
       adminStats,
       allTasks,
-      answers: dashboardReadModel.getAnswersForAsker(req.user.id).map(formatAnswer),
+      answers: withUnitLabels(dashboardReadModel.getAnswersForAsker(req.user.id).map(formatAnswer)),
       assignedChapters: getAssignedChapters(req.user),
     });
   } catch (err) {

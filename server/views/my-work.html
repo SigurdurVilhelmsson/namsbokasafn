@@ -1342,7 +1342,8 @@
       // A reviewer's question and a rejection are told apart (HM-03), and the card names the text concerned.
       // New texts (read and approved by [USER] on 2026-11-14).
       var isQuestion = task.kind === 'question';
-      var taskTitle = task.bookLabel + ' - ' + chapterLabel.full(task.chapter) + ', ' + task.section;
+      // IR-28: the unit's label carries its chapter ("Kafli 9, Inngangur"); a row with none reads as before.
+      var taskTitle = task.bookLabel + ' - ' + (task.label || chapterLabel.full(task.chapter) + ', ' + task.section);
       var taskMeta =
         '<span class="meta-reviewer">' +
         (isQuestion ? 'Spurning frá ' : 'Hafnað af ') +
@@ -1403,7 +1404,7 @@
       section.style.display = 'block';
       document.getElementById('answers-count').textContent = answers.length;
       container.innerHTML = answers.map(function(a) {
-        var title = a.bookLabel + ' ' + chapterLabel.compact(a.chapter) + '/' + a.section;
+        var title = a.bookLabel + ' ' + (a.label || chapterLabel.compact(a.chapter) + '/' + a.section);
         return '<a href="' + escapeHtml(a.editorUrl) + '" class="up-next-item">' +
           '<div class="item-content item-answer">' +
             '<span class="item-title">' + escapeHtml(title) + '</span>' +
@@ -1431,7 +1432,7 @@
       var renderTask = function(task) {
         var priorityClass = task.priority === 1 ? 'item-urgent' : task.priority === 2 ? 'item-soon' : '';
 
-        var title = task.bookLabel + ' ' + chapterLabel.compact(task.chapter) + '/' + task.section;
+        var title = task.bookLabel + ' ' + (task.label || chapterLabel.compact(task.chapter) + '/' + task.section);
 
         // (read and approved by [USER] on 2026-11-14)
         var badge = '<span class="item-badge badge-changes">' + (task.kind === 'question' ? 'Spurning' : 'Hafnað') + '</span>';
@@ -1543,7 +1544,8 @@
           '<div class="work-item-main">' +
             '<div class="work-item-title">' +
               '<span class="book-label">' + escapeHtml(s.bookLabel) + '</span>' +
-              '<span class="section-label-text">' + chapterLabel.full(s.chapter) + ', hluti ' + s.section + '</span>' +
+              // IR-28: a label is text that editors change, so it is escaped, and so is the id it replaces.
+              '<span class="section-label-text">' + escapeHtml(s.label || chapterLabel.full(s.chapter) + ', hluti ' + s.section) + '</span>' +
             '</div>' +
             '<div class="work-item-meta">' +
               '<span>Vistað ' + formatDate(s.submittedAt) + '</span>' +
@@ -1572,7 +1574,7 @@
           '<div class="work-item-main">' +
             '<div class="work-item-title">' +
               '<span class="book-label">' + escapeHtml(r.bookLabel) + '</span>' +
-              '<span class="section-label-text">' + chapterLabel.full(r.chapter) + ', hluti ' + r.section + '</span>' +
+              '<span class="section-label-text">' + escapeHtml(r.label || chapterLabel.full(r.chapter) + ', hluti ' + r.section) + '</span>' +
             '</div>' +
             (r.excerpt ? '<div class="task-excerpt">\u201E' + escapeHtml(r.excerpt) + '\u201C</div>' : '') +
             (r.notes ? '<div class="review-notes"><strong>Athugasemd:</strong> ' + escapeHtml(r.notes) + '</div>' : '') +
