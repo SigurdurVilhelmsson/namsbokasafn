@@ -93,6 +93,13 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-20, late night (a test for V1's row off the page, `30405f2fe`, on #1040) — RECORDS NO RULING
+
+- **Built and pushed on [USER]'s word** ("add a test for V1's filtered-out row on fix/m3-no-alert-on-401 … push it to #1040"). One commit, a test only, on #1040's branch; nothing merged.
+- **What it tests:** the path the night entry below records as having none. Vista is pressed with the save held, then Hætta við. The filter takes the row off the page (checked: no row), the save is answered 401, and the editor answers "stay". The row is still off the page, and the status line counts one unsaved text. With the filter set back, the row's pane is open with the text and the notice of a save that did not go through.
+- **Checks:** the mutant that drops the fallback, which passed all 11 earlier V1 tests, fails the new one (at the leave question: nothing is kept, so the browser does not ask). The whole spec passes on both browser projects (60 passed), and the new test 3 times of 3. #1040's description lists the commit, and its "For review" now says the path is tested.
+- **Next:** unchanged from the night entry below.
+
 ### ⏭ 2026-12-20, night (V18 and V19 ruled as recommended; E1 and V1 now on #1040's branch; `4244e3546` on #1049's) — RECORDS A RULING
 
 - **[USER]'s rulings, 20 December:** "V18 and V19: both as recommended."
