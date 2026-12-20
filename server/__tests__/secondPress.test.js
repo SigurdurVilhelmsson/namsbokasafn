@@ -85,6 +85,31 @@ describe('IR-17: the second press takes the code off', () => {
     expect(M.unwrapFor('bold', text, s, s + 'C[[sub:4'.length)).toBeNull();
   });
 
+  describe('a term the source carries, with its id (chemistry, m68674)', () => {
+    const real =
+      'Teningur með nákvæmlega eins desimetra brúnarlengd hefur rúmmálið einn rúmdesimetri (dm[[sup:3]]). [[term:Lítri (L)|term-00013]] er algengara heiti á rúmdesimetra.';
+
+    it('leaves a whole selected term with an id alone: the button never writes an id', () => {
+      expect(M.unwrapFor('term', real, ...sel(real, '[[term:Lítri (L)|term-00013]]'))).toBeNull();
+    });
+
+    it('leaves the inside of a term with an id alone', () => {
+      expect(M.unwrapFor('term', real, ...sel(real, 'Lítri (L)|term-00013'))).toBeNull();
+    });
+
+    it('takes off a bold code around a whole term: the id is inside the term, not part of the bold', () => {
+      const text = 'sjá [[b:[[term:Lítri (L)|term-00013]]]] hér';
+      expect(secondPress('bold', text, ...sel(text, '[[term:Lítri (L)|term-00013]]'))?.text).toBe(
+        'sjá [[term:Lítri (L)|term-00013]] hér'
+      );
+    });
+
+    it('the control, in the same segment: a code with no id still comes off', () => {
+      const [s] = sel(real, '3]]');
+      expect(secondPress('sup', real, s, s + 1)?.text).toContain('(dm3).');
+    });
+  });
+
   it('wraps as before when the selection runs from one code into the next', () => {
     // "a]] [[b:c" ends balanced, but closes a code it did not open on the way
     const text = 'x [[b:a]] [[b:c]] y';

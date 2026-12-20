@@ -82,12 +82,17 @@
   }
 
   /**
-   * True when every `]]` in the stretch closes a `[[` opened inside it: the depth never goes below 0 and ends at 0.
-   * So a code standing just outside such a stretch is closed by the `]]` right after it.
+   * True when every `]]` in the stretch closes a `[[` opened inside it (the depth never goes below 0 and ends at 0),
+   * and no `|` stands outside those inner codes. So a code standing just outside such a stretch is closed by the `]]`
+   * right after it, and has no `|…` part of its own: a term's id from the source, which the toolbar never writes.
    */
-  function bracketsBalance(stretch) {
+  function plainInside(stretch) {
     let depth = 0;
-    for (const m of String(stretch).matchAll(/\[\[|\]\]/g)) {
+    for (const m of String(stretch).matchAll(/\[\[|\]\]|\|/g)) {
+      if (m[0] === '|') {
+        if (depth === 0) return false;
+        continue;
+      }
       depth += m[0] === '[[' ? 1 : -1;
       if (depth < 0) return false;
     }
@@ -101,7 +106,8 @@
    *
    * Two shapes come off: the code standing right outside the selection (what the first press leaves selected,
    * an empty pair around the caret included), and a selection that is itself one whole coded stretch (its edge spaces
-   * stay). A bracket code comes off only when the stretch inside it balances, so the `]]` taken is its own; an older
+   * stay). A bracket code comes off only when the stretch inside it balances and has no `|…` part of its own (a term's
+   * id from the source: the button never writes one), so the `]]` taken is its own; an older
    * code only when its marker character does not run on (`**x**` is not italic, and `*|*` is not bold).
    *
    * @param {'bold'|'italic'|'term'|'underline'|'sub'|'sup'} kind
@@ -118,7 +124,7 @@
     const alone = (at) => at < 0 || at >= t.length || t[at] !== mark; // no run of the older marker at `at`
     const fits = (inner, from, to) => {
       // `from` and `to` are where the code's opener starts and its closer ends
-      if (!older) return bracketsBalance(inner);
+      if (!older) return plainInside(inner);
       if (!alone(from - 1) || !alone(to)) return false;
       if (inner === '') return true;
       return inner[0] !== mark && inner[inner.length - 1] !== mark;
