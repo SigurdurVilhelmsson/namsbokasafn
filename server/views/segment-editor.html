@@ -579,6 +579,18 @@
         overflow-y: auto;
       }
 
+      /* §C307 A1: the unit is open for reading only. It stands in the flow above the rows, never sticky, so row 8's
+         line stays the only one held under the title bar, and the scroll padding below is not changed by it. */
+      .read-only-banner {
+        margin: 0 0 var(--spacing-md);
+        padding: var(--spacing-sm) var(--spacing-md);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--info);
+        border-radius: var(--radius-md);
+        background: var(--info-subtle);
+        color: var(--text-primary);
+      }
+
       /* Scrolling to a row or a box stops below the sticky bar (IR-05, IR-07). */
       html {
         scroll-padding-top: calc(var(--topbar-height) + var(--spacing-md));
@@ -2256,6 +2268,12 @@
             ></span>
           </div>
         </div>
+
+        <!-- §C307 A1: shown when the unit's answer says this reader may not write here (mayWrite false); set before
+             the first rows are drawn, so they do not move down under it. -->
+        <p class="read-only-banner" id="read-only-banner" style="display: none">
+          Þú getur lesið þennan kafla en ekki breytt honum.
+        </p>
 
         <!-- Concordance search (how did we translate this before?) -->
         <div class="concordance-panel" id="concordance-panel">

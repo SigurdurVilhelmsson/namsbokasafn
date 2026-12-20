@@ -39,6 +39,11 @@
   let currentModuleId = '';
   let _loadingModuleId = null; // re-entrancy guard for loadModule()
   let moduleData = null;
+  /**
+   * §C307 A1: whether this reader may write in the open unit, as the unit's answer says (`mayWrite`). The page never
+   * infers it from the role (the role preview included): the server's write routes answer from the same rule.
+   */
+  let unitMayWrite = true;
   let termData = null; // Per-segment term matches and issues
   /**
    * Register §C267, [USER]'s ruling of 2026-11-29 (option A): the term QA issues are NOT SHOWN until the
@@ -270,6 +275,9 @@
   }
 
   function restoreDraft() {
+    // §C307 A1: no pane opens where the reader may not write, so every stored and parked text stays where it is, for
+    // when they may.
+    if (!unitMayWrite) return;
     const prefix = draftPrefix();
     // EVERY tab's draft for this module, not only tabGuard.findNewestDraft's: a kept text can sit in an older
     // tab's key (an F5 gives the page a new tabId), and clearDraftsByPrefix below removes them all (plan decision 31).
@@ -915,6 +923,12 @@
         credentials: 'include',
       });
 
+      // §C307 A1: a reader who may not write here reads the unit: the banner, and no edit action. Set before the first
+      // render, so the banner is drawn with the rows. Only an answer that says false makes it read-only.
+      unitMayWrite = moduleData.mayWrite !== false;
+      document.getElementById('read-only-banner').style.display = unitMayWrite ? 'none' : '';
+      document.getElementById('btn-done').style.display = unitMayWrite ? '' : 'none';
+
       // Claim module for cross-tab conflict detection
       tabGuard.claim('seg:' + currentBook + '/' + currentChapter + '/' + moduleId);
 
@@ -1198,7 +1212,8 @@
       // The server names the roles its figure saves refuse (lib/heldBookWrites.js rolesRefused), so this page keeps no
       // list of its own. For them there is nothing to type in, so nothing to carry, restore or draft either:
       // figuresModuleId stays null, and a draft stored earlier is left as it is.
-      const readOnly = (data.readOnlyFor || []).includes(role);
+      // §C307 A1: also for a reader the unit's answer says may not write here.
+      const readOnly = !unitMayWrite || (data.readOnlyFor || []).includes(role);
       renderFigureCards(figures, { readOnly });
       if (readOnly) return;
       figuresModuleId = moduleId;
@@ -2074,7 +2089,8 @@
     const bar = document.getElementById('review-bar');
     if (!bar) return;
     const { items, hiddenCount } = reviewBarSelection();
-    if (items.length + hiddenCount === 0) {
+    // §C307 A1: not in a unit this reader may not write in (the server marks no edit approvable there either).
+    if (!unitMayWrite || items.length + hiddenCount === 0) {
       bar.hidden = true;
       return;
     }
@@ -2526,6 +2542,7 @@
    * offers editing (spec §7: anyone who can edit the segment can accept or reject).
    */
   function segmentEditAllowed(latestEdit) {
+    if (!unitMayWrite) return false; // §C307 A1: not in a unit this reader may not write in
     const isPublished = !!(latestEdit && latestEdit.status === 'approved' && latestEdit.applied_at);
     return (
       !latestEdit ||
@@ -3100,11 +3117,14 @@
           <div class="repetition-hint" title="Sama setning var þegar samþykkt annars staðar">
             <div class="repetition-hint-label">&#10003; Þegar samþykkt í ${where}</div>
             <div class="repetition-hint-text">${escapeHtml(s.is_text)}</div>
-            <button type="button" class="btn btn-sm btn-secondary" data-action="insertRepetition" data-segment-id="${escapeHtml(seg.segmentId)}">Nota þessa þýðingu</button>
+            ${unitMayWrite ? `<button type="button" class="btn btn-sm btn-secondary" data-action="insertRepetition" data-segment-id="${escapeHtml(seg.segmentId)}">Nota þessa þýðingu</button>` : ''}
           </div>`;
     }
 
     const isHeadEditor = ['head-editor', 'admin'].includes(getEffectiveRole());
+    // §C307 A1: the head editor's actions on a row, and revoking another reader's acceptance, are writes the server
+    // refuses to every reader whose unit answer says mayWrite false, so they are drawn only where it says true.
+    const reviewer = isHeadEditor && unitMayWrite;
 
     // Determine whether editing is allowed:
     // - No edit yet -> can edit
@@ -3157,7 +3177,7 @@
             // (`approvable`, G1.21 + s25 spec §6), never inferred from the role:
             // in a book that refuses self-approval, a head editor's own edit
             // shows a note instead (another head editor approves it).
-            isHeadEditor && latestEdit.status === 'pending'
+            reviewer && latestEdit.status === 'pending'
               ? `
             <div class="review-actions" style="margin-top: 0.25rem;">
               ${
@@ -3182,7 +3202,7 @@
             // Stale discuss/rejected rows: a head-editor can reopen the edit for
             // fresh review without waiting for the editor to submit a new revision.
             // Not on the reader's own returned row: there it would erase the reason (design two, question 5).
-            isHeadEditor &&
+            reviewer &&
             (latestEdit.status === 'discuss' || latestEdit.status === 'rejected') &&
             !latestEdit.applied_at &&
             !ownReturnedEdit(latestEdit, acceptance)
@@ -3194,7 +3214,7 @@
               : ''
           }
           ${
-            isHeadEditor && latestEdit.status === 'approved' && !latestEdit.applied_at
+            reviewer && latestEdit.status === 'approved' && !latestEdit.applied_at
               ? `
             <button class="btn btn-sm btn-secondary" data-action="unapproveEdit" data-edit-id="${latestEdit.id}" style="margin-top: 0.25rem;" title="Afturkalla samþykki — breytir stöðu í 'bíður'">
               &#8617; Afturkalla
@@ -3228,7 +3248,8 @@
     const stacked = latestEdit ? ' style="margin-top: 0.25rem;"' : '';
 
     if (acceptance) {
-      const canRevoke = acceptance.accepted_by_username === userName || isHeadEditor;
+      // A reader may revoke their own acceptance where the server lets them (no chapter check), so that arm stays.
+      const canRevoke = acceptance.accepted_by_username === userName || reviewer;
       // Shown NEXT TO the retained history chip, never instead of it: hiding
       // that a segment was contested would trade one honesty hole for another.
       actionsHtml += `
@@ -3241,6 +3262,8 @@
               : ''
           }
         `;
+    } else if (!unitMayWrite) {
+      // §C307 A1: no acceptance action where the reader may not write (an acceptance already made still shows above).
     } else if (!blockReason) {
       // Contested rows get their reason ON SCREEN — a title= tooltip is
       // invisible on a keyboard or touch pass, and this is an attestation.
@@ -3259,8 +3282,8 @@
     }
 
     // The edit branch renders its own (conditional, sometimes "Breyta aftur")
-    // edit button; rows without history still need the plain one.
-    if (!latestEdit) {
+    // edit button; rows without history still need the plain one, where the row offers editing (§C307 A1).
+    if (!latestEdit && canEdit) {
       const precededByAcceptanceUi = !!acceptance || !blockReason;
       actionsHtml += `
           <button class="btn btn-sm btn-secondary btn-edit" data-action="openEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}"${precededByAcceptanceUi ? ' style="margin-top: 0.25rem;"' : ''} title="${UI.editRow.tooltip}">
@@ -3520,6 +3543,7 @@
    */
   function acceptAtCursor() {
     if (!moduleData?.segments) return;
+    if (!unitMayWrite) return; // §C307 A1: the key confirms nothing where the reader may not write
     const focused = document.activeElement;
     const box =
       focused && typeof focused.closest === 'function'
@@ -3589,6 +3613,7 @@
   // ================================================================
   /** `focus: false`: a text put back into its pane by the page (installDraft), which must not move the caret. */
   function openEditPanel(segmentId, { focus = true } = {}) {
+    if (!unitMayWrite) return; // §C307 A1: no pane opens in a unit this reader may not write in
     const panel = document.getElementById('edit-' + cssId(segmentId));
     if (panel) {
       if (!paneState.has(segmentId)) paneState.set(segmentId, freshPaneState(segmentId));
@@ -5154,6 +5179,9 @@
     fableComparisonOpen.add(segmentId);
     panel.hidden = false;
     if (button) button.setAttribute('aria-expanded', 'true');
+    // §C307 A1: the comparison is reading, so it opens; its event is a write the server refuses from a reader who may
+    // not write here (requireBookAccess), so it is not sent.
+    if (!unitMayWrite) return;
     fableComparisonPosting.add(segmentId);
     fetch(
       `${API_BASE}/${currentBook}/${currentChapter}/${currentModuleId}/fable-comparison-opened`,

@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { answerMayWrite } = require('./helpers/unit-answer');
 
 /**
  * spec §5.4 (G1.1 + G1.2 PR2): a serve whose opening could not be recorded answers 503 OPENING_UNRECORDED; the page
@@ -69,6 +70,15 @@ async function openForReal(page) {
   await expect(page.locator('.segment-row').first()).toBeVisible({ timeout: 10000 });
   await background;
 }
+// §C307 A1: this spec's login has no users row, so chemistry (a study book, always assignment-enforced) answers it
+// mayWrite false, and the page would only read the unit. The spec drives a writer's panes and answers every write
+// itself, so each unit's answer says the reader may write: m68664's, and m68663's, the other unit two tests open. The
+// 503 stubs, registered later, still answer first.
+test.beforeEach(async ({ page }) => {
+  await answerMayWrite(page, MODULE_URL);
+  await answerMayWrite(page, '/api/segment-editor/efnafraedi-2e/1/m68663');
+});
+
 async function reloadWithStub(page, status, body) {
   await page.route(MODULE_GET, stub(status, body));
   const dialog = page.waitForEvent('dialog');
