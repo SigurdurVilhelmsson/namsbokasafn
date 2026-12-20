@@ -761,16 +761,14 @@
         return;
       }
 
-      const MODULE_LABELS = { 'chapter-metadata': 'Lýsigögn kafla' };
       container.innerHTML = data.modules
         .map((m) => {
-          const displayTitle = MODULE_LABELS[m.moduleId] || m.titleIs || m.title || m.moduleId;
-          const sectionLabel = m.section
-            ? `<span class="module-section">${escapeHtml(m.section)}</span> `
-            : '';
+          // IR-28: the server's name for the unit (lib/unitName), "9.1 Gasþrýstingur", and the unit's heading says
+          // the same. It is text that editors change, so it is escaped like everything else here.
+          const displayTitle = m.name || m.moduleId;
           return `
             <div class="module-card" data-action="loadModule" data-module-id="${escapeHtml(m.moduleId)}" title="${escapeHtml(m.moduleId)} — Smelltu til að opna">
-              <strong>${sectionLabel}${escapeHtml(displayTitle)}</strong>
+              <strong>${escapeHtml(displayTitle)}</strong>
               <div class="module-badges">
                 ${m.hasEnSource ? '<span class="module-badge en">EN</span>' : ''}
                 ${m.hasMtOutput ? '<span class="module-badge mt">MT</span>' : ''}
@@ -1874,8 +1872,10 @@
     // muted tag shown only to head-editors/admins (de-jargon, audit 4.3).
     const isHeadEditorView = ['head-editor', 'admin'].includes(getEffectiveRole());
     const titleEl = document.getElementById('module-title');
-    titleEl.textContent = moduleData.titleIs || moduleData.title || moduleData.moduleId;
-    if (isHeadEditorView && (moduleData.titleIs || moduleData.title)) {
+    // IR-28: the name the unit's card gives it, "9.1 Gasþrýstingur", sent with the unit.
+    titleEl.textContent =
+      moduleData.name || moduleData.titleIs || moduleData.title || moduleData.moduleId;
+    if (isHeadEditorView && (moduleData.name || moduleData.titleIs || moduleData.title)) {
       const idTag = document.createElement('span');
       idTag.textContent = moduleData.moduleId;
       idTag.style.cssText =
@@ -6428,7 +6428,7 @@
               '<tr>' +
               `<td>${escapeHtml(r.bookLabel)}</td>` +
               `<td>${escapeHtml(Number(r.chapter) === -1 ? 'Viðaukar' : 'Kafli ' + r.chapter)}</td>` +
-              `<td><a href="${escapeHtml(r.url)}">${escapeHtml(r.title || r.moduleId)}</a></td>` +
+              `<td><a href="${escapeHtml(r.url)}">${escapeHtml(r.name || r.title || r.moduleId)}</a></td>` +
               `<td class="num">${escapeHtml(String(r.pendingCount))}</td>` +
               `<td>${escapeHtml(age(r.oldestAt))}</td>` +
               '</tr>'

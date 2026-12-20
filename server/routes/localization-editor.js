@@ -252,7 +252,7 @@ router.get(
   (req, res) => {
     try {
       const modules = segmentParser.listChapterModules(req.params.book, req.chapterNum);
-      enrichModules(req.params.book, modules);
+      enrichModules(req.params.book, modules, req.chapterNum);
       res.json({
         book: req.params.book,
         chapter: req.chapterNum,

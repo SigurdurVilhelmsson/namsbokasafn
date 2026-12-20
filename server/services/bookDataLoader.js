@@ -110,6 +110,8 @@ function enrichModules(slug, modules, chapter) {
   if (chapter !== undefined) {
     const chapterOf = typeof chapter === 'function' ? chapter : () => chapter;
     for (const m of modules) {
+      // The metadata unit's title segment is the chapter's title, not the unit's: it is named elsewhere.
+      if (m.moduleId === 'chapter-metadata') continue;
       const served = readListTitle(slug, chapterOf(m), m.moduleId);
       if (served) m.titleIs = served;
     }
@@ -141,4 +143,24 @@ function enrichModules(slug, modules, chapter) {
   modules.sort(byDocumentOrder);
 }
 
-module.exports = { getBookData, enrichChapters, enrichModules };
+/**
+ * IR-28: a unit's section in the book's data file ("9.1", "intro"), or null. Never throws: the unit GET calls it
+ * beside its opening record.
+ * @param {string} slug
+ * @param {string} moduleId
+ * @returns {string|null}
+ */
+function sectionOf(slug, moduleId) {
+  try {
+    const bookData = getBookData(slug);
+    for (const ch of bookData?.chapters || []) {
+      const mod = (ch.modules || []).find((m) => m.id === moduleId);
+      if (mod) return mod.section || null;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+module.exports = { getBookData, enrichChapters, enrichModules, sectionOf };

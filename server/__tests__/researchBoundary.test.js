@@ -123,6 +123,10 @@ describe('T17 (PR1): the editing columns the module route sends are an allowlist
 //
 // `pipelineRefusedFor` (an array of role names) and `applyHeld` (a string or null) (Pass 1 design 2026-12-13, IR-09)
 // are settings of the book, from the functions the hold guards use: no time and nothing about a person.
+//
+// `name` (interface design three, IR-28, 2026-12-20) is the unit's display name, "9.1 Gasþrýstingur", built from the
+// book's data file and the title the response already sends in `titleIs` (lib/unitName): the same text every reader
+// of the unit gets, with no time, no research field and nothing about a person.
 const MODULE_JSON_ALLOWED = Object.freeze({
   top: [
     'book',
@@ -131,6 +135,7 @@ const MODULE_JSON_ALLOWED = Object.freeze({
     'isSource',
     'title',
     'titleIs',
+    'name',
     'segments',
     'equations',
     'segmentCount',
