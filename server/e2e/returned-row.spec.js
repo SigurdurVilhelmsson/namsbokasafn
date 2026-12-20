@@ -264,6 +264,15 @@ test.describe('IR-19 the discussion window shows the text it is about', () => {
     expect(writes).toEqual([]);
   });
 
+  test("the window's English is read as English (§C307 A4)", async ({ page }) => {
+    const { ownQuestion } = await setUp(page);
+    const block = await openWindow(page, ownQuestion);
+    const lang = await block
+      .locator('.returned-en')
+      .evaluate((el) => (el.closest('[lang]') ? el.closest('[lang]').getAttribute('lang') : null));
+    expect(lang).toBe('en');
+  });
+
   test("another editor's discussed edit: the window shows its words too, as it shows its topic (§C210)", async ({
     page,
   }) => {
