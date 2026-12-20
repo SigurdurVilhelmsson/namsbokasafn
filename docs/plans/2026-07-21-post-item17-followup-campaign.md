@@ -93,6 +93,74 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-20, late night (a test for V1's row off the page, `30405f2fe`, on #1040) — RECORDS NO RULING
+
+- **Built and pushed on [USER]'s word** ("add a test for V1's filtered-out row on fix/m3-no-alert-on-401 … push it to #1040"). One commit, a test only, on #1040's branch; nothing merged.
+- **What it tests:** the path the night entry below records as having none. Vista is pressed with the save held, then Hætta við. The filter takes the row off the page (checked: no row), the save is answered 401, and the editor answers "stay". The row is still off the page, and the status line counts one unsaved text. With the filter set back, the row's pane is open with the text and the notice of a save that did not go through.
+- **Checks:** the mutant that drops the fallback, which passed all 11 earlier V1 tests, fails the new one (at the leave question: nothing is kept, so the browser does not ask). The whole spec passes on both browser projects (60 passed), and the new test 3 times of 3. #1040's description lists the commit, and its "For review" now says the path is tested.
+- **Next:** unchanged from the night entry below.
+
+### ⏭ 2026-12-20, night (V18 and V19 ruled as recommended; E1 and V1 now on #1040's branch; `4244e3546` on #1049's) — RECORDS A RULING
+
+- **[USER]'s rulings, 20 December:** "V18 and V19: both as recommended."
+  - **V18 (a):** on V1's path the browser's leave question stays, as for any unsaved text in the open unit.
+  - **V19 (a):** E1 and V1 join #1040.
+- **Pushed on [USER]'s word,** both fast-forwards; nothing merged:
+  - `262ffaf25`, `dc1726803` and `d421ec6ba` to `fix/m3-no-alert-on-401`. #1040 now carries M3, E2, E4, E1 and V1, at `d421ec6ba`, and its title and description say so;
+  - `4244e3546` to `docs/register-2026-12-20-deployed`, #1049's branch; its description lists the entries it carries.
+- **CI passed on both new heads:** #1040 at `d421ec6ba` and #1049 at `4244e3546`, every check (audit, lint, test, e2e). The `test` job ran `npm test` in full on V1's second commit, which had been run locally only on the 30 files that read the editor's script.
+- **One path of V1 has no test in the suite:** a row that is not on the page when the 401 arrives (filtered out after Vista), whose text goes into the hold instead of its pane. A mutant that drops that fallback passes all 11 tests. A probe, not committed, measured it: after "stay" the status line counts the text, and when the filter brings the row back the text is in its pane with its notice. #1040's description says so.
+- **Next:**
+  - [USER]: #1040's and #1049's merges, best done just before the next deploy (production is level with `main`, so either one merged earlier leaves production's content backup behind until that deploy); W6 and the handoff's four questions (§C307).
+  - Claude: Phase A's timed-page items.
+- **Dashboard:** rolled to this entry (roll gg).
+
+### ⏭ 2026-12-20, evening (V1 (a) built test-first on E1's local branch; V18 and V19 for [USER]) — RECORDS NO RULING
+
+- **Built on [USER]'s word** ("build V1 (a) on fix/e1-left-unit-401-draft test-first … Commit locally, don't push"): two commits, local only, on `fix/e1-left-unit-401-draft` after E1 (`262ffaf25`). That branch sits on #1040's head, `66d489338`.
+  - `dc1726803`: after a 401, the text of a save still on its way whose pane was closed or reset meanwhile (Hætta við; Endurstilla, or Escape in the text box) is kept. It comes back unasked at the unit's next opening with the generic notice (V2 (a)), and no alert is shown. Kept in storage only, as E1 keeps a left unit's, it was lost whenever another row still held unsaved text: in the open unit, every later write of the draft is rebuilt from the page's memory.
+  - `d421ec6ba`: the text goes back into its pane, as a kept text comes back when a unit opens. Measured on `dc1726803` with a probe: the kept text makes the browser ask its leave question, and an editor who answered "stay" saw the old text, no notice and "Engar óvistaðar breytingar"; closing the row then asked "Henda geymda textanum?" about a text never shown. Now, after "stay", the text is in its pane with its notice, the status line counts it, and the next Vista that is answered sends it.
+  - A pane still dirty keeps its newer typing; V1 leaves it alone.
+- **Checks:**
+  - 11 new browser tests. 7 failed first, each for the reason it tests (4 on E1's code, the 3 "stay" tests on `dc1726803`), and pass now; the Escape test was added after `dc1726803` and passed on it;
+  - mutants caught: the feature off, storage only, the hold without the put-back, no status-line refresh, no dirty-pane check, no notice. Two survive on `dc1726803`, each for a reason its commit records;
+  - on the branch merged with `main` (`git merge-tree`: no conflict): the full browser suite, 911 passed and 1 skipped; the 30 `npm test` files that read the editor's script, 650 tests passed. `npm test` in full passed on the merged tree before `d421ec6ba` (806 files).
+- **For [USER]:**
+  - **V18. The browser's leave question on V1's path.** The open unit holds unsaved text as the page moves to sign-in, so the browser asks its own leave question once. E1's path asks nothing, because a left unit holds nothing in the page. Options:
+    - (a) keep it: any unsaved text in the open unit asks this, the M3 path (a pane still open) asks it already, and an editor who stays finds the text in its pane with its notice;
+    - (b) skip the question when the only unsaved text is a kept one. That changes the page's leave handler for every kept text, not only V1's.
+
+    **Recommendation: (a).** Blocks nothing: the tests pin (a), and (b) would be a change of its own.
+  - **V19. How E1 and V1 reach the editors.** #1040 carries M3, E2 and E4; E1 and V1 sit above it on a local branch. Options:
+    - (a) add the three commits to #1040's branch, a fast-forward, so one PR carries the whole 401 change;
+    - (b) merge #1040 as it is, then open E1 and V1 as a PR of their own.
+
+    **Recommendation: (a).** All of them change one listener and one save path, and #1040 was already held for V1. Blocks: #1040's merge.
+- **Next:**
+  - [USER]: V18, V19, W6 and the handoff's four questions (§C307).
+  - Claude: Phase A's timed-page items.
+- **Dashboard:** rolled to this entry (rolls ge and gf).
+
+### ⏭ 2026-12-20, late afternoon (`ecc739511` deployed: #1032 to #1039 and #1041 to #1047 are live; every check passes) — RECORDS NO RULING
+
+- **Merged on [USER]'s word** ("Yes, merge #1047 into main as soon as its CI passes"): #1047, the register, as `ecc739511` (parents `a2b7d896f` and `63b4cec16`), once its four checks passed on `63b4cec16`. Against `a2b7d896f` it adds only this file. CI on `main` at `ecc739511`: Security Audit, Lint and Tests passed.
+- **Deployed by [USER]** at 16:36 UTC. Read-only checks, 16:36 UTC:
+  - `HEAD` is `ecc739511` on `main`, nothing uncommitted; the reflog has `rebase (finish)` to `ecc739511` at 16:36:01Z, and `pipeline-output/.deployed-commit` names it;
+  - the service, `ritstjorn`, active since 16:36:10Z, after the pull, with no restarts;
+  - `/api/health`: `ok`, with all 11 checks true; the content backup's last run was `no_changes`, not stale;
+  - `STUDY FREEZE CHECK: PASS`: 170 of 170 units hold the freeze marker (manifest `freeze-efnafraedi-2e-2026-12-14`); 170 units compared by English and MT file hash, 22,591 segments by served hash;
+  - the served `/js/ui-strings.js` is byte-identical to `main`'s. It holds two strings only the new code has ("Halda áfram við bút", "bútar afgreiddir"), beside a control string both versions share.
+- **Live now** (15 merges since `7414fc87f`): design two's rows 5 to 9; design three's IR-26, IR-22, IR-21, IR-30 and IR-28, its numbers and its names; the protocol's 133 units; a test fix; and the register (#1039, #1047). So Framvinda's attention lines are Icelandic on production too (the mid-afternoon entry). PR-01's "one edit listed twice" is still not checked.
+- **Earlier the same afternoon, not a deploy:** the server rebooted at 16:04:55 UTC (its boot time). The service started with it at 16:05:03; systemd counted no restarts, and the reflog shows no pull. `/api/health` was `ok` at 16:08. Nothing shipped.
+- **Not deployed:**
+  - #1040 (M3, E2 and E4) waits for V1 (a), to be built on E1's local branch;
+  - IR-24 is local on `feat/ir24-counts`;
+  - the editor-note design is held local.
+- **Next:**
+  - [USER]: W6 and the handoff's four questions (§C307).
+  - Claude: V1 (a) on E1's branch, so that #1040 can merge; then Phase A's timed-page items.
+- **Dashboard:** rolled to this entry (roll gd).
+
 ### ⏭ 2026-12-20, mid-afternoon (the dashboard trimmed, roll gb; IR-28 on `main` already does part of IA-8 and PR-01, not deployed) — RECORDS NO RULING
 
 - **Asked by [USER]:** "Review and trim the track dashboard artifact".
