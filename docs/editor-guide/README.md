@@ -160,7 +160,7 @@ Above the table, filters narrow the list by what to show (*Sýna*), by status (*
 **To edit a segment:**
 
 1. Click **Breyta** (Edit) in the segment's row
-2. Make your correction. The toolbar above the text box has **B** bold (Ctrl+B), **I** italic (Ctrl+I), **T** term (Ctrl+T), **U** underline, and subscript and superscript. Ctrl+Z takes a format off again.
+2. Make your correction. The toolbar above the text box has **B** bold (Ctrl+B), **I** italic (Ctrl+I), **T** term (Ctrl+T), **U** underline, and subscript and superscript. Ctrl+Z takes a format off again, and so does a second press of the same button.
 3. Select a **category** for your edit (*Flokkur*):
    - **Hugtök** (terminology) — Term replacement or standardization
    - **Nákvæmni** (accuracy) — Factual correction or mistranslation fix

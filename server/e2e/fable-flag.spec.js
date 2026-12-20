@@ -73,6 +73,29 @@ test.describe('Fable meaning flag and comparison on m68685', () => {
 
     await expect(comparison).toBeVisible();
     await expect(comparison).toContainText('Fyrir yfirferð gervigreindar → eftir yfirferð');
+    // Design two, IR-18 (row 9; question 2, ruled 2026-12-19): the panel opens with the marked text. No second copy
+    // of the English (the row's own English cell has it), and no blank lines above the heading.
+    await expect(comparison.locator('.fable-comparison-en')).toHaveCount(0);
+    const english = (await page.request.get(MODULE_URL).then((r) => r.json())).segments.find(
+      (/** @type {any} */ s) => s.segmentId === FLAGGED
+    ).en;
+    expect(english.length).toBeGreaterThan(20); // the control: there is an English to repeat
+    expect(await comparison.textContent()).not.toContain(english.slice(0, 20));
+    const gap = await comparison.evaluate((panel) => {
+      const cs = getComputedStyle(panel);
+      const inner =
+        panel.getBoundingClientRect().top +
+        parseFloat(cs.borderTopWidth) +
+        parseFloat(cs.paddingTop);
+      return panel.querySelector('.fable-comparison-heading').getBoundingClientRect().top - inner;
+    });
+    expect(gap).toBeLessThanOrEqual(1);
+    // The diff alone keeps its white space, as the whole panel did before: a segment's own line breaks still show.
+    expect(
+      await comparison
+        .locator('.fable-comparison-diff')
+        .evaluate((d) => getComputedStyle(d).whiteSpace)
+    ).toBe('pre-wrap');
     // The diff marks something: Fable's text differs from the text it started from, by construction.
     await expect(comparison.locator('del, ins').first()).toBeVisible();
     // Read-only: nothing in the panel can be typed into.

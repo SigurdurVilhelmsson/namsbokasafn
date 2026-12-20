@@ -160,7 +160,7 @@ Fyrir ofan töfluna eru síur: hvað á að sýna (*Sýna*), staða (*Staða*: �
 **Til að breyta textabút:**
 
 1. Smelltu á **Breyta** í línu textabútsins
-2. Gerðu leiðréttingu þína. Á tækjastikunni fyrir ofan textareitinn eru **B** feitletrun (Ctrl+B), **I** skáletrun (Ctrl+I), **T** hugtak (Ctrl+T), **U** undirstrikun, og niðurskrift og uppskrift. Ctrl+Z tekur sniðið af aftur.
+2. Gerðu leiðréttingu þína. Á tækjastikunni fyrir ofan textareitinn eru **B** feitletrun (Ctrl+B), **I** skáletrun (Ctrl+I), **T** hugtak (Ctrl+T), **U** undirstrikun, og niðurskrift og uppskrift. Ctrl+Z tekur sniðið af aftur, og það gerir líka annar smellur á sama hnapp.
 3. Veldu **flokk** fyrir breytinguna þína (*Flokkur*):
    - **Hugtök** — Skipt um hugtak eða stöðlun
    - **Nákvæmni** — Staðreyndaleiðrétting eða lagfæring á rangþýðingu

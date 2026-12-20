@@ -205,6 +205,102 @@ test.describe('Ctrl+Z after the format buttons and a looked-up term (design two,
   });
 });
 
+test.describe('a second press of the same button takes the code off (design two, IR-17, row 9)', () => {
+  test('bold twice on a selection: the code goes, the word stays selected, and one Ctrl+Z brings the code back', async ({
+    page,
+  }) => {
+    await openUnit(page);
+    const { row, box, start } = await openBox(page);
+    await page.keyboard.type(' uxq');
+    const typed = `${start} uxq`;
+    await selectLast(box, 3);
+    const bold = row.locator('.edit-panel.active .tb-bold');
+    await bold.click();
+    const wrapped = await box.inputValue();
+    expect(wrapped).not.toBe(typed); // the control: the first press wrote a code
+    await bold.click();
+    await expect(box).toHaveValue(typed);
+    const selected = await box.evaluate((/** @type {HTMLTextAreaElement} */ ta) =>
+      ta.value.slice(ta.selectionStart, ta.selectionEnd)
+    );
+    expect(selected).toBe('uxq');
+    await page.keyboard.press('Control+z');
+    await expect(box).toHaveValue(wrapped);
+  });
+
+  test('Ctrl+B twice, the same through the keyboard', async ({ page }) => {
+    await openUnit(page);
+    const { box, start } = await openBox(page);
+    await page.keyboard.type(' uxq');
+    const typed = `${start} uxq`;
+    await selectLast(box, 3);
+    await page.keyboard.press('Control+b');
+    await expect(box).not.toHaveValue(typed);
+    await page.keyboard.press('Control+b');
+    await expect(box).toHaveValue(typed);
+  });
+
+  test('with nothing selected, the first press leaves an empty pair at the caret and the second takes it away', async ({
+    page,
+  }) => {
+    await openUnit(page);
+    const { row, box, start } = await openBox(page);
+    const italic = row.locator('.edit-panel.active .tb-italic');
+    await italic.click();
+    await expect(box).not.toHaveValue(start);
+    await italic.click();
+    await expect(box).toHaveValue(start);
+    const caret = await box.evaluate((/** @type {HTMLTextAreaElement} */ ta) => [
+      ta.selectionStart,
+      ta.selectionEnd,
+    ]);
+    expect(caret).toEqual([start.length, start.length]);
+    // Taken off through the same undoable insert: one Ctrl+Z brings the empty pair back.
+    await page.keyboard.press('Control+z');
+    await expect(box).not.toHaveValue(start);
+  });
+
+  test('a code taken off adds nothing to the record: the save carries the first press only, as after Ctrl+Z', async ({
+    page,
+  }) => {
+    await openUnit(page);
+    const { row, box, start } = await openBox(page);
+    await page.keyboard.type(' uxq');
+    await selectLast(box, 3);
+    const bold = row.locator('.edit-panel.active .tb-bold');
+    await bold.click();
+    await bold.click();
+    await expect(box).toHaveValue(`${start} uxq`);
+    /** @type {(v: any) => void} */
+    let resolvePosted = () => {};
+    const posted = new Promise((r) => (resolvePosted = r));
+    await page.route(
+      '**/edit',
+      async (route) => {
+        resolvePosted(route.request().postDataJSON());
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            success: true,
+            editId: 1,
+            updated: false,
+            termWarnings: [],
+            qaFindings: [],
+          }),
+        });
+      },
+      { times: 1 }
+    );
+    await row.locator('.edit-panel.active button.btn-primary').click();
+    const body = /** @type {any} */ (await posted);
+    expect(body.editedContent).toBe(`${start} uxq`);
+    expect(body.assists.filter((/** @type {any} */ a) => a.itemType === 'markup-wrap')).toEqual([
+      expect.objectContaining({ itemType: 'markup-wrap', source: 'toolbar' }),
+    ]);
+  });
+});
+
 test.describe('a looked-up term never goes into a closed box (design two, IR-17)', () => {
   test('with the pane closed, the term is copied, and the row is left as it was', async ({
     page,

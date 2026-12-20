@@ -1265,7 +1265,6 @@
         border-radius: var(--radius-md);
         font-size: var(--text-sm);
         line-height: 1.5;
-        white-space: pre-wrap;
       }
       .fable-comparison[hidden] {
         display: none;
@@ -1274,9 +1273,10 @@
         font-weight: 600;
         margin-bottom: 0.25rem;
       }
-      .fable-comparison-en {
-        color: var(--text-muted);
-        margin-bottom: 0.4rem;
+      /* IR-18 (design two, row 9): only the diff keeps its white space, for a segment's own line breaks. On the whole
+         panel it drew the template's own line breaks as blank lines above the heading. */
+      .fable-comparison-diff {
+        white-space: pre-wrap;
       }
       .fable-comparison del {
         background: var(--danger-subtle, #fdd);

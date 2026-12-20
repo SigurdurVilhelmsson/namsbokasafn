@@ -81,6 +81,81 @@
     return { lead: m[1], core: m[2], trail: m[3] };
   }
 
+  /**
+   * True when every `]]` in the stretch closes a `[[` opened inside it: the depth never goes below 0 and ends at 0.
+   * So a code standing just outside such a stretch is closed by the `]]` right after it.
+   */
+  function bracketsBalance(stretch) {
+    let depth = 0;
+    for (const m of String(stretch).matchAll(/\[\[|\]\]/g)) {
+      depth += m[0] === '[[' ? 1 : -1;
+      if (depth < 0) return false;
+    }
+    return depth === 0;
+  }
+
+  /**
+   * IR-17 (design two, row 9): a second press of the same format button takes its code off again. Says what to put
+   * where, or null when the press should wrap as before. The pair looked for is the one the button would write
+   * (wrapFor), so in a segment that writes the older codes an older pair comes off.
+   *
+   * Two shapes come off: the code standing right outside the selection (what the first press leaves selected,
+   * an empty pair around the caret included), and a selection that is itself one whole coded stretch (its edge spaces
+   * stay). A bracket code comes off only when the stretch inside it balances, so the `]]` taken is its own; an older
+   * code only when its marker character does not run on (`**x**` is not italic, and `*|*` is not bold).
+   *
+   * @param {'bold'|'italic'|'term'|'underline'|'sub'|'sup'} kind
+   * @param {string} text the box's text
+   * @param {number} start the selection's start
+   * @param {number} end the selection's end
+   * @returns {{from: number, to: number, insert: string, selStart: number, selEnd: number}|null}
+   */
+  function unwrapFor(kind, text, start, end) {
+    const t = String(text || '');
+    const { open, close } = wrapFor(kind, t);
+    const older = open === close; // an older pair repeats one marker; a bracket pair does not
+    const mark = open[0];
+    const alone = (at) => at < 0 || at >= t.length || t[at] !== mark; // no run of the older marker at `at`
+    const fits = (inner, from, to) => {
+      // `from` and `to` are where the code's opener starts and its closer ends
+      if (!older) return bracketsBalance(inner);
+      if (!alone(from - 1) || !alone(to)) return false;
+      if (inner === '') return true;
+      return inner[0] !== mark && inner[inner.length - 1] !== mark;
+    };
+
+    // The code right outside the selection.
+    const from = start - open.length;
+    const to = end + close.length;
+    if (from >= 0 && t.slice(from, start) === open && t.slice(end, to) === close) {
+      const inner = t.slice(start, end);
+      if (fits(inner, from, to)) {
+        return { from, to, insert: inner, selStart: from, selEnd: from + inner.length };
+      }
+    }
+
+    // A selection that is one whole coded stretch.
+    const { lead, core } = edgeSplit(t.slice(start, end));
+    if (
+      core.length >= open.length + close.length &&
+      core.startsWith(open) &&
+      core.endsWith(close)
+    ) {
+      const inner = core.slice(open.length, core.length - close.length);
+      const at = start + lead.length;
+      if ((older ? inner !== '' : true) && fits(inner, at, at + core.length)) {
+        return {
+          from: at,
+          to: at + core.length,
+          insert: inner,
+          selStart: at,
+          selEnd: at + inner.length,
+        };
+      }
+    }
+    return null;
+  }
+
   // ── The save-gate rules (spec §4.3) ─────────────────────────────
 
   function tally(text, re) {
@@ -229,6 +304,7 @@
     hasLegacyMarkup,
     wrapFor,
     edgeSplit,
+    unwrapFor,
     scanMarkers,
     checkMarkers,
   };
