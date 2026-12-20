@@ -77,6 +77,7 @@ test.describe('Forskoðun shows its pictures (design three, IR-30)', () => {
         const pic = await page.request.get(src);
         expect(pic.status(), src).toBe(200);
         expect(pic.headers()['content-type'], src).toMatch(/^image\/(jpeg|png|svg\+xml)/);
+        expect(pic.headers()['cache-control'], src).toBe('private, max-age=300');
         expect((await pic.body()).length, src).toBeGreaterThan(0);
       }
     }
@@ -98,9 +99,34 @@ test.describe('Forskoðun shows its pictures (design three, IR-30)', () => {
     expect((await at('CNX_Chem_05_00_Match.jpg')).status()).toBe(404);
     expect((await page.request.get(`${BASE}/0/m68664/preview/media/a.png`)).status()).toBe(400);
     expect((await page.request.get(`${BASE}/1/m123/preview/media/a.png`)).status()).toBe(400);
+    // A signed-in viewer is refused, as the preview refuses one; the editor's answer for the same picture is the control.
+    const html = await (await page.request.get(`${BASE}/1/m68664/preview`)).text();
+    const first = (html.match(/\ssrc="([^"]*\/preview\/media\/[^"]*)"/) || [])[1].replace(
+      /&amp;/g,
+      '&'
+    );
+    expect((await page.request.get(first)).status()).toBe(200);
+    const viewerCtx = await browser.newContext();
+    const viewer = await viewerCtx.newPage();
+    await loginAs(viewer, 'viewer');
+    expect((await viewer.request.get(first)).status()).toBe(403);
+    await viewerCtx.close();
     const anon = await browser.newContext();
     expect((await anon.request.get(`${BASE}/1/m68664/preview/media/a.png`)).status()).toBe(401);
     await anon.close();
+  });
+
+  test('the button beside the preview says so in Icelandic when the track has nothing prepared', async ({
+    page,
+  }) => {
+    await loginAs(page, 'admin');
+    await page.goto('/editor?book=efnafraedi-2e&chapter=1&module=m68664');
+    await expect(page.locator('#btn-preview')).toBeVisible({ timeout: 15000 });
+    await page.locator('#preview-track').selectOption('faithful');
+    await page.locator('#btn-preview').click();
+    await expect(page.locator('#preview-badge')).toHaveText(
+      'Engin þýðing er tilbúin til forskoðunar í þessari einingu.'
+    );
   });
 
   test('a unit with nothing prepared for the track says so in Icelandic', async ({ page }) => {
