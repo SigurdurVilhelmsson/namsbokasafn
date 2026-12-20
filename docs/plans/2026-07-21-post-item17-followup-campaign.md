@@ -93,6 +93,25 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-20, late morning, later (IR-24 built locally on IR-28's names; every check passes on the commit) — RECORDS NO RULING
+
+- **Built:** IR-24, the counts on the unit cards and on Heim (design three's order 6). It is on `feat/ir24-counts` at `7fa029eb8`, on top of IR-28's names (`199b6aa49`), and is local, not pushed.
+  - Each unit card in the segment editor's list shows its count of handled rows in grey under its title. The number is the unit's own bar's.
+  - Heim's "Kaflarnir þínir" gives each chapter its title and the sum of its units' counts.
+  - A count that cannot be read leaves the list whole, without it, and a title that cannot be read leaves the chapter's number.
+  - Both editor guides say so. **The English guide's two new sentences are Claude's translation of the Icelandic.**
+- **Checks on the commit:**
+  - Unit tests: 10, of which 8 failed on the old code. The other two hold on the old code too, so they guard rather than show the change.
+  - Browser tests: 4, of which 3 failed on the old code.
+  - Mutants: 8 in the server and 9 in the page, each killed.
+  - Suites: `npm test`, 803 files passed; the full browser suite, 849 passed and 1 skipped; the B1 calibration, 16 passed.
+  - Lint, the format check and `docs:check`: clean.
+- **For [USER]:** nothing new.
+- **Next:**
+  - Claude: V1 (a) on E1's branch.
+  - [USER]: the merges in order (#1041 to #1046, and #1040 once V1 is settled), then the deploy.
+- **Dashboard:** rolled at fx, together with the next entry.
+
 ### ⏭ 2026-12-20, late morning (V1 to V12 ruled as recommended; V12's production count is 0; IR-24 next, on IR-28's names) — RECORDS A RULING
 
 - **[USER]'s rulings, 20 December:** "V1 to V12: all as recommended." So every V question of the night, early-morning and morning entries is ruled.
