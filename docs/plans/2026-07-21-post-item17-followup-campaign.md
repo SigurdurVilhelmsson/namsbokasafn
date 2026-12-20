@@ -93,7 +93,7 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
-### ⏭ 2026-12-20, early morning (design two's rows 7, 8 and 9 built on local branches, each on the one before; V3 to V7 for [USER]) — RECORDS NO RULING
+### ⏭ 2026-12-20, early morning (design two's rows 7, 8 and 9 built on local branches, each on the one before; V3 to V9 for [USER]) — RECORDS NO RULING
 
 - **Built, local only, each branch on the one before it:**
   - **Row 7** (IR-13, question 8 ruled in N5): `feat/ir13-formulas`, `84659ca03` and `8d8544407`, on `main` `66c8939e0`. A row's formulas stand on a line under its English, each beside its code, drawn by the browser's own MathML from the equations the unit's answer already carries.
@@ -106,16 +106,17 @@
     - From 1024 px wide and 600 px tall, the filter line stays under the title bar. A row the editor moves to lands below it, and the line's height is measured again before each move.
     - When a unit opens, a button in the line offers "Halda áfram við bút N": the first row left unhandled after the editor's own last work. It takes no focus and moves nothing until pressed; the press goes there as a review jump does, and the button goes. The rule is `server/public/js/resume-row.js`, tested alone (`server/__tests__/resumeRow.test.js`); the page in `server/e2e/line-and-resume.spec.js`. Each test was seen to fail first, and all 16 mutants were killed.
     - It was first built on `main` (`1da5c51e7`, kept as `backup/ir8-on-main-1da5c51e7`). Moving it onto row 7 met one conflict in `segment-editor.js`, where both rows add a section above the filters; both are kept, row 7's first.
-  - **Row 9** (IR-17, the second press; IR-18, the change view, question 2 ruled in N5): `feat/ir18-ir17-change-view-second-press`, `ce507131f`, on row 8.
+  - **Row 9** (IR-17, the second press; IR-18, the change view, question 2 ruled in N5): `feat/ir18-ir17-change-view-second-press`, `ce507131f` and the fix `e5145c9f0`, on row 8.
     - A second press of the same format button, or its key, takes the code off again, through the same undoable insert, so Ctrl+Z puts it back. The rule is `markerIntegrity.unwrapFor`, tested alone (`server/__tests__/secondPress.test.js`); the page in `server/e2e/undo-closed-box.spec.js`.
     - The Fable comparison no longer repeats the English above the diff, and the blank lines above its heading are gone (`server/e2e/fable-flag.spec.js`). The 2026-11-24 design has a dated note saying so.
     - The guide's toolbar sentence says a second press takes a format off, in both languages.
-    - Each test was seen to fail first. 14 mutants were killed; two survived the first round and got a test each.
-  - **Checks:** on row 9's branch, which holds all three rows, `npm test`, lint, the format check and the full browser suite with the B1 calibration pass. Rows 7 and 8, merged on a throwaway branch, passed the same before row 9 was built.
+    - The tests written before the code were each seen to fail first. Four added after the wiring were seen red only against a mutant. 14 mutants were killed; two survived the first round and got a test each.
+    - **Fixed after the first build (`e5145c9f0`).** In chemistry's extracted English, 793 of 852 term codes carry the source's id, as in `[[term:Lítri (L)|term-00013]]`. Selecting such a term, or its inside, and pressing T took the brackets off and left the id in the text. A code with a `|…` part of its own now stays, and the press wraps as before; a bold code around a whole term still comes off. The tests use a real segment of unit m68674: two were seen to fail first, one only against a mutant. Both mutants of the new check were killed.
+  - **Checks:** on row 9's branch, which holds all three rows, `npm test`, lint, the format check and the full browser suite with the B1 calibration pass. Rows 7 and 8, merged on a throwaway branch, passed the same before row 9 was built. After the fix, `npm test`, lint, the format check and the four browser specs that use the format buttons or the change view pass; the full browser suite was not run again.
   - **So all nine of design two's rows are built:** rows 1 to 6 are merged, rows 7 to 9 wait for their PRs.
 - **Found, nothing changed:**
   - Row 7's design speaks of "22 places" with struck units, in a unit it does not name. Measured: 57 struck elements, in 21 rows.
-  - The page's sidebar takes its width when the page loads and keeps it when the window is resized. A window narrowed after loading keeps the wide sidebar, and at 1024 px the filter line then takes two rows even without row 8's button. Not from rows 7 to 9.
+  - At 1024 px, one early probe saw the filter line take two rows without row 8's button, after the window was narrowed from a wider one. Its cause is unknown. It is not the sidebar: measured after a resize from 1280 to 1024 px, the sidebar narrows from 240 to 56 px, as on a fresh load, and the line is one row (42 px) either way. V5's measurements were made on fresh loads and stand. Not from rows 7 to 9.
 - **For [USER]:**
   - **V3. Bold and italic inside a formula are lost.** Chromium ignores `mathvariant` and `fontstyle` (measured: a bold number is drawn at weight 400, as a plain one, and an italic `mtext` upright). In chemistry's rows, 38 formulas in 25 rows carry one that changes how they look (a one-letter `mi`, italic anyway, not counted). Most come through `mstyle`, so a rule there reaches its content.
     - **Measured since:** a rule makes the computed weight 700, but the math font has no bold for digits and letters. A bold `22222` and a bold `x` are drawn exactly as wide as plain ones; only `mtext` grows (24.9 to 25.8 px for "mol"). Over all of chemistry's equations, 28 carry bold: 4 only on words, 6 only on numbers, letters or signs, and 18 on both. So (a) would draw 18 of them half bold.
@@ -142,12 +143,21 @@
     - The button stays until pressed or the unit is left.
     - A repeated English segment id would send the press to its first row. Measured: no unit of any book has one.
   - **V7. Row 9's readings, to confirm.** **Recommendation: keep all.** Blocks nothing.
-    - Nothing is recorded for a second press. The first press's item stays in the record, as it does after Ctrl+Z, so the record shows a wrap that was taken off. A new record kind would be a research-data change, as IR-11's was.
     - What comes off: the code right around the selection (what the first press leaves selected, an empty pair at the caret included), or a selection that is itself one whole coded stretch. A code with other codes inside comes off only when they balance; anything else wraps as before.
     - The guide sentences: "Ctrl+Z tekur sniðið af aftur, og það gerir líka annar smellur á sama hnapp." and "Ctrl+Z takes a format off again, and so does a second press of the same button."
+  - **V8. Is a second press recorded?** As built, nothing is recorded for it. The first press's `markup-wrap` item stays in the record, as it does after Ctrl+Z (row 3), so the record shows a wrap that was taken off.
+    - (a) No record, as built.
+    - (b) A new record kind for the second press, in the closed vocabulary on both client and server, with one protocol line before the freeze, as IR-11's was.
+
+    **Recommendation: (a).** It treats a second press as Ctrl+Z is treated, and changes no research data. **Blocks row 9's merge:** (b) changes the branch and must land before the freeze.
+  - **V9. A code the English carries.** A second press takes off the code around the selection whether the editor added it or the English carries it. Measured on the save gate, for a segment whose English and base text both carry the code: after bold, italic or underline comes off, Vista saves with the "formatting dropped" warning; after term, sub or sup comes off, Vista refuses ("marker dropped"), as when the brackets are deleted by hand. Ctrl+Z puts the code back either way.
+    - (a) As built: the button takes off any matching code, and the save gate stays the one rule for what may be dropped.
+    - (b) The button leaves alone a code the English carries. The rule would then need the English, and two places would decide what may be dropped.
+
+    **Recommendation: (a).** Blocks nothing: (b) would be one more commit before row 9's PR.
   - **Still open from the night entry:** V1 (blocks #1040's merge), V2, and the approval's press time on #1040. E1 (a) is on the local branch `fix/e1-left-unit-401-draft` (`262ffaf25`).
 - **Production is still on `7414fc87f`** (checked 04:08 UTC, read-only: clean tree, 17 stashes, health ok). `main` `66c8939e0` waits for [USER]'s deploy.
-- **Next:** [USER]'s answers on V3 to V7, then rows 7 to 9 out as PRs, in order. On the build side, design three's order 3, IR-30 (pictures in the preview), test-first on its own local branch from `main`.
+- **Next:** [USER]'s answers on V3 to V9, then rows 7 to 9 out as PRs, in order. On the build side, design three's order 3, IR-30 (pictures in the preview), test-first on its own local branch from `main`.
 - **Dashboard:** rolled to this entry.
 
 ### ⏭ 2026-12-20, night (#1032 to #1038 merged, CI on `main` passed after each; M3 out as #1040, not merged; E1 (a) built on a local branch; two questions for [USER], V1 and V2) — RECORDS FOUR ANSWERS
