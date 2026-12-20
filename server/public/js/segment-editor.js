@@ -2972,6 +2972,9 @@
     if (segTerms?.matches?.length > 0) {
       enHtml = highlightTermsInHtml(enHtml, segTerms.matches);
     }
+    // IR-13: the row's formulas on a line under its English, each beside its code. Added after the term marking, so
+    // no term is ever marked inside a formula.
+    enHtml += rowFormulas.lineHtml(rowFormulas.lineFor(seg.en, moduleData && moduleData.equations));
 
     // Build term issue indicators for IS column
     let termIssuesHtml = '';
@@ -4815,6 +4818,35 @@
   if (repetitionBtn) {
     repetitionBtn.addEventListener('click', runRepetitionReport);
   }
+
+  // ================================================================
+  // IR-13: FORMULA BOXES
+  // ================================================================
+  // A formula box takes the focus exactly when its formula is wider than the column, so the keyboard can scroll it,
+  // and the others add no tab stop. Every render path writes rows as HTML, so the boxes are found as they arrive and
+  // measured whenever their size changes (the formula's font arriving, the column resizing).
+  (function watchFormulaBoxes() {
+    const body = document.getElementById('segments-body');
+    if (!body || typeof ResizeObserver !== 'function' || typeof MutationObserver !== 'function')
+      return;
+    const mark = (box) => {
+      if (box.scrollWidth > box.clientWidth) box.setAttribute('tabindex', '0');
+      else box.removeAttribute('tabindex');
+    };
+    const sizes = new ResizeObserver((entries) => entries.forEach((entry) => mark(entry.target)));
+    const boxesIn = (node) => {
+      if (node.nodeType !== 1) return [];
+      return node.matches('.row-formula-box')
+        ? [node]
+        : [...node.querySelectorAll('.row-formula-box')];
+    };
+    new MutationObserver((records) => {
+      for (const record of records) {
+        record.removedNodes.forEach((node) => boxesIn(node).forEach((box) => sizes.unobserve(box)));
+        record.addedNodes.forEach((node) => boxesIn(node).forEach((box) => sizes.observe(box)));
+      }
+    }).observe(body, { childList: true, subtree: true });
+  })();
 
   // ================================================================
   // FILTERS

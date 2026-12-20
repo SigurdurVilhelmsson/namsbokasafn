@@ -949,6 +949,76 @@
         font-size: var(--text-sm);
         color: var(--info);
       }
+      /* IR-13: a row's formulas on a line under its English, each beside its code. Short ones share the line. */
+      .row-formulas {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.25rem 1rem;
+        margin-top: 0.4rem;
+      }
+      .row-formula {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.35rem;
+        max-width: 100%;
+        min-width: 0;
+      }
+      /* A formula wider than the column scrolls in its own box; segment-editor.js makes that box take the focus. */
+      .row-formula-box {
+        display: inline-block;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        vertical-align: middle;
+      }
+      .row-formula-code {
+        flex: none;
+        white-space: nowrap;
+      }
+      /* The page's reset (common.css: * { margin: 0; padding: 0; box-sizing: border-box }) takes MathML's own spacing
+         too: a table's rows then touch and their text overlaps, and a fraction touches its neighbours. Give the
+         browser's own values back, so a formula is drawn as the browser draws it alone. */
+      .row-formula-box math,
+      .row-formula-box math * {
+        margin: revert;
+        padding: revert;
+        box-sizing: revert;
+      }
+      .row-formula-box:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      /* Chromium does not draw menclose (it is not in MathML Core), and without the line the cancelled units read as
+         kept ones. The book uses one notation only. */
+      .row-formula-box menclose[notation='horizontalstrike'] {
+        background: linear-gradient(currentColor, currentColor) no-repeat center / 100% 1px;
+      }
+      /* Chromium ignores columnalign too. A cell's own value wins, then its row's, then its table's. */
+      .row-formula-box mtd[columnalign='left'],
+      .row-formula-box mtr[columnalign='left'] > mtd:not([columnalign]),
+      .row-formula-box
+        mtable[columnalign='left']
+        > mtr:not([columnalign])
+        > mtd:not([columnalign]) {
+        text-align: left;
+      }
+      .row-formula-box mtd[columnalign='right'],
+      .row-formula-box mtr[columnalign='right'] > mtd:not([columnalign]),
+      .row-formula-box
+        mtable[columnalign='right']
+        > mtr:not([columnalign])
+        > mtd:not([columnalign]) {
+        text-align: right;
+      }
+      .row-formula-box mtd[columnalign='center'],
+      .row-formula-box mtr[columnalign='center'] > mtd:not([columnalign]),
+      .row-formula-box
+        mtable[columnalign='center']
+        > mtr:not([columnalign])
+        > mtd:not([columnalign]) {
+        text-align: center;
+      }
 
       /* --- Markdown preview rendering --- */
       .preview-term {
@@ -2455,6 +2525,8 @@
     <script src="/js/unit-rows.js"></script>
     <!-- Before segment-editor.js: rows place and draw AI term suggestions with it (G1.23). -->
     <script src="/js/suggestion-placement.js"></script>
+    <!-- Before segment-editor.js: a row draws its formulas under its English with it (IR-13). -->
+    <script src="/js/row-formulas.js"></script>
     <script src="/js/marker-highlight.js"></script>
     <script src="/js/term-highlight.js"></script>
     <!-- Before segment-editor.js: its one click dispatcher reads window.editorActions (§C305 slice 2). -->
