@@ -69,10 +69,14 @@ describe('the routes send each unit its name', () => {
   let base;
   let token;
   let readListTitle;
+  let segmentParser;
+  let enrichModules;
 
   beforeAll(async () => {
     require('../services/migrationRunner').runAllMigrations();
-    ({ readListTitle } = require('../services/segmentParser'));
+    segmentParser = require('../services/segmentParser');
+    ({ readListTitle } = segmentParser);
+    ({ enrichModules } = require('../services/bookDataLoader'));
     const { createToken } = require('../services/auth');
     const Database = require('better-sqlite3');
     const db = new Database(process.env.SESSIONS_DB_PATH);
@@ -157,9 +161,24 @@ describe('the routes send each unit its name', () => {
     expect(meta.name).toBe('Lýsigögn kafla');
   });
 
-  it("Pass 2's list: the served title [data file: null]", async () => {
+  // [USER] 2026-12-20, V17 (b): design three keeps Pass 2's names until after the study (its section 3), so Pass 2's
+  // list of units reads no served title and shows what it showed before IR-28, the data file's. Its chapter box keeps
+  // the corrected chapter titles, as section 2 has them change "in the menus". Neither value is pinned: both are
+  // computed from the readers, so a later ruling on a title changes nothing here.
+  it("Pass 2's list keeps today's titles, the data file's, never the served one [V17 (b)]", async () => {
     const { modules } = await get('/api/localization-editor/' + BOOK + '/9');
+    const today = segmentParser.listChapterModules(BOOK, 9);
+    enrichModules(BOOK, today);
+    const shown = (r) => [r.moduleId, r.titleIs ?? null, r.title ?? null];
+    expect(modules.map(shown)).toEqual(today.map(shown));
     const m = modules.find((r) => r.moduleId === 'm68750');
-    expect(m.titleIs).toBe(readListTitle(BOOK, 9, 'm68750'));
+    // Control: the served title differs from what the list shows, so the check above can tell them apart.
+    expect(m.titleIs || m.title).not.toBe(readListTitle(BOOK, 9, 'm68750'));
+  });
+
+  it("Pass 2's chapter box keeps the chapters' own titles [V17 (b)]", async () => {
+    const { chapters } = await get('/api/localization-editor/' + BOOK + '/chapters');
+    const five = chapters.find((c) => c.chapter === 5);
+    expect(five.titleIs).toBe(readListTitle(BOOK, 5, 'chapter-metadata'));
   });
 });

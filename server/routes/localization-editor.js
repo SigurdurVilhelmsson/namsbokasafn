@@ -252,7 +252,9 @@ router.get(
   (req, res) => {
     try {
       const modules = segmentParser.listChapterModules(req.params.book, req.chapterNum);
-      enrichModules(req.params.book, modules, req.chapterNum);
+      // No chapter, so no served title: Pass 2 keeps today's names until after the study ([USER] 2026-12-20, V17 (b);
+      // interface design three, section 3). Its chapter box keeps the chapters' own titles (section 2).
+      enrichModules(req.params.book, modules);
       res.json({
         book: req.params.book,
         chapter: req.chapterNum,
