@@ -270,6 +270,7 @@
 | POST | `/:book/:chapter/:moduleId/restore/:version` |
 | GET | `/:book/:chapter/:moduleId/segment-history/:segmentId` |
 | GET | `/:book/:chapter/:moduleId/preview` |
+| GET | `/:book/:chapter/:moduleId/preview/media/:name` |
 
 ## /status
 

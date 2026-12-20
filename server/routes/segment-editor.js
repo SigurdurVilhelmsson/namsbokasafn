@@ -2904,6 +2904,7 @@ router.get(
 // =====================================================================
 
 const renderService = require('../services/renderService');
+const previewPictures = require('../lib/previewPictures');
 
 /**
  * GET /:book/:chapter/:moduleId/preview
@@ -2934,17 +2935,78 @@ router.get(
     try {
       const { html } = await renderService.renderModule(book, req.chapterNum, moduleId, track);
 
-      res.type('html').send(html);
+      // IR-30 (design three): the pictures point at the address below, not the reader site's, and keep inside the
+      // window. Book, chapter and unit come from the request.
+      const shown = previewPictures.addPictureStyle(
+        previewPictures.rewritePictures(html, {
+          baseUrl: req.baseUrl,
+          book,
+          chapter: req.params.chapter,
+          moduleId,
+          track,
+        })
+      );
+      res.type('html').send(shown);
     } catch (err) {
       log.error({ err, book, moduleId }, 'Preview render failed');
 
       if (err.message?.includes('not found')) {
         return res.status(404).json({
           error: 'Translated CNXML not found',
-          message: 'Run inject before previewing this module',
+          message: 'Engin þýðing er tilbúin til forskoðunar í þessari einingu.',
         });
       }
       res.status(500).json({ error: 'Preview render failed: ' + err.message });
+    }
+  }
+);
+
+/**
+ * GET /:book/:chapter/:moduleId/preview/media/:name
+ * One picture of the preview (design three, IR-30), read only, with the preview's four guards.
+ *
+ * Query params:
+ *   track (optional, default: 'mt-preview') — the preview's track, whose published picture folder is looked in
+ *
+ * 🔴 Not express.static over books/, for the reason the figure image route gives: a URL segment would reach a
+ * filesystem path with only the router between it and 01-source/. The name is checked before any I/O and refused,
+ * never cleaned; the folders are fixed (previewPictures.pictureFile), and the file goes out by name from its folder,
+ * res.sendFile(name, {root}), as the figure image does.
+ */
+router.get(
+  '/:book/:chapter/:moduleId/preview/media/:name',
+  requireAuth,
+  requireRole(ROLES.EDITOR),
+  validateBookChapter,
+  validateModule,
+  (req, res) => {
+    const track = req.query.track || 'mt-preview';
+    if (!VALID_TRACKS.includes(track)) {
+      return res
+        .status(400)
+        .json({ error: `Invalid track. Must be one of: ${VALID_TRACKS.join(', ')}` });
+    }
+    const { name } = req.params;
+    if (!previewPictures.isPictureName(name)) {
+      return res.status(400).json({ error: 'Invalid picture name' });
+    }
+    try {
+      const pic = previewPictures.pictureFile(
+        figureReview.bookDirFor(req.params.book),
+        req.chapterNum,
+        track,
+        name
+      );
+      if (!pic) return res.status(404).json({ error: `No picture: ${name}` });
+      // The browser may keep it for five minutes: a preview opened again asks for none of its pictures.
+      res.set('Cache-Control', 'private, max-age=300');
+      res.sendFile(pic.name, { root: pic.root, cacheControl: false }, (err) => {
+        if (!err) return;
+        log.warn({ err, name }, 'Preview picture could not be sent');
+      });
+    } catch (err) {
+      log.error({ err }, 'Error serving preview picture');
+      res.status(500).json({ error: err.message });
     }
   }
 );
