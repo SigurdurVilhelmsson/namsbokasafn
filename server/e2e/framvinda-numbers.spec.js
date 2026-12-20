@@ -21,6 +21,7 @@ const UI = new Function(
   `${fs.readFileSync(path.join(__dirname, '..', 'public', 'js', 'ui-strings.js'), 'utf8')}; return UI;`
 )();
 const BOOK = 'efnafraedi-2e';
+const IR28_ADMIN_ID = 88281;
 
 /** @param {string} moduleId @param {number} segmentCount @param {number} approved @param {number} handled @param {string} status */
 const stubUnit = (moduleId, segmentCount, approved, handled, status) => ({
@@ -106,7 +107,9 @@ test.describe('IR-28: Framvinda counts what the unit counts', () => {
   test("a mixed unit: Framvinda's Yfirfarnir names the rows the unit's own bar counts", async ({
     page,
   }) => {
-    await loginAs(page, 'admin');
+    // This test writes an edit and a confirmation into a chemistry unit, so it writes as a user of its own
+    // (unused by every other spec), as editor-workflow.spec.js does, never as the shared default admin.
+    await loginAs(page, 'admin', IR28_ADMIN_ID, { username: 'test-admin-ir28' });
     const API = `/api/segment-editor/${BOOK}/1/m68683`;
     const picked = await pickEditableSegment(page.request, {
       book: BOOK,
