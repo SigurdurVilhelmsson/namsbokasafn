@@ -93,6 +93,23 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-20, end of day (`bd9f45107` deployed: #1040 and #1049 are live; every check passes) — RECORDS NO RULING
+
+- **Merged on [USER]'s word** ("Merge #1040 then #1049 into main as soon as their CI passes, re-checking CI on main after each"). Each waited for all four of its checks (audit, lint, test, e2e), and CI on `main` passed on each merge commit (Security Audit, Lint, Tests):
+  - #1040 (M3, E2, E4, E1, V1 and the test for a row off the page) as `99a24cf5b`, 19:02 UTC;
+  - #1049 (the register's entries from late afternoon to late night) as `bd9f45107`, 19:17 UTC.
+- **Deployed by [USER]** at 19:37 UTC. Read-only checks:
+  - production's head is `bd9f45107` on `main`, nothing uncommitted; the reflog's `rebase (finish)` is at 19:37:51, and the deployed-commit record names `bd9f45107`;
+  - the service is active since 19:37:59, with no restarts;
+  - `/api/health` is `ok`, 11 checks of 11;
+  - the study freeze check passes: 170 units of 170 hold the marker (manifest `freeze-efnafraedi-2e-2026-12-14`), and 22,591 segments match by served hash;
+  - the served `/js/segment-editor.js` (HTTP 200) is byte-identical to `main`'s. Two strings only V1's code has are there once each, and so is a control string both versions share.
+- **Live now:** no save-error alert over the move to sign-in, and the question asked again after "stay" (M3, E2, E4); a save cut off by an expired sign-in keeps its text, whether its unit was left (E1) or its pane was closed or reset (V1, back in its pane). The deploy changed no migration and no dependency.
+- **Next:**
+  - [USER]: W6 and the handoff's four questions (§C307).
+  - Claude: Phase A's timed-page items.
+- **Dashboard:** rolled to this entry (roll gh).
+
 ### ⏭ 2026-12-20, late night (a test for V1's row off the page, `30405f2fe`, on #1040) — RECORDS NO RULING
 
 - **Built and pushed on [USER]'s word** ("add a test for V1's filtered-out row on fix/m3-no-alert-on-401 … push it to #1040"). One commit, a test only, on #1040's branch; nothing merged.
