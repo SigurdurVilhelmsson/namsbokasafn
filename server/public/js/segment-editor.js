@@ -3072,7 +3072,6 @@
             <button type="button" class="btn btn-secondary fable-flag-btn" aria-expanded="${open ? 'true' : 'false'}" data-action="toggleFableComparison">${escapeHtml(UI.fableFlag.button)}</button>
           </div>
           <div class="fable-comparison" data-fable-comparison="1"${open ? '' : ' hidden'}>
-            <div class="fable-comparison-en">${escapeHtml(seg.en || '')}</div>
             <div class="fable-comparison-heading">${escapeHtml(UI.fableFlag.heading)}</div>
             <div class="fable-comparison-diff">${diffHtml}</div>
           </div>
@@ -6210,6 +6209,18 @@
     const start = ta.selectionStart;
     const end = ta.selectionEnd;
     const text = ta.value;
+
+    // IR-17 (design two, row 9): a second press of the same button takes its code off again, through the same
+    // undoable insert. Nothing is recorded for it: the first press's item stays, as it does after Ctrl+Z.
+    const off = markerIntegrity.unwrapFor(kind, text, start, end);
+    if (off) {
+      replaceStretch(ta, off.from, off.to, off.insert);
+      ta.selectionStart = off.selStart;
+      ta.selectionEnd = off.selEnd;
+      refreshBackdrop(ta._segmentId);
+      return;
+    }
+
     const { open: prefix, close: suffix } = markerIntegrity.wrapFor(kind, text);
     const { lead, core, trail } = markerIntegrity.edgeSplit(text.slice(start, end));
 

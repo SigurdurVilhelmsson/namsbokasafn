@@ -114,6 +114,13 @@
 > Halda áfram?
 > ```
 
+> ✏️ **AMENDED 2026-12-20, by design two's IR-18** (`docs/superpowers/specs/2026-12-13-pass1-messages-undo-returned-rows-design.md`
+> §2 and its question 2, ruled by [USER] on 2026-12-19, N5). §6.8's comparison no longer shows the English above the
+> diff: the row's own English cell already holds it, so the panel opens with its heading and the marked text. The blank
+> lines above the heading go with it. They were the panel template's own line breaks, drawn because the whole panel kept
+> its white space; now only the diff does, where a segment's own line breaks need it. Nothing else in §6.8 or §6.9
+> changes: the button, the read-only panel and the research event are as before.
+
 ## 1. What this is for
 
 [USER] ruled on 2026-11-24 that chemistry's editors start from Fable's edit of the frozen MT, that pure MT stays
