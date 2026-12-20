@@ -93,6 +93,41 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-20, night (#1032 to #1038 merged, CI on `main` passed after each; M3 out as #1040, not merged; E1 (a) built on a local branch; two questions for [USER], V1 and V2) — RECORDS FOUR ANSWERS
+
+- **Answered, [USER], 2026-12-19, before stepping away:**
+  - next: E1 (a), on top of M3's branch, then design two's row 7;
+  - while [USER] is away, new work stays in local commits; deploys stay with [USER];
+  - #1039: push the late-evening entry and a record of the merges into it, then merge it last;
+  - M3's branch goes out as a PR, not merged.
+- **Merged in order, each after CI on `main` had passed for the one before:** #1032 `67d4b8c03`, #1033 `6536aabc3`, #1034 `2c007d587`, #1035 `977528345`, #1036 `2ce3d5450`, #1037 `e4ec91844`, #1038 `4f6d05cfc`.
+  - **Found, nothing changed:** after #1034, `main`'s Tests job failed on two 10-second setup timeouts, in `statusChapterRoute.test.js` and `retentionHealth.test.js`. Both hooks run every migration. #1034 touches neither file, and no migration loads the service it changed. On `main`'s tree at that merge both files passed 3 runs of 3, in about 1.5 s; in the run on `main` before it, the first file took 0.5 s. The failed job passed when re-run, and the merges went on.
+- **Production is still on `7414fc87f`** (checked 00:54 UTC, read-only: clean tree, 17 stashes, health ok). Rows 5 and 6, IR-26, IR-22, IR-21, the test fix and the protocol's 133 reach the editors with the next deploy, which is [USER]'s. Until then, production's content backup is behind `main` (CLAUDE.md § Content delivery).
+- **Out as a PR, not merged:** #1040, `fix/m3-no-alert-on-401` (M3, E3's approval guard, E4 (a), E2 (a)), head `66d489338`. Its CI ran against `main` with only #1032 in, so the checks were run again on today's `main` (below).
+- **Built, local only:** `fix/e1-left-unit-401-draft`, one commit `262ffaf25` on top of M3's branch: E1 (a) on Pass 1.
+  - The text is kept by the page's `auth-expired` listener, which runs before the move to sign-in starts. A keep in the save's own catch came too late: with the 401's body read 300 ms late, the text was lost 3 runs of 3.
+  - So `saveEdit` records each save on its way (its unit, retry key and body; one entry per save, removed by that save alone). `auth-expired` keeps the text of each one whose unit is no longer open, as a refused save's text is kept (`keepLeftText`), with no code of its own: it comes back unasked at the unit's next opening, with the notice of a save that did not go through (V2). The catch's 401 branch shows no alert.
+  - Tests, each seen to fail first where it tests new behaviour: a left unit's save answered 401, also with its answer read 300 ms late; the open unit's save answered 401 still comes back with the usual question; a left unit's save answered before the sign-in expired is not kept; a 503 after leaving is queued and says so as before; a 400 after leaving still says so.
+  - Mutants: removing the catch's 401 branch, the keep, or the removal of an answered save, or recording the save only after its answer, each turns a test red. Files restored from golden copies and compared after every round.
+  - One mutant survives: keeping the open unit's saves too. The only open-unit save it changes is one whose pane was closed while it was on its way, which is V1.
+  - Pass 2 is not built (E1: after the freeze).
+- **Checks on today's `main` (`4f6d05cfc`) with E1, and so M3, merged on top, in a throwaway tree:** lint and the format check are clean; `npm test` passes; the full browser suite passes, the B1 calibration included.
+- **For [USER]:**
+  - **V1. A pane closed while its save was on its way, then answered 401, loses the text silently on #1040.** Measured: on `main` the 401 shows "Villa við að vista: …" (racing the move), and the text is kept nowhere. On #1040 the alert is gone, and the text is still kept nowhere. M3 dropped the alert because `auth-expired` keeps the box's text, and a closed pane holds none. Closing the pane right after "Vista" is a habit the tests already name; the close asks "Þú átt óvistaðar breytingar. Viltu henda þeim?" while the text is on its way. Options:
+    - (a) keep the text as E1 does: `auth-expired` also keeps the text of the open unit's saves on their way whose pane is closed, so it comes back unasked with V2's notice, and no alert;
+    - (b) bring the alert back on that path only, as on `main`, race and all;
+    - (c) leave it.
+
+    **Recommendation: (a)**, test-first on Pass 1, on E1's branch, since it uses E1's record. Blocks: #1040's merge, if the fix should reach the editors with M3.
+  - **V2. The notice a kept 401 text shows.** E1 (a) keeps the text "as a refused save's", and such a text with no code of its own shows the approved generic notice: "Vistun sem beið í biðröð tókst ekki. Textinn þinn er hér; berðu hann saman við röðina og vistaðu aftur." Its first clause says the save waited in a queue, and this one did not. Options:
+    - (a) keep the generic notice: what it asks the editor to do is right;
+    - (b) a sentence of its own for a save that the expired sign-in stopped, worded by [USER].
+
+    **Recommendation: (a)** for the study; it needs no new wording. Blocks nothing: E1's branch uses (a) now.
+  - **Still open from the late-evening entry:** the approval's press time on #1040; recommendation: keep it.
+- **Next:** design two's row 7 (IR-13, formulas under the text; question 8 ruled in N5), test-first on its own local branch from `main`. Then, as [USER] rules: V1 on E1's branch, and whether #1040 and E1 go out.
+- **Dashboard:** rolled to this entry.
+
 ### ⏭ 2026-12-19, late evening (E1 to E4 ruled as recommended; E4 (a) and E2 (a) built on M3's local branch, four commits there, nothing of it pushed; the evening entry pushed to #1039) — RECORDS FOUR RULINGS
 
 - **Ruled, [USER], 2026-12-19:** "E1 to E4: all as recommended. Build E2 (a) on fix/m3-no-alert-on-401 test-first before its PR, and add "Vista + Birta" (E4 a) there too. Push the register commit cf278ef83 to #1039's branch. Don't push the M3 branch yet." So:
@@ -107,7 +142,7 @@
 - **Checks on the branch:**
   - the tests let the sign-in expire as the server does: every `/api` request is answered 401 and "who is signed in" says nobody. So an approval is refused at its first request, the GET of the pending edits; one more test refuses only its POST;
   - each "asks again" test failed on `2a1418c45` for the missing second question alone, and the two that must hold either way (two saves ask once; Heim still goes to sign-in) passed there;
-  - an approval and a save that waited in Pass 2's line while the move started ask nothing more, each with a check that the waiting request was sent and answered 401. Both tests failed when the time of the send counted, as the first build of `e03a2669d` had it: a review found that hole before anything was pushed;
+  - an approval and a save that waited in Pass 2's line while the move started ask nothing more, each with a check that the waiting request was sent and answered 401. Both tests failed when the time of the send counted, as E2's first build had it (a commit amended before anything was pushed): a review found that hole;
   - each rule and each press time, removed alone or read at the send, turns its test red, the file restored from a golden copy and compared after every round. **One survives, on the final tests too: firing `auth-expired` again.** Both pages' leave handlers also keep the draft whenever they ask, so the kept-text checks hold without it;
   - Pass 1's retries are replays, and `replayOptions` (`saveRetry.js`) rebuilds a `seg:` save's options without the press time: read from the code, not tested;
   - the M3 and E2 tests pass 3 times each with every dialog answer delayed 300 ms;
