@@ -93,6 +93,21 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-20, night (V18 and V19 ruled as recommended; E1 and V1 now on #1040's branch; `4244e3546` on #1049's) — RECORDS A RULING
+
+- **[USER]'s rulings, 20 December:** "V18 and V19: both as recommended."
+  - **V18 (a):** on V1's path the browser's leave question stays, as for any unsaved text in the open unit.
+  - **V19 (a):** E1 and V1 join #1040.
+- **Pushed on [USER]'s word,** both fast-forwards; nothing merged:
+  - `262ffaf25`, `dc1726803` and `d421ec6ba` to `fix/m3-no-alert-on-401`. #1040 now carries M3, E2, E4, E1 and V1, at `d421ec6ba`, and its title and description say so;
+  - `4244e3546` to `docs/register-2026-12-20-deployed`, #1049's branch; its description lists the entries it carries.
+- **CI passed on both new heads:** #1040 at `d421ec6ba` and #1049 at `4244e3546`, every check (audit, lint, test, e2e). The `test` job ran `npm test` in full on V1's second commit, which had been run locally only on the 30 files that read the editor's script.
+- **One path of V1 has no test in the suite:** a row that is not on the page when the 401 arrives (filtered out after Vista), whose text goes into the hold instead of its pane. A mutant that drops that fallback passes all 11 tests. A probe, not committed, measured it: after "stay" the status line counts the text, and when the filter brings the row back the text is in its pane with its notice. #1040's description says so.
+- **Next:**
+  - [USER]: #1040's and #1049's merges, best done just before the next deploy (production is level with `main`, so either one merged earlier leaves production's content backup behind until that deploy); W6 and the handoff's four questions (§C307).
+  - Claude: Phase A's timed-page items.
+- **Dashboard:** rolled to this entry (roll gg).
+
 ### ⏭ 2026-12-20, evening (V1 (a) built test-first on E1's local branch; V18 and V19 for [USER]) — RECORDS NO RULING
 
 - **Built on [USER]'s word** ("build V1 (a) on fix/e1-left-unit-401-draft test-first … Commit locally, don't push"): two commits, local only, on `fix/e1-left-unit-401-draft` after E1 (`262ffaf25`). That branch sits on #1040's head, `66d489338`.
