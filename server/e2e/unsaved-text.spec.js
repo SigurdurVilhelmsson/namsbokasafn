@@ -1230,3 +1230,560 @@ test.describe('unsaved text: what leaving rows in place must not break', () => {
     expect(sent).toBe(2);
   });
 });
+
+/**
+ * M3 ([USER]'s ruling of 2026-12-19): a save answered 401 raises no save-error alert while the page moves to sign-in.
+ * htmlUtils.js's fetch wrapper has already started that move, after the page kept its unsaved text as a draft
+ * ('auth-expired'), so the alert could only race it: answered late, it stopped the move. Sign-in is a stub here, on this
+ * origin: the real route goes to Microsoft and is rate-limited, and on this origin the test can read what the page kept.
+ */
+test.describe('an expired sign-in raises no save-error alert over the move to sign-in (M3)', () => {
+  const SIGN_IN = '**/api/auth/login*';
+  const UNAUTHORIZED = {
+    status: 401,
+    contentType: 'application/json',
+    body: JSON.stringify({ error: 'Authentication required' }),
+  };
+  /**
+   * Every dialog the page opens, as `type:message`. The browser's leave question is answered by `answers.leave`: false
+   * is "stay". Every other dialog is answered yes.
+   */
+  const recordDialogs = (page, answers = { leave: true }) => {
+    const seen = [];
+    page.on('dialog', (d) => {
+      seen.push(`${d.type()}:${d.message()}`);
+      (d.type() === 'beforeunload' && !answers.leave ? d.dismiss() : d.accept()).catch(() => {});
+    });
+    return seen;
+  };
+  /** Typed after "stay": the draft the page keeps when it asks again must hold it. */
+  const STAYED = ' m3-eftir-kyrrt';
+  /**
+   * The sign-in expires, as it does on the server: from here every `/api/**` request is answered 401, "who is signed
+   * in" says nobody, and sign-in itself still answers (the stub from beforeEach).
+   */
+  const expireSignIn = (page) =>
+    page.route('**/api/**', (route) => {
+      const path = new URL(route.request().url()).pathname;
+      if (path === '/api/auth/me')
+        return route.fulfill({ json: { authenticated: false, loginUrl: '/api/auth/login' } });
+      if (path.startsWith('/api/auth/login')) return route.fallback();
+      return route.fulfill(UNAUTHORIZED);
+    });
+  /** The apply panel's status as one approved edit waiting, so both "Vista" buttons are enabled. */
+  const stubApplyStatus = (page) =>
+    page.route(`**${MODULE_URL}/apply-status`, (route) =>
+      route.fulfill({
+        json: {
+          held: null,
+          unapplied_count: 1,
+          unapplied_acceptances: 0,
+          total_approved: 1,
+          can_rebuild: false,
+          applied_acceptances: 0,
+        },
+      })
+    );
+  /** The keys of this origin's stored items that hold `text`: where the page kept a draft of it. */
+  const keptWith = (page, text) =>
+    page.evaluate(
+      (t) => Object.keys(localStorage).filter((k) => (localStorage.getItem(k) || '').includes(t)),
+      text
+    );
+  /** Every 401's body is read `ms` late, so the page's move to sign-in starts before a caller's catch runs. */
+  const readUnauthorizedLate = (page, ms) =>
+    page.evaluate((delay) => {
+      const json = Response.prototype.json;
+      Response.prototype.json = function () {
+        if (this.status !== 401) return json.call(this);
+        return new Promise((r) => setTimeout(r, delay)).then(() => json.call(this));
+      };
+    }, ms);
+  /** The draft keys (not the retry queue's) whose value holds `text`. */
+  const draftKeysWith = async (page, text) =>
+    (await keptWith(page, text)).filter((k) => k.includes('seg-draft:'));
+
+  test.beforeEach(async ({ page }) => {
+    await loginAs(page, 'admin', USER_A);
+    await page.route(SIGN_IN, (route) =>
+      route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Innskráning</title>' })
+    );
+  });
+
+  test('a row saved and answered 401: the text is kept, the page asks to leave, and no alert follows', async ({
+    page,
+  }) => {
+    const target = freeRow(await loadModuleJson(page), 0);
+    await openModule(page);
+    const row = await typeInto(page, target.segmentId, `${target.is}${SUFFIX}`);
+    await page.route(`**${MODULE_URL}/edit`, (route) => route.fulfill(UNAUTHORIZED));
+    const seen = recordDialogs(page);
+    await row.getByRole('button', { name: 'Vista', exact: true }).click();
+    await page.waitForURL(SIGN_IN);
+    expect(await keptWith(page, SUFFIX)).not.toEqual([]);
+    expect(seen).toEqual(['beforeunload:']); // the browser's question for the unsaved text, and nothing after it
+  });
+
+  test('"Vista" of the approved edits answered 401: no alert', async ({ page }) => {
+    await stubApplyStatus(page);
+    await page.route(`**${MODULE_URL}/apply`, (route) => route.fulfill(UNAUTHORIZED));
+    await openModule(page);
+    await expect(page.locator('#btn-apply')).toBeEnabled();
+    const seen = recordDialogs(page);
+    await page.locator('#btn-apply').click();
+    await page.waitForURL(SIGN_IN);
+    expect(seen).toEqual([]);
+  });
+
+  test('"Vista + Birta" answered 401: no alert (E4)', async ({ page }) => {
+    await stubApplyStatus(page);
+    await page.route(`**${MODULE_URL}/apply-and-render`, (route) => route.fulfill(UNAUTHORIZED));
+    await openModule(page);
+    await expect(page.locator('#btn-apply-render')).toBeEnabled();
+    const seen = recordDialogs(page);
+    await page.locator('#btn-apply-render').click();
+    await page.waitForURL(SIGN_IN);
+    expect(seen).toEqual([]);
+  });
+
+  test('after "stay" at the leave question, the next Vista asks again, and the text typed since is kept (E2)', async ({
+    page,
+  }) => {
+    const target = freeRow(await loadModuleJson(page), 0);
+    await openModule(page);
+    const row = await typeInto(page, target.segmentId, `${target.is}${SUFFIX}`);
+    await expireSignIn(page);
+    const answers = { leave: false };
+    const seen = recordDialogs(page, answers);
+    const vista = row.getByRole('button', { name: 'Vista', exact: true });
+    await vista.click();
+    await expect.poll(() => seen).toEqual(['beforeunload:']);
+    await expect(page.locator('#editor-container')).toBeVisible();
+    await row.locator('textarea').fill(`${target.is}${SUFFIX}${STAYED}`);
+    answers.leave = true;
+    await vista.click();
+    await expect.poll(() => seen).toEqual(['beforeunload:', 'beforeunload:']);
+    await page.waitForURL(SIGN_IN);
+    expect(await keptWith(page, STAYED)).not.toEqual([]);
+  });
+
+  test('two saves answered 401 together ask once (E2)', async ({ page }) => {
+    const data = await loadModuleJson(page);
+    const a = freeRow(data, 0);
+    const b = freeRow(data, 1);
+    await openModule(page);
+    const rowA = await typeInto(page, a.segmentId, `${a.is}${SUFFIX}`);
+    const rowB = await typeInto(page, b.segmentId, `${b.is}${SUFFIX}`);
+    const save = await holdSaves(page, 401, { error: 'Authentication required' });
+    const seen = recordDialogs(page, { leave: false });
+    await rowA.getByRole('button', { name: 'Vista', exact: true }).click();
+    await rowB.getByRole('button', { name: 'Vista', exact: true }).click();
+    await expect.poll(() => save.posts.length).toBe(2);
+    save.release();
+    await expect(rowA.locator('.seg-save-ind')).toHaveText(UI.save.changed);
+    await expect(rowB.locator('.seg-save-ind')).toHaveText(UI.save.changed);
+    expect(seen).toEqual(['beforeunload:']);
+  });
+
+  test('after "stay", a request the editor did not send does not ask again; the next Vista does (E2)', async ({
+    page,
+  }) => {
+    const target = freeRow(await loadModuleJson(page), 0);
+    await openModule(page);
+    const row = await typeInto(page, target.segmentId, `${target.is}${SUFFIX}`);
+    await expireSignIn(page);
+    const answers = { leave: false };
+    const seen = recordDialogs(page, answers);
+    const vista = row.getByRole('button', { name: 'Vista', exact: true });
+    await vista.click();
+    await expect.poll(() => seen).toEqual(['beforeunload:']);
+    // As a timer's request is sent: no press, no mark.
+    const status = await page.evaluate(() =>
+      fetch('/api/m3-not-a-save', { method: 'POST' }).then((r) => r.status)
+    );
+    expect(status).toBe(401);
+    expect(seen).toEqual(['beforeunload:']);
+    answers.leave = true;
+    await vista.click();
+    await expect.poll(() => seen).toEqual(['beforeunload:', 'beforeunload:']);
+    await page.waitForURL(SIGN_IN);
+  });
+
+  for (const [button, endpoint] of [
+    ['#btn-apply', 'apply'],
+    ['#btn-apply-render', 'apply-and-render'],
+  ]) {
+    test(`after "stay", ${button} (${endpoint}) answered 401 asks again (E2)`, async ({ page }) => {
+      await stubApplyStatus(page);
+      const target = freeRow(await loadModuleJson(page), 0);
+      await openModule(page);
+      await typeInto(page, target.segmentId, `${target.is}${SUFFIX}`); // unsaved text: the leave question is asked
+      await expect(page.locator(button)).toBeEnabled();
+      await expireSignIn(page);
+      const answers = { leave: false };
+      const seen = recordDialogs(page, answers);
+      await page.locator(button).click();
+      await expect.poll(() => seen).toEqual(['beforeunload:']);
+      await expect(page.locator(button)).toBeEnabled();
+      answers.leave = true;
+      await page.locator(button).click();
+      await expect.poll(() => seen).toEqual(['beforeunload:', 'beforeunload:']);
+      await page.waitForURL(SIGN_IN);
+    });
+  }
+
+  test('a page that is not an editor still goes to sign-in on a 401 (the first move, as before)', async ({
+    page,
+  }) => {
+    await page.route('**/api/my-work/today', (route) => route.fulfill(UNAUTHORIZED));
+    await page.goto('/');
+    await page.waitForURL(SIGN_IN);
+    expect(new URL(page.url()).searchParams.get('redirect')).toBe('/');
+  });
+
+  for (const late of [false, true]) {
+    test(`a save answered 401 after its unit was left: no alert, and its text comes back unasked at the unit's next opening, as a refused save's does (E1)${late ? ', also when its answer is read after the move to sign-in has started' : ''}`, async ({
+      page,
+    }) => {
+      const target = freeRow(await loadModuleJson(page), 0);
+      await openModule(page);
+      const text = `${target.is}${SUFFIX}`;
+      const row = await typeInto(page, target.segmentId, text);
+      // The answer's body read late: the move to sign-in starts before saveEdit's catch can run (E1's race).
+      if (late) await readUnauthorizedLate(page, 300);
+      const save = await holdSaves(page, 401, { error: 'Authentication required' });
+      const seen = recordDialogs(page);
+      await row.getByRole('button', { name: 'Vista', exact: true }).click();
+      await expect.poll(() => save.posts.length).toBe(1);
+      await page.locator('#btn-back').click(); // the text is on its way, so Back asks nothing
+      await expect(page.locator('#editor-container')).toBeHidden();
+      save.release();
+      await page.waitForURL(SIGN_IN);
+      expect(seen).toEqual([]);
+      expect(await draftKeysWith(page, SUFFIX)).not.toEqual([]);
+      // Signed in again: the unit brings the text back unasked with the notice of a save that did not go through
+      // (keepLeftText, index decision 12).
+      await page.unroute(`**${MODULE_URL}/edit`);
+      await openModule(page);
+      const back = rowOf(page, target.segmentId);
+      await expect(back.locator('textarea')).toHaveValue(text);
+      await expect(back.locator('.draft-notice[data-notice="REFUSED"]')).toBeVisible();
+      expect(seen).toEqual([]);
+    });
+  }
+
+  test("control: the open unit's save answered 401 is offered back at the next opening with the usual question, not as a refused text (E1 touches only a unit left)", async ({
+    page,
+  }) => {
+    const target = freeRow(await loadModuleJson(page), 0);
+    await openModule(page);
+    const text = `${target.is}${SUFFIX}`;
+    const row = await typeInto(page, target.segmentId, text);
+    const save = await holdSaves(page, 401, { error: 'Authentication required' });
+    const seen = recordDialogs(page);
+    await row.getByRole('button', { name: 'Vista', exact: true }).click();
+    await expect.poll(() => save.posts.length).toBe(1);
+    save.release();
+    await page.waitForURL(SIGN_IN);
+    await page.unroute(`**${MODULE_URL}/edit`);
+    await openModule(page);
+    await expect.poll(() => seen).toContain(`confirm:${UI.confirm.draftRecovery(1)}`);
+    const back = rowOf(page, target.segmentId);
+    await expect(back.locator('textarea')).toHaveValue(text);
+    await expect(back.locator('.draft-notice')).toHaveCount(0);
+  });
+
+  /**
+   * V1 (a): the gestures that take a text out of the open unit's pane while its save is on its way. Each asks the
+   * discard question first, as the pane still holds the text as changed; the editor answers yes, believing it saved.
+   */
+  const takenOut = [
+    {
+      how: 'Hætta við',
+      run: (row) => row.getByRole('button', { name: 'Hætta við', exact: true }).click(),
+      paneOpen: false,
+    },
+    { how: 'Endurstilla', run: (row) => row.locator('.btn-revert').click(), paneOpen: true },
+    {
+      how: 'Escape in the text box',
+      run: async (row) => {
+        await row.locator('textarea').focus();
+        await row.page().keyboard.press('Escape');
+      },
+      paneOpen: true,
+    },
+  ];
+  for (const [gesture, late] of [
+    [takenOut[0], false],
+    [takenOut[0], true],
+    [takenOut[1], false],
+    [takenOut[2], false],
+  ]) {
+    test(`a save answered 401 after ${gesture.how} took its text out of the pane: no alert, and the text comes back unasked at the unit's next opening, as a left unit's does (V1)${late ? ', also when its answer is read after the move to sign-in has started' : ''}`, async ({
+      page,
+    }) => {
+      const target = freeRow(await loadModuleJson(page), 0);
+      await openModule(page);
+      const text = `${target.is}${SUFFIX}`;
+      const row = await typeInto(page, target.segmentId, text);
+      if (late) await readUnauthorizedLate(page, 300);
+      const save = await holdSaves(page, 401, { error: 'Authentication required' });
+      const seen = recordDialogs(page);
+      await row.getByRole('button', { name: 'Vista', exact: true }).click();
+      await expect.poll(() => save.posts.length).toBe(1);
+      await gesture.run(row);
+      await expect.poll(() => seen).toEqual([`confirm:${UI.confirm.discardChanges}`]);
+      if (gesture.paneOpen) await expect(row.locator('.edit-panel')).toHaveClass(/\bactive\b/);
+      else await expect(row.locator('.edit-panel')).not.toHaveClass(/\bactive\b/);
+      save.release();
+      await page.waitForURL(SIGN_IN);
+      expect(await draftKeysWith(page, SUFFIX)).not.toEqual([]);
+      // No alert. The unit still holds a kept text, so the browser asks before the page leaves, as it does for any
+      // unsaved text in the open unit (a left unit's, E1, holds nothing and asks nothing).
+      expect(seen).toEqual([`confirm:${UI.confirm.discardChanges}`, 'beforeunload:']);
+      await page.unroute(`**${MODULE_URL}/edit`);
+      await openModule(page);
+      const back = rowOf(page, target.segmentId);
+      await expect(back.locator('textarea')).toHaveValue(text);
+      await expect(back.locator('.draft-notice[data-notice="REFUSED"]')).toBeVisible();
+      expect(seen).toEqual([`confirm:${UI.confirm.discardChanges}`, 'beforeunload:']); // nothing asked at the opening
+    });
+  }
+
+  for (const gesture of takenOut) {
+    test(`after "stay", a text ${gesture.how} took out and a 401 kept is back in its pane with its notice and counted as unsaved, and the next Vista that is answered saves it (V1)`, async ({
+      page,
+    }) => {
+      const target = freeRow(await loadModuleJson(page), 0);
+      await openModule(page);
+      const text = `${target.is}${SUFFIX}`;
+      const row = await typeInto(page, target.segmentId, text);
+      const save = await holdSaves(page, 401, { error: 'Authentication required' });
+      const seen = recordDialogs(page, { leave: false });
+      await row.getByRole('button', { name: 'Vista', exact: true }).click();
+      await expect.poll(() => save.posts.length).toBe(1);
+      await gesture.run(row);
+      save.release();
+      await expect
+        .poll(() => seen)
+        .toEqual([`confirm:${UI.confirm.discardChanges}`, 'beforeunload:']);
+      // Stayed: the text is where the editor left it to be saved, with the notice of a save that did not go through.
+      await expect(row.locator('.edit-panel')).toHaveClass(/\bactive\b/);
+      await expect(row.locator('textarea')).toHaveValue(text);
+      await expect(row.locator('.draft-notice[data-notice="REFUSED"]')).toBeVisible();
+      await expect(page.locator('#save-status-text')).toHaveText(UI.save.unsaved(1));
+      // Signed in again (another tab, say): the next Vista is answered, and it sends the kept text.
+      await page.unroute(`**${MODULE_URL}/edit`);
+      const saved = await holdSaves(page, 200, STUB_SAVED);
+      saved.release();
+      await row.getByRole('button', { name: 'Vista', exact: true }).click();
+      await expect.poll(() => saved.posts.length).toBe(1);
+      expect(saved.posts[0].editedContent).toBe(text);
+      await expect.poll(() => draftKeysWith(page, SUFFIX)).toEqual([]);
+    });
+  }
+
+  test('after "stay", a text Hætta við took out of a row the filter then took off the page is held, counted on the status line, and back in its pane with its notice once the row is drawn again (V1: a row not on the page)', async ({
+    page,
+  }) => {
+    const target = freeRow(await loadModuleJson(page), 0);
+    await openModule(page);
+    const text = `${target.is}${SUFFIX}`;
+    const row = await typeInto(page, target.segmentId, text);
+    const save = await holdSaves(page, 401, { error: 'Authentication required' });
+    const seen = recordDialogs(page, { leave: false });
+    await row.getByRole('button', { name: 'Vista', exact: true }).click();
+    await expect.poll(() => save.posts.length).toBe(1);
+    await row.getByRole('button', { name: 'Hætta við', exact: true }).click();
+    await page.locator('#filter-type').selectOption('pending'); // the row has no pending edit
+    // The row is off the page when the 401 arrives: its text has no pane to go back to, so it waits in the hold.
+    await expect(rowOf(page, target.segmentId)).toHaveCount(0);
+    save.release();
+    await expect
+      .poll(() => seen)
+      .toEqual([`confirm:${UI.confirm.discardChanges}`, 'beforeunload:']);
+    await expect(rowOf(page, target.segmentId)).toHaveCount(0);
+    await expect(page.locator('#save-status-text')).toHaveText(UI.save.unsaved(1));
+    await page.locator('#filter-type').selectOption('all');
+    const back = rowOf(page, target.segmentId);
+    await expect(back.locator('.edit-panel')).toHaveClass(/\bactive\b/);
+    await expect(back.locator('textarea')).toHaveValue(text);
+    await expect(back.locator('.draft-notice[data-notice="REFUSED"]')).toBeVisible();
+    await expect(page.locator('#save-status-text')).toHaveText(UI.save.unsaved(1));
+  });
+
+  test("a text taken out of its pane and kept on a 401 outlives the move to sign-in while another row still holds unsaved text (V1: leaving writes the unit's draft again)", async ({
+    page,
+  }) => {
+    const data = await loadModuleJson(page);
+    const a = freeRow(data, 0);
+    const b = freeRow(data, 4);
+    await openModule(page);
+    const textA = `${a.is}${SUFFIX}`;
+    const textB = `${b.is}${SUFFIX}`;
+    const rowA = await typeInto(page, a.segmentId, textA);
+    const save = await holdSaves(page, 401, { error: 'Authentication required' });
+    const seen = recordDialogs(page);
+    await rowA.getByRole('button', { name: 'Vista', exact: true }).click();
+    await expect.poll(() => save.posts.length).toBe(1);
+    await rowA.getByRole('button', { name: 'Hætta við', exact: true }).click();
+    await expect(rowA.locator('.edit-panel')).not.toHaveClass(/\bactive\b/);
+    await typeInto(page, b.segmentId, textB); // left open and unsaved: the page writes its draft again as it leaves
+    save.release();
+    await page.waitForURL(SIGN_IN);
+    await page.unroute(`**${MODULE_URL}/edit`);
+    await openModule(page);
+    // A's text comes back unasked with its notice; B's is offered with the usual question, answered yes.
+    await expect.poll(() => seen).toContain(`confirm:${UI.confirm.draftRecovery(1)}`);
+    await expect(rowOf(page, a.segmentId).locator('textarea')).toHaveValue(textA);
+    await expect(
+      rowOf(page, a.segmentId).locator('.draft-notice[data-notice="REFUSED"]')
+    ).toBeVisible();
+    await expect(rowOf(page, b.segmentId).locator('textarea')).toHaveValue(textB);
+    await expect(rowOf(page, b.segmentId).locator('.draft-notice')).toHaveCount(0);
+  });
+
+  test("control: typing after Vista in a pane still open wins over the save's text; it is offered back with the usual question (V1 touches only a text taken out of its pane)", async ({
+    page,
+  }) => {
+    const target = freeRow(await loadModuleJson(page), 0);
+    await openModule(page);
+    const text = `${target.is}${SUFFIX}`;
+    const row = await typeInto(page, target.segmentId, text);
+    const save = await holdSaves(page, 401, { error: 'Authentication required' });
+    const seen = recordDialogs(page);
+    await row.getByRole('button', { name: 'Vista', exact: true }).click();
+    await expect.poll(() => save.posts.length).toBe(1);
+    const later = `${text} meira`;
+    await row.locator('textarea').fill(later);
+    save.release();
+    await page.waitForURL(SIGN_IN);
+    await page.unroute(`**${MODULE_URL}/edit`);
+    await openModule(page);
+    await expect.poll(() => seen).toContain(`confirm:${UI.confirm.draftRecovery(1)}`);
+    const back = rowOf(page, target.segmentId);
+    await expect(back.locator('textarea')).toHaveValue(later);
+    await expect(back.locator('.draft-notice')).toHaveCount(0);
+  });
+
+  test('control: after "stay", a pane whose typing is newer than its save is still an ordinary unsaved pane, and closing it asks the usual question (V1 holds nothing for a pane still dirty)', async ({
+    page,
+  }) => {
+    const target = freeRow(await loadModuleJson(page), 0);
+    await openModule(page);
+    const text = `${target.is}${SUFFIX}`;
+    const row = await typeInto(page, target.segmentId, text);
+    const save = await holdSaves(page, 401, { error: 'Authentication required' });
+    const seen = recordDialogs(page, { leave: false });
+    await row.getByRole('button', { name: 'Vista', exact: true }).click();
+    await expect.poll(() => save.posts.length).toBe(1);
+    await row.locator('textarea').fill(`${text} meira`);
+    save.release();
+    await expect.poll(() => seen).toEqual(['beforeunload:']);
+    await expect(row.locator('.edit-panel')).toHaveClass(/\bactive\b/);
+    await row.getByRole('button', { name: 'Hætta við', exact: true }).click();
+    await expect
+      .poll(() => seen)
+      .toEqual(['beforeunload:', `confirm:${UI.confirm.discardChanges}`]);
+  });
+
+  test('control: a save answered before the sign-in expired is not kept, though its pane was closed (V1 keeps only a save still on its way)', async ({
+    page,
+  }) => {
+    const target = freeRow(await loadModuleJson(page), 0);
+    await openModule(page);
+    const row = await typeInto(page, target.segmentId, `${target.is}${SUFFIX}`);
+    const save = await holdSaves(page, 200, STUB_SAVED);
+    const seen = recordDialogs(page);
+    await row.getByRole('button', { name: 'Vista', exact: true }).click();
+    await expect.poll(() => save.posts.length).toBe(1);
+    await row.getByRole('button', { name: 'Hætta við', exact: true }).click();
+    await expect.poll(() => seen).toEqual([`confirm:${UI.confirm.discardChanges}`]);
+    const answered = page.waitForResponse((r) => r.url().endsWith(`${MODULE_URL}/edit`));
+    save.release();
+    await answered;
+    await page.evaluate(() => new Promise((r) => setTimeout(r, 200))); // saveEdit's finally has run
+    await expireSignIn(page);
+    await page.evaluate(() => fetch('/api/my-work').catch(() => {}));
+    await page.waitForURL(SIGN_IN);
+    expect(await draftKeysWith(page, SUFFIX)).toEqual([]);
+  });
+
+  test('a save of a left unit answered before the sign-in expired is not kept in the draft (E1 keeps only a save still on its way)', async ({
+    page,
+  }) => {
+    const target = freeRow(await loadModuleJson(page), 0);
+    await openModule(page);
+    const row = await typeInto(page, target.segmentId, `${target.is}${SUFFIX}`);
+    const save = await holdSaves(page, 200, STUB_SAVED);
+    await row.getByRole('button', { name: 'Vista', exact: true }).click();
+    await expect.poll(() => save.posts.length).toBe(1);
+    await page.locator('#btn-back').click();
+    await expect(page.locator('#editor-container')).toBeHidden();
+    const answered = page.waitForResponse((r) => r.url().endsWith(`${MODULE_URL}/edit`));
+    save.release();
+    await answered;
+    await page.evaluate(() => new Promise((r) => setTimeout(r, 200))); // saveEdit's finally has run
+    // Now the sign-in expires, and the next request moves the page to sign-in ('auth-expired').
+    await expireSignIn(page);
+    await page.evaluate(() => fetch('/api/my-work').catch(() => {}));
+    await page.waitForURL(SIGN_IN);
+    expect(await draftKeysWith(page, SUFFIX)).toEqual([]);
+  });
+
+  test('control: a save answered 503 after its unit was left is queued to be tried again, says so as before, and is not also put in the draft (E1 changes only a 401)', async ({
+    page,
+  }) => {
+    const target = freeRow(await loadModuleJson(page), 0);
+    await openModule(page);
+    const row = await typeInto(page, target.segmentId, `${target.is}${SUFFIX}`);
+    const save = await holdSaves(page, 503, { error: 'stub' });
+    const seen = recordDialogs(page);
+    await row.getByRole('button', { name: 'Vista', exact: true }).click();
+    await expect.poll(() => save.posts.length).toBe(1);
+    await page.locator('#btn-back').click();
+    await expect(page.locator('#editor-container')).toBeHidden();
+    save.release();
+    // Positive control: the answer arrived and the save waits in the retry queue.
+    await expect.poll(() => keptWith(page, SUFFIX)).not.toEqual([]);
+    await page.evaluate(() => new Promise((r) => setTimeout(r, 200)));
+    expect(await draftKeysWith(page, SUFFIX)).toEqual([]);
+    // As before E1: the queued save still says it will be tried again.
+    expect(seen).toHaveLength(1);
+    expect(seen[0].startsWith(`alert:${UI.common.errorSaving}`)).toBe(true);
+  });
+
+  test('control: a save refused with 400 after its unit was left still says so (E1 changes only a 401)', async ({
+    page,
+  }) => {
+    const target = freeRow(await loadModuleJson(page), 0);
+    await openModule(page);
+    const row = await typeInto(page, target.segmentId, `${target.is}${SUFFIX}`);
+    const save = await holdSaves(page, 400, { error: 'stub' });
+    const seen = recordDialogs(page);
+    await row.getByRole('button', { name: 'Vista', exact: true }).click();
+    await expect.poll(() => save.posts.length).toBe(1);
+    await page.locator('#btn-back').click();
+    await expect(page.locator('#editor-container')).toBeHidden();
+    save.release();
+    await expect.poll(() => seen).toEqual([`alert:${UI.common.errorSaving}stub`]);
+  });
+
+  test('control: a save refused with 400 still says so, and the page stays', async ({ page }) => {
+    const target = freeRow(await loadModuleJson(page), 0);
+    await openModule(page);
+    const row = await typeInto(page, target.segmentId, `${target.is}${SUFFIX}`);
+    await page.route(`**${MODULE_URL}/edit`, (route) =>
+      route.fulfill({
+        status: 400,
+        contentType: 'application/json',
+        body: JSON.stringify({ error: 'stub' }),
+      })
+    );
+    const seen = recordDialogs(page);
+    await row.getByRole('button', { name: 'Vista', exact: true }).click();
+    await expect.poll(() => seen).toEqual([`alert:${UI.common.errorSaving}stub`]);
+    await expect(page.locator('#editor-container')).toBeVisible();
+    expect(page.url()).not.toContain('/api/auth/login');
+  });
+});

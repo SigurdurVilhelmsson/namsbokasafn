@@ -61,6 +61,14 @@
   let termLookupTimer = null;
   const dirtyEdits = new Set(); // Track segment IDs with unsaved textarea edits
   const savesInFlight = new Set(); // segment ids whose save has been sent and not yet answered (saveEdit)
+  /**
+   * E1: each save sent and not yet answered: the unit it was sent from, its segment, its retry key and its body. When
+   * the sign-in expires, 'auth-expired' keeps the text of one whose unit has been left (keepLeftText), or puts back in
+   * its pane the text of one taken out of its pane in the open unit (V1), before the move to sign-in starts: the save's
+   * own catch may run too late, or not at all. One entry per save, removed by that save alone: a later save of the
+   * same row can start before the earlier one's finally (savesInFlight is cleared on its answer).
+   */
+  const savesOnTheirWay = new Set();
   let draftTimer = null;
   let figDraftTimer = null;
   let lastServerSaveTime = null;
@@ -3831,6 +3839,7 @@
    * @returns {Promise<boolean|'unchanged'|undefined>}
    */
   async function saveEdit(segmentId) {
+    const pressedAt = performance.now(); // E2: when the editor asked for this save (htmlUtils.js)
     // O3: Guard against null moduleData if user navigated away mid-save
     if (!moduleData?.segments) return;
     // One save per segment at a time: a second one sent before the first's answer would name the displayed pair
@@ -3909,6 +3918,7 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
+      pressedAt, // E2 (htmlUtils.js); a replay is sent without it (saveRetry.js, replayOptions)
       body: JSON.stringify(
         withTickSession(
           segmentSaveState.buildSaveBody({
@@ -3943,7 +3953,10 @@
     const assistsSent = paneAssists(segmentId).length; // what the body above carries; later ones are not in it
     /** The pane's box, only while the pane is still open and dirty: closed or reset meanwhile, it holds no typing. */
     const boxNow = () => (dirtyEdits.has(segmentId) ? openBox(segmentId) : null);
+    let onItsWay = null; // this save's entry in savesOnTheirWay (E1)
     try {
+      onItsWay = { unit, segmentId, key: retryKey, body: saveOptions.body };
+      savesOnTheirWay.add(onItsWay);
       const saveResult = await saveRetry.attempt(retryKey, saveUrl, saveOptions);
 
       // Live terminology QA (non-blocking): warn if the edit contradicts an
@@ -4035,10 +4048,14 @@
       }
       if (openUnit() !== unit) {
         // Left while in flight (R1): no pane, hold or reload. A kept code's text goes to the unit's draft for its
-        // next opening (keepLeftText); any other answer is only reported. A retryable one is queued as before.
+        // next opening (keepLeftText), and so does a 401's, kept by 'auth-expired' (E1); any other answer is only
+        // reported. A retryable one is queued as before.
         if (err.status === 409 && segmentSaveState.keepsText(err.code)) {
           keepLeftText(unit, { key: retryKey, body: saveOptions.body, code: err.code });
           showAlert(refusalAlertText(err));
+        } else if (err.status === 401) {
+          // E1 (a): the sign-in expired, and 'auth-expired' has already kept this text in the unit's draft
+          // (savesOnTheirWay). No alert: it could only race the move to sign-in (htmlUtils.js).
         } else if (!saveRetry.isRetryable(err)) {
           showAlert(UI.common.errorSaving + err.message);
         }
@@ -4067,11 +4084,15 @@
         // another editor's save is a kept code and took the branch above (ED-02).
         showAlert(err.message || UI.refusal.generic);
         await loadModule(currentModuleId, { force: true });
-      } else if (!saveRetry.isRetryable(err)) {
+      } else if (!saveRetry.isRetryable(err) && err.status !== 401) {
+        // M3: a 401 has already started the move to sign-in (htmlUtils.js), and 'auth-expired' kept the box's text
+        // as a draft, so an alert here could only race that move. (Left while in flight, above: 'auth-expired'
+        // keeps it, E1.)
         showAlert(UI.common.errorSaving + err.message);
       }
     } finally {
       savesInFlight.delete(segmentId);
+      savesOnTheirWay.delete(onItsWay);
       refreshAcceptButtons();
     }
   }
@@ -5597,6 +5618,7 @@
   }
 
   async function applyEdits() {
+    const pressedAt = performance.now(); // E2: when the editor asked (htmlUtils.js)
     const badge = document.getElementById('apply-badge');
     const btnApply = document.getElementById('btn-apply');
     const btnApplyRender = document.getElementById('btn-apply-render');
@@ -5614,7 +5636,7 @@
     try {
       const data = await fetchJson(
         `${API_BASE}/${currentBook}/${currentChapter}/${currentModuleId}/apply`,
-        { method: 'POST', credentials: 'include' }
+        { method: 'POST', credentials: 'include', pressedAt }
       );
       if (openUnit() !== unit) return; // the unit was left while the request was out
       badge.textContent = UI.apply.saved(data.appliedCount, data.acceptedCount);
@@ -5625,13 +5647,15 @@
       if (openUnit() !== unit) return;
       badge.textContent = UI.pipeline.failed;
       badge.className = 'pipeline-status-badge failed';
-      showAlert(UI.common.errorSaving + err.message);
+      // M3: not for a 401, whose move to sign-in has already started (htmlUtils.js); an alert could only race it.
+      if (err.status !== 401) showAlert(UI.common.errorSaving + err.message);
       btnApply.disabled = false;
       btnApplyRender.disabled = false;
     }
   }
 
   async function applyAndRender() {
+    const pressedAt = performance.now(); // E2: when the editor asked (htmlUtils.js)
     const badge = document.getElementById('apply-badge');
     const btnApply = document.getElementById('btn-apply');
     const btnApplyRender = document.getElementById('btn-apply-render');
@@ -5644,7 +5668,7 @@
     try {
       const data = await fetchJson(
         `${API_BASE}/${currentBook}/${currentChapter}/${currentModuleId}/apply-and-render`,
-        { method: 'POST', credentials: 'include' }
+        { method: 'POST', credentials: 'include', pressedAt }
       );
       if (openUnit() !== unit) return; // the unit was left while the request was out
       showApplyRenderRunning(); // the editor may have left and come back: opening it again hid the badge
@@ -5666,7 +5690,8 @@
       if (openUnit() !== unit) return;
       badge.textContent = UI.pipeline.failed;
       badge.className = 'pipeline-status-badge failed';
-      showAlert(UI.common.errorPrefix + err.message);
+      // E4 (M3): not for a 401, whose move to sign-in has already started (htmlUtils.js); an alert could only race it.
+      if (err.status !== 401) showAlert(UI.common.errorPrefix + err.message);
       btnApply.disabled = false;
       btnApplyRender.disabled = false;
     }
@@ -6468,7 +6493,30 @@
   // Save drafts on auth expiry (before 401 redirect)
   window.addEventListener('auth-expired', function () {
     storeUnwritten();
+    // V1 (a): a save still on its way from the open unit, whose text was taken out of its pane meanwhile (Hætta við;
+    // Endurstilla, or Escape in the box, which resets it). No box holds it, so the draft would not either. It is put
+    // back in its pane as a kept text comes back (restoreDraft), with no code of its own: the pane is dirty again, so
+    // every later write of the unit's draft carries it (this one, the timer's, leaving's), and the notice is that of a
+    // save that did not go through. An editor who answers "stay" (E2) sees it there; a row not on screen holds it until
+    // it is drawn. A pane still dirty holds newer typing and a text already held is kept: both are left as they are.
+    let putBack = false;
+    for (const s of savesOnTheirWay) {
+      if (s.unit !== openUnit() || dirtyEdits.has(s.segmentId) || heldDrafts.has(s.segmentId))
+        continue;
+      const kept = segmentSaveState.mergeRestoreSources(null, [s])[s.segmentId];
+      if (!kept) continue;
+      if (!installDraft(s.segmentId, kept, { addRestoreItem: true }))
+        heldDrafts.set(s.segmentId, { entry: kept, addRestoreItem: true });
+      putBack = true;
+    }
+    if (putBack) updateSaveStatusBar();
     if (dirtyEdits.size > 0 || heldDrafts.size > 0) saveDraft();
+    // E1 (a): a save still on its way from a unit already left. Nothing else keeps its text: that unit's panes are
+    // gone, and its answer may arrive after the page has moved on. It goes to that unit's draft as a refused save's
+    // does, with no code of its own, so it comes back unasked with the notice of a save that did not go through.
+    for (const s of savesOnTheirWay) {
+      if (s.unit !== openUnit()) keepLeftText(s.unit, { key: s.key, body: s.body });
+    }
   });
 
   /**

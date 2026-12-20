@@ -754,6 +754,7 @@
    */
   async function edReviewPending(edit, action) {
     if (action === 'reject' && !window.confirm('Hafna þessari staðfærslu?')) return;
+    var pressedAt = performance.now(); // E2: when the editor asked, though it waits in the line (htmlUtils.js)
     var unit = edUnit;
     var id = String(edit.id);
     var done = false;
@@ -761,7 +762,11 @@
     edShowJudging();
     await edInTurn(unit.url, async function () {
       try {
-        var data = await fetchJson(unit.url + '/pending-edits', { credentials: 'include' });
+        // E2: both requests of the press carry its time (htmlUtils.js); this one goes first.
+        var data = await fetchJson(unit.url + '/pending-edits', {
+          credentials: 'include',
+          pressedAt: pressedAt,
+        });
         var now = (data.edits || []).find(function (e) {
           return e.id === edit.id;
         });
@@ -774,6 +779,7 @@
         await fetchJson(ED_API_BASE + '/loc-edit/' + edit.id + '/' + action, {
           method: 'POST',
           credentials: 'include',
+          pressedAt: pressedAt,
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({}),
         });
@@ -782,7 +788,9 @@
         // Approve writes to 04-localized-content/, so reload the module to reflect it
         if (edShowsUnit(unit)) await edReload();
       } catch (err) {
-        alert(UI.common.errorPrefix + err.message);
+        // M3: not for a 401, whose move to sign-in has already started (htmlUtils.js); the edit still waits on the
+        // server, so nothing is lost, and an alert could only race that move.
+        if (err.status !== 401) alert(UI.common.errorPrefix + err.message);
       } finally {
         edJudging.delete(id);
         if (!done) edShowJudging(); // once it is done there is nothing more to press, also if the reload failed
@@ -1194,6 +1202,7 @@
    * @param {(state: 'sending'|'failed'|'conflict'|'unsent'|'landed', detail?: any) => void} save.show - tell the person;
    *   'unsent': nothing was left to send, or it may not be sent any more. Called only while the unit is open.
    * @param {string} save.conflictQuestion
+   * @param {number} [save.pressedAt] - performance.now() at the editor's press; none for the autosave (E2, htmlUtils.js)
    */
   function edSave(save) {
     var unit = edUnit;
@@ -1277,6 +1286,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
+        pressedAt: save.pressedAt, // E2 (htmlUtils.js): none for the autosave
         body: JSON.stringify(body),
       });
     } catch (err) {
@@ -1329,7 +1339,9 @@
     edUpdateSaveStatusBar();
     save.show('failed');
     if (saveRetry.isRetryable(err)) return 'failed';
-    if (!save.autosave) alert(UI.common.errorSaving + said);
+    // M3: not for a 401, whose move to sign-in has already started (htmlUtils.js) after 'auth-expired' kept the
+    // unit's text as a draft; an alert could only race that move. (Left meanwhile, above, nothing keeps it.)
+    if (!save.autosave && err.status !== 401) alert(UI.common.errorSaving + said);
     return 'over';
   }
 
@@ -1388,6 +1400,7 @@
   }
 
   async function edSaveSingleSegment(segmentId) {
+    var pressedAt = performance.now(); // E2: when the editor asked, though the save may wait in the line (htmlUtils.js)
     var unit = edUnit;
     var seg = edFindSegment(segmentId);
 
@@ -1418,6 +1431,7 @@
 
     await edSave({
       path: 'save',
+      pressedAt: pressedAt,
       keys: function () {
         return asItIs || edPendingChanges[segmentId] ? [segmentId] : [];
       },
@@ -1441,6 +1455,7 @@
   }
 
   async function edSaveAllSegments() {
+    var pressedAt = performance.now(); // E2: when the editor asked, though the save may wait in the line (htmlUtils.js)
     var unit = edUnit;
     if (unit.bulk) return;
     var keys = Object.keys(edPendingChanges);
@@ -1469,6 +1484,7 @@
     try {
       await edSave({
         path: 'save-all',
+        pressedAt: pressedAt,
         keys: function () {
           return Object.keys(edPendingChanges);
         },
