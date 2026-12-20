@@ -223,6 +223,10 @@ describe("the route's edit counts and pending reviews are per chapter too", () =
 
   it('control: chapter 1 lists its rejected edit and its review', async () => {
     const { ch } = await moduleStatus(1, META);
-    expect(ch.needsAttention).toEqual([`${META}: 1 rejected`, `${META}: awaiting review`]);
+    // IR-28 (design three, section 6): the lines name the unit by its label, in Icelandic.
+    expect(ch.needsAttention).toEqual([
+      'Kafli 1, Lýsigögn kafla: 1 hafnað',
+      'Kafli 1, Lýsigögn kafla: bíður yfirlestrar',
+    ]);
   });
 });

@@ -17,6 +17,15 @@ const METADATA_UNIT = 'chapter-metadata';
 const METADATA_LABEL = 'Lýsigögn kafla';
 const APPENDICES_LABEL = 'Viðaukar';
 
+/**
+ * The chapter as the pages write it (public/js/chapter-label.js's full()): "Kafli 9", "Viðaukar".
+ * @param {number|string} chapter
+ */
+function chapterName(chapter) {
+  const n = Number(chapter);
+  return n === -1 ? APPENDICES_LABEL : 'Kafli ' + n;
+}
+
 /** @param {unknown} section */
 function isNumbered(section) {
   return typeof section === 'string' && /^\d+(\.\d+)+$/.test(section);
@@ -40,8 +49,7 @@ function unitName(m) {
 function unitLabel(m) {
   const name = unitName(m);
   if (!name || isNumbered(m.section)) return name;
-  const chapter = Number(m.chapter);
-  return chapter === -1 ? APPENDICES_LABEL + ', ' + name : 'Kafli ' + chapter + ', ' + name;
+  return chapterName(m.chapter) + ', ' + name;
 }
 
-module.exports = { unitName, unitLabel, METADATA_UNIT, METADATA_LABEL };
+module.exports = { unitName, unitLabel, chapterName, METADATA_UNIT, METADATA_LABEL };

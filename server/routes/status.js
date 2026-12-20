@@ -38,6 +38,9 @@ const {
   STAGES_NOT_PERFORMED_BY_SERVER,
 } = require('../constants');
 const pipelineStatusService = require('../services/pipelineStatusService');
+// Through the module, not destructured, so a test can make it fail.
+const bookDataLoader = require('../services/bookDataLoader');
+const { unitName, unitLabel, chapterName } = require('../lib/unitName');
 const segmentParser = require('../services/segmentParser');
 const chapterLabel = require('../lib/chapterLabel');
 
@@ -975,6 +978,19 @@ router.get('/:book/editorial-progress', requireAuth, (req, res) => {
 
     const chapterProgress = chapterNums.map((chapterNum) => {
       const modules = segmentParser.listChapterModules(book, chapterNum);
+      // IR-28: each unit's name and label (lib/unitName), looked up on copies: enrichModules sorts the array it is
+      // given, and the table keeps the route's order. A failure names no unit and changes no number.
+      const named = new Map();
+      try {
+        const units = modules.map((m) => ({ moduleId: m.moduleId, chapter: chapterNum }));
+        bookDataLoader.enrichModules(book, units, chapterNum);
+        for (const u of units) named.set(u.moduleId, u);
+      } catch (err) {
+        log.warn(
+          { err, book, chapter: chapterNum },
+          'editorial-progress: no unit names for this chapter'
+        );
+      }
       const chProgress = progress.chapters[chapterNum] || {
         approvedSegments: 0,
         editedSegments: 0,
@@ -1014,19 +1030,24 @@ router.get('/:book/editorial-progress', requireAuth, (req, res) => {
           chModulesNotStarted++;
         }
 
-        // Attention items
+        // Attention items (IR-28: in Icelandic, and named by the unit's label, which carries the chapter; a unit with
+        // no title keeps its chapter beside its id).
+        const unit = named.get(mod.moduleId) || { moduleId: mod.moduleId, chapter: chapterNum };
+        const lineName = unitLabel(unit) || `${chapterName(chapterNum)}, ${mod.moduleId}`;
         if (rejected > 0) {
-          needsAttention.push(`${mod.moduleId}: ${rejected} rejected`);
+          needsAttention.push(`${lineName}: ${rejected} hafnað`);
         }
         if (discuss > 0) {
-          needsAttention.push(`${mod.moduleId}: ${discuss} in discussion`);
+          needsAttention.push(`${lineName}: ${discuss} í umræðu`);
         }
         if (review && review.status === 'pending') {
-          needsAttention.push(`${mod.moduleId}: awaiting review`);
+          needsAttention.push(`${lineName}: bíður yfirlestrar`);
         }
 
         return {
           moduleId: mod.moduleId,
+          // IR-28: the name the unit's card shows, "9.1 Gasþrýstingur"; null when the unit has no title.
+          name: unitName(unit),
           hasFaithful: mod.hasFaithful,
           segmentCount: segCount,
           segmentsEdited: edited,

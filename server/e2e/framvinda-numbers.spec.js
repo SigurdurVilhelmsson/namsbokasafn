@@ -75,9 +75,7 @@ const STUB = {
 
 /** The unit's row on Framvinda's chapter tab. @param {import('@playwright/test').Page} page @param {string} moduleId */
 const unitRow = (page, moduleId) =>
-  page
-    .locator('#detail-modules-body tr')
-    .filter({ has: page.locator('code', { hasText: moduleId }) });
+  page.locator('#detail-modules-body tr').filter({ has: page.locator(`td[title="${moduleId}"]`) });
 
 test.describe('IR-28: Framvinda counts what the unit counts', () => {
   test('in progress is handled less reviewed, Yfirfarnir is handled, and nothing reads 100% with a row left', async ({

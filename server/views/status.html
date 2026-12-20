@@ -510,10 +510,10 @@
       if (data.attention.discussEdits > 0) {
         attentionItems.push(data.attention.discussEdits + ' breytingar \u00ed umr\u00e6\u00f0u');
       }
-      // Per-chapter attention
+      // Per-chapter attention. IR-28: each line names its unit by a label that carries the chapter, so none is added.
       data.chapters.forEach(function(ch) {
         ch.needsAttention.forEach(function(msg) {
-          attentionItems.push(chapterLabel.compact(ch.chapter) + ': ' + msg);
+          attentionItems.push(msg);
         });
       });
 
@@ -609,7 +609,9 @@
           '&module=' + mod.moduleId;
 
         return '<tr>' +
-          '<td><code>' + mod.moduleId + '</code>' +
+          // IR-28: the unit's name, as its card shows it, escaped (editors change titles); the id stays in the tooltip.
+          '<td title="' + escapeHtml(mod.moduleId) + '">' +
+            (mod.name ? escapeHtml(mod.name) : '<code>' + escapeHtml(mod.moduleId) + '</code>') +
             (mod.hasFaithful ? ' <span style="color:var(--success)" title="Faithful file exists">\u2713</span>' : '') +
           '</td>' +
           '<td><div class="module-progress">' +
