@@ -93,6 +93,29 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-20, afternoon (#1041 to #1046 merged in order, CI on `main` green after each; `main` is `a2b7d896f`, not deployed) — RECORDS NO RULING
+
+- **Merged on [USER]'s word** ("Start merging the PRs when appropriate in your plan"), in row order. Each merge waited for CI on `main` to pass for the one before: Lint, Security Audit, and Tests, which runs the unit suite, the browser suite and the B1 calibration.
+
+  | PR | What | Merge commit |
+  |---|---|---|
+  | #1041 | Row 7: formulas under the English (IR-13) | `4005be0a8` |
+  | #1042 | Row 8: the filter line stays, and "Halda áfram" (IR-14, IR-15) | `d949d4878` |
+  | #1043 | Row 9: the second press and the change view (IR-17, IR-18) | `4e460ab31` |
+  | #1044 | IR-30: the preview shows its pictures | `3b2a6c00a` |
+  | #1045 | IR-28's numbers | `1a8508c2c` |
+  | #1046 | IR-28's names, with V17 (b) | `a2b7d896f` |
+
+- **Production**, read-only at 14:01 UTC: still on `7414fc87f`; the service is running and `/api/health` is ok. So `main`'s merges since `7414fc87f` are not live.
+- **Held, by the plan:**
+  - #1040 (M3, E2 and E4) waits for V1 (a), on E1's branch.
+  - #1047 (the register) waits until just before the deploy, since a merge to `main` leaves production's content backup a commit behind until then.
+- **Under W1 the calibration that counts has moved:** it runs on `main` after the last editor change, which now comes after Phases A and B. The green runs above are checks of each merge, not that calibration.
+- **Next:**
+  - [USER]: the deploy of `main` (merge #1047 just before it); W6 and the handoff's §7 questions.
+  - Claude: V1 (a) on E1's branch, then Phase A's timed-page items (§C307).
+- **Dashboard:** rolled to this entry (roll fz).
+
 ### ⏭ 2026-12-20, early afternoon (W1 to W5 ruled as recommended: the last editor change and the review's start move together, after the relaunch's Phases A and B; the new dates are not set, W6) — RECORDS A RULING
 
 - **[USER]'s rulings, 20 December:** "W1 to W5: all as recommended." Each question, with its options, is in §C307.
