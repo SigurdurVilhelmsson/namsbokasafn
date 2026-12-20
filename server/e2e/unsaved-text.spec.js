@@ -1583,6 +1583,35 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
     });
   }
 
+  test('after "stay", a text Hætta við took out of a row the filter then took off the page is held, counted on the status line, and back in its pane with its notice once the row is drawn again (V1: a row not on the page)', async ({
+    page,
+  }) => {
+    const target = freeRow(await loadModuleJson(page), 0);
+    await openModule(page);
+    const text = `${target.is}${SUFFIX}`;
+    const row = await typeInto(page, target.segmentId, text);
+    const save = await holdSaves(page, 401, { error: 'Authentication required' });
+    const seen = recordDialogs(page, { leave: false });
+    await row.getByRole('button', { name: 'Vista', exact: true }).click();
+    await expect.poll(() => save.posts.length).toBe(1);
+    await row.getByRole('button', { name: 'Hætta við', exact: true }).click();
+    await page.locator('#filter-type').selectOption('pending'); // the row has no pending edit
+    // The row is off the page when the 401 arrives: its text has no pane to go back to, so it waits in the hold.
+    await expect(rowOf(page, target.segmentId)).toHaveCount(0);
+    save.release();
+    await expect
+      .poll(() => seen)
+      .toEqual([`confirm:${UI.confirm.discardChanges}`, 'beforeunload:']);
+    await expect(rowOf(page, target.segmentId)).toHaveCount(0);
+    await expect(page.locator('#save-status-text')).toHaveText(UI.save.unsaved(1));
+    await page.locator('#filter-type').selectOption('all');
+    const back = rowOf(page, target.segmentId);
+    await expect(back.locator('.edit-panel')).toHaveClass(/\bactive\b/);
+    await expect(back.locator('textarea')).toHaveValue(text);
+    await expect(back.locator('.draft-notice[data-notice="REFUSED"]')).toBeVisible();
+    await expect(page.locator('#save-status-text')).toHaveText(UI.save.unsaved(1));
+  });
+
   test("a text taken out of its pane and kept on a 401 outlives the move to sign-in while another row still holds unsaved text (V1: leaving writes the unit's draft again)", async ({
     page,
   }) => {
