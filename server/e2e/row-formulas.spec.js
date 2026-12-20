@@ -231,6 +231,23 @@ test.describe('IR-13: formulas under the English', () => {
       );
     for (const [scrolls, focusable] of boxes) expect(focusable).toBe(scrolls);
   });
+
+  test('drawn again, a row keeps its formula line, and a wide box takes the focus again', async ({
+    page,
+  }) => {
+    const [, , tableRow] = await open(page);
+    const wide = tableRow.locator('.row-formula').nth(1).locator('.row-formula-box');
+    await expect(wide).toHaveAttribute('tabindex', '0');
+    await wide.evaluate((box) => box.setAttribute('data-first-drawing', ''));
+    // A filter change draws the rows again.
+    await page.locator('#filter-type').selectOption('title');
+    await page.locator('#filter-type').selectOption('all');
+    // The control: the row on the page now is a new one.
+    await expect(tableRow).toHaveCount(1);
+    await expect(tableRow.locator('[data-first-drawing]')).toHaveCount(0);
+    expect(await lineOf(tableRow)).toHaveLength(2);
+    await expect(wide).toHaveAttribute('tabindex', '0');
+  });
 });
 
 test.describe('IR-13: the page does not change a formula', () => {
