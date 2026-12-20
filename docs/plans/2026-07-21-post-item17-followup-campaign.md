@@ -93,7 +93,7 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
-### ⏭ 2026-12-20, early morning (design two's rows 7, 8 and 9 built on local branches, each on the one before, and design three's IR-30 and IR-28's numbers, each on its own; V3 to V11 for [USER]) — RECORDS NO RULING
+### ⏭ 2026-12-20, early morning (design two's rows 7, 8 and 9 built on local branches, each on the one before, and design three's IR-30 and IR-28's numbers, each on its own; V3 to V12 for [USER]) — RECORDS NO RULING
 
 - **Built, local only, each branch on the one before it:**
   - **Row 7** (IR-13, question 8 ruled in N5): `feat/ir13-formulas`, `84659ca03` and `8d8544407`, on `main` `66c8939e0`. A row's formulas stand on a line under its English, each beside its code, drawn by the browser's own MathML from the equations the unit's answer already carries.
@@ -119,14 +119,15 @@
     - The empty state and the guide's Forskoðun line use the design's words.
     - Census of chemistry's 149 prepared units, rendered as the preview renders them, against git-tracked files: 891 pictures. 1 is only in `media/`, 388 only in the published folder, 502 in both and byte for byte the same, none in neither; every name passes the rule.
     - The tests were seen to fail first, against an empty stub of the rules and the unchanged route. Three added after the first green run were seen red only against a mutant. 21 mutants were killed. On the branch, `npm test`, lint, the format check and the full browser suite with the B1 calibration pass, and nothing under `books/` changed.
+    - **A third commit, `2e7ae1ea6`,** regenerates `docs/_generated/routes.md`, which did not list the new picture address. The Documentation Check runs on any PR touching `server/routes/`, and would have refused IR-30's. The only change is that one line; rows 7, 8 and 9, IR-28 and E1 each regenerate clean.
     - **A second commit, `752acaeca`,** checks three things that only a stand-in response had checked: a signed-in viewer is refused a picture (403) beside the editor's 200 for the same address; the cache line on a real picture; and the line Forskoðun shows on a track with nothing prepared. Each new check failed against its mutant.
   - **Design three's IR-28, the numbers (order 4, build note 5):** `feat/ir28-framvinda-numbers`, `6b7bc1d86`, from `main` `66c8939e0`. Framvinda counts what the unit counts.
     - A unit's "Samþ." is its reviewed rows: an approved edit or an active confirmation, each row once, as its badge counts them. It counted approved edit records, so a confirmed-only unit read 0 and two approved edits on one row read 2.
     - "Yfirfarnir" is the handled rows: any edit or an active confirmation, the rule the unit's own progress bar counts by. It comes from a new `getHandledSegmentsByModule` beside `getReviewedSegmentsByModule`, which IR-24 is to use too. Each chapter and the book carry the same count.
     - "Bútar í vinnslu" is handled less reviewed. It subtracted confirmed rows from edited rows, which are different rows, and showed 0 where that went below zero.
     - A percentage reaches 100 only when every row is done: 99 at most on the page, 99.9 at most in the server's decimal.
-    - 11 server tests and 2 browser tests were each seen to fail first, on the value they name. One browser test reads the unit's own bar and Framvinda's row for unit m68683 on real data, and requires the same number. 14 mutants were killed. On the branch, `npm test`, lint and the format check pass. `status.html` is outside the format check and was not formatted to it on `main` either, so its layout is left as it was.
-  - **All of it together:** a throwaway merge of row 9's branch (rows 7 to 9, with `e5145c9f0`), IR-30 and IR-28 (`test/rows-7-9-ir30-ir28-merged`, local, never to be pushed) passes every check CI runs: lint, the format check, `npm test` and the full browser suite with the B1 calibration, one run each, at 05:55 to 06:18 UTC. `books/` was clean before and after. This is the first full browser run on row 9's fix.
+    - 11 server tests and 2 browser tests were each seen to fail first, on the value they name. One browser test reads the unit's own bar and Framvinda's row for unit m68683 on real data, and requires the same number. It writes there as a user no other spec uses (`dfa11e92f`); the test database shows the edit under that id. 14 mutants were killed. On the branch, `npm test`, lint and the format check pass. `status.html` is outside the format check and was not formatted to it on `main` either, so its layout is left as it was.
+  - **All of it together:** a throwaway merge of row 9's branch (rows 7 to 9, with `e5145c9f0`), IR-30 and IR-28 (`test/rows-7-9-ir30-ir28-merged`, local, never to be pushed) passes lint, the format check, `npm test` and the full browser suite with the B1 calibration, one run each, at 05:55 to 06:18 UTC. `books/` was clean before and after. This is the first full browser run on row 9's fix. CI's other two checks ran on the same tree afterwards: the dependency audit passes in both trees, and the Documentation Check found IR-30's route list stale (fixed in `2e7ae1ea6`, which no merged run has carried yet).
 - **Found, nothing changed:**
   - Row 7's design speaks of "22 places" with struck units, in a unit it does not name. Measured: 57 struck elements, in 21 rows.
   - Design three says the heaviest unit has 77 pictures. Measured in the preview: 42 at most (ch20, m68846). The 77 was not re-derived.
@@ -180,9 +181,14 @@
     - The server's percentage is also the one Úthlutanir and the admin page show, so they too stop at 99.9 until a chapter or a book is done.
     - The column headings stay as they are ("Yfirfarnir", "Samþ."); only the numbers under them change. The design's wording table proposes no new heading.
     - A rejected or superseded edit makes its row handled, as it does on the unit's own bar.
+  - **V12. A row whose English is gone, and Framvinda's 100%.** A unit's "Samþ." and "Yfirfarnir" count such a row, as the badge does (design three's build note 5), but its total counts only the rows the unit serves. So a unit with one such row and one row nobody has touched reads 100%, which breaks the design's other rule, that 100 means every row is done.
+    - (a) As built: the badge's rule, the same number on the badge and on Framvinda.
+    - (b) Count only the rows the unit serves, on Framvinda and the badge alike. Each load then reads every unit's row ids, not only its count.
+
+    **Recommendation: (a) now, and ask production for one book-wide total: how many reviewed or handled rows no longer match a row their unit serves.** If it is 0, nothing more is needed; if not, (b) is a small follow-up. **Blocks IR-28's PR only if you choose (b) before it.** The count is yours to ask for; I have not read production for it.
   - **Still open from the night entry:** V1 (blocks #1040's merge), V2, and the approval's press time on #1040. E1 (a) is on the local branch `fix/e1-left-unit-401-draft` (`262ffaf25`).
 - **Production is still on `7414fc87f`** (checked 06:19 UTC, read-only: clean tree, 17 stashes, health ok). `main` `66c8939e0` waits for [USER]'s deploy.
-- **Next:** [USER]'s answers on V3 to V11, then rows 7 to 9 out as PRs, in order, and IR-30's and IR-28's numbers'. On the build side, design three's order 5, IR-28's names (a timed page), test-first on its own local branch, on IR-28's numbers. Its wordings are approved (19 December, rulings 2 and 14).
+- **Next:** [USER]'s answers on V3 to V12, then rows 7 to 9 out as PRs, in order, and IR-30's and IR-28's numbers'. On the build side, design three's order 5, IR-28's names (a timed page), test-first on its own local branch, on IR-28's numbers. Its wordings are approved (19 December, rulings 2 and 14).
 - **Dashboard:** rolled to this entry.
 
 ### ⏭ 2026-12-20, night (#1032 to #1038 merged, CI on `main` passed after each; M3 out as #1040, not merged; E1 (a) built on a local branch; two questions for [USER], V1 and V2) — RECORDS FOUR ANSWERS
