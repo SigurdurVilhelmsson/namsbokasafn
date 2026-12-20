@@ -93,6 +93,27 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-20, early morning (design two's row 7 built on a local branch; V3 and V4 for [USER]) — RECORDS NO RULING
+
+- **Built, local only:** `feat/ir13-formulas`, one commit `84659ca03` on `main` `66c8939e0`: design two's row 7 (IR-13, question 8 ruled in N5). A row's formulas stand on a line under its English, each beside its code, drawn by the browser's own MathML from the equations the unit's answer already carries.
+  - The rules are in `server/public/js/row-formulas.js`, which `npm test` runs over every formula of chemistry, appendices included. Only the element types the book uses are shown, each with the attributes it carries there and a rule for their values; anything else leaves the code alone, as today. The HTML is written from that list and escaped, never copied.
+  - A code is paired with its formula by number, never by position. Equal formulas are written once; short ones share a line. The line is added after the term marking, so no term is marked inside a formula.
+  - Chromium draws neither the line through cancelled units nor a table's column alignment, so each has a rule. The page's reset in `common.css` also took MathML's own spacing, so a table's rows overlapped; it is given back inside the formula box.
+  - A formula wider than the column scrolls in its own box, and only such a box takes the focus.
+  - Tests, each seen to fail first: `server/__tests__/rowFormulas.test.js` and `server/e2e/row-formulas.spec.js`. Each mutant of the rules, the pairing, the order, the CSS and the focus watcher was killed. On the branch, `npm test`, lint, the format check and the full browser suite with the B1 calibration pass.
+  - **Found, nothing changed:** the design speaks of "22 places" with struck units, in a unit it does not name. Measured: 57 struck elements, in 21 rows.
+- **For [USER]:**
+  - **V3. Bold and italic inside a formula are lost.** Chromium ignores `mathvariant` and `fontstyle` (measured: a bold number is drawn at weight 400, as a plain one, and an italic `mtext` upright). In chemistry's rows, 38 formulas in 25 rows carry one that changes how they look (a one-letter `mi`, italic anyway, not counted). Most come through `mstyle`, so a rule there reaches its content. Options:
+    - (a) rules inside the formula box for bold, italic, bold italic and `fontstyle` italic, test-first on row 7's branch; `script` stays as Chromium draws it;
+    - (b) leave it, as Chromium draws MathML elsewhere.
+
+    **Recommendation: (a).** Blocks nothing: row 7 works without it, and (a) is one more commit before its PR.
+  - **V4. A reading to confirm.** Equal formulas are written once, with all their codes before it. **Recommendation: keep.** Blocks nothing.
+  - **Still open from the night entry:** V1 (blocks #1040's merge), V2, and the approval's press time on #1040.
+- **Production is still on `7414fc87f`** (checked 02:21 UTC, read-only: clean tree, 17 stashes, health ok). `main` `66c8939e0` waits for [USER]'s deploy.
+- **Next:** design two's row 8 (IR-14, the line that stays; IR-15, the button; ruled in N5 and design three's question 4), test-first on its own local branch from `main`.
+- **Dashboard:** rolled to this entry.
+
 ### ⏭ 2026-12-20, night (#1032 to #1038 merged, CI on `main` passed after each; M3 out as #1040, not merged; E1 (a) built on a local branch; two questions for [USER], V1 and V2) — RECORDS FOUR ANSWERS
 
 - **Answered, [USER], 2026-12-19, before stepping away:**
