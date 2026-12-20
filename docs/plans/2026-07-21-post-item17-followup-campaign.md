@@ -93,7 +93,7 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
-### ⏭ 2026-12-20, early morning (design two's rows 7, 8 and 9 built on local branches, each on the one before, and design three's IR-30 on its own; V3 to V10 for [USER]) — RECORDS NO RULING
+### ⏭ 2026-12-20, early morning (design two's rows 7, 8 and 9 built on local branches, each on the one before, and design three's IR-30 and IR-28's numbers, each on its own; V3 to V11 for [USER]) — RECORDS NO RULING
 
 - **Built, local only, each branch on the one before it:**
   - **Row 7** (IR-13, question 8 ruled in N5): `feat/ir13-formulas`, `84659ca03` and `8d8544407`, on `main` `66c8939e0`. A row's formulas stand on a line under its English, each beside its code, drawn by the browser's own MathML from the equations the unit's answer already carries.
@@ -112,17 +112,27 @@
     - The guide's toolbar sentence says a second press takes a format off, in both languages.
     - The tests written before the code were each seen to fail first. Four added after the wiring were seen red only against a mutant. 14 mutants were killed; two survived the first round and got a test each.
     - **Fixed after the first build (`e5145c9f0`).** In chemistry's extracted English, 793 of 852 term codes carry the source's id, as in `[[term:Lítri (L)|term-00013]]`. Selecting such a term, or its inside, and pressing T took the brackets off and left the id in the text. A code with a `|…` part of its own now stays, and the press wraps as before; a bold code around a whole term still comes off. The tests use a real segment of unit m68674: two were seen to fail first, one only against a mutant. Both mutants of the new check were killed.
-  - **Checks:** on row 9's branch, which holds all three rows, `npm test`, lint, the format check and the full browser suite with the B1 calibration pass. Rows 7 and 8, merged on a throwaway branch, passed the same before row 9 was built. After the fix, `npm test`, lint, the format check and the four browser specs that use the format buttons or the change view pass; the full browser suite was not run again.
+  - **Checks:** on row 9's branch, which holds all three rows, `npm test`, lint, the format check and the full browser suite with the B1 calibration pass. Rows 7 and 8, merged on a throwaway branch, passed the same before row 9 was built. After the fix, `npm test`, lint, the format check and the four browser specs that use the format buttons or the change view pass; the full browser suite was not run again on the branch alone. It passed in the merged run below.
   - **So all nine of design two's rows are built:** rows 1 to 6 are merged, rows 7 to 9 wait for their PRs.
   - **Design three's IR-30 (pictures in the preview):** `feat/ir30-preview-pictures`, `935a01090`, from `main` `66c8939e0`. It merges cleanly with row 9's branch, #1040's and E1's.
     - The preview pointed its pictures at the reader site's address, which the editor's server does not have. It now points them at a read-only address beside it, with the preview's four guards. The address takes one plain file name and a known track, looks in `media/` and then in the chapter's published picture folder, never in `01-source`, and sends the file by name from its folder. One style line keeps a picture inside the window. The renderer is not touched.
     - The empty state and the guide's Forskoðun line use the design's words.
     - Census of chemistry's 149 prepared units, rendered as the preview renders them, against git-tracked files: 891 pictures. 1 is only in `media/`, 388 only in the published folder, 502 in both and byte for byte the same, none in neither; every name passes the rule.
     - The tests were seen to fail first, against an empty stub of the rules and the unchanged route. Three added after the first green run were seen red only against a mutant. 21 mutants were killed. On the branch, `npm test`, lint, the format check and the full browser suite with the B1 calibration pass, and nothing under `books/` changed.
+    - **A second commit, `752acaeca`,** checks three things that only a stand-in response had checked: a signed-in viewer is refused a picture (403) beside the editor's 200 for the same address; the cache line on a real picture; and the line Forskoðun shows on a track with nothing prepared. Each new check failed against its mutant.
+  - **Design three's IR-28, the numbers (order 4, build note 5):** `feat/ir28-framvinda-numbers`, `6b7bc1d86`, from `main` `66c8939e0`. Framvinda counts what the unit counts.
+    - A unit's "Samþ." is its reviewed rows: an approved edit or an active confirmation, each row once, as its badge counts them. It counted approved edit records, so a confirmed-only unit read 0 and two approved edits on one row read 2.
+    - "Yfirfarnir" is the handled rows: any edit or an active confirmation, the rule the unit's own progress bar counts by. It comes from a new `getHandledSegmentsByModule` beside `getReviewedSegmentsByModule`, which IR-24 is to use too. Each chapter and the book carry the same count.
+    - "Bútar í vinnslu" is handled less reviewed. It subtracted confirmed rows from edited rows, which are different rows, and showed 0 where that went below zero.
+    - A percentage reaches 100 only when every row is done: 99 at most on the page, 99.9 at most in the server's decimal.
+    - 11 server tests and 2 browser tests were each seen to fail first, on the value they name. One browser test reads the unit's own bar and Framvinda's row for unit m68683 on real data, and requires the same number. 14 mutants were killed. On the branch, `npm test`, lint and the format check pass. `status.html` is outside the format check and was not formatted to it on `main` either, so its layout is left as it was.
+  - **All of it together:** a throwaway merge of row 9's branch (rows 7 to 9, with `e5145c9f0`), IR-30 and IR-28 (`test/rows-7-9-ir30-ir28-merged`, local, never to be pushed) passes every check CI runs: lint, the format check, `npm test` and the full browser suite with the B1 calibration, one run each, at 05:55 to 06:18 UTC. `books/` was clean before and after. This is the first full browser run on row 9's fix.
 - **Found, nothing changed:**
   - Row 7's design speaks of "22 places" with struck units, in a unit it does not name. Measured: 57 struck elements, in 21 rows.
   - Design three says the heaviest unit has 77 pictures. Measured in the preview: 42 at most (ch20, m68846). The 77 was not re-derived.
   - At 1024 px, one early probe saw the filter line take two rows without row 8's button, after the window was narrowed from a wider one. Its cause is unknown. It is not the sidebar: measured after a resize from 1280 to 1024 px, the sidebar narrows from 240 to 56 px, as on a fresh load, and the line is one row (42 px) either way. V5's measurements were made on fresh loads and stand. Not from rows 7 to 9.
+  - A row whose English is gone (edited, then left out by a later extraction) still counts on Framvinda, as the badge already counts it, but not on the unit's own bar, which counts only the rows the unit serves. IR-28 keeps the badge's rule, as its build note says. IR-24's note asks that its own count never exceed the unit's rows.
+  - The design trace for IR-28 says to round percentages down; the approved design says a percentage stops at 99 until every row is done. Built as the design: 2 of 3 reads 67%.
 - **For [USER]:**
   - **V3. Bold and italic inside a formula are lost.** Chromium ignores `mathvariant` and `fontstyle` (measured: a bold number is drawn at weight 400, as a plain one, and an italic `mtext` upright). In chemistry's rows, 38 formulas in 25 rows carry one that changes how they look (a one-letter `mi`, italic anyway, not counted). Most come through `mstyle`, so a rule there reaches its content.
     - **Measured since:** a rule makes the computed weight 700, but the math font has no bold for digits and letters. A bold `22222` and a bold `x` are drawn exactly as wide as plain ones; only `mtext` grows (24.9 to 25.8 px for "mol"). Over all of chemistry's equations, 28 carry bold: 4 only on words, 6 only on numbers, letters or signs, and 18 on both. So (a) would draw 18 of them half bold.
@@ -149,7 +159,7 @@
     - The button stays until pressed or the unit is left.
     - A repeated English segment id would send the press to its first row. Measured: no unit of any book has one.
   - **V7. Row 9's readings, to confirm.** **Recommendation: keep all.** Blocks nothing.
-    - What comes off: the code right around the selection (what the first press leaves selected, an empty pair at the caret included), or a selection that is itself one whole coded stretch. A code with other codes inside comes off only when they balance; anything else wraps as before.
+    - What comes off: the code right around the selection (what the first press leaves selected, an empty pair at the caret included), or a selection that is itself one whole coded stretch. A code with other codes inside comes off only when they balance; anything else wraps as before. A code with a `|…` part of its own never comes off, for any of the six buttons: in practice a term the English carries with its id. Bold around such a term still comes off.
     - The guide sentences: "Ctrl+Z tekur sniðið af aftur, og það gerir líka annar smellur á sama hnapp." and "Ctrl+Z takes a format off again, and so does a second press of the same button."
   - **V8. Is a second press recorded?** As built, nothing is recorded for it. The first press's `markup-wrap` item stays in the record, as it does after Ctrl+Z (row 3), so the record shows a wrap that was taken off.
     - (a) No record, as built.
@@ -166,9 +176,13 @@
     - The browser keeps a picture for five minutes, for the signed-in user only, so a preview opened again asks for none of its pictures.
     - The rules sit in `server/lib/previewPictures.js`, not in the route file the design names, so they can be tested alone. The renderer is untouched, as the design asks.
     - The English guide sentence is a translation of the design's Icelandic: "The preview shows the text as it was last prepared for the web. Changes you have saved show there only once they have been written to files. Exercises, the summary and the key equations are not shown in the preview."
+  - **V11. IR-28's numbers: readings to confirm.** **Recommendation: keep all.** Blocks nothing.
+    - The server's percentage is also the one Úthlutanir and the admin page show, so they too stop at 99.9 until a chapter or a book is done.
+    - The column headings stay as they are ("Yfirfarnir", "Samþ."); only the numbers under them change. The design's wording table proposes no new heading.
+    - A rejected or superseded edit makes its row handled, as it does on the unit's own bar.
   - **Still open from the night entry:** V1 (blocks #1040's merge), V2, and the approval's press time on #1040. E1 (a) is on the local branch `fix/e1-left-unit-401-draft` (`262ffaf25`).
-- **Production is still on `7414fc87f`** (checked 05:18 UTC, read-only: clean tree, 17 stashes, health ok). `main` `66c8939e0` waits for [USER]'s deploy.
-- **Next:** [USER]'s answers on V3 to V10, then rows 7 to 9 out as PRs, in order, and IR-30's. On the build side, design three's order 4, IR-28's numbers on Framvinda, test-first on its own local branch from `main`.
+- **Production is still on `7414fc87f`** (checked 06:19 UTC, read-only: clean tree, 17 stashes, health ok). `main` `66c8939e0` waits for [USER]'s deploy.
+- **Next:** [USER]'s answers on V3 to V11, then rows 7 to 9 out as PRs, in order, and IR-30's and IR-28's numbers'. On the build side, design three's order 5, IR-28's names (a timed page), test-first on its own local branch, on IR-28's numbers. Its wordings are approved (19 December, rulings 2 and 14).
 - **Dashboard:** rolled to this entry.
 
 ### ⏭ 2026-12-20, night (#1032 to #1038 merged, CI on `main` passed after each; M3 out as #1040, not merged; E1 (a) built on a local branch; two questions for [USER], V1 and V2) — RECORDS FOUR ANSWERS
