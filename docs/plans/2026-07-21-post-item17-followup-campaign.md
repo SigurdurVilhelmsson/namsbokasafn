@@ -93,6 +93,303 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-20, mid-afternoon (the dashboard trimmed, roll gb; IR-28 on `main` already does part of IA-8 and PR-01, not deployed) — RECORDS NO RULING
+
+- **Asked by [USER]:** "Review and trim the track dashboard artifact".
+- **Found while trimming, in the code:** IR-28, merged as #1045 and #1046 and not deployed, already does part of two items this register still lists as not built.
+  - IA-8's first half and PR-01's English lines: Framvinda's three attention lines are Icelandic on `main` ("…: 1 hafnað", "…: 1 í umræðu", "…: bíður yfirlestrar"; IR-28's names, slice 4, `00140abcf`). Production, on `7414fc87f`, still builds the English ones.
+  - Framvinda's "Samþ." now counts each reviewed row once, as the unit's badge does (IR-28's numbers, `6b7bc1d86`). This may be what IA-8 meant by "what its badge counts"; it was not checked against the 2026-12-06 note.
+  - Not checked: PR-01's "one edit in discussion is listed twice". It stays open, with IA-10 on the other pages and IA-11.
+- **Dashboard:** roll gb trims every task row to where it stands, what is next and what is yours; the history stays in this register.
+  - s32 and o23 cite this entry.
+  - o28 is dropped: W2 (the early-afternoon entry) took its four colours into A3, so s34 carries them.
+  - The roll now asserts caps: task titles 480 characters, task sources 160, gate notes 320, deadline lines 200.
+- **Not pushed:** this entry is local on `docs/register-2026-12-20-row7`, above `801b8da14`, which #1047 carries.
+
+### ⏭ 2026-12-20, afternoon (#1041 to #1046 merged in order, CI on `main` green after each; `main` is `a2b7d896f`, not deployed) — RECORDS NO RULING
+
+- **Merged on [USER]'s word** ("Start merging the PRs when appropriate in your plan"), in row order. Each merge waited for CI on `main` to pass for the one before: Lint, Security Audit, and Tests, which runs the unit suite, the browser suite and the B1 calibration.
+
+  | PR | What | Merge commit |
+  |---|---|---|
+  | #1041 | Row 7: formulas under the English (IR-13) | `4005be0a8` |
+  | #1042 | Row 8: the filter line stays, and "Halda áfram" (IR-14, IR-15) | `d949d4878` |
+  | #1043 | Row 9: the second press and the change view (IR-17, IR-18) | `4e460ab31` |
+  | #1044 | IR-30: the preview shows its pictures | `3b2a6c00a` |
+  | #1045 | IR-28's numbers | `1a8508c2c` |
+  | #1046 | IR-28's names, with V17 (b) | `a2b7d896f` |
+
+- **Production**, read-only at 14:01 UTC: still on `7414fc87f`; the service is running and `/api/health` is ok. So `main`'s merges since `7414fc87f` are not live.
+- **Held, by the plan:**
+  - #1040 (M3, E2 and E4) waits for V1 (a), on E1's branch.
+  - #1047 (the register) waits until just before the deploy, since a merge to `main` leaves production's content backup a commit behind until then.
+- **Under W1 the calibration that counts has moved:** it runs on `main` after the last editor change, which now comes after Phases A and B. The green runs above are checks of each merge, not that calibration.
+- **Next:**
+  - [USER]: the deploy of `main` (merge #1047 just before it); W6 and the handoff's §7 questions.
+  - Claude: V1 (a) on E1's branch, then Phase A's timed-page items (§C307).
+- **Dashboard:** rolled to this entry (roll fz).
+
+### ⏭ 2026-12-20, early afternoon (W1 to W5 ruled as recommended: the last editor change and the review's start move together, after the relaunch's Phases A and B; the new dates are not set, W6) — RECORDS A RULING
+
+- **[USER]'s rulings, 20 December:** "W1 to W5: all as recommended." Each question, with its options, is in §C307.
+  - **W1 (b):** the last editor change and the start of the editors' review move together, so that Phases A and B land before the B1 freeze.
+    - This replaces the dates of 12 December: 22 December as the target, 28 December as the limit, and the review's start in the first week of January 2027.
+    - **The new dates are not set (W6, below).**
+    - Phase C's go/no-go moves with them, by §C307's rule: the last full working day that leaves one and a half working days before the new last change.
+  - **W2:** three rulings are reversed.
+    - Ruling 11 of 19 December (IR-27: the Aðlögun link stays until after the study). The link now changes with A5 and B6, once the handoff's §7 Q3 is answered. [USER]'s answer 12 of 14 November, on who sees Aðlögun, is not part of this ruling.
+    - Ruling 12 of 19 December (IR-29's new grey and o28's four status colours go in as the last change). They go into A3's palette instead, so the colours change once.
+    - Row 8's sticky filter line (#1042) is built and stays until B1's toolbar takes its place; the toolbar keeps the filters in view. #1041 to #1046 still merge as they are.
+  - **W3 (a):** the 28 error alerts move into the page. The 14 confirms and the one prompt stay native until after the study.
+    - Claude's reading, not ruled: W1 puts A2 before the freeze, so the protocol written at the freeze describes it and no dated note is needed.
+    - To check when A2 is built: what the B1 protocol and the calibration say about alerts.
+  - **W4 (a):** B3, actions only on the open paragraph, is built before the freeze, with a test that every acceptance origin #1003 records still classifies.
+  - **W5:** Phase C's trial runs on a book outside the study, or on a copy. After a no-go, C comes after the study or as one dated change for every editor, never as a switch per user. Which of the two is decided at the go/no-go.
+- **Still open for [USER]:**
+  - The handoff's §7 questions 1 to 4 (§C307), unanswered.
+  - **W6 (new): when are the new dates set?**
+    - (a) Now.
+    - (b) Once Phase A's timed-page items are built and the pace is measured.
+    - **Recommendation: (b).** It sets the dates from a measured pace instead of an estimate.
+    - **Blocks:** telling the editors the timeline (s06) and Phase C's go/no-go date.
+- **Also done on [USER]'s word:**
+  - #1047's branch now holds the three register commits before this entry (`130597d3c`, `326fa764e`, `1727e1a2a`), not merged.
+  - #1043's description now says V8, V9 and V7 are ruled.
+- **Next:**
+  - Claude: V1 (a) on E1's branch. Then, in §C307's order, the timed-page items that wait on no question: A4, A6 (c) and (d), A1, A2, and A3 (starting with an axe run); then B2 with B3, B1 and B4. A5, B5 and B6 wait on §7 Q2, Q1 and Q3.
+  - [USER]: W6 and the §7 questions; the merges (#1041 to #1046, and #1040 once V1 is settled); the deploy.
+- **Dashboard:** rolled to this entry (roll fy).
+
+### ⏭ 2026-12-20, noon (the editor relaunch handoff on draft PR #1048 becomes §C307, a plan in four phases, every finding re-checked; the handoff's four questions and W1 to W5 for [USER]; launch collides with the B1 freeze) — NEW §C307; RECORDS NO RULING
+
+- **Asked, [USER], 2026-12-20:** turn the handoff on draft [PR #1048](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1048) (`949b03bd2`) into a development plan in the register. Phases A and B are required before launch. Phase C, in-place rich-text editing, goes before launch if possible, otherwise shortly after, with a go/no-go date and criteria. Phase D comes after launch. Usability, not aesthetics. Re-check each finding against the current code, and carry the handoff's §7 questions rather than answering them. The full wording is in §C307.
+- **Written:** §C307, after §C306.
+  - Phase A: A1 to A7. Phase B: B1 to B8.
+  - Phase C: a go/no-go on 23 December on today's dates, with five criteria and B4's textarea as the fallback.
+  - Phase D.
+  - Each finding is re-checked against `main` (`66c8939e0`, unchanged since the review) and against the nine open branches.
+- **What the re-check changed in the handoff:**
+  - The row type tag is 12 px, not 10 px.
+  - "Pass 2" is not on the segment editor.
+  - The accept button is a tint, and it shows only on rows that can be confirmed.
+  - More sits above the rows than the handoff listed: the pipeline and apply panels, the term lookup and the review bar.
+  - The edit box shows three copies of the text, not two.
+  - Framvinda's theme button does nothing at all.
+  - New: `fetchJson` shows the server's English code for a 403 outside the save path.
+  - Not re-checked: axe's 149 failures and the two pixel measurements need a browser, so A3 starts with an axe run.
+- **The main finding (W1):** launch collides with the B1 freeze. Phases A and B change the segment editor, an instrumented page. The last editor change is due 22 December, at the latest 28 December, and §C305 allows only bug fixes and dated interventions there from the first unit on. Claude's estimate is 4.5 to 5 days of building, against four and a half working days to 28 December. Each of the fifteen items still needs [USER]'s review and merge, and the calibration, the deploy and the stopwatch re-run come after the last.
+- **For [USER]:** the handoff's §7 questions 1 to 4, carried and not answered, and W1 to W5. Each W has its options and Claude's recommendation in §C307. W1 comes first, because it decides the order and Phase C's date.
+- **W2 holds no open PR:** #1041 to #1046 can merge as they are. B1 and B7 build on row 8 (#1042) whichever way W2 goes.
+- **Not done:** nothing is built. PR #1048 is not merged. No browser measurement was made.
+- **Next:**
+  - [USER]: W1, then W2 to W5 and the §7 questions.
+  - Claude, once W1 is ruled: Phase A's timed-page items in §C307's order. V1 (a) on E1's branch still waits.
+- **Dashboard:** rolled to this entry (roll fx), with a new task row, s34, for §C307.
+
+### ⏭ 2026-12-20, late morning, later (IR-24 built locally on IR-28's names; every check passes on the commit) — RECORDS NO RULING
+
+- **Built:** IR-24, the counts on the unit cards and on Heim (design three's order 6). It is on `feat/ir24-counts` at `7fa029eb8`, on top of IR-28's names (`199b6aa49`), and is local, not pushed.
+  - Each unit card in the segment editor's list shows its count of handled rows in grey under its title. The number is the unit's own bar's.
+  - Heim's "Kaflarnir þínir" gives each chapter its title and the sum of its units' counts.
+  - A count that cannot be read leaves the list whole, without it, and a title that cannot be read leaves the chapter's number.
+  - Both editor guides say so. **The English guide's two new sentences are Claude's translation of the Icelandic.**
+- **Checks on the commit:**
+  - Unit tests: 10, of which 8 failed on the old code. The other two hold on the old code too, so they guard rather than show the change.
+  - Browser tests: 4, of which 3 failed on the old code.
+  - Mutants: 8 in the server and 9 in the page, each killed.
+  - Suites: `npm test`, 803 files passed; the full browser suite, 849 passed and 1 skipped; the B1 calibration, 16 passed.
+  - Lint, the format check and `docs:check`: clean.
+- **For [USER]:** nothing new.
+- **Next:**
+  - Claude: V1 (a) on E1's branch.
+  - [USER]: the merges in order (#1041 to #1046, and #1040 once V1 is settled), then the deploy.
+- **Dashboard:** rolled at fx, together with the next entry.
+
+### ⏭ 2026-12-20, late morning (V1 to V12 ruled as recommended; V12's production count is 0; IR-24 next, on IR-28's names) — RECORDS A RULING
+
+- **[USER]'s rulings, 20 December:** "V1 to V12: all as recommended." So every V question of the night, early-morning and morning entries is ruled.
+  - **V1 (a):** after a 401, the text of a save on its way whose pane was closed is kept as E1 keeps a left unit's, and comes back unasked with V2's notice, with no alert. To be built test-first on Pass 1, on E1's branch (`fix/e1-left-unit-401-draft`), since it uses E1's record. Not built yet. It blocks #1040's merge only if the fix should reach the editors together with M3.
+  - **V2 (a):** a kept 401 text shows the approved generic notice; no new wording.
+  - **V3 (b):** bold and italic inside a formula stay as Chromium draws them. Row 7 (#1041) is unchanged.
+  - **V5 (a):** the "Halda áfram" button stays in the line, as built (#1042).
+  - **V8 (a):** a second press is not recorded, as Ctrl+Z is not. Row 9 (#1043) no longer waits on it.
+  - **V9 (a):** the button takes off any matching code, and the save gate stays the one rule for what may be dropped (#1043, as built).
+  - **V4, V6, V7, V10 and V11:** the readings are kept.
+  - **V12 (a):** Framvinda and the badge keep the badge's rule. Production was asked for the one total the recommendation named, below.
+- **V12's count**, read from production at 10:09 UTC (read-only; totals by book only, against the English files of the tree production serves, `7414fc87f`): chemistry has 138 handled rows, 109 of them reviewed; biology 12, none reviewed. **In both books, 0 handled rows no longer match a row their unit serves**, and 0 sit in a unit without an English file. So nothing more is needed for V12. Control: the same script on a development database found 18 of its 21 handled rows not served (rows that test runs wrote, with ids no file carries), and matched the other 3, so it sees both kinds.
+- **Still open:** the approval's press time on #1040 (recommendation: keep it).
+- **Next:** IR-24 (design three's order 6, the count on the cards and Heim), test-first on its own local branch on IR-28's names; then V1 (a) on E1's branch. [USER]: merges in order (#1041 to #1046; #1040 once V1 is settled), and the deploy.
+- **Dashboard:** rolled to this entry.
+
+### ⏭ 2026-12-20, mid-morning (V13 to V17 ruled as recommended; V17 (b) built on IR-28's names branch; rows 7 to 9, IR-30 and IR-28 out as PRs #1041 to #1046) — RECORDS A RULING
+
+- **[USER]'s rulings, 20 December**, on the morning entry's questions: **V13 to V17, all as recommended.**
+  - **V13 (a):** the three Framvinda faults the approved design leaves out (the English tooltip "Faithful file exists"; a badge that counts every line while the list stops at 15; a pending review counted twice) wait until after the study.
+  - **V14 (a):** a unit's name carries its chapter only where the page does not show the chapter beside it (Heim's lists and Framvinda's lines).
+  - **V15:** IR-28's names' readings are kept as built.
+  - **V16 (a):** the unit's answer carries `name`, from one rule in `server/lib/unitName.js`.
+  - **V17 (b):** Pass 2's list of units keeps today's titles until after the study, as design three's section 3 keeps Pass 2's names; Pass 2's chapter box keeps the chapters' own titles, which section 2 has change "in the menus".
+- **Built, local only:** V17 (b), `199b6aa49` on `feat/ir28-names`, which is now five commits on IR-28's numbers (`dfa11e92f`). Pass 2's list route calls the title lookup without a chapter again, so it reads no served title and shows what it showed before IR-28 (measured: "Gas Pressure", not "Gasþrýstingur").
+  - **Tests:** Pass 2's list check now expects the data file's titles, computed rather than pinned, with a control that the served title differs; it was seen red on the previous commit. A new check holds Pass 2's chapter box to the chapters' own titles. Two mutants (the chapter handed back to the list; the chapter box emptied) each turn one red.
+  - **Checks:** Pass 2's nine browser specs pass (312, 1 skipped); `npm test` on `199b6aa49`, in a clean worktree, 802 files, exit 0 (09:07 to 09:21 UTC). Not re-run: the merged run with rows 7 to 9 and IR-30, which carried IR-28's names before this commit.
+- **Still open:** V1 to V12 (the night and early-morning entries below), and the approval's press time on #1040.
+- **Production is still on `7414fc87f`** (checked 09:22 UTC, read-only: clean tree, 17 stashes, `ritstjorn.service` active, health ok). `main` `66c8939e0` waits for [USER]'s deploy.
+- **Out as PRs, 20 December (at [USER]'s word; none merged):** row 7 #1041, row 8 #1042, row 9 #1043, IR-30 #1044, IR-28's numbers #1045 and IR-28's names #1046, in that order, at the heads named above; this register is the docs-only PR after them. Rows 8 and 9 are stacked on row 7, and IR-28's names on its numbers; each targets `main`, so it shows the commits below it until those merge. **Row 9 (#1043) waits for V8 before it merges.**
+- **Next:** [USER]'s answers on V1 to V12, and the merges in that order. On the build side, design three's order 6, IR-24 (the count on the cards and Heim), test-first on its own local branch, on IR-28's names; V12 (b) would change its count.
+- **Dashboard:** rolled to this entry.
+
+### ⏭ 2026-12-20, morning (design three's IR-28, the names, built on a local branch, four commits on IR-28's numbers; V13 to V17 for [USER]) — RECORDS NO RULING
+
+- **Built, local only:** IR-28, the names (design three's order 5; its wordings approved 19 December, rulings 2 and 14), on `feat/ir28-names`, four commits on IR-28's numbers (`dfa11e92f`):
+  - **Slice 1** (`9d9019b51`): the lists read a unit's Icelandic title from the reviewed file, else from the Fable layer, never from pure MT, and a title that cannot be read names nothing rather than failing. Chapter titles are read the same way, so the six that differ from the chapters' own change, as design three's section 2 says (measured against the parent commit: chapters 1, 4, 5, 7, 8 and 18, among them "Varmefnafræði" → "Varmaefnafræði").
+  - **Slice 2** (`7ad3e5330`): the cards, Yfirlestrar and the unit's heading name a unit as section 6 does: "9.1 Gasþrýstingur" for a numbered section, the bare title otherwise ("Inngangur"), and "Lýsigögn kafla" for the 21 chapter-metadata units. One file, `server/lib/unitName.js`, holds the rule. The cards stop printing "intro" and the grey number beside the title. The unit's answer carries `name`, and the research-boundary test admits it, with its reason.
+  - **Slice 3** (`1f190d368`): Heim's lists name a unit by its label, which carries the chapter ("Kafli 9, Inngangur"; "9.1 Gasþrýstingur" carries it already). If the titles cannot be read, Heim shows the old text and logs a warning.
+  - **Slice 4** (`00140abcf`): Framvinda's lines that need attention are Icelandic and named ("9.1 Gasþrýstingur: 1 hafnað", "…: 1 í umræðu", "…: bíður yfirlestrar"), and the page stops adding "K9: ". A chapter's table names each unit, with its id in the cell's tooltip. The names are looked up on copies, because the lookup sorts what it is given: on the live list it reorders 2 of chemistry's 23 chapters (measured; a test over every chapter now holds the order).
+  - A title is text that editors change, so every page prints it escaped, in the commit that first shows it. Each slice that shows a name has a browser test with a planted name carrying markup, a quote and a bracket code.
+  - **Tests:** server tests seen red first in each slice, and browser tests in slices 2 to 4. Slice 1 has no browser test: the six chapter titles it changes are covered by its server tests and the measurement above. 36 mutants killed over slices 2 to 4 (13, 12 and 11). Two existing tests change on purpose: `reviewedCountPerChapter.test.js` pinned the English lines, as build note 7 said it would; `chapterLabelClient.test.js` counted three chapter-label calls in Framvinda's page and now counts two, still forbidding a hand-built "Kafli".
+- **Checks:**
+  - `npm test` on the branch head `00140abcf`, in a clean worktree: 802 files pass, exit 0 (08:17 to 08:31 UTC).
+  - A throwaway merge of row 9's branch (`e5145c9f0`, so rows 7 to 9), IR-30 (`2e7ae1ea6`) and IR-28's names (`test/rows-7-9-ir30-ir28-merged`, local, never to be pushed) passes every check CI runs, one run each, 07:51 to 08:15 UTC: lint, the format check, `npm test` (806 files), the browser suite (877 passed, 1 skipped), the B1 calibration (16 passed), the Documentation Check, and the dependency audit in both trees. `books/` was clean before and after. It is the first merged run to carry IR-30's route-list fix.
+  - IR-28's names merges cleanly with #1040's branch, E1's local branch, IR-30 and row 9 (`git merge-tree`).
+- **Found, nothing changed:**
+  - Framvinda's progress request now reads each unit's title file: on chemistry's 170 units it takes about 79 ms warm against 32 ms before (median), and 135 ms against 56 ms on the first call. A cache is possible later if it matters.
+  - `server/`'s audit reports one moderate advisory (node-semver, ReDoS in range parsing), which CI's `--audit-level=high` does not gate. `main` has it too; nothing here changes a dependency.
+  - The top bar still shows the bare title while the heading shows "9.1 …". Left as it is.
+  - **Every reader of a changed title, censused** (`grep -a` over `server/routes`, `server/services`, `server/lib`, `server/public/js` and `server/views`): the chapter boxes on Pass 1 and Pass 2 write the title as text, and Pass 2's unit list, its other chapter box, the cards, Yfirlestrar, Heim and Framvinda escape it. No reader adds its own chapter to a label that now carries one. Not done: a title with markup planted in a title file and every page swept for it.
+  - **Yfirlestrar's order cannot move:** its route answers in the order of its own list, and only a per-book copy of that list goes to the title lookup, which sorts it (as on `main`).
+  - **IR-24's cap holds under both answers to V12:** "handled is never above the total" (design three, build note 6) is needed under (a) and does nothing under (b). But IR-24 counts with the same rule as the badge, so **V12 (b) would change IR-24's count too.**
+- **For [USER]:**
+  - **V13. Three Framvinda faults that IR-28's card traces to, and the approved design leaves out.** The walkthrough audit (`docs/audit/2026-11-13-interface-walkthrough-audit.md`) lists the English tooltip "Faithful file exists" on a unit's ✓ (status-29), and a badge that counts every line while the list stops at 15 with nothing saying more exist, with each pending review also counted in a total line (status-24). Design three's IR-28 (sections 2 and 6, build note 7) names none of them, so none is built.
+    - (a) Leave them until after the study.
+    - (b) Fix them in IR-28 now; each needs a wording you approve (the tooltip, and a "fleiri" line).
+    - (c) Only the tooltip now, since it is English on screen.
+
+    **Recommendation: (a).** All three are the audit's lowest severity, and Framvinda is not a page the study times, so they can come later. **Blocks nothing.**
+  - **V14. Where a unit's name carries its chapter.** Section 6 gives "Kafli 9, Inngangur" for a unit with no number. I built that form where the page does not show the chapter beside the unit (Heim's lists and Framvinda's lines), and the bare title where it does (a chapter's cards, Yfirlestrar's rows, the unit's heading and Framvinda's chapter table).
+    - (a) As built.
+    - (b) Section 6's form everywhere, so "Kafli 9, Inngangur" on a chapter's own cards and heading too.
+
+    **Recommendation: (a)**: on a chapter's own page the chapter is already in view. **Blocks IR-28's PR** only in that (b) changes what the browser tests expect; either is a small change.
+  - **V15. IR-28, the names: readings to confirm.** **Recommendation: keep all. Blocks nothing.**
+    - The cards lose the grey number beside the title, since the number is now part of the name.
+    - Heim's detailed view drops the word "hluti" where a label exists; where no title can be read it keeps the old text.
+    - Framvinda's chapter table shows the unit's name, with the id in the tooltip; a unit with no title shows its id as before.
+    - Framvinda's line for a unit with no title keeps its chapter: "Kafli 9, m68750: 1 hafnað".
+    - Framvinda's progress request is slower, as measured above.
+  - **V16. A new key in the unit's answer.** The heading's name comes from the server as `name`, so the research-boundary test's list of allowed keys gains it, with its reason: it carries a title, with no time, no research field and nothing about a person.
+    - (a) As built: one rule, in `server/lib/unitName.js`, names the unit for every page.
+    - (b) No new key: the heading takes the name its card already carries. Not measured: whether every way of opening a unit has the chapter's cards loaded.
+
+    **Recommendation: (a).** **Blocks IR-28's PR only if you choose (b).**
+  - **V17. Pass 2's unit list changed, and design three keeps Pass 2's names until after the study.** Slice 2 hands the chapter to the title lookup on Pass 2 too, so Pass 2's list of units now shows the Icelandic title where it showed the English one (measured on chapters 1, 5 and 9: "Gas Pressure" → "Gasþrýstingur"). Section 3 says Pass 2's headings keep today's names until after the study, and section 2 does not list Pass 2 among the places that change. Pass 2's chapter box also shows the six corrected chapter titles, as section 2's "in the menus" reads.
+    - (a) Keep both.
+    - (b) Pass 2's unit list keeps today's English titles until after the study: one argument in its route, and a test. Its chapter box keeps the corrected titles.
+    - (c) As (b), and Pass 2's chapter box keeps today's titles too.
+
+    **Recommendation: (b)**: the approved design keeps Pass 2 as it is, and its chapter titles follow section 2. **Blocks IR-28's PR.**
+  - **Still open from the two entries below:** V1 to V12, and the approval's press time on #1040.
+- **Production is still on `7414fc87f`** (checked 08:33 UTC, read-only: clean tree, 17 stashes, `ritstjorn.service` active, health ok). `main` `66c8939e0` waits for [USER]'s deploy.
+- **Next:** [USER]'s answers on V1 to V17. Then rows 7 to 9, IR-30, IR-28's numbers and IR-28's names out as PRs, in that order. On the build side, design three's order 6, IR-24 (the count on the cards and Heim), test-first on its own local branch, on IR-28's names.
+- **Dashboard:** rolled to this entry.
+
+### ⏭ 2026-12-20, early morning (design two's rows 7, 8 and 9 built on local branches, each on the one before, and design three's IR-30 and IR-28's numbers, each on its own; V3 to V12 for [USER]) — RECORDS NO RULING
+
+- **Built, local only, each branch on the one before it:**
+  - **Row 7** (IR-13, question 8 ruled in N5): `feat/ir13-formulas`, `84659ca03` and `8d8544407`, on `main` `66c8939e0`. A row's formulas stand on a line under its English, each beside its code, drawn by the browser's own MathML from the equations the unit's answer already carries.
+    - The rules are in `server/public/js/row-formulas.js`, which `npm test` runs over every formula of chemistry, appendices included. Only the element types the book uses are shown, each with the attributes it carries there and a rule for their values; anything else leaves the code alone, as today. The HTML is written from that list and escaped, never copied.
+    - A code is paired with its formula by number, never by position. Equal formulas are written once; short ones share a line. The line is added after the term marking, so no term is marked inside a formula.
+    - Chromium draws neither the line through cancelled units nor a table's column alignment, so each has a rule. The page's reset in `common.css` also took MathML's own spacing, so a table's rows overlapped; it is given back inside the formula box.
+    - A formula wider than the column scrolls in its own box, and only such a box takes the focus.
+    - Tests, each seen to fail first: `server/__tests__/rowFormulas.test.js` and `server/e2e/row-formulas.spec.js`. Each mutant of the rules, the pairing, the order, the CSS and the focus watcher was killed. On the branch, `npm test`, lint, the format check and the full browser suite with the B1 calibration pass.
+  - **Row 8** (IR-14, the line that stays; IR-15, the button; N5 and design three's question 4): `feat/ir14-ir15-line-and-button`, `e91ded6e7`, on row 7.
+    - From 1024 px wide and 600 px tall, the filter line stays under the title bar. A row the editor moves to lands below it, and the line's height is measured again before each move.
+    - When a unit opens, a button in the line offers "Halda áfram við bút N": the first row left unhandled after the editor's own last work. It takes no focus and moves nothing until pressed; the press goes there as a review jump does, and the button goes. The rule is `server/public/js/resume-row.js`, tested alone (`server/__tests__/resumeRow.test.js`); the page in `server/e2e/line-and-resume.spec.js`. Each test was seen to fail first, and all 16 mutants were killed.
+    - It was first built on `main` (`1da5c51e7`, kept as `backup/ir8-on-main-1da5c51e7`). Moving it onto row 7 met one conflict in `segment-editor.js`, where both rows add a section above the filters; both are kept, row 7's first.
+  - **Row 9** (IR-17, the second press; IR-18, the change view, question 2 ruled in N5): `feat/ir18-ir17-change-view-second-press`, `ce507131f` and the fix `e5145c9f0`, on row 8.
+    - A second press of the same format button, or its key, takes the code off again, through the same undoable insert, so Ctrl+Z puts it back. The rule is `markerIntegrity.unwrapFor`, tested alone (`server/__tests__/secondPress.test.js`); the page in `server/e2e/undo-closed-box.spec.js`.
+    - The Fable comparison no longer repeats the English above the diff, and the blank lines above its heading are gone (`server/e2e/fable-flag.spec.js`). The 2026-11-24 design has a dated note saying so.
+    - The guide's toolbar sentence says a second press takes a format off, in both languages.
+    - The tests written before the code were each seen to fail first. Four added after the wiring were seen red only against a mutant. 14 mutants were killed; two survived the first round and got a test each.
+    - **Fixed after the first build (`e5145c9f0`).** In chemistry's extracted English, 793 of 852 term codes carry the source's id, as in `[[term:Lítri (L)|term-00013]]`. Selecting such a term, or its inside, and pressing T took the brackets off and left the id in the text. A code with a `|…` part of its own now stays, and the press wraps as before; a bold code around a whole term still comes off. The tests use a real segment of unit m68674: two were seen to fail first, one only against a mutant. Both mutants of the new check were killed.
+  - **Checks:** on row 9's branch, which holds all three rows, `npm test`, lint, the format check and the full browser suite with the B1 calibration pass. Rows 7 and 8, merged on a throwaway branch, passed the same before row 9 was built. After the fix, `npm test`, lint, the format check and the four browser specs that use the format buttons or the change view pass; the full browser suite was not run again on the branch alone. It passed in the merged run below.
+  - **So all nine of design two's rows are built:** rows 1 to 6 are merged, rows 7 to 9 wait for their PRs.
+  - **Design three's IR-30 (pictures in the preview):** `feat/ir30-preview-pictures`, `935a01090`, from `main` `66c8939e0`. It merges cleanly with row 9's branch, #1040's and E1's.
+    - The preview pointed its pictures at the reader site's address, which the editor's server does not have. It now points them at a read-only address beside it, with the preview's four guards. The address takes one plain file name and a known track, looks in `media/` and then in the chapter's published picture folder, never in `01-source`, and sends the file by name from its folder. One style line keeps a picture inside the window. The renderer is not touched.
+    - The empty state and the guide's Forskoðun line use the design's words.
+    - Census of chemistry's 149 prepared units, rendered as the preview renders them, against git-tracked files: 891 pictures. 1 is only in `media/`, 388 only in the published folder, 502 in both and byte for byte the same, none in neither; every name passes the rule.
+    - The tests were seen to fail first, against an empty stub of the rules and the unchanged route. Three added after the first green run were seen red only against a mutant. 21 mutants were killed. On the branch, `npm test`, lint, the format check and the full browser suite with the B1 calibration pass, and nothing under `books/` changed.
+    - **A third commit, `2e7ae1ea6`,** regenerates `docs/_generated/routes.md`, which did not list the new picture address. The Documentation Check runs on any PR touching `server/routes/`, and would have refused IR-30's. The only change is that one line; rows 7, 8 and 9, IR-28 and E1 each regenerate clean.
+    - **A second commit, `752acaeca`,** checks three things that only a stand-in response had checked: a signed-in viewer is refused a picture (403) beside the editor's 200 for the same address; the cache line on a real picture; and the line Forskoðun shows on a track with nothing prepared. Each new check failed against its mutant.
+  - **Design three's IR-28, the numbers (order 4, build note 5):** `feat/ir28-framvinda-numbers`, `6b7bc1d86`, from `main` `66c8939e0`. Framvinda counts what the unit counts.
+    - A unit's "Samþ." is its reviewed rows: an approved edit or an active confirmation, each row once, as its badge counts them. It counted approved edit records, so a confirmed-only unit read 0 and two approved edits on one row read 2.
+    - "Yfirfarnir" is the handled rows: any edit or an active confirmation, the rule the unit's own progress bar counts by. It comes from a new `getHandledSegmentsByModule` beside `getReviewedSegmentsByModule`, which IR-24 is to use too. Each chapter and the book carry the same count.
+    - "Bútar í vinnslu" is handled less reviewed. It subtracted confirmed rows from edited rows, which are different rows, and showed 0 where that went below zero.
+    - A percentage reaches 100 only when every row is done: 99 at most on the page, 99.9 at most in the server's decimal.
+    - 11 server tests and 2 browser tests were each seen to fail first, on the value they name. One browser test reads the unit's own bar and Framvinda's row for unit m68683 on real data, and requires the same number. It writes there as a user no other spec uses (`dfa11e92f`); the test database shows the edit under that id. 14 mutants were killed. On the branch, `npm test`, lint and the format check pass. `status.html` is outside the format check and was not formatted to it on `main` either, so its layout is left as it was.
+  - **All of it together:** a throwaway merge of row 9's branch (rows 7 to 9, with `e5145c9f0`), IR-30 and IR-28 (`test/rows-7-9-ir30-ir28-merged`, local, never to be pushed) passes lint, the format check, `npm test` and the full browser suite with the B1 calibration, one run each, at 05:55 to 06:18 UTC. `books/` was clean before and after. This is the first full browser run on row 9's fix. CI's other two checks ran on the same tree afterwards: the dependency audit passes in both trees, and the Documentation Check found IR-30's route list stale (fixed in `2e7ae1ea6`, which no merged run has carried yet).
+- **Found, nothing changed:**
+  - Row 7's design speaks of "22 places" with struck units, in a unit it does not name. Measured: 57 struck elements, in 21 rows.
+  - Design three says the heaviest unit has 77 pictures. Measured in the preview: 42 at most (ch20, m68846). The 77 was not re-derived.
+  - At 1024 px, one early probe saw the filter line take two rows without row 8's button, after the window was narrowed from a wider one. Its cause is unknown. It is not the sidebar: measured after a resize from 1280 to 1024 px, the sidebar narrows from 240 to 56 px, as on a fresh load, and the line is one row (42 px) either way. V5's measurements were made on fresh loads and stand. Not from rows 7 to 9.
+  - A row whose English is gone (edited, then left out by a later extraction) still counts on Framvinda, as the badge already counts it, but not on the unit's own bar, which counts only the rows the unit serves. IR-28 keeps the badge's rule, as its build note says. IR-24's note asks that its own count never exceed the unit's rows.
+  - The design trace for IR-28 says to round percentages down; the approved design says a percentage stops at 99 until every row is done. Built as the design: 2 of 3 reads 67%.
+- **For [USER]:**
+  - **V3. Bold and italic inside a formula are lost.** Chromium ignores `mathvariant` and `fontstyle` (measured: a bold number is drawn at weight 400, as a plain one, and an italic `mtext` upright). In chemistry's rows, 38 formulas in 25 rows carry one that changes how they look (a one-letter `mi`, italic anyway, not counted). Most come through `mstyle`, so a rule there reaches its content.
+    - **Measured since:** a rule makes the computed weight 700, but the math font has no bold for digits and letters. A bold `22222` and a bold `x` are drawn exactly as wide as plain ones; only `mtext` grows (24.9 to 25.8 px for "mol"). Over all of chemistry's equations, 28 carry bold: 4 only on words, 6 only on numbers, letters or signs, and 18 on both. So (a) would draw 18 of them half bold.
+
+    Options:
+    - (a) rules inside the formula box: only words become bold;
+    - (b) leave it, as Chromium draws MathML elsewhere;
+    - (c) after the study: bold and italic digits and letters written as Unicode's mathematical characters (whether the font has them is not measured), with (a) for words.
+
+    **Recommendation, changed from (a): (b).** A formula with bold words and plain numbers says something the book does not. Blocks nothing.
+  - **V4. A reading to confirm.** Equal formulas are written once, with all their codes before it. **Recommendation: keep.** Blocks nothing.
+  - **V5. Where the "Halda áfram" button stands.** Measured on a fresh load at each width: in the line, as built, it makes the line two rows (42 to 85 px) at 1024 px; from 1100 px the line stays one row. A three-digit place makes the button 12 px wider (144 to 156) and moves no wrap point. Options:
+    - (a) in the line, as built;
+    - (b) in the title bar beside the save status, which has about 430 px free at 1024;
+    - (c) on a line of its own above the table.
+
+    **Recommendation: (a).** Only the narrowest window pays, 43 px, and only until the button is pressed or the unit is left. Blocks nothing: (b) or (c) is one more commit before row 8's PR.
+  - **V6. Row 8's readings, to confirm.** **Recommendation: keep all.** Blocks nothing.
+    - A row is the editor's own by user name. An own edit counts in any status, an own acceptance too; a "Beita víðar" copy does not.
+    - An edit and an acceptance in the same second: the row further on counts as the last.
+    - No unhandled row after the last own work: no button.
+    - It is offered when the unit opens, also when the address names a row, and not again when the unit's data is reloaded.
+    - The press clears the filters, as a review jump does.
+    - The button stays until pressed or the unit is left.
+    - A repeated English segment id would send the press to its first row. Measured: no unit of any book has one.
+  - **V7. Row 9's readings, to confirm.** **Recommendation: keep all.** Blocks nothing.
+    - What comes off: the code right around the selection (what the first press leaves selected, an empty pair at the caret included), or a selection that is itself one whole coded stretch. A code with other codes inside comes off only when they balance; anything else wraps as before. A code with a `|…` part of its own never comes off, for any of the six buttons: in practice a term the English carries with its id. Bold around such a term still comes off.
+    - The guide sentences: "Ctrl+Z tekur sniðið af aftur, og það gerir líka annar smellur á sama hnapp." and "Ctrl+Z takes a format off again, and so does a second press of the same button."
+  - **V8. Is a second press recorded?** As built, nothing is recorded for it. The first press's `markup-wrap` item stays in the record, as it does after Ctrl+Z (row 3), so the record shows a wrap that was taken off.
+    - (a) No record, as built.
+    - (b) A new record kind for the second press, in the closed vocabulary on both client and server, with one protocol line before the freeze, as IR-11's was.
+
+    **Recommendation: (a).** It treats a second press as Ctrl+Z is treated, and changes no research data. **Blocks row 9's merge:** (b) changes the branch and must land before the freeze.
+  - **V9. A code the English carries.** A second press takes off the code around the selection whether the editor added it or the English carries it. Measured on the save gate, for a segment whose English and base text both carry the code: after bold, italic or underline comes off, Vista saves with the "formatting dropped" warning; after term, sub or sup comes off, Vista refuses ("marker dropped"), as when the brackets are deleted by hand. Ctrl+Z puts the code back either way.
+    - (a) As built: the button takes off any matching code, and the save gate stays the one rule for what may be dropped.
+    - (b) The button leaves alone a code the English carries. The rule would then need the English, and two places would decide what may be dropped.
+
+    **Recommendation: (a).** Blocks nothing: (b) would be one more commit before row 9's PR.
+  - **V10. IR-30's readings, to confirm.** **Recommendation: keep all.** Blocks nothing.
+    - The address: `…/<book>/<chapter>/<unit>/preview/media/<file>?track=<track>`. The track picks the published folder and is checked against the preview's three.
+    - The browser keeps a picture for five minutes, for the signed-in user only, so a preview opened again asks for none of its pictures.
+    - The rules sit in `server/lib/previewPictures.js`, not in the route file the design names, so they can be tested alone. The renderer is untouched, as the design asks.
+    - The English guide sentence is a translation of the design's Icelandic: "The preview shows the text as it was last prepared for the web. Changes you have saved show there only once they have been written to files. Exercises, the summary and the key equations are not shown in the preview."
+  - **V11. IR-28's numbers: readings to confirm.** **Recommendation: keep all.** Blocks nothing.
+    - The server's percentage is also the one Úthlutanir and the admin page show, so they too stop at 99.9 until a chapter or a book is done.
+    - The column headings stay as they are ("Yfirfarnir", "Samþ."); only the numbers under them change. The design's wording table proposes no new heading.
+    - A rejected or superseded edit makes its row handled, as it does on the unit's own bar.
+  - **V12. A row whose English is gone, and Framvinda's 100%.** A unit's "Samþ." and "Yfirfarnir" count such a row, as the badge does (design three's build note 5), but its total counts only the rows the unit serves. So a unit with one such row and one row nobody has touched reads 100%, which breaks the design's other rule, that 100 means every row is done.
+    - (a) As built: the badge's rule, the same number on the badge and on Framvinda.
+    - (b) Count only the rows the unit serves, on Framvinda and the badge alike. Each load then reads every unit's row ids, not only its count.
+
+    **Recommendation: (a) now, and ask production for one book-wide total: how many reviewed or handled rows no longer match a row their unit serves.** If it is 0, nothing more is needed; if not, (b) is a small follow-up. **Blocks IR-28's PR only if you choose (b) before it.** The count is yours to ask for; I have not read production for it.
+  - **Still open from the night entry:** V1 (blocks #1040's merge), V2, and the approval's press time on #1040. E1 (a) is on the local branch `fix/e1-left-unit-401-draft` (`262ffaf25`).
+- **Production is still on `7414fc87f`** (checked 06:19 UTC, read-only: clean tree, 17 stashes, health ok). `main` `66c8939e0` waits for [USER]'s deploy.
+- **Next:** [USER]'s answers on V3 to V12, then rows 7 to 9 out as PRs, in order, and IR-30's and IR-28's numbers'. On the build side, design three's order 5, IR-28's names (a timed page), test-first on its own local branch, on IR-28's numbers. Its wordings are approved (19 December, rulings 2 and 14).
+- **Dashboard:** rolled to this entry.
+
 ### ⏭ 2026-12-20, night (#1032 to #1038 merged, CI on `main` passed after each; M3 out as #1040, not merged; E1 (a) built on a local branch; two questions for [USER], V1 and V2) — RECORDS FOUR ANSWERS
 
 - **Answered, [USER], 2026-12-19, before stepping away:**
@@ -4740,6 +5037,131 @@
 - **Measured:** in `books/efnafraedi-2e/01-source/ch07/m68739.cnxml` the solution paragraph `fs-idm9743232` holds four `<media>` (`fs-idm17346240`, `fs-idm17410192`, `fs-idm86821824`, `fs-idp148922528`), each after its part's label and a `<newline/>`. In the rendered `05-publication/mt-preview/chapters/07/7-answer-key.html` the paragraph ends with "(g) átta rafeindir:", and all four drawings follow it, before the next paragraph. namsbokasafn.is shows the same order, so the sync changes nothing about it.
 - **Not known:** the mechanism in `cnxml-render.js`, and how many other paragraphs lose their drawings' places this way. A census would compare, for each source paragraph that holds a `<media>`, the order of its text and media with the rendered page's, keyed on the media ids.
 - **Found** while measuring B1b's inline drawings (the 2026-12-10 ⏭ entry for B1 to B3).
+
+#### §C307 (NEW, 2026-12-20) — the editor relaunch for teacher-editors: the handoff on draft [PR #1048](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1048) as a plan in four phases, usability first; A and B required before launch, C before launch only if its go/no-go passes, D after; launch collides with the B1 freeze (W1); not built
+- **Source.** `docs/handoffs/2026-12-20-editor-relaunch-ui/README.md` with its mockup (`mockup-segment-editor.svg` and `.png`), on `claude/project-thread-0blz6j` at `949b03bd2`, draft [PR #1048](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1048), not merged. The handoff says it owns no status; this item does. Its review ran on `main` at `66c8939e0` (2026-12-19).
+- **Asked, [USER], 2026-12-20:** "Turn it into a development plan in the register. Phases A and B are required before launch. Phase C (in-place rich-text editing) is before launch if possible, otherwise shortly after, with a go/no-go date and criteria. Phase D is after launch. Focus on usability, not aesthetics. The review was done on main at 66c8939e, so re-check each finding against the current code. Carry the §7 questions to me rather than answering them."
+- **The handoff's brief, which it gives as [USER]'s "verbatim in substance":** most editors will be science teachers, not translators, so the interface should be simple, easy to read and easy to understand. In the handoff's words: "Earlier design decisions do not bind the relaunch, which is a couple of weeks away; rearranging and redesigning are allowed." Whether that sentence reverses rulings recorded here is W2.
+- **Usability, not aesthetics.** The palette change in A3 is kept for legibility and for clear signals only. No other plan time goes to looks.
+
+**How the findings were re-checked (2026-12-20)**
+- `main` is still `66c8939e0`, the review's own commit, so no finding can have changed on `main`. Three read-only agents re-read each one in the code at that commit (`git grep` and `git show` on `origin/main`). They also diffed the nine open branches: #1040 to #1046, `feat/ir24-counts` and `fix/e1-left-unit-401-draft`.
+- **Claude re-derived these numbers before writing them:** the contrast ratios, the 43 dialog calls, the 239 lines of muted text, the 14 views and their `lang`, the five import routes and their guard, the 200 px limit and the browser-test counts. The rest, including the count chips and what each open branch touches, is the agents' reading of the code.
+- **Not re-checked, cited from the handoff:** axe's 149 failures on the editor page, the first row at about 750 px, and the overlap at 390 px. They need a browser, so A3's first step re-runs axe.
+- The agents found no open branch that fixes a finding below, except where its row says so.
+
+**What "launch" collides with (W1)**
+- The editors' review starts in the first week of January 2027. The last editor change is due 22 December, at the latest 28 December. After it come the calibration on `main`, the deploy, the stopwatch re-run, the freeze PR, the tag and the OSF registration, consent, and the chapters assigned ([USER], 2026-12-12).
+- §C305: the segment editor and the book glossary are restructured only before the first unit opens. From then until the study ends, they take bug fixes and dated interventions only.
+- Phases A and B change the segment editor, one of those two instrumented pages. So, unless W1 moves the dates, "before launch" means "by the last editor change".
+- **Claude's estimate, which can be wrong both ways:**
+  - The sizes in the tables below are in the designs' unit: a day of building, as designs two and three sized their rows. A sums to 6.25 and B to 11.5.
+  - About 2 to 3 more go to the browser specs: 34 of the 70 files in `server/e2e`, 33 of its 55 specs, select the editor's DOM.
+  - At the pace measured on design two, A and B are about 4.5 to 5 days of Claude's building. Rows 1 to 4, sized at about 4 to 4.5 such days, were built in about a day.
+  - **The tighter limit is [USER]'s part.** A and B are fifteen items, each a branch for [USER] to review and merge. After the last merge come the calibration on `main`, the deploy and the stopwatch re-run, all before the freeze PR.
+  - Between 21 and 28 December there are four and a half working days: 21, 22, 23 and 28 December, and half of the 24th. The building alone fills that window, before any review.
+
+**Phase A, required before launch: small fixes**
+
+| # | Finding, as re-checked | Already on it | Timed page | Research records | Size |
+|---|---|---|---|---|---|
+| A1 | **Read-only for an unassigned chapter. Holds.** The open route needs only the editor role and returns nothing that says the reader may not write. The save gets the server's 403 (`requireRole.js`); the page shows the alert "Villa við að vista: Þér hefur ekki verið úthlutað …", the row stays "Breytt" and the top bar "1 óvistuð breyting". **Plan:** the open response says whether the reader may write in this chapter; the page shows the banner and no edit actions; the server's check stays. | — | yes | no | 1 |
+| A2 | **No pop-ups for errors. Holds.** The segment editor has 43 calls: 14 confirm, 1 prompt and 28 alert, all through `ActivityTicks.modal`, which logs a native dialog as one `modal` record (an in-page one would be ticked). **Also found:** `fetchJson` (`htmlUtils.js`) reads the server's `error` before its `message`, so a 403 outside the save path shows an English code ("Insufficient permissions"). | Row 1 (IR-18's notices, merged) gave the page in-page notices; #1040 removes the 401 alerts; §C305's note on dialogs | yes | **yes, W3** | 1.5 for the 28 alerts and `fetchJson`; the 15 decisions as W3 rules |
+| A3 | **Text size, contrast and palette. Holds, with one correction.** Body text is 14 px (`--text-base`), small text 13 and 12 px. `--text-muted` #9a938a is 2.84:1 on the sidebar's #faf7f2 and 3.04:1 on white, and colours text on 239 lines of CSS and views. The active menu's #a85e2d on its tint (#f2e8de) is 4.04:1. Headings are serif. **Correction:** the row type tag is 12 px, not 10 px; the 10 px tags are on other pages (Staðfærsla, Framvinda, books). **The proposed palette measures:** #57606a 6.39:1 on white and 6.00:1 on #f6f8fa; #1f5fbf 6.09:1 on white and 5.36:1 on #eaf1fb. **Plan:** re-run axe first; change the tokens in `common.css`; reading text 16 to 17 px; sans for UI text; the light theme now, the dark theme in D. | IR-29's new grey and o28's four status colours, ruled 2026-12-19 to go in "as the last change" (W2) | yes (shared CSS) | no | 2 |
+| A4 | **Labels. Holds.** The edit box's textarea has no label. Framvinda's book select (`status.html`) has none. The "U" button is named "U" and has no title. Sub- and superscript are both named "x2"; their titles are descriptions only. There is no `lang="en"` anywhere: all 14 views are `lang="is"`. | — | yes | no | 0.5 |
+| A5 | **Words. Holds for the segment editor except one.** On the page: "Staðfesta upphafstexta" (`ui-strings.js`, `fableLabels.acceptButton`); the Forskoðun list's "MT"; raw type codes (`seg.segmentType`, capitalised by CSS); module ids beside the heading for head editors and in every card's tooltip; "Samhengisleit"; "Yfirlit yfirlesara" (head editors only); "Aðlögun" in the menu against "Staðfærsla" on its page; "Ritstjórnarumhverfi". **The exception:** "Pass 2" shows only on the Staðfærsla page (its heading and a table header), not in the segment editor. | IR-28 (the names, #1046); IR-27 (Aðlögun stays until after the study, W2); §7 Q2 | yes | the accept button's label: §7 Q2 | 0.5 |
+| A6 | **Small bugs.** (a) **Holds, and worse:** Framvinda does not load `theme.js`, so its theme button has no label and does nothing. (b) **Holds:** in Orðasafn, "Flytja út CSV" has the upload arrow and "Flytja inn" the download arrow. (c) **Partly:** a missing preview gives an English 404 sentence with no path, which IR-30 (#1044) makes Icelandic; a path can still show through the 500 branch ("Preview render failed: " and the error), and the badge has no error style. (d) **Holds:** `.editor-overlay-wrap textarea {padding: inherit}` sets the edit box's padding to 0, and unfocused the box has no border and no background either. | IR-30 (#1044) for (c)'s 404 | (a) and (b) no; (c) and (d) yes | no | 0.5 |
+| A7 | **Orðasafn's buttons. Holds.** `terminology.html` says it is read-only for every role but shows "Flytja út CSV" and "Flytja inn" to everyone. All five import routes require a head editor, so an editor gets an error and nothing is imported. **Plan:** show import to head editors only, and make the notice say what each role can do. | — | no | no | 0.25 |
+
+**Phase B, required before launch: layout and wording**
+
+| # | Finding, as re-checked | Already on it | Timed page | Research records | Size |
+|---|---|---|---|---|---|
+| B1 | **One sticky toolbar. Partly: there is more above the rows than the review listed.** In order: the header with "Merkja sem lokið"; Samhengisleit; Yfirlit yfirlesara (head editors); the pipeline panel (head editors); Forskoðun with its MT / Bein þýðing list (everyone); the apply panel (head editors); the save-status bar; 6 to 8 count chips, usually 7; the progress box, whose "N/M bútar afgreiddir" is also in the top bar; the filter line with the term lookup; two fold-outs (Litaskýring flokka, the figure review); the review bar. **Plan:** one sticky toolbar holding the title, the progress ("N af M eftir"), Leita, Sía (the counts become shortcuts there, shown when nonzero), Forskoða and Merkja lokið, with the save state shown once; the head editors' panels go behind one menu. | Row 8 (#1042) makes the filter line stick under the top bar and adds "Halda áfram við bút N" to it (W2) | yes | no | 3 |
+| B2 | **Two columns. Holds.** Each row has four columns: Tegund (the row number, the raw type and a conflict mark), Enska, Íslenska, Aðgerðir. Row 7 (#1041) adds a formula line under the English. **Plan:** two columns; a title drawn as a heading; a type label only where it helps. | Row 7 (#1041) | yes | no | 2 |
+| B3 | **Actions on the open paragraph, equal weight. Partly.** The accept button is a green tint, not solid, and only slightly larger than "Breyta", mostly because its label is longer. It shows on each row that can be confirmed, not on every row. **Holds:** the keyboard path exists (Enter opens a row, Ctrl+Shift+Enter confirms and moves on, Ctrl+Enter saves and opens the next); the cursor row has only a 3 px bar, the focusable cells have no focus style, and there is no "Flýtilyklar" help. | IR-03, IR-04 and IR-12 (design one, #1003, merged); the acceptance origins #1003 records | yes | **yes, W4** | 2 |
+| B4 | **Edit box quick wins, if C slips. Holds, and the review understates it:** while editing there are three copies of the text: the old Icelandic (up to 200 px), the rendered preview and the textarea. The six format buttons show B, I, T, U, x₂ and x². | IR-07 and IR-08 (design one); IR-17, a second press undoes a format (row 9, #1043) | yes | no | 1.5 |
+| B5 | **Category of change. Partly.** Each option's explanation is in a `title` on its `<option>`, and also in the fold-out "Litaskýring flokka". **What the code does today:** neither the page nor the server requires a category; the route checks only one that is present, and the column allows none. | §7 Q1 | yes | yes, if it is made required (§7 Q1) | 0.5 |
+| B6 | **Navigation. Partly.** Editors do see "Yfirlestrar"; it opens the editor filtered to rows waiting for review. The theme switch is in the sidebar's footer, for everyone. "Aðlögun" shows to head editors and admins. | IR-27 (W2); §7 Q3 | the menu is on every page | no | 0.5 |
+| B7 | **Home and chapter picker. Holds.** Heim has no continue button. The picker lists chapters in the server's order, with the assigned ones neither first nor marked. **Already on it:** row 8 (#1042) adds "Halda áfram við bút N" inside an open unit; IR-24 (`feat/ir24-counts`, local) puts each chapter's title and count on Heim and on the unit cards; IR-21 and IR-26 are merged. **Plan:** Heim's "Halda áfram: Kafli X, N eftir" opens the unit at row 8's row; the picker shows the assigned chapters as cards first and the rest under "Allir kaflar". | IR-15 (row 8), IR-24, IR-26 | the picker yes; Heim no | no | 1.5 |
+| B8 | **Login page. Holds.** Dark colours are hard-coded; the page loads neither `common.css` nor `theme.js`, and it lists the roles. | §C304 (a login page about roles) | no | no | 0.5 |
+
+**Order, once W1 is ruled (Claude's proposal)**
+1. **The timed pages first, smallest first:** A4, A6 (c) and (d), A1, A2 (as W3 rules), A5 (after §7 Q2), A3 (as W2 rules on IR-29 and o28), then B2 and B3 together (both redraw the row), B1, B4, B5 (after §7 Q1), B7's picker, and B6 (after §7 Q3), because the menu shows on the timed pages too.
+2. **The other pages, which may merge after the freeze PR** (the 2026-12-12 entry): A6 (a) and (b), A7, B7's Heim and B8.
+3. Each step goes on its own branch, test-first, as designs two and three did.
+
+**Phase C: in-place rich-text editing, before launch only if its go/no-go passes**
+- **The shape (the handoff's §5.3):**
+  1. A spike: contenteditable by hand against a small library.
+  2. The round trip on chemistry's whole corpus.
+  3. The build, behind a switch that defaults to B4's textarea.
+  4. A keyboard and screen-reader pass, with every chip named (e.g. "Tilvísun í mynd 1.4").
+  5. A trial with [USER] and a teacher (§7 Q4).
+- **Constraints, as re-checked:**
+  - The stored format does not change. The round trip is proved by value, with a positive control that a dropped marker is caught.
+  - The guards stay: `marker-integrity.js`, `segment-validation.js`, `segment-save-state.js`, `saveRetry.js`, `tabGuard.js`, `activity-ticks.js` and `marker-highlight.js` all exist. Drafts have no module of their own: they live in `segment-editor.js`, and figure drafts in `figure-drafts.js`. The bracket-body check exists only in `tools/lib/bracket-body-check.js`; the page has no copy.
+  - §C305: no framework and no bundler before the study ends, so a library must be vendored as a native ES module.
+  - The round trip runs on the repo's layers only. Editors' saved text is in production's database, and no session reads it (CLAUDE.md § Purpose).
+- **The go/no-go: 23 December 2026, on today's dates.** That is the last full working day before the 28 December limit, 24 December being a half. If W1 moves the last editor change, the go/no-go keeps the same distance from it: the last full working day that leaves one and a half working days before it. **Go only if all five hold:**
+  1. the round trip is byte-identical on every segment of chemistry's `02-mt-output` and `02-mt-fable`, with the positive control;
+  2. every existing save and integrity test passes with the new surface on, and so do `npm test`, the full browser suite and the B1 calibration;
+  3. one scripted editing session gives the same research records on both surfaces: ticks, `modal` records and acceptance origins;
+  4. the keyboard and screen-reader pass is done;
+  5. [USER] and a teacher (§7 Q4) have tried it.
+
+  Otherwise it is no-go: B4's textarea ships, and C waits behind its switch, off.
+- **Claude's reading, not ruled:** on today's dates the answer on 23 December will be no. A and B come first, and the spike alone is one to two days.
+- **"Shortly after launch" means something specific here.** Under §C305 it is either a dated intervention on an instrumented page or a change after the study. A switch per user during the study would put two input surfaces into one study. Both are W5.
+
+**Phase D: after launch**
+- Book-like rendering of structure. This is IR-31 (a reading view) and IR-32 (each figure beside its caption), ruled "after the study" on 2026-12-12, so the two agree.
+- Translation-memory suggestions in the open paragraph ("Svipaðar þýðingar"). If they land during the study, they are an assist, and so a research event.
+- A text-size setting in Um mig; the dark theme's contrast pass.
+- Orðasafn for editors: search first, fewer summary cards.
+- Phone and tablet: at the least a notice that the editor works best on a computer.
+- Watch two or three teachers fix one paragraph and mark a section done, unaided, for about 20 minutes each.
+- IR-33 (term warnings as a quiet mark) and IR-34 (one set of words and colours for a row's states), both ruled "after the study", belong here too.
+
+**For [USER]**
+- **Ruled 2026-12-20:** W1 to W5, as recommended. The §7 questions are open, and W6 (when the new dates are set) is new. → ⏭ 2026-12-20, early afternoon.
+- *The handoff's §7, carried verbatim, not answered:*
+  1. Is "Flokkur" (category of change) required on every edit? *(A code fact, not an answer: today neither the page nor the server requires one.)*
+  2. Do any study materials quote "Staðfesta upphafstexta" or other labels being renamed? *(Searched in the repo only, not an answer: the label is in both editor guides and in three design specs; the consent text and the calibration spec do not contain it; nothing outside the repo was searched.)*
+  3. The menu name for the segment editor ("Mín verkefni", "Þýðingar", or other).
+  4. Which teacher(s) can try Phase C before it is switched on by default?
+- *Found while planning, each with Claude's recommendation:*
+  - **W1. Launch against the freeze.**
+    - (a) Keep the dates. What fits goes in by 28 December; the rest of A and B waits until after the study if it is on a timed page, and goes in after the freeze PR if it is on another page.
+    - (b) Move the last editor change and the start of the review together, so that A and B land before the freeze.
+    - (c) Keep the start and land A and B between the freeze PR and the first unit. This needs the calibration and the stopwatch run again, so it is (b) in practice.
+    - **Recommendation: (b).** Your brief makes A and B required before launch, and §C305 forbids restructuring the timed page once the first unit opens. (a) breaks one of the two; (b) keeps both.
+    - **Blocks:** the order above and Phase C's go/no-go date.
+  - **W2. Rulings that the handoff's sentence on earlier design decisions would reverse.**
+    - IR-27: the Aðlögun link stays until after the study (ruling 11, 2026-12-19), against A5 and B6.
+    - IR-29 and o28: the new grey and the four status colours go in as the last change (ruling 12), against A3's palette.
+    - Row 8 (#1042, open): the filter line stays in view, against B1's Sía menu.
+    - **Recommendation:** reverse all three. A3 takes in IR-29 and o28, so the colours change once, not twice. B6 follows §7 Q3. B1's toolbar sticks itself, so row 8's purpose, filters always in view, is kept.
+    - **Blocks:** A3, A5, B1 and B6.
+  - **W3. The pop-ups (A2).** Each one is a native dialog that the study logs as one `modal` record.
+    - (a) Move the 28 error alerts into the page now, and keep the 15 decisions (confirm and prompt) native until after the study.
+    - (b) Replace all 43, with an in-page dialog that writes the same `modal` record. This needs support for an asynchronous span in `activity-ticks.js`.
+    - (c) Leave all of them native.
+    - **Recommendation: (a).** It removes the teacher-facing errors and leaves every timed decision as the protocol knows it. Whether moving the errors needs a dated note in the protocol is yours.
+    - **Blocks:** A2.
+  - **W4. Buttons only on the open paragraph (B3)** changes how a confirmation is made, and #1003's protocol note records each acceptance's origin.
+    - (a) Build it before the freeze, as part of the page the study measures, with a test that every origin still classifies.
+    - (b) Keep today's buttons for the study.
+    - **Recommendation: (a), if W1 is (b).**
+    - **Blocks:** B3.
+  - **W5. Phase C after launch.**
+    - (a) After the study.
+    - (b) One dated intervention, for every editor at once.
+    - (c) A switch per user during the study.
+    - (d) The trial before the go/no-go runs on a book outside the study, or on a copy, so that no editor's study work uses it.
+    - **Recommendation: (d) for the trial, then (a) or (b), not (c).**
+    - **Blocks:** Phase C's plan after a no-go.
+- **Not done:** nothing is built. The handoff's [PR #1048](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1048) is not merged, and this item cites it at `949b03bd2`.
 
 #### §C288 (NEW, 2026-12-04) — the book download route keeps two residuals C20 logged and did not fix: a file removed during the walk saves a `.zip` that holds a JSON error, and a disconnect before the handler starts is not seen; lifted from C20, not built
 - **Lifted from C20's "🆕 Residual logged, NOT fixed here" and "🆕 Pre-existing, logged not fixed" lines**, so they survive C20's move to the closed-items archive.
