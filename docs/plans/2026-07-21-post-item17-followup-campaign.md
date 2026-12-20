@@ -93,25 +93,61 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
-### ⏭ 2026-12-20, early morning (design two's row 7 built on a local branch; V3 and V4 for [USER]) — RECORDS NO RULING
+### ⏭ 2026-12-20, early morning (design two's rows 7, 8 and 9 built on local branches, each on the one before; V3 to V7 for [USER]) — RECORDS NO RULING
 
-- **Built, local only:** `feat/ir13-formulas`, one commit `84659ca03` on `main` `66c8939e0`: design two's row 7 (IR-13, question 8 ruled in N5). A row's formulas stand on a line under its English, each beside its code, drawn by the browser's own MathML from the equations the unit's answer already carries.
-  - The rules are in `server/public/js/row-formulas.js`, which `npm test` runs over every formula of chemistry, appendices included. Only the element types the book uses are shown, each with the attributes it carries there and a rule for their values; anything else leaves the code alone, as today. The HTML is written from that list and escaped, never copied.
-  - A code is paired with its formula by number, never by position. Equal formulas are written once; short ones share a line. The line is added after the term marking, so no term is marked inside a formula.
-  - Chromium draws neither the line through cancelled units nor a table's column alignment, so each has a rule. The page's reset in `common.css` also took MathML's own spacing, so a table's rows overlapped; it is given back inside the formula box.
-  - A formula wider than the column scrolls in its own box, and only such a box takes the focus.
-  - Tests, each seen to fail first: `server/__tests__/rowFormulas.test.js` and `server/e2e/row-formulas.spec.js`. Each mutant of the rules, the pairing, the order, the CSS and the focus watcher was killed. On the branch, `npm test`, lint, the format check and the full browser suite with the B1 calibration pass.
-  - **Found, nothing changed:** the design speaks of "22 places" with struck units, in a unit it does not name. Measured: 57 struck elements, in 21 rows.
+- **Built, local only, each branch on the one before it:**
+  - **Row 7** (IR-13, question 8 ruled in N5): `feat/ir13-formulas`, `84659ca03` and `8d8544407`, on `main` `66c8939e0`. A row's formulas stand on a line under its English, each beside its code, drawn by the browser's own MathML from the equations the unit's answer already carries.
+    - The rules are in `server/public/js/row-formulas.js`, which `npm test` runs over every formula of chemistry, appendices included. Only the element types the book uses are shown, each with the attributes it carries there and a rule for their values; anything else leaves the code alone, as today. The HTML is written from that list and escaped, never copied.
+    - A code is paired with its formula by number, never by position. Equal formulas are written once; short ones share a line. The line is added after the term marking, so no term is marked inside a formula.
+    - Chromium draws neither the line through cancelled units nor a table's column alignment, so each has a rule. The page's reset in `common.css` also took MathML's own spacing, so a table's rows overlapped; it is given back inside the formula box.
+    - A formula wider than the column scrolls in its own box, and only such a box takes the focus.
+    - Tests, each seen to fail first: `server/__tests__/rowFormulas.test.js` and `server/e2e/row-formulas.spec.js`. Each mutant of the rules, the pairing, the order, the CSS and the focus watcher was killed. On the branch, `npm test`, lint, the format check and the full browser suite with the B1 calibration pass.
+  - **Row 8** (IR-14, the line that stays; IR-15, the button; N5 and design three's question 4): `feat/ir14-ir15-line-and-button`, `e91ded6e7`, on row 7.
+    - From 1024 px wide and 600 px tall, the filter line stays under the title bar. A row the editor moves to lands below it, and the line's height is measured again before each move.
+    - When a unit opens, a button in the line offers "Halda áfram við bút N": the first row left unhandled after the editor's own last work. It takes no focus and moves nothing until pressed; the press goes there as a review jump does, and the button goes. The rule is `server/public/js/resume-row.js`, tested alone (`server/__tests__/resumeRow.test.js`); the page in `server/e2e/line-and-resume.spec.js`. Each test was seen to fail first, and all 16 mutants were killed.
+    - It was first built on `main` (`1da5c51e7`, kept as `backup/ir8-on-main-1da5c51e7`). Moving it onto row 7 met one conflict in `segment-editor.js`, where both rows add a section above the filters; both are kept, row 7's first.
+  - **Row 9** (IR-17, the second press; IR-18, the change view, question 2 ruled in N5): `feat/ir18-ir17-change-view-second-press`, `ce507131f`, on row 8.
+    - A second press of the same format button, or its key, takes the code off again, through the same undoable insert, so Ctrl+Z puts it back. The rule is `markerIntegrity.unwrapFor`, tested alone (`server/__tests__/secondPress.test.js`); the page in `server/e2e/undo-closed-box.spec.js`.
+    - The Fable comparison no longer repeats the English above the diff, and the blank lines above its heading are gone (`server/e2e/fable-flag.spec.js`). The 2026-11-24 design has a dated note saying so.
+    - The guide's toolbar sentence says a second press takes a format off, in both languages.
+    - Each test was seen to fail first. 14 mutants were killed; two survived the first round and got a test each.
+  - **Checks:** on row 9's branch, which holds all three rows, `npm test`, lint, the format check and the full browser suite with the B1 calibration pass. Rows 7 and 8, merged on a throwaway branch, passed the same before row 9 was built.
+  - **So all nine of design two's rows are built:** rows 1 to 6 are merged, rows 7 to 9 wait for their PRs.
+- **Found, nothing changed:**
+  - Row 7's design speaks of "22 places" with struck units, in a unit it does not name. Measured: 57 struck elements, in 21 rows.
+  - The page's sidebar takes its width when the page loads and keeps it when the window is resized. A window narrowed after loading keeps the wide sidebar, and at 1024 px the filter line then takes two rows even without row 8's button. Not from rows 7 to 9.
 - **For [USER]:**
-  - **V3. Bold and italic inside a formula are lost.** Chromium ignores `mathvariant` and `fontstyle` (measured: a bold number is drawn at weight 400, as a plain one, and an italic `mtext` upright). In chemistry's rows, 38 formulas in 25 rows carry one that changes how they look (a one-letter `mi`, italic anyway, not counted). Most come through `mstyle`, so a rule there reaches its content. Options:
-    - (a) rules inside the formula box for bold, italic, bold italic and `fontstyle` italic, test-first on row 7's branch; `script` stays as Chromium draws it;
-    - (b) leave it, as Chromium draws MathML elsewhere.
+  - **V3. Bold and italic inside a formula are lost.** Chromium ignores `mathvariant` and `fontstyle` (measured: a bold number is drawn at weight 400, as a plain one, and an italic `mtext` upright). In chemistry's rows, 38 formulas in 25 rows carry one that changes how they look (a one-letter `mi`, italic anyway, not counted). Most come through `mstyle`, so a rule there reaches its content.
+    - **Measured since:** a rule makes the computed weight 700, but the math font has no bold for digits and letters. A bold `22222` and a bold `x` are drawn exactly as wide as plain ones; only `mtext` grows (24.9 to 25.8 px for "mol"). Over all of chemistry's equations, 28 carry bold: 4 only on words, 6 only on numbers, letters or signs, and 18 on both. So (a) would draw 18 of them half bold.
 
-    **Recommendation: (a).** Blocks nothing: row 7 works without it, and (a) is one more commit before its PR.
+    Options:
+    - (a) rules inside the formula box: only words become bold;
+    - (b) leave it, as Chromium draws MathML elsewhere;
+    - (c) after the study: bold and italic digits and letters written as Unicode's mathematical characters (whether the font has them is not measured), with (a) for words.
+
+    **Recommendation, changed from (a): (b).** A formula with bold words and plain numbers says something the book does not. Blocks nothing.
   - **V4. A reading to confirm.** Equal formulas are written once, with all their codes before it. **Recommendation: keep.** Blocks nothing.
-  - **Still open from the night entry:** V1 (blocks #1040's merge), V2, and the approval's press time on #1040.
-- **Production is still on `7414fc87f`** (checked 02:21 UTC, read-only: clean tree, 17 stashes, health ok). `main` `66c8939e0` waits for [USER]'s deploy.
-- **Next:** design two's row 8 (IR-14, the line that stays; IR-15, the button; ruled in N5 and design three's question 4), test-first on its own local branch from `main`.
+  - **V5. Where the "Halda áfram" button stands.** Measured on a fresh load at each width: in the line, as built, it makes the line two rows (42 to 85 px) at 1024 px; from 1100 px the line stays one row. A three-digit place makes the button 12 px wider (144 to 156) and moves no wrap point. Options:
+    - (a) in the line, as built;
+    - (b) in the title bar beside the save status, which has about 430 px free at 1024;
+    - (c) on a line of its own above the table.
+
+    **Recommendation: (a).** Only the narrowest window pays, 43 px, and only until the button is pressed or the unit is left. Blocks nothing: (b) or (c) is one more commit before row 8's PR.
+  - **V6. Row 8's readings, to confirm.** **Recommendation: keep all.** Blocks nothing.
+    - A row is the editor's own by user name. An own edit counts in any status, an own acceptance too; a "Beita víðar" copy does not.
+    - An edit and an acceptance in the same second: the row further on counts as the last.
+    - No unhandled row after the last own work: no button.
+    - It is offered when the unit opens, also when the address names a row, and not again when the unit's data is reloaded.
+    - The press clears the filters, as a review jump does.
+    - The button stays until pressed or the unit is left.
+    - A repeated English segment id would send the press to its first row. Measured: no unit of any book has one.
+  - **V7. Row 9's readings, to confirm.** **Recommendation: keep all.** Blocks nothing.
+    - Nothing is recorded for a second press. The first press's item stays in the record, as it does after Ctrl+Z, so the record shows a wrap that was taken off. A new record kind would be a research-data change, as IR-11's was.
+    - What comes off: the code right around the selection (what the first press leaves selected, an empty pair at the caret included), or a selection that is itself one whole coded stretch. A code with other codes inside comes off only when they balance; anything else wraps as before.
+    - The guide sentences: "Ctrl+Z tekur sniðið af aftur, og það gerir líka annar smellur á sama hnapp." and "Ctrl+Z takes a format off again, and so does a second press of the same button."
+  - **Still open from the night entry:** V1 (blocks #1040's merge), V2, and the approval's press time on #1040. E1 (a) is on the local branch `fix/e1-left-unit-401-draft` (`262ffaf25`).
+- **Production is still on `7414fc87f`** (checked 04:08 UTC, read-only: clean tree, 17 stashes, health ok). `main` `66c8939e0` waits for [USER]'s deploy.
+- **Next:** [USER]'s answers on V3 to V7, then rows 7 to 9 out as PRs, in order. On the build side, design three's order 3, IR-30 (pictures in the preview), test-first on its own local branch from `main`.
 - **Dashboard:** rolled to this entry.
 
 ### ⏭ 2026-12-20, night (#1032 to #1038 merged, CI on `main` passed after each; M3 out as #1040, not merged; E1 (a) built on a local branch; two questions for [USER], V1 and V2) — RECORDS FOUR ANSWERS
