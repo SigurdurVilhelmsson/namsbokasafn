@@ -93,6 +93,37 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-20, early afternoon (W1 to W5 ruled as recommended: the last editor change and the review's start move together, after the relaunch's Phases A and B; the new dates are not set, W6) — RECORDS A RULING
+
+- **[USER]'s rulings, 20 December:** "W1 to W5: all as recommended." Each question, with its options, is in §C307.
+  - **W1 (b):** the last editor change and the start of the editors' review move together, so that Phases A and B land before the B1 freeze.
+    - This replaces the dates of 12 December: 22 December as the target, 28 December as the limit, and the review's start in the first week of January 2027.
+    - **The new dates are not set (W6, below).**
+    - Phase C's go/no-go moves with them, by §C307's rule: the last full working day that leaves one and a half working days before the new last change.
+  - **W2:** three rulings are reversed.
+    - Ruling 11 of 19 December (IR-27: the Aðlögun link stays until after the study). The link now changes with A5 and B6, once the handoff's §7 Q3 is answered. [USER]'s answer 12 of 14 November, on who sees Aðlögun, is not part of this ruling.
+    - Ruling 12 of 19 December (IR-29's new grey and o28's four status colours go in as the last change). They go into A3's palette instead, so the colours change once.
+    - Row 8's sticky filter line (#1042) is built and stays until B1's toolbar takes its place; the toolbar keeps the filters in view. #1041 to #1046 still merge as they are.
+  - **W3 (a):** the 28 error alerts move into the page. The 14 confirms and the one prompt stay native until after the study.
+    - Claude's reading, not ruled: W1 puts A2 before the freeze, so the protocol written at the freeze describes it and no dated note is needed.
+    - To check when A2 is built: what the B1 protocol and the calibration say about alerts.
+  - **W4 (a):** B3, actions only on the open paragraph, is built before the freeze, with a test that every acceptance origin #1003 records still classifies.
+  - **W5:** Phase C's trial runs on a book outside the study, or on a copy. After a no-go, C comes after the study or as one dated change for every editor, never as a switch per user. Which of the two is decided at the go/no-go.
+- **Still open for [USER]:**
+  - The handoff's §7 questions 1 to 4 (§C307), unanswered.
+  - **W6 (new): when are the new dates set?**
+    - (a) Now.
+    - (b) Once Phase A's timed-page items are built and the pace is measured.
+    - **Recommendation: (b).** It sets the dates from a measured pace instead of an estimate.
+    - **Blocks:** telling the editors the timeline (s06) and Phase C's go/no-go date.
+- **Also done on [USER]'s word:**
+  - #1047's branch now holds the three register commits before this entry (`130597d3c`, `326fa764e`, `1727e1a2a`), not merged.
+  - #1043's description now says V8, V9 and V7 are ruled.
+- **Next:**
+  - Claude: V1 (a) on E1's branch. Then, in §C307's order, the timed-page items that wait on no question: A4, A6 (c) and (d), A1, A2, and A3 (starting with an axe run); then B2 with B3, B1 and B4. A5, B5 and B6 wait on §7 Q2, Q1 and Q3.
+  - [USER]: W6 and the §7 questions; the merges (#1041 to #1046, and #1040 once V1 is settled); the deploy.
+- **Dashboard:** rolled to this entry (roll fy).
+
 ### ⏭ 2026-12-20, noon (the editor relaunch handoff on draft PR #1048 becomes §C307, a plan in four phases, every finding re-checked; the handoff's four questions and W1 to W5 for [USER]; launch collides with the B1 freeze) — NEW §C307; RECORDS NO RULING
 
 - **Asked, [USER], 2026-12-20:** turn the handoff on draft [PR #1048](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1048) (`949b03bd2`) into a development plan in the register. Phases A and B are required before launch. Phase C, in-place rich-text editing, goes before launch if possible, otherwise shortly after, with a go/no-go date and criteria. Phase D comes after launch. Usability, not aesthetics. Re-check each finding against the current code, and carry the handoff's §7 questions rather than answering them. The full wording is in §C307.
@@ -5057,6 +5088,7 @@
 - IR-33 (term warnings as a quiet mark) and IR-34 (one set of words and colours for a row's states), both ruled "after the study", belong here too.
 
 **For [USER]**
+- **Ruled 2026-12-20:** W1 to W5, as recommended. The §7 questions are open, and W6 (when the new dates are set) is new. → ⏭ 2026-12-20, early afternoon.
 - *The handoff's §7, carried verbatim, not answered:*
   1. Is "Flokkur" (category of change) required on every edit? *(A code fact, not an answer: today neither the page nor the server requires one.)*
   2. Do any study materials quote "Staðfesta upphafstexta" or other labels being renamed? *(Searched in the repo only, not an answer: the label is in both editor guides and in three design specs; the consent text and the calibration spec do not contain it; nothing outside the repo was searched.)*
