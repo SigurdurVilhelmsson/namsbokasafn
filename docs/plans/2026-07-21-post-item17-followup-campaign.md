@@ -93,6 +93,32 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-20, evening (V1 (a) built test-first on E1's local branch; V18 and V19 for [USER]) — RECORDS NO RULING
+
+- **Built on [USER]'s word** ("build V1 (a) on fix/e1-left-unit-401-draft test-first … Commit locally, don't push"): two commits, local only, on `fix/e1-left-unit-401-draft` after E1 (`262ffaf25`). That branch sits on #1040's head, `66d489338`.
+  - `dc1726803`: after a 401, the text of a save still on its way whose pane was closed or reset meanwhile (Hætta við; Endurstilla, or Escape in the text box) is kept. It comes back unasked at the unit's next opening with the generic notice (V2 (a)), and no alert is shown. Kept in storage only, as E1 keeps a left unit's, it was lost whenever another row still held unsaved text: in the open unit, every later write of the draft is rebuilt from the page's memory.
+  - `d421ec6ba`: the text goes back into its pane, as a kept text comes back when a unit opens. Measured on `dc1726803` with a probe: the kept text makes the browser ask its leave question, and an editor who answered "stay" saw the old text, no notice and "Engar óvistaðar breytingar"; closing the row then asked "Henda geymda textanum?" about a text never shown. Now, after "stay", the text is in its pane with its notice, the status line counts it, and the next Vista that is answered sends it.
+  - A pane still dirty keeps its newer typing; V1 leaves it alone.
+- **Checks:**
+  - 11 new browser tests. 7 failed first, each for the reason it tests (4 on E1's code, the 3 "stay" tests on `dc1726803`), and pass now; the Escape test was added after `dc1726803` and passed on it;
+  - mutants caught: the feature off, storage only, the hold without the put-back, no status-line refresh, no dirty-pane check, no notice. Two survive on `dc1726803`, each for a reason its commit records;
+  - on the branch merged with `main` (`git merge-tree`: no conflict): the full browser suite, 911 passed and 1 skipped; the 30 `npm test` files that read the editor's script, 650 tests passed. `npm test` in full passed on the merged tree before `d421ec6ba` (806 files).
+- **For [USER]:**
+  - **V18. The browser's leave question on V1's path.** The open unit holds unsaved text as the page moves to sign-in, so the browser asks its own leave question once. E1's path asks nothing, because a left unit holds nothing in the page. Options:
+    - (a) keep it: any unsaved text in the open unit asks this, the M3 path (a pane still open) asks it already, and an editor who stays finds the text in its pane with its notice;
+    - (b) skip the question when the only unsaved text is a kept one. That changes the page's leave handler for every kept text, not only V1's.
+
+    **Recommendation: (a).** Blocks nothing: the tests pin (a), and (b) would be a change of its own.
+  - **V19. How E1 and V1 reach the editors.** #1040 carries M3, E2 and E4; E1 and V1 sit above it on a local branch. Options:
+    - (a) add the three commits to #1040's branch, a fast-forward, so one PR carries the whole 401 change;
+    - (b) merge #1040 as it is, then open E1 and V1 as a PR of their own.
+
+    **Recommendation: (a).** All of them change one listener and one save path, and #1040 was already held for V1. Blocks: #1040's merge.
+- **Next:**
+  - [USER]: V18, V19, W6 and the handoff's four questions (§C307).
+  - Claude: Phase A's timed-page items.
+- **Dashboard:** rolled to this entry (rolls ge and gf).
+
 ### ⏭ 2026-12-20, late afternoon (`ecc739511` deployed: #1032 to #1039 and #1041 to #1047 are live; every check passes) — RECORDS NO RULING
 
 - **Merged on [USER]'s word** ("Yes, merge #1047 into main as soon as its CI passes"): #1047, the register, as `ecc739511` (parents `a2b7d896f` and `63b4cec16`), once its four checks passed on `63b4cec16`. Against `a2b7d896f` it adds only this file. CI on `main` at `ecc739511`: Security Audit, Lint and Tests passed.
