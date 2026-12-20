@@ -2970,7 +2970,10 @@ router.get(
           message: 'Engin þýðing er tilbúin til forskoðunar í þessari einingu.',
         });
       }
-      res.status(500).json({ error: 'Preview render failed: ' + err.message });
+      // §C307 A6 (c): the error can hold a server path, so it stays in the log above; the editor gets one short line.
+      res
+        .status(500)
+        .json({ error: 'Preview render failed', message: 'Ekki tókst að sýna forskoðun.' });
     }
   }
 );
