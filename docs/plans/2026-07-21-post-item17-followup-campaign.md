@@ -93,6 +93,22 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-20, late morning (V1 to V12 ruled as recommended; V12's production count is 0; IR-24 next, on IR-28's names) — RECORDS A RULING
+
+- **[USER]'s rulings, 20 December:** "V1 to V12: all as recommended." So every V question of the night, early-morning and morning entries is ruled.
+  - **V1 (a):** after a 401, the text of a save on its way whose pane was closed is kept as E1 keeps a left unit's, and comes back unasked with V2's notice, with no alert. To be built test-first on Pass 1, on E1's branch (`fix/e1-left-unit-401-draft`), since it uses E1's record. Not built yet. It blocks #1040's merge only if the fix should reach the editors together with M3.
+  - **V2 (a):** a kept 401 text shows the approved generic notice; no new wording.
+  - **V3 (b):** bold and italic inside a formula stay as Chromium draws them. Row 7 (#1041) is unchanged.
+  - **V5 (a):** the "Halda áfram" button stays in the line, as built (#1042).
+  - **V8 (a):** a second press is not recorded, as Ctrl+Z is not. Row 9 (#1043) no longer waits on it.
+  - **V9 (a):** the button takes off any matching code, and the save gate stays the one rule for what may be dropped (#1043, as built).
+  - **V4, V6, V7, V10 and V11:** the readings are kept.
+  - **V12 (a):** Framvinda and the badge keep the badge's rule. Production was asked for the one total the recommendation named, below.
+- **V12's count**, read from production at 10:09 UTC (read-only; totals by book only, against the English files of the tree production serves, `7414fc87f`): chemistry has 138 handled rows, 109 of them reviewed; biology 12, none reviewed. **In both books, 0 handled rows no longer match a row their unit serves**, and 0 sit in a unit without an English file. So nothing more is needed for V12. Control: the same script on a development database found 18 of its 21 handled rows not served (rows that test runs wrote, with ids no file carries), and matched the other 3, so it sees both kinds.
+- **Still open:** the approval's press time on #1040 (recommendation: keep it).
+- **Next:** IR-24 (design three's order 6, the count on the cards and Heim), test-first on its own local branch on IR-28's names; then V1 (a) on E1's branch. [USER]: merges in order (#1041 to #1046; #1040 once V1 is settled), and the deploy.
+- **Dashboard:** rolled to this entry.
+
 ### ⏭ 2026-12-20, mid-morning (V13 to V17 ruled as recommended; V17 (b) built on IR-28's names branch; rows 7 to 9, IR-30 and IR-28 out as PRs #1041 to #1046) — RECORDS A RULING
 
 - **[USER]'s rulings, 20 December**, on the morning entry's questions: **V13 to V17, all as recommended.**
