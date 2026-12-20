@@ -63,10 +63,10 @@
   const savesInFlight = new Set(); // segment ids whose save has been sent and not yet answered (saveEdit)
   /**
    * E1: each save sent and not yet answered: the unit it was sent from, its segment, its retry key and its body. When
-   * the sign-in expires, 'auth-expired' keeps the text of one whose unit has been left (keepLeftText), or whose text
-   * was taken out of its pane in the open unit (V1), before the move to sign-in starts: the save's own catch may run
-   * too late, or not at all. One entry per save, removed by that save alone: a later save of the same row can start
-   * before the earlier one's finally (savesInFlight is cleared on its answer).
+   * the sign-in expires, 'auth-expired' keeps the text of one whose unit has been left (keepLeftText), or puts back in
+   * its pane the text of one taken out of its pane in the open unit (V1), before the move to sign-in starts: the save's
+   * own catch may run too late, or not at all. One entry per save, removed by that save alone: a later save of the
+   * same row can start before the earlier one's finally (savesInFlight is cleared on its answer).
    */
   const savesOnTheirWay = new Set();
   let draftTimer = null;
@@ -6300,18 +6300,23 @@
   // Save drafts on auth expiry (before 401 redirect)
   window.addEventListener('auth-expired', function () {
     storeUnwritten();
-    // V1 (a): a save still on its way from the open unit, whose text was taken out of its pane meanwhile (Hætta við,
-    // Endurstilla, Escape). No box holds it, so the draft would not either. It goes into the hold as a refused save's
-    // text does, with no code of its own, so every later write of the unit's draft carries it (this one, the timer's,
-    // leaving's) and it comes back unasked with the notice of a save that did not go through. A pane still dirty holds
-    // newer typing, and a text already held is kept already: both stay as they are, so a second 'auth-expired' (after
-    // "stay", E2) changes nothing.
+    // V1 (a): a save still on its way from the open unit, whose text was taken out of its pane meanwhile (Hætta við;
+    // Endurstilla, or Escape in the box, which resets it). No box holds it, so the draft would not either. It is put
+    // back in its pane as a kept text comes back (restoreDraft), with no code of its own: the pane is dirty again, so
+    // every later write of the unit's draft carries it (this one, the timer's, leaving's), and the notice is that of a
+    // save that did not go through. An editor who answers "stay" (E2) sees it there; a row not on screen holds it until
+    // it is drawn. A pane still dirty holds newer typing and a text already held is kept: both are left as they are.
+    let putBack = false;
     for (const s of savesOnTheirWay) {
       if (s.unit !== openUnit() || dirtyEdits.has(s.segmentId) || heldDrafts.has(s.segmentId))
         continue;
       const kept = segmentSaveState.mergeRestoreSources(null, [s])[s.segmentId];
-      if (kept) heldDrafts.set(s.segmentId, { entry: kept, addRestoreItem: true });
+      if (!kept) continue;
+      if (!installDraft(s.segmentId, kept, { addRestoreItem: true }))
+        heldDrafts.set(s.segmentId, { entry: kept, addRestoreItem: true });
+      putBack = true;
     }
+    if (putBack) updateSaveStatusBar();
     if (dirtyEdits.size > 0 || heldDrafts.size > 0) saveDraft();
     // E1 (a): a save still on its way from a unit already left. Nothing else keeps its text: that unit's panes are
     // gone, and its answer may arrive after the page has moved on. It goes to that unit's draft as a refused save's

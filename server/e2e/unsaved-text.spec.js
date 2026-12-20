@@ -1504,11 +1504,20 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
       paneOpen: false,
     },
     { how: 'Endurstilla', run: (row) => row.locator('.btn-revert').click(), paneOpen: true },
+    {
+      how: 'Escape in the text box',
+      run: async (row) => {
+        await row.locator('textarea').focus();
+        await row.page().keyboard.press('Escape');
+      },
+      paneOpen: true,
+    },
   ];
   for (const [gesture, late] of [
     [takenOut[0], false],
     [takenOut[0], true],
     [takenOut[1], false],
+    [takenOut[2], false],
   ]) {
     test(`a save answered 401 after ${gesture.how} took its text out of the pane: no alert, and the text comes back unasked at the unit's next opening, as a left unit's does (V1)${late ? ', also when its answer is read after the move to sign-in has started' : ''}`, async ({
       page,
@@ -1538,6 +1547,39 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
       await expect(back.locator('textarea')).toHaveValue(text);
       await expect(back.locator('.draft-notice[data-notice="REFUSED"]')).toBeVisible();
       expect(seen).toEqual([`confirm:${UI.confirm.discardChanges}`, 'beforeunload:']); // nothing asked at the opening
+    });
+  }
+
+  for (const gesture of takenOut) {
+    test(`after "stay", a text ${gesture.how} took out and a 401 kept is back in its pane with its notice and counted as unsaved, and the next Vista that is answered saves it (V1)`, async ({
+      page,
+    }) => {
+      const target = freeRow(await loadModuleJson(page), 0);
+      await openModule(page);
+      const text = `${target.is}${SUFFIX}`;
+      const row = await typeInto(page, target.segmentId, text);
+      const save = await holdSaves(page, 401, { error: 'Authentication required' });
+      const seen = recordDialogs(page, { leave: false });
+      await row.getByRole('button', { name: 'Vista', exact: true }).click();
+      await expect.poll(() => save.posts.length).toBe(1);
+      await gesture.run(row);
+      save.release();
+      await expect
+        .poll(() => seen)
+        .toEqual([`confirm:${UI.confirm.discardChanges}`, 'beforeunload:']);
+      // Stayed: the text is where the editor left it to be saved, with the notice of a save that did not go through.
+      await expect(row.locator('.edit-panel')).toHaveClass(/\bactive\b/);
+      await expect(row.locator('textarea')).toHaveValue(text);
+      await expect(row.locator('.draft-notice[data-notice="REFUSED"]')).toBeVisible();
+      await expect(page.locator('#save-status-text')).toHaveText(UI.save.unsaved(1));
+      // Signed in again (another tab, say): the next Vista is answered, and it sends the kept text.
+      await page.unroute(`**${MODULE_URL}/edit`);
+      const saved = await holdSaves(page, 200, STUB_SAVED);
+      saved.release();
+      await row.getByRole('button', { name: 'Vista', exact: true }).click();
+      await expect.poll(() => saved.posts.length).toBe(1);
+      expect(saved.posts[0].editedContent).toBe(text);
+      await expect.poll(() => draftKeysWith(page, SUFFIX)).toEqual([]);
     });
   }
 
