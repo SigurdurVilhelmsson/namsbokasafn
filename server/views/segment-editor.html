@@ -247,6 +247,32 @@
         border-color: var(--accent);
       }
 
+      /* IR-15 (design two, row 8): "Halda áfram við bút N", in the line, offered when the editor comes back to a unit */
+      .resume-row {
+        padding: 0.35rem 0.75rem;
+        border: 1px solid var(--accent);
+        border-radius: var(--radius-md);
+        background: var(--bg-elevated);
+        color: var(--accent);
+        font-size: var(--text-sm);
+        font-family: var(--font-body);
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      .resume-row:hover {
+        background: var(--accent-subtle);
+      }
+
+      .resume-row:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .resume-row[hidden] {
+        display: none;
+      }
+
       /* --- Category legend --- */
       .category-legend {
         margin: 0.25rem 0 var(--spacing-sm);
@@ -561,6 +587,26 @@
       /* Scrolling to a row or a box stops below the sticky bar (IR-05, IR-07). */
       html {
         scroll-padding-top: calc(var(--topbar-height) + var(--spacing-md));
+      }
+
+      /* IR-14 (design two, row 8): in a window of at least 1024 × 600 px the filters and the term lookup stay in view in
+         a line under the title bar, and the scroll padding grows with the line in the same rule, so a row the page goes
+         to stands below it. The line can wrap, so its height is measured (segment-editor.js, --filter-line-height). */
+      @media (min-width: 1024px) and (min-height: 600px) {
+        .filter-bar {
+          position: sticky;
+          top: var(--topbar-height);
+          z-index: 90;
+          background: var(--bg-base);
+          padding: var(--spacing-xs) 0;
+          border-bottom: 1px solid var(--border);
+        }
+
+        html {
+          scroll-padding-top: calc(
+            var(--topbar-height) + var(--filter-line-height, 2.75rem) + var(--spacing-md)
+          );
+        }
       }
 
       /* --- Diff display --- */
@@ -2406,6 +2452,8 @@
               <option value="style">Stíll</option>
               <option value="omission">Úrfelling</option>
             </select>
+            <!-- IR-15: the row where the editor stopped, offered when they come back to the unit -->
+            <button type="button" id="resume-row" class="resume-row" hidden></button>
             <div style="margin-left: auto" class="term-lookup-container">
               <input
                 type="text"
@@ -2523,6 +2571,8 @@
     <script src="/js/segment-save-state.js"></script>
     <!-- Before segment-editor.js: rows apply returned unit payloads and the review bar reads it (G1.21/s25). -->
     <script src="/js/unit-rows.js"></script>
+    <!-- IR-15: the row "Halda áfram" offers, and the one rule for a handled row (row 8) -->
+    <script src="/js/resume-row.js"></script>
     <!-- Before segment-editor.js: rows place and draw AI term suggestions with it (G1.23). -->
     <script src="/js/suggestion-placement.js"></script>
     <!-- Before segment-editor.js: a row draws its formulas under its English with it (IR-13). -->

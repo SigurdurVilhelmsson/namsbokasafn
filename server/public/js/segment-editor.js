@@ -917,6 +917,7 @@
 
       renderModule();
       nameUnitInAddress(moduleId);
+      if (!force) offerResumeRow(); // IR-15: only when the unit opens
       showPipelinePanel();
       showPreviewPanel();
       showApplyPanel();
@@ -1925,8 +1926,8 @@
     const total = moduleData.segmentCount || moduleData.segments?.length || 0;
     let handled = 0;
     for (const seg of moduleData.segments) {
-      const edits = moduleData.edits[seg.segmentId] || [];
-      if (edits.length > 0 || moduleData.acceptances?.[seg.segmentId]) handled++;
+      // One rule for a handled row, which IR-15's button also uses (resume-row.js).
+      if (resumeRow.isHandled(seg.segmentId, moduleData.edits, moduleData.acceptances)) handled++;
     }
     return { handled, total };
   }
@@ -2333,6 +2334,45 @@
       console.warn('The address could not name the unit:', err);
     }
   }
+
+  /**
+   * IR-15 (design two, row 8): the row the button offers, worked out when a unit opens (never on the reload after a save,
+   * a confirmation or a review action, which is loadModule with force) and kept until it is pressed or the unit is left.
+   * Nothing moves until it is pressed: the button takes no focus and the window does not scroll.
+   */
+  let resumeOffer = null;
+  function offerResumeRow() {
+    const button = document.getElementById('resume-row');
+    if (!button) return;
+    resumeOffer = moduleData
+      ? resumeRow.offeredRow({
+          segments: moduleData.segments,
+          edits: moduleData.edits,
+          acceptances: moduleData.acceptances,
+          userName,
+        })
+      : null;
+    if (!resumeOffer) {
+      button.hidden = true;
+      return;
+    }
+    // The number the row itself shows (IR-14's place in the whole unit).
+    button.textContent = UI.segmentEditor.resumeAt(
+      placeInUnit(resumeOffer.segmentId) || resumeOffer.place
+    );
+    button.hidden = false;
+  }
+  function withdrawResumeRow() {
+    resumeOffer = null;
+    const button = document.getElementById('resume-row');
+    if (button) button.hidden = true;
+  }
+  document.getElementById('resume-row')?.addEventListener('click', () => {
+    const offer = resumeOffer;
+    withdrawResumeRow();
+    // As a review panel's jump: a filter that hides the row is set to show all, and the row becomes the cursor.
+    if (offer) jumpToSegment(offer.segmentId);
+  });
 
   function renderSegments() {
     // Whoever is typing keeps the focus and the caret: a kept pane re-installed below must not take them.
@@ -3352,6 +3392,7 @@
     const row = document.getElementById('row-' + cssId(cursorSegmentId));
     if (row) {
       row.classList.add('kbd-cursor');
+      measureFilterLine(); // IR-14: the padding below is read now, so the line's height must be current now
       // A row taller than the window less the scroll padding cannot be centred: start it at the padding.
       const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
       const tall = row.getBoundingClientRect().height > window.innerHeight - padding;
@@ -4778,6 +4819,7 @@
     // IR-14: the status beside it belonged to the unit
     const topbarStatus = document.getElementById('topbar-status');
     if (topbarStatus) topbarStatus.remove();
+    withdrawResumeRow(); // IR-15: the offer belonged to the unit too
   }
 
   // ================================================================
@@ -4846,6 +4888,25 @@
         record.addedNodes.forEach((node) => boxesIn(node).forEach((box) => sizes.observe(box)));
       }
     }).observe(body, { childList: true, subtree: true });
+  })();
+
+  // ================================================================
+  // IR-14: THE LINE THAT STAYS
+  // ================================================================
+  // In a window of at least 1024 × 600 px the filter line stays under the title bar (segment-editor.html), and the scroll
+  // padding is the title bar, the line and a space. The line can wrap, so its height is measured here.
+  // A ResizeObserver answers after the next layout, which is too late for a scroll in the same task (pressing IR-15's
+  // button hides it, and the line can lose a wrapped row just before the page scrolls), so paintCursor measures too.
+  function measureFilterLine() {
+    const line = document.querySelector('.filter-bar');
+    if (!line) return;
+    const height = Math.ceil(line.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--filter-line-height', height + 'px');
+  }
+  (function watchFilterLine() {
+    const line = document.querySelector('.filter-bar');
+    if (!line || typeof ResizeObserver !== 'function') return;
+    new ResizeObserver(measureFilterLine).observe(line);
   })();
 
   // ================================================================
