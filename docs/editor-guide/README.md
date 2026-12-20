@@ -211,7 +211,7 @@ like any other change.
 - **Samhengisleit** (context search) — search earlier approved translations
 - **Þegar samþykkt í …** — the same text was already approved elsewhere; **Nota þessa þýðingu** reuses it
 - **Beita víðar** — apply your translation to identical segments in the book, only in chapters you hold (the question names them)
-- **Forskoðun** (Preview) — see how the module will look to readers
+- **Forskoðun** (Preview) — see how the module will look to readers. The preview shows the text as it was last prepared for the web. Changes you have saved show there only once they have been written to files. Exercises, the summary and the key equations are not shown in the preview.
 
 ### What to Fix (and What to Leave)
 

@@ -212,7 +212,7 @@ eins og hverja aðra breytingu.
 - **Samhengisleit** — leitaðu í áður samþykktum þýðingum
 - **Þegar samþykkt í …** — sami texti hefur þegar verið samþykktur annars staðar; **Nota þessa þýðingu** endurnýtir hann
 - **Beita víðar** — beittu þýðingunni þinni á eins textabúta annars staðar í bókinni, en aðeins í köflum sem þú ritstýrir (spurningin nefnir kaflana)
-- **Forskoðun** — sjáðu hvernig einingin mun líta út fyrir lesendur
+- **Forskoðun** — sjáðu hvernig einingin mun líta út fyrir lesendur. Forskoðun sýnir textann eins og hann var síðast undirbúinn fyrir vefinn. Breytingar sem þú hefur vistað sjást ekki þar fyrr en þær hafa verið færðar í skrár. Æfingar, samantekt og lykiljöfnur sjást ekki í forskoðun.
 
 ### Hvað á að laga (og hvað ekki)
 
