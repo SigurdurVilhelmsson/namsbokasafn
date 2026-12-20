@@ -93,6 +93,26 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-20, late afternoon (`ecc739511` deployed: #1032 to #1039 and #1041 to #1047 are live; every check passes) — RECORDS NO RULING
+
+- **Merged on [USER]'s word** ("Yes, merge #1047 into main as soon as its CI passes"): #1047, the register, as `ecc739511` (parents `a2b7d896f` and `63b4cec16`), once its four checks passed on `63b4cec16`. Against `a2b7d896f` it adds only this file. CI on `main` at `ecc739511`: Security Audit, Lint and Tests passed.
+- **Deployed by [USER]** at 16:36 UTC. Read-only checks, 16:36 UTC:
+  - `HEAD` is `ecc739511` on `main`, nothing uncommitted; the reflog has `rebase (finish)` to `ecc739511` at 16:36:01Z, and `pipeline-output/.deployed-commit` names it;
+  - the service, `ritstjorn`, active since 16:36:10Z, after the pull, with no restarts;
+  - `/api/health`: `ok`, with all 11 checks true; the content backup's last run was `no_changes`, not stale;
+  - `STUDY FREEZE CHECK: PASS`: 170 of 170 units hold the freeze marker (manifest `freeze-efnafraedi-2e-2026-12-14`); 170 units compared by English and MT file hash, 22,591 segments by served hash;
+  - the served `/js/ui-strings.js` is byte-identical to `main`'s. It holds two strings only the new code has ("Halda áfram við bút", "bútar afgreiddir"), beside a control string both versions share.
+- **Live now** (15 merges since `7414fc87f`): design two's rows 5 to 9; design three's IR-26, IR-22, IR-21, IR-30 and IR-28, its numbers and its names; the protocol's 133 units; a test fix; and the register (#1039, #1047). So Framvinda's attention lines are Icelandic on production too (the mid-afternoon entry). PR-01's "one edit listed twice" is still not checked.
+- **Earlier the same afternoon, not a deploy:** the server rebooted at 16:04:55 UTC (its boot time). The service started with it at 16:05:03; systemd counted no restarts, and the reflog shows no pull. `/api/health` was `ok` at 16:08. Nothing shipped.
+- **Not deployed:**
+  - #1040 (M3, E2 and E4) waits for V1 (a), to be built on E1's local branch;
+  - IR-24 is local on `feat/ir24-counts`;
+  - the editor-note design is held local.
+- **Next:**
+  - [USER]: W6 and the handoff's four questions (§C307).
+  - Claude: V1 (a) on E1's branch, so that #1040 can merge; then Phase A's timed-page items.
+- **Dashboard:** rolled to this entry (roll gd).
+
 ### ⏭ 2026-12-20, mid-afternoon (the dashboard trimmed, roll gb; IR-28 on `main` already does part of IA-8 and PR-01, not deployed) — RECORDS NO RULING
 
 - **Asked by [USER]:** "Review and trim the track dashboard artifact".
