@@ -1386,8 +1386,11 @@
         margin-bottom: 0.35rem;
         white-space: pre-wrap;
       }
+      /* The struck-out marks sit on a fixed pale pink in both themes (no theme declares --danger-subtle), so, like the
+         marker chips, they carry their own dark text: the words' body colour is light in the dark theme (§C307 A3). */
       .returned-block del {
         background: var(--danger-subtle, #fdd);
+        color: #1a1a1a;
         text-decoration: line-through;
       }
       .returned-block ins {
@@ -1397,6 +1400,7 @@
       /* Past the diff's budget the two texts come whole: served struck through, proposed marked as an insertion. */
       .returned-block .fable-diff-before {
         background: var(--danger-subtle, #fdd);
+        color: #1a1a1a;
         text-decoration: line-through;
       }
       .returned-block .fable-diff-after {

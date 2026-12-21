@@ -151,49 +151,70 @@ describe('light theme contrast (§C307 A3)', () => {
     expect(low).toEqual([]);
   });
 
-  it('the proposed words in a returned row reach 4.5:1 on the stack of tints under them', () => {
-    // A returned row is tinted (error when returned, warning in discussion), its block adds its own tint, and a marked
-    // word adds a third. Read from the rules themselves, so a change to any layer or to the words' colour is measured.
-    const html = fs.readFileSync(path.join(here, '..', 'views', 'segment-editor.html'), 'utf8');
-    const rule = (selector, prop) => {
-      const at = html.indexOf(selector + ' {');
-      expect(at, selector).toBeGreaterThan(-1);
-      const body = html.slice(at, html.indexOf('}', at));
-      const m = new RegExp('[^-]' + prop + ':\\s*([^;]+);').exec(body);
-      expect(m, selector + ' ' + prop).not.toBeNull();
-      return m[1].trim();
-    };
+  // A returned row is tinted (error when returned, warning in discussion), its block adds its own tint, and a marked
+  // word adds a third. Read from the rules themselves, so a change to any layer or to a colour is measured. A mark may
+  // set its own text colour (a fixed pale mark does), else it takes the words' colour.
+  const html = fs.readFileSync(path.join(here, '..', 'views', 'segment-editor.html'), 'utf8');
+  const rule = (selector, prop, optional) => {
+    const at = html.indexOf(selector + ' {');
+    expect(at, selector).toBeGreaterThan(-1);
+    const body = html.slice(at, html.indexOf('}', at));
+    const m = new RegExp('[^-]' + prop + ':\\s*([^;]+);').exec(body);
+    if (!m && optional) return null;
+    expect(m, selector + ' ' + prop).not.toBeNull();
+    return m[1].trim();
+  };
+  /** The words' contrast on every stack, in theme `t`, as readable lines below 4.5:1. */
+  function lowStacks(t) {
     /** A var(--x, fallback) as its colour in this theme: the token when declared, else the fallback. */
     const resolve = (value) => {
       const v = /^var\(--([\w-]+)(?:\s*,\s*(.+))?\)$/.exec(value);
       if (!v) return value;
-      return viaButton[v[1]] !== undefined ? viaButton[v[1]] : v[2].trim();
+      return t[v[1]] !== undefined ? t[v[1]] : v[2].trim();
     };
     const six = (c) =>
       /^#[0-9a-f]{3}$/i.test(c) ? '#' + [...c.slice(1)].map((x) => x + x).join('') : c;
-    const words = parse(six(resolve(rule('.returned-words', 'color'))));
-    const block = parse(six(resolve(rule('.returned-block', 'background'))));
+    const colour = (value) => parse(six(resolve(value)));
+    const words = colour(rule('.returned-words', 'color'));
+    const block = colour(rule('.returned-block', 'background'));
+    const mark = (selector) => {
+      const fg = rule(selector, 'color', true);
+      return { bg: colour(rule(selector, 'background')), fg: fg ? colour(fg) : words };
+    };
     const marks = {
-      none: null,
-      ins: parse(six(resolve(rule('.returned-block ins', 'background')))),
-      del: parse(six(resolve(rule('.returned-block del', 'background')))),
+      none: { bg: null, fg: words },
+      ins: mark('.returned-block ins'),
+      del: mark('.returned-block del'),
+      after: mark('.returned-block .fable-diff-after'),
+      before: mark('.returned-block .fable-diff-before'),
     };
     const rows = {
       'no tint': null,
-      rejected: parse(viaButton['error-subtle']),
-      discuss: parse(viaButton['warning-subtle']),
+      rejected: parse(t['error-subtle']),
+      discuss: parse(t['warning-subtle']),
     };
     const low = [];
     for (const surface of ['bg-surface', 'bg-base'])
       for (const [rowName, row] of Object.entries(rows))
-        for (const [markName, mark] of Object.entries(marks)) {
-          let bg = parse(viaButton[surface]);
+        for (const [markName, m] of Object.entries(marks)) {
+          let bg = parse(t[surface]);
           if (row) bg = over(row, bg);
           bg = over(block, bg);
-          if (mark) bg = mark[3] < 1 ? over(mark, bg) : mark;
-          const c = contrast(words, bg);
+          if (m.bg) bg = m.bg[3] < 1 ? over(m.bg, bg) : m.bg;
+          const c = contrast(m.fg, bg);
           if (c < 4.5) low.push(`${surface} / ${rowName} / ${markName}: ${c.toFixed(2)}`);
         }
-    expect(low).toEqual([]);
+    return low;
+  }
+
+  it('the proposed words in a returned row reach 4.5:1 on the stack of tints under them', () => {
+    expect(lowStacks(viaButton)).toEqual([]);
+  });
+
+  it('and in the dark theme too, since the words and their marks share one rule across themes', () => {
+    // The rest of the dark theme is Phase D's; this stack is checked because A3 changed the words' colour in both.
+    const dark = tokens(blockAfter(css, ':root {'));
+    expect(dark['text-primary']).toBeDefined();
+    expect(lowStacks(dark)).toEqual([]);
   });
 });
