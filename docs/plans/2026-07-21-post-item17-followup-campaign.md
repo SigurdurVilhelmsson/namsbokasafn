@@ -95,11 +95,11 @@
 
 ### ⏭ 2026-12-21, about 04:55 UTC (A3's nine items ruled as recommended; A3-7's first two findings become a new Phase A row, A8; the owner the card named for its sixth does not exist, one question for [USER]) — RECORDS A RULING
 
-- **[USER]'s rulings, 21 December, 04:43 UTC,** on the page "A3: the new light theme, to rule on": all nine as recommended, with no note on any. They were saved with the page's two-click "save every suggestion" button, and read back with `db_list` (collection `rulings`, nine documents, each `choice` equal to its `lean`). Each card's question is in the 03:00 entry below.
+- **[USER]'s rulings, 21 December, 04:43 UTC,** on the page "A3: the new light theme, to rule on": all nine as recommended, with no note on any. They were saved with the page's "Use my suggestions" button, which saves every open card as suggested on a second click, and read back with `db_list` (collection `rulings`, nine documents, each `choice` equal to its `lean`). Each card's question is in the 03:00 entry below.
   - **A3-1, keep:** the nine colour values stay. The contrast test pins legibility, not the values, so any of them can change later.
   - **A3-2, B5:** info keeps the accent's blue. B5 settles the category labels, where Hugtök and Stíll now share that blue.
   - **A3-3, B5:** Nákvæmni, Læsileiki and Úrfelling keep their status colours until B5 decides what the categories are (§7 Q1).
-  - **A3-4, keep one grey:** quiet text that must look quiet does so by size, weight or style, in the item that owns it: the plain type label in B2; the two quiet term warnings in IR-33 (term warnings as a quiet mark, Phase D, "after the study"), which is Claude's reading of the card's "the term work"; the hints have no owner and stay as they are.
+  - **A3-4, keep one grey:** quiet text that must look quiet does so by size, weight or style, in the item that owns it: the plain type label in B2; the two quiet term warnings in IR-33 (term warnings as a quiet mark, Phase D, "after the study"), which is Claude's reading of the card's "the term work". The card named no owner for the hints, so by Claude's reading they stay as they are.
   - **A3-5, keep 16 px:** reading text stays 16 px and the rest 14 px. A size each editor chooses is Phase D's text-size setting.
   - **A3-6, keep:** the logo keeps its rust and its serif.
   - **A3-7, owners as suggested:** (1) no main landmark and (2) the heading out of order become a row of their own, **A8**, in §C307's Phase A; (3) the theme button's name goes to B6; (4) the x₂ and x² buttons keep the names A4 gave them; (5) the change-category list goes to B5; (6) the track list's name was to stay on "o28's line", which does not exist (below).
