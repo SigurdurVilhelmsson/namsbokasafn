@@ -387,7 +387,7 @@
 - **The pace, for W6, by the clock:** A3: 01:19:30 to 02:56:39 UTC, about 1⅔ hours, against §C307's size of 2. The first commit was at 02:15:22; the review and the amend took the rest.
   - The full suites took about 71 minutes of it, timed: a first browser run (13 minutes; it found the column the preview widened), the gate (26 minutes), and the gate again after the amend, with the `unsaved-text` repeats (32 minutes). The axe runs, the single-spec runs and the mutant rounds were not timed.
   - The follow-up: 03:10 to about 04:00 UTC, of which its gate took 25 minutes (03:26 to 03:51); the second review and its fix, 04:00 to about 04:35, of which the gate took 25 minutes (04:05 to 04:30).
-- **For [USER]: a page,** "A3: the new light theme, to rule on" (https://claude.ai/artifact/396RTZCc51kK14qXNuMtA6). Pictures before and after, then nine cards, each with a choice that saves; no saved document, or a choice of "?", means open. In short:
+- **For [USER]: a page,** "A3: the new light theme, to rule on". Pictures before and after, then nine cards, each with a choice that saves; no saved document, or a choice of "?", means open. In short:
   1. **Nine colour values are mine, not the handoff's** (page, panel and card steps, hover, strong border, the accent's hover, the three status colours). **Recommended: keep.** ✅ *Ruled 2026-12-21: keep.*
   2. **Info has the accent's blue,** so in the category legend Hugtök and Stíll are one colour; each label still carries its word. **Recommended: keep, and let B5 settle the categories.** ✅ *Ruled 2026-12-21: B5.*
   3. **Three category labels use the status colours,** which the handoff keeps for status. **Recommended: leave them to B5.** ✅ *Ruled 2026-12-21: B5.*
