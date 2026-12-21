@@ -99,6 +99,7 @@ const helmet = require('helmet');
 const { createRequestTimer, DEFAULT_SLOW_REQUEST_MS } = require('./middleware/requestTiming');
 const { refuseCompressedBodies } = require('./middleware/refuseCompressedBodies');
 const { errorHandler } = require('./middleware/errorHandler');
+const { noindex } = require('./middleware/noindex');
 const {
   createGeneralLimiter,
   createResearchLimiter,
@@ -145,6 +146,10 @@ app.use(
     crossOriginResourcePolicy: { policy: 'cross-origin' },
   })
 );
+
+// Search engines drop and stop adding Ritstjóri's pages (§C309, middleware/noindex.js). Mounted
+// here, above everything that answers a request, so every response Express sends carries it.
+app.use(noindex);
 
 // Rate limiting - the general limiter covers every request but the session and tick POSTs, which have their
 // own bucket so a ticking tab never spends the budget an editor's saves use, and a flood of ticks never
