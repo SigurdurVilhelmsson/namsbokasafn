@@ -566,8 +566,9 @@
       }
 
       /* --- Segment content --- */
+      /* §C307 A3: reading text, the segment text, its edit box and its preview, is 16 px. */
       .segment-content {
-        font-size: var(--text-base);
+        font-size: var(--text-md);
         line-height: 1.6;
         white-space: pre-wrap;
         word-break: break-word;
@@ -695,6 +696,9 @@
        transparent-text textarea so the native caret/selection still work. */
       .editor-overlay-wrap {
         position: relative;
+        /* §C307 A3: reading text is 16 px. Set here, on the wrapper, so the textarea and the backdrop, which both
+           inherit it, keep the same metrics. */
+        font-size: var(--text-md);
       }
       .editor-overlay-wrap textarea {
         position: relative;
@@ -1121,10 +1125,14 @@
         border: 1px solid var(--border);
         border-radius: var(--radius-md);
         font-family: var(--font-body);
-        font-size: var(--text-base);
+        font-size: var(--text-md);
         line-height: 1.6;
         min-height: 2em;
         color: var(--text-primary);
+        /* §C307 A3: at 16 px a long link in the preview no longer fits the column, and the table widened the column
+           to hold it (edit-box-grows: a long link does not widen the Icelandic column). It breaks instead, as the
+           segment text does. */
+        overflow-wrap: anywhere;
       }
 
       .edit-panel.active .preview-panel {

@@ -68,7 +68,9 @@
   --info-subtle:    rgba(90,143,168,0.12);
 
   /* Typography */
-  --font-heading: 'Libre Baskerville', Georgia, serif;
+  /* §C307 A3: the serif headings go; the serif stays in the logo only. */
+  --font-heading: var(--font-body);
+  --font-logo: 'Libre Baskerville', Georgia, serif;
   --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', 'Consolas', monospace;
 
@@ -157,33 +159,34 @@
 
 /* --- Light mode via data attribute --- */
 [data-theme="light"] {
-  --bg-base:       #f5f0e8;
-  --bg-surface:    #faf7f2;
+  --bg-base:       #f6f8fa;
+  --bg-surface:    #fbfcfd;
   --bg-elevated:   #ffffff;
-  --bg-hover:      #ede8df;
-  --border:        #d5cfc5;
-  --border-strong: #b8b0a3;
+  --bg-hover:      #eaeef2;
+  --border:        #d0d7de;
+  --border-strong: #afb8c1;
 
-  --text-primary:   #2a2520;
-  --text-secondary: #6b635a;
-  --text-muted:     #9a938a;
+  --text-primary:   #1f2328;
+  --text-secondary: #57606a;
+  --text-muted:     #57606a;
+  --logo-color:     #a85e2d;
 
-  --accent:        #a85e2d;
-  --accent-hover:  #c87941;
-  --accent-subtle: rgba(168,94,45,0.10);
+  --accent:        #1f5fbf;
+  --accent-hover:  #1a4f9f;
+  --accent-subtle: rgba(31,95,191,0.08);
 
-  --success:        #3d7a50;
-  --success-subtle: rgba(61,122,80,0.10);
-  --warning:        #9a7520;
-  --warning-subtle: rgba(154,117,32,0.10);
-  --error:          #943838;
-  --error-subtle:   rgba(148,56,56,0.10);
-  --info:           #3d7590;
-  --info-subtle:    rgba(61,117,144,0.10);
+  --success:        #166d2f;
+  --success-subtle: rgba(22,109,47,0.10);
+  --warning:        #805500;
+  --warning-subtle: rgba(128,85,0,0.10);
+  --error:          #b41e28;
+  --error-subtle:   rgba(180,30,40,0.10);
+  --info:           #1f5fbf;
+  --info-subtle:    rgba(31,95,191,0.08);
 
   /* Remap aliases for light mode */
   --primary:       var(--accent);
-  --primary-dark:  #8a4a1e;
+  --primary-dark:  #1a4f9f;
   --primary-light: var(--accent-subtle);
   --bg-page:       var(--bg-base);
   --bg-card:       var(--bg-surface);
@@ -193,16 +196,16 @@
   --text-color:    var(--text-primary);
   --border-color:  var(--border);
 
-  --gray-50:  #faf7f2;
-  --gray-100: #f5f0e8;
-  --gray-200: #ede8df;
-  --gray-300: #d5cfc5;
-  --gray-400: #b8b0a3;
-  --gray-500: #9a938a;
-  --gray-600: #6b635a;
-  --gray-700: #4a4440;
-  --gray-800: #2a2520;
-  --gray-900: #1a1613;
+  --gray-50:  #f6f8fa;
+  --gray-100: #eaeef2;
+  --gray-200: #d0d7de;
+  --gray-300: #afb8c1;
+  --gray-400: #8c959f;
+  --gray-500: #6e7781;
+  --gray-600: #57606a;
+  --gray-700: #424a53;
+  --gray-800: #1f2328;
+  --gray-900: #0d1117;
 
   --danger:        var(--error);
   --danger-light:  var(--error-subtle);
@@ -220,32 +223,33 @@
 /* --- System preference detection (when no explicit theme set) --- */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --bg-base:       #f5f0e8;
-    --bg-surface:    #faf7f2;
+    --bg-base:       #f6f8fa;
+    --bg-surface:    #fbfcfd;
     --bg-elevated:   #ffffff;
-    --bg-hover:      #ede8df;
-    --border:        #d5cfc5;
-    --border-strong: #b8b0a3;
+    --bg-hover:      #eaeef2;
+    --border:        #d0d7de;
+    --border-strong: #afb8c1;
 
-    --text-primary:   #2a2520;
-    --text-secondary: #6b635a;
-    --text-muted:     #9a938a;
+    --text-primary:   #1f2328;
+    --text-secondary: #57606a;
+    --text-muted:     #57606a;
+    --logo-color:     #a85e2d;
 
-    --accent:        #a85e2d;
-    --accent-hover:  #c87941;
-    --accent-subtle: rgba(168,94,45,0.10);
+    --accent:        #1f5fbf;
+    --accent-hover:  #1a4f9f;
+    --accent-subtle: rgba(31,95,191,0.08);
 
-    --success:        #3d7a50;
-    --success-subtle: rgba(61,122,80,0.10);
-    --warning:        #9a7520;
-    --warning-subtle: rgba(154,117,32,0.10);
-    --error:          #943838;
-    --error-subtle:   rgba(148,56,56,0.10);
-    --info:           #3d7590;
-    --info-subtle:    rgba(61,117,144,0.10);
+    --success:        #166d2f;
+    --success-subtle: rgba(22,109,47,0.10);
+    --warning:        #805500;
+    --warning-subtle: rgba(128,85,0,0.10);
+    --error:          #b41e28;
+    --error-subtle:   rgba(180,30,40,0.10);
+    --info:           #1f5fbf;
+    --info-subtle:    rgba(31,95,191,0.08);
 
     --primary:       var(--accent);
-    --primary-dark:  #8a4a1e;
+    --primary-dark:  #1a4f9f;
     --primary-light: var(--accent-subtle);
     --bg-page:       var(--bg-base);
     --bg-card:       var(--bg-surface);
@@ -255,16 +259,16 @@
     --text-color:    var(--text-primary);
     --border-color:  var(--border);
 
-    --gray-50:  #faf7f2;
-    --gray-100: #f5f0e8;
-    --gray-200: #ede8df;
-    --gray-300: #d5cfc5;
-    --gray-400: #b8b0a3;
-    --gray-500: #9a938a;
-    --gray-600: #6b635a;
-    --gray-700: #4a4440;
-    --gray-800: #2a2520;
-    --gray-900: #1a1613;
+    --gray-50:  #f6f8fa;
+    --gray-100: #eaeef2;
+    --gray-200: #d0d7de;
+    --gray-300: #afb8c1;
+    --gray-400: #8c959f;
+    --gray-500: #6e7781;
+    --gray-600: #57606a;
+    --gray-700: #424a53;
+    --gray-800: #1f2328;
+    --gray-900: #0d1117;
 
     --danger:        var(--error);
     --danger-light:  var(--error-subtle);
@@ -396,9 +400,10 @@ pre {
 }
 
 .sidebar-logo h1 {
-  font-family: var(--font-heading);
+  font-family: var(--font-logo);
   font-size: var(--text-lg);
-  color: var(--accent);
+  /* §C307 A3: rust stays in the logo only (the light theme's accent is blue). */
+  color: var(--logo-color, var(--accent));
   white-space: nowrap;
 }
 
@@ -2636,7 +2641,7 @@ a:focus-visible,
   display: block;
   font-size: 1.8rem;
   font-weight: 700;
-  color: var(--accent, #a85e2d);
+  color: var(--accent, #1f5fbf);
 }
 
 .stat-number.stat-warn {
@@ -2651,7 +2656,7 @@ a:focus-visible,
 }
 
 .link-accent {
-  color: var(--accent, #a85e2d);
+  color: var(--accent, #1f5fbf);
   text-decoration: none;
   font-size: 0.85rem;
 }
