@@ -93,6 +93,19 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-21, about 13:42 UTC (Hs ruled 271; the 12:48 entry's rulings 2–4 built in vefur, local `ec83e14`) — RECORDS RULING
+
+- **Ruled by [USER] on 2026-12-21:** "Hs: 271." This closes the one open point in the 12:48 entry's ruling 2.
+- **Asked by [USER] the same day:** build the three vefur changes (CIAAW mass numbers with a dated copy and test; no " u" after a bracketed mass and an unpadded header; former names as hidden search terms) test-first, on one new branch in its own worktree; commit locally, don't push.
+- **Built:** vefur `fix/periodic-table-ciaaw-masses-and-search`, commit `ec83e14` on `main` `200b98e`, worktree `~/dev/repos/namsbokasafn-vefur-ciaaw`. **Local, not pushed; the branch has no upstream.**
+  - **Mass numbers:** Hs 277 → 271, Mc 290 → 286, Og 294 → 295; the other 31 unchanged. The dated copy `src/lib/data/mass-numbers.ciaaw-nubase2026.json` holds CIAAW's 34 rows and all 51 of their isotopes, parsed from the page saved at 12:35. The parse leaves no residue, and it agrees on every row with that entry's `comparison.json`. The tests check that the bracketed elements are exactly CIAAW's and that each shows a mass number CIAAW lists for it. Where CIAAW lists several they do not pin which one, so a later ruling edits the data and not a test.
+  - **Display:** the Atómmassi row writes `[98]` (a standard weight keeps `1,008 u`), and the dialog header shows the mass as stored (`1,008`, not `1,0080`).
+  - **Search:** each of the 19 names changed on 2026-12-21 keeps its former spelling as `formerNamesIs`. The table's search matches it and nothing shows it. The tests check: `litíum` finds lithium; no former name appears as a whole word in the page's text, `aria-label`s, titles or alts with the search and the dialog open (lithium's own name, found the same way, is the control).
+- **Test-first:** red on `200b98e`, with 10 failing unit tests. Eight mutants each fail a test. Lint and `svelte-check` exit 0, and the full unit suite passes. `e2e/periodic-table.spec.ts` passes 4 of 4 on a fresh build. With the two display mutants applied, exactly its two new assertions fail, and the M14 and lithium tests pass as controls. The other e2e specs were not run locally, and CI runs them on push. A Playwright run in this worktree needs its own port, because port 4173 held the SEO session's preview and the config reuses a running server outside CI.
+- **Not changed, for [USER] to rule if wanted:** six bracketed values are among CIAAW's listed values but are not the one with the longest central half-life. Tc 98 (CIAAW also lists 97: 4.21(16) Ma against 4.2(3) Ma), Lr 262 (266: 22(14) h), Mt 278 (276: 7(3) s against 6(3) s), Ds 281 (282: 2.2(1.7) min), Cn 285 (286: 72(57) s) and Fl 289 (291: 4.8(2.6) s). Hs had to change because 277 is not on CIAAW's list, and 271 was chosen among the three it lists. Recommended: keep the six, since CIAAW lists each as one of the most stable known isotopes.
+- **Next:** [USER]: whether to push `ec83e14` as a PR to ride this week's train (#475–#477 and #484–#487); the six values above, if wanted. Claude: §C308 and §C309 when [USER] says which goes first.
+- **Dashboard:** rolled to this entry (roll gx).
+
 ### ⏭ 2026-12-21, about 13:18 UTC (vefur PR #487, the lanthanides' label, merged after its CI passed; its worktree removed) — RECORDS NO RULING
 
 - **Asked by [USER] on 2026-12-21:** push `fix/periodic-table-lanthanide-label` and open a PR; when its CI passes, merge it as a merge commit pinned to `3b32215`, remove the `-lanthanide` worktree, and record it here.
@@ -107,13 +120,13 @@
 
 - **Ruled by [USER] on 2026-12-21**, while vefur PR #487 (the lanthanide label, pushed and opened at [USER]'s word) waited for CI: "Questions 1 through 7, I agree with your recommendations." So:
   1. **Getting it live:** #487 merges once its CI is green (in hand; ✏️ *merged at 13:17 UTC → ⏭ 2026-12-21, about 13:18 UTC*), and the merged vefur PRs not yet deployed (#475–#477, #484, #485, #486 and #487) go out together on one small train this week, ahead of the SvelteKit 3 train. The train is [USER]'s to run.
-  2. **Mass numbers:** CIAAW's table (2026 NUBASE) becomes the dated source for the 34 bracketed values, in a dated copy with a test, as for the names. Hs, Mc (to 286) and Og (to 295) change; the other 31 stay. **Open within it:** which of CIAAW's three Hs values (269, 270, 271). Recommended: 271, the longest half-life CIAAW gives for Hs (70(40) s, against 16(5) s and 9(4) s). The book's Appendix A stays as OpenStax publishes it.
+  2. **Mass numbers:** CIAAW's table (2026 NUBASE) becomes the dated source for the 34 bracketed values, in a dated copy with a test, as for the names. Hs, Mc (to 286) and Og (to 295) change; the other 31 stay. **Open within it:** which of CIAAW's three Hs values (269, 270, 271). Recommended: 271, the longest half-life CIAAW gives for Hs (70(40) s, against 16(5) s and 9(4) s). ✏️ *Ruled 271 by [USER] later the same day → ⏭ 2026-12-21, about 13:42 UTC.* The book's Appendix A stays as OpenStax publishes it.
   3. **The dialog's mass:** no " u" after a bracketed value (`[98]`), and the header unpadded (`1,008`, not `1,0080`).
   4. **Search:** the 19 former names kept as hidden search terms, not shown, so an old spelling still finds its element.
   5. **§C245 ④** goes to the figure-text track: the three figures redrawn together in its next batch.
   6. **§C308:** Claude fixes the link builder in `tools/lib/cnxml-elements.js` test-first; it ships with the next planned chemistry re-render and sync.
   7. **§C309:** the efni server sends `X-Robots-Tag: noindex` on every response, test-first, shipped with the next efni deploy; no `robots.txt` block.
-- **Not built yet:** 2–4 (vefur), 6 and 7 (efni). 5 waits for the figure-text track's next batch.
+- **Not built yet:** 2–4 (vefur), 6 and 7 (efni). 5 waits for the figure-text track's next batch. ✏️ *2–4 built later the same day, local `ec83e14` in vefur, not pushed → ⏭ 2026-12-21, about 13:42 UTC.*
 - **Next:** [USER]: the Hs value, and which build first. Claude: #487's merge when CI passes.
 - **Dashboard:** rolled to this entry (roll gv).
 
