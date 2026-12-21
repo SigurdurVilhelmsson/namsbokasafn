@@ -93,6 +93,40 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-21, about 03:00 UTC (§C307 A3 built locally and stacked on A2; every contrast failure axe found on the editor is gone) — RECORDS NO RULING
+
+- **Built:** A3, under W2, so IR-29's grey and o28's four status colours go in with it. `feat/a3-palette-and-text` at `1e392ea69`, on A2 (`d78d44c40`). Local, not pushed.
+  - The light theme is the handoff's neutral white, grey and blue (draft PR #1048): text #1f2328, secondary text #57606a, borders #d0d7de, accent #1f5fbf. The values the handoff did not give are mine (item 1 below). The three status colours are darkened until each reaches 4.8:1 on every surface and on its own tint, and info takes the accent's blue.
+  - Headings use the body's sans. The logo keeps its serif and, in the light theme, its rust.
+  - Reading text is 16 px: the segment text in both columns, the edit box and its preview. Other text stays 14 px. The preview now breaks a long word, as the segment text does: at 16 px a long link in it widened its column.
+  - Not touched: the dark theme's colours, and the login and 404 pages, which carry dark colours of their own (Phase D).
+- **Measured with axe-core 4.14.1**, loaded by path for the runs and not added as a dependency. Chromium, light theme, unit m68667 (efnafraedi-2e 1.2). Colour-contrast failures, before A3 and after:
+  - the editor as admin at 1280 × 900: at rest 434 → 0; with an edit pane open 434 → 0; with an error notice on screen 434 → 0; at 390 × 844, 427 → 0;
+  - the editor as a default editor, read-only with A1's banner on screen: 214 → 0;
+  - the eleven other pages as admin: 134 → 7. The 7 are the editor-role labels on Stjórnandi's user list, a light blue hard-coded on that page, left for the dark-theme pass.
+- **Checks on the commit:**
+  - `lightThemeContrast.test.js` pins the property, not the values: each text colour on every surface and every status tint, each status colour on every surface and its own tint, and white on the three button colours reach 4.5:1, and the two light blocks are equal. So any colour can be changed later while it stays legible. Red first; two mutants (the old grey back in either block alone), each caught.
+  - `a3-legibility.spec.js`: the reading text is at least 16 px, with small print as the control; headings share the body's font; the logo keeps its serif. Red first on the sizes. Six mutants, one site at a time: five turn it red. The sixth, the edit box's own `.edit-panel textarea` size, left it green because the overlay's `font-size: inherit` overrides it, so that change was dropped.
+  - `npm test`, lint, the format check, `docs:check`, the full browser suite and the B1 calibration pass on `1e392ea69`.
+- **What else the runs found:**
+  - The first full browser run also failed `unsaved-text`'s V1 control at line 1720 once: a draft key was left after a save answered before the sign-in expired. It did not come back: 4 of 4 alone, in both later full runs, and in three copies within one run of its whole file. What the failure showed is kept with A3's evidence in `~/.cache/namsbokasafn-audit/2026-12-21-a3-palette/`.
+  - **`--repeat-each` cannot repeat `unsaved-text`:** ED-05 (line 515) is not repeat-safe. Its first copy's save stays in the test database, so its later copies fail, alone too.
+- **The pace, for W6, by the clock:** A3: 01:19:30 to 02:56:39 UTC, about 1⅔ hours, against §C307's size of 2. The first commit was at 02:15:22; the review and the amend took the rest.
+  - The full suites took about 71 minutes of it, timed: a first browser run (13 minutes; it found the column the preview widened), the gate (26 minutes), and the gate again after the amend, with the `unsaved-text` repeats (32 minutes). The axe runs, the single-spec runs and the mutant rounds were not timed.
+- **For [USER]: a page,** "A3: the new light theme, to rule on" (https://claude.ai/artifact/396RTZCc51kK14qXNuMtA6). Pictures before and after, then eight cards, each with a choice that saves; no saved document, or a choice of "?", means open. In short:
+  1. **Nine colour values are mine, not the handoff's** (page, panel and card steps, hover, strong border, the accent's hover, the three status colours). **Recommended: keep.**
+  2. **Info has the accent's blue,** so in the category legend Hugtök and Stíll are one colour; each label still carries its word. **Recommended: keep, and let B5 settle the categories.**
+  3. **Three category labels use the status colours,** which the handoff keeps for status. **Recommended: leave them to B5.**
+  4. **Quiet and secondary text are one grey,** the cost IR-29 named. No lighter grey passes on every background: the lightest that does, #5a626c, cannot be told from #57606a. **Recommended: keep, and make quiet text quiet by size or weight where it matters, in the item that owns that text.**
+  5. **Reading text is 16 px, not 17; other text stays 14 px.** **Recommended: keep.**
+  6. **The logo keeps rust and serif.** **Recommended: keep.**
+  7. **Six findings axe made that are not about colour.** No main landmark and one heading out of order have no owner; the theme button's name (B6); the x₂ and x² buttons' names, which A4 gave them (leave); the change-category list, labelled only by its title (B5); the track list's missing name (o28's line). **Recommended: those owners, and a small row of its own for the first two.**
+  8. **Layout:** at 1280 × 900 the first row starts at 1015 px for an admin and 799 px for an editor; at 390 px the page is 412 px wide (436 before A3). **Recommended owners: B1 and B2.**
+- **Next:**
+  - [USER]: W6 and §7's four questions (§C307); the wordings; A1's items 1 to 5, A2's items 1 to 7 and A3's page; when A4, A6, A1, A2 and A3 go out as PRs.
+  - Claude: B2 with B3, stacked on A3.
+- **Dashboard:** rolled to this entry (roll gm).
+
 ### ⏭ 2026-12-21, after midnight (§C307 A2 built locally and stacked on A1, without its `fetchJson` half; every check passes on it) — RECORDS NO RULING
 
 - **Built:** A2's 28 error alerts, under W3 (a). `feat/a2-alerts-into-page` at `d78d44c40`, on A1 (`2c0b225f2`). Local, not pushed.
