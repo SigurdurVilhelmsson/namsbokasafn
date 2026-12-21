@@ -44,14 +44,14 @@ describe('buildCrossModuleHref (chapter-outline + xref links)', () => {
     const href = buildCrossModuleHref('1-1-efnafraedi-i-samhengi.html', null, {
       bookSlug: 'efnafraedi-2e',
     });
-    expect(href).toBe('/efnafraedi-2e/kafli/01/1-1-efnafraedi-i-samhengi');
+    expect(href).toBe('/efnafraedi-2e/kafli/01/1-1-efnafraedi-i-samhengi/');
   });
 
   it('preserves a target anchor when present', () => {
     const href = buildCrossModuleHref('5-2-varmamaelingar.html', 'fs-id1', {
       bookSlug: 'efnafraedi-2e',
     });
-    expect(href).toBe('/efnafraedi-2e/kafli/05/5-2-varmamaelingar#fs-id1');
+    expect(href).toBe('/efnafraedi-2e/kafli/05/5-2-varmamaelingar/#fs-id1');
   });
 
   it('falls back to the bare filename when bookSlug is absent', () => {
@@ -172,7 +172,7 @@ describe('resolveCrossModuleHref', () => {
       const result = resolveCrossModuleHref(null, 'fs-idm379479808', ctx);
       // Landing URL, fragment dropped (Appendix A is the interactive periodic
       // table — vefur 307-redirects and drops #fragment).
-      expect(result.href).toBe('/efnafraedi-2e/vidauki/A');
+      expect(result.href).toBe('/efnafraedi-2e/vidauki/A/');
       expect(result.sameModule).toBe(false);
     });
 
@@ -191,7 +191,7 @@ describe('resolveCrossModuleHref', () => {
       });
       const result = resolveCrossModuleHref(null, 'fs-idm68801008', ctx);
       // bookSlug is set, so chapter-local resolution emits the absolute URL.
-      expect(result.href).toBe('/efnafraedi-2e/kafli/05/5-2-varmamaelingar#fs-idm68801008');
+      expect(result.href).toBe('/efnafraedi-2e/kafli/05/5-2-varmamaelingar/#fs-idm68801008');
     });
   });
 });
@@ -209,12 +209,12 @@ describe('document= appendix links resolve to the appendix landing page', () => 
   }
 
   it('appendixLandingHref builds the /vidauki/{letter} URL', () => {
-    expect(appendixLandingHref('efnafraedi-2e', 'G')).toBe('/efnafraedi-2e/vidauki/G');
+    expect(appendixLandingHref('efnafraedi-2e', 'G')).toBe('/efnafraedi-2e/vidauki/G/');
   });
 
   it('resolveCrossModuleHref resolves a document= appendix module to its landing page', () => {
     const r = resolveCrossModuleHref('m68865', null, apxCtx());
-    expect(r.href).toBe('/efnafraedi-2e/vidauki/G');
+    expect(r.href).toBe('/efnafraedi-2e/vidauki/G/');
   });
 
   it('processInlineContent renders a document-only appendix link as a real anchor', () => {
@@ -222,7 +222,7 @@ describe('document= appendix links resolve to the appendix landing page', () => 
       'Gögn úr <link document="m68865">viðauka G</link> sýna.',
       apxCtx()
     );
-    expect(out).toContain('<a href="/efnafraedi-2e/vidauki/G">viðauka G</a>');
+    expect(out).toContain('<a href="/efnafraedi-2e/vidauki/G/">viðauka G</a>');
     expect(out).not.toContain('<link');
   });
 });

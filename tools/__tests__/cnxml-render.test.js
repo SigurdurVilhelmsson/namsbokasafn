@@ -506,13 +506,13 @@ describe('appendix document= links on the compiled exercises page', () => {
   it('stays inert text (no anchor, no raw <link document= leak) without appendixModuleLetters', () => {
     const html = render({});
     expect(html).toContain('viðauka G');
-    expect(html).not.toContain('href="/efnafraedi-2e/vidauki/G"');
+    expect(html).not.toMatch(/href="[^"]*\/vidauki\/G/);
     expect(html).not.toContain('<link document');
   });
 
   it('resolves to a clickable /vidauki/{letter} anchor when appendixModuleLetters is present', () => {
     const html = render({ appendixModuleLetters: new Map([['m68791', 'G']]) });
-    expect(html).toContain('href="/efnafraedi-2e/vidauki/G"');
+    expect(html).toContain('href="/efnafraedi-2e/vidauki/G/"');
     expect(html).toContain('viðauka G');
     expect(html).not.toContain('<link document');
   });
@@ -550,7 +550,7 @@ describe('appendix target-id links on the compiled exercises page (#18)', () => 
     const html = render({
       appendixIdMap: new Map([['apx-elem', { letter: 'A', basename: 'appendices-1-x' }]]),
     });
-    expect(html).toContain('<a href="/efnafraedi-2e/vidauki/A">Appendix A</a>');
+    expect(html).toContain('<a href="/efnafraedi-2e/vidauki/A/">Appendix A</a>');
     expect(html).not.toContain('<link target-id');
   });
 });
@@ -580,8 +580,8 @@ describe('appendix links on an end-of-chapter section (#18 options-wrapper witne
       appendixModuleLetters: new Map([['mAPX', 'G']]),
       appendixIdMap: new Map([['apx-elem', { letter: 'A', basename: 'appendices-1-x' }]]),
     });
-    expect(html).toContain('<a href="/efnafraedi-2e/vidauki/G">viðauka G</a>');
-    expect(html).toContain('<a href="/efnafraedi-2e/vidauki/A">Appendix A</a>');
+    expect(html).toContain('<a href="/efnafraedi-2e/vidauki/G/">viðauka G</a>');
+    expect(html).toContain('<a href="/efnafraedi-2e/vidauki/A/">Appendix A</a>');
     // Scoped (not a bare '<link') because renderEndOfChapterSection returns a
     // full HTML document whose <head> legitimately contains
     // <link rel="stylesheet" ...> — only raw unresolved CNXML <link> markup
@@ -871,8 +871,8 @@ describe('appendix links in the compiled glossary (#19)', () => {
       appendixModuleLetters: new Map([['mAPX', 'G']]),
       appendixIdMap: new Map([['apx-elem', { letter: 'A', basename: 'appendices-1-x' }]]),
     });
-    expect(html).toContain('<a href="/efnafraedi-2e/vidauki/G">viðauka G</a>');
-    expect(html).toContain('<a href="/efnafraedi-2e/vidauki/A">Appendix A</a>');
+    expect(html).toContain('<a href="/efnafraedi-2e/vidauki/G/">viðauka G</a>');
+    expect(html).toContain('<a href="/efnafraedi-2e/vidauki/A/">Appendix A</a>');
     // Scoped like the piece-2 sibling test — a bare not.toContain('<link') is
     // fragile if a renderer ever wraps output in a <head> with a stylesheet link.
     expect(html).not.toContain('<link document');
@@ -896,7 +896,7 @@ describe('appendix links in key equations (#19)', () => {
         appendixIdMap: new Map(),
       }
     );
-    expect(html).toContain('<a href="/efnafraedi-2e/vidauki/G">viðauka G</a>');
+    expect(html).toContain('<a href="/efnafraedi-2e/vidauki/G/">viðauka G</a>');
     expect(html).not.toContain('<link document');
   });
 });
