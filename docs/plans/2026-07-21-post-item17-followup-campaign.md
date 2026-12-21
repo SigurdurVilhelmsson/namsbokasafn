@@ -93,6 +93,38 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-21, after midnight (§C307 A2 built locally and stacked on A1, without its `fetchJson` half; every check passes on it) — RECORDS NO RULING
+
+- **Built:** A2's 28 error alerts, under W3 (a). `feat/a2-alerts-into-page` at `d78d44c40`, on A1 (`2c0b225f2`). Local, not pushed.
+  - 26 of them are now a lasting notice at the top of the window, in IR-18's frame. It stays until it is closed, so a reload of the unit does not take it away. The texts are unchanged.
+  - The other two, in the discussion window, are a line inside the window, because the window is modal and covers the page.
+  - An error no longer blocks. What followed an alert, a reload of the rows for example, now runs while the error is still being read.
+  - The same error again replaces its notice with a new one, where IR-18 alone only counts a repeat on the notice already up.
+  - The 14 confirms and the one prompt are still native, and still write their B1 modal record.
+- **Not built: A2's other half, `fetchJson` reading `message` before `error`** (item 7 below says why).
+- **Checks on the commit:**
+  - Browser: `a2-errors-in-page.spec.js`, 10 tests, each recording every dialog the page opens, with the done button's native confirm as the control.
+  - 13 mutants, each caught: 7 at the new code, and 6 plants that make an error appear where a test says none may.
+  - `npm test`, lint, the format check, `docs:check`, the full browser suite and the B1 calibration pass.
+- **What A2 changed in the suite, and why:**
+  - Tests that waited for an alert now read the notice and check that no dialog opened (eight spec files).
+  - On this page a test that records dialogs can no longer see an error, so 34 assertions that said "no dialog" are now paired with "no error notice". Seven of them use a record kept as notices are shown, because their test reloads, moves to sign-in, or could see a repeat replace a notice.
+  - The localization editor keeps its alerts, so its tests are unchanged.
+- **The pace, for W6, by the clock:** A2: 23:43:15 to 01:10:27 UTC, about 1½ hours, against §C307's size of 1.5 (which also covered `fetchJson`).
+  - The full suites took about 36 minutes of it, timed: a first full browser run (10 minutes; it found two more tests waiting for an alert), the gate's browser run (10 minutes), then the calibration, `npm test` and the static checks (15 minutes). The single-spec runs and the mutant rounds were not timed.
+- **For [USER]:**
+  1. **B1's modal record (protocol lines 221 and 439).** An error no longer writes a modal record (purpose `other`). The time spent reading it now falls in the ordinary ticks, active up to the idle threshold. Line 221 stays true, since it speaks of native dialogs, and the calibration's modal case is a propagation confirm. Add a note to the protocol saying so?
+  2. **A second failure shows nothing new on screen.** The same error again replaces its notice with an identical one: a screenshot before and after differs in 34 of 90,880 pixels, none visible. An alert answered every press, so an editor may now think the button did nothing. **Recommended: a short flash on the new notice** (one style rule and a test). The other answer is to accept it, as IR-18 does for its own notices.
+  3. **A save that will be tried again leaves a lasting error behind.** On a server error IR-18 shows its passing "Vista mistókst — reyni aftur...", and the editor's own error, once an alert, is now a lasting notice beside it. When the retry succeeds, the lasting error is still there. **Recommended: show the editor's own error only when a save has finally failed, and leave a save that is being retried to IR-18's notice.**
+  4. **Where the errors show.** The handoff asked for them "next to the paragraph … saying what to do next". A2 puts them at the top of the window, with the existing texts. Moving a row's errors to its row, and rewording them, would be a step of its own. Do it, and before or after the study?
+  5. **Errors stay until closed, also when another unit is opened.** Clear them when the unit changes?
+  6. **Keyboard and screen readers.** The notice's close button is not focused when a notice appears, where Enter closed an alert. The frame is a polite live region (`role="status"`), so an error is read when the screen reader is free, while the discussion window's line (`role="alert"`) interrupts. A3's axe run starts there. Make the frame's errors interrupt too?
+  7. **`fetchJson`'s order, on every page: the half of A2 not built.** Swapping it to read `message` first would not make the refusals Icelandic: most of the server's 403 `message` texts are English sentences too ("This action requires editor role or higher", "Head editor access for … is required"), and two 403s send a raw exception text. **Recommended: give the server's refusals Icelandic `message` texts and then read `message` first, as a step of its own with a census test over the 403 bodies.** Or leave it until after the study.
+- **Next:**
+  - [USER]: W6 and §7's four questions (§C307); the wordings; A1's items 1 to 5 and A2's items 1 to 7 above; when A4, A6, A1 and A2 go out as PRs.
+  - Claude: A3, starting with an axe run, stacked on A2.
+- **Dashboard:** rolled to this entry (roll gl).
+
 ### ⏭ 2026-12-20, before midnight (§C307 A1 built locally and stacked on A6; every check passes on it) — RECORDS NO RULING
 
 - **Built:** A1, read-only for an unassigned chapter. `feat/a1-read-only-unassigned` at `2c0b225f2`, on A6 (`721999c37`). Local, not pushed.
