@@ -100,6 +100,7 @@ const { createRequestTimer, DEFAULT_SLOW_REQUEST_MS } = require('./middleware/re
 const { refuseCompressedBodies } = require('./middleware/refuseCompressedBodies');
 const { errorHandler } = require('./middleware/errorHandler');
 const { noindex } = require('./middleware/noindex');
+const { apiNotFound } = require('./middleware/apiNotFound');
 const {
   createGeneralLimiter,
   createResearchLimiter,
@@ -407,17 +408,12 @@ app.get('/api', (req, res) => {
   });
 });
 
+// The JSON 404 for an /api path no route above answers (§C310, middleware/apiNotFound.js). It must
+// sit above the views router, whose catch-all answers every path that reaches it with the HTML page.
+app.use('/api/*path', apiNotFound);
+
 // HTML Views (must be after API routes)
 app.use('/', viewRoutes);
-
-// 404 handler for API routes
-app.use('/api/*path', (req, res) => {
-  res.status(404).json({
-    error: 'Not Found',
-    message: `Endpoint ${req.method} ${req.path} not found`,
-    availableEndpoints: '/api',
-  });
-});
 
 // The last error handler: middleware/errorHandler.js, moved there unchanged so a test can
 // mount the real one (__tests__/multerUploadRoutes.test.js).
