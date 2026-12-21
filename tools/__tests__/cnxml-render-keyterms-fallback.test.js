@@ -35,7 +35,7 @@ describe('#22 — key-terms fallback link routing', () => {
   it('appendix-document link resolves to /vidauki/{letter}#target', () => {
     const lines = buildKeyTermsItems(itemsCnxml, args);
     expect(lines[1]).toBe(
-      '<li><a href="/lifraen-efnafraedi/vidauki/D#term-00007">appendix term</a></li>'
+      '<li><a href="/lifraen-efnafraedi/vidauki/D/#term-00007">appendix term</a></li>'
     );
   });
   it('plain-text item unchanged', () => {

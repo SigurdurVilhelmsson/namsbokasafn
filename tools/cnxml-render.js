@@ -1044,7 +1044,7 @@ function renderCnxmlToHtml(cnxml, options = {}) {
       .sort((a, b) => Number(a[1].section) - Number(b[1].section))
       .map(([, info]) => {
         const section = `${chapter}.${info.section}`;
-        // Absolute reader URL (e.g. /efnafraedi-2e/kafli/01/1-1-foo), built
+        // Absolute reader URL (e.g. /efnafraedi-2e/kafli/01/1-1-foo/), built
         // through the same helper as cross-module xrefs. Relative hrefs broke
         // here because the intro page is served at a trailing-slash URL
         // (trailingSlash='always' in vefur), making sections resolve as
@@ -3929,7 +3929,7 @@ function writeAnswerKey(chapter, track, html) {
  * Key-terms fallback items (item 10/#22): newer-OpenStax books (organic) have
  * no per-module <glossary>; the chapter key-terms page is built from
  * <section class="key-terms"> link items. Appendix-document links route
- * through resolveCrossModuleHref (→ /vidauki/{letter}[#target]); every other
+ * through resolveCrossModuleHref (→ /vidauki/{letter}/[#target]); every other
  * link keeps the pre-existing section-URL construction byte-identical
  * (characterized by test — the resolver's general path is NOT adopted here to
  * avoid changing organic's working URLs).
@@ -3980,7 +3980,8 @@ function buildKeyTermsItems(sectionInner, opts) {
  * button), so its text is the full site address; vefur's print renderer turns
  * the root-relative href into an absolute one.
  *
- * @param {string} bookSlug - The book's slug; the interactive table lives at `/<bookSlug>/lotukerfi`.
+ * @param {string} bookSlug - The book's slug; the interactive table lives at `/<bookSlug>/lotukerfi/`
+ *   (the hrefs end in a slash, §C308; the visible address stays as a reader would type it).
  * @param {string[]} preservedIds - Element ids from the replaced content, kept as empty
  *   anchors so cross-references into the page (e.g. "viðauka A") still resolve.
  * @returns {string} The `<main>…</main>` HTML.
@@ -3996,11 +3997,11 @@ ${anchors}
   <p style="font-size: 1.1rem; margin: 1.5rem 0;">
     Skoðaðu gagnavirkt lotukerfi okkar þar sem þú getur séð nákvæmar upplýsingar um öll frumefni.
   </p>
-  <a href="/${bookSlug}/lotukerfi" class="periodic-table-link" style="display: inline-block; padding: 1rem 2rem; background-color: #0066cc; color: white; text-decoration: none; border-radius: 4px; font-size: 1.1rem; margin-top: 1rem;">
+  <a href="/${bookSlug}/lotukerfi/" class="periodic-table-link" style="display: inline-block; padding: 1rem 2rem; background-color: #0066cc; color: white; text-decoration: none; border-radius: 4px; font-size: 1.1rem; margin-top: 1rem;">
     Opna gagnavirka lotukerfið
   </a>
   <p style="margin-top: 2rem; color: #666;">
-    <em>Einnig er hægt að nálgast lotukerfið beint á: <a href="/${bookSlug}/lotukerfi">${READER_SITE_HOST}/${bookSlug}/lotukerfi</a></em>
+    <em>Einnig er hægt að nálgast lotukerfið beint á: <a href="/${bookSlug}/lotukerfi/">${READER_SITE_HOST}/${bookSlug}/lotukerfi</a></em>
   </p>
 </div>
 </main>`;

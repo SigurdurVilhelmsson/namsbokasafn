@@ -17,17 +17,17 @@ const ctx = {
 describe('#20 — documentId-keyed appendix branch', () => {
   it('appends #targetId when present', () => {
     const r = resolveCrossModuleHref('m9001', 'tbl-5', ctx);
-    expect(r.href).toBe('/liffraedi-2e/vidauki/B#tbl-5');
+    expect(r.href).toBe('/liffraedi-2e/vidauki/B/#tbl-5');
   });
   it('no fragment when target-id absent (today’s document-only shape)', () => {
     const r = resolveCrossModuleHref('m9001', null, ctx);
-    expect(r.href).toBe('/liffraedi-2e/vidauki/B');
+    expect(r.href).toBe('/liffraedi-2e/vidauki/B/');
   });
 });
 
 describe('A1 no-owner branch — fragment drop is deliberate (pin)', () => {
   it('still drops the fragment (documented A1 decision)', () => {
     const r = resolveCrossModuleHref(null, 'deep-id', ctx);
-    expect(r.href).toBe('/liffraedi-2e/vidauki/C');
+    expect(r.href).toBe('/liffraedi-2e/vidauki/C/');
   });
 });

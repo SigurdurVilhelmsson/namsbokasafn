@@ -17,6 +17,8 @@
  * The whole-value fixture below is the committed published page's `<main>`
  * block (rendered 2026-07-21) with only that one text node changed, so it also
  * pins that the extraction into `buildPeriodicTableMain` changed nothing else.
+ * Since §C308 (2026-12-21) its two hrefs also end in a slash, the address the
+ * page lives at; the visible address stays as a reader would type it.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -29,11 +31,11 @@ const EXPECTED_MAIN = `<main>
   <p style="font-size: 1.1rem; margin: 1.5rem 0;">
     Skoðaðu gagnavirkt lotukerfi okkar þar sem þú getur séð nákvæmar upplýsingar um öll frumefni.
   </p>
-  <a href="/efnafraedi-2e/lotukerfi" class="periodic-table-link" style="display: inline-block; padding: 1rem 2rem; background-color: #0066cc; color: white; text-decoration: none; border-radius: 4px; font-size: 1.1rem; margin-top: 1rem;">
+  <a href="/efnafraedi-2e/lotukerfi/" class="periodic-table-link" style="display: inline-block; padding: 1rem 2rem; background-color: #0066cc; color: white; text-decoration: none; border-radius: 4px; font-size: 1.1rem; margin-top: 1rem;">
     Opna gagnavirka lotukerfið
   </a>
   <p style="margin-top: 2rem; color: #666;">
-    <em>Einnig er hægt að nálgast lotukerfið beint á: <a href="/efnafraedi-2e/lotukerfi">namsbokasafn.is/efnafraedi-2e/lotukerfi</a></em>
+    <em>Einnig er hægt að nálgast lotukerfið beint á: <a href="/efnafraedi-2e/lotukerfi/">namsbokasafn.is/efnafraedi-2e/lotukerfi</a></em>
   </p>
 </div>
 </main>`;
@@ -48,11 +50,11 @@ describe('periodic-table appendix: fallback link', () => {
   });
 
   it('keeps the fallback href root-relative (vefur rewrites it for print)', () => {
-    expect(fallbackAnchor(html)[1]).toBe('/efnafraedi-2e/lotukerfi');
+    expect(fallbackAnchor(html)[1]).toBe('/efnafraedi-2e/lotukerfi/');
   });
 
   it('keeps the button href root-relative', () => {
-    expect(html).toContain('<a href="/efnafraedi-2e/lotukerfi" class="periodic-table-link"');
+    expect(html).toContain('<a href="/efnafraedi-2e/lotukerfi/" class="periodic-table-link"');
   });
 
   it('uses the book slug it is given, not a fixed one', () => {

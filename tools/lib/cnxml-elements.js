@@ -35,13 +35,15 @@ function lookupModuleFilename(modId, context) {
 
 /**
  * The reader URL for an appendix landing page. Shared by the target-id (A1) and
- * document= (piece 2) appendix branches so the URL shape cannot drift.
+ * document= (piece 2) appendix branches so the URL shape cannot drift. It ends in a
+ * slash, the address the page lives at (§C308: vefur's trailingSlash is 'always', and
+ * nginx answers the unslashed form with a 301); a fragment goes after the slash.
  * @param {string} bookSlug
  * @param {string} letter  uppercase appendix letter (A, B, …)
  * @returns {string}
  */
 export function appendixLandingHref(bookSlug, letter) {
-  return `/${bookSlug}/vidauki/${letter}`;
+  return `/${bookSlug}/vidauki/${letter}/`;
 }
 
 /**
@@ -122,7 +124,7 @@ export function resolveCrossModuleHref(documentId, targetId, context) {
 
   // Appendix cross-reference (A1): the target lives in a separately-rendered
   // appendix, so it's absent from the chapter-scoped chapterIdToModule and has
-  // no owner. Resolve to the appendix landing URL /{bookSlug}/vidauki/{letter}.
+  // no owner. Resolve to the appendix landing URL /{bookSlug}/vidauki/{letter}/.
   // The fragment is dropped — the only current case is the interactive periodic
   // table (vefur 307-redirects to a component and drops #fragment); per-id
   // fragment scrolling for prose appendices is the deferred general mechanism
@@ -189,7 +191,9 @@ export function resolveCrossModuleHref(documentId, targetId, context) {
  * if `bookSlug` isn't plumbed through (older callers).
  *
  * URL scheme:
- *   chapter section "5-2-foo.html" → /{slug}/kafli/05/5-2-foo#anchor
+ *   chapter section "5-2-foo.html" → /{slug}/kafli/05/5-2-foo/#anchor
+ *                                      (the page's own address ends in a slash,
+ *                                      §C308; the fragment follows it)
  *   appendix       "appendices-1-foo.html" → kept relative for now
  *                                            (handled by the reader's
  *                                            crossReferences action;
@@ -209,7 +213,7 @@ export function buildCrossModuleHref(fname, targetId, context) {
     return targetId ? `${fname}#${targetId}` : fname;
   }
   const chapterPad = chapterMatch[1].padStart(2, '0');
-  const url = `/${context.bookSlug}/kafli/${chapterPad}/${basename}`;
+  const url = `/${context.bookSlug}/kafli/${chapterPad}/${basename}/`;
   return targetId ? `${url}#${targetId}` : url;
 }
 
