@@ -114,6 +114,7 @@
   - (b) B1, which puts the head editors' panels behind one menu and so redraws this one.
   - (c) Phase D.
   - **Recommendation: (a).** It is the smallest change, it lands before B1 moves the panel, and B1 keeps whatever name the select has by then.
+  - ✅ **Answered by [USER] on 2026-12-21: (a), the recommended option.** A8 also gives `#pipeline-track` its label's `for`. [USER] asked for A8 to be built test-first on a branch stacked on A3's tip, committed locally and not pushed.
 - **Next:**
   - [USER]: A3-7 (6); W6 and §7's four questions (§C307); the wordings; A1's items 1 to 5 and A2's items 1 to 7; when A4, A6, A1, A2 and A3 go out as PRs.
   - Claude: A8, then B2 with B3, each stacked on A3. A8 goes first because it is the smaller, by §C307's order.
@@ -5326,7 +5327,7 @@
 | A5 | **Words. Holds for the segment editor except one.** On the page: "Staðfesta upphafstexta" (`ui-strings.js`, `fableLabels.acceptButton`); the Forskoðun list's "MT"; raw type codes (`seg.segmentType`, capitalised by CSS); module ids beside the heading for head editors and in every card's tooltip; "Samhengisleit"; "Yfirlit yfirlesara" (head editors only); "Aðlögun" in the menu against "Staðfærsla" on its page; "Ritstjórnarumhverfi". **The exception:** "Pass 2" shows only on the Staðfærsla page (its heading and a table header), not in the segment editor. | IR-28 (the names, #1046); IR-27 (Aðlögun stays until after the study, W2); §7 Q2 | yes | the accept button's label: §7 Q2 | 0.5 |
 | A6 | **Small bugs.** (a) **Holds, and worse:** Framvinda does not load `theme.js`, so its theme button has no label and does nothing. (b) **Holds:** in Orðasafn, "Flytja út CSV" has the upload arrow and "Flytja inn" the download arrow. (c) **Partly:** a missing preview gives an English 404 sentence with no path, which IR-30 (#1044) makes Icelandic; a path can still show through the 500 branch ("Preview render failed: " and the error), and the badge has no error style. (d) **Holds:** `.editor-overlay-wrap textarea {padding: inherit}` sets the edit box's padding to 0, and unfocused the box has no border and no background either. | IR-30 (#1044) for (c)'s 404 | (a) and (b) no; (c) and (d) yes | no | 0.5 |
 | A7 | **Orðasafn's buttons. Holds.** `terminology.html` says it is read-only for every role but shows "Flytja út CSV" and "Flytja inn" to everyone. All five import routes require a head editor, so an editor gets an error and nothing is imported. **Plan:** show import to head editors only, and make the notice say what each role can do. | — | no | no | 0.25 |
-| A8 | **Page structure (new 2026-12-21: A3-7 (1) and (2), ruled on A3's page).** No page that uses the layout has a main landmark: each view carries `<main class="page-content">`, but `layout.js` moves its children into a `div.page-main` and puts its shell where the `<main>` was, so axe counts 661 to 670 of the editor's elements outside any region. One heading is out of order: "Yfirlit yfirlesara" (head editors) is an `h4`. **Plan:** the layout's content area is a `main`; that heading takes the level its place calls for. | — | yes (`layout.js` is shared by every page) | no | 0.1 |
+| A8 | **Page structure (new 2026-12-21: A3-7 (1) and (2), ruled on A3's page).** No page that uses the layout has a main landmark: each view carries `<main class="page-content">`, but `layout.js` moves its children into a `div.page-main` and puts its shell where the `<main>` was, so axe counts 661 to 670 of the editor's elements outside any region. One heading is out of order: "Yfirlit yfirlesara" (head editors) is an `h4`. **Plan:** the layout's content area is a `main`; that heading takes the level its place calls for. ✏️ *2026-12-21 (A3-7 (6), ruled (a)): A8 also names the pipeline panel's track list, `#pipeline-track`, whose `<label>Rás:</label>` has no `for`.* | — | yes (`layout.js` is shared by every page) | no | 0.1 |
 
 **Phase B, required before launch: layout and wording**
 
@@ -5380,7 +5381,7 @@
 
 **For [USER]**
 - **Ruled 2026-12-20:** W1 to W5, as recommended. The §7 questions are open, and W6 (when the new dates are set) is new. → ⏭ 2026-12-20, early afternoon.
-- **Ruled 2026-12-21:** A3's nine items, as recommended; A8 is new; A3-7 (6), who names the pipeline panel's track list, is open. → ⏭ 2026-12-21, about 04:55 UTC.
+- **Ruled 2026-12-21:** A3's nine items, as recommended; A8 is new; A3-7 (6), who names the pipeline panel's track list, is open. → ⏭ 2026-12-21, about 04:55 UTC. ✏️ *Later that day: (6) ruled (a), into A8.*
 - *The handoff's §7, carried verbatim, not answered:*
   1. Is "Flokkur" (category of change) required on every edit? *(A code fact, not an answer: today neither the page nor the server requires one.)*
   2. Do any study materials quote "Staðfesta upphafstexta" or other labels being renamed? *(Searched in the repo only, not an answer: the label is in both editor guides and in three design specs; the consent text and the calibration spec do not contain it; nothing outside the repo was searched.)*
