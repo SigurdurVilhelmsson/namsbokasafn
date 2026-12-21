@@ -93,6 +93,29 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-21, about 05:45 UTC (§C307 A8 built locally and stacked on A3: one main landmark, the unit's four panel headings one level below its title, a named track list) — RECORDS NO RULING
+
+- **Built:** branch `feat/a8-page-structure`, one commit, `e681ee3b4`, on A3's tip `03b655416` in the A3 worktree. It is local and not pushed, as [USER] asked.
+  - `layout.js`: the element that receives the view's content is now a `main`, and it keeps the view's id. The menu and the top bar stay outside it. Every page that uses the layout changes with it.
+  - `segment-editor.html`: the panel headings under a unit's title go from `h4` to `h3`, and the track list's label gets `for="pipeline-track"` (A3-7 (6), ruled (a)).
+- **Wider than the ruling named, by measurement.** The ruling named "Yfirlit yfirlesara". An editor's page failed the same axe check on "Forskoðun", which an editor sees without the head editors' three panels. The four (Yfirlit yfirlesara, Ferill, Forskoðun, Vista samþykkt í skrár) are sibling sections of the unit, so moving one alone would have made the other three its subsections. All four moved. Their computed size, weight, family, line height, margins, colour and height are the same before and after, for both roles.
+- **Test first:** `server/e2e/a8-page-structure.spec.js`. All six tests were red on `03b655416`, each for the reason it names: no main landmark on the editor, the home page and the terminology page; `h2 → h4` for each role; no list named "Rás:". The head editor's test also requires each panel heading to sit one level below the unit's title, because `h3 → h4` skips nothing and a skip check alone would pass one panel put back. Nine mutants were each caught: the `main` back to a `div`, around the top bar, around the menu; each panel heading back to `h4` alone; `for` removed; `for` misspelt.
+- **axe 4.14.1, before → after** (an off-repo probe; its script and results are in `~/.cache/namsbokasafn-audit/2026-12-21-a8-page-structure/`):
+
+  | Page | landmark-one-main | heading-order | select-name | region |
+  |---|---|---|---|---|
+  | A unit open, head editor | 1 → 0 | 1 → 0 | 1 → 0 | 666 → 3 |
+  | A unit open, editor | 1 → 0 | 1 → 0 | none | 661 → 3 |
+  | Terminology | 1 → 0 | none | none | 11 → 2 |
+  | Home (`/`) | 1 → 0 | 1 → 1 | none | 19 → 2 |
+
+- **Left, and not A8's:** the region nodes left are the top bar's items, outside every landmark. The home page's own heading-order finding (the greeting is a second `h1`, and the cards under it are `h3`) has no owner; nothing on A3's page named it. The theme button's name stays B6's.
+- **Gate, local, at `e681ee3b4`:** unit tests, lint, prettier, the docs check, the full E2E suite and the B1 calibration all passed, and the tree was clean after.
+- **Next:**
+  - [USER]: W6 and §7's four questions (§C307); the wordings; A1's items 1 to 5 and A2's items 1 to 7; when A4, A6, A1, A2, A3 and A8 go out as PRs; whether the home page's heading order gets an owner.
+  - Claude: B2 with B3, stacked on A8, because both change `segment-editor.html` and stacking avoids a conflict between them.
+- **Dashboard:** rolled to this entry (roll go).
+
 ### ⏭ 2026-12-21, about 04:55 UTC (A3's nine items ruled as recommended; A3-7's first two findings become a new Phase A row, A8; the owner the card named for its sixth does not exist, one question for [USER]) — RECORDS A RULING
 
 - **[USER]'s rulings, 21 December, 04:43 UTC,** on the page "A3: the new light theme, to rule on": all nine as recommended, with no note on any. They were saved with the page's "Use my suggestions" button, which saves every open card as suggested on a second click, and read back with `db_list` (collection `rulings`, nine documents, each `choice` equal to its `lean`). Each card's question is in the 03:00 entry below.
@@ -117,7 +140,7 @@
   - ✅ **Answered by [USER] on 2026-12-21: (a), the recommended option.** A8 also gives `#pipeline-track` its label's `for`. [USER] asked for A8 to be built test-first on a branch stacked on A3's tip, committed locally and not pushed.
 - **Next:**
   - [USER]: A3-7 (6); W6 and §7's four questions (§C307); the wordings; A1's items 1 to 5 and A2's items 1 to 7; when A4, A6, A1, A2 and A3 go out as PRs.
-  - Claude: A8, then B2 with B3, each stacked on A3. A8 goes first because it is the smaller, by §C307's order.
+  - Claude: A8, then B2 with B3, each stacked on A3. A8 goes first because it is the smaller, by §C307's order. ✏️ *Later that day: A3-7 (6) answered (a); A8 built locally (the entry above).*
 - **Dashboard:** rolled to this entry (roll gn).
 
 ### ⏭ 2026-12-21, about 03:00 UTC (§C307 A3 built locally and stacked on A2; every contrast failure axe found on the editor is gone) — RECORDS NO RULING ✏️ *Its nine items were ruled at 04:43 UTC; the entry above records them.*
@@ -5327,7 +5350,7 @@
 | A5 | **Words. Holds for the segment editor except one.** On the page: "Staðfesta upphafstexta" (`ui-strings.js`, `fableLabels.acceptButton`); the Forskoðun list's "MT"; raw type codes (`seg.segmentType`, capitalised by CSS); module ids beside the heading for head editors and in every card's tooltip; "Samhengisleit"; "Yfirlit yfirlesara" (head editors only); "Aðlögun" in the menu against "Staðfærsla" on its page; "Ritstjórnarumhverfi". **The exception:** "Pass 2" shows only on the Staðfærsla page (its heading and a table header), not in the segment editor. | IR-28 (the names, #1046); IR-27 (Aðlögun stays until after the study, W2); §7 Q2 | yes | the accept button's label: §7 Q2 | 0.5 |
 | A6 | **Small bugs.** (a) **Holds, and worse:** Framvinda does not load `theme.js`, so its theme button has no label and does nothing. (b) **Holds:** in Orðasafn, "Flytja út CSV" has the upload arrow and "Flytja inn" the download arrow. (c) **Partly:** a missing preview gives an English 404 sentence with no path, which IR-30 (#1044) makes Icelandic; a path can still show through the 500 branch ("Preview render failed: " and the error), and the badge has no error style. (d) **Holds:** `.editor-overlay-wrap textarea {padding: inherit}` sets the edit box's padding to 0, and unfocused the box has no border and no background either. | IR-30 (#1044) for (c)'s 404 | (a) and (b) no; (c) and (d) yes | no | 0.5 |
 | A7 | **Orðasafn's buttons. Holds.** `terminology.html` says it is read-only for every role but shows "Flytja út CSV" and "Flytja inn" to everyone. All five import routes require a head editor, so an editor gets an error and nothing is imported. **Plan:** show import to head editors only, and make the notice say what each role can do. | — | no | no | 0.25 |
-| A8 | **Page structure (new 2026-12-21: A3-7 (1) and (2), ruled on A3's page).** No page that uses the layout has a main landmark: each view carries `<main class="page-content">`, but `layout.js` moves its children into a `div.page-main` and puts its shell where the `<main>` was, so axe counts 661 to 670 of the editor's elements outside any region. One heading is out of order: "Yfirlit yfirlesara" (head editors) is an `h4`. **Plan:** the layout's content area is a `main`; that heading takes the level its place calls for. ✏️ *2026-12-21 (A3-7 (6), ruled (a)): A8 also names the pipeline panel's track list, `#pipeline-track`, whose `<label>Rás:</label>` has no `for`.* | — | yes (`layout.js` is shared by every page) | no | 0.1 |
+| A8 | **Page structure (new 2026-12-21: A3-7 (1) and (2), ruled on A3's page).** No page that uses the layout has a main landmark: each view carries `<main class="page-content">`, but `layout.js` moves its children into a `div.page-main` and puts its shell where the `<main>` was, so axe counts 661 to 670 of the editor's elements outside any region. One heading is out of order: "Yfirlit yfirlesara" (head editors) is an `h4`. **Plan:** the layout's content area is a `main`; that heading takes the level its place calls for. ✏️ *2026-12-21 (A3-7 (6), ruled (a)): A8 also names the pipeline panel's track list, `#pipeline-track`, whose `<label>Rás:</label>` has no `for`.* ✏️ *2026-12-21, built locally (`e681ee3b4`, not pushed): the content area is a `main`; all four panel headings under a unit's title are `h3`, not Yfirlit alone, because an editor's page failed on Forskoðun and the four are siblings; the label has its `for`. → ⏭ 2026-12-21, about 05:45 UTC.* | — | yes (`layout.js` is shared by every page) | no | 0.1 |
 
 **Phase B, required before launch: layout and wording**
 
@@ -5381,7 +5404,7 @@
 
 **For [USER]**
 - **Ruled 2026-12-20:** W1 to W5, as recommended. The §7 questions are open, and W6 (when the new dates are set) is new. → ⏭ 2026-12-20, early afternoon.
-- **Ruled 2026-12-21:** A3's nine items, as recommended; A8 is new; A3-7 (6), who names the pipeline panel's track list, is open. → ⏭ 2026-12-21, about 04:55 UTC. ✏️ *Later that day: (6) ruled (a), into A8.*
+- **Ruled 2026-12-21:** A3's nine items, as recommended; A8 is new; A3-7 (6), who names the pipeline panel's track list, is open. → ⏭ 2026-12-21, about 04:55 UTC. ✏️ *Later that day: (6) ruled (a), into A8, and A8 built locally (`e681ee3b4`). → ⏭ 2026-12-21, about 05:45 UTC.*
 - *The handoff's §7, carried verbatim, not answered:*
   1. Is "Flokkur" (category of change) required on every edit? *(A code fact, not an answer: today neither the page nor the server requires one.)*
   2. Do any study materials quote "Staðfesta upphafstexta" or other labels being renamed? *(Searched in the repo only, not an answer: the label is in both editor guides and in three design specs; the consent text and the calibration spec do not contain it; nothing outside the repo was searched.)*
