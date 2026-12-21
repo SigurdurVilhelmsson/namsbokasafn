@@ -1,6 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { recordErrorNotices } = require('./helpers/error-notices');
 const {
   SCROLLBARS,
   scrollbarWidth,
@@ -787,6 +788,9 @@ test.describe('IR-02, IR-08, IR-05: the edit box', () => {
     expect((await viewRect(boxOf(keptRow))).bottom).toBeLessThan(0);
     const before = await viewRect(typingBox);
 
+    // Recorded, not read: the kept row's refusal left a notice on screen, and the same error again would replace it,
+    // leaving the screen as it was.
+    const notices = await recordErrorNotices(page);
     const asked = [];
     const record = (d) => {
       asked.push(d.message());
@@ -799,6 +803,7 @@ test.describe('IR-02, IR-08, IR-05: the edit box', () => {
     await page.waitForTimeout(300); // the two background re-renders have run (not a wait for a scroll)
     page.off('dialog', record);
     expect(asked).toEqual([]);
+    expect(notices).toEqual([]); // nor an error notice (§C307 A2)
     // Control: the kept text was put back in its rebuilt row.
     await expect(boxOf(keptRow)).toHaveValue(`${kept.is} kept`);
     const after = await settled(page, () => viewRect(typingBox));

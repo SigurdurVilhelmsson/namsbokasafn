@@ -10,9 +10,11 @@
 
   // ================================================================
   // NATIVE DIALOGS (§7.3, §12)
-  // Every confirm, prompt and alert goes through ActivityTicks.modal, so a dialog's whole length is one
+  // Every confirm and prompt goes through ActivityTicks.modal, so a dialog's whole length is one
   // modal record rather than idle or away time. ActivityTicks is loaded on two pages only; without it
   // each helper calls the native function directly. Return values are the native ones.
+  // §C307 A2 (ruling W3 (a), 2026-12-20): errors are no longer native alerts; showError, below, shows them in the
+  // page. The decisions (confirm, prompt) stay native until after the study.
   // ================================================================
   // No catch here around ActivityTicks.modal: modal() itself returns fn's value even when its own bookkeeping
   // throws (activityTicks.test.js drives that throw), and a catch that re-ran fn would show the dialog twice.
@@ -27,8 +29,27 @@
   function askPrompt(purpose, message) {
     return viaModal(purpose, () => window.prompt(message));
   }
-  function showAlert(message) {
-    viaModal('other', () => window.alert(message));
+
+  /**
+   * An error, shown in the page (§C307 A2): a lasting notice in IR-18's frame at the top of the window (saveRetry.js),
+   * which stays until it is closed. It lies outside the table, so a reload of the unit or a redraw of its rows leaves it
+   * in place and moves no row. It does not block, as an alert did: what follows a call runs at once. The discussion
+   * window is modal, so its errors go in a line inside it instead (showDiscussionError).
+   *
+   * A repeat is a new notice. IR-18 counts a repeat on the notice already up (data-shown), which nothing draws and the
+   * frame does not announce, where an alert answered every failure. So the error notice with the same text goes first,
+   * and the new one is added to the frame, a live region, as a new node. On screen it looks as the one it replaces did:
+   * a second failure shows nothing new. Whether a screen reader reads it again is not measured.
+   * @param {string} message
+   */
+  function showError(message) {
+    const frame = document.getElementById('toast-container');
+    if (frame) {
+      for (const shown of frame.querySelectorAll('.toast-error')) {
+        if (shown.firstChild && shown.firstChild.nodeValue === String(message)) shown.remove();
+      }
+    }
+    saveRetry.showToast(message, 'error', true);
   }
 
   // ================================================================
@@ -992,7 +1013,7 @@
         err.data &&
         err.data.error === 'FABLE_LAYER_MISSING' &&
         err.data.message;
-      showAlert(
+      showError(
         unrecorded
           ? UI.segmentEditor.openingUnrecorded
           : fableMissing
@@ -1647,7 +1668,7 @@
         body: JSON.stringify({ blockKey, isText }),
       });
     } catch (err) {
-      showAlert('Ekki tókst að vista myndatexta: ' + err.message);
+      showError('Ekki tókst að vista myndatexta: ' + err.message);
       return;
     }
     // The route returns {ok:true} and deliberately no state — re-read it.
@@ -1668,7 +1689,7 @@
         body: JSON.stringify({ state, flagKind, note: note || null }),
       });
     } catch (err) {
-      showAlert('Ekki tókst að uppfæra stöðu myndar: ' + err.message);
+      showError('Ekki tókst að uppfæra stöðu myndar: ' + err.message);
       return;
     }
     // Approving or flagging rebuilds the cards too, so it loses sibling typing
@@ -2160,7 +2181,7 @@
       saveRetry.showToast(message, kind);
       if (!applied) await reloadIfOpen(unit, { force: true });
     } catch (err) {
-      if (openUnit() === unit) showAlert(UI.common.errorPrefix + err.message);
+      if (openUnit() === unit) showError(UI.common.errorPrefix + err.message);
       else
         saveRetry.showToast(`${pressedModuleId}: ${UI.common.errorPrefix}${err.message}`, 'error');
     } finally {
@@ -2877,7 +2898,7 @@
         const unknownGroup =
           err && err.status === 404 && err.data && err.data.error === 'SUGGESTION_UNKNOWN';
         if (!unknownGroup) {
-          showAlert(UI.suggestions.rejectFailed);
+          showError(UI.suggestions.rejectFailed);
           return;
         }
       }
@@ -3511,12 +3532,12 @@
       if (err.status === 409) {
         // Content changed or an edit is in flight — reload to the fresh state
         // (parity with the edit-save conflict flow).
-        showAlert(err.message || UI.acceptance.conflict);
+        showError(err.message || UI.acceptance.conflict);
         if (openUnit() !== unit) return;
         await loadModule(currentModuleId, { force: true });
         paintCursor();
       } else if (!saveRetry.isRetryable(err)) {
-        showAlert(UI.common.errorPrefix + err.message);
+        showError(UI.common.errorPrefix + err.message);
       }
       // Retryable errors queue in saveRetry; the STALE_CONTENT guard makes
       // a late replay safe (it 409s instead of blessing changed bytes).
@@ -3559,7 +3580,7 @@
         return;
       }
       if (paneHoldsNewNote(segmentId)) {
-        showAlert(UI.acceptance.noteNotConfirmed); // R8
+        showError(UI.acceptance.noteNotConfirmed); // R8
         return;
       }
       acceptSegmentAndAdvance(segmentId, 'keyboard-stream');
@@ -3604,7 +3625,7 @@
       const applied = openUnit() === unit && applyUnit(body && body.unit);
       if (!applied) await reloadIfOpen(unit, { force: true });
     } catch (err) {
-      showAlert(UI.common.errorPrefix + err.message);
+      showError(UI.common.errorPrefix + err.message);
     }
   }
 
@@ -3874,11 +3895,11 @@
     if (!seg) return;
     const kept = paneState.get(segmentId);
     if (kept && kept.refused === 'DUPLICATE_ID') {
-      showAlert(UI.draftNotice.duplicateId); // R4: never sent
+      showError(UI.draftNotice.duplicateId); // R4: never sent
       return;
     }
     if (kept && kept.blocked) {
-      showAlert(UI.draftNotice.rowNotYours); // not sent while another editor's edit of the row is undecided
+      showError(UI.draftNotice.rowNotYours); // not sent while another editor's edit of the row is undecided
       return;
     }
     // §5.18: the base, the displayed pair and the text compared against all
@@ -3907,7 +3928,7 @@
     // (cancelling keeps it). Server behavior unchanged.
     if (editedContent === shownIs && (category || editorNote)) {
       if (!hasPendingEdit) {
-        showAlert(editorLabels().unchangedNothingSaved);
+        showError(editorLabels().unchangedNothingSaved);
         return;
       }
       if (!askConfirm('other', editorLabels().unchangedWithdrawConfirm)) return;
@@ -3916,7 +3937,7 @@
     // Validate before saving
     const validation = validateSegmentEdit(seg.en, shownIs, editedContent);
     if (validation.blocked) {
-      showAlert(
+      showError(
         UI.confirm.validationBlocked +
           validation.blocked.join('\n') +
           UI.confirm.validationRevertHint
@@ -4077,12 +4098,12 @@
         // reported. A retryable one is queued as before.
         if (err.status === 409 && segmentSaveState.keepsText(err.code)) {
           keepLeftText(unit, { key: retryKey, body: saveOptions.body, code: err.code });
-          showAlert(refusalAlertText(err));
+          showError(refusalAlertText(err));
         } else if (err.status === 401) {
           // E1 (a): the sign-in expired, and 'auth-expired' has already kept this text in the unit's draft
           // (savesOnTheirWay). No alert: it could only race the move to sign-in (htmlUtils.js).
         } else if (!saveRetry.isRetryable(err)) {
-          showAlert(UI.common.errorSaving + err.message);
+          showError(UI.common.errorSaving + err.message);
         }
         return;
       }
@@ -4101,19 +4122,19 @@
             code: err.code,
           })
         );
-        showAlert(refusalAlertText(err));
+        showError(refusalAlertText(err));
         await loadModule(currentModuleId, { force: true });
       } else if (err.status === 409) {
         // Any other 409 (a withdraw refused because the edit has a discussion): say why and reload. The pane is
         // still dirty, so the reload leaves its row and its text alone (renderSegments, ED-03). A conflict with
         // another editor's save is a kept code and took the branch above (ED-02).
-        showAlert(err.message || UI.refusal.generic);
+        showError(err.message || UI.refusal.generic);
         await loadModule(currentModuleId, { force: true });
       } else if (!saveRetry.isRetryable(err) && err.status !== 401) {
         // M3: a 401 has already started the move to sign-in (htmlUtils.js), and 'auth-expired' kept the box's text
         // as a draft, so an alert here could only race that move. (Left while in flight, above: 'auth-expired'
         // keeps it, E1.)
-        showAlert(UI.common.errorSaving + err.message);
+        showError(UI.common.errorSaving + err.message);
       }
     } finally {
       savesInFlight.delete(segmentId);
@@ -4278,7 +4299,7 @@
       // the old one again.
       const rowsShown =
         !!(err.data && err.data.unit) && openUnit() === unit && applyUnit(err.data.unit);
-      showAlert(UI.common.errorPrefix + err.message);
+      showError(UI.common.errorPrefix + err.message);
       // §C262: a refused approval whose answer carries no rows the page could draw (the unit view failed to build,
       // ruling P10) reloads the unit, as a unit approval's unplaceable answer does (P13), so the row shows what
       // changed. Only when the server answered (err.status), and not for a lapsed sign-in, which redirects anyway.
@@ -4331,6 +4352,7 @@
       <div class="discussion-text"></div>
       <ol class="discussion-thread"></ol>
       <textarea id="discussion-reply" rows="3" placeholder="${escapeHtml(UI.discussion.replyPlaceholder)}"></textarea>
+      <p class="discussion-error" role="alert"></p>
       <div class="discussion-actions">
         <button type="button" class="btn btn-sm btn-primary" id="discussion-send">${escapeHtml(UI.discussion.send)}</button>
         <button type="button" class="btn btn-sm btn-secondary" id="discussion-close">${escapeHtml(UI.discussion.close)}</button>
@@ -4339,6 +4361,15 @@
     dlg.querySelector('#discussion-close').addEventListener('click', () => dlg.close());
     dlg.querySelector('#discussion-send').addEventListener('click', () => sendDiscussionReply(dlg));
     return dlg;
+  }
+
+  /**
+   * The discussion window's own error line (§C307 A2). The window is modal, so the page behind it, IR-18's notices
+   * included, cannot be reached while it is open. The line is in the window from the start, empty, as an alert region,
+   * so a screen reader hears the text when it comes. An empty text clears it.
+   */
+  function showDiscussionError(dlg, text) {
+    dlg.querySelector('.discussion-error').textContent = text;
   }
 
   // Comment text is user input: every value goes in through textContent, never innerHTML.
@@ -4398,10 +4429,11 @@
     if (!dlg.open) dlg.showModal();
     // The reply box takes the focus, as it did before IR-19: a long text's box scrolls, and the browser would focus it.
     dlg.querySelector('#discussion-reply').focus();
+    showDiscussionError(dlg, '');
     try {
       await loadDiscussion(dlg, editId);
     } catch (err) {
-      showAlert(UI.common.errorPrefix + err.message);
+      showDiscussionError(dlg, UI.common.errorPrefix + err.message);
     }
   }
 
@@ -4415,6 +4447,8 @@
     }
     const send = dlg.querySelector('#discussion-send');
     send.disabled = true;
+    // Empty while the reply is on its way, so its answer is a change the line announces, even the same error again.
+    showDiscussionError(dlg, '');
     try {
       await fetchJson(`${API_BASE}/edit/${editId}/comment`, {
         method: 'POST',
@@ -4425,7 +4459,7 @@
       box.value = '';
       await loadDiscussion(dlg, editId);
     } catch (err) {
-      showAlert(UI.common.errorPrefix + err.message);
+      showDiscussionError(dlg, UI.common.errorPrefix + err.message);
     } finally {
       send.disabled = false;
     }
@@ -4445,7 +4479,7 @@
       const applied = openUnit() === unit && applyUnit(body && body.unit); // as reviewEdit (G1.21)
       if (!applied) await reloadIfOpen(unit);
     } catch (err) {
-      showAlert(UI.common.errorPrefix + err.message);
+      showError(UI.common.errorPrefix + err.message);
     }
   }
 
@@ -4461,7 +4495,7 @@
       const applied = openUnit() === unit && applyUnit(body && body.unit); // as reviewEdit (G1.21)
       if (!applied) await reloadIfOpen(unit);
     } catch (err) {
-      showAlert(UI.common.errorPrefix + err.message);
+      showError(UI.common.errorPrefix + err.message);
     }
   }
 
@@ -4473,7 +4507,7 @@
   document.getElementById('btn-done').addEventListener('click', async () => {
     // Refused before asking: a "finished" moment recorded before the last edit lands would precede that edit.
     if (unsavedBlocksDone()) {
-      showAlert(UI.alert.doneUnsaved);
+      showError(UI.alert.doneUnsaved);
       return;
     }
     if (!askConfirm('other', UI.confirm.markDone)) return;
@@ -4498,7 +4532,7 @@
         err && err.status === 403 && err.data && typeof err.data.message === 'string'
           ? err.data.message
           : null;
-      showAlert(reason || UI.alert.doneNotRecorded);
+      showError(reason || UI.alert.doneNotRecorded);
     } finally {
       btn.disabled = false;
     }
@@ -5688,7 +5722,7 @@
       badge.textContent = UI.pipeline.failed;
       badge.className = 'pipeline-status-badge failed';
       // M3: not for a 401, whose move to sign-in has already started (htmlUtils.js); an alert could only race it.
-      if (err.status !== 401) showAlert(UI.common.errorSaving + err.message);
+      if (err.status !== 401) showError(UI.common.errorSaving + err.message);
       btnApply.disabled = false;
       btnApplyRender.disabled = false;
     }
@@ -5731,7 +5765,7 @@
       badge.textContent = UI.pipeline.failed;
       badge.className = 'pipeline-status-badge failed';
       // E4 (M3): not for a 401, whose move to sign-in has already started (htmlUtils.js); an alert could only race it.
-      if (err.status !== 401) showAlert(UI.common.errorPrefix + err.message);
+      if (err.status !== 401) showError(UI.common.errorPrefix + err.message);
       btnApply.disabled = false;
       btnApplyRender.disabled = false;
     }
@@ -5956,7 +5990,7 @@
       await loadModule(currentModuleId, { force: true });
       loadApplyStatus();
     } catch (err) {
-      showAlert(UI.common.errorPrefix + err.message);
+      showError(UI.common.errorPrefix + err.message);
     }
   }
 

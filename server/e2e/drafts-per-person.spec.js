@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { errorNotices, recordErrorNotices } = require('./helpers/error-notices');
 const { pickPastReservedBlock } = require('./helpers/segments');
 
 /**
@@ -39,13 +40,14 @@ const OTHER_MODULE = 'm68663';
 const OTHER_MODULE_URL = `/api/segment-editor/${BOOK}/${CHAPTER}/${OTHER_MODULE}`;
 
 /**
- * The one alert of an open that could not ask who is signed in (R12c): loadModule's own failure alert, with an
- * existing string as its cause. A missing key would make both sides "…: undefined", so its presence is asserted.
+ * The one error of an open that could not ask who is signed in (R12c): loadModule's own failure message, with an
+ * existing string as its cause, shown as a notice in the page (§C307 A2; it was an alert). A missing key would make
+ * both sides "…: undefined", so its presence is asserted.
  */
-function unknownAlert() {
+function unknownError() {
   expect(typeof UI.pipeline.connectionLost).toBe('string');
   expect(UI.pipeline.connectionLost.length).toBeGreaterThan(0);
-  return `alert:${UI.common.errorLoading}${UI.pipeline.connectionLost}`;
+  return `${UI.common.errorLoading}${UI.pipeline.connectionLost}`;
 }
 
 const RUN_ID = Date.now();
@@ -176,19 +178,29 @@ async function failAuthMe(page) {
 }
 
 /**
- * Waits until an open started after `from` dialogs has ended, whichever way it ends: the unit's pane is on screen, or
- * the page asked something (a failed open alerts as its last act). Either is the end of loadModule.
- * @param {import('@playwright/test').Page} page @param {string[]} asked @param {number} from
+ * Waits until an open started at `from` (see `mark`) has ended, whichever way it ends: the unit's pane is on screen,
+ * the page asked something, or it showed an error notice (a failed open shows its error as its last act; §C307 A2 moved
+ * that error from an alert into the page). Each is the end of loadModule.
+ * @param {import('@playwright/test').Page} page @param {string[]} asked @param {{asked: number, notices: number}} from
  */
 async function openEnded(page, asked, from) {
   await expect
     .poll(
       async () =>
-        asked.slice(from).some((m) => !m.startsWith('beforeunload:')) ||
+        asked.slice(from.asked).some((m) => !m.startsWith('beforeunload:')) ||
+        (await errorNotices(page)).length > from.notices ||
         (await page.locator('#editor-container').isVisible()),
       { timeout: 15000 }
     )
     .toBe(true);
+}
+
+/**
+ * Where the page's questions and its error notices stand, so a test can read what one action added to each.
+ * @param {import('@playwright/test').Page} page @param {string[]} asked
+ */
+async function mark(page, asked) {
+  return { asked: asked.length, notices: (await errorNotices(page)).length };
 }
 
 /** Every GET to exactly `pathname` (the unit's own endpoint, not its /figures, /terms or the chapter's list). */
@@ -348,6 +360,7 @@ test.describe('§C218: unsaved text stays with the person who typed it', () => {
     expect(await scopeOf(page, 'seg-draft:')).toBe(`seg-draft:u=${PERSON_B.id}:`); // the page knows B
     const askedB = asked.slice(beforeB).filter((m) => !m.startsWith('beforeunload:'));
     expect(askedB).toEqual([]); // no restore prompt, and nothing else asked
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
     expect(await onPage(page, sentinel)).toBe(false);
     // The draft is still there, under A's key: B's page neither offered it nor removed it.
     expect(await draftKeysHolding(page, sentinel)).toEqual([keyA]);
@@ -495,6 +508,7 @@ test.describe('§C218: unsaved text stays with the person who typed it', () => {
   }) => {
     test.setTimeout(120000);
     const asked = answerDialogs(page);
+    const notices = await recordErrorNotices(page); // across the reload, which a DOM read cannot see past
     const sentinel = `[drafts-per-person-${RUN_ID}-other]`;
 
     // A leaves a segment draft and a figure draft, then goes to the module list: a page load of its own, which
@@ -512,6 +526,7 @@ test.describe('§C218: unsaved text stays with the person who typed it', () => {
     // B signs in on the same computer. A's page is not reloaded: it opens the unit.
     await signIn(page, PERSON_B);
     const beforeOpen = asked.length;
+    const noticesBefore = notices.length;
     await page.evaluate(() => {
       window.__pageOfA = true;
     });
@@ -536,8 +551,9 @@ test.describe('§C218: unsaved text stays with the person who typed it', () => {
     await figures;
     await openFigures(page);
     await expect(figureBlock(page)).toBeVisible({ timeout: 10000 });
-    // Nothing of A's was asked, restored or shown, before the reload or after it...
+    // Nothing of A's was asked, restored or shown, before the reload or after it (no error notice either, §C307 A2)...
     expect(asked.slice(beforeOpen).filter((m) => !m.startsWith('beforeunload:'))).toEqual([]);
+    expect(notices.slice(noticesBefore)).toEqual([]);
     expect(await onPage(page, sentinel)).toBe(false);
     expect(await inFigureInputs(page, sentinel)).toBe(false);
     // ...and A's drafts are as A's page left them: nothing restored, deleted or rewrote them.
@@ -545,7 +561,7 @@ test.describe('§C218: unsaved text stays with the person who typed it', () => {
     expect(await stored(page, figKey)).toBe(figValue);
   });
 
-  test('a page that cannot ask who is signed in opens nothing: the module list again, one alert, every draft as it was', async ({
+  test('a page that cannot ask who is signed in opens nothing: the module list again, one error notice, every draft as it was', async ({
     page,
   }) => {
     test.setTimeout(120000);
@@ -565,7 +581,7 @@ test.describe('§C218: unsaved text stays with the person who typed it', () => {
     // From now on the question cannot be answered, and the unit is opened from its card.
     const unitGets = countGets(page, MODULE_URL);
     const me = await failAuthMe(page);
-    const beforeOpen = asked.length;
+    const beforeOpen = await mark(page, asked);
     await moduleCard(page).click();
     await openEnded(page, asked, beforeOpen);
     // The unit was never asked for, so nothing of it was claimed, rendered or restored...
@@ -574,10 +590,10 @@ test.describe('§C218: unsaved text stays with the person who typed it', () => {
     // ...the module list is on screen again, the editor pane is not...
     await expect(moduleCard(page)).toBeVisible({ timeout: 10000 });
     await expect(page.locator('#editor-container')).toBeHidden();
-    // ...the page said so once, with loadModule's own failure alert, and offered no draft...
-    const askedOpen = asked.slice(beforeOpen).filter((m) => !m.startsWith('beforeunload:'));
-    expect(askedOpen).toEqual([unknownAlert()]);
-    expect(askedOpen).not.toContain(`confirm:${UI.confirm.draftRecovery(1)}`);
+    // ...the page said so once, with loadModule's own failure notice, and asked nothing, so offered no draft...
+    const askedOpen = asked.slice(beforeOpen.asked).filter((m) => !m.startsWith('beforeunload:'));
+    expect((await errorNotices(page)).slice(beforeOpen.notices)).toEqual([unknownError()]);
+    expect(askedOpen).toEqual([]);
     // ...and both of A's drafts are as A's page left them.
     expect(await stored(page, segKey)).toBe(segValue);
     expect(await stored(page, figKey)).toBe(figValue);
@@ -616,7 +632,7 @@ test.describe('§C218: unsaved text stays with the person who typed it', () => {
     expect(figValue).toContain(sentinel);
 
     await failAuthMe(page);
-    const beforeOpen = asked.length;
+    const beforeOpen = await mark(page, asked);
     await moduleCard(page).click();
     await openEnded(page, asked, beforeOpen);
 
@@ -652,7 +668,7 @@ test.describe('§C218: unsaved text stays with the person who typed it', () => {
 
     // The question cannot be answered, and the unit is reloaded (as after a save or a review action).
     const me = await failAuthMe(page);
-    const beforeReload = asked.length;
+    const beforeReload = await mark(page, asked);
     await page.evaluate((m) => window.loadModule(m, { force: true }), MODULE);
     const reloadedAt = await page.evaluate(() => Date.now());
     expect(me.count).toBeGreaterThan(0); // the page did ask, and got no answer
@@ -676,10 +692,12 @@ test.describe('§C218: unsaved text stays with the person who typed it', () => {
     });
     const figures = ((await storedDraft(page, figKey)) || {}).figures || {};
     expect((figures[FIGURE] || {}).blocks).toEqual({ [FIGURE_BLOCK]: figureText(sentinel) });
-    // The reload failed as any failed reload does: one alert, and the module list on screen above the pane.
-    expect(asked.slice(beforeReload).filter((m) => !m.startsWith('beforeunload:'))).toEqual([
-      unknownAlert(),
-    ]);
+    // The reload failed as any failed reload does: one error notice, no question, and the module list on screen
+    // above the pane.
+    expect((await errorNotices(page)).slice(beforeReload.notices)).toEqual([unknownError()]);
+    expect(asked.slice(beforeReload.asked).filter((m) => !m.startsWith('beforeunload:'))).toEqual(
+      []
+    );
     await expect(moduleCard(page)).toBeVisible({ timeout: 10000 });
   });
 

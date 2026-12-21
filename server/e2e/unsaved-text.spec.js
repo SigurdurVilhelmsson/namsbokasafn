@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs, getTestToken } = require('./helpers/auth');
+const { errorNotices, recordErrorNotices } = require('./helpers/error-notices');
 const segmentValidation = require('../public/js/segment-validation');
 
 /**
@@ -239,6 +240,7 @@ test.describe('unsaved text in the segment editor is never lost unasked', () => 
     await expect(page.locator('#module-selector')).toBeVisible();
     stop();
     expect(asked).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
   });
 
   test('ED-02: after a save conflict answered with OK, the typed text is still in its row', async ({
@@ -284,6 +286,7 @@ test.describe('unsaved text in the segment editor is never lost unasked', () => 
       await reloaded;
       await page.waitForTimeout(300); // the two background re-renders have run
       stop();
+      const savedNotices = await errorNotices(page);
 
       await expect(row.locator('.edit-panel')).toHaveClass(/active/);
       await expect(row.locator('textarea')).toHaveValue(mine);
@@ -300,15 +303,21 @@ test.describe('unsaved text in the segment editor is never lost unasked', () => 
       });
       const blocked = answerDialogs(page, true);
       await row.locator('textarea').press('Control+s');
-      await expect.poll(() => blocked.asked).toEqual([UI.draftNotice.rowNotYours]);
+      // Said in the page (§C307 A2), after the save's own notice.
+      await expect
+        .poll(() => errorNotices(page))
+        .toEqual([...savedNotices, UI.draftNotice.rowNotYours]);
+      expect(blocked.asked).toEqual([]);
       blocked.stop();
       expect(sent).toEqual([]);
       // The pane's own category and note came back with the text, not the other editor's.
       await expect(row.locator('select[id^="cat-"]')).toHaveValue('style');
       await expect(row.locator('input[id^="note-"]')).toHaveValue('mín athugasemd');
-      // One message, the refusal's: who saved first, and that the typed text was kept.
-      expect(asked).toHaveLength(1);
-      expect(asked[0]).toContain(UI.refusal.textKept);
+      // One message, the refusal's: who saved first, and that the typed text was kept. A notice in the page (§C307
+      // A2): the save asked nothing.
+      expect(asked).toEqual([]);
+      expect(savedNotices).toHaveLength(1);
+      expect(savedNotices[0]).toContain(UI.refusal.textKept);
       await expect(page.locator('#save-status-text')).toHaveText(UI.save.unsaved(1));
 
       // Endurstilla has nothing of this editor's to reset the pane to on such a row: after its question the
@@ -353,6 +362,7 @@ test.describe('unsaved text in the segment editor is never lost unasked', () => 
     stop();
 
     expect(asked).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
     await expect(waitingRow.locator('.edit-panel')).toHaveClass(/active/);
     await expect(waitingRow.locator('textarea')).toHaveValue(waitingText);
     await expect(savingRow.locator('.edit-panel')).not.toHaveClass(/active/);
@@ -372,6 +382,7 @@ test.describe('unsaved text in the segment editor is never lost unasked', () => 
     await page.locator('#filter-type').selectOption('pending'); // the row has no pending edit
     await expect.poll(() => page.locator('#segments-body tr').count()).toBeLessThan(before);
     expect(asked).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
     await expect(row.locator('.edit-panel')).toHaveClass(/active/);
     await expect(row.locator('textarea')).toHaveValue(text);
     await expect(row.locator('textarea')).toBeVisible();
@@ -442,6 +453,7 @@ test.describe('unsaved text in the segment editor is never lost unasked', () => 
     await expect(row.locator('.edit-panel')).not.toHaveClass(/active/);
     stop();
     expect(asked).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
   });
 
   test('ED-18: text typed while a save is on its way is still there when the answer comes', async ({
@@ -490,6 +502,7 @@ test.describe('unsaved text in the segment editor is never lost unasked', () => 
     stop();
 
     expect(asked).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
     await expect(row.locator('.edit-panel')).toHaveClass(/active/);
     await expect(row.locator('textarea')).toHaveValue(more);
     await expect(page.locator('#save-status-text')).toHaveText(UI.save.unsaved(1));
@@ -585,6 +598,9 @@ test.describe('unsaved text: what leaving rows in place must not break', () => {
     });
     // Marks on the two rows as they are now: a row rebuilt by the reload loses its mark, a row left in place keeps it.
     for (const r of [row, keptRow]) await r.evaluate((tr) => (tr.dataset.before = '1'));
+    // Recorded, not read: the kept row's refusal left a notice on screen, and the same error again would replace it,
+    // leaving the screen as it was.
+    const notices = await recordErrorNotices(page);
     const { asked, stop } = answerDialogs(page, true); // nothing is asked; an OK would have closed the panes before
     const reloaded = backgroundLoads(page);
     await page.evaluate((m) => window.loadModule(m, { force: true }), MODULE);
@@ -592,6 +608,7 @@ test.describe('unsaved text: what leaving rows in place must not break', () => {
     await page.waitForTimeout(300); // the two background re-renders have run
     stop();
     expect(asked).toEqual([]);
+    expect(notices).toEqual([]); // nor an error notice (§C307 A2)
     await expect(row).toHaveAttribute('data-before', '1'); // left in place
     await expect(keptRow).not.toHaveAttribute('data-before', '1'); // rebuilt, its kept text put back
 
@@ -680,6 +697,7 @@ test.describe('unsaved text: what leaving rows in place must not break', () => {
     await reloaded;
     stop();
     expect(asked).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
   });
 
   test('Escape closes the pane it was pressed in, not the first open one', async ({ page }) => {
@@ -700,6 +718,7 @@ test.describe('unsaved text: what leaving rows in place must not break', () => {
     await expect(lowerRow.locator('.edit-panel')).not.toHaveClass(/active/);
     stop();
     expect(asked).toEqual([]); // the lower pane held no change, and the upper one was not asked about
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
     await expect(upperRow.locator('.edit-panel')).toHaveClass(/active/);
     await expect(upperRow.locator('textarea')).toHaveValue(text);
   });
@@ -793,7 +812,8 @@ test.describe('unsaved text: what leaving rows in place must not break', () => {
     stop();
 
     expect(previews).toEqual([]);
-    expect(asked).toEqual(['stub']); // the refusal's own message, and nothing about closing panes
+    expect(asked).toEqual([]); // nothing about closing panes
+    expect(await errorNotices(page)).toEqual(['stub']); // the refusal's own message, in the page (§C307 A2)
     // Any refused save leaves the text in its pane, kept code or not.
     await expect(row.locator('.edit-panel')).toHaveClass(/active/);
     await expect(row.locator('textarea')).toHaveValue(text);
@@ -855,8 +875,11 @@ test.describe('unsaved text: what leaving rows in place must not break', () => {
     // The reload that follows the refusal is held back: the pane is open, its text waits in the hold.
     const gate = await holdReload(page);
     const refusal = answerDialogs(page, true);
+    const noticesBefore = (await errorNotices(page)).length;
     await row.getByRole('button', { name: 'Vista', exact: true }).click();
-    await expect.poll(() => refusal.asked.length).toBe(1);
+    // The refusal says so in the page (§C307 A2), and asks nothing.
+    await expect.poll(async () => (await errorNotices(page)).length).toBe(noticesBefore + 1);
+    expect(refusal.asked).toEqual([]);
     refusal.stop();
     await expect.poll(() => gate.held()).toBe(1);
 
@@ -1330,9 +1353,11 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
     await openModule(page);
     await expect(page.locator('#btn-apply')).toBeEnabled();
     const seen = recordDialogs(page);
+    const notices = await recordErrorNotices(page);
     await page.locator('#btn-apply').click();
     await page.waitForURL(SIGN_IN);
     expect(seen).toEqual([]);
+    expect(notices).toEqual([]); // no error notice either: errors are notices now (§C307 A2)
   });
 
   test('"Vista + Birta" answered 401: no alert (E4)', async ({ page }) => {
@@ -1341,9 +1366,11 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
     await openModule(page);
     await expect(page.locator('#btn-apply-render')).toBeEnabled();
     const seen = recordDialogs(page);
+    const notices = await recordErrorNotices(page);
     await page.locator('#btn-apply-render').click();
     await page.waitForURL(SIGN_IN);
     expect(seen).toEqual([]);
+    expect(notices).toEqual([]); // no error notice either: errors are notices now (§C307 A2)
   });
 
   test('after "stay" at the leave question, the next Vista asks again, and the text typed since is kept (E2)', async ({
@@ -1453,6 +1480,7 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
       if (late) await readUnauthorizedLate(page, 300);
       const save = await holdSaves(page, 401, { error: 'Authentication required' });
       const seen = recordDialogs(page);
+      const notices = await recordErrorNotices(page);
       await row.getByRole('button', { name: 'Vista', exact: true }).click();
       await expect.poll(() => save.posts.length).toBe(1);
       await page.locator('#btn-back').click(); // the text is on its way, so Back asks nothing
@@ -1460,6 +1488,7 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
       save.release();
       await page.waitForURL(SIGN_IN);
       expect(seen).toEqual([]);
+      expect(notices).toEqual([]); // no error notice either: errors are notices now (§C307 A2)
       expect(await draftKeysWith(page, SUFFIX)).not.toEqual([]);
       // Signed in again: the unit brings the text back unasked with the notice of a save that did not go through
       // (keepLeftText, index decision 12).
@@ -1469,6 +1498,7 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
       await expect(back.locator('textarea')).toHaveValue(text);
       await expect(back.locator('.draft-notice[data-notice="REFUSED"]')).toBeVisible();
       expect(seen).toEqual([]);
+      expect(notices).toEqual([]); // no error notice either: errors are notices now (§C307 A2)
     });
   }
 
@@ -1748,9 +1778,11 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
     await expect.poll(() => keptWith(page, SUFFIX)).not.toEqual([]);
     await page.evaluate(() => new Promise((r) => setTimeout(r, 200)));
     expect(await draftKeysWith(page, SUFFIX)).toEqual([]);
-    // As before E1: the queued save still says it will be tried again.
-    expect(seen).toHaveLength(1);
-    expect(seen[0].startsWith(`alert:${UI.common.errorSaving}`)).toBe(true);
+    // As before E1: the queued save still says it will be tried again, in the page (§C307 A2), asking nothing.
+    // (IR-18's own "Vista mistókst" notice is beside it, as before; this counts the editor's.)
+    expect(seen).toEqual([]);
+    const said = (await errorNotices(page)).filter((m) => m.startsWith(UI.common.errorSaving));
+    expect(said).toHaveLength(1);
   });
 
   test('control: a save refused with 400 after its unit was left still says so (E1 changes only a 401)', async ({
@@ -1766,7 +1798,8 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
     await page.locator('#btn-back').click();
     await expect(page.locator('#editor-container')).toBeHidden();
     save.release();
-    await expect.poll(() => seen).toEqual([`alert:${UI.common.errorSaving}stub`]);
+    await expect.poll(() => errorNotices(page)).toEqual([`${UI.common.errorSaving}stub`]); // §C307 A2
+    expect(seen).toEqual([]);
   });
 
   test('control: a save refused with 400 still says so, and the page stays', async ({ page }) => {
@@ -1782,7 +1815,8 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
     );
     const seen = recordDialogs(page);
     await row.getByRole('button', { name: 'Vista', exact: true }).click();
-    await expect.poll(() => seen).toEqual([`alert:${UI.common.errorSaving}stub`]);
+    await expect.poll(() => errorNotices(page)).toEqual([`${UI.common.errorSaving}stub`]); // §C307 A2
+    expect(seen).toEqual([]);
     await expect(page.locator('#editor-container')).toBeVisible();
     expect(page.url()).not.toContain('/api/auth/login');
   });

@@ -1,6 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { errorNotices } = require('./helpers/error-notices');
 
 /**
  * IR-06 (Pass 1 design 2026-12-13): Escape closes the lookup list, then the term box, and only then reaches the pane;
@@ -139,6 +140,7 @@ test.describe('IR-06 Escape order', () => {
     await page.keyboard.press('Escape');
     await expect(popup).not.toHaveClass(/active/);
     expect(dialogs).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
     await expect(textarea).toHaveValue(typed);
     await expect(row.locator('.edit-panel.active')).toHaveCount(1);
 
@@ -163,6 +165,7 @@ test.describe('IR-06 Escape order', () => {
       () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
     );
     expect(dialogs).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
     await expect(row.locator('.edit-panel.active')).toHaveCount(1);
     await expect(overlay).toHaveClass(/active/);
   });
@@ -180,6 +183,7 @@ test.describe('IR-06 Escape order', () => {
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
     expect(dialogs).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
     await expect(row.locator('.edit-panel.active')).toHaveCount(1);
     await expect(row.locator('textarea')).toHaveValue(`${discussRow.is}${SUFFIX}`);
   });
@@ -220,6 +224,7 @@ test.describe('IR-06 Escape order', () => {
     await page.keyboard.press('Escape');
     await expect(row.locator('.edit-panel.active')).toHaveCount(0);
     expect(dialogs).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
     // Closing the pane drops the new note, so the row's green button is offered again.
     await expect(row.locator(ACCEPT)).toBeEnabled();
   });
