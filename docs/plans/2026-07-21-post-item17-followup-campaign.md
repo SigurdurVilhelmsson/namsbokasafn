@@ -102,23 +102,24 @@
   3. `/status`'s heading and the 404 page wait for Phase D. This answers the last question of the 09:20 entry.
   - [USER] added that the Vísindavefur 89909 list was compiled on the initiative of the president of the Icelandic Chemical Society, one of the article's authors. The page itself names no body. The 2026-11-20 decision record is frozen, so this provenance is recorded here.
 - **The data is vefur's, not efni's:** the table reads vefur's hand-written `src/lib/data/elements.ts`, and nothing in efni generates it. Only chemistry declares the table, and `/efnafraedi-2e/vidauki/A` redirects to it, so a reader who opens Appendix A gets this table, not the book's Appendix A figure.
-- **Built:** vefur commit `3c59cf5` on `fix/periodic-table-format-and-names`, from `main` `b4f4f0a`, in its own worktree (`~/dev/repos/namsbokasafn-vefur-periodicfmt`). Local, not pushed.
+- **Built:** vefur commits `3c59cf5` and `ea1e4e6` on `fix/periodic-table-format-and-names`, from `main` `b4f4f0a`, in its own worktree (`~/dev/repos/namsbokasafn-vefur-periodicfmt`). Local, not pushed. `ea1e4e6` makes the e2e name check read the dated list too; it had held lithium's name as a literal.
   - `elements.ts`: a `noStandardWeight` flag on the 34 elements (atomic numbers 43, 61, 84–89 and 93–118), and the 19 names.
   - `elementFormat.ts`: `formatDecimal` and `formatAtomicMass`, `toFixed` or `String` with a comma, no `Intl`.
   - `PeriodicTable.svelte`: the cell, the dialog header, and the Atómmassi, Rafneikvæðni, Bræðslumark, Suðumark and Eðlismassi rows.
   - Two choices the answer left open were built the minimal way, each one line to change: a bracketed mass keeps its " u" in the Atómmassi row (`[98] u`), and the header keeps four places (`1,0080` for hydrogen, stored as 1.008).
 - **No value changed:** every field of all 118 elements, parsed from `main` and from the commit, is identical apart from the 19 names and the 34 flags. Nothing calculates with the mass or searches it.
-- **Test first:** the data, formatter and component tests and two e2e tests failed on `main` for the reasons they name (`98.00`, `1.01`, `Litíum`). The names are checked against a dated copy of the 89909 list, re-fetched live on 2026-12-21 and identical to the census copy of 2026-11-20, so a later change of name is a new dated list, not an edited test. Nine mutants were each caught.
-- **Gate, local, at `3c59cf5`:** lint and `svelte-check` clean; unit 2,119 passed; full e2e 512 passed, 19 skipped and 2 failed, neither this change's:
-  - `pagination.spec.ts:422` timed out at 2 minutes while the SEO session ran Playwright at the same time, and passed twice alone (1.2 minutes).
-  - `print-section.spec.ts:157` fails the same way on `b4f4f0a` (a before-arm build). It reads the local content, which is efni's preview.
-- **With the SEO session's branch** (`20936f0`), merged in a throwaway tree: no conflict; the prerendered `/lotukerfi/` reads `[98]`, `1,01` and `Liþíum` with no script run; both e2e specs, 14 passed.
+- **Test first:** the data, formatter and component tests and two e2e tests failed on `main` for the reasons they name (`98.00`, `1.01`, `Litíum`). The names are checked against a dated copy of the 89909 list, re-fetched live on 2026-12-21 and identical to the census copy of 2026-11-20, so a later change of name is a new dated list, not an edited test. Measured: with the list and the data changed together (a simulated reversal) the unit and e2e tests pass with no test edited, and with the data alone reverted they fail. Nine mutants were each caught.
+- **Gate, local:** the full unit suite passed, and the full e2e suite passed except two tests, neither this change's:
+  - `pagination.spec.ts:422` timed out at its 2-minute limit in the full run, and passed twice alone (1.2 minutes).
+  - `print-section.spec.ts:157` fails the same way on `b4f4f0a` (a before-arm build). It picks its section from the locally synced content, and CI syncs efni's `main` instead, so it was not run on CI's content.
+  - The full suites ran on the working tree before the first commit; lint-staged then reflowed only the JSON list's whitespace. Lint, `svelte-check` and the touched tests were re-run, clean, at `ea1e4e6`.
+- **With the SEO session's branch** (`20936f0`), merged in a throwaway tree: no conflict; the prerendered `/lotukerfi/` reads `[98]`, `1,01` and `Liþíum` with no script run; both e2e specs passed.
 - **Appendix A's names, measured** against the 89909 list (evidence off-repo: `~/.cache/namsbokasafn-audit/2026-12-21-appendix-a-element-names/comparison.json`): the website table had 19 names off the list, the Appendix A figure 24, and the chapter 1 and chapter 18 figures 23 each. → §C245 ④.
 - **Found, not built, for [USER]:**
   - Vefur's category label for the lanthanides is still `Lantaníðar`; the 2026-11-20 rulings and chemistry's glossary have `lanþaníðar`.
   - Six mass numbers differ from the book's Appendix A, left as they are: Tc 98 [97], Db 268 [270], Sg 269 [271], Mt 278 [276], Nh 286 [285], Mc 290 [288].
   - The table's search matches the Icelandic name as written, so the MT's old full form `litíum` no longer finds lithium.
-- **Coordinated with the vefur SEO session:** its branch `fix/seo-lotukerfi-head` (`5ecb46a`, `20936f0`) changes the `/lotukerfi/` route only, not the table's files, and it keeps the table's glossary link (no trailing slash) for itself. Its decision record of 2026-12-21 hands two requests to efni, logged as §C308 and §C309. Nothing in efni's CLAUDE.md needs changing for it: the `/content/` verification rule stands, since its ruling 1 gives those files a canonical header, not a redirect.
+- **Coordinated with the vefur SEO session:** its branch `fix/seo-lotukerfi-head` (`5ecb46a`, `20936f0`) changes the `/lotukerfi/` route only, not the table's files, and it keeps the table's glossary link (no trailing slash) for itself. Its decision record of 2026-12-21 hands two requests to efni, logged as §C308 and §C309. Nothing in efni's CLAUDE.md needs changing for it today: the `/content/` verification rule stands, since its ruling 1 gives those files a canonical header, not a redirect. **Trigger:** when the SEO train deploys (prerendered tool pages, an nginx 301 map), re-read CLAUDE.md's rules for verifying a vefur deploy against it.
 - **Next:**
   - [USER]: when the vefur commit goes out, and on which train; the six masses; the lanthanide label; " u" and the four places; who takes §C245 ④, §C308 and §C309; and the 09:20 list less `/status` and the 404 page.
   - Claude: B2 with B3, on `94908f5ba`, unchanged.
@@ -5491,15 +5492,15 @@
     - **Blocks:** Phase C's plan after a no-go.
 - **Not done:** nothing is built. The handoff's [PR #1048](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1048) is not merged, and this item cites it at `949b03bd2`.
 
-#### §C308 (NEW, 2026-12-21) — efni's rendered pages link to reader pages without the trailing slash, so each link costs a 301; handed to efni by vefur's SEO decision of 2026-12-21, not built
+#### §C308 (NEW, 2026-12-21) — efni's rendered pages link to reader pages without the trailing slash, so a hard load of each costs a 301; handed to efni by vefur's SEO decision of 2026-12-21, not built
 - **From:** vefur's `docs/decisions/2026-12-21-seo-one-address-heads-and-sitemap.md` (on `fix/seo-lotukerfi-head` at `20936f0`, not merged), "What follows", for efni: its content's internal links without the trailing slash belong in its renderer. Vefur counted 270 such links plus 69 to `/vidauki/X` in the deploy lane's build of `1797326145572`.
-- **Measured here, 2026-12-21, on efni `origin/main` `bd9f45107`:** chemistry's committed `05-publication/` (the `mt-preview` track) holds 280 `href`s to `/efnafraedi-2e/…`, and all 280 lack the trailing slash; 69 of them go to `/vidauki/X`. The two counts cover different builds and are not reconciled.
-- **Where:** efni's renderer (`cnxml-render.js`) writes these links; the links vefur's app writes are vefur's own (its plan's item 3).
+- **Measured here, 2026-12-21, on efni `origin/main` `bd9f45107`:** chemistry's committed `05-publication/` (the `mt-preview` track) holds 280 `href`s to `/efnafraedi-2e/…`, and all 280 lack the trailing slash; 69 of them go to `/vidauki/X`. The two counts cover different builds and are not reconciled. Live, 2026-12-21: `/efnafraedi-2e/vidauki/G` answers 301 to `…/G/`, and the slashed address answers 200 (the control).
+- **Where:** `tools/lib/cnxml-elements.js` builds them for `cnxml-render.js` (`/<book>/vidauki/<letter>` and `/<book>/kafli/<NN>/<basename>`, no slash); the links vefur's app writes are vefur's own (its plan's item 3).
 - **Not built.** Owner and timing are [USER]'s.
 
 #### §C309 (NEW, 2026-12-21) — search engines index Ritstjóri: four `ritstjorn.namsbokasafn.is` pages are in Google's index, and nothing in efni sends `noindex`; handed to efni by vefur's SEO decision of 2026-12-21, not built
 - **From:** the same vefur decision record. Its Search Console export lists `/`, `/library`, `/admin` and `/editor` on `ritstjorn.namsbokasafn.is`. Search Console is [USER]'s, so this was not re-measured.
-- **Measured here, 2026-12-21:** no `noindex`, `X-Robots-Tag` or `robots.txt` anywhere in efni's tracked files outside `books/` and `docs/plans/` (`git grep`), and `server/public/` holds only `css/` and `js/`. Whether production's nginx adds such a header was not checked.
+- **Measured here, 2026-12-21, on efni `origin/main` `bd9f45107`:** no `noindex`, `X-Robots-Tag` or `robots.txt` anywhere outside `books/` and `docs/` (`git grep`; the control, `requirePageAuth`, is found), and `server/public/` holds only `css/` and `js/`. Whether production's nginx adds such a header was not checked.
 - **Not built.** Owner and timing are [USER]'s.
 
 #### §C288 (NEW, 2026-12-04) — the book download route keeps two residuals C20 logged and did not fix: a file removed during the walk saves a `.zip` that holds a JSON error, and a disconnect before the handler starts is not seen; lifted from C20, not built
