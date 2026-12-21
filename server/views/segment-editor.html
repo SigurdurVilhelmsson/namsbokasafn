@@ -55,7 +55,7 @@
       .selector-grid select:focus {
         outline: none;
         border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(200, 121, 65, 0.15);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
       }
 
       .selector-grid select:disabled {
@@ -689,7 +689,7 @@
       .edit-panel textarea:focus {
         outline: none;
         border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(200, 121, 65, 0.15);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
       }
 
       /* B-4 marker overlay: backdrop renders highlighted markers behind a
@@ -1197,7 +1197,7 @@
       }
 
       .term-highlight:hover {
-        background: rgba(91, 154, 111, 0.25);
+        background: color-mix(in srgb, var(--success) 25%, transparent);
       }
 
       .term-highlight.proposed {
@@ -1206,7 +1206,7 @@
       }
 
       .term-highlight.proposed:hover {
-        background: rgba(196, 150, 58, 0.25);
+        background: color-mix(in srgb, var(--warning) 25%, transparent);
       }
 
       /* Item 18 — fallback (cross-subject) matches: visibly secondary. Declared
@@ -1381,7 +1381,8 @@
         white-space: pre-wrap;
       }
       .returned-words {
-        color: var(--text-secondary, #444);
+        /* The words an editor reads and judges: body colour, since three tints stack under them (§C307 A3). */
+        color: var(--text-primary);
         margin-bottom: 0.35rem;
         white-space: pre-wrap;
       }

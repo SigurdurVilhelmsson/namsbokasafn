@@ -1158,7 +1158,7 @@ a:focus-visible,
 .form-textarea:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(200,121,65,0.15);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
 }
 
 .form-textarea {
@@ -1211,7 +1211,7 @@ a:focus-visible,
 .search-input-wrapper input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(200,121,65,0.15);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
 }
 
 /* Filters */
@@ -1792,7 +1792,7 @@ a:focus-visible,
   color: white;
   border: none;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(200,121,65,0.35);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 35%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1803,7 +1803,7 @@ a:focus-visible,
 
 .feedback-fab-btn:hover {
   transform: scale(1.05);
-  box-shadow: 0 6px 16px rgba(200,121,65,0.5);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 50%, transparent);
   color: white;
   text-decoration: none;
 }
@@ -1930,7 +1930,7 @@ a:focus-visible,
 
 .dropzone.drag-over {
   border-color: var(--accent);
-  background: rgba(200,121,65,0.08);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
   border-style: solid;
 }
 
@@ -2498,7 +2498,7 @@ a:focus-visible,
 
 .role-preview-select:focus {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(196,150,58,0.2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--warning) 20%, transparent);
 }
 
 /* Review mode banner */
