@@ -93,6 +93,24 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-21, about 22:07 UTC (efni PR #1054, the register's 19:07, 20:55 and 21:10 entries, merged after its CI passed on `ee3ae39dc`) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-21:** push `docs/register-2026-12-21-1050-merged`, open a PR for it, merge it as a merge commit pinned to `ee3ae39dc` once its CI passes, and record it here.
+- **Before the push:**
+  - The tip was `ee3ae39dc`, three commits on `main` `b3689a2a3`, where the branch was cut, and `main` had not moved.
+  - Diffed from the merge base, the branch changes only this file.
+  - A scan of its 98 added lines for the people involved, the law firm, email addresses, fund names and claude.ai addresses found none. Its control phrase was found 7 times.
+- **PR #1054**, pushed at about 21:46 UTC. All checks passed on `ee3ae39dc`: Security Audit, Lint and Tests (the unit and e2e jobs; e2e took 10m26s, and the unit job finished last).
+- **Merged** at 22:06:20 UTC as `052786c02`, pinned with `--match-head-commit`. Its parents are `b3689a2a3` and `ee3ae39dc`, and its tree, `35b9330`, equals the `git merge-tree` prediction. GitHub deleted the branch.
+- **This entry** is on a new branch, `docs/register-2026-12-21-1054-merged`, cut from `052786c02` in the same worktree with no upstream. The merged branch's local copy is deleted, because pushing it again would recreate the PR's branch.
+- **Article 9's text, corroborated (21:10 entry).** [USER] saved Alþingi's PDF of Act 90/2018 (law collection version 158a) in the private folder.
+  - Article 9 there is one paragraph: its opening sentence and points 1 to 6, then Article 10. The reply's quotation from it matches word for word.
+  - Article 2 gives the regulation force of law in Iceland, which is why the reply can cite the regulation's Art. 6(1) directly.
+  - Alþingi's site answers automated requests from this machine with a Cloudflare block (403), at both the current-law and the 158a addresses. The act's text reaches a session only through [USER].
+- **Production's content backup:** `main` was already ahead of production since #1050's merge, and this merge adds to that. The next content-backup run with something to push fails until the next deploy, which picks the stranded commit back up.
+- **Dashboard:** checked; no card names this branch or the PR. Not rolled.
+- **Next:** unchanged: [USER] sends the reply to the lawyer (21:10 entry); the vefur handoff's decisions (20:55 entry); the vefur train (#475–#477, #484–#489); at the next chemistry re-render, the §C308 census (15:20 entry).
+
 ### ⏭ 2026-12-21, about 21:10 UTC (G1.4: the privacy lawyer's review of consent version 4 is in; the school's contact corrects who its data protection officer is; Claude checked item 1a's time logging in the code) — RECORDS NO RULING
 
 - **Asked by [USER] on 2026-12-21:** record the lawyer's reply and the school contact's correction here, without names, and check the time-logging code so [USER] can answer the lawyer's question about item 1a.
