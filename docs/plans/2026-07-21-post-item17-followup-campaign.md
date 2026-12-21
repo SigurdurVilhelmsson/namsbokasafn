@@ -114,7 +114,7 @@
 - **Next:**
   - [USER]: W6 and §7's four questions (§C307); the wordings; A1's items 1 to 5 and A2's items 1 to 7; when A4, A6, A1, A2, A3 and A8 go out as PRs; whether the home page's heading order gets an owner.
   - Claude: B2 with B3, stacked on A8, because both change `segment-editor.html` and stacking avoids a conflict between them.
-- **Dashboard:** rolled to this entry (roll go).
+- **Dashboard:** rolled to this entry (roll go, then roll gp, which adds the home page's headings to [USER]'s list).
 
 ### ⏭ 2026-12-21, about 04:55 UTC (A3's nine items ruled as recommended; A3-7's first two findings become a new Phase A row, A8; the owner the card named for its sixth does not exist, one question for [USER]) — RECORDS A RULING
 
