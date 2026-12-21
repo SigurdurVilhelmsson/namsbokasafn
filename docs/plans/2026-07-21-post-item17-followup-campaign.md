@@ -93,10 +93,22 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-21, about 17:48 UTC (efni PR #1053, §C310's JSON 404 for an unknown `/api` path, merged after its CI passed; its worktree removed) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-21:** push `fix/c310-api-404-json` and open a PR; when its CI passes, merge it as a merge commit pinned to `e35f6fd2a`, remove the `-c310` worktree, and record it here.
+- **Pushed and opened** at about 17:34 UTC as [efni PR #1053](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1053). `main` was still `a4ac94149`, the branch's base.
+- **CI:** GitHub scheduled three workflow runs, and all four checks passed on `e35f6fd2a`: audit, lint, e2e and test. Documentation Check and Validate Status Files did not run. The five changed files are under `server/index.js`, `server/middleware/`, `server/__tests__/` and `server/e2e/`, which neither workflow's path filter covers; the merge script checked that list before merging. `docs:check` passed locally (17:31 entry). The checks were re-read in the same command as the merge, with checks that the head was still `e35f6fd2a` and `main` still `a4ac94149`.
+- **Merged** at 17:47:13 UTC as `5b55c0c3d` (`gh pr merge 1053 --merge --match-head-commit` with the full sha). Its parents are `a4ac94149` and `e35f6fd2a`, and `main`'s tree equals the `git merge-tree` prediction (`5545fe8`). GitHub deleted the remote branch.
+- **Not deployed.** It takes effect at the next efni deploy, together with §C309 and #1051's server side. **The check on deploy day:** `curl -s -D - https://ritstjorn.namsbokasafn.is/api/nope` should answer 404 with `content-type: application/json` and the message `Endpoint GET /api/nope not found`. Before, it answered `text/html` (16:37 entry).
+- **Prod's content backup:** this merge moves `main` further ahead of the production checkout; the next content-backup push still waits for the next deploy.
+- **Worktree removed:** `~/dev/repos/namsbokasafn-efni-c310` (2.8 GB), after checks: nothing uncommitted, untracked or stashed, no symlink outside `node_modules`, no process in it, no test server still listening. Its ignored files were the session's own test output, and none was opened: the browser suite's fixture-seeded `e2e-*.db`, the unit suite's bootstrap `sessions.db`, `server/test-results/`, both `node_modules` trees and the hook scaffolding. Plain `git worktree remove`; the local branch was deleted after checking that `e35f6fd2a` is on `origin/main`.
+- **Next:** [USER]: an efni deploy (§C309, §C310 and #1051's server side, and the backup delay); the vefur train (#475–#477, #484–#489). At the next chemistry re-render: the §C308 census (15:20 entry).
+- **Dashboard:** rolled to this entry (roll he).
+
 ### ⏭ 2026-12-21, about 17:31 UTC (§C310 built in efni, local `e35f6fd2a`: an unknown `/api` path gets the JSON 404) — RECORDS NO RULING
 
 - **Asked by [USER] on 2026-12-21:** build §C310 test-first, so an unknown `/api/…` path gets `index.js`'s JSON 404 instead of the views router's HTML page, on a new branch in its own worktree; commit locally, don't push.
-- **Built:** efni `fix/c310-api-404-json`, commit `e35f6fd2a` on `origin/main` `a4ac94149` (#1052's merge), worktree `~/dev/repos/namsbokasafn-efni-c310`. **Not pushed;** the branch tracks nothing, because its upstream was unset when it was cut.
+- **Built:** efni `fix/c310-api-404-json`, commit `e35f6fd2a` on `origin/main` `a4ac94149` (#1052's merge), worktree `~/dev/repos/namsbokasafn-efni-c310`. **Not pushed;** the branch tracks nothing, because its upstream was unset when it was cut. ✏️ *Pushed later the same day as efni PR #1053 and merged at 17:47 UTC (`5b55c0c3d`), not deployed. → ⏭ 2026-12-21, about 17:48 UTC.*
   - **`server/middleware/apiNotFound.js`:** the handler moved out of `index.js` first, unchanged, so a test can mount the real one (`errorHandler`'s precedent), then fixed.
   - **A second defect, found by a probe before the build:** the message was built from `req.path`, which Express sets to `/` under `app.use('/api/*path', …)`. Once reachable, every API client would have read "Endpoint GET / not found". It now names the path from `req.originalUrl`, without the query string.
   - **`server/index.js`:** mounts the handler below every API route (the `API_MOUNTS` loop, `/api/health` and `/api`) and above the views router. The literal `app.use('/api/*path'` is kept, which `researchConsentRoutes.test.js` pins.
@@ -110,7 +122,7 @@
   - `npm test` (809 files), `npm run lint`, `npm run format:check` and `npm run docs:check` pass, and the tree was unchanged after `docs:check`. This spec and §C309's ran locally against the booted server; the rest of the browser suite is left to CI. CI's Documentation Check will not run for this change: its paths are `tools/`, `server/routes/` and `scripts/`, which is why it was run here.
 - **Client code checked:** the only client reading a 404 body is the segment editor's `SUGGESTION_UNKNOWN` check, which comes from a known route.
 - **Where it takes effect:** at the next efni deploy, once pushed and merged. Not deployed.
-- **Next:** [USER]: whether to push `e35f6fd2a` as a PR; an efni deploy, which ships it with §C309 and #1051's server side; the vefur train (#475–#477, #484–#489).
+- **Next:** [USER]: whether to push `e35f6fd2a` as a PR (✏️ *pushed and merged as #1053 → ⏭ 2026-12-21, about 17:48 UTC*); an efni deploy, which ships it with §C309 and #1051's server side; the vefur train (#475–#477, #484–#489).
 - **Dashboard:** rolled to this entry (roll hd).
 
 ### ⏭ 2026-12-21, about 17:04 UTC (efni PR #1052, §C309's `X-Robots-Tag: noindex`, merged after its CI passed; its worktree removed) — RECORDS NO RULING
@@ -5660,7 +5672,7 @@
 #### §C310 (NEW, 2026-12-21) — an unknown `/api/…` path gets the HTML 404 page, not the JSON 404 `index.js` intends; found while building §C309, not built
 - **Measured 2026-12-21:** live `GET /api/nope` on `ritstjorn.namsbokasafn.is` answers 404 with `content-type: text/html`. In code, `server/routes/views.js` ends in a catch-all `router.use` that answers every unmatched path with the HTML 404 page. `server/index.js` mounts that router at `/` before its `app.use('/api/*path', …)` JSON handler, which therefore never runs.
 - **Consumers:** no code reads the JSON body. `availableEndpoints` and its message appear only in the research tests' own app (`server/__tests__/helpers/researchApp.cjs`), which mounts its own copy; vefur has none (searched read-only). ✏️ *That copy now mounts the real handler (`e35f6fd2a`) → ⏭ 2026-12-21, about 17:31 UTC.*
-- **Not built.** Owner and timing are [USER]'s. Low stakes: an API client gets a 404 either way, only not as JSON. ✏️ *Built the same day, local `e35f6fd2a` on `fix/c310-api-404-json`, not pushed; it also fixes the handler's message, which named no path. → ⏭ 2026-12-21, about 17:31 UTC.*
+- **Not built.** Owner and timing are [USER]'s. Low stakes: an API client gets a 404 either way, only not as JSON. ✏️ *Built the same day, local `e35f6fd2a` on `fix/c310-api-404-json`, not pushed; it also fixes the handler's message, which named no path. → ⏭ 2026-12-21, about 17:31 UTC.* ✏️ *Merged as efni PR #1053 (`5b55c0c3d`) at 17:47 UTC; not deployed. → ⏭ 2026-12-21, about 17:48 UTC.*
 - **Recorded in:** ⏭ 2026-12-21, about 16:37 UTC.
 
 #### §C288 (NEW, 2026-12-04) — the book download route keeps two residuals C20 logged and did not fix: a file removed during the walk saves a `.zip` that holds a JSON error, and a disconnect before the handler starts is not seen; lifted from C20, not built
