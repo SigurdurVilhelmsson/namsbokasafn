@@ -93,6 +93,26 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-21, about 17:31 UTC (§C310 built in efni, local `e35f6fd2a`: an unknown `/api` path gets the JSON 404) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-21:** build §C310 test-first, so an unknown `/api/…` path gets `index.js`'s JSON 404 instead of the views router's HTML page, on a new branch in its own worktree; commit locally, don't push.
+- **Built:** efni `fix/c310-api-404-json`, commit `e35f6fd2a` on `origin/main` `a4ac94149` (#1052's merge), worktree `~/dev/repos/namsbokasafn-efni-c310`. **Not pushed;** the branch tracks nothing, because its upstream was unset when it was cut.
+  - **`server/middleware/apiNotFound.js`:** the handler moved out of `index.js` first, unchanged, so a test can mount the real one (`errorHandler`'s precedent), then fixed.
+  - **A second defect, found by a probe before the build:** the message was built from `req.path`, which Express sets to `/` under `app.use('/api/*path', …)`. Once reachable, every API client would have read "Endpoint GET / not found". It now names the path from `req.originalUrl`, without the query string.
+  - **`server/index.js`:** mounts the handler below every API route (the `API_MOUNTS` loop, `/api/health` and `/api`) and above the views router. The literal `app.use('/api/*path'` is kept, which `researchConsentRoutes.test.js` pins.
+  - **`server/__tests__/helpers/researchApp.cjs`:** mounts the real handler in place of its copy, which carried the same `req.path` message. Both research suites that use it pass.
+  - **Out of scope, unchanged:** a bare `POST /api` is not matched by `'/api/*path'` and still gets the HTML page. `/api` and `/api/` still reach the info route, and `/apix` the HTML page (probe).
+- **Test-first:**
+  - `server/__tests__/apiNotFound.test.js` runs the real handler and the real views router in a real app over a socket, in `index.js`'s order, beside a control app in the old order that answers HTML. Every case is a 404 either way, so the checks read the content type and the parsed body. It also checks, line-anchored on `index.js`'s source, that the mount sits below every API route and above the views router.
+  - `server/e2e/api-404-json.spec.js` asks the booted server for a GET, a POST and a nested path with a query. Its controls: a page path still gets the HTML page, and `/api`, the health check and a known route signed out (401) still answer.
+  - **Red:** 4 unit tests (3 on the message, 1 on the order) and 3 e2e tests (each getting `text/html`), with every control passing.
+  - **Mutants:** four, each failing both layers. Leaving the handler below the views router fails the order check and the 3 API cases. Moving it above the API routers fails the order check, the health and signed-out controls, and 2 of §C309's cases. The message back on `req.path` fails 3 per layer; keeping the query fails 1. Every file was restored from a golden copy and checked with `cmp`.
+  - `npm test` (809 files), `npm run lint`, `npm run format:check` and `npm run docs:check` pass, and the tree was unchanged after `docs:check`. This spec and §C309's ran locally against the booted server; the rest of the browser suite is left to CI. CI's Documentation Check will not run for this change: its paths are `tools/`, `server/routes/` and `scripts/`, which is why it was run here.
+- **Client code checked:** the only client reading a 404 body is the segment editor's `SUGGESTION_UNKNOWN` check, which comes from a known route.
+- **Where it takes effect:** at the next efni deploy, once pushed and merged. Not deployed.
+- **Next:** [USER]: whether to push `e35f6fd2a` as a PR; an efni deploy, which ships it with §C309 and #1051's server side; the vefur train (#475–#477, #484–#489).
+- **Dashboard:** rolled to this entry (roll hd).
+
 ### ⏭ 2026-12-21, about 17:04 UTC (efni PR #1052, §C309's `X-Robots-Tag: noindex`, merged after its CI passed; its worktree removed) — RECORDS NO RULING
 
 - **Asked by [USER] on 2026-12-21:** push `fix/c309-noindex-header` and open a PR; when its CI passes, merge it as a merge commit pinned to `2a0ea3bc9`, remove the `-c309` worktree, and record it here.
@@ -102,7 +122,7 @@
 - **Not deployed.** The header goes live at the next efni deploy; search engines then drop the pages as they recrawl them. **The check on deploy day:** `curl -sI` on the six paths of the 16:37 entry should show `x-robots-tag: noindex`. Read `/login` first: the four indexed pages answer a signed-out crawler with a redirect there.
 - **Prod's content backup:** this merge, like #1051's, moves `main` further ahead of the production checkout. The next content-backup push waits for the next deploy (CLAUDE.md § Content delivery).
 - **Worktree removed:** `~/dev/repos/namsbokasafn-efni-c309` (2.8 GB), after checks: nothing uncommitted, untracked or stashed, no symlink outside `node_modules`, no process in it, no test server still listening. Its ignored files were the session's own test output, and none was opened: the browser suite's fixture-seeded `e2e-*.db`, the unit suite's bootstrap `sessions.db`, `server/test-results/`, both `node_modules` trees and the hook scaffolding. Plain `git worktree remove`; the local branch was deleted after checking that `2a0ea3bc9` is on `origin/main`.
-- **Next:** [USER]: an efni deploy, which ships §C309 and #1051's server side and clears the content-backup delay; the vefur train (#475–#477, #484–#489); §C310 when wanted. At the next chemistry re-render: the §C308 census (15:20 entry).
+- **Next:** [USER]: an efni deploy, which ships §C309 and #1051's server side and clears the content-backup delay; the vefur train (#475–#477, #484–#489); §C310 when wanted (✏️ *built, local `e35f6fd2a` → ⏭ 2026-12-21, about 17:31 UTC*). At the next chemistry re-render: the §C308 census (15:20 entry).
 - **Dashboard:** rolled to this entry (roll hc).
 
 ### ⏭ 2026-12-21, about 16:37 UTC (§C309 built in efni, local `2a0ea3bc9`: Ritstjóri sends `X-Robots-Tag: noindex` on every response) — RECORDS NO RULING
@@ -5639,8 +5659,8 @@
 
 #### §C310 (NEW, 2026-12-21) — an unknown `/api/…` path gets the HTML 404 page, not the JSON 404 `index.js` intends; found while building §C309, not built
 - **Measured 2026-12-21:** live `GET /api/nope` on `ritstjorn.namsbokasafn.is` answers 404 with `content-type: text/html`. In code, `server/routes/views.js` ends in a catch-all `router.use` that answers every unmatched path with the HTML 404 page. `server/index.js` mounts that router at `/` before its `app.use('/api/*path', …)` JSON handler, which therefore never runs.
-- **Consumers:** no code reads the JSON body. `availableEndpoints` and its message appear only in the research tests' own app (`server/__tests__/helpers/researchApp.cjs`), which mounts its own copy; vefur has none (searched read-only).
-- **Not built.** Owner and timing are [USER]'s. Low stakes: an API client gets a 404 either way, only not as JSON.
+- **Consumers:** no code reads the JSON body. `availableEndpoints` and its message appear only in the research tests' own app (`server/__tests__/helpers/researchApp.cjs`), which mounts its own copy; vefur has none (searched read-only). ✏️ *That copy now mounts the real handler (`e35f6fd2a`) → ⏭ 2026-12-21, about 17:31 UTC.*
+- **Not built.** Owner and timing are [USER]'s. Low stakes: an API client gets a 404 either way, only not as JSON. ✏️ *Built the same day, local `e35f6fd2a` on `fix/c310-api-404-json`, not pushed; it also fixes the handler's message, which named no path. → ⏭ 2026-12-21, about 17:31 UTC.*
 - **Recorded in:** ⏭ 2026-12-21, about 16:37 UTC.
 
 #### §C288 (NEW, 2026-12-04) — the book download route keeps two residuals C20 logged and did not fix: a file removed during the walk saves a `.zip` that holds a JSON error, and a disconnect before the handler starts is not seen; lifted from C20, not built
