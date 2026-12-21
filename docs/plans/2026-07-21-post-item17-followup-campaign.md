@@ -100,6 +100,7 @@
   - Headings use the body's sans. The logo keeps its serif and, in the light theme, its rust.
   - Reading text is 16 px: the segment text in both columns, the edit box and its preview. Other text stays 14 px. The preview now breaks a long word, as the segment text does: at 16 px a long link in it widened its column.
   - Not touched: the dark theme's colours, and the login and 404 pages, which carry dark colours of their own (Phase D).
+  - A follow-up commit, `2d716cc44`, sits on `1e392ea69`; see **Follow-up** below.
 - **Measured with axe-core 4.14.1**, loaded by path for the runs and not added as a dependency. Chromium, light theme, unit m68667 (efnafraedi-2e 1.2). Colour-contrast failures, before A3 and after:
   - the editor as admin at 1280 × 900: at rest 434 → 0; with an edit pane open 434 → 0; with an error notice on screen 434 → 0; at 390 × 844, 427 → 0;
   - the editor as a default editor, read-only with A1's banner on screen: 214 → 0;
@@ -110,10 +111,17 @@
   - `npm test`, lint, the format check, `docs:check`, the full browser suite and the B1 calibration pass on `1e392ea69`.
 - **What else the runs found:**
   - The first full browser run also failed `unsaved-text`'s V1 control at line 1720 once: a draft key was left after a save answered before the sign-in expired. It did not come back: 4 of 4 alone, in both later full runs, and in three copies within one run of its whole file. What the failure showed is kept with A3's evidence in `~/.cache/namsbokasafn-audit/2026-12-21-a3-palette/`.
-  - **`--repeat-each` cannot repeat `unsaved-text`:** ED-05 (line 515) is not repeat-safe. Its first copy's save stays in the test database, so its later copies fail, alone too.
+  - **ED-05 (`unsaved-text` line 515) cannot be repeated in parallel, and the cause this entry first gave was wrong.** It said a first copy's save stays in the test database. Logged copies show otherwise: with `--repeat-each=3` the three copies ran at once and all chose the same row, so their saves interleaved. One such run failed two copies and another failed none. With `--workers=1` all three passed, each on that same row, because the file's `afterEach` deletes the edit rows ED-05 writes. So the copies share one row, and one copy's clean-up can delete it under another. The three failures seen earlier (a stale tab's save answered 200, `STALE_DISPLAYED` where `UNSEEN_EDIT` was expected, and a 400) fit that; the log shows the shared row, not which copy deleted what. A full suite runs ED-05 once, so it is not exposed there.
+- **Follow-up (commit `2d716cc44` on `1e392ea69`, local), after a review asked what the instruments could not see:**
+  - **Ten declarations copied a dark-theme colour as a literal:** five focus rings, the feedback button's two shadows and a drop zone (the accent's rust), and two term hovers (warning, success). In the light theme they drew rust focus rings on a blue page. Each now mixes its own token, which draws the same pixels in the dark theme. `themeColourCopies.test.js` pins the property that no declaration copies a theme colour, and `a3-legibility.spec.js` checks that the edit box's focus ring is the theme's accent, in light and in dark.
+  - **Three states no run had drawn were measured:** an edit box with marker chips; rows with a pending edit and its category, a returned edit and one in discussion; and the discussion window. The returned row's proposed words failed, grey on three stacked tints at 4.03:1 and 4.11:1. They now use the body text colour, and `lightThemeContrast.test.js` checks that stack from the rules. All eight states now show 0 contrast failures, against 155 to 434 before A3 (the discussion window: 0 before and after).
+  - The primary button's text is #faf7f2, not white; the contrast test now reads it from the rule.
+  - **Left as they are:** the marker chips' peach and blue, which are theme-free and a real choice, so they are item 9 on the page; the two-tab warning banner (`tabGuard.js`), a fixed amber at 5.0:1 with white; and four fallbacks whose tokens no theme declares (`--danger-subtle`, `--border-default`, `--border-light`, `--text`), so they are drawn in both themes. They pass in the light theme and go with the dark-theme pass. **Not measured:** a row with a term warning (no unit used had one), and a struck-out word in a returned row (calculated only).
+  - Four mutants, each caught. The gate passed on `2d716cc44`, the format check after one formatting fix in the new test.
 - **The pace, for W6, by the clock:** A3: 01:19:30 to 02:56:39 UTC, about 1⅔ hours, against §C307's size of 2. The first commit was at 02:15:22; the review and the amend took the rest.
   - The full suites took about 71 minutes of it, timed: a first browser run (13 minutes; it found the column the preview widened), the gate (26 minutes), and the gate again after the amend, with the `unsaved-text` repeats (32 minutes). The axe runs, the single-spec runs and the mutant rounds were not timed.
-- **For [USER]: a page,** "A3: the new light theme, to rule on" (https://claude.ai/artifact/396RTZCc51kK14qXNuMtA6). Pictures before and after, then eight cards, each with a choice that saves; no saved document, or a choice of "?", means open. In short:
+  - The follow-up: 03:10 to about 04:00 UTC, of which its gate took 25 minutes (03:26 to 03:51).
+- **For [USER]: a page,** "A3: the new light theme, to rule on" (https://claude.ai/artifact/396RTZCc51kK14qXNuMtA6). Pictures before and after, then nine cards, each with a choice that saves; no saved document, or a choice of "?", means open. In short:
   1. **Nine colour values are mine, not the handoff's** (page, panel and card steps, hover, strong border, the accent's hover, the three status colours). **Recommended: keep.**
   2. **Info has the accent's blue,** so in the category legend Hugtök and Stíll are one colour; each label still carries its word. **Recommended: keep, and let B5 settle the categories.**
   3. **Three category labels use the status colours,** which the handoff keeps for status. **Recommended: leave them to B5.**
@@ -122,10 +130,11 @@
   6. **The logo keeps rust and serif.** **Recommended: keep.**
   7. **Six findings axe made that are not about colour.** No main landmark and one heading out of order have no owner; the theme button's name (B6); the x₂ and x² buttons' names, which A4 gave them (leave); the change-category list, labelled only by its title (B5); the track list's missing name (o28's line). **Recommended: those owners, and a small row of its own for the first two.**
   8. **Layout:** at 1280 × 900 the first row starts at 1015 px for an admin and 799 px for an editor; at 390 px the page is 412 px wide (436 before A3). **Recommended owners: B1 and B2.**
+  9. **The marker chips in the edit box stay peach and blue** (added after the follow-up's sweep; the same in both themes, 14.0:1 and 5.6:1). **Recommended: keep.**
 - **Next:**
   - [USER]: W6 and §7's four questions (§C307); the wordings; A1's items 1 to 5, A2's items 1 to 7 and A3's page; when A4, A6, A1, A2 and A3 go out as PRs.
   - Claude: B2 with B3, stacked on A3.
-- **Dashboard:** rolled to this entry (roll gm).
+- **Dashboard:** rolled to this entry (roll gm); the follow-up changes nothing it shows.
 
 ### ⏭ 2026-12-21, after midnight (§C307 A2 built locally and stacked on A1, without its `fetchJson` half; every check passes on it) — RECORDS NO RULING
 
