@@ -93,6 +93,24 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-21, about 16:37 UTC (§C309 built in efni, local `2a0ea3bc9`: Ritstjóri sends `X-Robots-Tag: noindex` on every response) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-21:** build §C309 test-first, so the efni server sends `X-Robots-Tag: noindex` on every response, on a new branch in its own worktree; commit locally, don't push.
+- **Built:** efni `fix/c309-noindex-header`, commit `2a0ea3bc9` on `origin/main` `8b94fed8c` (#1051's merge), worktree `~/dev/repos/namsbokasafn-efni-c309`. **Not pushed:** nothing of it is on GitHub. The branch tracks `origin/main` only because it was cut from it.
+  - **`server/middleware/noindex.js`** sets the header, with exactly the ruled value. **`server/index.js`** mounts it directly after helmet, above every route, static file and handler. Every response Express sends therefore carries it: pages, redirects, static files and their 304s, JSON, errors, 404s and preflights. No `robots.txt` block, as ruled.
+  - **Not covered, by design:** a response nginx makes itself (its port-80 redirect, a 502 while the server restarts, a 413 over its body limit) never reaches the server.
+- **Measured live before the build** (§C309's open question, whether nginx already sends such a header): six paths on `ritstjorn.namsbokasafn.is` carry no `X-Robots-Tag`: `/login` 200, `/` 302, `/api/health` 200, `/css/` 404, `/api/nope` 404 and `/robots.txt` 404. Each carries helmet's `Content-Security-Policy`, so each came from the server through nginx. This is the before-arm for the deploy-day check: the same six requests with `curl -sI` should then show `x-robots-tag: noindex`.
+- **Test-first:**
+  - `server/__tests__/noindexHeader.test.js` runs the real middleware in a small real app over a socket through nine kinds of response. Each has its status as a control and sits beside a control app without the middleware, which sends none. The file also checks that `index.js` mounts it above every other `app.use` and `app.get`. The 304 is sent with `node:http`: `fetch` follows the Fetch standard and adds `Cache-Control: no-cache` to a request carrying `If-None-Match`, so the server rightly answered 200. The control caught that.
+  - `server/e2e/noindex-header.spec.js` asks the booted server, signed out, for twelve kinds of response, with redirects not followed. It is the only test that sees `index.js`'s real wiring.
+  - **Red:** 11 unit and 12 e2e tests failed on the header, with their status controls passing.
+  - **Mutants:** five, each failing both layers. Moving the mount below `express.static` fails 3 e2e cases (the static files and the 304); mounting at the views router fails 7; removing the mount fails 12; `noindex, nofollow` fails 12; GET only fails the POST and the preflight. Every file was restored from a golden copy and checked with `cmp`.
+  - `npm test`, `npm run lint` and `npm run format:check` pass. The new spec ran locally against the booted server, and the tree was unchanged after its setup and teardown. The rest of the browser suite is left to CI.
+- **Out of scope, logged for triage (not a ruling, not built):** the JSON 404 for an unknown `/api/…` path is unreachable. `server/routes/views.js` ends in a catch-all `router.use` that answers 404 with the HTML page, and `index.js` mounts that router at `/` before its own `app.use('/api/*path', …)` handler. So an API client gets an HTML 404 where the code intends JSON. Evidence: the code, and the live `/api/nope` above (`content-type: text/html`). Nothing found depends on it.
+- **Where it takes effect:** at the next efni deploy, once pushed and merged. Not deployed.
+- **Next:** [USER]: whether to push `2a0ea3bc9` as a PR; an efni deploy, which ships it and #1051's server side and clears the content-backup delay (16:03 entry); the vefur train (#475–#477, #484–#489).
+- **Dashboard:** rolled to this entry (roll hb).
+
 ### ⏭ 2026-12-21, about 16:03 UTC (efni PR #1051, §C308's reader-link slash, merged after its CI passed; its worktree removed) — RECORDS NO RULING
 
 - **Asked by [USER] on 2026-12-21:** push `fix/c308-reader-links-trailing-slash` and open a PR; when its CI passes, merge it as a merge commit pinned to `22fca7140`, remove the `-c308` worktree, and record it here.
@@ -102,7 +120,7 @@
 - **Where it takes effect:** wherever the renderer next runs. That is the next chemistry re-render and sync (the route ruled at 12:48, ruling 6), and the production server's own publish ("Vista + Birta") once efni is next deployed. Neither has happened, so readers still get unslashed links. **Not deployed.**
 - **Prod's content backup:** this merge moved `main` ahead of the production checkout. Per CLAUDE.md § Content delivery, the next content-backup tick with something to push will be rejected until the next deploy re-bases it. The delay is bounded and nothing is lost.
 - **Worktree removed:** `~/dev/repos/namsbokasafn-efni-c308` (2.8 GB), after checks: nothing uncommitted, untracked or stashed, no symlink outside `node_modules`, no process in it. The ignored files were both `node_modules` trees, the hook scaffolding, and a 40 KB `pipeline-output/sessions.db` that the suite's fresh-clone bootstrap created after checkout; it held no content. Plain `git worktree remove`; the local branch was deleted after checking that `22fca7140` is on `origin/main`.
-- **Next:** [USER]: the vefur train (#475–#477, #484–#489); an efni deploy when wanted, which also clears the backup delay above; §C309 when [USER] says. At the next chemistry re-render: the §C308 census (15:20 entry).
+- **Next:** [USER]: the vefur train (#475–#477, #484–#489); an efni deploy when wanted, which also clears the backup delay above; §C309 when [USER] says (✏️ *built, local `2a0ea3bc9` → ⏭ 2026-12-21, about 16:37 UTC*). At the next chemistry re-render: the §C308 census (15:20 entry).
 - **Dashboard:** rolled to this entry (roll ha).
 
 ### ⏭ 2026-12-21, about 15:20 UTC (the six other mass numbers kept; §C308 built in efni, local `22fca7140`) — RECORDS RULING
@@ -5604,8 +5622,8 @@
 
 #### §C309 (NEW, 2026-12-21) — search engines index Ritstjóri: four `ritstjorn.namsbokasafn.is` pages are in Google's index, and nothing in efni sends `noindex`; handed to efni by vefur's SEO decision of 2026-12-21, not built
 - **From:** the same vefur decision record. Its Search Console export lists `/`, `/library`, `/admin` and `/editor` on `ritstjorn.namsbokasafn.is`. Search Console is [USER]'s, so this was not re-measured.
-- **Measured here, 2026-12-21, on efni `origin/main` `bd9f45107`:** no `noindex`, `X-Robots-Tag` or `robots.txt` anywhere outside `books/` and `docs/` (`git grep`; the control, `requirePageAuth`, is found), and `server/public/` holds only `css/` and `js/`. Whether production's nginx adds such a header was not checked.
-- **Not built.** Owner and timing are [USER]'s. ✏️ *Ruled 2026-12-21: an `X-Robots-Tag: noindex` header on every Ritstjóri response, test-first, shipped with the next efni deploy; no `robots.txt` block. → ⏭ 2026-12-21, about 12:48 UTC.*
+- **Measured here, 2026-12-21, on efni `origin/main` `bd9f45107`:** no `noindex`, `X-Robots-Tag` or `robots.txt` anywhere outside `books/` and `docs/` (`git grep`; the control, `requirePageAuth`, is found), and `server/public/` holds only `css/` and `js/`. Whether production's nginx adds such a header was not checked. ✏️ *Checked the same day: six live paths carry none → ⏭ 2026-12-21, about 16:37 UTC.*
+- **Not built.** Owner and timing are [USER]'s. ✏️ *Ruled 2026-12-21: an `X-Robots-Tag: noindex` header on every Ritstjóri response, test-first, shipped with the next efni deploy; no `robots.txt` block. → ⏭ 2026-12-21, about 12:48 UTC.* ✏️ *Built the same day, local `2a0ea3bc9` on `fix/c309-noindex-header`, not pushed; live after the next efni deploy. → ⏭ 2026-12-21, about 16:37 UTC.*
 
 #### §C288 (NEW, 2026-12-04) — the book download route keeps two residuals C20 logged and did not fix: a file removed during the walk saves a `.zip` that holds a JSON error, and a disconnect before the handler starts is not seen; lifted from C20, not built
 - **Lifted from C20's "🆕 Residual logged, NOT fixed here" and "🆕 Pre-existing, logged not fixed" lines**, so they survive C20's move to the closed-items archive.
