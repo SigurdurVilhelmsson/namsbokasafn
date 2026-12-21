@@ -208,8 +208,10 @@
 
     contentArea.appendChild(topbar);
 
-    // 6. Create page-main wrapper and move main's children into it
-    const pageMain = document.createElement('div');
+    // 6. Create the page's main landmark and move the view's content into it. Step 8 replaces the
+    //    view's own <main> with the shell, so this element is the only main landmark the page has
+    //    (§C307 A8). It holds the page's content only: the menu and the top bar stay outside it.
+    const pageMain = document.createElement('main');
     pageMain.className = main.classList.contains('page-wide')
       ? 'page-main page-main-wide'
       : 'page-main';
