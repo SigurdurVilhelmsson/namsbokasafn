@@ -93,6 +93,18 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-21, about 19:07 UTC (efni PR #1050, the register's entries of 2026-12-20 and 2026-12-21, merged after its CI passed on its second head) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-21:** push `fe3c248dd` and `0a45fe4f4` to #1050; when its CI passes, merge it as a merge commit pinned to `0a45fe4f4`, and record it here.
+- **Pushed** at about 18:47 UTC, a fast-forward from `543d41af8` to `0a45fe4f4`. The PR's description now also covers the deploy entry and the first CI failure. `main` was still `5b55c0c3d`.
+- **CI:** GitHub scheduled three workflow runs, and all four checks passed on `0a45fe4f4`: audit, lint, e2e and test. The `test` job that failed at `543d41af8` passed. Documentation Check and Validate Status Files did not run: the PR changes only this register, under `docs/plans/`, which neither workflow's path filter covers.
+- **The merge script's file check stopped it once, wrongly.** Its first version diffed `main`'s tip against the head (two dots). This branch was cut from `bd9f45107`, so that list also held the 15 files #1051–#1053 brought to `main`, and the script stopped before merging. The PR's own change is the diff from the merge base (three dots): this one file. The merge ran on the corrected check, which re-read the checks, the head and `main` in the same command.
+- **Merged** at 19:06:28 UTC as `b3689a2a3` (`gh pr merge 1050 --merge --match-head-commit` with the full sha). Its parents are `5b55c0c3d` and `0a45fe4f4`, and `main`'s tree equals the `git merge-tree` prediction (`c42d096`). GitHub deleted the remote branch.
+- **No deploy needed:** it changes only this register. **Prod's content backup:** this merge puts `main` one docs merge ahead of production, which the 18:45 checks put at `5b55c0c3d`. The next content tick with something to push is rejected until the next deploy re-bases it (CLAUDE.md § Content delivery); nothing is lost.
+- **Where the register continues:** this entry is on `docs/register-2026-12-21-1050-merged`, cut from `main` `b3689a2a3` in the same worktree (`~/dev/repos/namsbokasafn-efni-regd2`), with its upstream unset. Local, not pushed. The merged branch's local copy was deleted after checking that `0a45fe4f4` is on `origin/main`.
+- **Next:** [USER]: the vefur train (#475–#477, #484–#489). At the next chemistry re-render: the §C308 census (15:20 entry).
+- **Dashboard:** rolled to this entry (roll hg).
+
 ### ⏭ 2026-12-21, about 18:45 UTC (efni deployed by [USER]: §C309's `noindex` and §C310's JSON 404 checked live; PR #1050's CI failed on a claude.ai link, fixed locally, not merged) — RECORDS NO RULING
 
 - **Reported by [USER] at about 18:25 UTC:** "I've run deploy on the prod server."
@@ -106,10 +118,10 @@
   - **Asked by [USER] at about 18:23 UTC:** push this branch and open a PR; when its CI passes, merge it as a merge commit pinned to its head `543d41af8`, and record it here.
   - The branch already had a PR, #1050, open since 2026-12-20 with the branch's first entry. The push, at about 18:25 UTC, brought it to `543d41af8`, and its title and description were rewritten to cover the 30 entries now on it.
   - **CI failed.** audit, lint and e2e passed. `test` failed one test of 17,067: `tools/__tests__/no-claude-ai-links.test.js` found the A3 review page's claude.ai address at line 390, which `d4cd79f59` (the 03:06 entry) wrote. Every register commit on this branch ran `npm run docs:check`, and none ran that test, which has guarded the tree since 2026-12-11.
-  - **Not merged:** [USER]'s pin was to a head whose CI failed.
+  - **Not merged:** [USER]'s pin was to a head whose CI failed. ✏️ *Pushed with the fix on [USER]'s word and merged at 19:06 UTC as `b3689a2a3`, pinned to `0a45fe4f4`. → ⏭ 2026-12-21, about 19:07 UTC.*
   - **Fixed locally as `fe3c248dd`:** the page's name stays and its address goes, as the 2026-12-11 cleanup did. The test fails on `543d41af8`'s copy with CI's message and passes on the fix. Not pushed.
   - **A check named in the PR's description was re-run.** Its scan for email addresses, login names and token shapes used a pattern that matched no line of the diff, so its "none found" proved nothing. Re-run with controls (it finds the one claude.ai link and seven mentions of §C310), it finds none, and the protected name is absent too.
-- **Next:** [USER]: whether to push this branch to #1050 (its head is now this entry's commit, on `fe3c248dd`) and merge it pinned to that head once its CI passes; the vefur train (#475–#477, #484–#489). At the next chemistry re-render: the §C308 census (15:20 entry).
+- **Next:** [USER]: whether to push this branch to #1050 (its head is now this entry's commit, on `fe3c248dd`) and merge it pinned to that head once its CI passes (✏️ *merged as `b3689a2a3` → ⏭ 2026-12-21, about 19:07 UTC*); the vefur train (#475–#477, #484–#489). At the next chemistry re-render: the §C308 census (15:20 entry).
 - **Dashboard:** rolled to this entry (roll hf).
 
 ### ⏭ 2026-12-21, about 17:48 UTC (efni PR #1053, §C310's JSON 404 for an unknown `/api` path, merged after its CI passed; its worktree removed) — RECORDS NO RULING
