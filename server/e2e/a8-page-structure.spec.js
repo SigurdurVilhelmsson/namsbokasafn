@@ -8,6 +8,9 @@
  * - Headings never skip a level. The panels under a unit's title (Yfirlit yfirlesara, Ferill, Forskoðun, Vista
  *   samþykkt í skrár) are its sections. Which of them a reader sees depends on the role, so both roles are checked.
  * - The pipeline panel's track list is named by its label.
+ * - Heim (the home page): the menu's site name is the page's one h1, as on every page the layout draws, and
+ *   the greeting under it is an h2, so the card headings (h3) below it skip nothing. Ruled 2026-12-21: the home
+ *   page's headings are A8's. Every role sees the greeting and a card, so each role is checked.
  */
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
@@ -113,6 +116,80 @@ test('an editor with a unit open: headings never skip a level', async ({ page })
   // An editor sees Forskoðun alone of the four, one level below the unit's title.
   expect(panelLevels(hs)).toEqual([(await titleLevel(page)) + 1]);
   expect(hs.map(([, t]) => t)).toContain('Forskoðun');
+});
+
+/**
+ * Heim's headings, read once the card has drawn its heading: while it says "Hleður…" there is no heading to skip to.
+ * @param {import('@playwright/test').Page} page
+ */
+async function heimHeadings(page) {
+  await expect(page.locator('#current-task-card').getByRole('heading')).toBeVisible({
+    timeout: 10000,
+  });
+  const hs = await visibleHeadings(page);
+  return {
+    hs,
+    h1s: hs.filter(([level]) => level === 1).map(([, t]) => t),
+    greetingLevel: await page.locator('#greeting').evaluate((h) => Number(h.tagName[1])),
+    siteNameH1s: await page.locator('#app-sidebar h1').count(),
+  };
+}
+
+for (const role of /** @type {('admin' | 'editor' | 'viewer')[]} */ ([
+  'admin',
+  'editor',
+  'viewer',
+])) {
+  test(`Heim, ${role}: the menu's site name is the one h1, the greeting an h2, and no level is skipped`, async ({
+    page,
+  }) => {
+    await loginAs(page, role);
+    await page.goto('/');
+    // A head editor's own panels (Þarfnast skoðunar and the rest) are drawn below the greeting too.
+    if (role === 'admin') await expect(page.locator('#admin-view')).toBeVisible();
+    const { hs, h1s, greetingLevel, siteNameH1s } = await heimHeadings(page);
+    expect(siteNameH1s).toBe(1);
+    expect(h1s).toEqual(['Námsbókasafn']);
+    expect(greetingLevel).toBe(2);
+    expect(skips(hs)).toEqual([]);
+  });
+}
+
+test("Heim, with a task waiting: the task's title sits one level below the greeting", async ({
+  page,
+}) => {
+  await loginAs(page, 'editor');
+  const task = {
+    id: 1,
+    type: 'changes_requested',
+    kind: 'question',
+    book: '__e2e-fixture__',
+    bookLabel: 'E2E Fixture',
+    chapter: 1,
+    section: 'm68664',
+    reviewedBy: 'Yfirlesari',
+    notes: 'Nútíð eða þátíð?',
+    excerpt: 'Efnið er vatn',
+    editorUrl: '/segment-editor?book=__e2e-fixture__&chapter=1&module=m68664',
+    priority: 1,
+  };
+  await page.route('**/api/my-work/today', async (route) => {
+    const response = await route.fetch();
+    const body = await response.json();
+    await route.fulfill({
+      response,
+      json: { ...body, currentTask: task, upNext: [], allTasks: [task], needsAttention: [task] },
+    });
+  });
+  await page.goto('/');
+  await expect(page.locator('#current-task-card .task-title')).toBeVisible();
+  const { hs, h1s, greetingLevel } = await heimHeadings(page);
+  expect(h1s).toEqual(['Námsbókasafn']);
+  expect(skips(hs)).toEqual([]);
+  const titleLevel = await page
+    .locator('#current-task-card .task-title')
+    .evaluate((h) => Number(h.tagName[1]));
+  expect(titleLevel).toBe(greetingLevel + 1);
 });
 
 test("the pipeline panel's track list is named by its label", async ({ page }) => {
