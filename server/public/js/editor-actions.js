@@ -33,6 +33,7 @@
     useReturnedText: Object.freeze([['segmentId', 'string']]),
     openEditPanel: Object.freeze([['segmentId', 'string']]),
     saveEdit: Object.freeze([['segmentId', 'string']]),
+    toggleEditMore: Object.freeze([['segmentId', 'string']]),
     propagateSegment: Object.freeze([['segmentId', 'string']]),
     revertEdit: Object.freeze([['segmentId', 'string']]),
     closeEditPanel: Object.freeze([['segmentId', 'string']]),

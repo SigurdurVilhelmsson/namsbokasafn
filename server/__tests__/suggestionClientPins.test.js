@@ -70,7 +70,11 @@ describe('the row draws its suggestions (spec §4)', () => {
     expect('previewEl.innerHTML = renderMarkdownPreview(textarea.value);').toMatch(bare);
     expect('previewEl.innerHTML = renderMarkdownPreview(ta.value);').toMatch(bare);
     expect(src).not.toMatch(bare);
-    expect(src).toContain('innerHTML = panePreviewHtml(');
+    // §C307 B4: one function finds the preview and draws it, through the helper.
+    expect(src.split("getElementById('preview-' + cssId(")).toHaveLength(2);
+    expect(fnBody('paintPreview', 'suggestionTagHtml')).toContain(
+      '= panePreviewHtml(segmentId, text)'
+    );
   });
 });
 

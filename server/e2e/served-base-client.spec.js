@@ -3,6 +3,7 @@ const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
 const { pressInRow } = require('./helpers/rows');
 const { errorNotices } = require('./helpers/error-notices');
+const { openMore } = require('./helpers/edit-box');
 const segmentValidation = require('../public/js/segment-validation');
 const { scopedNamespace } = require('../public/js/user-storage');
 const { REFUSAL_MESSAGES } = require('../services/servedEdit');
@@ -208,7 +209,10 @@ const DISCARDS = [
   {
     how: 'Endurstilla',
     asks: 'discardKept',
-    run: (page, row) => row.locator('.btn-revert').click(),
+    run: async (page, row) => {
+      await openMore(row);
+      await row.locator('.btn-revert').click();
+    },
   },
   {
     how: 'Escape in its textarea',
@@ -716,12 +720,14 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     // Positive control: a save that lands goes on to propagate, so the stubs can see a propagation.
     await pressInRow(rowOf(page, other.segmentId).locator('.btn-edit'));
     await rowOf(page, other.segmentId).locator('textarea').fill(`${other.is}${SUFFIX}`);
+    await openMore(rowOf(page, other.segmentId));
     await rowOf(page, other.segmentId).locator('.btn-propagate').click();
     await expect.poll(() => propagated).toEqual([other.segmentId]);
     // The refused one: its save is sent once, then nothing.
     const row = rowOf(page, target.segmentId);
     await pressInRow(row.locator('.btn-edit'));
     await row.locator('textarea').fill(`${target.is}${SUFFIX}`);
+    await openMore(row);
     await row.locator('.btn-propagate').click();
     await expect(row.locator('.draft-notice[data-notice="DUPLICATE_ID"]')).toBeVisible();
     await page.waitForTimeout(500);
@@ -760,6 +766,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     const errorToasts = page.locator('.toast-error');
     const toastText = (detail) => page.evaluate((d) => UI.segmentEditor.propagateError(d), detail);
 
+    await openMore(row);
     await row.locator('.btn-propagate').click();
     await expect(errorToasts).toHaveCount(1);
     await expect(errorToasts).toHaveAttribute('data-shown', '1'); // the same text again adds no box (IR-18)
@@ -767,6 +774,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     await expect(errorToasts.filter({ hasText: 'DUPLICATE_ID' })).toHaveCount(0);
 
     // Control: an answer with no message still shows the text it does carry.
+    await openMore(row);
     await row.locator('.btn-propagate').click();
     await expect(errorToasts.last()).toHaveText(await toastText('segmentId is required'));
     expect(previews).toEqual([target.segmentId, target.segmentId]);

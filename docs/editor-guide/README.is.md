@@ -16,10 +16,10 @@ Velkomin í þýðingateymi Námsbókasafnsins! Þessar leiðbeiningar fara með
 
 Námsbókasafn er ritstjórnarvettvangur til að þýða opnar OpenStax-kennslubækur yfir á íslensku. Vinnuferlið hefur tvær yfirferðir:
 
-| Yfirferð | Heiti | Tilgangur |
-|---|---|---|
-| **Yfirferð 1** | Málfarsleg yfirferð | Laga málfar, nákvæmni og hugtök í textanum sem þú byrjar með |
-| **Yfirferð 2** | Staðfærsla | Aðlaga að íslenskum nemendum: breyta mælieiningum, skipta út menningartilvísunum, bæta við staðbundnu samhengi |
+| Yfirferð       | Heiti               | Tilgangur                                                                                                      |
+| -------------- | ------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Yfirferð 1** | Málfarsleg yfirferð | Laga málfar, nákvæmni og hugtök í textanum sem þú byrjar með                                                   |
+| **Yfirferð 2** | Staðfærsla          | Aðlaga að íslenskum nemendum: breyta mælieiningum, skipta út menningartilvísunum, bæta við staðbundnu samhengi |
 
 Þýðingarferlið er svona:
 
@@ -28,20 +28,21 @@ Textinn sem þú byrjar með → Yfirferð 1 (Nákvæm þýðing) → Yfirferð 
 ```
 
 Textinn sem þú byrjar með er vélþýðing. Í sumum bókum hefur gervigreind líka farið yfir hana
-áður en þú sérð hana; ritillinn kallar þann texta *upphafstexta* og segir þér hvorn þú hefur
+áður en þú sérð hana; ritillinn kallar þann texta _upphafstexta_ og segir þér hvorn þú hefur
 (sjá [Textinn sem þú byrjar með](#textinn-sem-þú-byrjar-með)).
 
 ### Þitt hlutverk sem ritstjóri
 
 Hlutverkin í kerfinu eru þrjú. Síðan **Um mig** sýnir þitt:
 
-| Hlutverk | Hvað það getur |
-|---|---|
-| **Yfirlesari** | Lesið yfir og ritstýrt textabútum (yfirferð 1), flett upp hugtökum og fylgst með framvindu |
+| Hlutverk          | Hvað það getur                                                                                        |
+| ----------------- | ----------------------------------------------------------------------------------------------------- |
+| **Yfirlesari**    | Lesið yfir og ritstýrt textabútum (yfirferð 1), flett upp hugtökum og fylgst með framvindu            |
 | **Aðalritstjóri** | Einnig samþykkt eða hafnað breytingum, staðfært (yfirferð 2), úthlutað köflum og ákveðið hugtök bókar |
-| **Stjórnandi** | Allt, auk umsjónar með notendum og bókum |
+| **Stjórnandi**    | Allt, auk umsjónar með notendum og bókum                                                              |
 
 Þú getur opnað hvaða einingu sem er, en ritillinn tekur aðeins við vistun:
+
 - í bók sem er opin til ritstjórnar. Annars er svarið „Þessi bók er ekki opin til ritstjórnar.“
 - þar sem bók krefst úthlutunar kafla, í kafla sem þér hefur verið úthlutað. Annars er svarið „Þér hefur ekki verið úthlutað þessum hluta bókarinnar (Kafli N, …).“ Aðalritstjórar úthluta köflum undir **Úthlutanir**.
 
@@ -71,10 +72,11 @@ Eftir innskráningu ferðu á heimasíðuna (**Heim**). Þar birtist kveðja me�
 ![Heim mælaborð](screenshots/02-home.png)
 
 Mælaborðið sýnir:
+
 - **Núverandi verkefni**, með hnappi til að hefja vinnu, og **Næst á dagskrá**
 - **Kaflarnir þínir**: kaflarnir sem þér hefur verið úthlutað, hver með tengli sem opnar kaflann í **Ritli**. Listinn birtist ekki ef engum kafla hefur verið úthlutað þér
-- **Tölfræði**: yfirlesarar sjá hvað þeir kláruðu í vikunni (*Kláruð í vikunni*), hvað bíður yfirlestrar (*Bíður yfirlestrar*) og orðatillögur sínar (*Orðatillögur*: aðeins eldri tillögur, því Orðasafn tekur ekki lengur við nýjum); aðalritstjórar og stjórnendur sjá hvað bíður úrskurðar þeirra og hvað er samþykkt en óbirt
-- **Nákvæmt yfirlit**: innsendingar þínar sem bíða yfirlestrar, breytingar sem voru sendar aftur til þín með athugasemd aðalritstjóra (*Breytingar óskast*), orðatillögur þínar og nýleg virkni þín
+- **Tölfræði**: yfirlesarar sjá hvað þeir kláruðu í vikunni (_Kláruð í vikunni_), hvað bíður yfirlestrar (_Bíður yfirlestrar_) og orðatillögur sínar (_Orðatillögur_: aðeins eldri tillögur, því Orðasafn tekur ekki lengur við nýjum); aðalritstjórar og stjórnendur sjá hvað bíður úrskurðar þeirra og hvað er samþykkt en óbirt
+- **Nákvæmt yfirlit**: innsendingar þínar sem bíða yfirlestrar, breytingar sem voru sendar aftur til þín með athugasemd aðalritstjóra (_Breytingar óskast_), orðatillögur þínar og nýleg virkni þín
 - **Stillingar**: veldu hvers konar tilkynningar þú færð, í kerfinu og í tölvupósti (tölvupóstur er aðeins sendur þegar þjónninn er settur upp til þess)
 
 ### Leiðsagnarstika
@@ -82,19 +84,23 @@ Mælaborðið sýnir:
 Stikan vinstra megin er aðalleiðsögnin þín. Hlutar sem sjást fara eftir hlutverki þínu:
 
 **Allir innskráðir sjá:**
+
 - **Heim** — Mælaborðið þitt
 - **Ritill** — Textaritillinn fyrir yfirferð 1
 - **Framvinda** — Yfirlit yfir framvindu þýðinga
 - **Orðasafn** — Uppflettisíða í hugtakasafni verkefnisins, eingöngu til lestrar
 
 **Yfirlesarar, aðalritstjórar og stjórnendur sjá einnig hlutann Yfirlestur:**
+
 - **Yfirlestrar** — Listi yfir einingar þar sem breytingar bíða ákvörðunar (bók, kafli, hluti, fjöldi og elsta breyting), elstu fyrst; hver opnast síuð á þær breytingar
 - **Aðlögun** — Staðfærsluritillinn fyrir yfirferð 2 (aðeins aðalritstjórar og stjórnendur)
 
 **Aðalritstjórar og stjórnendur sjá einnig hlutann Stjórnun:**
+
 - **Bókasafn**, **Úthlutanir** og **Orðasafn bókar** (eigið orðasafn bókarinnar); stjórnendur sjá einnig **Stjórnandi**
 
 **Neðst:**
+
 - **Um mig** — Prófíllinn þinn
 - **Ábendingar** — Sendu inn ábendingar um þýðingar
 - **Þemaskiptir** — Skiptu á milli ljósrar og dökkrar stillingar
@@ -105,18 +111,19 @@ Stikan vinstra megin er aðalleiðsögnin þín. Hlutar sem sjást fara eftir hl
 
 Þú munt eyða mestum tíma þínum í **Ritli**. Hann sýnir staka textabúta (málsgreinar, fyrirsagnir, atriði í listum) svo þú getir farið yfir textann sem þú byrjar með og leiðrétt villur.
 
-> **Markmið:** Að búa til *trúa þýðingu* — eðlilega, nákvæma íslensku sem endurspeglar frumtextann náið. EKKI staðfæra (það er gert í yfirferð 2).
+> **Markmið:** Að búa til _trúa þýðingu_ — eðlilega, nákvæma íslensku sem endurspeglar frumtextann náið. EKKI staðfæra (það er gert í yfirferð 2).
 
 ### Velja einingu
 
 1. Farðu í **Ritil** á hliðarstikunni
-2. Veldu **bók** (*Bók*, t.d. „Efnafræði 2e“ fyrir Chemistry)
-3. Veldu **kafla** (*Kafli*)
-4. Þú sérð einingarnar í kaflanum (*Einingar í kafla*) — smelltu á eina til að hefja vinnu
+2. Veldu **bók** (_Bók_, t.d. „Efnafræði 2e“ fyrir Chemistry)
+3. Veldu **kafla** (_Kafli_)
+4. Þú sérð einingarnar í kaflanum (_Einingar í kafla_) — smelltu á eina til að hefja vinnu
 
 ![Ritill — velja einingu](screenshots/03-editor-select.png)
 
 Hver eining sýnir stöðumerki, til dæmis:
+
 - **EN** — Enskir frumtextabútar eru til staðar
 - **MT** — Vélþýðing er til
 - **Ritstýrt** / **Staðfært** — Einingunni hefur verið ritstýrt / hún hefur verið staðfærð
@@ -124,23 +131,23 @@ Hver eining sýnir stöðumerki, til dæmis:
 
 ### Textinn sem þú byrjar með
 
-Fyrir ofan töfluna endar einingarlínan á uppruna einingarinnar (*Heimild*). Hún segir þér hvaða
+Fyrir ofan töfluna endar einingarlínan á uppruna einingarinnar (_Heimild_). Hún segir þér hvaða
 texta þú ert að ritstýra:
 
-| Heimild | Hvað þú ert að ritstýra |
-|---|---|
-| **MT — vélþýðing** | Vélþýðingu, eins og þýðingarþjónustan skilaði henni |
-| **Upphafstexti, yfirfarinn af gervigreind** | Vélþýðingu sem gervigreind hefur farið yfir; ritillinn kallar hana *upphafstexta*. Vélþýðingin sjálf er geymd óbreytt undir |
-| **Ritstýrt — bein þýðing** | Trúa þýðingu sem var þegar samþykkt í fyrri yfirferð |
+| Heimild                                     | Hvað þú ert að ritstýra                                                                                                     |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| **MT — vélþýðing**                          | Vélþýðingu, eins og þýðingarþjónustan skilaði henni                                                                         |
+| **Upphafstexti, yfirfarinn af gervigreind** | Vélþýðingu sem gervigreind hefur farið yfir; ritillinn kallar hana _upphafstexta_. Vélþýðingin sjálf er geymd óbreytt undir |
+| **Ritstýrt — bein þýðing**                  | Trúa þýðingu sem var þegar samþykkt í fyrri yfirferð                                                                        |
 
-Þegar heimildin er *upphafstexti* fylgja heiti ritilsins henni. Staðfestingarhnappurinn heitir þá
+Þegar heimildin er _upphafstexti_ fylgja heiti ritilsins henni. Staðfestingarhnappurinn heitir þá
 **✓ Staðfesta upphafstexta** í stað **✓ Staðfesta MT**, og skilaboð hans tala um
-*upphafstextann*.
+_upphafstextann_.
 
 **Merkingarflögg.** Þar sem yfirferð gervigreindarinnar breytti merkingu textabúts sýnir hann:
 „⚠ Gervigreindin breytti merkingu þessa bútar. Berðu hann saman við enska textann.“ Smelltu á
 **Sýna hvað breyttist** til að sjá textann fyrir og eftir yfirferð gervigreindarinnar
-(*Fyrir yfirferð gervigreindar → eftir yfirferð*), með breytingarnar merktar. Samanburðurinn er
+(_Fyrir yfirferð gervigreindar → eftir yfirferð_), með breytingarnar merktar. Samanburðurinn er
 eingöngu til lestrar. Berðu slíkan textabút sérstaklega vandlega saman við enska textann. Flögg
 birtast ekki fyrr en ritstjóri sem kaflanum hefur verið úthlutað hefur opnað eininguna, og ekki á
 textabútum sem höfðu þegar breytingu á þeim tímapunkti.
@@ -157,10 +164,10 @@ Eftir að smellt er á einingu hleður ritillinn öllum textabútum hennar inn �
 
 Undir **Flýtilyklar** fyrir ofan töfluna er stutt yfirlit yfir lyklana.
 
-Stikan efst sýnir heiti einingarinnar, hve margir textabútar eru eftir (*N af M eftir*) og hvort eitthvað er óvistað. Hún helst á sínum stað þegar þú flettir, nema í litlum glugga eða síma. Á henni eru hnapparnir:
+Stikan efst sýnir heiti einingarinnar, hve margir textabútar eru eftir (_N af M eftir_) og hvort eitthvað er óvistað. Hún helst á sínum stað þegar þú flettir, nema í litlum glugga eða síma. Á henni eru hnapparnir:
 
 - **Leita** — hugtakaleit og samhengisleit
-- **Sía** — hvað á að sýna (*Sýna*), staða (*Staða*: óbreyttir, óyfirfarnir, breyttir, samþykktir, staðfestir, hafnaðir, í umræðu) og flokkur (*Flokkur*). Þar eru líka flýtihnappar með fjölda, til dæmis *3 bíða*; smelltu á einn til að sjá aðeins þá textabúta. Þegar sía er virk sýnir hnappurinn það, til dæmis *Sía (1)*, og **Sýna alla búta** tekur síurnar af
+- **Sía** — hvað á að sýna (_Sýna_), staða (_Staða_: óbreyttir, óyfirfarnir, breyttir, samþykktir, staðfestir, hafnaðir, í umræðu) og flokkur (_Flokkur_). Þar eru líka flýtihnappar með fjölda, til dæmis _3 bíða_; smelltu á einn til að sjá aðeins þá textabúta. Þegar sía er virk sýnir hnappurinn það, til dæmis _Sía (1)_, og **Sýna alla búta** tekur síurnar af
 - **Forskoða** — forskoðun einingarinnar
 - **Umsjón** — aðeins fyrir aðalritstjóra og stjórnendur
 - **Merkja sem lokið**
@@ -168,14 +175,14 @@ Stikan efst sýnir heiti einingarinnar, hve margir textabútar eru eftir (*N af 
 **Til að breyta textabút:**
 
 1. Smelltu á **Breyta** í línu textabútsins
-2. Gerðu leiðréttingu þína. Á tækjastikunni fyrir ofan textareitinn eru **B** feitletrun (Ctrl+B), **I** skáletrun (Ctrl+I), **T** hugtak (Ctrl+T), **U** undirstrikun, og niðurskrift og uppskrift. Ctrl+Z tekur sniðið af aftur, og það gerir líka annar smellur á sama hnapp.
-3. Veldu **flokk** fyrir breytinguna þína (*Flokkur*):
+2. Gerðu leiðréttingu þína. Textareiturinn kemur í stað vistaða textans á meðan línan er opin. Undir honum eru hnapparnir **Feitletra** (Ctrl+B), **Skáletra** (Ctrl+I), **Hugtak**, **Undirstrika**, **Lækka** (niðurskrift) og **Hækka** (uppskrift). Ef textinn er með sniðmerkjum sést neðst hvernig hann lítur út. Ctrl+Z tekur sniðið af aftur, og það gerir líka annar smellur á sama hnapp.
+3. Veldu **flokk** fyrir breytinguna þína (_Flokkur_):
    - **Hugtök** — Skipt um hugtak eða stöðlun
    - **Nákvæmni** — Staðreyndaleiðrétting eða lagfæring á rangþýðingu
    - **Læsileiki** — Málfar, stafsetning eða skýrleikabætur
    - **Stíll** — Tónn eða stíllagaðlögun
    - **Úrfelling** — Bætt við efni sem vantaði
-4. Þú getur einnig bætt við **athugasemd** (*Athugasemd (valkvætt)*) til að útskýra breytinguna þína
+4. Þú getur einnig bætt við **athugasemd** (_Athugasemd (valkvætt)_) til að útskýra breytinguna þína
 5. Smelltu á **Vista** eða ýttu á Ctrl+S
 
 > **Vistun:** breytingin berst kerfinu aðeins þegar þú vistar hana. Þangað til geymir vafrinn
@@ -186,12 +193,12 @@ Stikan efst sýnir heiti einingarinnar, hve margir textabútar eru eftir (*N af 
 
 **Flýtilyklar** (á Mac er Cmd notað í stað Ctrl):
 
-| Lyklar | Hvað þeir gera |
-|---|---|
-| Ctrl+S | Vista breytinguna sem er opin |
-| Ctrl+Enter | Vista breytinguna sem er opin og opna næsta textabút sem hefur hvorki breytingu né staðfestingu, en sleppa línum sem síurnar fela. Ef textinn er óbreyttur er ekkert vistað og ritillinn bendir þér á Ctrl+Shift+Enter í staðinn. Aðalritstjórar og stjórnendur: utan textareits færir hann bendilinn að næstu breytingu sem þú mátt samþykkja, án þess að samþykkja neitt. |
-| Esc | Loka hugtakaglugganum eða valmynd á stikunni ef annað er opið. Annars: Henda óvistuðum texta (ritillinn spyr fyrst); ýttu aftur til að loka breytingarglugganum |
-| Enter | Opnar auðkennda textabútinn til breytinga, eða þann sem þú smelltir á. Virkar ekki þegar reitur, hnappur eða listi er virkur. |
+| Lyklar           | Hvað þeir gera                                                                                                                                                                                                                                                                                                                                                                 |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Ctrl+S           | Vista breytinguna sem er opin                                                                                                                                                                                                                                                                                                                                                  |
+| Ctrl+Enter       | Vista breytinguna sem er opin og opna næsta textabút sem hefur hvorki breytingu né staðfestingu, en sleppa línum sem síurnar fela. Ef textinn er óbreyttur er ekkert vistað og ritillinn bendir þér á Ctrl+Shift+Enter í staðinn. Aðalritstjórar og stjórnendur: utan textareits færir hann bendilinn að næstu breytingu sem þú mátt samþykkja, án þess að samþykkja neitt.    |
+| Esc              | Loka hugtakaglugganum, valmynd á stikunni eða **Meira** ef eitthvað af því er opið. Annars: Henda óvistuðum texta (ritillinn spyr fyrst); ýttu aftur til að loka breytingarglugganum                                                                                                                                                                                                                |
+| Enter            | Opnar auðkennda textabútinn til breytinga, eða þann sem þú smelltir á. Virkar ekki þegar reitur, hnappur eða listi er virkur.                                                                                                                                                                                                                                                  |
 | Ctrl+Shift+Enter | Staðfesta og halda áfram: staðfestir texta auðkennda textabútsins og fer í þann næsta sem hægt er að staðfesta. Ef enginn textabútur er auðkenndur er sá næsti auðkenndur fyrst. Textabútum sem þegar hafa breytingu eða staðfestingu er sleppt. Ef þú ert í opnum textabút er það hann sem er staðfestur, nema þar sé óvistaður texti. Textabútum sem síurnar fela er sleppt. |
 
 ### Sniðmerki
@@ -199,15 +206,16 @@ Stikan efst sýnir heiti einingarinnar, hve margir textabútar eru eftir (*N af 
 Sumur texti ber merki innan tvöfaldra hornklofa, til dæmis `[[i:…]]` eða `[[xref:…]]`. Þau koma
 úr enska textanum og bera snið hans, tengla og millivísanir, svo haltu þeim í þýðingunni.
 Ritillinn athugar þau þegar þú vistar:
+
 - **Ekki hægt að vista:** — vistuninni er hafnað, til dæmis þegar merki úr enska textanum vantar („Merkið [[… vantar … má ekki fjarlægja.“), merki er ekki lokað eða bil kemur á eftir tvípunkti merkisins
 - **Athugið:** — ritillinn varar þig við, til dæmis þegar sniðmerkjum hefur fækkað, og spyr hvort þú viljir halda áfram
 
 ### Tillögur gervigreindar um hugtök (GG)
 
-Ritillinn getur líka sýnt tillögur gervigreindar um hugtök, merktar **GG** (*Tillaga
-gervigreindar*). Þær birtast aðeins í bók rannsóknarinnar, aðeins á meðan einingar þeirrar bókar
+Ritillinn getur líka sýnt tillögur gervigreindar um hugtök, merktar **GG** (_Tillaga
+gervigreindar_). Þær birtast aðeins í bók rannsóknarinnar, aðeins á meðan einingar þeirrar bókar
 byrja á hreinni vélþýðingu, og aðeins eftir að stjórnandi hefur kveikt á þeim fyrir bókina (á
-síðunni **Úthlutanir**). Eining með heimildina *upphafstexti* sýnir þær aldrei, því tillögurnar
+síðunni **Úthlutanir**). Eining með heimildina _upphafstexti_ sýnir þær aldrei, því tillögurnar
 voru gerðar við vélþýðinguna en ekki við textann sem þú sérð.
 
 Þar sem þær birtast er gamla orðið yfirstrikað og nýja orðið við hliðina. **✓ Nota** setur
@@ -216,21 +224,22 @@ breytingarnar inn í breytinguna þína, aðeins á skjánum, og ekkert er sent 
 eins og hverja aðra breytingu.
 
 **Fleiri hjálpartæki í ritlinum:**
-- **Hugtakaleit** (*Fletta upp hugtaki…*, undir **Leita**) — flettu upp hugtaki í orðasafni bókarinnar án þess að fara af síðunni, og smelltu á niðurstöðu til að setja íslenska orðið inn í opna textareitinn (Ctrl+Z tekur það út aftur); sé enginn textareitur opinn er orðið afritað í staðinn (sjá [Orðasafn í Ritli](#orðasafn-í-ritli))
+
+- **Hugtakaleit** (_Fletta upp hugtaki…_, undir **Leita**) — flettu upp hugtaki í orðasafni bókarinnar án þess að fara af síðunni, og smelltu á niðurstöðu til að setja íslenska orðið inn í opna textareitinn (Ctrl+Z tekur það út aftur); sé enginn textareitur opinn er orðið afritað í staðinn (sjá [Orðasafn í Ritli](#orðasafn-í-ritli))
 - **Samhengisleit** (undir **Leita**) — leitaðu í áður samþykktum þýðingum
 - **Þegar samþykkt í …** — sami texti hefur þegar verið samþykktur annars staðar; **Nota þessa þýðingu** endurnýtir hann
-- **Beita víðar** — beittu þýðingunni þinni á eins textabúta annars staðar í bókinni, en aðeins í köflum sem þú ritstýrir (spurningin nefnir kaflana)
+- **Beita víðar** (undir **Meira** í opnum textabút) — beittu þýðingunni þinni á eins textabúta annars staðar í bókinni, en aðeins í köflum sem þú ritstýrir (spurningin nefnir kaflana)
 - **Forskoðun** (undir **Forskoða**) — sjáðu hvernig einingin mun líta út fyrir lesendur. Forskoðun sýnir textann eins og hann var síðast undirbúinn fyrir vefinn. Breytingar sem þú hefur vistað sjást ekki þar fyrr en þær hafa verið færðar í skrár. Æfingar, samantekt og lykiljöfnur sjást ekki í forskoðun.
 
 ### Hvað á að laga (og hvað ekki)
 
-| Gera | Ekki gera |
-|----|--------|
-| Laga málfar og stafsetningu | Breyta einingum (mílur, Fahrenheit o.s.frv.) |
-| Bæta orðaval til að auka skýrleika | Breyta menningartengdum tilvísunum |
-| Tryggja eðlilega íslensku | Bæta við íslenskum dæmum |
-| Athuga samræmi í hugtakanotkun | Fjarlægja eða bæta við efni |
-| Staðfesta tæknilega nákvæmni | Staðfæra nokkuð |
+| Gera                               | Ekki gera                                    |
+| ---------------------------------- | -------------------------------------------- |
+| Laga málfar og stafsetningu        | Breyta einingum (mílur, Fahrenheit o.s.frv.) |
+| Bæta orðaval til að auka skýrleika | Breyta menningartengdum tilvísunum           |
+| Tryggja eðlilega íslensku          | Bæta við íslenskum dæmum                     |
+| Athuga samræmi í hugtakanotkun     | Fjarlægja eða bæta við efni                  |
+| Staðfesta tæknilega nákvæmni       | Staðfæra nokkuð                              |
 
 ### Þegar þú lýkur við einingu
 
@@ -245,6 +254,7 @@ Breytingar fara til yfirlestrar um leið og þær eru vistaðar; ekki þarf að 
 Ef óvistaður texti er í einingunni þarftu að vista hann eða henda honum fyrst. Þú getur fylgst með breytingum þínum sem bíða yfirlestrar á heimasíðunni: **Nákvæmt yfirlit → Bíður yfirlestrar**.
 
 Aðalritstjórinn merkir síðan hverja breytingu:
+
 - **Samþykkja**
 - **Hafna**, með ástæðu
 - **Ræða**, með umræðuefni
@@ -257,15 +267,15 @@ textann sem nú er birtur. Svar breytir ekki stöðu breytingarinnar; aðalritst
 Breytingu sem á umræðu er ekki hægt að eyða; breyttu henni frekar.
 
 Lína í ritlinum með breytingu þinni sem var hafnað eða merkt **Ræða** sýnir þér líka hver skilaði
-henni (*Hafnað af …* eða *Spurning frá …*), athugasemdina og orðin sem þú lagðir til, merkt miðað
+henni (_Hafnað af …_ eða _Spurning frá …_), athugasemdina og orðin sem þú lagðir til, merkt miðað
 við textann sem nú er birtur. Hnappurinn **Nota þessa þýðingu** setur þau orð aftur í reitinn, svo
 þú getir lagað þau í stað þess að slá þau inn aftur. Aðalritstjóri fær ekki hnappinn
 **Opna aftur** á slíkri línu með eigin breytingu: hann myndi eyða athugasemdinni.
 
 ### Fyrir aðalritstjóra
 
-- **Yfirlestrarstikan.** Fyrir ofan töfluna telur *Yfirlestur: N breytingar bíða samþykktar* breytingarnar sem bíða þín. **Samþykkja allar N** samþykkir allar breytingar sem bíða og sjást í töflunni, eftir að þú hefur staðfest; þær breytingar sem hún sleppir eru nefndar.
-- **Eigin breytingar.** Í bók rannsóknarinnar samþykkir enginn eigin breytingu, stjórnendur ekki heldur: annar aðalritstjóri samþykkir hana (*þín eigin breyting, sem annar aðalritstjóri samþykkir*).
+- **Yfirlestrarstikan.** Fyrir ofan töfluna telur _Yfirlestur: N breytingar bíða samþykktar_ breytingarnar sem bíða þín. **Samþykkja allar N** samþykkir allar breytingar sem bíða og sjást í töflunni, eftir að þú hefur staðfest; þær breytingar sem hún sleppir eru nefndar.
+- **Eigin breytingar.** Í bók rannsóknarinnar samþykkir enginn eigin breytingu, stjórnendur ekki heldur: annar aðalritstjóri samþykkir hana (_þín eigin breyting, sem annar aðalritstjóri samþykkir_).
 - **Vista + Birta** (undir **Umsjón**) skrifar samþykktu breytingarnar og býr til síður einingarinnar. Ef það mistekst sýnir **Sýna úttak** það sem tólið skrifaði, og **Fela úttak** felur það aftur; sendu stjórnanda það úttak.
 - **Úthlutanir.** Í bók rannsóknarinnar fá aðalritstjórar úthlutun fyrir kaflana sem þeir ritstýra, eins og yfirlesarar. Kafla er aðeins hægt að úthluta notanda þegar afstaða hans til þátttöku í rannsókninni og undirritað leyfisákvæði eru skráð. **Úthlutanir** segir hvort vantar.
 
@@ -284,14 +294,16 @@ Eftir að yfirferð 1 skilar af sér nákvæmri þýðingu er hún aðlöguð fy
 ![Staðfærsluritill — val á einingu](screenshots/05-localization.png)
 
 Staðfærsluritillinn hefur tvo flipa efst:
-- **Staðfærsluritill** — Ritilsviðmótið, með samanbrjótanlegu spjaldi, **Leiðbeiningar**
-- **Yfirlestur á staðfæringu** — Mynsturtengdar staðfærslutillögur fyrir hluta (*Skanna*), sem má samþykkja eða hafna, og staðfærsluskráin
 
-Þegar bók krefst yfirlestrar á staðfærslu sjá aðalritstjórar einnig spjald með staðfærslubreytingum í bið (*Staðfærsla í bið*) til að samþykkja eða hafna.
+- **Staðfærsluritill** — Ritilsviðmótið, með samanbrjótanlegu spjaldi, **Leiðbeiningar**
+- **Yfirlestur á staðfæringu** — Mynsturtengdar staðfærslutillögur fyrir hluta (_Skanna_), sem má samþykkja eða hafna, og staðfærsluskráin
+
+Þegar bók krefst yfirlestrar á staðfærslu sjá aðalritstjórar einnig spjald með staðfærslubreytingum í bið (_Staðfærsla í bið_) til að samþykkja eða hafna.
 
 ### Þriggja dálka útlit
 
 Þegar eining er hlaðin sýnir ritillinn þrjá dálka:
+
 - **Enska (viðmið):** Enskur frumtexti (tilvísun)
 - **Trú þýðing (Pass 1):** Nákvæm íslensk þýðing úr yfirferð 1 (skrifvarin, með hnappinum **Afrita**)
 - **Staðfært (Pass 2):** Staðfærð útgáfa (breytanleg)
@@ -300,16 +312,16 @@ Staðfærsluritillinn hefur tvo flipa efst:
 
 Hver lína hefur flokkaval (**Flokkur…**). Veldu þá tegund sem á við breytinguna; hún vistast með breytingunni og birtist síðan sem merki á línunni og í flokkasíunni:
 
-| Tegund | Dæmi |
-|---|---|
-| **Einingabreyting** | Fahrenheit → Selsíus, mílur → km |
-| **Menningarleg aðlögun** | Bandarískir frídagar → íslensk samsvörun |
-| **Dæmaskipti** | Dæmi sem eiga sérstaklega við í Bandaríkjunum → staðbundið samhengi |
-| **Snið** | Stílbreytingar fyrir íslenskar venjur |
+| Tegund                   | Dæmi                                                                |
+| ------------------------ | ------------------------------------------------------------------- |
+| **Einingabreyting**      | Fahrenheit → Selsíus, mílur → km                                    |
+| **Menningarleg aðlögun** | Bandarískir frídagar → íslensk samsvörun                            |
+| **Dæmaskipti**           | Dæmi sem eiga sérstaklega við í Bandaríkjunum → staðbundið samhengi |
+| **Snið**                 | Stílbreytingar fyrir íslenskar venjur                               |
 
 ### Vista vinnu
 
-- Vistaðu textabút með **✓** hnappinum hans (skýring: *Vista bút*)
+- Vistaðu textabút með **✓** hnappinum hans (skýring: _Vista bút_)
 - Notaðu **„Vista allt“** til að vista allar breytingar í einu
 - Ritillinn vistar einnig sjálfkrafa á mínútu fresti
 - **Breytingasaga** sýnir fyrri útgáfur textabúts og getur endurheimt eina þeirra
@@ -328,8 +340,9 @@ beina til aðalritstjóra.“
 ![Orðasafnssíðan](screenshots/06-terminology.png)
 
 Orðasafnssíðan býður upp á:
+
 - **Leitarstiku** — Leitaðu eftir ensku eða íslensku hugtaki
-- **Síur** — Síaðu eftir bók, fagi (*Fag*), stöðu (*Staða*) og uppruna (*Uppruni*)
+- **Síur** — Síaðu eftir bók, fagi (_Fag_), stöðu (_Staða_) og uppruna (_Uppruni_)
 - **Tölfræði** — Orðhausar og þýðingar, samþykkt, í bið, til umræðu og þarf yfirlestur
 - **Hugtakatafla** — Sýnir enskt hugtak, íslenska þýðingu, fag, stöðu og uppruna
 - **Nánari sýn hugtaks** — Þýðingar hugtaksins, staða þeirra og fyrri umræða, eingöngu til lestrar
@@ -343,26 +356,27 @@ Orðasafnssíðan býður upp á:
 
 ### Orðasafn í Ritli
 
-Í yfirferð 1 svarar hugtakaleitin (*Fletta upp hugtaki…*) úr **orðasafni bókarinnar**: hugtökunum
+Í yfirferð 1 svarar hugtakaleitin (_Fletta upp hugtaki…_) úr **orðasafni bókarinnar**: hugtökunum
 sem aðalritstjórar bókarinnar hafa ákveðið og, að þeim frátöldum, hugtakasafni verkefnisins fyrir
 fag bókarinnar. Niðurstaða sýnir enska og íslenska hugtakið, með **✓** við hugtakið sem bókin
 notar. Þar sem tveir kostir eru jafngóðir eru báðir sýndir. Smelltu á niðurstöðu til að setja
-íslenska orðið inn í textareitinn. *Ekkert fannst* þýðir að ekkert fannst.
+íslenska orðið inn í textareitinn. _Ekkert fannst_ þýðir að ekkert fannst.
 
 Auðkennd hugtök í textanum opna glugga með þýðingum sínum og tengli á Orðasafn
-(*Opna í orðasafni →*). Ef þér finnst hugtak rangt eða vanta, láttu aðalritstjóra vita.
+(_Opna í orðasafni →_). Ef þér finnst hugtak rangt eða vanta, láttu aðalritstjóra vita.
 
 ### Orðasafn bókar
 
 Aðalritstjórar og stjórnendur ákveða eigin hugtök bókar í **Orðasafni bókar** (í hlutanum
 Stjórnun), fyrir þær bækur sem þeir eru aðalritstjórar að. Breyting þar hefur aðeins áhrif á þá
 bók: hugtakaleit ritstjóra hennar og orðasafnsútflutning bókarinnar. Á síðunni eru:
-- **Fletta upp** — hvað bókin notar nú fyrir enskt orð (*Bókin notar nú: …*)
+
+- **Fletta upp** — hvað bókin notar nú fyrir enskt orð (_Bókin notar nú: …_)
 - **Lag bókarinnar** — eigin færslur bókarinnar; **Útilokanir** — orð sem eru útilokuð í bókinni
 - **Saga** — allar breytingar; **Verkefnalisti**
 
 Til að breyta hugtaki notarðu **Setja þýðingu bókar**, eða **Útiloka orðið** / **Útiloka línu** til
-að útiloka orð eða eina línu. Hverri breytingu fylgir ástæða (*Ástæða*); heimild (*Heimild*) má
+að útiloka orð eða eina línu. Hverri breytingu fylgir ástæða (_Ástæða_); heimild (_Heimild_) má
 sleppa. **Ástæðan og heimildin birtast opinberlega** í opinberri skrá verkefnisins
 (`book-glossary.json` á GitHub), undirritaðar „aðalritstjóri“ en ekki með nafni þínu. Ekki vitna í
 hafnað orð úr Íðorðabankanum í ástæðunni.
@@ -376,11 +390,12 @@ Síðan **Framvinda** gefur þér yfirlit yfir framvindu þýðinga í öllum k�
 ![Mælaborð framvindu](screenshots/07-progress.png)
 
 Síðan sýnir:
+
 - **Yfirlitstölfræði** — Einingar kláraðar, textabútar samþykktir, textabútar í vinnslu og heildarframvinda
 - **Þarfnast skoðunar** — Einingar sem bíða yfirlestrar, breytingar í umræðu og kaflar með höfnuðum breytingum eða breytingum í bið
 - **Kaflalisti** — Hver kafli með framvindustiku sem sýnir hversu langt ritstýringin er komin
 
-Smelltu á kafla til að opna kaflayfirlitið (*Kaflayfirlit*) með stöðu hverrar einingar. Þriðji flipinn, **Tímalína**, sýnir tímalínu.
+Smelltu á kafla til að opna kaflayfirlitið (_Kaflayfirlit_) með stöðu hverrar einingar. Þriðji flipinn, **Tímalína**, sýnir tímalínu.
 
 ---
 
@@ -396,6 +411,7 @@ Farðu á **Um mig** til að sjá og uppfæra reikningsupplýsingarnar þínar: 
 
 Ritstjórn einnar bókar er líka hluti af rannsókn á vinnunni við ritstjórnina. Síðan
 **Þátttaka í rannsókn** (tengill á **Um mig**) sýnir afstöðu þína til þátttöku:
+
 - Þar til samþykkistexti rannsóknarinnar hefur verið birtur segir hún „Samþykkistexti rannsóknarinnar hefur ekki verið birtur enn. Ekkert er skráð.“, og ekkert er skráð.
 - Ef þú tekur þátt segir síðan það og býður upp á **Draga samþykki til baka**. Staðfestingin útskýrir hverju er eytt og að það verður ekki aftur tekið.
 - Á meðan virkur tími þinn er skráður vegna rannsóknarinnar sýnir Ritill línuna „Virkur tími er skráður vegna rannsóknar.“, sem tengir á þessa síðu.
@@ -409,6 +425,7 @@ Síðan **Ábendingar** er opið eyðublað — engin innskráning nauðsynleg �
 ![Álitsform](screenshots/09-feedback.png)
 
 Þú getur sent inn ábendingar um:
+
 - Villu í þýðingu eða merkingu
 - Tæknilegt vandamál eða birtingarvillu
 - Tillögu um hvernig má bæta efnið
@@ -420,7 +437,7 @@ Síðan **Ábendingar** er opið eyðublað — engin innskráning nauðsynleg �
 
 ### „Ég veit ekki hvernig ég á að þýða þetta hugtak“
 
-1. Notaðu hugtakaleitina í Ritli (*Fletta upp hugtaki…*), eða leitaðu í **Orðasafni**
+1. Notaðu hugtakaleitina í Ritli (_Fletta upp hugtaki…_), eða leitaðu í **Orðasafni**
 2. Ef hugtakið finnst ekki, eða þú ert í vafa, spurðu aðalritstjóra
 3. Aðalritstjórar ákveða hugtök bókarinnar í **Orðasafni bókar**
 
@@ -462,20 +479,20 @@ Ef eining opnast ekki og ritillinn segir „Texti gervigreindar fyrir þessa ein
 
 ## Flýtileiðbeiningar
 
-| Verkefni | Hvert á að fara |
-|---|---|
-| Breyta þýðingum (yfirferð 1) | **Ritill** |
-| Merkja einingu sem lokið | **Merkja sem lokið** í **Ritli** |
-| Sjá breytingar sem bíða yfirlestrar | **Yfirlestrar** |
-| Staðfæra efni (yfirferð 2) | **Aðlögun** — aðalritstjórar og stjórnendur |
-| Fletta upp hugtökum | *Fletta upp hugtaki…* í **Ritli**, eða **Orðasafn** |
-| Ákveða hugtök bókar | **Orðasafn bókar** — aðalritstjórar og stjórnendur |
-| Úthluta köflum | **Úthlutanir** — aðalritstjórar og stjórnendur |
-| Athuga framvindu | **Framvinda** |
-| Þátttaka í rannsókn | **Þátttaka í rannsókn**, frá **Um mig** |
-| Senda inn ábendingu | **Ábendingar** |
-| Skoða prófílinn þinn | **Um mig** |
+| Verkefni                            | Hvert á að fara                                     |
+| ----------------------------------- | --------------------------------------------------- |
+| Breyta þýðingum (yfirferð 1)        | **Ritill**                                          |
+| Merkja einingu sem lokið            | **Merkja sem lokið** í **Ritli**                    |
+| Sjá breytingar sem bíða yfirlestrar | **Yfirlestrar**                                     |
+| Staðfæra efni (yfirferð 2)          | **Aðlögun** — aðalritstjórar og stjórnendur         |
+| Fletta upp hugtökum                 | _Fletta upp hugtaki…_ í **Ritli**, eða **Orðasafn** |
+| Ákveða hugtök bókar                 | **Orðasafn bókar** — aðalritstjórar og stjórnendur  |
+| Úthluta köflum                      | **Úthlutanir** — aðalritstjórar og stjórnendur      |
+| Athuga framvindu                    | **Framvinda**                                       |
+| Þátttaka í rannsókn                 | **Þátttaka í rannsókn**, frá **Um mig**             |
+| Senda inn ábendingu                 | **Ábendingar**                                      |
+| Skoða prófílinn þinn                | **Um mig**                                          |
 
 ---
 
-*Velkomin í teymið! Ekki hika við að spyrja spurninga – við erum öll að læra saman.*
+_Velkomin í teymið! Ekki hika við að spyrja spurninga – við erum öll að læra saman._

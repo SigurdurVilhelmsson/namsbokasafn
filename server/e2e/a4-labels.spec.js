@@ -65,20 +65,17 @@ test.describe('§C307 A4: the edit box and its toolbar have names', () => {
     await expect(box).toHaveAccessibleName('Íslenski textinn');
   });
 
-  test('U, subscript and superscript are named by what they do, and U says so on hover too', async ({
+  // §C307 B4 put words on the buttons, so they are named by what they show.
+  test('the underline, subscript and superscript buttons are named by the words they show', async ({
     page,
   }) => {
     await openUnit(page);
     const row = editableRow(page);
     await pressInRow(row.locator('.btn-edit'));
     const toolbar = row.locator('.edit-panel.active .format-toolbar');
-    await expect(toolbar.locator('[data-format="underline"]')).toHaveAccessibleName('Undirstrikað');
-    await expect(toolbar.locator('[data-format="sub"]')).toHaveAccessibleName('Niðurskrift');
-    await expect(toolbar.locator('[data-format="sup"]')).toHaveAccessibleName('Uppskrift');
-    await expect(toolbar.locator('[data-format="underline"]')).toHaveAttribute(
-      'title',
-      'Undirstrikað'
-    );
+    await expect(toolbar.locator('[data-format="underline"]')).toHaveAccessibleName('Undirstrika');
+    await expect(toolbar.locator('[data-format="sub"]')).toHaveAccessibleName('Lækka');
+    await expect(toolbar.locator('[data-format="sup"]')).toHaveAccessibleName('Hækka');
   });
 
   test("no two of the toolbar's six buttons share a name", async ({ page }) => {

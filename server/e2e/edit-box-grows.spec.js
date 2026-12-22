@@ -188,7 +188,7 @@ async function openByBreyta(page, row) {
   await expect(row.locator('.edit-panel.active')).toHaveCount(1);
 }
 
-/** Fill the open box and wait until the preview above it shows the text (it is redrawn 150 ms after the input). */
+/** Fill the open box and wait until its rendered text holds it (drawn even while hidden, 150 ms after the input). */
 async function fillBox(row, text, shown) {
   await boxOf(row).fill(text);
   await expect(row.locator('.preview-panel')).toContainText(shown);
@@ -729,7 +729,7 @@ test.describe('IR-02, IR-08, IR-05: the edit box', () => {
       await expect(boxOf(row)).toBeFocused();
       await page.keyboard.type('x');
       await expect(boxOf(row)).toHaveValue(`x${TALL}`);
-      // The preview above the box is redrawn 150 ms after the input: read the place only once it shows the key.
+      // The rendered text is redrawn 150 ms after the input: read the place only once it shows the key.
       await expect(row.locator('.preview-panel')).toContainText('xtall 1');
       expect((await openPlace(page, row)).top).toBe(place.top);
     });

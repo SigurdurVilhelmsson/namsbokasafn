@@ -6,6 +6,7 @@ const { loginAs, getTestToken } = require('./helpers/auth');
 const { pressInRow } = require('./helpers/rows');
 const { errorNotices, recordErrorNotices } = require('./helpers/error-notices');
 const { openMenu, setFilter } = require('./helpers/toolbar');
+const { openMore } = require('./helpers/edit-box');
 const segmentValidation = require('../public/js/segment-validation');
 
 /**
@@ -325,6 +326,7 @@ test.describe('unsaved text in the segment editor is never lost unasked', () => 
       // Endurstilla has nothing of this editor's to reset the pane to on such a row: after its question the
       // pane closes, so no pane with a working Vista is left on a row that offers no Breyta.
       const reset = answerDialogs(page, true);
+      await openMore(row);
       await row.locator('.btn-revert').click();
       await expect(row.locator('.edit-panel')).not.toHaveClass(/active/);
       reset.stop();
@@ -412,7 +414,10 @@ test.describe('unsaved text in the segment editor is never lost unasked', () => 
     },
     {
       how: 'Endurstilla',
-      run: (page, row) => row.locator('.btn-revert').click(),
+      run: async (page, row) => {
+        await openMore(row);
+        await row.locator('.btn-revert').click();
+      },
     },
   ]) {
     test(`ED-04: ${gesture.how} asks before discarding changed text, and Cancel keeps it`, async ({
@@ -808,6 +813,7 @@ test.describe('unsaved text: what leaving rows in place must not break', () => {
     });
     const { asked, stop } = answerDialogs(page, true);
     const reloaded = backgroundLoads(page);
+    await openMore(row);
     await row.locator('.btn-propagate').click();
     await reloaded;
     await page.waitForTimeout(300);
@@ -904,6 +910,7 @@ test.describe('unsaved text: what leaving rows in place must not break', () => {
     page.on('request', (r) => {
       if (r.url().includes('/propagation-preview')) previews.push(r.url());
     });
+    await openMore(row);
     await row.locator('.btn-propagate').click();
     await page.waitForTimeout(300);
     expect(previews).toEqual([]);
@@ -1023,6 +1030,7 @@ test.describe('unsaved text: what leaving rows in place must not break', () => {
     await expect(row.locator('textarea')).toBeVisible();
 
     const { asked, stop } = answerDialogs(page, true);
+    await openMore(row);
     await row.locator('.btn-revert').click(); // Endurstilla: the pane stays open, so the row stays
     await expect(row.locator('textarea')).toHaveValue(target.is);
     await expect(row.locator('.edit-panel')).toHaveClass(/active/);
@@ -1035,7 +1043,10 @@ test.describe('unsaved text: what leaving rows in place must not break', () => {
   for (const discard of [
     {
       how: 'Endurstilla',
-      run: (page, row) => row.locator('.btn-revert').click(),
+      run: async (page, row) => {
+        await openMore(row);
+        await row.locator('.btn-revert').click();
+      },
       paneOpenAfter: true,
     },
     {
@@ -1212,6 +1223,7 @@ test.describe('unsaved text: what leaving rows in place must not break', () => {
         }
       });
       const propagated = page.waitForResponse((r) => r.url().endsWith(`${MODULE_URL}/propagate`));
+      await openMore(row);
       await row.locator('.btn-propagate').click();
       await propagated;
       await page.waitForTimeout(700);
@@ -1539,7 +1551,14 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
       run: (row) => row.getByRole('button', { name: 'Hætta við', exact: true }).click(),
       paneOpen: false,
     },
-    { how: 'Endurstilla', run: (row) => row.locator('.btn-revert').click(), paneOpen: true },
+    {
+      how: 'Endurstilla',
+      run: async (row) => {
+        await openMore(row);
+        await row.locator('.btn-revert').click();
+      },
+      paneOpen: true,
+    },
     {
       how: 'Escape in the text box',
       run: async (row) => {

@@ -6,6 +6,7 @@ const { loginAs } = require('./helpers/auth');
 const { pressInRow } = require('./helpers/rows');
 const { errorNotices, noticeShown } = require('./helpers/error-notices');
 const { answerMayWrite } = require('./helpers/unit-answer');
+const { openMore } = require('./helpers/edit-box');
 
 /**
  * spec §5.4 (G1.1 + G1.2 PR2): a serve whose opening could not be recorded answers 503 OPENING_UNRECORDED; the page
@@ -894,6 +895,7 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
     page.on('dialog', acceptAll);
     await typeInto(page, x.segmentId, x.text);
     await page.route(MODULE_GET, stub(503, OPENING));
+    await openMore(rowOf(page, x.segmentId));
     await rowOf(page, x.segmentId).locator('.btn-propagate').click();
     await expectOpeningNotice(page);
     await expect(page.locator('#editor-container')).toBeHidden();
@@ -908,6 +910,7 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
     // the preview, so the stubs are live. The save above landed, so nothing is restored to the pane.
     await reopen(page);
     await typeInto(page, x.segmentId, x.text);
+    await openMore(rowOf(page, x.segmentId));
     await rowOf(page, x.segmentId).locator('.btn-propagate').click();
     await expect.poll(() => previews.length).toBe(1);
   });
