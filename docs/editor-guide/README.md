@@ -74,7 +74,7 @@ After logging in, you land on the home page (**Heim**). It greets you by name an
 The dashboard displays:
 
 - **Núverandi verkefni** (current task), with a button to start working, and **Næst á dagskrá** (what's next)
-- **Kaflarnir þínir** (your chapters): the chapters assigned to you, each a link that opens that chapter in **Ritill**. The list does not appear when no chapter is assigned to you
+- **Kaflarnir þínir** (your chapters): the chapters assigned to you, each a link that opens that chapter in **Þýðingar**. The list does not appear when no chapter is assigned to you
 - **Statistics**: editors see work finished this week (_Kláruð í vikunni_), work awaiting review (_Bíður yfirlestrar_) and their term proposals (_Orðatillögur_: earlier proposals only, since Orðasafn no longer takes new ones); head editors and admins see what awaits their decision and what is approved but not yet published
 - **Nákvæmt yfirlit** (detailed view): your submissions awaiting review, edits sent back to you with the reviewer's note (_Breytingar óskast_), your term proposals, and your recent activity
 - **Stillingar** (Settings): choose which kinds of notification you get, in the app and by email (email is sent only when the server is set up for it)
@@ -86,36 +86,35 @@ The sidebar on the left is your main navigation. The sections visible depend on 
 **Everyone who is signed in sees:**
 
 - **Heim** (Home) — Your dashboard
-- **Ritill** (Editor) — The segment editor for Pass 1
+- **Þýðingar** (Translations) — The segment editor for Pass 1
 - **Framvinda** (Progress) — Translation progress overview
 - **Orðasafn** (Terminology) — A read-only lookup of the project's terminology
 
-**Editors, head editors and admins also see a Yfirlestur (Review) section:**
+**Head editors and admins also see a Yfirlestur (Review) section:**
 
 - **Yfirlestrar** (Reviews) — A list of the modules with edits waiting for a decision (book, chapter, section, how many, the oldest), oldest first; each opens the module filtered to those edits
-- **Staðfærsla** (Localization) — The localization editor for Pass 2 (head editors and admins only)
+- **Staðfærsla** (Localization) — The localization editor for Pass 2
 
-**Head editors and admins also see a Stjórnun (Administration) section:**
+**They also see a Stjórnun (Administration) section:**
 
 - **Bókasafn** (Library), **Úthlutanir** (Assignments) and **Orðasafn bókar** (the book's own glossary); admins also see **Stjórnandi** (Admin panel)
 
 **At the bottom:**
 
-- **Um mig** (About me) — Your profile
+- **Um mig** (About me) — Your profile, and a button that switches between light and dark mode
 - **Ábendingar** (Feedback) — Submit feedback about translations
-- **Theme toggle** — Switch between light and dark mode
 
 ---
 
 ## 3. Pass 1: Segment Editor (Linguistic Review)
 
-The segment editor (**Ritill**) is where you will spend most of your time. It displays individual text segments (paragraphs, headings, list items) so you can review the starting text and correct errors.
+The segment editor (**Þýðingar**) is where you will spend most of your time. It displays individual text segments (paragraphs, headings, list items) so you can review the starting text and correct errors.
 
 > **Goal:** Create a _faithful translation_ — natural, accurate Icelandic that closely represents the source text. Do NOT localize (that happens in Pass 2).
 
 ### Selecting a Module
 
-1. Navigate to **Ritill** in the sidebar
+1. Navigate to **Þýðingar** in the sidebar
 2. Click your chapter under **Kaflarnir þínir** (your chapters). It holds the chapters assigned to you, and does not appear when there are none
 3. To open another chapter, or if that list does not appear, select a **book** (_Bók_, e.g. "Efnafræði 2e" for Chemistry) and a **chapter** (_Kafli_) in the boxes
 4. You will see the modules in the chapter (_Einingar í kafla_) — click one to start editing
@@ -223,7 +222,7 @@ like any other change.
 
 **Other help in the editor:**
 
-- **Term lookup** (_Fletta upp hugtaki…_, under **Leita**) — look up a term in the book's glossary without leaving the page, and click a result to insert the Icelandic word into the open edit box (Ctrl+Z takes it out again); with no box open, the word is copied instead (see [Terminology in Ritill](#terminology-in-ritill))
+- **Term lookup** (_Fletta upp hugtaki…_, under **Leita**) — look up a term in the book's glossary without leaving the page, and click a result to insert the Icelandic word into the open edit box (Ctrl+Z takes it out again); with no box open, the word is copied instead (see [Terminology in the editor](#terminology-in-the-editor))
 - **Search of earlier translations** (_Leita í fyrri þýðingum…_, under **Leita**) — see how similar wording was translated before, in approved translations
 - **Þegar samþykkt í …** — the same text was already approved elsewhere; **Nota þessa þýðingu** reuses it
 - **Beita víðar** (under **Meira** in an open segment) — apply your translation to identical segments in the book, only in chapters you hold (the question names them)
@@ -354,7 +353,7 @@ The terminology page provides:
 2. Optionally filter by book, subject, status or origin
 3. Click **"Leita"** (Search)
 
-### Terminology in Ritill
+### Terminology in the editor
 
 In Pass 1, the term lookup box (_Fletta upp hugtaki…_) answers from **the book's glossary**: the
 terms the book's head editors have set and, apart from those, the project's terminology for the
@@ -414,7 +413,7 @@ The editing of one book is also part of a research study of the editing workload
 
 - Until the study's consent text is published, it says „Samþykkistexti rannsóknarinnar hefur ekki verið birtur enn. Ekkert er skráð.“, and nothing is recorded.
 - If you take part, the page says so and offers **Draga samþykki til baka** (Withdraw consent). Its confirmation explains what is deleted and that this cannot be undone.
-- While your active time is being recorded for the study, Ritill shows the line „Virkur tími er skráður vegna rannsóknar.“, which links to this page.
+- While your active time is being recorded for the study, the editor shows the line „Virkur tími er skráður vegna rannsóknar.“, which links to this page.
 
 What the study records, and how, is set out in its consent text.
 
@@ -437,7 +436,7 @@ You can submit feedback about:
 
 ### "I don't know how to translate this term"
 
-1. Use the term lookup in Ritill (_Fletta upp hugtaki…_), or search **Orðasafn**
+1. Use the term lookup in the editor (_Fletta upp hugtaki…_), or search **Orðasafn**
 2. If the term is not there, or you doubt it, ask a head editor
 3. Head editors decide the book's terms in **Orðasafn bókar**
 
@@ -479,19 +478,19 @@ If a module will not open and the editor says „Texti gervigreindar fyrir þess
 
 ## Quick Reference
 
-| Task                       | Where to Go                                                        |
-| -------------------------- | ------------------------------------------------------------------ |
-| Edit translations (Pass 1) | **Ritill** (Editor)                                                |
-| Mark a module as done      | **Merkja sem lokið** in **Ritill**                                 |
-| See edits awaiting review  | **Yfirlestrar** (Reviews)                                          |
-| Localize content (Pass 2)  | **Staðfærsla** (Localization) — head editors and admins            |
-| Look up terms              | _Fletta upp hugtaki…_ in **Ritill**, or **Orðasafn** (Terminology) |
-| Set a book's terms         | **Orðasafn bókar** — head editors and admins                       |
-| Assign chapters            | **Úthlutanir** (Assignments) — head editors and admins             |
-| Check progress             | **Framvinda** (Progress)                                           |
-| Research participation     | **Þátttaka í rannsókn**, from **Um mig**                           |
-| Submit feedback            | **Ábendingar** (Feedback)                                          |
-| View your profile          | **Um mig** (About me)                                              |
+| Task                       | Where to Go                                                          |
+| -------------------------- | -------------------------------------------------------------------- |
+| Edit translations (Pass 1) | **Þýðingar** (Translations)                                          |
+| Mark a module as done      | **Merkja sem lokið** in **Þýðingar**                                 |
+| See edits awaiting review  | **Yfirlestrar** (Reviews) — head editors and admins                  |
+| Localize content (Pass 2)  | **Staðfærsla** (Localization) — head editors and admins              |
+| Look up terms              | _Fletta upp hugtaki…_ in **Þýðingar**, or **Orðasafn** (Terminology) |
+| Set a book's terms         | **Orðasafn bókar** — head editors and admins                         |
+| Assign chapters            | **Úthlutanir** (Assignments) — head editors and admins               |
+| Check progress             | **Framvinda** (Progress)                                             |
+| Research participation     | **Þátttaka í rannsókn**, from **Um mig**                             |
+| Submit feedback            | **Ábendingar** (Feedback)                                            |
+| View your profile          | **Um mig** (About me)                                                |
 
 ---
 
