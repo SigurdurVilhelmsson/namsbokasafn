@@ -295,18 +295,19 @@ test.describe('B-4 save-block revert hint', () => {
     await ta.fill('texti án stærðfræðimerkis');
     await ta.dispatchEvent('input');
 
-    // Capture the dialog BEFORE clicking Vista
-    let dialogMessage = '';
-    page.once('dialog', async (d) => {
-      dialogMessage = d.message();
-      await d.accept();
+    // Every dialog, from before Vista: the block is a notice in the page now (§C307 A2), and opens none.
+    const dialogs = [];
+    page.on('dialog', (d) => {
+      dialogs.push(d.message());
+      d.accept().catch(() => {});
     });
     await panel.locator('.btn-primary').click();
 
     // The block MUST have fired (m68667 has [[MATH:N]] markers that are required)
-    expect(dialogMessage).not.toBe('');
-    expect(dialogMessage).toContain('Ekki hægt að vista');
-    expect(dialogMessage).toContain('Endurstilla');
+    const block = page.locator('#toast-container .toast-error', { hasText: 'Ekki hægt að vista' });
+    await expect(block).toBeVisible();
+    await expect(block).toContainText('Endurstilla');
+    expect(dialogs).toEqual([]);
   });
 });
 

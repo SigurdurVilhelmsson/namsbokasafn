@@ -1,6 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { errorNotices, recordErrorNotices } = require('./helpers/error-notices');
 const segmentValidation = require('../public/js/segment-validation');
 
 /**
@@ -285,6 +286,7 @@ test.describe('IR-03: the green button waits for unsaved text, a new note or a n
       '1'
     ); // once: the same text again adds no box (IR-18)
     expect(dialogs).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
     await controlClick(page, posts, rows.b);
   });
 
@@ -321,6 +323,7 @@ test.describe('IR-03: the green button waits for unsaved text, a new note or a n
     await expect(b.locator('.edit-panel.active')).toHaveCount(0);
     await expect(b.locator(ACCEPT)).toBeEnabled();
     expect(dialogs).toEqual([]); // a box with no changed text closes without a question
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
   });
 
   test('a note that stays in the box after Hætta við greys the button again when the box reopens', async ({
@@ -338,7 +341,9 @@ test.describe('IR-03: the green button waits for unsaved text, a new note or a n
     // ... and the key, from the reopened box (Breyta gave it the focus), says why it confirms nothing.
     await expect(a.locator('textarea')).toBeFocused();
     await page.keyboard.press(KEY);
-    await expect.poll(() => dialogs).toEqual([NOTE_NOT_CONFIRMED]);
+    // Said in the page (§C307 A2), asking nothing.
+    await expect.poll(() => errorNotices(page)).toEqual([NOTE_NOT_CONFIRMED]);
+    expect(dialogs).toEqual([]);
     await controlClick(page, posts, rows.b);
   });
 
@@ -464,21 +469,28 @@ test.describe('IR-04: Ctrl+Shift+Enter acts on the row you are in', () => {
     ); // once: the same text again adds no box (IR-18)
     await expect(cursorRow(page)).toHaveCount(0); // it never falls through to the stream
     expect(dialogs).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
     await controlClick(page, posts, rows.b);
   });
 
   test('the key with a new note confirms nothing and says why', async ({ page }) => {
     const { rows, posts, dialogs } = await setUp(page);
+    const notices = await recordErrorNotices(page);
     const a = await openBox(page, rows.a);
     await noteOf(a).fill(NEW_NOTE); // the focus stays in the note
     await page.keyboard.press(KEY);
-    await expect.poll(() => dialogs).toEqual([NOTE_NOT_CONFIRMED]);
+    // Said in the page (§C307 A2), asking nothing.
+    await expect.poll(() => notices).toEqual([NOTE_NOT_CONFIRMED]);
+    expect(dialogs).toEqual([]);
     // The same with a new category instead of a note, pressed from the category list.
     await noteOf(a).fill('');
     await categoryOf(a).selectOption('readability');
     await categoryOf(a).focus();
     await page.keyboard.press(KEY);
-    await expect.poll(() => dialogs).toEqual([NOTE_NOT_CONFIRMED, NOTE_NOT_CONFIRMED]);
+    // Said again, and drawn again: one notice on screen, the repeat in place of the first (showError).
+    await expect.poll(() => notices).toEqual([NOTE_NOT_CONFIRMED, NOTE_NOT_CONFIRMED]);
+    expect(await errorNotices(page)).toEqual([NOTE_NOT_CONFIRMED]);
+    expect(dialogs).toEqual([]);
     await expect(cursorRow(page)).toHaveCount(0);
     await controlClick(page, posts, rows.b);
   });
@@ -496,6 +508,7 @@ test.describe('IR-04: Ctrl+Shift+Enter acts on the row you are in', () => {
       [rows.a.segmentId, 'keyboard-stream'],
     ]);
     expect(dialogs).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
   });
 
   // Guard: its mutant decides the category by `option.selected !== option.defaultSelected`, the trap R8 names (a
@@ -508,6 +521,7 @@ test.describe('IR-04: Ctrl+Shift+Enter acts on the row you are in', () => {
       [rows.a.segmentId, 'keyboard-stream'],
     ]);
     expect(dialogs).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
   });
 
   // Guard: its mutant compares the note with '' instead of with its defaultValue.
@@ -527,6 +541,7 @@ test.describe('IR-04: Ctrl+Shift+Enter acts on the row you are in', () => {
       [rows.rejected.segmentId, 'keyboard-stream'],
     ]);
     expect(dialogs).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
   });
 
   test('the key in a box whose row offers no green button does nothing', async ({ page }) => {
@@ -540,6 +555,7 @@ test.describe('IR-04: Ctrl+Shift+Enter acts on the row you are in', () => {
     await expect(cursorRow(page)).toHaveCount(0); // and no highlight painted elsewhere
     await controlClick(page, posts, rows.b);
     expect(dialogs).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
   });
 
   test('a highlight on a row the filters hide moves, and the next press confirms', async ({
@@ -584,6 +600,7 @@ test.describe('IR-04: Ctrl+Shift+Enter acts on the row you are in', () => {
     await expect(row.locator('.edit-panel.active')).toHaveCount(1); // the box is still open ...
     await expect(noteOf(row)).toHaveValue(NEW_NOTE); // ... with the note in it
     expect(dialogs).toEqual([]); // R8's alert is for a press in the box only
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
     await controlClick(page, posts, rows.b.segmentId === id ? rows.c : rows.b);
   });
 
@@ -654,6 +671,7 @@ test.describe('IR-04: Ctrl+Shift+Enter acts on the row you are in', () => {
       [highlighted, 'keyboard-stream'],
     ]);
     expect(dialogs).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
   });
 
   test('a held key confirms one row', async ({ page }) => {

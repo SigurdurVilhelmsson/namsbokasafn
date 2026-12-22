@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { errorNotices, noticeShown } = require('./helpers/error-notices');
 const { answerMayWrite } = require('./helpers/unit-answer');
 
 /**
@@ -45,19 +46,22 @@ const backgroundLoads = (page) =>
     page.waitForResponse((r) => r.url().endsWith('/efnafraedi-2e/1/m68664/repetitions')),
   ]);
 
+/**
+ * The text of the error the page shows for a refused load. §C307 A2 (W3 (a)): an error is a lasting notice in the
+ * page (showError), no longer an alert, so nothing waits for a dialog; the newest error notice is the one.
+ */
+async function errorNoticeText(page) {
+  const notice = page.locator('#toast-container .toast-error').last();
+  await expect(notice).toBeVisible();
+  return (await notice.textContent()) || '';
+}
+
 /** A first load, from the URL, answered by the stub: #editor-container was never shown. */
 async function openWithStub(page, status, body) {
   await loginAs(page, 'editor');
   await page.route(MODULE_GET, stub(status, body));
-  const dialog = page.waitForEvent('dialog');
-  // Not awaited before the dialog: the alert opens before the page's load event, which then waits for the alert to
-  // close, so awaiting goto first would never return (measured: page.goto timed out).
-  const nav = page.goto('/editor?book=efnafraedi-2e&chapter=1&module=m68664');
-  const d = await dialog;
-  const message = d.message();
-  await d.accept();
-  await nav;
-  return message;
+  await page.goto('/editor?book=efnafraedi-2e&chapter=1&module=m68664');
+  return errorNoticeText(page);
 }
 
 /** A real first load (the predicate never holds in E2E, so it answers 200), then a reload answered by the stub. */
@@ -81,13 +85,8 @@ test.beforeEach(async ({ page }) => {
 
 async function reloadWithStub(page, status, body) {
   await page.route(MODULE_GET, stub(status, body));
-  const dialog = page.waitForEvent('dialog');
-  const done = page.evaluate(() => window.loadModule('m68664', { force: true })); // the in-editor reload's call
-  const d = await dialog;
-  const message = d.message();
-  await d.accept();
-  await done;
-  return message;
+  await page.evaluate(() => window.loadModule('m68664', { force: true })); // the in-editor reload's call
+  return errorNoticeText(page);
 }
 /**
  * Whether any of this module's draft keys (seg-draft:u=<id>:<book>/<chapter>/<module>:<tab>, the signed-in person's
@@ -193,7 +192,7 @@ async function refuseThenUnrecorded(page) {
   };
   page.on('dialog', acceptAll);
   await rowOf(page, y.segmentId).getByRole('button', { name: 'Vista', exact: true }).click();
-  await expect.poll(() => asked).toContain(UI.segmentEditor.openingUnrecorded);
+  await expectOpeningNotice(page);
   page.off('dialog', acceptAll);
   await expect(page.locator('#editor-container')).toBeHidden();
   await page.unroute(writeTo('edit'));
@@ -288,7 +287,7 @@ async function saveInFlightThenUnrecorded(page) {
   await held.sent;
   await page.route(MODULE_GET, stub(503, OPENING));
   await rowOf(page, v.segmentId).getByRole('button', { name: 'Vista', exact: true }).click();
-  await expect.poll(() => asked).toContain(UI.segmentEditor.openingUnrecorded);
+  await expectOpeningNotice(page);
   await expect(page.locator('#editor-container')).toBeHidden();
   // Positive control for every test built on this: right after the branch the draft holds the text in flight and
   // the other pane's.
@@ -305,7 +304,9 @@ async function saveInFlightThenUnrecorded(page) {
     stopAnswering: () => page.off('dialog', acceptAll),
   };
 }
-const openingAlerts = (asked) => asked.filter((m) => m === UI.segmentEditor.openingUnrecorded);
+/** The opening text is shown, as a lasting error notice in the page. */
+const expectOpeningNotice = (page) =>
+  expect.poll(() => noticeShown(page, UI.segmentEditor.openingUnrecorded)).toBeGreaterThan(0);
 
 test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
   test('a first load: shows the opening text and returns to the module list, with no pane to save from', async ({
@@ -364,7 +365,8 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
     };
     page.on('dialog', acceptAll);
     await page.locator('.module-card[title^="m68664"]').click();
-    await expect.poll(() => asked).toEqual([UI.segmentEditor.openingUnrecorded]);
+    await expect.poll(() => errorNotices(page)).toEqual([UI.segmentEditor.openingUnrecorded]);
+    expect(asked).toEqual([]); // the notice is in the page: no dialog opened
     page.off('dialog', acceptAll);
     await expect(page.locator('#editor-container')).toBeHidden();
     expect(await stored()).toBe(before);
@@ -689,17 +691,17 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
   test('a save in flight when the branch runs, refused after it: the other pane keeps its text, nothing reopens the unit, and F5 asks nothing and brings the text back kept (R1)', async ({
     page,
   }) => {
-    const { x, z, answerX, moduleGets, getsAtBranch, asked, stopAnswering } =
+    const { x, z, answerX, moduleGets, getsAtBranch, stopAnswering } =
       await saveInFlightThenUnrecorded(page);
     const refused = page.waitForResponse(editAnswered(409));
     answerX(409, { error: 'STALE_BASE', message: 'stub' });
     await refused;
-    await expect.poll(() => asked.some((m) => m.includes(UI.refusal.textKept))).toBe(true); // reported
+    await expect.poll(() => noticeShown(page, UI.refusal.textKept)).toBeGreaterThan(0); // reported
     const stored = await draftsOf(page, 'm68664');
     expect(stored).toContain(z.text);
     expect(stored).toContain(x.text);
     expect(moduleGets.length).toBe(getsAtBranch); // nothing re-served the unit on its own
-    expect(openingAlerts(asked)).toHaveLength(1);
+    expect(await noticeShown(page, UI.segmentEditor.openingUnrecorded)).toBe(1);
     stopAnswering();
 
     // F5: nothing is on screen to lose, so leaving asks nothing; the page's own load brings X back unasked, marked
@@ -726,11 +728,11 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
   test("a save refused after the branch writes its text under no other unit's draft key (R1)", async ({
     page,
   }) => {
-    const { x, z, answerX, asked, stopAnswering } = await saveInFlightThenUnrecorded(page);
+    const { x, z, answerX, stopAnswering } = await saveInFlightThenUnrecorded(page);
     const refused = page.waitForResponse(editAnswered(409));
     answerX(409, { error: 'STALE_BASE', message: 'stub' });
     await refused;
-    await expect.poll(() => asked.some((m) => m.includes(UI.refusal.textKept))).toBe(true);
+    await expect.poll(() => noticeShown(page, UI.refusal.textKept)).toBeGreaterThan(0);
     stopAnswering();
     await page.unroute(MODULE_GET);
     const background = Promise.all([
@@ -756,7 +758,7 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
   test('a save in flight when the branch runs, saved after it: the other pane keeps its text and nothing reopens the unit (R1)', async ({
     page,
   }) => {
-    const { z, answerX, moduleGets, getsAtBranch, asked, stopAnswering } =
+    const { z, answerX, moduleGets, getsAtBranch, stopAnswering } =
       await saveInFlightThenUnrecorded(page);
     const saved = page.waitForResponse(editAnswered(200));
     answerX(200, STUB_SAVED);
@@ -764,7 +766,7 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
     await page.waitForTimeout(1000); // what saveEdit runs after its await
     expect(await draftsOf(page, 'm68664')).toContain(z.text);
     expect(moduleGets.length).toBe(getsAtBranch);
-    expect(openingAlerts(asked)).toHaveLength(1);
+    expect(await noticeShown(page, UI.segmentEditor.openingUnrecorded)).toBe(1);
     await expect(page.locator('#editor-container')).toBeHidden();
     stopAnswering();
     const reopened = await reopen(page);
@@ -851,7 +853,7 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
     await held.sent;
     await page.route(MODULE_GET, stub(503, OPENING));
     await rowOf(page, v.segmentId).getByRole('button', { name: 'Vista', exact: true }).click();
-    await expect.poll(() => asked).toContain(UI.segmentEditor.openingUnrecorded);
+    await expectOpeningNotice(page);
     await expect(page.locator('#editor-container')).toBeHidden();
     const getsAtBranch = moduleGets.length;
     const accepted = page.waitForResponse(
@@ -861,7 +863,7 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
     await accepted;
     await page.waitForTimeout(1000);
     expect(moduleGets.length).toBe(getsAtBranch);
-    expect(openingAlerts(asked)).toHaveLength(1);
+    expect(await noticeShown(page, UI.segmentEditor.openingUnrecorded)).toBe(1);
   });
 
   test("propagating from a pane whose save's reload runs the branch sends nothing from the unit (R1)", async ({
@@ -892,7 +894,7 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
     await typeInto(page, x.segmentId, x.text);
     await page.route(MODULE_GET, stub(503, OPENING));
     await rowOf(page, x.segmentId).locator('.btn-propagate').click();
-    await expect.poll(() => asked).toContain(UI.segmentEditor.openingUnrecorded);
+    await expectOpeningNotice(page);
     await expect(page.locator('#editor-container')).toBeHidden();
     await page.waitForTimeout(1000);
     expect(previews).toEqual([]);
@@ -938,7 +940,7 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
     };
     page.on('dialog', acceptAll);
     await rowOf(page, y.segmentId).getByRole('button', { name: 'Vista', exact: true }).click();
-    await expect.poll(() => asked).toContain(UI.segmentEditor.openingUnrecorded);
+    await expectOpeningNotice(page);
     page.off('dialog', acceptAll);
     await page.unroute(writeTo('edit'));
     await expect(page.locator('#editor-container')).toBeHidden();

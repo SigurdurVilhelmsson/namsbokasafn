@@ -1,6 +1,6 @@
 /**
  * Every native dialog in the segment editor goes through ActivityTicks.modal (§7.3, §12).
- * The pin counts code lines only (comments excluded) and allows the three native calls
+ * The pin counts code lines only (comments excluded) and allows the two native calls
  * inside the helpers' own bodies. The behaviour tests run the helpers in a vm.
  */
 import { describe, it, expect } from 'vitest';
@@ -11,7 +11,8 @@ import vm from 'vm';
 
 const file = join(dirname(fileURLToPath(import.meta.url)), '../public/js/segment-editor.js');
 const src = readFileSync(file, 'utf8');
-const HELPERS = ['askConfirm', 'askPrompt', 'showAlert'];
+// §C307 A2 (W3 (a)): the page's errors are shown in the page (showError), so only the decisions stay native.
+const HELPERS = ['askConfirm', 'askPrompt'];
 /**
  * A native dialog call: bare, or through a global (window, globalThis, self, top, parent) in dot or bracket form,
  * called directly or by .call/.apply. Any other object's property (UI.confirm.x) and any longer name (askConfirm,
@@ -68,20 +69,75 @@ function strayNativeSites(text) {
 }
 
 describe('segment-editor.js native dialogs', () => {
-  it('has no confirm/prompt/alert outside the three helpers', () => {
+  it('has no confirm or prompt outside the two helpers', () => {
     expect(strayNativeSites(src)).toEqual([]);
   });
 
-  it('defines the three helpers', () => {
+  it('defines the two helpers', () => {
     for (const name of HELPERS) expect(src).toContain('function ' + name + '(');
   });
 
-  it('pin control: the three helpers each hold exactly one native call', () => {
+  it('pin control: the two helpers each hold exactly one native call', () => {
     const lines = codeLines(src);
     const counts = helperRanges(lines).map(
       ([a, b]) => lines.slice(a, b + 1).filter((l) => NATIVE.test(l)).length
     );
-    expect(counts).toEqual([1, 1, 1]);
+    expect(counts).toEqual([1, 1]);
+  });
+
+  // W3 (a): the 28 error alerts moved into the page. No alert stays, in any form the pin knows, helpers included.
+  it('has no native alert at all, and no showAlert', () => {
+    const ALERT =
+      /(?<![\w.$])(?:(?:window|globalThis|self|top|parent)\s*(?:\.\s*alert|\[\s*(['"`])alert\1\s*\])|alert)\s*(?:\(|\.\s*(?:call|apply)\s*\()/;
+    const sites = codeLines(src)
+      .map((l, i) => (ALERT.test(l) ? i + 1 : 0))
+      .filter(Boolean);
+    expect(sites).toEqual([]);
+    expect(src).not.toContain('showAlert');
+  });
+
+  it('an error is a lasting error notice, through saveRetry, and opens no dialog', () => {
+    const a = src.indexOf('function showError(');
+    expect(a).toBeGreaterThan(-1);
+    const shown = [];
+    const ctx = vm.createContext({
+      saveRetry: { showToast: (...args) => shown.push(args) },
+      window: { alert: () => shown.push(['native']) },
+      document: { getElementById: () => null },
+    });
+    vm.runInContext(
+      src.slice(a, src.indexOf('\n  }', a) + 4) + '\nthis.showError = showError;',
+      ctx
+    );
+    expect(ctx.showError('Villa: x')).toBeUndefined();
+    expect(shown).toEqual([['Villa: x', 'error', true]]);
+  });
+
+  // IR-18 counts a repeat on the notice already up (data-shown), which nobody sees or hears; an alert answered each
+  // failure. So a repeat is drawn again: the error notice with the same text goes first, and only that one.
+  it('a repeated error replaces the same-text error notice, before the new one is shown', () => {
+    const a = src.indexOf('function showError(');
+    const log = [];
+    const box = (text) => ({
+      firstChild: { nodeValue: text },
+      remove: () => log.push(['removed', text]),
+    });
+    const frame = {
+      querySelectorAll: (sel) => (sel === '.toast-error' ? [box('Villa: x'), box('Villa: y')] : []),
+    };
+    const ctx = vm.createContext({
+      saveRetry: { showToast: (...args) => log.push(['shown', ...args]) },
+      document: { getElementById: (id) => (id === 'toast-container' ? frame : null) },
+    });
+    vm.runInContext(
+      src.slice(a, src.indexOf('\n  }', a) + 4) + '\nthis.showError = showError;',
+      ctx
+    );
+    ctx.showError('Villa: x');
+    expect(log).toEqual([
+      ['removed', 'Villa: x'],
+      ['shown', 'Villa: x', 'error', true],
+    ]);
   });
 
   it('pin control: the pin sees a raw call', () => {
@@ -114,9 +170,9 @@ describe('segment-editor.js native dialogs', () => {
 /** The helpers' source, run in a vm against a fake window. */
 function load(win) {
   const a = src.indexOf('function viaModal(');
-  const z = src.indexOf('// ====', src.indexOf('function showAlert('));
+  const z = src.indexOf('// ====', src.indexOf('function askPrompt('));
   const ctx = vm.createContext({ window: win });
-  vm.runInContext(src.slice(a, z) + '\nthis.api = { askConfirm, askPrompt, showAlert };', ctx);
+  vm.runInContext(src.slice(a, z) + '\nthis.api = { askConfirm, askPrompt };', ctx);
   return ctx.api;
 }
 
@@ -148,26 +204,14 @@ describe('segment-editor.js dialog helpers', () => {
     expect(purpose).toBe('review-note');
   });
 
-  it('showAlert uses purpose other and returns nothing', () => {
-    let purpose;
-    const api = load({
-      ...natives,
-      ActivityTicks: { modal: (p, fn) => ((purpose = p), fn(), 'ignored') },
-    });
-    expect(api.showAlert('hi')).toBeUndefined();
-    expect(purpose).toBe('other');
-  });
-
   it('without ActivityTicks each helper calls the native function directly', () => {
     calls.length = 0;
     const api = load({ ...natives });
     expect(api.askConfirm('other', 'a')).toBe(true);
     expect(api.askPrompt('other', 'b')).toBe('typed');
-    expect(api.showAlert('c')).toBeUndefined();
     expect(calls).toEqual([
       ['confirm', 'a'],
       ['prompt', 'b'],
-      ['alert', 'c'],
     ]);
   });
 

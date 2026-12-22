@@ -1412,6 +1412,16 @@
         display: flex;
         flex-direction: column;
       }
+      /* §C307 A2: the window's own error line. It is always in the window (an alert region must exist before its text
+         comes), and takes no room while empty. */
+      .discussion-error {
+        margin: 0;
+        color: var(--error);
+        font-size: var(--text-sm);
+      }
+      .discussion-error:not(:empty) {
+        margin-top: var(--spacing-sm);
+      }
       /* IR-19: in the discussion window the text has a height of its own, so a long one never pushes the reply away. */
       .returned-block.in-window {
         margin: 0 0 0.75rem;

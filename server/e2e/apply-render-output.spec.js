@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { errorNotices } = require('./helpers/error-notices');
 
 /**
  * "Vista + Birta" shows a failed run's whole output (register §C153, [USER]'s answer to P7, 2026-12-06: a visible
@@ -558,6 +559,7 @@ test.describe("an answer to a run's start request after its unit is left paints 
     await page.waitForTimeout(1000);
 
     expect(dialogs).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
     await expectNothingOfTheRun(page);
     await expect(page.locator('#apply-badge')).toBeHidden();
   });
@@ -591,6 +593,7 @@ test.describe("an answer to a run's start request after its unit is left paints 
     await page.waitForTimeout(TWO_POLL_TICKS_MS);
 
     expect(dialogs).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
     expect(pipe.runs).toBe(1); // no retry
     expect(pipe.polls).toBe(0);
     await expectPipelinePanelIdle(page);
@@ -607,6 +610,7 @@ test.describe("an answer to a run's start request after its unit is left paints 
     await page.waitForTimeout(1000);
 
     expect(dialogs).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
     await expectPipelinePanelIdle(page);
   });
 
@@ -818,6 +822,7 @@ test.describe('a pipeline start that fails after the editor returns to its unit 
     expect(pipe.runs).toBe(1);
     await expectFailedStartShown(page);
     expect(dialogs).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
   });
 
   test('a confirmed retry that fails after the return shows its error there', async ({ page }) => {
@@ -913,6 +918,7 @@ test.describe('"Vista" alone: an answer after its unit is left does nothing ther
     await expect.poll(() => ctl.statusA).toBe(before + 1);
     expect(ctl.saves).toBe(1);
     expect(dialogs).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
   });
 
   test('a save answered after the switch reloads nothing on the other unit', async ({ page }) => {
@@ -943,6 +949,7 @@ test.describe('"Vista" alone: an answer after its unit is left does nothing ther
     await page.waitForTimeout(1000);
 
     expect(dialogs).toEqual([]);
+    expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
     await expectNothingOfTheRun(page);
     await expect(page.locator('#apply-badge')).toBeHidden();
   });

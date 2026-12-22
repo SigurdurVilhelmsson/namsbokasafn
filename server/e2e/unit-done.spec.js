@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { errorNotices, recordErrorNotices } = require('./helpers/error-notices');
 const segmentValidation = require('../public/js/segment-validation');
 
 /**
@@ -142,12 +143,13 @@ test.describe('Merkja sem lokið (§C222)', () => {
       })
     );
     await page.locator('#btn-done').click();
-    await expect.poll(() => asked).toEqual([UI.confirm.markDone, REASON]);
+    // The reason is a notice in the page (§C307 A2); the one dialog is the native confirm W3 (a) keeps.
+    await expect.poll(() => errorNotices(page)).toEqual([REASON]);
+    expect(asked).toEqual([UI.confirm.markDone]);
     answer = { status: 500, body: { error: 'Not recorded', code: 'DONE_NOT_RECORDED' } };
     await page.locator('#btn-done').click();
-    await expect
-      .poll(() => asked.slice(2))
-      .toEqual([UI.confirm.markDone, UI.alert.doneNotRecorded]);
+    await expect.poll(() => errorNotices(page)).toEqual([REASON, UI.alert.doneNotRecorded]);
+    expect(asked).toEqual([UI.confirm.markDone, UI.confirm.markDone]);
     await expect(page.locator('#done-trace')).toBeHidden();
   });
 
@@ -226,7 +228,9 @@ test.describe('Merkja sem lokið (§C222)', () => {
     const asked = answerDialogs(page, true);
     const posts = donePosts(page);
     await page.locator('#btn-done').click();
-    await expect.poll(() => asked).toEqual([UI.alert.doneUnsaved]);
+    // Refused in the page (§C307 A2), before the confirm is asked.
+    await expect.poll(() => errorNotices(page)).toEqual([UI.alert.doneUnsaved]);
+    expect(asked).toEqual([]);
     await page.waitForTimeout(500);
     expect(posts).toEqual([]);
   });
@@ -250,7 +254,9 @@ test.describe('Merkja sem lokið (§C222)', () => {
     const asked = answerDialogs(page, true);
     const dones = donePosts(page);
     await page.locator('#btn-done').click();
-    await expect.poll(() => asked).toEqual([UI.alert.doneUnsaved]);
+    // Refused in the page (§C307 A2), before the confirm is asked.
+    await expect.poll(() => errorNotices(page)).toEqual([UI.alert.doneUnsaved]);
+    expect(asked).toEqual([]);
     await page.waitForTimeout(500);
     expect(dones).toEqual([]);
   });
@@ -274,13 +280,16 @@ test.describe('Merkja sem lokið (§C222)', () => {
     );
     const reload = await holdReload(page); // the refusal's reload is held: its text waits in the hold
     const asked = answerDialogs(page, true);
+    const notices = await recordErrorNotices(page);
     await row.getByRole('button', { name: 'Vista', exact: true }).click();
     await expect.poll(() => reload.held()).toBeGreaterThan(0);
     await row.locator('textarea').fill(target.is);
     const before = asked.length;
+    const shownBefore = notices.length;
     const dones = donePosts(page);
     await page.locator('#btn-done').click();
-    await expect.poll(() => asked.slice(before)).toEqual([UI.alert.doneUnsaved]);
+    await expect.poll(() => notices.slice(shownBefore)).toEqual([UI.alert.doneUnsaved]);
+    expect(asked.slice(before)).toEqual([]); // refused in the page (§C307 A2), before the confirm is asked
     await page.waitForTimeout(500);
     expect(dones).toEqual([]);
     reload.release();
@@ -310,6 +319,7 @@ test.describe('Merkja sem lokið (§C222)', () => {
       { times: 1 }
     );
     const asked = answerDialogs(page, true);
+    const notices = await recordErrorNotices(page);
     const reloaded = backgroundLoads(page);
     await row.getByRole('button', { name: 'Vista', exact: true }).click();
     await reloaded;
@@ -319,9 +329,11 @@ test.describe('Merkja sem lokið (§C222)', () => {
     await expect(row.locator('.draft-notice[data-notice="STALE_BASE"]')).toBeVisible();
     await row.locator('textarea').fill(target.is);
     const before = asked.length;
+    const shownBefore = notices.length;
     const dones = donePosts(page);
     await page.locator('#btn-done').click();
-    await expect.poll(() => asked.slice(before)).toEqual([UI.alert.doneUnsaved]);
+    await expect.poll(() => notices.slice(shownBefore)).toEqual([UI.alert.doneUnsaved]);
+    expect(asked.slice(before)).toEqual([]); // refused in the page (§C307 A2), before the confirm is asked
     await page.waitForTimeout(500);
     expect(dones).toEqual([]);
   });
@@ -334,7 +346,8 @@ test.describe('Merkja sem lokið (§C222)', () => {
     );
     const asked = answerDialogs(page, true);
     await page.locator('#btn-done').click();
-    await expect.poll(() => asked).toEqual([UI.confirm.markDone, UI.alert.doneNotRecorded]);
+    await expect.poll(() => errorNotices(page)).toEqual([UI.alert.doneNotRecorded]);
+    expect(asked).toEqual([UI.confirm.markDone]);
     await expect(page.locator('#done-trace')).toBeHidden();
     await expect(page.locator('#btn-done')).toBeEnabled();
   });

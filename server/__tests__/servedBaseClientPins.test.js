@@ -164,7 +164,7 @@ describe('a serve whose opening was not recorded (spec §5.4; PR2)', () => {
     expect(c).toContain("const pane = document.getElementById('editor-container');");
     const start = c.indexOf("if (unrecorded && pane.style.display !== 'none') {");
     expect(start).toBeGreaterThan(-1);
-    const branch = c.slice(start, c.indexOf('showAlert(', start));
+    const branch = c.slice(start, c.indexOf('showError(', start));
     // Exactly these statements, in this order: leaveModule empties dirtyEdits and heldDrafts, which saveDraft and
     // draftEntries read. Nothing else, so nothing drops a text before saveDraft writes it or, when storage refuses
     // it, keepUnwritten holds it (PR2 review R2; the behaviour is the E2E's).
@@ -179,8 +179,8 @@ describe('a serve whose opening was not recorded (spec §5.4; PR2)', () => {
     const c = catchCode();
     expect(c).toBeTruthy();
     expect(c).not.toMatch(DISCARD);
-    // control: the pin fires on a planted discard (showAlert( is in the catch before Step 3 and after it)
-    expect(c.replace('showAlert(', 'clearDraft(); showAlert(')).toMatch(DISCARD);
+    // control: the pin fires on a planted discard (showError( is in the catch before Step 3 and after it)
+    expect(c.replace('showError(', 'clearDraft(); showError(')).toMatch(DISCARD);
   });
 });
 
@@ -484,7 +484,7 @@ describe('the unit review bar, the ✓ by `approvable`, and the reviewer Ctrl+En
       /if \(openUnit\(\) !== unit\) \{\s*saveRetry\.showToast\(`\$\{pressedModuleId\}: \$\{message\}`, kind\);\s*return;\s*\}\s*const applied = !unitRows\.unitApprovalNeedsReload\(items, body\) && applyUnit\(body\.unit\);/
     );
     expect(send).toMatch(
-      /if \(openUnit\(\) === unit\) showAlert\(UI\.common\.errorPrefix \+ err\.message\);\s*else\s+saveRetry\.showToast\(`\$\{pressedModuleId\}: \$\{UI\.common\.errorPrefix\}\$\{err\.message\}`, 'error'\);/
+      /if \(openUnit\(\) === unit\) showError\(UI\.common\.errorPrefix \+ err\.message\);\s*else\s+saveRetry\.showToast\(`\$\{pressedModuleId\}: \$\{UI\.common\.errorPrefix\}\$\{err\.message\}`, 'error'\);/
     );
     expect(send).toContain('if (!applied) await reloadIfOpen(unit, { force: true });');
     expect(send).toMatch(/finally \{\s*unitApprovalInFlight = false;\s*renderReviewBar\(\);\s*\}/);

@@ -304,9 +304,10 @@ test.describe('Editor lifecycle', () => {
     // Click save
     await editPanel.locator('button.btn-primary').click();
 
-    // Error toast should appear for the 500 response
-    const errorToast = page.locator('.toast-error');
-    await expect(errorToast).toBeVisible({ timeout: 10000 });
+    // Two error notices for the 500 response: IR-18's own, passing, which says it will try again, and since §C307 A2
+    // the editor's own, which was an alert and is now a lasting notice.
+    await expect(page.locator('.toast-error:not(.toast-lasting)')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('.toast-error.toast-lasting')).toBeVisible();
 
     // Wait for success toast — appears when a background retry succeeds
     const successToast = page.locator('.toast-success');

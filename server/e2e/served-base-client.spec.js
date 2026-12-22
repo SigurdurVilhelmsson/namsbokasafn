@@ -1,6 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { errorNotices } = require('./helpers/error-notices');
 const segmentValidation = require('../public/js/segment-validation');
 const { scopedNamespace } = require('../public/js/user-storage');
 const { REFUSAL_MESSAGES } = require('../services/servedEdit');
@@ -453,7 +454,9 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     await expect(row.locator('.draft-notice[data-notice="STALE_BASE"]')).toBeVisible();
     await expect(row.locator('textarea')).toHaveValue(typed);
     await expect(row).toHaveAttribute('data-base-sha256', target.baseSha256);
-    expect(alerts.some((m) => m.includes('geymdur'))).toBe(true);
+    // The refusal says the text was kept, in the page (§C307 A2): no dialog opened.
+    expect((await errorNotices(page)).some((m) => m.includes('geymdur'))).toBe(true);
+    expect(alerts).toEqual([]);
     const stored = await page.evaluate((id) => {
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
@@ -781,14 +784,17 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
         body: JSON.stringify({ error: 'BASE_MISSING', message: 'stub' }),
       })
     );
-    const alert = new Promise((resolve) =>
-      page.once('dialog', async (d) => {
-        resolve(d.message());
-        await d.accept();
-      })
-    );
+    const dialogs = [];
+    page.on('dialog', (d) => {
+      dialogs.push(d.message());
+      d.accept().catch(() => {});
+    });
     await row.getByRole('button', { name: 'Vista', exact: true }).click();
-    expect(await alert).toContain('F5');
+    // Said in the page (§C307 A2), with no dialog.
+    await expect
+      .poll(async () => (await errorNotices(page)).some((m) => m.includes('F5')))
+      .toBe(true);
+    expect(dialogs).toEqual([]);
     await expect(row.locator('.draft-notice[data-notice="BASE_MISSING"]')).toBeVisible();
     await expect(row.locator('textarea')).toHaveValue(`${target.is}${SUFFIX}`);
   });
@@ -1286,15 +1292,17 @@ test.describe("§C248: the toolbar writes the segment's dialect", () => {
     await row.locator('.format-toolbar .tb-term').click();
     await expect(ta).toHaveValue(/\[\[term:\]\]$/);
     const expected = await page.evaluate("UI.validation.markerEmpty('term')");
-    // The block is an alert: the click returns only once it is handled, so the handler is set first.
-    let message = null;
-    page.once('dialog', async (d) => {
-      message = d.message();
-      await d.accept();
+    // The block is a notice in the page (§C307 A2); no dialog opens.
+    const dialogs = [];
+    page.on('dialog', (d) => {
+      dialogs.push(d.message());
+      d.accept().catch(() => {});
     });
     await row.getByRole('button', { name: 'Vista', exact: true }).click();
-    await expect.poll(() => message).not.toBeNull();
-    expect([message.includes(expected), posted]).toEqual([true, false]);
+    await expect
+      .poll(async () => (await errorNotices(page)).some((m) => m.includes(expected)))
+      .toBe(true);
+    expect([dialogs, posted]).toEqual([[], false]);
   });
 
   test('typing **x** into a new-format row warns that it will show raw', async ({ page }) => {
