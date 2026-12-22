@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { answerMayWrite } = require('./helpers/unit-answer');
 
 /**
  * Interface design two, row 5 (§2 and §7, items 5 and 6): IR-14's row numbers and title-bar status, and IR-15's
@@ -69,6 +70,9 @@ test.describe('IR-14: you can see where you are', () => {
   test('each row shows its place in the whole unit, also under a filter and with a pane open', async ({
     page,
   }) => {
+    // §C307 A1: this login has no users row, so chemistry answers it mayWrite false. This test opens a pane and saves
+    // nothing, so the unit's answer says the reader may write, as for one who may.
+    await answerMayWrite(page, moduleUrl('1', 'm68664'));
     const data = await (await page.request.get(moduleUrl('1', 'm68664'))).json();
     const place = new Map(
       data.segments.map((/** @type {any} */ s, /** @type {number} */ i) => [
@@ -103,6 +107,7 @@ test.describe('IR-14: you can see where you are', () => {
   test('the title bar shows, beside the title, how many rows are handled and whether anything is unsaved', async ({
     page,
   }) => {
+    await answerMayWrite(page, moduleUrl('1', 'm68664')); // §C307 A1, as in the test above
     const data = await (await page.request.get(moduleUrl('1', 'm68664'))).json();
     await openByLink(page, unitLink('1', 'm68664'));
     const counted = UI.segmentEditor.progress(handledCount(data), data.segments.length);

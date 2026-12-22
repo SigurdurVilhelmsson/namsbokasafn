@@ -127,6 +127,11 @@ describe('T17 (PR1): the editing columns the module route sends are an allowlist
 // `name` (interface design three, IR-28, 2026-12-20) is the unit's display name, "9.1 Gasþrýstingur", built from the
 // book's data file and the title the response already sends in `titleIs` (lib/unitName): the same text every reader
 // of the unit gets, with no time, no research field and nothing about a person.
+//
+// `mayWrite` (§C307 A1, 2026-12-20) is a boolean: whether this reader may write in this chapter, from the rules the
+// unit's write routes answer with (the closed-book guard and requireBookAccess). It says what the reader's own writes
+// would get, from their role, the book and their chapter assignment: no time, no research field, and nothing about
+// another person.
 const MODULE_JSON_ALLOWED = Object.freeze({
   top: [
     'book',
@@ -148,6 +153,7 @@ const MODULE_JSON_ALLOWED = Object.freeze({
     'acceptances',
     'otherPendingSegments',
     'myLastDoneAt',
+    'mayWrite',
     'pipelineRefusedFor',
     'applyHeld',
   ],

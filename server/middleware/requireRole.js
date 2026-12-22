@@ -245,6 +245,104 @@ function requireAdmin() {
 }
 
 /**
+ * The answer requireBookAccess() gives a write in this book and chapter, as data (§C307 A1). The guard sends it, and
+ * the unit's GET sends only whether it passes (`mayWrite`), so the page's read-only state and the guard's refusal
+ * come from this one rule and cannot disagree. Pure: it answers nothing and logs nothing; a throw other than the
+ * assignments' own outage (503) is the caller's.
+ *
+ * In order:
+ * 1. No user → 401; below editor → 403
+ * 2. Admin passes; a head editor of this book passes
+ * 3. A study book refuses a write that names no chapter: nothing to check the assignment against (spec §6.2). A
+ *    non-study book keeps the legacy pass-through.
+ * 4. The chapter assignment (userService.hasChapterAccess): a study book is always enforced (spec §6.2), so only an
+ *    assigned chapter passes; any other book keeps the legacy rule while its enforcement is off. A caller with no
+ *    users row is decided there too: denied under enforcement, legacy fail-open otherwise (batch 4, design D7).
+ *
+ * @param {object|undefined} user req.user
+ * @param {string} book
+ * @param {number|string|null|undefined} chapter
+ * @returns {{ok: true} | {ok: false, status: number, body: object, noUsersRow?: boolean}}
+ */
+function bookAccessVerdict(user, book, chapter) {
+  if (!user) {
+    return {
+      ok: false,
+      status: 401,
+      body: { error: 'Authentication required', message: 'Please log in to access this resource' },
+    };
+  }
+
+  // Must be at least editor
+  if (!hasRole(user.role, ROLES.EDITOR)) {
+    return {
+      ok: false,
+      status: 403,
+      body: {
+        error: 'Insufficient permissions',
+        message: 'This action requires editor role or higher',
+        yourRole: user.role,
+      },
+    };
+  }
+
+  // Admin always passes
+  if (user.role === ROLES.ADMIN) return { ok: true };
+
+  // Head-editor for this book always passes
+  if (user.role === ROLES.HEAD_EDITOR && user.books && user.books.includes(book)) {
+    return { ok: true };
+  }
+
+  const named = chapter !== undefined && chapter !== null && chapter !== '';
+  if (!named && isAlwaysEnforced(book)) {
+    return {
+      ok: false,
+      status: 403,
+      body: {
+        error: 'CHAPTER_UNKNOWN',
+        message: 'Beiðnin tilgreinir engan kafla, svo ekki er hægt að staðfesta úthlutun.',
+      },
+    };
+  }
+  if (!named) return { ok: true };
+
+  // Look up the DB user ID from the provider ID in the JWT.
+  const dbUser = userService.findByProviderId(user.id);
+  let allowed;
+  try {
+    allowed = userService.hasChapterAccess(dbUser ? dbUser.id : null, book, chapter);
+  } catch (err) {
+    // Enforcement is on but assignments can't be evaluated → fail closed.
+    if (err.code === 'ASSIGNMENT_TABLE_UNAVAILABLE') {
+      return {
+        ok: false,
+        status: 503,
+        body: {
+          error: 'Assignment enforcement unavailable',
+          message:
+            'Chapter assignments cannot be verified right now. Access is blocked until this is resolved.',
+        },
+      };
+    }
+    throw err;
+  }
+  if (!allowed) {
+    return {
+      ok: false,
+      status: 403,
+      body: {
+        error: 'Chapter access denied',
+        message: `Þér hefur ekki verið úthlutað þessum hluta bókarinnar (${chapterLabel.full(chapter)}, ${book}).`,
+        yourRole: user.role,
+      },
+      noUsersRow: !dbUser,
+    };
+  }
+  return { ok: true };
+}
+
+/**
  * Require book + chapter access for write operations.
  *
  * Checks (in order):
@@ -260,86 +358,20 @@ function requireAdmin() {
  */
 function requireBookAccess() {
   const guard = (req, res, next) => {
-    if (!req.user) {
-      return res.status(401).json({
-        error: 'Authentication required',
-        message: 'Please log in to access this resource',
-      });
-    }
-
-    // Must be at least editor
-    if (!hasRole(req.user.role, ROLES.EDITOR)) {
-      return res.status(403).json({
-        error: 'Insufficient permissions',
-        message: 'This action requires editor role or higher',
-        yourRole: req.user.role,
-      });
-    }
-
-    // Admin always passes
-    if (req.user.role === ROLES.ADMIN) {
-      return next();
-    }
-
-    // Head-editor for this book always passes
     const book = req.params.book;
-    if (req.user.role === ROLES.HEAD_EDITOR && req.user.books && req.user.books.includes(book)) {
-      return next();
-    }
-
-    // Check chapter assignment. A study book is always enforced (spec §6.2): only an assigned
-    // chapter passes. Any other book keeps the legacy rule while its enforcement is off: a caller
-    // with no assignments for the book passes every chapter (hasChapterAccess).
     // `??` keeps chapter 0 and -1 (the appendices sentinel) as real chapters (spec §6.2, T4).
     const chapter = req.chapterNum ?? req.params.chapter;
-
-    // A study book refuses a write that names no chapter: nothing to check the assignment against
-    // (spec §6.2). A non-study book keeps the legacy pass-through.
-    if ((chapter === undefined || chapter === null || chapter === '') && isAlwaysEnforced(book)) {
-      return res.status(403).json({
-        error: 'CHAPTER_UNKNOWN',
-        message: 'Beiðnin tilgreinir engan kafla, svo ekki er hægt að staðfesta úthlutun.',
-      });
+    const verdict = bookAccessVerdict(req.user, book, chapter);
+    if (verdict.ok) return next();
+    // Identity-bearing deny log (batch 4 D7 motivating scenario): the service-side warn has no request context, so
+    // log who was denied here when the denial traces to a JWT with no `users` row.
+    if (verdict.noUsersRow) {
+      log.warn(
+        { providerId: req.user.id, username: req.user.username, book, chapter },
+        'Chapter access denied for JWT with no users row'
+      );
     }
-
-    if (chapter !== undefined && chapter !== null && chapter !== '') {
-      // Look up the DB user ID from the provider ID in the JWT. A caller
-      // with no users row is decided by hasChapterAccess: denied under
-      // enforcement, legacy fail-open otherwise (batch 4, design D7).
-      const dbUser = userService.findByProviderId(req.user.id);
-      let allowed;
-      try {
-        allowed = userService.hasChapterAccess(dbUser ? dbUser.id : null, book, chapter);
-      } catch (err) {
-        // Enforcement is on but assignments can't be evaluated → fail closed.
-        if (err.code === 'ASSIGNMENT_TABLE_UNAVAILABLE') {
-          return res.status(503).json({
-            error: 'Assignment enforcement unavailable',
-            message:
-              'Chapter assignments cannot be verified right now. Access is blocked until this is resolved.',
-          });
-        }
-        throw err;
-      }
-      if (!allowed) {
-        // Identity-bearing deny log (batch 4 D7 motivating scenario): the
-        // service-side warn has no request context, so log who was denied
-        // here when the denial traces to a JWT with no `users` row.
-        if (!dbUser) {
-          log.warn(
-            { providerId: req.user.id, username: req.user.username, book, chapter },
-            'Chapter access denied for JWT with no users row'
-          );
-        }
-        return res.status(403).json({
-          error: 'Chapter access denied',
-          message: `Þér hefur ekki verið úthlutað þessum hluta bókarinnar (${chapterLabel.full(chapter)}, ${book}).`,
-          yourRole: req.user.role,
-        });
-      }
-    }
-
-    next();
+    return res.status(verdict.status).json(verdict.body);
   };
   guard.bookAccessGuard = true;
   return guard;
@@ -354,5 +386,6 @@ module.exports = {
   requireEditor,
   requireAdmin,
   requireBookAccess,
+  bookAccessVerdict,
   ROLES,
 };

@@ -161,6 +161,7 @@ const { requireAuth } = require('../middleware/requireAuth');
 const {
   requireRole,
   requireBookAccess,
+  bookAccessVerdict,
   requireHeadEditor,
   requireHeadEditorFor,
   ROLES,
@@ -177,7 +178,7 @@ const {
   rolesRefused,
 } = require('../lib/heldBookWrites');
 const { faithfulWriteHold } = require('../lib/applyHold');
-const { refuseClosedBookForNonAdmins } = require('../lib/editorScope');
+const { refuseClosedBookForNonAdmins, bookOpenTo } = require('../lib/editorScope');
 const userService = require('../services/userService');
 const { lookupBookTerms } = require('../services/bookTermLookup');
 const { getDb: getGlossaryDb } = require('../services/bookGlossaryDb');
@@ -486,6 +487,19 @@ router.get(
       //    (decision 4). Only an assigned editor's serve reaches the opening lookup, so a throw
       //    there answers 503 to that serve alone. Every other serve is answered exactly as
       //    before. ──
+      // §C307 A1: whether this reader may write in this chapter, by the rules the unit's write routes answer with:
+      // the closed-book guard (bookOpenTo) and requireBookAccess (bookAccessVerdict). The page shows a read-only unit
+      // where it is false and offers no write. Here, before the opening's commit, and it never throws: a verdict that
+      // cannot be reached (the guards answer 503 when the assignments cannot be read) is read as "may not write".
+      let mayWrite = false;
+      try {
+        mayWrite =
+          bookOpenTo(req.user, req.params.book) &&
+          bookAccessVerdict(req.user, req.params.book, req.chapterNum).ok;
+      } catch (err) {
+        log.error({ err }, 'Write verdict failed; the unit is served read-only');
+      }
+
       const step = moduleOpenings.openOnServe(conn, {
         book: req.params.book,
         chapter: req.chapterNum,
@@ -544,6 +558,8 @@ router.get(
         // refuse. Settings of the book: no time, nothing about a person. The apply hold refuses admins too.
         pipelineRefusedFor: rolesRefused(pipelineHold, req.params.book),
         applyHeld: faithfulWriteHold(req.params.book),
+        // §C307 A1: whether this reader may write in this chapter (computed above, before the opening).
+        mayWrite,
       });
     } catch (err) {
       if (err.code === 'FABLE_LAYER_MISSING') {

@@ -34,6 +34,16 @@ const isAlwaysEnforced = (book) => isStudyBook(book);
 const ROW_NOT_FOUND = /^\w+ not found$/;
 
 /**
+ * Whether this user's writes may reach the book: an admin's always, anyone else's only on the allowlist. The guard
+ * below answers from it, and so does the unit's GET (`mayWrite`, §C307 A1), so the two cannot disagree.
+ *
+ * @param {{role?: string}|undefined} user req.user
+ * @param {string} book
+ * @returns {boolean}
+ */
+const bookOpenTo = (user, book) => user?.role === ROLES.ADMIN || isEditorWritableBook(book);
+
+/**
  * Express middleware: answer 403 BOOK_CLOSED to a non-admin when the book is not on the
  * allowlist. Place it after the route's auth middleware, so req.user is set. `label` marks the
  * returned function, which is how the route census checks that a route carries it.
@@ -45,6 +55,7 @@ const ROW_NOT_FOUND = /^\w+ not found$/;
  */
 function refuseClosedBookForNonAdmins(bookOf, label) {
   const guard = (req, res, next) => {
+    // An admin passes before the book is resolved: a row resolver can throw, and an admin's write needs no book.
     if (req.user?.role === ROLES.ADMIN) return next();
     let book;
     try {
@@ -56,7 +67,7 @@ function refuseClosedBookForNonAdmins(bookOf, label) {
       // next() with no argument would pass the request on, so a falsy throw becomes an Error.
       return next(err || new Error('book resolver threw without an error'));
     }
-    if (!isEditorWritableBook(book)) {
+    if (!bookOpenTo(req.user, book)) {
       return res.status(403).json({ error: 'BOOK_CLOSED', message: BOOK_CLOSED_MESSAGE });
     }
     return next();
@@ -68,6 +79,7 @@ function refuseClosedBookForNonAdmins(bookOf, label) {
 module.exports = {
   EDITOR_WRITABLE_BOOKS,
   isEditorWritableBook,
+  bookOpenTo,
   isAlwaysEnforced,
   BOOK_CLOSED_MESSAGE,
   refuseClosedBookForNonAdmins,

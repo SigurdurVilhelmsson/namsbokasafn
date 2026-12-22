@@ -274,7 +274,10 @@ describe('an action answered after its unit was left touches nothing of it (PR2 
       reviewEdit: code(fnBody('reviewEdit', 'unapproveEdit')),
       unapproveEdit: code(fnBody('unapproveEdit', 'reopenEdit')),
       reopenEdit: code(
-        src.slice(src.indexOf('function reopenEdit('), src.indexOf("getElementById('btn-done')"))
+        src.slice(
+          src.indexOf('function reopenEdit('),
+          src.indexOf("getElementById('btn-done').addEventListener")
+        )
       ),
       revokeAcceptance: code(fnBody('revokeAcceptance', 'openEditPanel')),
     };
@@ -381,7 +384,10 @@ describe('a successful action draws its rows in place and reloads only without `
       unapproveEdit: [code(fnBody('unapproveEdit', 'reopenEdit')), 'body && body.unit'],
       reopenEdit: [
         code(
-          src.slice(src.indexOf('function reopenEdit('), src.indexOf("getElementById('btn-done')"))
+          src.slice(
+            src.indexOf('function reopenEdit('),
+            src.indexOf("getElementById('btn-done').addEventListener")
+          )
         ),
         'body && body.unit',
       ],
@@ -451,9 +457,9 @@ describe('the unit review bar, the ✓ by `approvable`, and the reviewer Ctrl+En
     );
     const bar = code(fnBody('renderReviewBar', 'approveShownEdits'));
     // ruling P16: shown whenever the unit holds an approvable edit, even if the filters hide all of them; the button
-    // is then disabled (it would send nothing)
+    // is then disabled (it would send nothing). §C307 A1: never in a unit the reader may not write in.
     expect(bar).toMatch(
-      /if \(items\.length \+ hiddenCount === 0\) \{\s*bar\.hidden = true;\s*return;\s*\}/
+      /if \(!unitMayWrite \|\| items\.length \+ hiddenCount === 0\) \{\s*bar\.hidden = true;\s*return;\s*\}/
     );
     expect(bar).toContain('UI.unitReview.approveAll(items.length)');
     expect(bar).toContain('button.disabled = unitApprovalInFlight || items.length === 0;');

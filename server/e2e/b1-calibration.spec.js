@@ -642,8 +642,13 @@ test.describe('B1 calibration: the real tick chain against known truths (design 
       try {
         const tl = await openPage(context, visit.editor, visit.url, visit.t0);
         const glossary = visit.url === GLOSSARY_URL;
-        if (!glossary) await openPane(tl);
-        const key = glossary ? 'Shift' : 'type';
+        // In a chapter the editor does not hold (review: another editor holds it; unassigned: nobody does), the unit
+        // is for reading only to an editor who is not the book's head editor (§C307 A1): no pane opens, so the
+        // editor's activity there is keys outside a box, as on the glossary page. The mode is stamped from the
+        // chapter's holders, not from what the editor does.
+        const reading = glossary || visit.mode === 'review' || visit.mode === 'unassigned';
+        if (!reading) await openPane(tl);
+        const key = reading ? 'Shift' : 'type';
         for (let k = 1; k < TICKS; k += 1) {
           await keysAt(tl, everyFrom(tl.elapsed, k * TICK_MS, KEY_EVERY_MS), key);
           await advanceTo(tl, k * TICK_MS);

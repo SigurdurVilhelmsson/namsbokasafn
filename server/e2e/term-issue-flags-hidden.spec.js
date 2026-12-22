@@ -153,7 +153,9 @@ for (const role of ['head-editor', 'admin']) {
 test('after a save: no list, no "Hugtakaviðvörun", and the number message still shows', async ({
   page,
 }) => {
-  await loginAs(page, 'head-editor');
+  // An admin: the fixture book is closed to editors (EDITOR_WRITABLE_BOOKS), so a head editor only reads it there and
+  // its unit offers no Breyta (§C307 A1). The save is stubbed either way.
+  await loginAs(page, 'admin');
   const asked = await stubReport(page);
   const { stats, otherPendingSegments } = await (await page.request.get(MODULE_URL)).json();
   await page.route(`**${MODULE_URL}/edit`, (route) =>
