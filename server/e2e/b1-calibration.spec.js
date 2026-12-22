@@ -103,7 +103,10 @@ const KEY_EVERY_MS = 2000;
 // second measured (its note records awayMs and windowMs). Ample room for it, and for a tick having drifted late.
 const OUTAGE_WINDOW_MS = 30000;
 const MONITOR_DRIFT_MS = 5000;
-/** How long after the session's begin the clock is paused: before the first tick, after the page has settled. */
+/**
+ * How long after the session's begin the clock is paused: before the first tick, after the page has settled. Later, but
+ * still before the first tick, when another page's tick falls in the way (openPage).
+ */
 const PAUSE_AFTER_BEGIN_MS = 2000;
 /** The least real time left before the pause point when the pause is asked for. */
 const PAUSE_MARGIN_MS = 500;
@@ -221,20 +224,41 @@ async function begun({ page, tracker, answer }) {
 /**
  * Open `url` for a consenting editor and pause the clock once the session has begun. Resolves to the timeline:
  * `elapsed` is the page time since the session's begin, advanced only by advanceTo; `offset` is 0 (the timeline's
- * origin is this page's begin). `opts` as for loadPage.
+ * origin is this page's begin). `opts` as for loadPage, and `other`: the context's page that is already ticking, if
+ * there is one.
+ *
+ * The pause is a jump, and a jump that crosses a due timer fires it once, at the jump's end, and re-anchors its
+ * interval there. A tick of `other` inside the jump would so move all its later ticks off boundaryFrom's grid, and a
+ * flush at one of its boundaries would wait for a POST that is not coming (measured 2026-12-22, when `other` had begun
+ * 3 to 5 s before this page). The clock then runs on past that tick first, and is paused after it.
  */
 async function openPage(context, editor, url, t0, opts = {}) {
-  const view = await begun(await loadPage(context, editor, url, t0, opts));
-  const wallNow = await view.page.evaluate(() => Date.now());
-  const pauseAt = view.startMs + PAUSE_AFTER_BEGIN_MS;
-  // Harness precondition: the pause must land before the first tick and after now.
+  const { other, ...loadOpts } = opts;
+  const view = await begun(await loadPage(context, editor, url, t0, loadOpts));
+  const pageNow = () => view.page.evaluate(() => Date.now());
+  let wallNow = await pageNow();
+  let pauseAt = view.startMs + PAUSE_AFTER_BEGIN_MS;
+  if (other) {
+    // The first tick of `other` that may not have fired yet: one due just before now counts as not fired.
+    const ticksGone = Math.floor((wallNow - PAUSE_MARGIN_MS - other.startMs) / TICK_MS);
+    const due = other.startMs + (Math.max(0, ticksGone) + 1) * TICK_MS;
+    if (due < pauseAt) {
+      await view.page.waitForTimeout(Math.max(0, due + PAUSE_MARGIN_MS - wallNow)); // real time: the clock is running
+      wallNow = await pageNow();
+      pauseAt = Math.max(pauseAt, wallNow + 2 * PAUSE_MARGIN_MS);
+    }
+  }
+  // Harness preconditions: the pause must land after now and before the first tick.
   expect(
     wallNow,
     'harness: the clock must be paused before PAUSE_AFTER_BEGIN_MS has passed'
   ).toBeLessThan(pauseAt - PAUSE_MARGIN_MS);
+  expect(pauseAt, "harness: the pause must land before the page's first tick").toBeLessThan(
+    view.startMs + TICK_MS
+  );
   await view.page.clock.pauseAt(pauseAt);
   await expect(view.page.locator(LINE)).toBeVisible();
-  return { ...view, offset: 0, elapsed: PAUSE_AFTER_BEGIN_MS };
+  return { ...view, offset: 0, elapsed: pauseAt - view.startMs };
 }
 
 /**
@@ -952,7 +976,10 @@ test.describe('B1 calibration: the real tick chain against known truths (design 
       const secondView = await begun(
         await loadPage(context, editor, url, T0, { presence: { visible: true, focused: false } })
       );
-      const tl = await openPage(context, editor, url, T0, { installClock: false });
+      const tl = await openPage(context, editor, url, T0, {
+        installClock: false,
+        other: secondView,
+      });
       const second = onTimeline(tl, secondView);
       const END_MS = boundaryFrom(second, SWITCH_AT + 15000);
       const TRUTH_TOTAL_MS = END_MS; // from the first page's begin (the timeline's 0) to the second's flush
@@ -1351,6 +1378,7 @@ test.describe('B1 calibration: the real tick chain against known truths (design 
       );
       const tl = await openPage(context, editor, unitUrl(HELD_CHAPTER, HELD_MODULE), T0, {
         installClock: false,
+        other: glossaryView,
       });
       const glossary = onTimeline(tl, glossaryView);
       // The segment editor in focus.
