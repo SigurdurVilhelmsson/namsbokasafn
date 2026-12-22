@@ -147,6 +147,7 @@
 |--------|------|
 | GET | `/` |
 | GET | `/today` |
+| GET | `/chapters` |
 | GET | `/summary` |
 
 ## /notifications
