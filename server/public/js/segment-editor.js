@@ -2595,7 +2595,7 @@
     const words = `<div class="returned-words">${returnedDiffHtml(seg, edit)}</div>`;
     if (inWindow) {
       // The English as the row's English cell renders it (renderMarkdownPreview escapes first).
-      return `<div class="returned-block in-window"><div class="returned-en">${renderMarkdownPreview(seg.en || '')}</div>${words}</div>`;
+      return `<div class="returned-block in-window"><div class="returned-en" lang="en">${renderMarkdownPreview(seg.en || '')}</div>${words}</div>`;
     }
     const who = edit.reviewer_username || UI.discussion.reviewerFallback;
     const head =
@@ -3288,7 +3288,7 @@
             ${conflictHtml}
           </td>
           <td class="col-en">
-            <div class="segment-content" tabindex="0">${enHtml || '<em class="text-muted">' + UI.segmentEditor.noEnglish + '</em>'}</div>
+            <div class="segment-content" tabindex="0" lang="en">${enHtml || '<em class="text-muted" lang="is">' + UI.segmentEditor.noEnglish + '</em>'}</div>
           </td>
           <td class="col-is">
             <div class="segment-content" id="is-${cssId(seg.segmentId)}" tabindex="0">${isHtml || '<em class="text-muted">Engin þýðing</em>'}</div>${seg.suggestions ? `<div class="sugg-rulings" id="sugg-${cssId(seg.segmentId)}">${suggestionView.rulingsHtml}</div>` : ''}
@@ -3304,13 +3304,13 @@
                 <button type="button" class="tb-bold" data-action="wrapSelection" data-textarea-id="textarea-${escapeHtml(cssId(seg.segmentId))}" data-format="bold" title="Feitletrað (Ctrl+B)"><b>B</b></button>
                 <button type="button" class="tb-italic" data-action="wrapSelection" data-textarea-id="textarea-${escapeHtml(cssId(seg.segmentId))}" data-format="italic" title="Skáletrað (Ctrl+I)"><i>I</i></button>
                 <button type="button" class="tb-term" data-action="wrapSelection" data-textarea-id="textarea-${escapeHtml(cssId(seg.segmentId))}" data-format="term" title="Hugtak (Ctrl+T)">T</button>
-                <button type="button" data-action="wrapSelection" data-textarea-id="textarea-${escapeHtml(cssId(seg.segmentId))}" data-format="underline"><u>U</u></button>
-                <button type="button" data-action="wrapSelection" data-textarea-id="textarea-${escapeHtml(cssId(seg.segmentId))}" data-format="sub" title="Niðurskrift">x<sub>2</sub></button>
-                <button type="button" data-action="wrapSelection" data-textarea-id="textarea-${escapeHtml(cssId(seg.segmentId))}" data-format="sup" title="Uppskrift">x<sup>2</sup></button>
+                <button type="button" data-action="wrapSelection" data-textarea-id="textarea-${escapeHtml(cssId(seg.segmentId))}" data-format="underline" title="Undirstrikað" aria-label="Undirstrikað"><u>U</u></button>
+                <button type="button" data-action="wrapSelection" data-textarea-id="textarea-${escapeHtml(cssId(seg.segmentId))}" data-format="sub" title="Niðurskrift" aria-label="Niðurskrift">x<sub>2</sub></button>
+                <button type="button" data-action="wrapSelection" data-textarea-id="textarea-${escapeHtml(cssId(seg.segmentId))}" data-format="sup" title="Uppskrift" aria-label="Uppskrift">x<sup>2</sup></button>
               </div>
               <div class="editor-overlay-wrap">
                 <div class="marker-backdrop" id="backdrop-${cssId(seg.segmentId)}" aria-hidden="true"></div>
-                <textarea id="textarea-${cssId(seg.segmentId)}">${escapeHtml(editableText)}</textarea>
+                <textarea id="textarea-${cssId(seg.segmentId)}" aria-label="Íslenski textinn">${escapeHtml(editableText)}</textarea>
               </div>
               <div class="edit-controls">
                 <select id="cat-${cssId(seg.segmentId)}" title="Veldu flokk breytingar">
