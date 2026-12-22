@@ -116,9 +116,9 @@
   3. New words: "Meira" and "Svona lítur textinn út". A4's screen-reader names for three buttons changed with the visible words, to Undirstrika, Lækka and Hækka.
   4. At 390 px wide the open example row is 2309 px tall. There is no figure from before.
   5. The guide's text is updated in both languages; its screenshot is still the old page.
-- **⚠️ A correction to B1's item 1, for [USER] to decide:** W2's ruling is recorded as "the toolbar keeps the filters in view", while B1's row plans a Sía menu, and B1 was built with the menu. Only the Sía button and its count of filters in force stay in view. Is that enough, or do the filters come back into the bar?
+- **⚠️ A correction to B1's item 1, for [USER] to decide:** W2's ruling is recorded as "the toolbar keeps the filters in view", while B1's row plans a Sía menu, and B1 was built with the menu. Only the Sía button and its count of filters in force stay in view. Is that enough, or do the filters come back into the bar? ✅ **Answered by [USER] on 2026-12-22: it is enough; the filters stay in the Sía menu.** For the filters, "in view" in W2 is met by the Sía button and its count. B1 stays as built.
 - **Next:**
-  - [USER]: the W2 question; the list above; B1's seven points and B3's six; W6 and §7's four questions (§C307); the wordings; A1's items 1 to 5 and A2's items 1 to 7; when A4, A6, A1, A2, A3, A8, B2, B3, B1 and B4 go out as PRs.
+  - [USER]: ~~the W2 question~~ (answered, above); the list above; B1's seven points and B3's six; W6 and §7's four questions (§C307); the wordings; A1's items 1 to 5 and A2's items 1 to 7; when A4, A6, A1, A2, A3, A8, B2, B3, B1 and B4 go out as PRs.
   - Claude: B7's picker, by §C307's order, because B5 waits for §7's question 1.
 - **Dashboard:** rolled to this entry (roll hl).
 
@@ -149,7 +149,7 @@
 - **IR-14's browser test changed:** it required the term lookup to stay in view while the rows scroll. It now requires the menu buttons to. Item 1 below is that choice.
 - **Found, not B1's:** at 1024 px the side menu is cut to 56 px and shows clipped words. It is the same on `04dc4f0cf`. Not fixed.
 - **For [USER], chosen by Claude, none blocking:**
-  1. The term lookup is one press away, under Leita, and the filters under Sía. Until now both were always in view. ✏️ *About 15:04 UTC: for the filters this pulls against W2's ruling and is [USER]'s to decide; see the entry above.*
+  1. The term lookup is one press away, under Leita, and the filters under Sía. Until now both were always in view. ✏️ *About 15:04 UTC: for the filters this pulls against W2's ruling and is [USER]'s to decide; see the entry above.* ✅ *Answered the same day: the filters stay under Sía.*
   2. A preview takes two presses, because its MT / Bein þýðing list is in the menu.
   3. The counts count rows, not edits, under the same words.
   4. New words: "Umsjón", "Sýna alla búta", "Sía (N)", "(villa)", "(í gangi)", and "0 af M eftir" when nothing is left.
