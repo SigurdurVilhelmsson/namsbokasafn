@@ -195,7 +195,7 @@ test.describe('B3: with a mouse and a keyboard', () => {
       'Ctrl+Shift+Enter',
       'Ctrl+S',
       'Esc',
-      'Ctrl+B, Ctrl+I, Ctrl+T',
+      'Ctrl+B, Ctrl+I', // not Ctrl+T, which the browser keeps (§C307 B4)
     ]);
   });
 });
