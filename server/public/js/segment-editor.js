@@ -5474,6 +5474,15 @@
     if (panel) panel.style.display = 'block';
   }
 
+  /**
+   * §C307 A6 (c): a failed preview shows this one short line, never the English the server or the browser wrote (it
+   * can hold a server path). Only the preview's own 404 carries a line written for the editor. A guard's 401 or 403
+   * and the app's own 500 (middleware/errorHandler.js) carry English, and the preview's own 500 says this line.
+   */
+  const PREVIEW_FAILED = 'Ekki tókst að sýna forskoðun.';
+  /** A failure the preview's answer explains; its message is the line to show. */
+  class PreviewFailure extends Error {}
+
   document.getElementById('btn-preview').addEventListener('click', async function () {
     const badge = document.getElementById('preview-badge');
     const track = document.getElementById('preview-track').value;
@@ -5490,7 +5499,8 @@
 
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error(err.message || err.error || 'HTTP ' + res.status);
+        const own = res.status === 404 && typeof err.message === 'string';
+        throw new PreviewFailure(own && err.message ? err.message : PREVIEW_FAILED);
       }
 
       const html = await res.text();
@@ -5508,8 +5518,10 @@
         badge.style.display = 'none';
       }, 2000);
     } catch (err) {
-      badge.textContent = err.message;
-      badge.className = 'pipeline-status-badge';
+      // Only a failure thrown above carries an editor's line; anything else (no answer, a blocked window) is the
+      // browser's English.
+      badge.textContent = err instanceof PreviewFailure ? err.message : PREVIEW_FAILED;
+      badge.className = 'pipeline-status-badge failed';
     }
 
     btn.disabled = false;

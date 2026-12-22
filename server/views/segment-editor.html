@@ -720,12 +720,23 @@
         font-family: inherit;
         font-size: inherit;
         line-height: inherit;
-        padding: inherit;
+        /* §C307 A6 (d): a padding of their own. 'inherit' took the wrapper's, which is 0, so the text touched the
+           box's edge. */
+        padding: var(--spacing-sm);
         border: 1px solid transparent;
+        border-radius: var(--radius-md);
         box-sizing: border-box;
         /* Where the box scrolls (a browser without field-sizing), both keep a scrollbar's room, so their lines
            break at the same width (IR-08). */
         scrollbar-gutter: stable;
+      }
+      /* §C307 A6 (d): at rest the box shows as a box. The textarea draws the border, which focus still recolours
+         (.edit-panel textarea:focus), and the coloured copy under the transparent textarea draws the background. */
+      .editor-overlay-wrap textarea {
+        border-color: var(--border);
+      }
+      .marker-backdrop {
+        background: var(--bg-base);
       }
       /* IR-02: the box grows and shrinks with its text (min-height still holds), so it never scrolls and shows no
          scrollbar. A drag would set a height and stop the growth. The wrapper's width does not follow its text, so a
