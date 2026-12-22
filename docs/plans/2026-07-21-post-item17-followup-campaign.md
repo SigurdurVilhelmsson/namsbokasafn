@@ -93,6 +93,35 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-22, about 15:04 UTC (§C307 B4 built locally on B1: an open row shows its Icelandic once, in the box; a double click on Breyta that put a code in the text was found and closed) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-22:** build B4 on `feat/b1-toolbar` as proposed, with the "Meira" menu, test-first, and commit locally without pushing. The proposal and the agreement to it were in the session; what was agreed is what "Built" lists, except where "For [USER]" says otherwise.
+- **Why now and not after the go/no-go:** Phase C is built behind a switch that defaults to B4's textarea, so B4 is needed either way.
+- **Built:** branch `feat/b4-edit-box`, three commits on `30b67402f`, in the A3 worktree. Local, not pushed.
+- **`235f9cc8d`, the box:**
+  - The box takes the saved text's place while the row is open, and its text starts level with the English. The saved text comes back when it closes. A row with marked suggestions keeps its saved text, which alone shows them.
+  - The rendered text stands below, under "Svona lítur textinn út", and only where drawing the text changes something. A text without codes shows once.
+  - The format buttons read Feitletra, Skáletra, Hugtak, Undirstrika, Lækka x₂ and Hækka x².
+  - Vista and Hætta við stand side by side. Beita víðar and Endurstilla are behind "Meira", which Escape closes before it reaches the text. Breyta is hidden while the row is open; Staðfesta stands below the box.
+  - What is stored and sent did not change. The calibration, which compares the study's activity records with known truths, passes.
+  - The open example row in m68667 is 575 px tall at 1280 px, 770 before.
+- **`a85f22df2`, from the advisor's review:** a format button can come to stand where Breyta stood. Measured with real presses on m68667 at 1280 px, 38 of 90 second clicks of a double click put an empty code in the text. A press at the same place, directly after the press that opened the pane and within 500 ms, is no longer answered. Closing needs no guard: 40 of 40 second clicks on Hætta við met plain text and sent nothing.
+- **`2d199f718`:** B3's test of the "Flýtilyklar" list, which still named Ctrl+T.
+- **Ctrl+T never worked in Chromium:** a real key press opens a browser tab and does not reach the page; Ctrl+B and Ctrl+I do. It is gone from the tooltip, the list and both guides. The handler is left in the code.
+- **Test first:** the first 17 tests of `server/e2e/b4-edit-box.spec.js` were red on `30b67402f`'s app files. Of four added for the double click, the two that test the guard were red before it on a long row; their first form, on a one-line row, passed without the guard and showed nothing. Fourteen mutants, ten of the box and four of the guard, were each caught.
+- **Gate, local:** lint, prettier, the docs check and the whole unit suite passed on `a85f22df2`, and one full E2E run, the calibration included, passed whole on the tip `2d199f718`, which changes one line of a browser test: 1052 passed, 1 skipped.
+- **For [USER], none blocking:**
+  1. "Meira" opens in place, on the line or the next one, and not as a floating menu: the table's frame would cut a floating one off on the last row.
+  2. The reviewer's reason, the term warnings and the row's state now stand below the box and its buttons. The proposal did not say so.
+  3. New words: "Meira" and "Svona lítur textinn út". A4's screen-reader names for three buttons changed with the visible words, to Undirstrika, Lækka and Hækka.
+  4. At 390 px wide the open example row is 2309 px tall. There is no figure from before.
+  5. The guide's text is updated in both languages; its screenshot is still the old page.
+- **⚠️ A correction to B1's item 1, for [USER] to decide:** W2's ruling is recorded as "the toolbar keeps the filters in view", while B1's row plans a Sía menu, and B1 was built with the menu. Only the Sía button and its count of filters in force stay in view. Is that enough, or do the filters come back into the bar?
+- **Next:**
+  - [USER]: the W2 question; the list above; B1's seven points and B3's six; W6 and §7's four questions (§C307); the wordings; A1's items 1 to 5 and A2's items 1 to 7; when A4, A6, A1, A2, A3, A8, B2, B3, B1 and B4 go out as PRs.
+  - Claude: B7's picker, by §C307's order, because B5 waits for §7's question 1.
+- **Dashboard:** rolled to this entry (roll hl).
+
 ### ⏭ 2026-12-22, about 12:27 UTC (§C307 B1 built locally on B3: one toolbar above the rows, with the panels in menus; the first row starts at 351 px for an admin, before 1019) — RECORDS NO RULING
 
 - **Asked by [USER] on 2026-12-22:** build B1 on `04dc4f0cf`, test-first, and commit locally without pushing.
@@ -116,11 +145,11 @@
 - **Test first:** the first 16 tests of `server/e2e/toolbar.spec.js` all failed on `04dc4f0cf`'s app files. Two more were added after the build and were green from the start. The nineteenth, for the trace, was red before its fix. Eleven mutants of the toolbar and one of the left-unit guard were each caught.
 - **Gate, local:**
   - At `ce921cad2`: lint, prettier and the docs check passed. One full E2E run, the calibration included, passed whole: 1031 passed, 1 skipped.
-  - The unit suite at `ce921cad2` had one failure, the pin above. `30b67402f` changes only that test file, which then passed alone; the whole unit suite was not run again.
+  - The unit suite at `ce921cad2` had one failure, the pin above. `30b67402f` changes only that test file, which then passed alone; the whole unit suite was not run again. ✏️ *About 15:04 UTC: it passed whole on B4's commit `a85f22df2`, which includes `30b67402f`.*
 - **IR-14's browser test changed:** it required the term lookup to stay in view while the rows scroll. It now requires the menu buttons to. Item 1 below is that choice.
 - **Found, not B1's:** at 1024 px the side menu is cut to 56 px and shows clipped words. It is the same on `04dc4f0cf`. Not fixed.
 - **For [USER], chosen by Claude, none blocking:**
-  1. The term lookup is one press away, under Leita, and the filters under Sía. Until now both were always in view.
+  1. The term lookup is one press away, under Leita, and the filters under Sía. Until now both were always in view. ✏️ *About 15:04 UTC: for the filters this pulls against W2's ruling and is [USER]'s to decide; see the entry above.*
   2. A preview takes two presses, because its MT / Bein þýðing list is in the menu.
   3. The counts count rows, not edits, under the same words.
   4. New words: "Umsjón", "Sýna alla búta", "Sía (N)", "(villa)", "(í gangi)", and "0 af M eftir" when nothing is left.
@@ -129,7 +158,7 @@
   7. The guide's text is updated in both languages; its screenshot is still the old page.
 - **Next:**
   - [USER]: the list above; B3's six points; W6 and §7's four questions (§C307); the wordings; A1's items 1 to 5 and A2's items 1 to 7; when A4, A6, A1, A2, A3, A8, B2, B3 and B1 go out as PRs.
-  - Claude: B4, by §C307's order.
+  - Claude: B4, by §C307's order. ✏️ *Built the same day, about 15:04 UTC: the entry above.*
 - **Dashboard:** rolled to this entry (roll hk).
 
 ### ⏭ 2026-12-22, about 10:25 UTC (§C307 B2 and B3 built locally as two commits on A8: two columns, and the buttons on the paragraph being worked on; the 390 px overflow was the top bar, not the table) — RECORDS NO RULING
@@ -5774,7 +5803,7 @@
 | B1 | **One sticky toolbar. Partly: there is more above the rows than the review listed.** In order: the header with "Merkja sem lokið"; Samhengisleit; Yfirlit yfirlesara (head editors); the pipeline panel (head editors); Forskoðun with its MT / Bein þýðing list (everyone); the apply panel (head editors); the save-status bar; 6 to 8 count chips, usually 7; the progress box, whose "N/M bútar afgreiddir" is also in the top bar; the filter line with the term lookup; two fold-outs (Litaskýring flokka, the figure review); the review bar. **Plan:** one sticky toolbar holding the title, the progress ("N af M eftir"), Leita, Sía (the counts become shortcuts there, shown when nonzero), Forskoða and Merkja lokið, with the save state shown once; the head editors' panels go behind one menu. ✏️ *2026-12-21 (A3-8, ruled): B1 also owns where the first row starts, measured on A3's tree at 1280 × 900: 1015 px for an admin, 799 px for an editor.* ✏️ *2026-12-22: built locally, `1d89a6095` to `30b67402f`; the first row now starts at 351 and 407 px (that day's entry).* | Row 8 (#1042) makes the filter line stick under the top bar and adds "Halda áfram við bút N" to it (W2) | yes | no | 3 |
 | B2 | **Two columns. Holds.** Each row has four columns: Tegund (the row number, the raw type and a conflict mark), Enska, Íslenska, Aðgerðir. Row 7 (#1041) adds a formula line under the English. **Plan:** two columns; a title drawn as a heading; a type label only where it helps. ✏️ *2026-12-21 (A3-8 and A3-4, ruled): B2 also owns the four-column table's overflow at 390 px (the page is 412 px wide on A3's tree), and making the plain type label quiet by size, weight or style, since its grey is now the secondary text's.* ✏️ *2026-12-22: built locally, `8f8e790b7`; the overflow was the top bar's (that day's entry).* | Row 7 (#1041) | yes | no | 2 |
 | B3 | **Actions on the open paragraph, equal weight. Partly.** The accept button is a green tint, not solid, and only slightly larger than "Breyta", mostly because its label is longer. It shows on each row that can be confirmed, not on every row. **Holds:** the keyboard path exists (Enter opens a row, Ctrl+Shift+Enter confirms and moves on, Ctrl+Enter saves and opens the next); the cursor row has only a 3 px bar, the focusable cells have no focus style, and there is no "Flýtilyklar" help. ✏️ *2026-12-22: built locally, `c8e49cbce`, with W4 (a)'s test (that day's entry).* | IR-03, IR-04 and IR-12 (design one, #1003, merged); the acceptance origins #1003 records | yes | **yes, W4** | 2 |
-| B4 | **Edit box quick wins, if C slips. Holds, and the review understates it:** while editing there are three copies of the text: the old Icelandic (up to 200 px), the rendered preview and the textarea. The six format buttons show B, I, T, U, x₂ and x². | IR-07 and IR-08 (design one); IR-17, a second press undoes a format (row 9, #1043) | yes | no | 1.5 |
+| B4 | **Edit box quick wins, if C slips. Holds, and the review understates it:** while editing there are three copies of the text: the old Icelandic (up to 200 px), the rendered preview and the textarea. The six format buttons show B, I, T, U, x₂ and x². | IR-07 and IR-08 (design one); IR-17, a second press undoes a format (row 9, #1043) ✏️ *2026-12-22: built locally on `feat/b4-edit-box`, before the go/no-go; see its ⏭ entry (about 15:04 UTC).* | yes | no | 1.5 |
 | B5 | **Category of change. Partly.** Each option's explanation is in a `title` on its `<option>`, and also in the fold-out "Litaskýring flokka". **What the code does today:** neither the page nor the server requires a category; the route checks only one that is present, and the column allows none. ✏️ *2026-12-21 (A3-2, A3-3 and A3-7 (5), ruled): B5 also settles the category labels' colours (Hugtök and Stíll share info's blue; Nákvæmni, Læsileiki and Úrfelling use the status colours) and names the change-category list, which only its title labels.* | §7 Q1 | yes | yes, if it is made required (§7 Q1) | 0.5 |
 | B6 | **Navigation. Partly.** Editors do see "Yfirlestrar"; it opens the editor filtered to rows waiting for review. The theme switch is in the sidebar's footer, for everyone. "Aðlögun" shows to head editors and admins. ✏️ *2026-12-21 (A3-7 (3), ruled): B6 also owns the theme button's name, "Skipta um þema", which does not contain its visible word "Ljóst".* | IR-27 (W2); §7 Q3 | the menu is on every page | no | 0.5 |
 | B7 | **Home and chapter picker. Holds.** Heim has no continue button. The picker lists chapters in the server's order, with the assigned ones neither first nor marked. **Already on it:** row 8 (#1042) adds "Halda áfram við bút N" inside an open unit; IR-24 (`feat/ir24-counts`, local) puts each chapter's title and count on Heim and on the unit cards; IR-21 and IR-26 are merged. **Plan:** Heim's "Halda áfram: Kafli X, N eftir" opens the unit at row 8's row; the picker shows the assigned chapters as cards first and the rest under "Allir kaflar". | IR-15 (row 8), IR-24, IR-26 | the picker yes; Heim no | no | 1.5 |
