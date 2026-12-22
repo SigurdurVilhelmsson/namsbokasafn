@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 const { pickEditableSegment } = require('./helpers/segments');
 
 /**
@@ -128,11 +129,11 @@ test.describe('IR-28: Framvinda counts what the unit counts', () => {
 
     await page.goto(`/editor?book=${BOOK}&chapter=1&module=m68683`);
     const accept = page.locator('#segments-body .btn-accept').last();
-    await expect(accept).toBeVisible({ timeout: 15000 });
+    await expect(accept).toBeAttached({ timeout: 15000 });
     const posted = page.waitForResponse(
       (r) => r.url().endsWith('/accept') && r.request().method() === 'POST'
     );
-    await accept.click();
+    await pressInRow(accept);
     expect((await posted).status()).toBe(200);
 
     const data = await (await page.request.get(API)).json();

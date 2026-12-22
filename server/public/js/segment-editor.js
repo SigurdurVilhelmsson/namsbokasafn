@@ -181,7 +181,7 @@
       : '';
     // A row whose pane holds unsaved text is not counted by the review bar (spec §10), so the bar follows this set.
     renderReviewBar();
-    // ... and its green button waits for Vista or Hætta við (IR-03).
+    // ... and its confirm button waits for Vista or Hætta við (IR-03).
     refreshAcceptButtons();
   }
 
@@ -3015,6 +3015,9 @@
     if (seg.segmentId === cursorSegmentId) {
       rowClass += ' kbd-cursor';
     }
+    // §C307 B2: a title looks like one. Styling only, no heading element: a unit holds many, twice over.
+    if (seg.segmentType === 'title') rowClass += ' title-row';
+    else if (/-title$/.test(seg.segmentType)) rowClass += ' subtitle-row';
 
     // Determine what IS text to display and what to pre-fill in the editor.
     //
@@ -3185,7 +3188,7 @@
             // topic, then the replies — which anyone on the page can read and answer.
             latestEdit.status === 'discuss'
               ? `
-            <button class="btn btn-sm btn-secondary btn-thread" data-edit-id="${latestEdit.id}" data-action="openDiscussion" style="margin-top: 0.25rem;" title="${UI.discussion.openTitle}">
+            <button class="btn btn-sm btn-secondary btn-thread" data-edit-id="${latestEdit.id}" data-action="openDiscussion" title="${UI.discussion.openTitle}">
               &#128172; ${UI.discussion.open}
             </button>
           `
@@ -3200,7 +3203,7 @@
             // shows a note instead (another head editor approves it).
             reviewer && latestEdit.status === 'pending'
               ? `
-            <div class="review-actions" style="margin-top: 0.25rem;">
+            <div class="review-actions">
               ${
                 latestEdit.approvable === true
                   ? `<button class="btn btn-sm btn-approve" data-action="reviewEdit" data-edit-id="${latestEdit.id}" data-verdict="approve" title="Samþykkja">&#10003;</button>`
@@ -3228,7 +3231,7 @@
             !latestEdit.applied_at &&
             !ownReturnedEdit(latestEdit, acceptance)
               ? `
-            <button class="btn btn-sm btn-reopen" data-action="reopenEdit" data-edit-id="${latestEdit.id}" style="margin-top: 0.25rem;" title="${UI.tooltips.reopenEdit}">
+            <button class="btn btn-sm btn-reopen" data-action="reopenEdit" data-edit-id="${latestEdit.id}" title="${UI.tooltips.reopenEdit}">
               &#8634; Opna aftur
             </button>
           `
@@ -3237,7 +3240,7 @@
           ${
             reviewer && latestEdit.status === 'approved' && !latestEdit.applied_at
               ? `
-            <button class="btn btn-sm btn-secondary" data-action="unapproveEdit" data-edit-id="${latestEdit.id}" style="margin-top: 0.25rem;" title="Afturkalla samþykki — breytir stöðu í 'bíður'">
+            <button class="btn btn-sm btn-secondary" data-action="unapproveEdit" data-edit-id="${latestEdit.id}" title="Afturkalla samþykki — breytir stöðu í 'bíður'">
               &#8617; Afturkalla
             </button>
           `
@@ -3246,7 +3249,7 @@
           ${
             canEdit
               ? `
-            <button class="btn btn-sm btn-secondary btn-edit" data-action="openEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}" style="margin-top: 0.25rem;" title="${isPublished ? UI.editAgain.tooltip : UI.editRow.tooltip}">
+            <button class="btn btn-sm btn-secondary btn-edit" data-action="openEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}" title="${isPublished ? UI.editAgain.tooltip : UI.editRow.tooltip}">
               ${isPublished ? UI.editAgain.button : 'Breyta'}
             </button>
           `
@@ -3266,7 +3269,6 @@
     // predicate's input twice is how two gates drift apart — which is MTA-R3
     // itself; the shared scenario table cannot see an adapter, only the rule.
     const blockReason = acceptEligibility.acceptBlockReason(eligibilityView(seg));
-    const stacked = latestEdit ? ' style="margin-top: 0.25rem;"' : '';
 
     if (acceptance) {
       // A reader may revoke their own acceptance where the server lets them (no chapter check), so that arm stays.
@@ -3274,12 +3276,12 @@
       // Shown NEXT TO the retained history chip, never instead of it: hiding
       // that a segment was contested would trade one honesty hole for another.
       actionsHtml += `
-          <div${latestEdit ? ' style="margin-top: 0.25rem;"' : ''}>
+          <div>
             <span class="edit-status accepted" title="${escapeHtml(UI.acceptance.chipTitle(acceptance.accepted_by_username, acceptance.accepted_at))}">${UI.acceptance.chip}</span>
           </div>
           ${
             canRevoke
-              ? `<button class="btn btn-sm btn-secondary" data-action="revokeAcceptance" data-acceptance-id="${acceptance.id}" style="margin-top: 0.25rem;">&#8617; ${UI.acceptance.revokeButton}</button>`
+              ? `<button class="btn btn-sm btn-secondary" data-action="revokeAcceptance" data-acceptance-id="${acceptance.id}">&#8617; ${UI.acceptance.revokeButton}</button>`
               : ''
           }
         `;
@@ -3296,18 +3298,17 @@
             : '';
       actionsHtml += `
           ${contestedHint}
-          <button class="btn btn-sm btn-accept" data-action="acceptSegmentAndAdvance" data-segment-id="${escapeHtml(seg.segmentId)}" data-mode="single"${stacked} title="${editorLabels().acceptTooltip}">&#10003; ${editorLabels().acceptButton}</button>
+          <button class="btn btn-sm btn-secondary btn-accept" data-action="acceptSegmentAndAdvance" data-segment-id="${escapeHtml(seg.segmentId)}" data-mode="single" title="${editorLabels().acceptTooltip}">&#10003; ${editorLabels().acceptButton}</button>
         `;
     } else if (blockReason === 'DISCUSS_OPEN') {
-      actionsHtml += `<div class="accept-context-hint"${stacked}>${UI.acceptance.discussBlocked}</div>`;
+      actionsHtml += `<div class="accept-context-hint">${UI.acceptance.discussBlocked}</div>`;
     }
 
     // The edit branch renders its own (conditional, sometimes "Breyta aftur")
     // edit button; rows without history still need the plain one, where the row offers editing (§C307 A1).
     if (!latestEdit && canEdit) {
-      const precededByAcceptanceUi = !!acceptance || !blockReason;
       actionsHtml += `
-          <button class="btn btn-sm btn-secondary btn-edit" data-action="openEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}"${precededByAcceptanceUi ? ' style="margin-top: 0.25rem;"' : ''} title="${UI.editRow.tooltip}">
+          <button class="btn btn-sm btn-secondary btn-edit" data-action="openEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}" title="${UI.editRow.tooltip}">
             Breyta
           </button>
         `;
@@ -3324,15 +3325,18 @@
       ? '<span class="other-editor-badge" title="' + UI.tooltips.otherEditor + '">&#9998;</span>'
       : '';
 
+    // §C307 B2: the type in words, or nothing where it would say nothing. A type without an entry shows its code.
+    const typeLabel = UI.segmentTypes[seg.segmentType] ?? seg.segmentType;
+
     return `
         <tr class="${rowClass}" id="row-${cssId(seg.segmentId)}"${rowAttrs}>
-          <td class="col-type">
-            <span class="seg-num">${placeInUnit(seg.segmentId)}</span>
-            <span class="segment-type-badge ${seg.segmentType}">${seg.segmentType}</span>
-            ${conflictHtml}
-          </td>
           <td class="col-en">
             <div class="segment-content" tabindex="0" lang="en">${enHtml || '<em class="text-muted" lang="is">' + UI.segmentEditor.noEnglish + '</em>'}</div>
+            <div class="row-meta">
+              <span class="seg-num">${placeInUnit(seg.segmentId)}</span>
+              ${typeLabel ? `<span class="segment-type-badge">${escapeHtml(typeLabel)}</span>` : ''}
+              ${conflictHtml}
+            </div>
           </td>
           <td class="col-is">
             <div class="segment-content" id="is-${cssId(seg.segmentId)}" tabindex="0">${isHtml || '<em class="text-muted">Engin þýðing</em>'}</div>${seg.suggestions ? `<div class="sugg-rulings" id="sugg-${cssId(seg.segmentId)}">${suggestionView.rulingsHtml}</div>` : ''}
@@ -3342,6 +3346,7 @@
             ${termIssuesHtml}
             ${repetitionHint}
             ${returnedHtml}
+            <div class="row-actions">${actionsHtml}<span class="seg-save-ind${recentlySaved.has(seg.segmentId) ? ' saved' : ''}" id="seg-ind-${cssId(seg.segmentId)}">${recentlySaved.has(seg.segmentId) ? 'Vistað' : ''}</span></div>
             <div class="edit-panel" id="edit-${cssId(seg.segmentId)}">
               <div class="preview-panel" id="preview-${cssId(seg.segmentId)}"></div>
               <div class="format-toolbar">
@@ -3373,7 +3378,6 @@
               </div>
             </div>
           </td>
-          <td class="col-actions">${actionsHtml}<span class="seg-save-ind${recentlySaved.has(seg.segmentId) ? ' saved' : ''}" id="seg-ind-${cssId(seg.segmentId)}">${recentlySaved.has(seg.segmentId) ? 'Vistað' : ''}</span></td>
         </tr>
       `;
   }
@@ -3412,7 +3416,7 @@
    * exhausted-stream toast.
    *
    * The key pressed with the focus inside a row's open box is not the stream and does not ask this: it confirms the
-   * row the box belongs to whenever that row offers its green button, whatever its history, contested rows included
+   * row the box belongs to whenever that row offers its confirm button, whatever its history, contested rows included
    * (IR-04, R9). Both are recorded as acceptOrigin 'keyboard-stream'.
    */
   function isKeyboardAcceptTarget(seg) {
@@ -3546,7 +3550,7 @@
 
   /** Accept a segment and advance the cursor to the next unhandled row. */
   async function acceptSegmentAndAdvance(segmentId, acceptOrigin = 'single') {
-    // R7: never over text that is not saved yet (its green button is grey, IR-03); the toast says why.
+    // R7: never over text that is not saved yet (its confirm button is grey, IR-03); the toast says why.
     if (rowHoldsUnsavedText(segmentId)) {
       saveRetry.showToast(UI.save.unsaved(1), 'info');
       return;
@@ -3571,7 +3575,7 @@
         ? focused.closest('.edit-panel.active')
         : null;
     if (box) {
-      // R9, in this order. A row that offers no green button at all (drawn, enabled or not): nothing, said or done.
+      // R9, in this order. A row that offers no confirm button at all (drawn, enabled or not): nothing, said or done.
       const row = box.closest('tr');
       const segmentId = row && row.getAttribute('data-segment-id');
       if (!segmentId || !row.querySelector('.btn-accept[data-mode="single"]')) return;
@@ -3995,7 +3999,7 @@
     }
 
     savesInFlight.add(segmentId);
-    refreshAcceptButtons(); // its row's green button waits for the answer (IR-03)
+    refreshAcceptButtons(); // its row's confirm button waits for the answer (IR-03)
     const assistsSent = paneAssists(segmentId).length; // what the body above carries; later ones are not in it
     /** The pane's box, only while the pane is still open and dirty: closed or reset meanwhile, it holds no typing. */
     const boxNow = () => (dirtyEdits.has(segmentId) ? openBox(segmentId) : null);
@@ -4621,7 +4625,7 @@
   }
 
   /**
-   * IR-03: a row's green button ("Staðfesta MT") is grey while its row holds unsaved text or its open box holds a new
+   * IR-03: a row's confirm button ("Staðfesta MT") is grey while its row holds unsaved text or its open box holds a new
    * note or category, until Vista or Hætta við. renderSegmentRow always draws the button enabled, so this runs
    * wherever that state can change: the status line's update, a save sent and answered, a pane opened, a note or a
    * category changed.
@@ -4635,7 +4639,7 @@
   }
 
   /**
-   * IR-04 (R10): the Ctrl+Shift+Enter stream sees a row only while it is drawn and its green button would be enabled
+   * IR-04 (R10): the Ctrl+Shift+Enter stream sees a row only while it is drawn and its confirm button would be enabled
    * (IR-03): it holds no unsaved text, and its open box holds no new note or category. So with the focus outside such
    * a box the key neither confirms that row, which would lose the note with the pane, nor highlights it.
    */
@@ -4665,7 +4669,7 @@
     return category.value !== (opening ? opening.value : '');
   }
 
-  // IR-03: a note typed or a category chosen in an open pane greys or frees its row's green button.
+  // IR-03: a note typed or a category chosen in an open pane greys or frees its row's confirm button.
   for (const type of ['input', 'change']) {
     document.addEventListener(type, (e) => {
       const field = e.target;
@@ -4721,7 +4725,7 @@
       paneState.delete(id); // its pane closed with the row; it held no unsaved text (keepsRowInPlace)
     }
     if (redrawn) pauseSuggestionButtons(); // rows below may have moved on a server answer, with no click
-    // A row redrawn while its save is on its way is drawn with its green button enabled (IR-03). The in-place
+    // A row redrawn while its save is on its way is drawn with its confirm button enabled (IR-03). The in-place
     // refresh calls this with no status-line update after it.
     if (redrawn) refreshAcceptButtons();
   }

@@ -153,7 +153,9 @@ Eftir að smellt er á einingu hleður ritillinn öllum textabútum hennar inn �
 
 - **Enska (frumtexti):** Enskur frumtexti (ekki hægt að breyta)
 - **Íslenska (þýðing):** Íslensk þýðing
-- **Aðgerðir:** Aðgerðir fyrir textabútinn
+- Undir íslenska textanum er staða textabútsins og hnapparnir **✓ Staðfesta MT** og **Breyta**. Hnapparnir birtast þegar þú bendir á línuna eða ferð í hana með lyklaborðinu; á snertiskjá sjást þeir alltaf
+
+Undir **Flýtilyklar** fyrir ofan töfluna er stutt yfirlit yfir lyklana.
 
 Fyrir ofan töfluna eru síur: hvað á að sýna (*Sýna*), staða (*Staða*: óbreyttir, óyfirfarnir, breyttir, samþykktir, staðfestir, hafnaðir, í umræðu) og flokkur (*Flokkur*).
 

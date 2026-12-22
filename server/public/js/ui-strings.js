@@ -408,6 +408,27 @@ const UI = {
     },
   },
 
+  // §C307 B2: what a row is, said quietly beside its number. '' = no label: a plain paragraph needs none. Every type
+  // the extractor writes has an entry (segmentTypeLabels.test.js); a type without one is shown as its code.
+  segmentTypes: {
+    title: 'Fyrirsögn',
+    para: '',
+    'para-title': 'Millifyrirsögn',
+    'note-title': 'Fyrirsögn ramma',
+    'example-title': 'Fyrirsögn sýnidæmis',
+    abstract: 'Námsmarkmið, inngangur',
+    'abstract-item': 'Námsmarkmið',
+    caption: 'Myndatexti',
+    alt: 'Lýsing á mynd',
+    entry: 'Töflureitur',
+    'table-summary': 'Lýsing á töflu',
+    item: 'Listaliður',
+    problem: 'Dæmi',
+    solution: 'Lausn',
+    'glossary-term': 'Lykilhugtak',
+    'glossary-def': 'Skilgreining',
+  },
+
   segmentEditor: {
     title: 'Ritill',
     noEnglish: 'Engin enska',

@@ -1,6 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 
 /**
  * Segment editor workflow tests.
@@ -147,7 +148,7 @@ async function openFirstEditor(page) {
   await chapterSelect.selectOption(firstCh);
   await page.locator('.module-card').first().click();
   await expect(page.locator('.segment-row').first()).toBeVisible({ timeout: 10000 });
-  await page.locator('.btn-edit').first().click();
+  await pressInRow(page.locator('.btn-edit').first());
   await expect(page.locator('.edit-panel.active textarea').first()).toBeVisible({ timeout: 5000 });
 }
 
@@ -286,7 +287,7 @@ test.describe('B-4 save-block revert hint', () => {
     await expect(mathRow).toBeVisible({ timeout: 5000 });
 
     // Open its edit panel
-    await mathRow.locator('.btn-edit').click();
+    await pressInRow(mathRow.locator('.btn-edit'));
     const panel = mathRow.locator('.edit-panel.active');
     await expect(panel.locator('textarea')).toBeVisible({ timeout: 5000 });
 
@@ -542,7 +543,7 @@ test.describe('IA-10 accessible names and keyboard reach', () => {
         const is = r.querySelector('.col-is .segment-content');
         const controls = [
           ...r.querySelectorAll(
-            '.col-actions button, .col-actions a[href], .col-actions [tabindex]'
+            '.row-actions button, .row-actions a[href], .row-actions [tabindex]'
           ),
         ];
         return (
@@ -590,7 +591,8 @@ test.describe('IA-10 accessible names and keyboard reach', () => {
 
   test("Tab from a row's last control reaches the next row's English text", async ({ page }) => {
     const { seg, next } = await pickRow(page);
-    const breyta = page.locator(`[id="row-${seg}"] .col-actions .btn-edit`);
+    const breyta = page.locator(`[id="row-${seg}"] .row-actions .btn-edit`);
+    await page.locator(`[id="row-${seg}"]`).hover(); // a closed row's buttons are hidden, and take no focus (§C307 B3)
     await breyta.focus();
     await expect(breyta).toBeFocused();
     await page.keyboard.press('Tab');
@@ -616,7 +618,7 @@ test.describe('IA-10 accessible names and keyboard reach', () => {
 
     // Control: on the same page, the same row's Breyta opens its edit box with the focus in its textarea, and the
     // locator the null above used counts it.
-    await page.locator(`[id="row-${seg}"] .col-actions .btn-edit`).click();
+    await pressInRow(page.locator(`[id="row-${seg}"] .row-actions .btn-edit`));
     await expect(panes).toHaveCount(1);
     await expect(page.locator(`[id="edit-${seg}"]`)).toHaveClass(/\bactive\b/);
     await expect(page.locator(`[id="textarea-${seg}"]`)).toBeFocused();

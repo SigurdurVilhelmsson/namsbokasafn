@@ -1,11 +1,12 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 const { errorNotices, recordErrorNotices } = require('./helpers/error-notices');
 const segmentValidation = require('../public/js/segment-validation');
 
 /**
- * IR-03 and IR-04 (Pass 1 design 2026-12-13): the green button ("Staðfesta MT") is grey while its row holds unsaved
+ * IR-03 and IR-04 (Pass 1 design 2026-12-13): the confirm button ("Staðfesta MT") is grey while its row holds unsaved
  * text or its open box holds a new note or category, and Ctrl+Shift+Enter acts on the row the editor is in: in an open
  * box it confirms that row or says why not, and without one it never confirms a row the filters hide.
  *
@@ -82,7 +83,7 @@ async function chooseRows(page) {
   };
 }
 
-/** The reader's own edit of `seg`, rejected, with a category and a note: the green button is still offered. */
+/** The reader's own edit of `seg`, rejected, with a category and a note: the confirm button is still offered. */
 const ownRejectedEdit = (seg) => ({
   id: 987002,
   segment_id: seg.segmentId,
@@ -212,7 +213,7 @@ async function setUp(page, { discuss = false } = {}) {
 /** Open the row's box through its Breyta; the box takes the focus. */
 async function openBox(page, seg) {
   const row = rowOf(page, seg.segmentId);
-  await row.locator('.btn-edit').click();
+  await pressInRow(row.locator('.btn-edit'));
   await expect(row.locator('.edit-panel.active')).toHaveCount(1);
   return row;
 }
@@ -233,19 +234,19 @@ async function pressAndReload(page, posts) {
 }
 
 /**
- * The control that gives a "nothing was sent" its meaning: a click on another row's green button sends its accept,
+ * The control that gives a "nothing was sent" its meaning: a click on another row's confirm button sends its accept,
  * and once that one has been recorded, it must be the only one. A press before it that sent anything was sent first.
  */
 async function controlClick(page, posts, seg) {
   const reloaded = backgroundLoads(page);
-  await rowOf(page, seg.segmentId).locator(ACCEPT).click();
+  await pressInRow(rowOf(page, seg.segmentId).locator(ACCEPT));
   await expect.poll(() => posts.length).toBeGreaterThan(0);
   await reloaded;
   expect(posts.map((p) => p.segmentId)).toEqual([seg.segmentId]);
 }
 
-test.describe('IR-03: the green button waits for unsaved text, a new note or a new category', () => {
-  test('the green button is grey while its row holds typed text', async ({ page }) => {
+test.describe('IR-03: the confirm button waits for unsaved text, a new note or a new category', () => {
+  test('the confirm button is grey while its row holds typed text', async ({ page }) => {
     const { rows, posts } = await setUp(page);
     const a = await openBox(page, rows.a);
     await expect(a.locator(ACCEPT)).toBeEnabled();
@@ -271,7 +272,7 @@ test.describe('IR-03: the green button waits for unsaved text, a new note or a n
 
   // R7, behind the grey button: the action itself refuses a row holding unsaved text, wherever it is called from
   // (the button is grey and the key stops first, so the page's own entry point is what reaches it here).
-  test("the green button's action over typed text confirms nothing and says 1 óvistuð breyting", async ({
+  test("the confirm button's action over typed text confirms nothing and says 1 óvistuð breyting", async ({
     page,
   }) => {
     const { rows, posts, dialogs } = await setUp(page);
@@ -290,7 +291,7 @@ test.describe('IR-03: the green button waits for unsaved text, a new note or a n
     await controlClick(page, posts, rows.b);
   });
 
-  test('the green button is grey while the open box holds a new note or category', async ({
+  test('the confirm button is grey while the open box holds a new note or category', async ({
     page,
   }) => {
     const { rows } = await setUp(page);
@@ -307,7 +308,7 @@ test.describe('IR-03: the green button waits for unsaved text, a new note or a n
     await expect(button).toBeEnabled();
   });
 
-  test('Hætta við on a box holding only a new note frees the green button', async ({ page }) => {
+  test('Hætta við on a box holding only a new note frees the confirm button', async ({ page }) => {
     const { rows, dialogs } = await setUp(page);
     const a = await openBox(page, rows.a);
     await noteOf(a).fill(NEW_NOTE);
@@ -427,7 +428,7 @@ test.describe('IR-03: the green button waits for unsaved text, a new note or a n
       })
     );
     const refreshed = page.waitForResponse((r) => r.url().endsWith(`${MODULE_URL}/terms`));
-    await rowOf(page, rows.b.segmentId).locator(ACCEPT).click();
+    await pressInRow(rowOf(page, rows.b.segmentId).locator(ACCEPT));
     await expect(rowOf(page, rows.b.segmentId).locator('.edit-status.accepted')).toBeVisible();
     await refreshed;
     expect(termLoads).toBe(1); // the in-place refresh, not a reload
@@ -544,7 +545,7 @@ test.describe('IR-04: Ctrl+Shift+Enter acts on the row you are in', () => {
     expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
   });
 
-  test('the key in a box whose row offers no green button does nothing', async ({ page }) => {
+  test('the key in a box whose row offers no confirm button does nothing', async ({ page }) => {
     const { rows, posts, dialogs } = await setUp(page);
     const row = rowOf(page, rows.accepted.segmentId);
     await expect(row.locator('.edit-status.accepted')).toBeVisible();
@@ -580,7 +581,7 @@ test.describe('IR-04: Ctrl+Shift+Enter acts on the row you are in', () => {
     expect(posts.map((p) => [p.segmentId, p.acceptOrigin])).toEqual([[moved, 'keyboard-stream']]);
   });
 
-  // The stream sees a row only while its green button would be enabled, so a box holding a new note, with the
+  // The stream sees a row only while its confirm button would be enabled, so a box holding a new note, with the
   // focus outside it, is never confirmed by the key (the note would go with the pane) and never takes the highlight.
   test("with the focus outside a box holding a new note, the key does not confirm that box's row", async ({
     page,

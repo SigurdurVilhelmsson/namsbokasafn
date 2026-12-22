@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 
 /**
  * IR-18 part A, the page's notices (design two, row 1: docs/superpowers/specs/2026-12-13-pass1-messages-undo-returned-
@@ -175,7 +176,7 @@ test.describe('IR-18 part A: the notices', () => {
     // The row with the shortest English, a few rows down: its open box then stands near its top, in the window.
     const [seg] = (await plainRows(page)).slice(3).sort((a, b) => a.en.length - b.en.length);
     const row = rowOf(page, seg.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     await expect(row.locator('textarea')).toBeVisible();
     await row.evaluate((el) => el.scrollIntoView({ block: 'start' }));
     await show(page, HINT);
@@ -244,7 +245,7 @@ test.describe('IR-18 part A: the notices', () => {
     page.on('dialog', (d) => d.accept().catch(() => {}));
     for (const seg of rows) {
       const row = rowOf(page, seg.segmentId);
-      await row.locator('.btn-edit').click();
+      await pressInRow(row.locator('.btn-edit'));
       await row.locator('textarea').fill(`${seg.is} e2e-notices`);
       const answered = page.waitForResponse(
         (r) => r.request().method() === 'POST' && new URL(r.url()).pathname === `${UNIT_URL}/edit`

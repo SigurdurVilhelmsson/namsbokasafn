@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs, getTestToken } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 const { errorNotices, recordErrorNotices } = require('./helpers/error-notices');
 const segmentValidation = require('../public/js/segment-validation');
 
@@ -80,7 +81,7 @@ const rowOf = (page, segmentId) =>
 /** Open the row's pane and type `text` into it. */
 async function typeInto(page, segmentId, text) {
   const row = rowOf(page, segmentId);
-  await row.locator('.btn-edit').click();
+  await pressInRow(row.locator('.btn-edit'));
   await row.locator('textarea').fill(text);
   return row;
 }
@@ -232,7 +233,7 @@ test.describe('unsaved text in the segment editor is never lost unasked', () => 
     const target = freeRow(await loadModuleJson(page), 0);
     await openModule(page);
     const row = rowOf(page, target.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     await row.locator('textarea').fill(`${target.is}x`);
     await row.locator('textarea').fill(target.is); // typed, then typed back: the pane is dirty, its text is not changed
     const { asked, stop } = answerDialogs(page, false); // a question answered Cancel would keep the editor open
@@ -445,7 +446,7 @@ test.describe('unsaved text in the segment editor is never lost unasked', () => 
     const target = freeRow(await loadModuleJson(page), 4);
     await openModule(page);
     const row = rowOf(page, target.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     await row.locator('textarea').fill(`${target.is}x`);
     await row.locator('textarea').fill(target.is); // typed, then typed back
     const { asked, stop } = answerDialogs(page, false);
@@ -710,7 +711,7 @@ test.describe('unsaved text: what leaving rows in place must not break', () => {
     const text = `${upper.is}${SUFFIX} efri`;
     const upperRow = await typeInto(page, upper.segmentId, text);
     const lowerRow = rowOf(page, lower.segmentId);
-    await lowerRow.locator('.btn-edit').click();
+    await pressInRow(lowerRow.locator('.btn-edit'));
     await lowerRow.locator('input[id^="note-"]').focus(); // in the lower pane, outside its text box
 
     const { asked, stop } = answerDialogs(page, false);
@@ -1144,12 +1145,12 @@ test.describe('unsaved text: what leaving rows in place must not break', () => {
     await openModule(page);
 
     const theirRow = rowOf(page, theirs.segmentId);
-    await theirRow.locator('.btn-edit').click();
+    await pressInRow(theirRow.locator('.btn-edit'));
     await expect(theirRow.locator('select[id^="cat-"]')).toHaveValue('');
     await expect(theirRow.locator('input[id^="note-"]')).toHaveValue('');
     // Control: the editor's own rejected edit does pre-fill both.
     const myRow = rowOf(page, mine.segmentId);
-    await myRow.locator('.btn-edit').click();
+    await pressInRow(myRow.locator('.btn-edit'));
     await expect(myRow.locator('select[id^="cat-"]')).toHaveValue('accuracy');
     await expect(myRow.locator('input[id^="note-"]')).toHaveValue(
       'athugasemd með höfnuðu breytingunni'

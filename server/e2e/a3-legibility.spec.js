@@ -6,6 +6,7 @@
  */
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 
 async function openUnit(page) {
   await page.goto('/editor');
@@ -44,7 +45,7 @@ test('the segment text, in both columns, is at least 16 px', async ({ page }) =>
 test('the edit box and its preview are at least 16 px', async ({ page }) => {
   await openUnit(page);
   const row = page.locator('.segment-row').first();
-  await row.locator('.btn-edit').click();
+  await pressInRow(row.locator('.btn-edit'));
   const panel = row.locator('.edit-panel.active');
   await expect(panel.locator('textarea')).toBeVisible({ timeout: 5000 });
   await expect.poll(() => px(panel.locator('textarea'))).toBeGreaterThanOrEqual(16);
@@ -56,7 +57,7 @@ test('control: small print stays small, so the check is not of the whole page', 
 }) => {
   await openUnit(page);
   await expect
-    .poll(() => px(page.locator('.segment-row .col-type .segment-type-badge').first()))
+    .poll(() => px(page.locator('.segment-row .segment-type-badge').first()))
     .toBeLessThan(16);
 });
 
@@ -93,7 +94,7 @@ for (const scheme of /** @type {const} */ (['light', 'dark'])) {
     await page.emulateMedia({ colorScheme: scheme });
     await openUnit(page);
     const row = page.locator('.segment-row').first();
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     const box = row.locator('.edit-panel.active textarea');
     await expect(box).toBeVisible({ timeout: 5000 });
     await box.focus();

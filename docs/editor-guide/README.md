@@ -153,7 +153,9 @@ After clicking a module, the editor loads all segments in a table:
 
 - **Enska (frumtexti):** English source text (read-only)
 - **Íslenska (þýðing):** Icelandic translation
-- **Aðgerðir:** Actions for the segment
+- Under the Icelandic text are the segment's status and the buttons **✓ Staðfesta MT** (confirm) and **Breyta** (edit). The buttons appear when you point at the row or reach it with the keyboard; on a touch screen they always show
+
+**Flýtilyklar** (keyboard shortcuts) above the table has a short list of the keys.
 
 Above the table, filters narrow the list by what to show (*Sýna*), by status (*Staða*: unchanged, unreviewed, edited, approved, confirmed, rejected, in discussion) and by category (*Flokkur*).
 

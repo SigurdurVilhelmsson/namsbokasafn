@@ -1,6 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 const {
   SCROLLBARS,
   scrollbarWidth,
@@ -104,7 +105,7 @@ test.describe('IR-07: long rows show all their text', () => {
 
   test('an open row keeps the limit on its old Icelandic', async ({ page }) => {
     const row = await openWithLongRow(page);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     await expect(row).toHaveClass(/editing/);
     expect(
       await row.locator('.col-is .segment-content').evaluate((el) => getComputedStyle(el).maxHeight)

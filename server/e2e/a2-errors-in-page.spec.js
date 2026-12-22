@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 const { rewriteUnitAnswer } = require('./helpers/unit-answer');
 
 const UI = new Function(
@@ -72,7 +73,7 @@ async function openUnit(page) {
 /** Open the first editable row's pane and change its text; returns the row. */
 async function typeInPane(page) {
   const row = rowWithEdit(page);
-  await row.locator('.btn-edit').click();
+  await pressInRow(row.locator('.btn-edit'));
   const box = row.locator('textarea[id^="textarea-"]');
   await expect(box).toBeVisible();
   await box.fill('e2e-a2 breyttur texti');
@@ -128,7 +129,7 @@ test('an acceptance the server refuses says so in the page, and no dialog opens'
     .filter({ has: page.locator('.btn-accept[data-mode="single"]') })
     .first();
   const reload = nextUnitGet(page);
-  await row.locator('.btn-accept[data-mode="single"]').click();
+  await pressInRow(row.locator('.btn-accept[data-mode="single"]'));
   await reload;
   expect(sent).toEqual(['/accept']);
   await expect(

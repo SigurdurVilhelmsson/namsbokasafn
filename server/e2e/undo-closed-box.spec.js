@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 
 /**
  * Design two, IR-17 (row 3; docs/superpowers/specs/2026-12-13-pass1-messages-undo-returned-rows-design.md, approved by
@@ -53,7 +54,7 @@ async function openBox(page) {
   const seg = (await res.json()).segments.find((/** @type {any} */ s) => s.hasTranslation && s.is);
   expect(seg, 'harness: the unit has a translated row').toBeTruthy();
   const row = page.locator(`#segments-body tr[data-segment-id="${seg.segmentId}"]`);
-  await row.locator('.btn-edit').first().click();
+  await pressInRow(row.locator('.btn-edit').first());
   const box = row.locator('.edit-panel.active textarea');
   await expect(box).toBeVisible();
   await box.focus();
@@ -320,7 +321,7 @@ test.describe('a looked-up term never goes into a closed box (design two, IR-17)
     await expect(row.locator('.seg-save-ind.dirty')).toHaveCount(0);
 
     // And no item is recorded for it: the row's next save carries no term-insert.
-    await row.locator('.btn-edit').first().click();
+    await pressInRow(row.locator('.btn-edit').first());
     const box = row.locator('.edit-panel.active textarea');
     await expect(box).toHaveValue(start);
     await box.focus();

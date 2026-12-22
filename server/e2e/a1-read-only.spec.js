@@ -111,6 +111,7 @@ test.describe('§C307 A1: the whole chain, with no stub', () => {
   }) => {
     await loginAs(page, 'admin', ADMIN.id, { username: ADMIN.username });
     await openUnit(page, CHEM);
+    await page.locator('#segments-body tr:has(.btn-edit)').first().hover(); // they show on the row pointed at (§C307 B3)
     await expect(page.locator('#segments-body .btn-edit').first()).toBeVisible();
     await expect(page.locator('#read-only-banner')).toBeHidden();
     await expect(page.locator('#btn-done')).toBeVisible();
