@@ -5,6 +5,7 @@ const { test, expect } = require('@playwright/test');
 const { loginAs, getTestToken } = require('./helpers/auth');
 const { pressInRow } = require('./helpers/rows');
 const { errorNotices, recordErrorNotices } = require('./helpers/error-notices');
+const { openMenu, setFilter } = require('./helpers/toolbar');
 const segmentValidation = require('../public/js/segment-validation');
 
 /**
@@ -380,7 +381,7 @@ test.describe('unsaved text in the segment editor is never lost unasked', () => 
     const before = await page.locator('#segments-body tr').count();
 
     const { asked, stop } = answerDialogs(page, true);
-    await page.locator('#filter-type').selectOption('pending'); // the row has no pending edit
+    await setFilter(page, 'type', 'pending'); // the row has no pending edit
     await expect.poll(() => page.locator('#segments-body tr').count()).toBeLessThan(before);
     expect(asked).toEqual([]);
     expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
@@ -393,7 +394,7 @@ test.describe('unsaved text in the segment editor is never lost unasked', () => 
     stop();
     expect(asked).toEqual([UI.confirm.discardChanges]);
     await expect(row).toHaveCount(0);
-    await page.locator('#filter-type').selectOption('all');
+    await setFilter(page, 'type', 'all');
     await expect(rowOf(page, target.segmentId).locator('.edit-panel')).not.toHaveClass(/active/);
   });
 
@@ -638,7 +639,7 @@ test.describe('unsaved text: what leaving rows in place must not break', () => {
     await openModule(page);
     const text = `${target.is}${SUFFIX} sía geymt`;
     const row = await typeInto(page, target.segmentId, text);
-    await page.locator('#filter-type').selectOption('pending'); // the row has no pending edit
+    await setFilter(page, 'type', 'pending'); // the row has no pending edit
     await refuseNextSave(page, row, 'STALE_BASE');
 
     await expect(row.locator('.edit-panel')).toHaveClass(/active/);
@@ -1018,7 +1019,7 @@ test.describe('unsaved text: what leaving rows in place must not break', () => {
     const target = freeRow(await loadModuleJson(page), 8);
     await openModule(page);
     const row = await typeInto(page, target.segmentId, `${target.is}${SUFFIX}`);
-    await page.locator('#filter-type').selectOption('pending'); // the row has no pending edit; it stays
+    await setFilter(page, 'type', 'pending'); // the row has no pending edit; it stays
     await expect(row.locator('textarea')).toBeVisible();
 
     const { asked, stop } = answerDialogs(page, true);
@@ -1355,6 +1356,7 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
     await expect(page.locator('#btn-apply')).toBeEnabled();
     const seen = recordDialogs(page);
     const notices = await recordErrorNotices(page);
+    await openMenu(page, 'manage');
     await page.locator('#btn-apply').click();
     await page.waitForURL(SIGN_IN);
     expect(seen).toEqual([]);
@@ -1368,6 +1370,7 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
     await expect(page.locator('#btn-apply-render')).toBeEnabled();
     const seen = recordDialogs(page);
     const notices = await recordErrorNotices(page);
+    await openMenu(page, 'manage');
     await page.locator('#btn-apply-render').click();
     await page.waitForURL(SIGN_IN);
     expect(seen).toEqual([]);
@@ -1450,10 +1453,12 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
       await expireSignIn(page);
       const answers = { leave: false };
       const seen = recordDialogs(page, answers);
+      await openMenu(page, 'manage');
       await page.locator(button).click();
       await expect.poll(() => seen).toEqual(['beforeunload:']);
       await expect(page.locator(button)).toBeEnabled();
       answers.leave = true;
+      await openMenu(page, 'manage');
       await page.locator(button).click();
       await expect.poll(() => seen).toEqual(['beforeunload:', 'beforeunload:']);
       await page.waitForURL(SIGN_IN);
@@ -1626,7 +1631,7 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
     await row.getByRole('button', { name: 'Vista', exact: true }).click();
     await expect.poll(() => save.posts.length).toBe(1);
     await row.getByRole('button', { name: 'Hætta við', exact: true }).click();
-    await page.locator('#filter-type').selectOption('pending'); // the row has no pending edit
+    await setFilter(page, 'type', 'pending'); // the row has no pending edit
     // The row is off the page when the 401 arrives: its text has no pane to go back to, so it waits in the hold.
     await expect(rowOf(page, target.segmentId)).toHaveCount(0);
     save.release();
@@ -1635,7 +1640,7 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
       .toEqual([`confirm:${UI.confirm.discardChanges}`, 'beforeunload:']);
     await expect(rowOf(page, target.segmentId)).toHaveCount(0);
     await expect(page.locator('#save-status-text')).toHaveText(UI.save.unsaved(1));
-    await page.locator('#filter-type').selectOption('all');
+    await setFilter(page, 'type', 'all');
     const back = rowOf(page, target.segmentId);
     await expect(back.locator('.edit-panel')).toHaveClass(/\bactive\b/);
     await expect(back.locator('textarea')).toHaveValue(text);

@@ -4,6 +4,7 @@ const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
 const { pressInRow } = require('./helpers/rows');
+const { openMenu } = require('./helpers/toolbar');
 
 /**
  * Design two, IR-17 (row 3; docs/superpowers/specs/2026-12-13-pass1-messages-undo-returned-rows-design.md, approved by
@@ -99,6 +100,7 @@ async function stubLookup(page) {
 
 /** Look the term up and click it in the list. Returns where the focus was at the click. */
 async function pickTerm(page) {
+  await openMenu(page, 'search');
   const input = page.locator('#term-lookup');
   await input.click();
   await input.fill('ste');

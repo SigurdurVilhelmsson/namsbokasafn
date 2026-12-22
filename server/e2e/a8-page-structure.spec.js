@@ -7,6 +7,7 @@
  *   not the menu.
  * - Headings never skip a level. The panels under a unit's title (Yfirlit yfirlesara, Ferill, Forskoðun, Vista
  *   samþykkt í skrár) are its sections. Which of them a reader sees depends on the role, so both roles are checked.
+ *   Since §C307 B1 they stand in the toolbar's menus, so each menu is opened.
  * - The pipeline panel's track list is named by its label.
  * - Heim (the home page): the menu's site name is the page's one h1, as on every page the layout draws, and
  *   the greeting under it is an h2, so the card headings (h3) below it skip nothing. Ruled 2026-12-21: the home
@@ -14,6 +15,7 @@
  */
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { openMenu } = require('./helpers/toolbar');
 
 /** @param {import('@playwright/test').Page} page */
 async function openUnit(page) {
@@ -31,7 +33,7 @@ async function openUnit(page) {
   await chapterSelect.selectOption(firstCh);
   await page.locator('.module-card[title^="m68667"]').click();
   await expect(page.locator('.segment-row').first()).toBeVisible({ timeout: 10000 });
-  await expect(page.locator('#preview-panel')).toBeVisible();
+  await expect(page.locator('#btn-tool-preview')).toBeVisible();
 }
 
 /**
@@ -99,18 +101,24 @@ for (const path of ['/editor', '/', '/terminology']) {
 test('a head editor with a unit open: headings never skip a level', async ({ page }) => {
   await loginAs(page, 'admin');
   await openUnit(page);
+  expect(skips(await visibleHeadings(page))).toEqual([]); // with every menu closed
+  await openMenu(page, 'manage');
   await expect(page.locator('#review-summary-panel')).toBeVisible();
   const hs = await visibleHeadings(page);
   expect(skips(hs)).toEqual([]);
-  // A head editor sees all four panels. Each is a section of the unit, one level below its title, so
+  // A head editor sees all four panels, three of them here. Each is a section of the unit, one level below its title, so
   // a panel put back a level lower fails here even where it skips nothing (h3 → h4 is a legal step).
   const sub = (await titleLevel(page)) + 1;
-  expect(panelLevels(hs)).toEqual([sub, sub, sub, sub]);
+  expect(panelLevels(hs)).toEqual([sub, sub, sub]);
+  await openMenu(page, 'preview');
+  expect(skips(await visibleHeadings(page))).toEqual([]);
+  expect(panelLevels(await visibleHeadings(page))).toEqual([sub]);
 });
 
 test('an editor with a unit open: headings never skip a level', async ({ page }) => {
   await loginAs(page, 'editor');
   await openUnit(page);
+  await openMenu(page, 'preview');
   const hs = await visibleHeadings(page);
   expect(skips(hs)).toEqual([]);
   // An editor sees Forskoðun alone of the four, one level below the unit's title.
@@ -195,6 +203,7 @@ test("Heim, with a task waiting: the task's title sits one level below the greet
 test("the pipeline panel's track list is named by its label", async ({ page }) => {
   await loginAs(page, 'admin');
   await openUnit(page);
+  await openMenu(page, 'manage');
   await expect(page.locator('#pipeline-panel')).toBeVisible();
   await expect(page.getByRole('combobox', { name: 'Rás:', exact: true })).toHaveId(
     'pipeline-track'

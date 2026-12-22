@@ -2,6 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
 const { pressInRow } = require('./helpers/rows');
+const { closeMenu, menuButton, openMenu } = require('./helpers/toolbar');
 
 /**
  * A4 manual-QA coverage — automated regression tests for the checklist items
@@ -171,6 +172,9 @@ test.describe('§5a page-auth + console sweep', () => {
  * Both directions are asserted: hidden for `editor` (least-privilege), and
  * both panels visible for `head-editor` on the fixture book (role-sensitivity
  * proof — so the chemistry arms' "hidden" isn't vacuously "always hidden").
+ *
+ * Since §C307 B1 the panels stand in the Umsjón menu, so each check opens it first: a closed menu would hide them
+ * whatever the rule said. An editor is offered no such menu.
  */
 test.describe('§4c pipeline/apply controls are role-gated', () => {
   const CHEM = { book: 'efnafraedi-2e', chapter: '1', module: 'm68664' };
@@ -199,6 +203,8 @@ test.describe('§4c pipeline/apply controls are role-gated', () => {
     // after renderModule(), so waiting for the rendered segment list proves
     // the module (and therefore the panel gating) has finished loading.
     await expect(page.locator('.segment-row').first()).toBeVisible({ timeout: 10000 });
+    await expect(menuButton(page, 'filter')).toBeVisible(); // the control: the toolbar is drawn
+    await expect(menuButton(page, 'manage')).toBeHidden();
     await expect(page.locator('#pipeline-panel')).toBeHidden();
     await expect(page.locator('#apply-panel')).toBeHidden();
   });
@@ -208,6 +214,7 @@ test.describe('§4c pipeline/apply controls are role-gated', () => {
   }) => {
     await loginAs(page, 'head-editor');
     await openUnit(page, FIXTURE);
+    await openMenu(page, 'manage');
     await expect(pipelinePanel(page)).toBeVisible();
     await expect(applyPanel(page)).toBeVisible();
   });
@@ -217,6 +224,7 @@ test.describe('§4c pipeline/apply controls are role-gated', () => {
   }) => {
     await loginAs(page, 'head-editor');
     await openUnit(page, CHEM);
+    await openMenu(page, 'manage');
     await expect(pipelinePanel(page)).toBeHidden();
     await expect(applyPanel(page)).toBeHidden();
   });
@@ -224,6 +232,7 @@ test.describe('§4c pipeline/apply controls are role-gated', () => {
   test('§4c IR-09: admin on chemistry sees both, as before', async ({ page }) => {
     await loginAs(page, 'admin');
     await openUnit(page, CHEM);
+    await openMenu(page, 'manage');
     await expect(pipelinePanel(page)).toBeVisible();
     await expect(applyPanel(page)).toBeVisible();
   });
@@ -232,6 +241,7 @@ test.describe('§4c pipeline/apply controls are role-gated', () => {
     await loginAs(page, 'admin');
     await page.addInitScript(() => sessionStorage.setItem('rolePreviewOverride', 'head-editor'));
     await openUnit(page, CHEM);
+    await openMenu(page, 'manage');
     await expect(pipelinePanel(page)).toBeHidden();
     await expect(applyPanel(page)).toBeHidden();
   });
@@ -243,6 +253,7 @@ test.describe('§4c pipeline/apply controls are role-gated', () => {
     page.on('pageerror', (e) => errors.push(e.message));
     await loginAs(page, 'admin');
     await openUnit(page, CHEM);
+    await openMenu(page, 'manage');
     await expect(pipelinePanel(page)).toBeVisible();
     await expect(applyPanel(page)).toBeVisible();
 
@@ -256,6 +267,7 @@ test.describe('§4c pipeline/apply controls are role-gated', () => {
 
     await page.locator(`.module-card[title^="${CHEM.module}"]`).click();
     await expect(firstRow(page)).toBeVisible({ timeout: 10000 });
+    await openMenu(page, 'manage');
     await expect(pipelinePanel(page)).toBeHidden();
     await expect(applyPanel(page)).toBeHidden();
     expect(errors).toEqual([]);
@@ -325,7 +337,9 @@ test.describe('§4c pipeline/apply controls are role-gated', () => {
       if (r.url().endsWith(`${unitApi(CHEM)}/apply-status`)) statusAsks.push(r.url());
     });
     await openUnit(page, CHEM);
+    await openMenu(page, 'manage');
     await expect(applyPanel(page)).toBeHidden();
+    await closeMenu(page, 'manage');
 
     const row = page
       .locator('#segments-body tr')

@@ -131,36 +131,91 @@
         color: var(--warning, #b45309);
       }
 
-      /* --- Module header bar --- */
-      .module-header {
+      /* --- The unit's toolbar (§C307 B1) --- */
+      .unit-toolbar {
+        position: relative; /* the menus are placed against it */
+        z-index: 90; /* over the rows, under the title bar */
         display: flex;
-        justify-content: space-between;
+        flex-wrap: wrap;
         align-items: center;
-        padding: var(--spacing-md) var(--spacing-lg);
+        gap: var(--spacing-sm);
+        margin-bottom: var(--spacing-sm);
+        padding: var(--spacing-sm) var(--spacing-md);
         background: var(--bg-surface);
         border: 1px solid var(--border);
         border-radius: var(--radius-lg);
-        margin-bottom: var(--spacing-md);
-        flex-wrap: wrap;
-        gap: var(--spacing-sm);
       }
 
-      .module-header h2 {
-        font-family: var(--font-heading);
-        font-size: var(--text-lg);
+      .unit-where {
+        flex: 1 1 15rem;
+        min-width: 0;
+      }
+
+      .unit-where h2 {
         margin: 0;
+        font-family: var(--font-heading);
+        font-size: var(--text-base);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
-      .module-meta {
-        color: var(--text-muted);
-        font-size: var(--text-sm);
-        margin-top: 0.125rem;
-      }
-
-      .module-toolbar {
+      .unit-state {
         display: flex;
-        gap: var(--spacing-sm);
+        flex-wrap: wrap;
         align-items: center;
+        gap: 0 var(--spacing-md);
+        font-size: var(--text-xs);
+        color: var(--text-secondary);
+      }
+
+      .unit-line {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0 var(--spacing-md);
+        margin-bottom: var(--spacing-xs);
+        padding: 0 var(--spacing-md);
+      }
+
+      .module-meta,
+      .done-trace {
+        color: var(--text-muted);
+        font-size: var(--text-xs);
+      }
+
+      .tool-button[aria-expanded='true'],
+      .tool-button.has-filter {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      /* Something in the closed menu failed or is running: said in the button's name too (segment-editor.js). */
+      .tool-button.has-failure::after,
+      .tool-button.has-running::after {
+        content: '';
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: var(--info);
+      }
+      .tool-button.has-failure::after {
+        background: var(--error);
+      }
+
+      /* A menu stands over the rows, so opening one never moves them; a long one scrolls inside the window. */
+      .tool-panel {
+        position: absolute;
+        top: calc(100% + var(--spacing-xs));
+        right: 0;
+        width: min(38rem, 100%);
+        max-height: calc(100vh - var(--topbar-height) - var(--unit-toolbar-height, 4rem) - 2rem);
+        overflow-y: auto;
+        padding: var(--spacing-md);
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-modal);
       }
 
       /* --- Stats bar --- */
@@ -181,6 +236,17 @@
         border-radius: var(--radius-full);
         font-size: var(--text-sm);
         color: var(--text-secondary);
+        font-family: var(--font-body);
+      }
+
+      button.stat-chip {
+        cursor: pointer;
+      }
+
+      button.stat-chip:hover,
+      button.stat-chip[aria-pressed='true'] {
+        border-color: var(--accent);
+        background: var(--accent-subtle);
       }
 
       .stat-chip strong {
@@ -217,6 +283,12 @@
         margin-bottom: var(--spacing-md);
         align-items: center;
         flex-wrap: wrap;
+      }
+
+      .filter-field {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-xs);
       }
 
       .filter-bar label {
@@ -630,8 +702,8 @@
         overflow-y: auto;
       }
 
-      /* §C307 A1: the unit is open for reading only. It stands in the flow above the rows, never sticky, so row 8's
-         line stays the only one held under the title bar, and the scroll padding below is not changed by it. */
+      /* §C307 A1: the unit is open for reading only. It stands in the flow above the rows, never sticky, so the
+         toolbar stays the only one held under the title bar, and the scroll padding below is not changed by it. */
       .read-only-banner {
         margin: 0 0 var(--spacing-md);
         padding: var(--spacing-sm) var(--spacing-md);
@@ -664,22 +736,25 @@
         scroll-padding-top: calc(var(--topbar-height) + var(--spacing-md));
       }
 
-      /* IR-14 (design two, row 8): in a window of at least 1024 × 600 px the filters and the term lookup stay in view in
-         a line under the title bar, and the scroll padding grows with the line in the same rule, so a row the page goes
-         to stands below it. The line can wrap, so its height is measured (segment-editor.js, --filter-line-height). */
+      /* IR-14 (design two, row 8), since §C307 B1 the toolbar: in a window of at least 1024 × 600 px it stays in view
+         under the title bar, and the scroll padding grows with it in the same rule, so a row the page goes to stands
+         below it. It can wrap, so its height is measured (segment-editor.js, --unit-toolbar-height). The shadow
+         covers what would pass by its round corners. */
       @media (min-width: 1024px) and (min-height: 600px) {
-        .filter-bar {
+        .unit-toolbar {
           position: sticky;
           top: var(--topbar-height);
-          z-index: 90;
-          background: var(--bg-base);
-          padding: var(--spacing-xs) 0;
-          border-bottom: 1px solid var(--border);
+          box-shadow: 0 0 0 var(--spacing-xs) var(--bg-base);
+        }
+
+        /* The toolbar says it, so the title bar does not say it again. */
+        .topbar-status {
+          display: none;
         }
 
         html {
           scroll-padding-top: calc(
-            var(--topbar-height) + var(--filter-line-height, 2.75rem) + var(--spacing-md)
+            var(--topbar-height) + var(--unit-toolbar-height, 4rem) + var(--spacing-md)
           );
         }
       }
@@ -1780,12 +1855,11 @@
 
       /* --- Term lookup --- */
       .term-lookup-container {
-        position: relative;
-        display: inline-block;
+        margin-bottom: var(--spacing-sm);
       }
 
       .term-lookup-input {
-        width: 200px;
+        width: 100%;
         padding: 0.35rem 0.5rem;
         border: 1px solid var(--border);
         border-radius: var(--radius-md);
@@ -1803,10 +1877,6 @@
 
       .term-lookup-results {
         display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
         max-height: 200px;
         overflow-y: auto;
         background: var(--bg-elevated);
@@ -2011,31 +2081,15 @@
 
       /* --- Save status bar --- */
       .save-status-bar {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
-        padding: 0.5rem 0.75rem;
-        background: var(--bg-elevated);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-md);
-        margin-bottom: var(--spacing-md);
-        font-size: var(--text-sm);
+        gap: 0.35rem;
         color: var(--text-secondary);
-        transition:
-          background 0.2s,
-          border-color 0.2s;
+        white-space: nowrap;
       }
       .save-status-bar.has-unsaved {
-        border-color: var(--warning);
-        background: var(--warning-subtle);
-      }
-      .save-status-bar.all-saved {
-        border-color: var(--success);
-        background: var(--success-subtle);
-      }
-      .save-status-bar.saving {
-        border-color: var(--accent);
-        background: var(--accent-subtle);
+        color: var(--warning);
+        font-weight: 600;
       }
       .save-status-dot {
         font-size: 0.6rem;
@@ -2050,7 +2104,6 @@
         color: var(--accent);
       }
       .save-status-time {
-        margin-left: auto;
         font-size: var(--text-xs);
         color: var(--text-muted);
       }
@@ -2088,7 +2141,8 @@
         color: var(--text-secondary);
         font-variant-numeric: tabular-nums;
       }
-      /* IR-14: beside the title, how many rows are handled and whether anything is unsaved */
+      /* IR-14: beside the title, how many rows are left and whether anything is unsaved; only where the toolbar does not
+         stay in view (§C307 B1) */
       .topbar-status {
         margin-left: 0.75rem;
         font-size: 0.85rem;
@@ -2104,28 +2158,26 @@
 
       /* --- Module progress bar --- */
       .module-progress {
-        margin-bottom: var(--spacing-md);
-        padding: 0.5rem 0.75rem;
-        background: var(--bg-elevated);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-md);
-      }
-
-      .module-progress-info {
-        display: flex;
-        justify-content: space-between;
+        display: inline-flex;
         align-items: center;
-        margin-bottom: 0.375rem;
+        gap: var(--spacing-sm);
       }
 
       .module-progress-text {
-        font-size: var(--text-sm);
         color: var(--text-secondary);
         font-weight: 500;
+        white-space: nowrap;
       }
 
       .module-progress .progress-bar {
+        display: block;
+        background: var(--border);
+        width: 5rem;
         height: 0.375rem;
+      }
+
+      .module-progress .progress-bar-fill {
+        display: block;
       }
 
       /* --- Status filter hidden rows --- */
@@ -2315,33 +2367,319 @@
          SEGMENT EDITOR
          ============================================================ -->
       <div id="editor-container" style="display: none">
-        <div class="module-header">
-          <div>
+        <!-- §C307 B1: the one toolbar above the rows. It stays under the title bar in a window of at least 1024 × 600 px.
+             A menu opens over the rows and never moves them. What must always be seen (the recording line, the
+             read-only banner, the "Merkt sem lokið" trace, the resume button) stands outside the menus. -->
+        <div class="unit-toolbar" id="unit-toolbar">
+          <button class="btn btn-secondary btn-sm" id="btn-back" title="Til baka">
+            &#8592; Til baka
+          </button>
+          <div class="unit-where">
             <h2 id="module-title"></h2>
-            <div class="module-meta" id="module-meta"></div>
+            <div class="unit-state">
+              <span class="module-progress" id="module-progress" style="display: none">
+                <span class="progress-bar">
+                  <span
+                    class="progress-bar-fill"
+                    id="module-progress-fill"
+                    style="width: 0%"
+                  ></span>
+                </span>
+                <span class="module-progress-text" id="module-progress-text"></span>
+              </span>
+              <span class="save-status-bar" id="save-status-bar" style="display: none">
+                <span class="save-status-dot" id="save-status-dot" aria-hidden="true">&#9679;</span>
+                <span id="save-status-text">Engar breytingar</span>
+                <span class="save-status-time" id="save-status-time"></span>
+              </span>
+            </div>
           </div>
-          <div class="module-toolbar">
-            <button class="btn btn-secondary btn-sm" id="btn-back" title="Til baka">
-              &#8592; Til baka
-            </button>
-            <!-- "Merkja sem lokið" (register §C222): a recorded moment, not a status; the trace shows the
-                 reader's own last press. Replaced "Senda til yfirlestrar" on 2026-11-17. -->
+          <!-- IR-15: the row where the editor stopped, offered when they come back to the unit -->
+          <button type="button" id="resume-row" class="resume-row" hidden></button>
+          <div class="tool">
             <button
-              class="btn btn-primary btn-sm"
-              id="btn-done"
-              title="Skráir að þú hafir lokið við þennan hluta. Breytingar fara til yfirlestrar um leið og þær eru vistaðar."
+              type="button"
+              class="btn btn-secondary btn-sm tool-button"
+              id="btn-tool-search"
+              aria-expanded="false"
+              aria-controls="tool-search"
             >
-              Merkja sem lokið
+              Leita
             </button>
-            <!-- A polite live region, empty until a press, never hidden: a screen reader hears the trace when it
-                 changes (§C222's final review). -->
-            <span
-              id="done-trace"
-              role="status"
-              aria-live="polite"
-              style="font-size: var(--text-xs); color: var(--text-muted); align-self: center"
-            ></span>
+            <div class="tool-panel" id="tool-search" hidden>
+              <div class="term-lookup-container">
+                <input
+                  type="text"
+                  class="term-lookup-input"
+                  id="term-lookup"
+                  placeholder="Fletta upp hugtaki..."
+                  autocomplete="off"
+                />
+                <div class="term-lookup-results" id="term-lookup-results"></div>
+              </div>
+
+              <!-- Concordance search (how did we translate this before?) -->
+              <div class="concordance-panel" id="concordance-panel">
+                <div class="concordance-search">
+                  <input
+                    type="text"
+                    id="concordance-q"
+                    placeholder="Samhengisleit — leitaðu í fyrri samþykktum þýðingum…"
+                    autocomplete="off"
+                  />
+                  <button class="btn btn-secondary btn-sm" id="btn-concordance">Leita</button>
+                </div>
+                <div class="concordance-results" id="concordance-results"></div>
+              </div>
+            </div>
           </div>
+          <div class="tool">
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm tool-button"
+              id="btn-tool-filter"
+              aria-expanded="false"
+              aria-controls="tool-filter"
+            >
+              Sía
+            </button>
+            <div class="tool-panel" id="tool-filter" hidden>
+              <div class="stats-bar" id="stats-bar"></div>
+              <div class="filter-bar">
+                <div class="filter-field">
+                  <label for="filter-type">Sýna:</label>
+                  <select id="filter-type">
+                    <option value="all">Allir hlutar</option>
+                    <option value="edited">Með breytingum</option>
+                    <option value="pending">Bíður yfirlestrar</option>
+                    <option value="term-issues">Hugtakavandamál</option>
+                    <option value="title">Titlar</option>
+                    <option value="para">Málsgreinar</option>
+                  </select>
+                </div>
+                <div class="filter-field">
+                  <label for="filter-status">Staða:</label>
+                  <select id="filter-status">
+                    <option value="all">Allir</option>
+                    <option value="unedited">Óbreyttir</option>
+                    <option value="unhandled">Óyfirfarnir</option>
+                    <option value="pending">Breytt</option>
+                    <option value="approved">Samþykkt</option>
+                    <option value="accepted">Staðfest</option>
+                    <option value="rejected">Hafnað</option>
+                    <option value="discuss">Í umræðu</option>
+                  </select>
+                </div>
+                <div class="filter-field">
+                  <label for="filter-category">Flokkur:</label>
+                  <select id="filter-category">
+                    <option value="all">Allir flokkar</option>
+                    <option value="terminology">Hugtök</option>
+                    <option value="accuracy">Nákvæmni</option>
+                    <option value="readability">Læsileiki</option>
+                    <option value="style">Stíll</option>
+                    <option value="omission">Úrfelling</option>
+                  </select>
+                </div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-filter-clear" hidden>
+                Sýna alla búta
+              </button>
+            </div>
+          </div>
+          <div class="tool">
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm tool-button"
+              id="btn-tool-preview"
+              aria-expanded="false"
+              aria-controls="tool-preview"
+            >
+              Forskoða
+            </button>
+            <div class="tool-panel" id="tool-preview" hidden>
+              <!-- Preview Panel -->
+              <div class="preview-panel" id="preview-panel" style="display: none">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: var(--spacing-sm);
+                    margin-bottom: var(--spacing-sm);
+                  "
+                >
+                  <h3 style="margin: 0; font-size: var(--text-md)">Forskoðun</h3>
+                  <button
+                    class="btn btn-secondary btn-sm"
+                    id="btn-preview"
+                    title="Birta þýðingu sem HTML"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    Forskoðun
+                  </button>
+                  <select
+                    id="preview-track"
+                    aria-label="Útgáfa til forskoðunar"
+                    style="font-size: var(--text-xs); padding: 2px 4px"
+                  >
+                    <option value="mt-preview">MT</option>
+                    <option value="faithful">Bein þýðing</option>
+                  </select>
+                  <span
+                    class="pipeline-status-badge"
+                    id="preview-badge"
+                    style="display: none"
+                  ></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tool" hidden>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm tool-button"
+              id="btn-tool-manage"
+              aria-expanded="false"
+              aria-controls="tool-manage"
+            >
+              Umsjón
+            </button>
+            <div class="tool-panel" id="tool-manage" hidden>
+              <!-- Review summary (HEAD_EDITOR only): terminology violations + repeated sentences -->
+              <div class="review-summary-panel" id="review-summary-panel" style="display: none">
+                <div class="review-summary-head">
+                  <h3>Yfirlit yfirlesara</h3>
+                  <div style="display: flex; gap: 0.4rem">
+                    <button
+                      class="btn btn-secondary btn-sm"
+                      id="btn-repetition-report"
+                      title="Endurteknar enskar setningar í kaflanum og hvort þýðingar þeirra samræmast"
+                    >
+                      Endurtekningar í kafla
+                    </button>
+                  </div>
+                </div>
+                <div id="review-summary-terms"></div>
+                <div id="review-summary-repetition"></div>
+              </div>
+
+              <!-- Pipeline Panel (HEAD_EDITOR only) -->
+              <div class="pipeline-panel" id="pipeline-panel" style="display: none">
+                <h3
+                  title="Setur þýðingar inn í CNXML skrár (inject) og breytir í HTML (render) til birtingar á vef"
+                >
+                  Ferill (innsetja &#8594; birta)
+                </h3>
+                <div class="pipeline-controls">
+                  <label for="pipeline-track">Rás:</label>
+                  <select id="pipeline-track">
+                    <option value="faithful">Bein þýðing (faithful)</option>
+                    <option value="mt-preview">MT forskoðun</option>
+                    <option value="localized">Staðfærð (localized)</option>
+                  </select>
+                  <button
+                    class="btn btn-secondary btn-sm"
+                    id="btn-inject"
+                    title="Setja þýðingar inn í CNXML"
+                  >
+                    Innsetja
+                  </button>
+                  <button
+                    class="btn btn-secondary btn-sm"
+                    id="btn-render"
+                    title="Breyta CNXML í HTML"
+                  >
+                    Birta
+                  </button>
+                  <button
+                    class="btn btn-primary btn-sm"
+                    id="btn-pipeline"
+                    title="Setja inn og birta"
+                  >
+                    Innsetja + Birta
+                  </button>
+                  <span
+                    class="pipeline-status-badge"
+                    id="pipeline-badge"
+                    style="display: none"
+                  ></span>
+                </div>
+                <div class="pipeline-output" id="pipeline-output"></div>
+              </div>
+
+              <!-- Apply Panel (HEAD_EDITOR only) -->
+              <div class="apply-panel" id="apply-panel" style="display: none">
+                <h3>Vista samþykkt í skrár</h3>
+                <div class="apply-controls">
+                  <span class="apply-status" id="apply-status">Hleður...</span>
+                  <button
+                    class="btn btn-apply"
+                    id="btn-apply"
+                    disabled
+                    title="Vista samþykktar breytingar í 03-faithful-translation/ skrár"
+                  >
+                    Vista í skrár
+                  </button>
+                  <button
+                    class="btn btn-apply"
+                    id="btn-apply-render"
+                    disabled
+                    title="Vista í skrár og birta á vef"
+                    style="background: var(--accent)"
+                  >
+                    Vista + Birta
+                  </button>
+                  <button
+                    class="btn btn-secondary btn-sm"
+                    id="btn-history"
+                    title="Skoða eldri útgáfur og færa einingu aftur í fyrri útgáfu"
+                  >
+                    Útgáfusaga
+                  </button>
+                  <span class="pipeline-status-badge" id="apply-badge" style="display: none"></span>
+                  <!-- §C153 (P7): a failed run's whole output, as the pipeline panel prints it. -->
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-sm"
+                    id="btn-apply-output"
+                    aria-expanded="false"
+                    aria-controls="apply-output"
+                    style="display: none"
+                  ></button>
+                </div>
+                <div class="pipeline-output" id="apply-output"></div>
+              </div>
+            </div>
+          </div>
+          <!-- "Merkja sem lokið" (register §C222): a recorded moment, not a status; the trace shows the
+               reader's own last press. Replaced "Senda til yfirlestrar" on 2026-11-17. -->
+          <button
+            class="btn btn-primary btn-sm"
+            id="btn-done"
+            title="Skráir að þú hafir lokið við þennan hluta. Breytingar fara til yfirlestrar um leið og þær eru vistaðar."
+          >
+            Merkja sem lokið
+          </button>
+        </div>
+
+        <div class="unit-line">
+          <div class="module-meta" id="module-meta"></div>
+          <!-- A polite live region, empty until a press, never hidden: a screen reader hears the trace when it
+               changes (§C222's final review). -->
+          <span id="done-trace" class="done-trace" role="status" aria-live="polite"></span>
         </div>
 
         <!-- §C307 A1: shown when the unit's answer says this reader may not write here (mayWrite false); set before
@@ -2350,221 +2688,9 @@
           Þú getur lesið þennan kafla en ekki breytt honum.
         </p>
 
-        <!-- Concordance search (how did we translate this before?) -->
-        <div class="concordance-panel" id="concordance-panel">
-          <div class="concordance-search">
-            <input
-              type="text"
-              id="concordance-q"
-              placeholder="Samhengisleit — leitaðu í fyrri samþykktum þýðingum…"
-              autocomplete="off"
-            />
-            <button class="btn btn-secondary btn-sm" id="btn-concordance">Leita</button>
-          </div>
-          <div class="concordance-results" id="concordance-results"></div>
-        </div>
-
-        <!-- Review summary (HEAD_EDITOR only): terminology violations + repeated sentences -->
-        <div class="review-summary-panel" id="review-summary-panel" style="display: none">
-          <div class="review-summary-head">
-            <h3>Yfirlit yfirlesara</h3>
-            <div style="display: flex; gap: 0.4rem">
-              <button
-                class="btn btn-secondary btn-sm"
-                id="btn-repetition-report"
-                title="Endurteknar enskar setningar í kaflanum og hvort þýðingar þeirra samræmast"
-              >
-                Endurtekningar í kafla
-              </button>
-            </div>
-          </div>
-          <div id="review-summary-terms"></div>
-          <div id="review-summary-repetition"></div>
-        </div>
-
-        <!-- Pipeline Panel (HEAD_EDITOR only) -->
-        <div class="pipeline-panel" id="pipeline-panel" style="display: none">
-          <h3
-            title="Setur þýðingar inn í CNXML skrár (inject) og breytir í HTML (render) til birtingar á vef"
-          >
-            Ferill (innsetja &#8594; birta)
-          </h3>
-          <div class="pipeline-controls">
-            <label for="pipeline-track">Rás:</label>
-            <select id="pipeline-track">
-              <option value="faithful">Bein þýðing (faithful)</option>
-              <option value="mt-preview">MT forskoðun</option>
-              <option value="localized">Staðfærð (localized)</option>
-            </select>
-            <button
-              class="btn btn-secondary btn-sm"
-              id="btn-inject"
-              title="Setja þýðingar inn í CNXML"
-            >
-              Innsetja
-            </button>
-            <button class="btn btn-secondary btn-sm" id="btn-render" title="Breyta CNXML í HTML">
-              Birta
-            </button>
-            <button class="btn btn-primary btn-sm" id="btn-pipeline" title="Setja inn og birta">
-              Innsetja + Birta
-            </button>
-            <span class="pipeline-status-badge" id="pipeline-badge" style="display: none"></span>
-          </div>
-          <div class="pipeline-output" id="pipeline-output"></div>
-        </div>
-
-        <!-- Preview Panel -->
-        <div class="preview-panel" id="preview-panel" style="display: none">
-          <div
-            style="
-              display: flex;
-              align-items: center;
-              gap: var(--spacing-sm);
-              margin-bottom: var(--spacing-sm);
-            "
-          >
-            <h3 style="margin: 0; font-size: var(--text-md)">Forskoðun</h3>
-            <button
-              class="btn btn-secondary btn-sm"
-              id="btn-preview"
-              title="Birta þýðingu sem HTML"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-              Forskoðun
-            </button>
-            <select
-              id="preview-track"
-              aria-label="Útgáfa til forskoðunar"
-              style="font-size: var(--text-xs); padding: 2px 4px"
-            >
-              <option value="mt-preview">MT</option>
-              <option value="faithful">Bein þýðing</option>
-            </select>
-            <span class="pipeline-status-badge" id="preview-badge" style="display: none"></span>
-          </div>
-        </div>
-
-        <!-- Apply Panel (HEAD_EDITOR only) -->
-        <div class="apply-panel" id="apply-panel" style="display: none">
-          <h3>Vista samþykkt í skrár</h3>
-          <div class="apply-controls">
-            <span class="apply-status" id="apply-status">Hleður...</span>
-            <button
-              class="btn btn-apply"
-              id="btn-apply"
-              disabled
-              title="Vista samþykktar breytingar í 03-faithful-translation/ skrár"
-            >
-              Vista í skrár
-            </button>
-            <button
-              class="btn btn-apply"
-              id="btn-apply-render"
-              disabled
-              title="Vista í skrár og birta á vef"
-              style="background: var(--accent)"
-            >
-              Vista + Birta
-            </button>
-            <button
-              class="btn btn-secondary btn-sm"
-              id="btn-history"
-              title="Skoða eldri útgáfur og færa einingu aftur í fyrri útgáfu"
-            >
-              Útgáfusaga
-            </button>
-            <span class="pipeline-status-badge" id="apply-badge" style="display: none"></span>
-            <!-- §C153 (P7): a failed run's whole output, as the pipeline panel prints it. -->
-            <button
-              type="button"
-              class="btn btn-secondary btn-sm"
-              id="btn-apply-output"
-              aria-expanded="false"
-              aria-controls="apply-output"
-              style="display: none"
-            ></button>
-          </div>
-          <div class="pipeline-output" id="apply-output"></div>
-        </div>
-
         <div class="editor-card">
-          <div class="save-status-bar" id="save-status-bar" style="display: none">
-            <span class="save-status-dot" id="save-status-dot">&#9679;</span>
-            <span id="save-status-text">Engar breytingar</span>
-            <span class="save-status-time" id="save-status-time"></span>
-          </div>
           <!-- B1 spec §7.8: the consent line, filled and shown by activity-ticks.js only while a tick session captures. -->
           <span id="research-capture-line" class="research-capture-line" hidden></span>
-          <div class="stats-bar" id="stats-bar"></div>
-
-          <!-- Progress bar -->
-          <div class="module-progress" id="module-progress" style="display: none">
-            <div class="module-progress-info">
-              <span class="module-progress-text" id="module-progress-text"></span>
-            </div>
-            <div class="progress-bar">
-              <div class="progress-bar-fill" id="module-progress-fill" style="width: 0%"></div>
-            </div>
-          </div>
-
-          <div class="filter-bar">
-            <label for="filter-type">Sýna:</label>
-            <select id="filter-type">
-              <option value="all">Allir hlutar</option>
-              <option value="edited">Með breytingum</option>
-              <option value="pending">Bíður yfirlestrar</option>
-              <option value="term-issues">Hugtakavandamál</option>
-              <option value="title">Titlar</option>
-              <option value="para">Málsgreinar</option>
-            </select>
-            <label for="filter-status">Staða:</label>
-            <select id="filter-status">
-              <option value="all">Allir</option>
-              <option value="unedited">Óbreyttir</option>
-              <option value="unhandled">Óyfirfarnir</option>
-              <option value="pending">Breytt</option>
-              <option value="approved">Samþykkt</option>
-              <option value="accepted">Staðfest</option>
-              <option value="rejected">Hafnað</option>
-              <option value="discuss">Í umræðu</option>
-            </select>
-            <label for="filter-category">Flokkur:</label>
-            <select id="filter-category">
-              <option value="all">Allir flokkar</option>
-              <option value="terminology">Hugtök</option>
-              <option value="accuracy">Nákvæmni</option>
-              <option value="readability">Læsileiki</option>
-              <option value="style">Stíll</option>
-              <option value="omission">Úrfelling</option>
-            </select>
-            <!-- IR-15: the row where the editor stopped, offered when they come back to the unit -->
-            <button type="button" id="resume-row" class="resume-row" hidden></button>
-            <div style="margin-left: auto" class="term-lookup-container">
-              <input
-                type="text"
-                class="term-lookup-input"
-                id="term-lookup"
-                placeholder="Fletta upp hugtaki..."
-                autocomplete="off"
-              />
-              <div class="term-lookup-results" id="term-lookup-results"></div>
-            </div>
-          </div>
-
           <div class="legend-line">
             <details class="category-legend">
               <summary>Litaskýring flokka</summary>

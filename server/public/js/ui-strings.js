@@ -436,8 +436,19 @@ const UI = {
     doneTrace: function (when) {
       return 'Merkt sem lokið ' + when;
     },
-    progress: function (edited, total) {
-      return edited + '/' + total + ' bútar afgreiddir';
+    // §C307 B1's toolbar (the handoff's wording): the rows without an edit or a confirmation
+    remaining: function (left, total) {
+      return left + ' af ' + total + ' eftir';
+    },
+    // The number of filters in force, so a closed menu does not hide that rows are missing
+    filterButton: function (inForce) {
+      return inForce > 0 ? 'Sía (' + inForce + ')' : 'Sía';
+    },
+    toolFailed: function (label) {
+      return label + ' (villa)';
+    },
+    toolRunning: function (label) {
+      return label + ' (í gangi)';
     },
     // IR-15 (design two, row 8): the row where the editor stopped, by its place in the unit ([USER] 2026-12-19, N5)
     resumeAt: function (place) {

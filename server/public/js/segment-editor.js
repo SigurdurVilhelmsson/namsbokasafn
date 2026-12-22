@@ -963,6 +963,7 @@
       showPreviewPanel();
       showApplyPanel();
       showReviewSummary();
+      showManageMenu();
       restoreDraft();
       startDraftTimer();
       // Safe to start before any card exists: figSaveDraft no-ops until
@@ -1978,7 +1979,8 @@
 
   /**
    * IR-14: beside the title, not in it (layout.js builds the title bar for every page, so this page adds its own
-   * element and leaveModule removes it): how many rows are handled, and whether anything is unsaved.
+   * element and leaveModule removes it): how many rows are left, and whether anything is unsaved. Shown only where the
+   * toolbar, which says the same, does not stay in view (§C307 B1; the view's style).
    */
   function renderTitleStatus() {
     const existing = document.getElementById('topbar-status');
@@ -2001,7 +2003,7 @@
     }
     const unsaved = unsavedCount();
     el.textContent =
-      UI.segmentEditor.progress(handled, total) +
+      UI.segmentEditor.remaining(total - handled, total) +
       (unsaved > 0 ? ' · ' + UI.save.unsaved(unsaved) : '');
     el.classList.toggle('has-unsaved', unsaved > 0);
   }
@@ -2020,7 +2022,7 @@
     }
 
     const pct = Math.round((editedCount / total) * 100);
-    textEl.textContent = UI.segmentEditor.progress(editedCount, total);
+    textEl.textContent = UI.segmentEditor.remaining(total - editedCount, total);
     fillEl.style.width = pct + '%';
     renderTitleStatus();
 
@@ -2032,41 +2034,69 @@
       fillEl.style.background = 'var(--accent)';
     }
 
-    progressEl.style.display = 'block';
+    progressEl.style.display = '';
   }
 
-  function renderStats() {
-    const s = moduleData.stats || {};
-    const bar = document.getElementById('stats-bar');
+  /** The count shortcuts of the Sía menu (§C307 B1): the word, and the one filter each sets. */
+  const COUNT_SHORTCUTS = [
+    { word: 'breytingar', filter: 'type', value: 'edited' },
+    { word: 'bíða', filter: 'type', value: 'pending' },
+    { word: 'samþykkt', filter: 'status', value: 'approved' },
+    { word: 'staðfest', filter: 'status', value: 'accepted' },
+    { word: 'hafnað', filter: 'status', value: 'rejected' },
+    { word: 'umræða', filter: 'status', value: 'discuss' },
+    ...(TERM_ISSUES_SHOWN
+      ? [{ word: 'hugtakavandamál', filter: 'type', value: 'term-issues' }]
+      : []),
+  ];
+  const NO_FILTERS = { type: 'all', category: 'all', status: 'all' };
 
-    // Count term matches and issues
-    let termMatchCount = 0;
-    let termIssueCount = 0;
-    if (termData) {
-      for (const segId of Object.keys(termData)) {
-        termMatchCount += (termData[segId].matches || []).length;
-        termIssueCount += (termData[segId].issues || []).length;
-      }
+  /** What the three filters are set to. */
+  function filterValues() {
+    return Object.fromEntries(
+      Object.keys(NO_FILTERS).map((name) => [name, document.getElementById('filter-' + name).value])
+    );
+  }
+
+  /** Set the three filters (those not named show everything) and draw the rows. */
+  function setFilters(values) {
+    for (const [name, value] of Object.entries({ ...NO_FILTERS, ...values })) {
+      document.getElementById('filter-' + name).value = value;
     }
+    renderSegments();
+  }
 
-    const chipVal = (n) => (n > 0 ? ' has-value' : '');
+  /**
+   * The Sía menu's counts, its clear button, and the number of filters in force on its button. A count is the rows its
+   * filter shows, never the edits in the unit (moduleData.stats): an edit sent back and then replaced is still an edit,
+   * and a shortcut that offered it would open an empty table. A count of zero is not shown.
+   */
+  function renderStats() {
+    const now = filterValues();
+    const shortcuts = COUNT_SHORTCUTS.map((s) => ({
+      ...s,
+      count: filteredSegments({ ...NO_FILTERS, [s.filter]: s.value }).length,
+    })).filter((s) => s.count > 0);
+    let termMatches = 0;
+    for (const td of Object.values(termData || {})) termMatches += (td.matches || []).length;
 
-    bar.innerHTML = `
-        <div class="stat-chip${chipVal(s.total_edits)}"><strong>${s.total_edits || 0}</strong> breytingar</div>
-        <div class="stat-chip${chipVal(s.pending)}"><strong>${s.pending || 0}</strong> bíða</div>
-        <div class="stat-chip${chipVal(s.approved)}"><strong>${s.approved || 0}</strong> samþykkt</div>
-        <div class="stat-chip${chipVal(s.accepted)}"><strong>${s.accepted || 0}</strong> staðfest</div>
-        <div class="stat-chip${chipVal(s.rejected)}"><strong>${s.rejected || 0}</strong> hafnað</div>
-        <div class="stat-chip${chipVal(s.discuss)}"><strong>${s.discuss || 0}</strong> umræða</div>
-        ${
-          termData
-            ? `
-          <div class="stat-chip terms"><strong>${termMatchCount}</strong> hugtök</div>
-          ${TERM_ISSUES_SHOWN && termIssueCount > 0 ? `<div class="stat-chip term-issues"><strong>${termIssueCount}</strong> hugtakavandamál</div>` : ''}
-        `
-            : ''
-        }
-      `;
+    document.getElementById('stats-bar').innerHTML =
+      shortcuts
+        .map(
+          (s) =>
+            `<button type="button" class="stat-chip has-value" data-filter="${s.filter}" data-value="${s.value}" aria-pressed="${now[s.filter] === s.value}"><strong>${s.count}</strong> ${s.word}</button>`
+        )
+        .join('') +
+      // No filter shows the rows with terms, so this one is a count and no shortcut.
+      (termMatches > 0
+        ? `<span class="stat-chip terms"><strong>${termMatches}</strong> hugtök</span>`
+        : '');
+
+    const inForce = Object.values(now).filter((value) => value !== 'all').length;
+    const button = document.getElementById('btn-tool-filter');
+    button.textContent = UI.segmentEditor.filterButton(inForce);
+    button.classList.toggle('has-filter', inForce > 0);
+    document.getElementById('btn-filter-clear').hidden = inForce === 0;
   }
 
   // ================================================================
@@ -2280,11 +2310,9 @@
     return rows;
   }
 
-  /** The module's segments the three filters let through, in module order. */
-  function filteredSegments() {
-    const filterType = document.getElementById('filter-type').value;
-    const filterCat = document.getElementById('filter-category').value;
-    const filterStatus = document.getElementById('filter-status').value;
+  /** The module's segments the three filters (as set, unless given) let through, in module order. */
+  function filteredSegments(filters = filterValues()) {
+    const { type: filterType, category: filterCat, status: filterStatus } = filters;
 
     let segments = moduleData.segments;
 
@@ -2459,6 +2487,7 @@
       lastFocusedTextarea = null;
     }
     updateSaveStatusBar();
+    renderStats(); // the Sía button says which filters the rows below are drawn with
 
     const tbody = document.getElementById('segments-body');
     // A row with unsaved text, and the row of a text waiting in the hold, are on screen whatever the filters say:
@@ -3447,7 +3476,7 @@
     const row = document.getElementById('row-' + cssId(cursorSegmentId));
     if (row) {
       row.classList.add('kbd-cursor');
-      measureFilterLine(); // IR-14: the padding below is read now, so the line's height must be current now
+      measureToolbar(); // IR-14: the padding below is read now, so the line's height must be current now
       // A row taller than the window less the scroll padding cannot be centred: start it at the padding.
       const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
       const tall = row.getBoundingClientRect().height > window.innerHeight - padding;
@@ -3466,6 +3495,7 @@
    */
   function jumpToSegment(segmentId) {
     if (!segmentId) return;
+    closeTool(); // the row must not come up behind the menu that named it
     const rowFor = (id) => document.getElementById('row-' + cssId(id));
 
     if (!rowFor(segmentId)) {
@@ -4885,6 +4915,8 @@
     stopPipelinePoll();
     resetPipelinePanel();
     stopApplyRenderPoll();
+    closeTool();
+    document.getElementById('preview-badge').style.display = 'none'; // it spoke of the unit left
     const concResults = document.getElementById('concordance-results');
     if (concResults) concResults.innerHTML = '';
     const concInput = document.getElementById('concordance-q');
@@ -4980,17 +5012,101 @@
   // padding is the title bar, the line and a space. The line can wrap, so its height is measured here.
   // A ResizeObserver answers after the next layout, which is too late for a scroll in the same task (pressing IR-15's
   // button hides it, and the line can lose a wrapped row just before the page scrolls), so paintCursor measures too.
-  function measureFilterLine() {
-    const line = document.querySelector('.filter-bar');
-    if (!line) return;
-    const height = Math.ceil(line.getBoundingClientRect().height);
-    document.documentElement.style.setProperty('--filter-line-height', height + 'px');
+  function measureToolbar() {
+    const bar = document.getElementById('unit-toolbar');
+    if (!bar) return;
+    const height = Math.ceil(bar.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--unit-toolbar-height', height + 'px');
   }
-  (function watchFilterLine() {
-    const line = document.querySelector('.filter-bar');
-    if (!line || typeof ResizeObserver !== 'function') return;
-    new ResizeObserver(measureFilterLine).observe(line);
+  (function watchToolbar() {
+    const bar = document.getElementById('unit-toolbar');
+    if (!bar || typeof ResizeObserver !== 'function') return;
+    new ResizeObserver(measureToolbar).observe(bar);
   })();
+
+  // ================================================================
+  // THE TOOLBAR'S MENUS (§C307 B1): Leita, Sía, Forskoða, Umsjón
+  // ================================================================
+  /** The open menu's box (its button and panel), or null. One is open at a time. */
+  let openTool = null;
+
+  function closeTool({ refocus = false } = {}) {
+    if (!openTool) return;
+    const button = openTool.querySelector('.tool-button');
+    openTool.querySelector('.tool-panel').hidden = true;
+    button.setAttribute('aria-expanded', 'false');
+    openTool = null;
+    if (refocus) button.focus({ preventScroll: true });
+  }
+
+  document.querySelectorAll('.unit-toolbar .tool').forEach((tool) => {
+    const button = tool.querySelector('.tool-button');
+    button.addEventListener('click', () => {
+      const opening = openTool !== tool;
+      closeTool();
+      if (!opening) return;
+      openTool = tool;
+      tool.querySelector('.tool-panel').hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      if (button.id === 'btn-tool-search') {
+        document.getElementById('term-lookup').focus({ preventScroll: true });
+      }
+    });
+  });
+
+  // A press outside, or the focus moving outside, closes it: it would otherwise stand over the rows worked on.
+  // pointerdown, not click: a lookup's answer is redrawn under its own click and would then count as outside.
+  for (const type of ['pointerdown', 'focusin']) {
+    document.addEventListener(type, (e) => {
+      if (openTool && !openTool.contains(e.target)) closeTool();
+    });
+  }
+
+  document.getElementById('stats-bar').addEventListener('click', (e) => {
+    const chip = e.target.closest('button.stat-chip');
+    if (!chip) return;
+    const pressed = chip.getAttribute('aria-pressed') === 'true';
+    setFilters(pressed ? {} : { [chip.dataset.filter]: chip.dataset.value });
+    closeTool({ refocus: true });
+  });
+  document.getElementById('btn-filter-clear').addEventListener('click', () => {
+    setFilters({});
+    closeTool({ refocus: true });
+  });
+
+  /** Umsjón is offered only while one of its panels is: each panel keeps its own rule for who sees it. */
+  function showManageMenu() {
+    const tool = document.getElementById('btn-tool-manage').closest('.tool');
+    const any = ['review-summary-panel', 'pipeline-panel', 'apply-panel'].some(
+      (id) => document.getElementById(id).style.display !== 'none'
+    );
+    if (!any && openTool === tool) closeTool();
+    tool.hidden = !any;
+  }
+
+  /** A run or a preview can fail, or still be running, behind a closed menu: its button says so. */
+  function markToolState(tool) {
+    const button = tool.querySelector('.tool-button');
+    const shown = [...tool.querySelectorAll('.pipeline-status-badge')].filter(
+      (badge) => badge.style.display !== 'none'
+    );
+    const failed = shown.some((badge) => badge.classList.contains('failed'));
+    const running = !failed && shown.some((badge) => badge.classList.contains('running'));
+    button.classList.toggle('has-failure', failed);
+    button.classList.toggle('has-running', running);
+    const label = button.textContent.trim();
+    if (failed) button.setAttribute('aria-label', UI.segmentEditor.toolFailed(label));
+    else if (running) button.setAttribute('aria-label', UI.segmentEditor.toolRunning(label));
+    else button.removeAttribute('aria-label');
+  }
+  document.querySelectorAll('.pipeline-status-badge').forEach((badge) => {
+    const tool = badge.closest('.tool');
+    if (!tool || typeof MutationObserver !== 'function') return;
+    new MutationObserver(() => markToolState(tool)).observe(badge, {
+      attributes: true,
+      attributeFilter: ['class', 'style'],
+    });
+  });
 
   // ================================================================
   // FILTERS
@@ -5615,6 +5731,8 @@
     if (currentModuleId) {
       showPipelinePanel();
       showApplyPanel();
+      showReviewSummary();
+      showManageMenu();
     }
     // layout.js also sends this event when nothing changed, and an open unit's figures are then left alone.
     if (openUnit() && getEffectiveRole() !== figuresRole) {
@@ -6387,6 +6505,12 @@
       // IR-06: an open window (the version history, a dialog) is the key's to answer. Escape closes a dialog on
       // its own, so the row behind it is left alone and the default is not prevented.
       if (historyOverlayOpen() || document.querySelector('dialog[open]')) return;
+
+      // §C307 B1: an open menu closes before the pane behind it is touched
+      if (openTool) {
+        closeTool({ refocus: true });
+        return;
+      }
 
       // If focused in an edit textarea, revert its content to last saved state
       const focused = document.activeElement;

@@ -2,6 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
 const { pressInRow } = require('./helpers/rows');
+const { openMenu } = require('./helpers/toolbar');
 
 /**
  * IR-12 (Pass 1 design 2026-12-13): Enter opens the highlighted row, or the row whose text was clicked, and only when
@@ -143,11 +144,13 @@ test.describe('IR-12 Enter opens a row', () => {
     const highlighted = String(await cursorRow(page).getAttribute('data-segment-id'));
 
     // A filter select keeps the key.
+    await openMenu(page, 'filter');
     await page.locator('#filter-status').focus();
     await page.keyboard.press('Enter');
     await expect(panes(page)).toHaveCount(0);
 
     // The term lookup keeps it.
+    await openMenu(page, 'search');
     await page.locator('#term-lookup').focus();
     await page.keyboard.press('Enter');
     await expect(panes(page)).toHaveCount(0);
@@ -267,6 +270,7 @@ test.describe('IR-12 Enter opens a row', () => {
     await page.keyboard.press('Control+Shift+Enter'); // the highlight Enter would open from the body
     await expect(cursorRow(page)).toHaveCount(1);
     const id = String(await cursorRow(page).getAttribute('data-segment-id'));
+    await openMenu(page, 'manage');
     await page.locator('#btn-history').click();
     const overlay = page.locator('#vh-overlay');
     await expect(overlay).toHaveClass(/active/);

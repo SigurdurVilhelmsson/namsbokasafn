@@ -4,6 +4,7 @@ const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
 const { errorNotices } = require('./helpers/error-notices');
+const { openMenu } = require('./helpers/toolbar');
 
 /**
  * "Vista + Birta" shows a failed run's whole output (register §C153, [USER]'s answer to P7, 2026-12-06: a visible
@@ -132,6 +133,7 @@ test.describe('"Vista + Birta" shows a failed run\'s whole output (§C153, P7)',
     await expect(control(page)).toBeHidden();
     await expect(box(page)).toBeHidden();
 
+    await openMenu(page, 'manage');
     await page.locator('#btn-apply-render').click();
     await expect(page.locator('#apply-badge')).toHaveText(UI.apply.phaseFailed('inject'), {
       timeout: 10000,
@@ -160,6 +162,7 @@ test.describe('"Vista + Birta" shows a failed run\'s whole output (§C153, P7)',
     const seen = await mockServer(page, [COMPLETED_JOB]);
     await openModule(page);
 
+    await openMenu(page, 'manage');
     await page.locator('#btn-apply-render').click();
     await expect(page.locator('#apply-badge')).toHaveText(UI.apply.saveAndRenderDone, {
       timeout: 10000,
@@ -176,6 +179,7 @@ test.describe('"Vista + Birta" shows a failed run\'s whole output (§C153, P7)',
     const seen = await mockServer(page, [FAILED_JOB, COMPLETED_JOB]);
     await openModule(page);
 
+    await openMenu(page, 'manage');
     await page.locator('#btn-apply-render').click();
     await expect(page.locator('#apply-badge')).toHaveText(UI.apply.phaseFailed('inject'), {
       timeout: 10000,
@@ -186,6 +190,7 @@ test.describe('"Vista + Birta" shows a failed run\'s whole output (§C153, P7)',
     await expect(box(page)).toBeVisible();
 
     await expect(page.locator('#btn-apply-render')).toBeEnabled();
+    await openMenu(page, 'manage');
     await page.locator('#btn-apply-render').click();
     await expect(page.locator('#apply-badge')).toHaveText(UI.apply.saveAndRenderDone, {
       timeout: 10000,
@@ -300,6 +305,7 @@ async function mockTwoUnits(page) {
 
 /** Start a run and wait until the poll has painted a running phase: the poll is live. */
 async function startRun(page, ctl) {
+  await openMenu(page, 'manage');
   await page.locator('#btn-apply-render').click();
   await expect(page.locator('#apply-badge')).toHaveText(UI.apply.renderPhase('inject'), {
     timeout: 10000,
@@ -447,6 +453,7 @@ test.describe('the pipeline panel is idle on the next unit (§C153)', () => {
     await expect(page.locator('#pipeline-output')).toBeHidden();
     for (const id of PIPELINE_BUTTONS) await expect(page.locator(id)).toBeEnabled();
 
+    await openMenu(page, 'manage');
     await page.locator('#btn-inject').click();
     await expect(page.locator('#pipeline-badge')).toHaveText(UI.pipeline.runningPhase('inject'), {
       timeout: 10000,
@@ -506,6 +513,7 @@ async function answerStartAfterSwitch(page, mock, button, answer, onSwitched) {
   const held = new Promise((resolve) => {
     mock.holdStart = resolve;
   });
+  await openMenu(page, 'manage');
   await page.locator(button).click();
   const route = await held;
   await switchToOtherUnit(page);
@@ -671,6 +679,7 @@ async function answerStartAfterReopen(
   const held = new Promise((resolve) => {
     mock.holdStart = resolve;
   });
+  await openMenu(page, 'manage');
   await page.locator(button).click();
   const route = await held;
   await reopenUnit(page, { waitForStatus });
@@ -686,6 +695,7 @@ async function expectPipelineRunShown(page, pipe) {
   await expect(page.locator('#pipeline-badge')).toHaveText(UI.pipeline.runningPhase('inject'), {
     timeout: 10000,
   });
+  await openMenu(page, 'manage');
   await expect(page.locator('#pipeline-badge')).toBeVisible();
   await expect(page.locator('#pipeline-output')).toBeVisible();
   await expect(page.locator('#pipeline-output')).toHaveText(RUNNING_JOB.output.join('\n'));
@@ -698,6 +708,7 @@ async function expectApplyRunShown(page, ctl) {
   await expect(page.locator('#apply-badge')).toHaveText(UI.apply.renderPhase('inject'), {
     timeout: 10000,
   });
+  await openMenu(page, 'manage');
   await expect(page.locator('#apply-badge')).toBeVisible();
   await expect(page.locator('#btn-apply-render')).toBeDisabled();
   await expect(page.locator('#btn-apply')).toBeDisabled();
@@ -785,6 +796,7 @@ const FAILED_START_OUTPUT = `${UI.pipeline.starting('inject')}Error: ${START_FAI
 
 /** The pipeline panel shows the failed start, with its buttons enabled again. */
 async function expectFailedStartShown(page) {
+  await openMenu(page, 'manage');
   await expect(page.locator('#pipeline-badge')).toBeVisible();
   await expect(page.locator('#pipeline-badge')).toHaveText(UI.common.error);
   await expect(page.locator('#pipeline-badge')).toHaveClass(/failed/);
@@ -805,6 +817,7 @@ test.describe('a pipeline start that fails after the editor returns to its unit 
     pipe.startAnswers.push(START_FAILED);
     await openModule(page);
 
+    await openMenu(page, 'manage');
     await page.locator('#btn-inject').click();
     await expect.poll(() => pipe.runs).toBe(1);
     await expect(page.locator('#pipeline-badge')).toHaveText(UI.common.error);
@@ -863,6 +876,7 @@ test.describe('a "Vista + Birta" run keeps its buttons disabled only while it ru
     // "Vista" saves and then reloads the unit's apply status, which has an approved edit waiting.
     const before = ctl.statusA;
     const reloaded = page.waitForResponse((r) => r.url().endsWith(`${MODULE_URL}/apply-status`));
+    await openMenu(page, 'manage');
     await page.locator('#btn-apply').click();
     await reloaded;
     expect(ctl.saves).toBe(1);
@@ -880,6 +894,7 @@ test.describe('a "Vista + Birta" run keeps its buttons disabled only while it ru
     await page.clock.install(); // before the page loads, so the poll's timer runs on the page clock
     await openModule(page);
 
+    await openMenu(page, 'manage');
     await page.locator('#btn-apply-render').click();
     // Painted when the start is answered, just before the poll starts.
     await expect(page.locator('#apply-badge')).toHaveText(UI.apply.saveAndRenderProgress(1, 0));
@@ -895,6 +910,7 @@ test.describe('a "Vista + Birta" run keeps its buttons disabled only while it ru
 
     // "Vista" saves and then reloads the unit's apply status, which has an approved edit waiting.
     const reloaded = page.waitForResponse((r) => r.url().endsWith(`${MODULE_URL}/apply-status`));
+    await openMenu(page, 'manage');
     await page.locator('#btn-apply').click();
     await reloaded;
     expect(ctl.saves).toBe(1);
@@ -913,6 +929,7 @@ test.describe('"Vista" alone: an answer after its unit is left does nothing ther
     await openModule(page);
     const before = ctl.statusA;
 
+    await openMenu(page, 'manage');
     await page.locator('#btn-apply').click();
 
     await expect.poll(() => ctl.statusA).toBe(before + 1);
@@ -964,6 +981,7 @@ test.describe("the pipeline panel's confirmed retry (§C153)", () => {
     pipe.startAnswers.push(CONFIRM_ANSWER); // the first request asks; the confirmed retry starts the job
     await openModule(page);
 
+    await openMenu(page, 'manage');
     await page.locator('#btn-inject').click();
     await expect.poll(() => pipe.runs).toBe(2);
 

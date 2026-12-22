@@ -157,7 +157,13 @@ After clicking a module, the editor loads all segments in a table:
 
 **Flýtilyklar** (keyboard shortcuts) above the table has a short list of the keys.
 
-Above the table, filters narrow the list by what to show (*Sýna*), by status (*Staða*: unchanged, unreviewed, edited, approved, confirmed, rejected, in discussion) and by category (*Flokkur*).
+The toolbar at the top shows the module's title, how many segments are left (*N af M eftir*, N of M left) and whether anything is unsaved. It stays in place as you scroll, except in a small window or on a phone. Its buttons:
+
+- **Leita** (Search) — the term lookup and the context search
+- **Sía** (Filter) — by what to show (*Sýna*), by status (*Staða*: unchanged, unreviewed, edited, approved, confirmed, rejected, in discussion) and by category (*Flokkur*). It also has shortcuts with counts, such as *3 bíða* (3 waiting); click one to see only those segments. While a filter is on, the button says so, for example *Sía (1)*, and **Sýna alla búta** (Show all segments) turns the filters off
+- **Forskoða** (Preview) — preview the module
+- **Umsjón** (Management) — head editors and admins only
+- **Merkja sem lokið** (Mark as done)
 
 **To edit a segment:**
 
@@ -183,7 +189,7 @@ Above the table, filters narrow the list by what to show (*Sýna*), by status (*
 |------|--------------|
 | Ctrl+S | Save the open edit |
 | Ctrl+Enter | Save the open edit and open the next segment that has no edit or confirmation yet, skipping rows the filters hide. If the text is unchanged, nothing is saved, and the editor points you to Ctrl+Shift+Enter instead. Head editors and admins: outside an edit box, it moves to the next edit you may approve, without approving anything. |
-| Esc | Close the term box if it is open. Otherwise: Throw away unsaved text (the editor asks first); press again to close the edit pane |
+| Esc | Close the term box or an open toolbar menu, if there is one. Otherwise: Throw away unsaved text (the editor asks first); press again to close the edit pane |
 | Enter | Opens the highlighted segment for editing, or the one you clicked. It does nothing while a field, button or list is active. |
 | Ctrl+Shift+Enter | Confirm and move on: confirms the highlighted segment's starting text and moves to the next one that can be confirmed. If no segment is highlighted, the first press highlights the next one. Segments that already have an edit or a confirmation are skipped. If you are in an open segment, that segment is the one confirmed, unless it holds unsaved text. Segments the filters hide are skipped. |
 
@@ -209,11 +215,11 @@ puts the changes into your edit on the screen only, and nothing is sent until yo
 like any other change.
 
 **Other help in the editor:**
-- **Term lookup** (*Fletta upp hugtaki…*) — look up a term in the book's glossary without leaving the page, and click a result to insert the Icelandic word into the open edit box (Ctrl+Z takes it out again); with no box open, the word is copied instead (see [Terminology in Ritill](#terminology-in-ritill))
-- **Samhengisleit** (context search) — search earlier approved translations
+- **Term lookup** (*Fletta upp hugtaki…*, under **Leita**) — look up a term in the book's glossary without leaving the page, and click a result to insert the Icelandic word into the open edit box (Ctrl+Z takes it out again); with no box open, the word is copied instead (see [Terminology in Ritill](#terminology-in-ritill))
+- **Samhengisleit** (context search, under **Leita**) — search earlier approved translations
 - **Þegar samþykkt í …** — the same text was already approved elsewhere; **Nota þessa þýðingu** reuses it
 - **Beita víðar** — apply your translation to identical segments in the book, only in chapters you hold (the question names them)
-- **Forskoðun** (Preview) — see how the module will look to readers. The preview shows the text as it was last prepared for the web. Changes you have saved show there only once they have been written to files. Exercises, the summary and the key equations are not shown in the preview.
+- **Forskoðun** (Preview, under **Forskoða**) — see how the module will look to readers. The preview shows the text as it was last prepared for the web. Changes you have saved show there only once they have been written to files. Exercises, the summary and the key equations are not shown in the preview.
 
 ### What to Fix (and What to Leave)
 
@@ -261,7 +267,7 @@ would clear the note.
 
 - **The review bar.** Above the table, *Yfirlestur: N breytingar bíða samþykktar* counts the edits waiting for you. **Samþykkja allar N** (Approve all N) approves every waiting edit visible in the table, after asking you to confirm; the edits it leaves out are named.
 - **Your own edits.** In the research study's book nobody approves their own edit, admins included: another head editor approves it (*þín eigin breyting, sem annar aðalritstjóri samþykkir*).
-- **Vista + Birta** (Save + Publish) writes the approved edits and renders the module's pages. If it fails, **Sýna úttak** (Show output) shows what the tool printed, and **Fela úttak** hides it again; send that output to the admin.
+- **Vista + Birta** (Save + Publish, under **Umsjón**) writes the approved edits and renders the module's pages. If it fails, **Sýna úttak** (Show output) shows what the tool printed, and **Fela úttak** hides it again; send that output to the admin.
 - **Assignments.** In the research study's book you hold assignments for the chapters you edit, like an editor. A chapter can be assigned to someone only once they have a research-consent decision and a signed licence clause on record. **Úthlutanir** says which one is missing.
 
 ---
