@@ -400,8 +400,7 @@
       blocked,
     });
     dirtyEdits.add(segId);
-    const previewEl = document.getElementById('preview-' + cssId(segId));
-    if (previewEl) previewEl.innerHTML = panePreviewHtml(segId, ta.value);
+    paintPreview(segId, ta.value);
     refreshBackdrop(segId);
     // The text was set without an input event: redraw, so the restored accepts come back tagged (G1.23).
     refreshSuggestionView(segId);
@@ -579,6 +578,28 @@
    */
   function rowNotEditable(segmentId) {
     return !!moduleData && !segmentEditAllowed(moduleData.edits[segmentId]?.[0]);
+  }
+
+  /**
+   * §C307 B4: open or close a pane's "Meira", which holds Beita víðar and Endurstilla. It opens in place, not over the
+   * rows: the table's frame would cut a floating one off on the last row.
+   * @returns {boolean} whether this changed anything
+   */
+  function setMoreOpen(panel, open, { refocus = false } = {}) {
+    const button = panel && panel.querySelector('.edit-more-button');
+    if (!button || (button.getAttribute('aria-expanded') === 'true') === open) return false;
+    button.setAttribute('aria-expanded', String(open));
+    panel.querySelector('.edit-more-items').hidden = !open;
+    if (refocus) button.focus({ preventScroll: true });
+    return true;
+  }
+  function toggleEditMore(segmentId) {
+    const panel = document.getElementById('edit-' + cssId(segmentId));
+    if (!setMoreOpen(panel, true)) setMoreOpen(panel, false);
+  }
+  /** A choice in Meira closes it. Its button takes the focus, so a key still finds this pane. */
+  function closeMoreAfterChoice(segmentId) {
+    setMoreOpen(document.getElementById('edit-' + cssId(segmentId)), false, { refocus: true });
   }
 
   /** The textarea of the segment's pane while that pane is open; null otherwise. */
@@ -1718,10 +1739,9 @@
       ta.value = text;
       addAssist(segmentId, itemFor(text));
       ta.dispatchEvent(new Event('input', { bubbles: true }));
-      // The new text is in the box: the preview above it is drawn now, not by the input's timer, so the box stands
+      // The new text is in the box: the rendered text is drawn now, not by the input's timer, so the box stands
       // where it stays when it is shown (IR-05). refreshSuggestionView draws only a row with suggestions.
-      const previewEl = document.getElementById('preview-' + cssId(segmentId));
-      if (previewEl) previewEl.innerHTML = panePreviewHtml(segmentId, ta.value);
+      paintPreview(segmentId, ta.value);
       refreshSuggestionView(segmentId);
       ta.focus({ preventScroll: true });
       showOpenBox(segmentId);
@@ -2712,6 +2732,18 @@
       : renderMarkdownPreview(text);
   }
 
+  /**
+   * Draw a pane's rendered text, and show it only where it says more than the box does (§C307 B4): where drawing the
+   * text changes nothing, it would be a second copy of it. The drawing itself is asked, so no list of codes is kept here.
+   */
+  function paintPreview(segmentId, text) {
+    const previewEl = document.getElementById('preview-' + cssId(segmentId));
+    if (!previewEl) return;
+    const html = panePreviewHtml(segmentId, text);
+    previewEl.innerHTML = html;
+    previewEl.closest('.edit-preview').hidden = html === escapeHtml(text);
+  }
+
   function suggestionTagHtml() {
     return `<span class="sugg-tag" title="${escapeHtml(UI.suggestions.tagTitle)}">${escapeHtml(UI.suggestions.tag)}</span>`;
   }
@@ -2828,6 +2860,43 @@
     true
   );
 
+  // ---- The second click of a double click on Breyta (§C307 B4) ----
+  // The box opens under the pointer, and a format button can come to stand where Breyta stood: measured on m68667, 4 in
+  // 10 double clicks there put an empty code in the text. So a press where, and right after, the press that opened a
+  // pane is not answered, by a control or by the caret. Decided by place and time, not by the browser's click count.
+  const REOPEN_PRESS_MS = 500; // Windows' default double-click time
+  const REOPEN_PRESS_PX = 5;
+  let lastPress = null; // the latest press of the mouse
+  let openingPress = null; // the press that opened a pane
+  let pressSwallowed = false;
+  document.addEventListener(
+    'mousedown',
+    (e) => {
+      const from = openingPress;
+      pressSwallowed =
+        from !== null &&
+        e.timeStamp - from.at < REOPEN_PRESS_MS &&
+        Math.abs(e.clientX - from.x) <= REOPEN_PRESS_PX &&
+        Math.abs(e.clientY - from.y) <= REOPEN_PRESS_PX;
+      if (pressSwallowed) {
+        e.preventDefault(); // the caret stays in the box, and no list opens
+      } else {
+        lastPress = { at: e.timeStamp, x: e.clientX, y: e.clientY };
+        openingPress = null; // a press answered in between: what follows is no part of that double click
+      }
+    },
+    true
+  );
+  document.addEventListener(
+    'click',
+    (e) => {
+      if (!pressSwallowed || e.detail === 0) return; // detail 0: a key pressed the button
+      e.stopPropagation();
+      e.preventDefault();
+    },
+    true
+  );
+
   // ================================================================
   // CLICK ACTIONS (§C305 slice 2)
   // ================================================================
@@ -2844,6 +2913,7 @@
     useReturnedText,
     openEditPanel,
     saveEdit,
+    toggleEditMore,
     propagateSegment,
     revertEdit,
     closeEditPanel,
@@ -2990,8 +3060,7 @@
     const rulingsEl = document.getElementById('sugg-' + cssId(segmentId));
     if (rulingsEl) rulingsEl.innerHTML = view.rulingsHtml;
     if (!shown.open) return;
-    const previewEl = document.getElementById('preview-' + cssId(segmentId));
-    if (previewEl) previewEl.innerHTML = panePreviewHtml(segmentId, shown.text);
+    paintPreview(segmentId, shown.text);
   }
 
   /**
@@ -3358,7 +3427,7 @@
     const typeLabel = UI.segmentTypes[seg.segmentType] ?? seg.segmentType;
 
     return `
-        <tr class="${rowClass}" id="row-${cssId(seg.segmentId)}"${rowAttrs}>
+        <tr class="${rowClass}${seg.suggestions ? ' has-suggestions' : ''}" id="row-${cssId(seg.segmentId)}"${rowAttrs}>
           <td class="col-en">
             <div class="segment-content" tabindex="0" lang="en">${enHtml || '<em class="text-muted" lang="is">' + UI.segmentEditor.noEnglish + '</em>'}</div>
             <div class="row-meta">
@@ -3369,27 +3438,12 @@
           </td>
           <td class="col-is">
             <div class="segment-content" id="is-${cssId(seg.segmentId)}" tabindex="0">${isHtml || '<em class="text-muted">Engin þýðing</em>'}</div>${seg.suggestions ? `<div class="sugg-rulings" id="sugg-${cssId(seg.segmentId)}">${suggestionView.rulingsHtml}</div>` : ''}
-            ${originalHint}
-            ${mtFindingHtml}
-            ${fableFlagHtml}
-            ${termIssuesHtml}
-            ${repetitionHint}
-            ${returnedHtml}
-            <div class="row-actions">${actionsHtml}<span class="seg-save-ind${recentlySaved.has(seg.segmentId) ? ' saved' : ''}" id="seg-ind-${cssId(seg.segmentId)}">${recentlySaved.has(seg.segmentId) ? 'Vistað' : ''}</span></div>
             <div class="edit-panel" id="edit-${cssId(seg.segmentId)}">
-              <div class="preview-panel" id="preview-${cssId(seg.segmentId)}"></div>
-              <div class="format-toolbar">
-                <button type="button" class="tb-bold" data-action="wrapSelection" data-textarea-id="textarea-${escapeHtml(cssId(seg.segmentId))}" data-format="bold" title="Feitletrað (Ctrl+B)"><b>B</b></button>
-                <button type="button" class="tb-italic" data-action="wrapSelection" data-textarea-id="textarea-${escapeHtml(cssId(seg.segmentId))}" data-format="italic" title="Skáletrað (Ctrl+I)"><i>I</i></button>
-                <button type="button" class="tb-term" data-action="wrapSelection" data-textarea-id="textarea-${escapeHtml(cssId(seg.segmentId))}" data-format="term" title="Hugtak (Ctrl+T)">T</button>
-                <button type="button" data-action="wrapSelection" data-textarea-id="textarea-${escapeHtml(cssId(seg.segmentId))}" data-format="underline" title="Undirstrikað" aria-label="Undirstrikað"><u>U</u></button>
-                <button type="button" data-action="wrapSelection" data-textarea-id="textarea-${escapeHtml(cssId(seg.segmentId))}" data-format="sub" title="Niðurskrift" aria-label="Niðurskrift">x<sub>2</sub></button>
-                <button type="button" data-action="wrapSelection" data-textarea-id="textarea-${escapeHtml(cssId(seg.segmentId))}" data-format="sup" title="Uppskrift" aria-label="Uppskrift">x<sup>2</sup></button>
-              </div>
               <div class="editor-overlay-wrap">
                 <div class="marker-backdrop" id="backdrop-${cssId(seg.segmentId)}" aria-hidden="true"></div>
                 <textarea id="textarea-${cssId(seg.segmentId)}" aria-label="Íslenski textinn">${escapeHtml(editableText)}</textarea>
               </div>
+              <div class="format-toolbar">${formatButtonsHtml(seg.segmentId)}</div>
               <div class="edit-controls">
                 <select id="cat-${cssId(seg.segmentId)}" title="Veldu flokk breytingar">
                   <option value="">Flokkur...</option>
@@ -3401,11 +3455,25 @@
                 </select>
                 <input type="text" id="note-${cssId(seg.segmentId)}" placeholder="Athugasemd (valkvætt)" value="${escapeHtml(ownLatest?.editor_note || '')}">
                 <button class="btn btn-sm btn-primary" data-action="saveEdit" data-segment-id="${escapeHtml(seg.segmentId)}">Vista</button>
-                <button class="btn btn-sm btn-secondary btn-propagate" data-action="propagateSegment" data-segment-id="${escapeHtml(seg.segmentId)}" title="${UI.segmentEditor.propagateTooltip}">${UI.segmentEditor.propagateButton}</button>
-                <button class="btn btn-sm btn-secondary btn-revert" data-action="revertEdit" data-segment-id="${escapeHtml(seg.segmentId)}" title="${editorLabels().revertTooltip}">&#8617; ${UI.segmentEditor.revertButton}</button>
                 <button class="btn btn-sm btn-secondary" data-action="closeEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}">Hætta við</button>
+                <button type="button" class="btn btn-sm btn-secondary edit-more-button" data-action="toggleEditMore" data-segment-id="${escapeHtml(seg.segmentId)}" aria-expanded="false" aria-controls="more-${cssId(seg.segmentId)}">${UI.editBox.more}</button>
+                <span class="edit-more-items" id="more-${cssId(seg.segmentId)}" hidden>
+                  <button class="btn btn-sm btn-secondary btn-propagate" data-action="propagateSegment" data-segment-id="${escapeHtml(seg.segmentId)}" title="${UI.segmentEditor.propagateTooltip}">${UI.segmentEditor.propagateButton}</button>
+                  <button class="btn btn-sm btn-secondary btn-revert" data-action="revertEdit" data-segment-id="${escapeHtml(seg.segmentId)}" title="${editorLabels().revertTooltip}">&#8617; ${UI.segmentEditor.revertButton}</button>
+                </span>
+              </div>
+              <div class="edit-preview" hidden>
+                <div class="edit-preview-label">${UI.editBox.previewLabel}</div>
+                <div class="preview-panel" id="preview-${cssId(seg.segmentId)}"></div>
               </div>
             </div>
+            ${originalHint}
+            ${mtFindingHtml}
+            ${fableFlagHtml}
+            ${termIssuesHtml}
+            ${repetitionHint}
+            ${returnedHtml}
+            <div class="row-actions">${actionsHtml}<span class="seg-save-ind${recentlySaved.has(seg.segmentId) ? ' saved' : ''}" id="seg-ind-${cssId(seg.segmentId)}">${recentlySaved.has(seg.segmentId) ? 'Vistað' : ''}</span></div>
           </td>
         </tr>
       `;
@@ -3414,6 +3482,16 @@
   // ================================================================
   // MT ACCEPTANCE ("Staðfesta vélþýðingu", item 20b)
   // ================================================================
+
+  /** The format buttons of a pane (§C307 B4): words, with the key in the tooltip where the browser leaves it to us. */
+  function formatButtonsHtml(segmentId) {
+    return UI.editBox.formats
+      .map(
+        ({ format, label, sign, title }) =>
+          `<button type="button" class="tb-${format}" data-action="wrapSelection" data-textarea-id="textarea-${escapeHtml(cssId(segmentId))}" data-format="${escapeHtml(format)}"${title ? ` title="${title}"` : ''}>${label}${sign ? ` <span aria-hidden="true">${sign}</span>` : ''}</button>`
+      )
+      .join('');
+  }
 
   /** Shape the shared eligibility predicate expects, from editor state. */
   function eligibilityView(seg) {
@@ -3672,6 +3750,7 @@
     const panel = document.getElementById('edit-' + cssId(segmentId));
     if (panel) {
       if (!paneState.has(segmentId)) paneState.set(segmentId, freshPaneState(segmentId));
+      if (!panel.classList.contains('active')) openingPress = lastPress;
       panel.classList.add('active');
       // Add copper left-border to the row
       const row = document.getElementById('row-' + cssId(segmentId));
@@ -3686,17 +3765,14 @@
           textarea._listenersAttached = true;
 
           // Live preview: render initial content and update on input
-          const previewEl = document.getElementById('preview-' + cssId(segmentId));
-          if (previewEl) {
-            let previewTimer = null;
-            textarea.addEventListener('input', function onPreview() {
-              clearTimeout(previewTimer);
-              previewTimer = setTimeout(() => {
-                previewEl.innerHTML = panePreviewHtml(segmentId, textarea.value);
-                refreshSuggestionView(segmentId); // a typed-over group leaves the row (G1.23)
-              }, 150);
-            });
-          }
+          let previewTimer = null;
+          textarea.addEventListener('input', function onPreview() {
+            clearTimeout(previewTimer);
+            previewTimer = setTimeout(() => {
+              paintPreview(segmentId, textarea.value);
+              refreshSuggestionView(segmentId); // a typed-over group leaves the row (G1.23)
+            }, 150);
+          });
 
           textarea.addEventListener('input', function onInput() {
             // A pane with text in it always has a state (it has none while its kept text waits in the hold).
@@ -3725,13 +3801,11 @@
         }
 
         // Always render initial preview + backdrop when opening
-        const previewEl = document.getElementById('preview-' + cssId(segmentId));
-        if (previewEl) {
-          previewEl.innerHTML = panePreviewHtml(segmentId, textarea.value);
-        }
+        paintPreview(segmentId, textarea.value);
         refreshBackdrop(segmentId);
-        // The preview above the box is drawn, so the box stands where it stays: focus it without the browser's own
-        // scroll, then bring it and its Vista into the window (IR-05).
+        setMoreOpen(panel, false); // a box opened again starts with Meira closed
+        // The box stands where it stays: focus it without the browser's own scroll, then bring it and its Vista into
+        // the window (IR-05).
         if (focus) {
           textarea.focus({ preventScroll: true });
           showOpenBox(segmentId);
@@ -3818,6 +3892,7 @@
     if (!textarea || !moduleData) return;
     const seg = moduleData.segments.find((s) => s.segmentId === segmentId);
     if (!seg) return;
+    closeMoreAfterChoice(segmentId);
     if (!confirmDiscard(segmentId)) return;
     // On a row that is another editor's to finish there is nothing of this editor's to reset the pane to: left
     // open, it would be a pane with a working Vista on a row that offers no Breyta. It closes.
@@ -3849,8 +3924,7 @@
       }, 2000);
     }
     const shownText = document.getElementById('textarea-' + cssId(segmentId));
-    const previewEl = document.getElementById('preview-' + cssId(segmentId));
-    if (previewEl && shownText) previewEl.innerHTML = panePreviewHtml(segmentId, shownText.value);
+    if (shownText) paintPreview(segmentId, shownText.value);
     refreshBackdrop(segmentId);
     refreshSuggestionView(segmentId); // the pane's list started again: its groups are offered again (G1.23)
     updateSaveStatusBar();
@@ -4222,6 +4296,7 @@
 
   async function propagateSegment(segmentId) {
     if (!moduleData?.segments) return;
+    closeMoreAfterChoice(segmentId);
     const st = paneState.get(segmentId);
     if (st && st.refused === 'DUPLICATE_ID') return; // R4: never sent
     if (st && st.blocked) return; // nor a kept text whose Vista is blocked (installDraft)
@@ -6511,6 +6586,9 @@
         closeTool({ refocus: true });
         return;
       }
+
+      // §C307 B4: so does an open Meira in the pane the key is about
+      if (setMoreOpen(paneForKey(), false, { refocus: true })) return;
 
       // If focused in an edit textarea, revert its content to last saved state
       const focused = document.activeElement;

@@ -4,6 +4,7 @@ const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
 const { pressInRow } = require('./helpers/rows');
+const { openMore } = require('./helpers/edit-box');
 
 /**
  * Design two, IR-16 (row 2; docs/superpowers/specs/2026-12-13-pass1-messages-undo-returned-rows-design.md, approved by
@@ -111,6 +112,7 @@ test.describe('Beita víðar: what the editor is told (design two, IR-16)', () =
         ...skips('no-layer', 1),
       ],
     });
+    await openMore(row);
     await row.locator('.btn-propagate').click();
     await expect.poll(() => seen.previews.length).toBe(1);
     await expect(propagationNotice(page)).toHaveText([
@@ -124,6 +126,7 @@ test.describe('Beita víðar: what the editor is told (design two, IR-16)', () =
     await openUnit(page);
     const row = await openPane(page);
     const seen = await stubPropagation(page, { enNorm: 'x', eligible: [], skipped: [] });
+    await openMore(row);
     await row.locator('.btn-propagate').click();
     await expect.poll(() => seen.previews.length).toBe(1);
     await expect(propagationNotice(page)).toHaveText([UI.segmentEditor.propagateNone]);
@@ -141,6 +144,7 @@ test.describe('Beita víðar: what the editor is told (design two, IR-16)', () =
       eligible: [at(5, 1), at(3, 2), at(5, 3)],
       skipped: [],
     });
+    await openMore(row);
     await row.locator('.btn-propagate').click();
     await expect
       .poll(() => seen.asked)

@@ -20,6 +20,7 @@ const { readCalibrationRows } = require('../scripts/b1-calibration-report');
 const { computeActiveTime } = require('../lib/b1ActiveTime');
 const { B1_PARAMS } = require('../lib/b1Params');
 const { monitorTickWait } = require('./helpers/monitor-window');
+const { openMore } = require('./helpers/edit-box');
 
 /**
  * The B1 scripted calibration (design §8.4): the real tick client (public/js/activity-ticks.js) against the real server,
@@ -1173,6 +1174,7 @@ test.describe('B1 calibration: the real tick chain against known truths (design 
           isTicksPost(r) &&
           ((r.request().postDataJSON() || {}).ticks || []).some((x) => x.kind === 'modal')
       );
+      await openMore(row); // §C307 B4: with the clock still paused, so opening it takes none of the timed stretch
       await tl.page.clock.resume();
       await row.locator('.btn-propagate').click();
       await dismissed;

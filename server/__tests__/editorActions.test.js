@@ -63,8 +63,8 @@ describe('editorActionArgs', () => {
       Object.isFrozen(EDITOR_ACTIONS) && Object.values(EDITOR_ACTIONS).every(Object.isFrozen)
     ).toBe(true);
   });
-  it('the table has the 20 actions the 28 sites call', () => {
-    // IR-11 added useReturnedText, the returned row's button (one action, one site).
-    expect(Object.keys(EDITOR_ACTIONS)).toHaveLength(20);
+  it('the table has the 21 actions the page calls', () => {
+    // IR-11 added useReturnedText, the returned row's button; §C307 B4 added toggleEditMore, the open box's "Meira".
+    expect(Object.keys(EDITOR_ACTIONS)).toHaveLength(21);
   });
 });

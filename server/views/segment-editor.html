@@ -601,6 +601,10 @@
           visibility: visible;
         }
       }
+      /* §C307 B4: an open row needs no Breyta. Left in the row: the keyboard path reads it there. */
+      .segment-row.editing .row-actions .btn-edit {
+        display: none;
+      }
       /* A long label wraps in a narrow column instead of widening it. */
       .row-actions .btn {
         white-space: normal;
@@ -696,8 +700,12 @@
         font-weight: 600;
       }
 
-      /* A row open for editing keeps the limit on its old Icelandic text, so the box is not pushed down. */
-      .segment-row.editing .col-is .segment-content {
+      /* §C307 B4: the box stands in for the saved text while the row is open. A row with marked suggestions keeps it,
+         because only it shows them; there it keeps its limit, so the box is not pushed down. */
+      .segment-row.editing:not(.has-suggestions) .col-is > .segment-content {
+        display: none;
+      }
+      .segment-row.editing.has-suggestions .col-is > .segment-content {
         max-height: 200px;
         overflow-y: auto;
       }
@@ -800,13 +808,20 @@
       }
 
       /* --- Edit panel (inline) --- */
+      /* §C307 B4: no frame of its own. The box takes the place of the saved text: it reaches out by its own padding and
+         border, so its text stands where the saved text stood, level with the English. */
       .edit-panel {
         display: none;
+      }
+      .edit-panel > .editor-overlay-wrap {
+        --box-edge: calc(var(--spacing-sm) + 1px);
+        margin: 0 calc(-1 * var(--box-edge));
+      }
+      .segment-row:not(.has-suggestions) .edit-panel > .editor-overlay-wrap:first-child {
+        margin-top: calc(-1 * var(--box-edge));
+      }
+      .segment-row.has-suggestions .edit-panel {
         margin-top: var(--spacing-sm);
-        padding: 0.75rem;
-        background: var(--bg-elevated);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-md);
       }
 
       .edit-panel.active {
@@ -956,7 +971,7 @@
 
       .edit-controls input[type='text'] {
         flex: 1;
-        min-width: 150px;
+        min-width: 120px; /* so Vista, Hætta við and Meira stay on its line at 1280 px */
         padding: 0.35rem 0.5rem;
         border: 1px solid var(--border);
         border-radius: var(--radius-md);
@@ -1245,11 +1260,27 @@
         text-decoration-style: dotted;
       }
 
-      /* --- Preview panel (live preview above textarea) --- */
-      .preview-panel {
+      /* §C307 B4: what Meira holds, beside it or on the next line */
+      .edit-more-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+      }
+      .edit-more-items[hidden] {
         display: none;
+      }
+
+      /* --- The rendered text, below the box (shown only where the text has codes, segment-editor.js) --- */
+      .edit-preview {
+        margin-top: var(--spacing-sm);
+      }
+      .edit-preview-label {
+        margin-bottom: var(--spacing-xs);
+        font-size: var(--text-sm);
+        color: var(--text-secondary);
+      }
+      .preview-panel {
         padding: var(--spacing-sm);
-        margin-bottom: var(--spacing-sm);
         background: var(--bg-base);
         border: 1px solid var(--border);
         border-radius: var(--radius-md);
@@ -1264,21 +1295,11 @@
         overflow-wrap: anywhere;
       }
 
-      .edit-panel.active .preview-panel {
-        display: block;
-      }
-
-      .preview-panel:empty::before {
-        content: 'Forskoðun...';
-        color: var(--text-muted);
-        font-style: italic;
-      }
-
       /* --- Formatting toolbar --- */
       .format-toolbar {
         display: flex;
-        gap: 2px;
-        margin-bottom: var(--spacing-sm);
+        gap: var(--spacing-xs);
+        margin-top: var(--spacing-sm);
         flex-wrap: wrap;
       }
 
@@ -1288,6 +1309,7 @@
         border-radius: var(--radius-sm);
         background: var(--bg-elevated);
         color: var(--text-primary);
+        font-family: inherit;
         font-size: var(--text-sm);
         cursor: pointer;
         line-height: 1.4;
@@ -1313,6 +1335,9 @@
       }
       .format-toolbar .tb-term {
         border-bottom: 2px solid var(--accent);
+      }
+      .format-toolbar .tb-underline {
+        text-decoration: underline;
       }
 
       /* --- Term highlighting --- */
@@ -2717,8 +2742,8 @@
                 <dd>Vista breytinguna sem er opin</dd>
                 <dt>Esc</dt>
                 <dd>Henda óvistuðum texta; ýttu aftur til að loka</dd>
-                <dt>Ctrl+B, Ctrl+I, Ctrl+T</dt>
-                <dd>Feitletra, skáletra, merkja hugtak</dd>
+                <dt>Ctrl+B, Ctrl+I</dt>
+                <dd>Feitletra, skáletra</dd>
               </dl>
             </details>
           </div>

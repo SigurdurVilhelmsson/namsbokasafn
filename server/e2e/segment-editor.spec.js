@@ -2,6 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
 const { pressInRow } = require('./helpers/rows');
+const { openMore } = require('./helpers/edit-box');
 
 /**
  * Segment editor workflow tests.
@@ -187,6 +188,7 @@ test.describe('B-4 Endurstilla revert button', () => {
       asked.push(d.message());
       d.accept().catch(() => {});
     });
+    await openMore(page.locator('#segments-body tr.editing'));
     await panel.locator('.btn-revert').click();
     await expect(ta).toHaveValue(original);
     expect(asked).toHaveLength(1);

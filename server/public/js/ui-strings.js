@@ -386,6 +386,21 @@ const UI = {
       'Þessi þýðing er þegar birt. Breyting býr til nýja útgáfu sem þarf samþykki og „Vista + Birta“ til að birtast — eldri útgáfan helst í sögunni.',
   },
 
+  // ── The open edit box (§C307 B4) ────────────────────────────
+  editBox: {
+    // `title` is a key only where the page gets it: Ctrl+T opens a browser tab and never reaches us.
+    formats: [
+      { format: 'bold', label: 'Feitletra', title: 'Ctrl+B' },
+      { format: 'italic', label: 'Skáletra', title: 'Ctrl+I' },
+      { format: 'term', label: 'Hugtak' },
+      { format: 'underline', label: 'Undirstrika' },
+      { format: 'sub', label: 'Lækka', sign: 'x<sub>2</sub>', title: 'Niðurskrift' },
+      { format: 'sup', label: 'Hækka', sign: 'x<sup>2</sup>', title: 'Uppskrift' },
+    ],
+    more: 'Meira',
+    previewLabel: 'Svona lítur textinn út',
+  },
+
   // ── Edit row (the plain "Breyta") ───────────────────────────
   editRow: {
     tooltip: 'Breyta bútnum (Enter þegar hann er auðkenndur)',

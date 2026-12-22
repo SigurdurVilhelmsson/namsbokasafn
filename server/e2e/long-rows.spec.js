@@ -12,7 +12,7 @@ const {
 
 /**
  * IR-07 (Pass 1 design 2026-12-13): a long row shows all its text, the wheel over a long cell scrolls the page,
- * a row open for editing keeps the limit on its old Icelandic text, and a highlighted row taller than the window
+ * an open row that still shows its saved Icelandic (marked suggestions) keeps the limit on it, and a highlighted row taller than the window
  * starts at the scroll padding, below the sticky bar.
  *
  * Nothing under books/ is touched: the long text comes from rewriting the first unit GET (route.fetch + fulfill).
@@ -50,7 +50,7 @@ async function firstStreamTarget(page) {
   return /** @type {string} */ (await cursor.getAttribute('data-segment-id'));
 }
 
-async function openWithLongRow(page, { every = false } = {}) {
+async function openWithLongRow(page, { every = false, suggestions = false } = {}) {
   const id = await firstStreamTarget(page);
   let served = 0;
   await page.route(`**${MODULE_URL}`, async (route) => {
@@ -62,6 +62,7 @@ async function openWithLongRow(page, { every = false } = {}) {
     for (const seg of json.segments.filter((s) => every || s.segmentId === id)) {
       seg.en = LONG;
       seg.is = LONG;
+      if (suggestions) seg.suggestions = { groups: [], tagged: [] };
     }
     await route.fulfill({ response, json });
   });
@@ -103,10 +104,12 @@ test.describe('IR-07: long rows show all their text', () => {
     expect(after - before).toBeLessThan(350);
   });
 
-  test('an open row keeps the limit on its old Icelandic', async ({ page }) => {
-    const row = await openWithLongRow(page);
+  // §C307 B4: an open row shows its saved text only where that text carries marked suggestions.
+  test('an open row with suggestions keeps the limit on its saved Icelandic', async ({ page }) => {
+    const row = await openWithLongRow(page, { suggestions: true });
     await pressInRow(row.locator('.btn-edit'));
     await expect(row).toHaveClass(/editing/);
+    await expect(row.locator('.col-is > .segment-content')).toBeVisible();
     expect(
       await row.locator('.col-is .segment-content').evaluate((el) => getComputedStyle(el).maxHeight)
     ).toBe('200px');
