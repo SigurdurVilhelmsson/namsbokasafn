@@ -3015,6 +3015,9 @@
     if (seg.segmentId === cursorSegmentId) {
       rowClass += ' kbd-cursor';
     }
+    // §C307 B2: a title looks like one. Styling only, no heading element: a unit holds many, twice over.
+    if (seg.segmentType === 'title') rowClass += ' title-row';
+    else if (/-title$/.test(seg.segmentType)) rowClass += ' subtitle-row';
 
     // Determine what IS text to display and what to pre-fill in the editor.
     //
@@ -3185,7 +3188,7 @@
             // topic, then the replies — which anyone on the page can read and answer.
             latestEdit.status === 'discuss'
               ? `
-            <button class="btn btn-sm btn-secondary btn-thread" data-edit-id="${latestEdit.id}" data-action="openDiscussion" style="margin-top: 0.25rem;" title="${UI.discussion.openTitle}">
+            <button class="btn btn-sm btn-secondary btn-thread" data-edit-id="${latestEdit.id}" data-action="openDiscussion" title="${UI.discussion.openTitle}">
               &#128172; ${UI.discussion.open}
             </button>
           `
@@ -3200,7 +3203,7 @@
             // shows a note instead (another head editor approves it).
             reviewer && latestEdit.status === 'pending'
               ? `
-            <div class="review-actions" style="margin-top: 0.25rem;">
+            <div class="review-actions">
               ${
                 latestEdit.approvable === true
                   ? `<button class="btn btn-sm btn-approve" data-action="reviewEdit" data-edit-id="${latestEdit.id}" data-verdict="approve" title="Samþykkja">&#10003;</button>`
@@ -3228,7 +3231,7 @@
             !latestEdit.applied_at &&
             !ownReturnedEdit(latestEdit, acceptance)
               ? `
-            <button class="btn btn-sm btn-reopen" data-action="reopenEdit" data-edit-id="${latestEdit.id}" style="margin-top: 0.25rem;" title="${UI.tooltips.reopenEdit}">
+            <button class="btn btn-sm btn-reopen" data-action="reopenEdit" data-edit-id="${latestEdit.id}" title="${UI.tooltips.reopenEdit}">
               &#8634; Opna aftur
             </button>
           `
@@ -3237,7 +3240,7 @@
           ${
             reviewer && latestEdit.status === 'approved' && !latestEdit.applied_at
               ? `
-            <button class="btn btn-sm btn-secondary" data-action="unapproveEdit" data-edit-id="${latestEdit.id}" style="margin-top: 0.25rem;" title="Afturkalla samþykki — breytir stöðu í 'bíður'">
+            <button class="btn btn-sm btn-secondary" data-action="unapproveEdit" data-edit-id="${latestEdit.id}" title="Afturkalla samþykki — breytir stöðu í 'bíður'">
               &#8617; Afturkalla
             </button>
           `
@@ -3246,7 +3249,7 @@
           ${
             canEdit
               ? `
-            <button class="btn btn-sm btn-secondary btn-edit" data-action="openEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}" style="margin-top: 0.25rem;" title="${isPublished ? UI.editAgain.tooltip : UI.editRow.tooltip}">
+            <button class="btn btn-sm btn-secondary btn-edit" data-action="openEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}" title="${isPublished ? UI.editAgain.tooltip : UI.editRow.tooltip}">
               ${isPublished ? UI.editAgain.button : 'Breyta'}
             </button>
           `
@@ -3266,7 +3269,6 @@
     // predicate's input twice is how two gates drift apart — which is MTA-R3
     // itself; the shared scenario table cannot see an adapter, only the rule.
     const blockReason = acceptEligibility.acceptBlockReason(eligibilityView(seg));
-    const stacked = latestEdit ? ' style="margin-top: 0.25rem;"' : '';
 
     if (acceptance) {
       // A reader may revoke their own acceptance where the server lets them (no chapter check), so that arm stays.
@@ -3274,12 +3276,12 @@
       // Shown NEXT TO the retained history chip, never instead of it: hiding
       // that a segment was contested would trade one honesty hole for another.
       actionsHtml += `
-          <div${latestEdit ? ' style="margin-top: 0.25rem;"' : ''}>
+          <div>
             <span class="edit-status accepted" title="${escapeHtml(UI.acceptance.chipTitle(acceptance.accepted_by_username, acceptance.accepted_at))}">${UI.acceptance.chip}</span>
           </div>
           ${
             canRevoke
-              ? `<button class="btn btn-sm btn-secondary" data-action="revokeAcceptance" data-acceptance-id="${acceptance.id}" style="margin-top: 0.25rem;">&#8617; ${UI.acceptance.revokeButton}</button>`
+              ? `<button class="btn btn-sm btn-secondary" data-action="revokeAcceptance" data-acceptance-id="${acceptance.id}">&#8617; ${UI.acceptance.revokeButton}</button>`
               : ''
           }
         `;
@@ -3296,18 +3298,17 @@
             : '';
       actionsHtml += `
           ${contestedHint}
-          <button class="btn btn-sm btn-accept" data-action="acceptSegmentAndAdvance" data-segment-id="${escapeHtml(seg.segmentId)}" data-mode="single"${stacked} title="${editorLabels().acceptTooltip}">&#10003; ${editorLabels().acceptButton}</button>
+          <button class="btn btn-sm btn-accept" data-action="acceptSegmentAndAdvance" data-segment-id="${escapeHtml(seg.segmentId)}" data-mode="single" title="${editorLabels().acceptTooltip}">&#10003; ${editorLabels().acceptButton}</button>
         `;
     } else if (blockReason === 'DISCUSS_OPEN') {
-      actionsHtml += `<div class="accept-context-hint"${stacked}>${UI.acceptance.discussBlocked}</div>`;
+      actionsHtml += `<div class="accept-context-hint">${UI.acceptance.discussBlocked}</div>`;
     }
 
     // The edit branch renders its own (conditional, sometimes "Breyta aftur")
     // edit button; rows without history still need the plain one, where the row offers editing (§C307 A1).
     if (!latestEdit && canEdit) {
-      const precededByAcceptanceUi = !!acceptance || !blockReason;
       actionsHtml += `
-          <button class="btn btn-sm btn-secondary btn-edit" data-action="openEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}"${precededByAcceptanceUi ? ' style="margin-top: 0.25rem;"' : ''} title="${UI.editRow.tooltip}">
+          <button class="btn btn-sm btn-secondary btn-edit" data-action="openEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}" title="${UI.editRow.tooltip}">
             Breyta
           </button>
         `;
@@ -3324,15 +3325,18 @@
       ? '<span class="other-editor-badge" title="' + UI.tooltips.otherEditor + '">&#9998;</span>'
       : '';
 
+    // §C307 B2: the type in words, or nothing where it would say nothing. A type without an entry shows its code.
+    const typeLabel = UI.segmentTypes[seg.segmentType] ?? seg.segmentType;
+
     return `
         <tr class="${rowClass}" id="row-${cssId(seg.segmentId)}"${rowAttrs}>
-          <td class="col-type">
-            <span class="seg-num">${placeInUnit(seg.segmentId)}</span>
-            <span class="segment-type-badge ${seg.segmentType}">${seg.segmentType}</span>
-            ${conflictHtml}
-          </td>
           <td class="col-en">
             <div class="segment-content" tabindex="0" lang="en">${enHtml || '<em class="text-muted" lang="is">' + UI.segmentEditor.noEnglish + '</em>'}</div>
+            <div class="row-meta">
+              <span class="seg-num">${placeInUnit(seg.segmentId)}</span>
+              ${typeLabel ? `<span class="segment-type-badge">${escapeHtml(typeLabel)}</span>` : ''}
+              ${conflictHtml}
+            </div>
           </td>
           <td class="col-is">
             <div class="segment-content" id="is-${cssId(seg.segmentId)}" tabindex="0">${isHtml || '<em class="text-muted">Engin þýðing</em>'}</div>${seg.suggestions ? `<div class="sugg-rulings" id="sugg-${cssId(seg.segmentId)}">${suggestionView.rulingsHtml}</div>` : ''}
@@ -3342,6 +3346,7 @@
             ${termIssuesHtml}
             ${repetitionHint}
             ${returnedHtml}
+            <div class="row-actions">${actionsHtml}<span class="seg-save-ind${recentlySaved.has(seg.segmentId) ? ' saved' : ''}" id="seg-ind-${cssId(seg.segmentId)}">${recentlySaved.has(seg.segmentId) ? 'Vistað' : ''}</span></div>
             <div class="edit-panel" id="edit-${cssId(seg.segmentId)}">
               <div class="preview-panel" id="preview-${cssId(seg.segmentId)}"></div>
               <div class="format-toolbar">
@@ -3373,7 +3378,6 @@
               </div>
             </div>
           </td>
-          <td class="col-actions">${actionsHtml}<span class="seg-save-ind${recentlySaved.has(seg.segmentId) ? ' saved' : ''}" id="seg-ind-${cssId(seg.segmentId)}">${recentlySaved.has(seg.segmentId) ? 'Vistað' : ''}</span></td>
         </tr>
       `;
   }

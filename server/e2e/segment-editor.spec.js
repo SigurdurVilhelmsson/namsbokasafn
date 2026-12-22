@@ -542,7 +542,7 @@ test.describe('IA-10 accessible names and keyboard reach', () => {
         const is = r.querySelector('.col-is .segment-content');
         const controls = [
           ...r.querySelectorAll(
-            '.col-actions button, .col-actions a[href], .col-actions [tabindex]'
+            '.row-actions button, .row-actions a[href], .row-actions [tabindex]'
           ),
         ];
         return (
@@ -590,7 +590,7 @@ test.describe('IA-10 accessible names and keyboard reach', () => {
 
   test("Tab from a row's last control reaches the next row's English text", async ({ page }) => {
     const { seg, next } = await pickRow(page);
-    const breyta = page.locator(`[id="row-${seg}"] .col-actions .btn-edit`);
+    const breyta = page.locator(`[id="row-${seg}"] .row-actions .btn-edit`);
     await breyta.focus();
     await expect(breyta).toBeFocused();
     await page.keyboard.press('Tab');
@@ -616,7 +616,7 @@ test.describe('IA-10 accessible names and keyboard reach', () => {
 
     // Control: on the same page, the same row's Breyta opens its edit box with the focus in its textarea, and the
     // locator the null above used counts it.
-    await page.locator(`[id="row-${seg}"] .col-actions .btn-edit`).click();
+    await page.locator(`[id="row-${seg}"] .row-actions .btn-edit`).click();
     await expect(panes).toHaveCount(1);
     await expect(page.locator(`[id="edit-${seg}"]`)).toHaveClass(/\bactive\b/);
     await expect(page.locator(`[id="textarea-${seg}"]`)).toBeFocused();

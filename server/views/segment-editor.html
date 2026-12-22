@@ -443,8 +443,10 @@
       }
 
       /* --- Segment table --- */
+      /* §C307 B2: two columns. The widths are the table's, not the texts', so no text can make the page wider. */
       .segments-table {
         width: 100%;
+        table-layout: fixed;
         border-collapse: collapse;
       }
 
@@ -466,18 +468,30 @@
         vertical-align: top;
       }
 
-      .col-type {
-        width: 6%;
-      }
       .col-en {
-        width: 38%;
+        width: 48%;
       }
       .col-is {
-        width: 38%;
+        width: 52%;
       }
-      .col-actions {
-        width: 18%;
-        text-align: center;
+
+      /* §C307 B2: under the English, what the row is; under the Icelandic, its state and its buttons. Under, not
+         over, so the two texts start level. */
+      .row-meta,
+      .row-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.375rem 0.5rem;
+        margin-top: 0.375rem;
+      }
+      .row-actions .accept-context-hint,
+      .row-actions .review-note {
+        flex-basis: 100%;
+      }
+      /* A long label wraps in a narrow column instead of widening it. */
+      .row-actions .btn {
+        white-space: normal;
       }
 
       /* --- Segment row states --- */
@@ -530,31 +544,10 @@
         border-left: 4px solid var(--accent);
       }
 
-      /* --- Segment type badge --- */
+      /* --- Segment type label: quiet by size and weight, not by a paler grey (A3-4) --- */
       .segment-type-badge {
-        display: inline-block;
-        padding: 0.125rem 0.5rem;
-        border-radius: var(--radius-sm);
         font-size: var(--text-xs);
-        font-weight: 600;
-        text-transform: uppercase;
-        background: var(--bg-elevated);
-        color: var(--text-muted);
-      }
-
-      .segment-type-badge.title {
-        background: var(--accent-subtle);
-        color: var(--accent);
-      }
-
-      .segment-type-badge.para {
-        background: var(--bg-elevated);
         color: var(--text-secondary);
-      }
-
-      .segment-type-badge.caption {
-        background: var(--warning-subtle);
-        color: var(--warning);
       }
 
       .other-editor-badge {
@@ -574,6 +567,15 @@
         word-break: break-word;
       }
 
+      .title-row .segment-content {
+        font-size: var(--text-xl);
+        font-weight: 600;
+        line-height: 1.35;
+      }
+      .subtitle-row .segment-content {
+        font-weight: 600;
+      }
+
       /* A row open for editing keeps the limit on its old Icelandic text, so the box is not pushed down. */
       .segment-row.editing .col-is .segment-content {
         max-height: 200px;
@@ -590,6 +592,23 @@
         border-radius: var(--radius-md);
         background: var(--info-subtle);
         color: var(--text-primary);
+      }
+
+      /* §C307 B2 (A3-8): on a phone the title and the status give way, so the sign-out button stays in the window. It
+         was this bar, not the table, that made the page 412 px wide at 390 px. */
+      @media (max-width: 480px) {
+        .topbar {
+          padding: 0 var(--spacing-md);
+        }
+        .topbar > :first-child {
+          min-width: 0;
+        }
+        .topbar-title {
+          min-width: 0;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
       }
 
       /* Scrolling to a row or a box stops below the sticky bar (IR-05, IR-07). */
@@ -2028,13 +2047,11 @@
         color: var(--success);
       }
 
-      /* IR-14: a row's place in the whole unit, above its type */
+      /* IR-14: a row's place in the whole unit, before its type */
       .seg-num {
-        display: block;
         font-size: 0.75rem;
         color: var(--text-secondary);
         font-variant-numeric: tabular-nums;
-        margin-bottom: 0.125rem;
       }
       /* IR-14: beside the title, how many rows are handled and whether anything is unsaved */
       .topbar-status {
@@ -2560,10 +2577,8 @@
             <table class="segments-table">
               <thead>
                 <tr>
-                  <th class="col-type">Tegund</th>
                   <th class="col-en">Enska (frumtexti)</th>
                   <th class="col-is">Íslenska (þýðing)</th>
-                  <th class="col-actions">Aðgerðir</th>
                 </tr>
               </thead>
               <tbody id="segments-body"></tbody>

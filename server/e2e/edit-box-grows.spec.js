@@ -527,7 +527,8 @@ test.describe('IR-02, IR-08, IR-05: the edit box', () => {
       const padding = await scrollPaddingTop(page);
       const innerHeight = await page.evaluate(() => window.innerHeight);
       const row = rowOf(page, own.segmentId);
-      await putAt(page, row, 150);
+      // Breyta stands under the text (§C307 B2), so on a row this tall the editor has scrolled down to it.
+      await putAt(page, row.locator('.btn-edit'), 300);
       await openByBreyta(page, row);
       const place = await openPlace(page, row);
       expect(Math.abs(place.top - padding)).toBeLessThanOrEqual(2);
@@ -712,7 +713,8 @@ test.describe('IR-02, IR-08, IR-05: the edit box', () => {
       expect(await scrollbarWidth(page)).toBeGreaterThan(0);
       const padding = await scrollPaddingTop(page);
       const row = rowOf(page, own.segmentId);
-      await putAt(page, row, 150);
+      // Breyta stands under the text (§C307 B2), so on a row this tall the editor has scrolled down to it.
+      await putAt(page, row.locator('.btn-edit'), 300);
       await openByBreyta(page, row);
       const place = await openPlace(page, row);
       const box = await boxOf(row).evaluate((ta) => ({

@@ -56,7 +56,7 @@ test('control: small print stays small, so the check is not of the whole page', 
 }) => {
   await openUnit(page);
   await expect
-    .poll(() => px(page.locator('.segment-row .col-type .segment-type-badge').first()))
+    .poll(() => px(page.locator('.segment-row .segment-type-badge').first()))
     .toBeLessThan(16);
 });
 
