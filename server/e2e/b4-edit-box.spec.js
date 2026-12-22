@@ -264,6 +264,38 @@ test.describe('a double click on Breyta', () => {
     });
   }
 
+  test("a press on another row's Breyta is answered, even at the same place straight after", async ({
+    page,
+  }) => {
+    const [first, second] = await openUnit(page);
+    await first.locator('.btn-edit').scrollIntoViewIfNeeded();
+    await first.hover();
+    const at = /** @type {{x: number, y: number, width: number, height: number}} */ (
+      await first.locator('.btn-edit').boundingBox()
+    );
+    const x = at.x + at.width / 2;
+    const y = at.y + at.height / 2;
+    await page.mouse.click(x, y);
+    // The page scrolls and brings the next row's Breyta to where the first one was pressed.
+    const left = await second.evaluate(
+      (tr, [px, py]) => {
+        const r = /** @type {Element} */ (tr.querySelector('.btn-edit')).getBoundingClientRect();
+        window.scrollBy({ top: r.top + r.height / 2 - py, behavior: 'instant' });
+        const now = /** @type {Element} */ (tr.querySelector('.btn-edit')).getBoundingClientRect();
+        return Math.max(
+          Math.abs(now.left + now.width / 2 - px),
+          Math.abs(now.top + now.height / 2 - py)
+        );
+      },
+      [x, y]
+    );
+    expect(left).toBeLessThanOrEqual(5); // control: it is the same place, by the guard's own measure
+    await page.mouse.move(x, y);
+    await page.mouse.click(x, y);
+    await expect(first.locator('.edit-panel.active')).toHaveCount(1);
+    await expect(second.locator('.edit-panel.active')).toHaveCount(1);
+  });
+
   test('a press elsewhere in the box straight after Breyta is answered', async ({ page }) => {
     const [row] = await openUnit(page);
     await openBox(row);

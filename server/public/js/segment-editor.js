@@ -2941,12 +2941,14 @@
   // ---- The second click of a double click on Breyta (§C307 B4) ----
   // The box opens under the pointer, and a format button can come to stand where Breyta stood: measured on m68667, 4 in
   // 10 double clicks there put an empty code in the text. So a press where, and right after, the press that opened a
-  // pane is not answered, by a control or by the caret. Decided by place and time, not by the browser's click count.
+  // pane is not answered, by a control or by the caret. Decided by place and time, not by the browser's click count,
+  // and only in the row it opened: a press on another row's Breyta is a new one, wherever it is.
   const REOPEN_PRESS_MS = 500; // Windows' default double-click time
   const REOPEN_PRESS_PX = 5;
   let lastPress = null; // the latest press of the mouse
   let openingPress = null; // the press that opened a pane
   let pressSwallowed = false;
+  const rowIdAt = (target) => target.closest?.('tr[data-segment-id]')?.dataset.segmentId;
   document.addEventListener(
     'mousedown',
     (e) => {
@@ -2954,12 +2956,13 @@
       pressSwallowed =
         from !== null &&
         e.timeStamp - from.at < REOPEN_PRESS_MS &&
+        rowIdAt(e.target) === from.rowId &&
         Math.abs(e.clientX - from.x) <= REOPEN_PRESS_PX &&
         Math.abs(e.clientY - from.y) <= REOPEN_PRESS_PX;
       if (pressSwallowed) {
         e.preventDefault(); // the caret stays in the box, and no list opens
       } else {
-        lastPress = { at: e.timeStamp, x: e.clientX, y: e.clientY };
+        lastPress = { at: e.timeStamp, x: e.clientX, y: e.clientY, rowId: rowIdAt(e.target) };
         openingPress = null; // a press answered in between: what follows is no part of that double click
       }
     },
