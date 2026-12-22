@@ -759,6 +759,7 @@
   // three runs (bookSelector's init, its second init in autoLoadFromParams, the dispatch after the value is set), and
   // each used to append its list when its answer came, so the box held the list three times, at first another book's.
   let chapterListRun = 0;
+  const MY_CHAPTERS_WAIT_MS = 2000; // how long a list waits for the reader's cards above it
 
   /** A chapter as the chapter box and the reader's cards name it: "Kafli 9 — Gös", the appendices by their title. */
   function chapterName({ chapter, title, titleIs }) {
@@ -779,14 +780,20 @@
       const books = [...new Set(held.map((c) => c.book))];
       const cards = await Promise.all(
         books.map(async (book) => {
-          const mine = new Map(held.filter((c) => c.book === book).map((c) => [c.chapter, c]));
-          const { chapters } = await fetchJson(
-            `${API_BASE}/${encodeURIComponent(book)}/chapters`,
-            asJson
-          );
-          return chapters
-            .filter((ch) => mine.has(ch.chapter))
-            .map((ch) => ({ ...mine.get(ch.chapter), name: chapterName(ch) }));
+          try {
+            const mine = new Map(held.filter((c) => c.book === book).map((c) => [c.chapter, c]));
+            const { chapters } = await fetchJson(
+              `${API_BASE}/${encodeURIComponent(book)}/chapters`,
+              asJson
+            );
+            return chapters
+              .filter((ch) => mine.has(ch.chapter))
+              .map((ch) => ({ ...mine.get(ch.chapter), name: chapterName(ch) }));
+          } catch (err) {
+            // One book that cannot be read takes only its own cards away.
+            console.error('Failed to load the chapters of an assigned book:', book, err);
+            return [];
+          }
         })
       );
       const shown = cards.flat();
@@ -801,10 +808,23 @@
         )
         .join('');
       markMyChapter();
-      document.getElementById('my-chapters').hidden = false;
+      revealMyChapters();
     } catch (err) {
       console.error('Failed to load the assigned chapters:', err);
     }
+  }
+
+  /**
+   * Show the cards, unless units are listed below them, there or in Yfirlestrar's list: the list would move down under the pointer, and a press meant
+   * for one unit would open another, which is recorded. Cards that come too late wait for the next choice in a box.
+   */
+  function revealMyChapters() {
+    const drawn = document.querySelector('#my-chapter-cards .chapter-card');
+    const listed =
+      (document.getElementById('modules-list').style.display !== 'none' &&
+        document.querySelector('#modules-container .module-card')) ||
+      document.querySelector('#review-list a');
+    if (drawn && !listed) document.getElementById('my-chapters').hidden = false;
   }
 
   /** Mark the card of the chapter whose units are listed, if the reader holds it. */
@@ -827,6 +847,7 @@
     chapterSelect.innerHTML = '<option value="">' + UI.common.loadingChapter + '</option>';
     document.getElementById('modules-list').style.display = 'none';
     markMyChapter();
+    revealMyChapters();
 
     if (currentBook) {
       try {
@@ -863,6 +884,7 @@
       '<div class="loading-state"><span class="spinner"></span><span>' +
       UI.common.loading +
       '</span></div>';
+    revealMyChapters(); // while the spinner stands in the units' place
     document.getElementById('modules-list').style.display = 'block';
 
     try {
@@ -6933,9 +6955,14 @@
   // panels (pipeline, apply) see the real role, not the default 'viewer'.
   (async function autoLoadFromParams() {
     await checkAuth();
-    showMyChapters(); // not awaited: a link opens its unit without waiting for the cards
+    const myChapters = showMyChapters();
 
     const params = new URLSearchParams(window.location.search);
+    // The cards come before the lists that stand below them, or those would move (revealMyChapters). Not for ever, and
+    // a link to a unit does not wait: it leaves the picker.
+    if (!params.get('module')) {
+      await Promise.race([myChapters, new Promise((r) => setTimeout(r, MY_CHAPTERS_WAIT_MS))]);
+    }
     const book = params.get('book');
     let chapter = params.get('chapter');
     // Item 14: status-page deep links and old bookmarks say 'appendices';

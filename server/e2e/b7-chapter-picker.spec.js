@@ -155,6 +155,109 @@ test('a chapter its book does not offer gets no card', async ({ page }) => {
   await expect(cards(page)).toContainText('Kafli 5');
 });
 
+test('a book that cannot be read takes no card but its own away', async ({ page }) => {
+  await signInHolding(page, [
+    ['engin-slik-bok', 1],
+    [BOOK, 5],
+  ]);
+  await page.goto('/editor');
+  await expect(cards(page)).toHaveCount(1);
+  await expect(cards(page)).toContainText('Kafli 5');
+});
+
+test.describe('the units do not move once they can be pressed', () => {
+  // A press meant for one unit would open another, and an opening is recorded.
+  /** Hold the answer about the reader's chapters back until told. @param {import('@playwright/test').Page} page */
+  async function holdAnswer(page) {
+    await signInHolding(page, [
+      [BOOK, 5],
+      [BOOK, 9],
+    ]);
+    /** @type {() => void} */
+    let release = () => {};
+    const held = new Promise((r) => (release = () => r(undefined)));
+    await page.route('**/api/my-work/chapters', async (route) => {
+      await held;
+      await route.fallback();
+    });
+    return release;
+  }
+  const topOfUnits = async (/** @type {import('@playwright/test').Page} */ page) =>
+    /** @type {{y: number}} */ (await units(page).first().boundingBox()).y;
+  /** The answer has come and the page has had time to act on it. @param {import('@playwright/test').Page} page @param {() => void} release */
+  async function answer(page, release) {
+    const answered = page.waitForResponse('**/api/my-work/chapters');
+    release();
+    await answered;
+    await expect(page.locator('#my-chapter-cards a')).toHaveCount(2);
+    await page.waitForTimeout(200);
+  }
+
+  test('a late answer to a link shows its cards at the next choice', async ({ page }) => {
+    const release = await holdAnswer(page);
+    await page.goto(`/editor?book=${BOOK}&chapter=5`);
+    await expect(units(page).first()).toBeVisible({ timeout: 10000 }); // it does not wait for ever
+    const before = await topOfUnits(page);
+    await answer(page, release);
+    expect(await topOfUnits(page)).toBe(before);
+    await page.locator('#chapter-select').selectOption('9');
+    await expect(cards(page).first()).toBeVisible();
+    await expect(cards(page).nth(1)).toHaveAttribute('aria-current', 'true');
+  });
+
+  test('nor when the chapter was chosen in the box', async ({ page }) => {
+    const release = await holdAnswer(page);
+    await page.goto('/editor');
+    await page.locator('#book-select').selectOption(BOOK);
+    await page.locator('#chapter-select').selectOption('5');
+    await expect(units(page).first()).toBeVisible({ timeout: 10000 });
+    const before = await topOfUnits(page);
+    await answer(page, release);
+    expect(await topOfUnits(page)).toBe(before);
+  });
+
+  test("nor do the units in Yfirlestrar's list", async ({ page }) => {
+    const release = await holdAnswer(page);
+    await page.route('**/api/segment-editor/review-list', (r) =>
+      r.fulfill({
+        json: {
+          modules: [
+            {
+              bookLabel: 'Efnafræði 2e',
+              chapter: 5,
+              moduleId: 'm68724',
+              name: '5.1 Prófun',
+              pendingCount: 1,
+              oldestAt: '2026-12-22 10:00:00',
+              url: '/editor',
+            },
+          ],
+        },
+      })
+    );
+    await page.goto('/editor?view=reviews');
+    const link = page.locator('#review-list a');
+    await expect(link).toBeVisible({ timeout: 10000 });
+    const before = await link.boundingBox();
+    await answer(page, release);
+    expect(await link.boundingBox()).toEqual(before);
+  });
+
+  test('an answer half a second late comes before the units', async ({ page }) => {
+    await signInHolding(page, [
+      [BOOK, 5],
+      [BOOK, 9],
+    ]);
+    await page.route('**/api/my-work/chapters', async (route) => {
+      await new Promise((r) => setTimeout(r, 500)); // from the request, so a slow page load does not hide it
+      await route.fallback();
+    });
+    await page.goto(`/editor?book=${BOOK}&chapter=5`);
+    await expect(units(page).first()).toBeVisible({ timeout: 10000 });
+    expect(await cards(page).first().isVisible()).toBe(true);
+  });
+});
+
 test('the mark follows the chapter whose units are listed', async ({ page }) => {
   await signInHolding(page, [
     [BOOK, 5],
