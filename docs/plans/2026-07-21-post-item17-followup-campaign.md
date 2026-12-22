@@ -93,7 +93,36 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
-### ⏭ 2026-12-22, about 15:04 UTC (§C307 B4 built locally on B1: an open row shows its Icelandic once, in the box; a double click on Breyta that put a code in the text was found and closed) — RECORDS NO RULING
+### ⏭ 2026-12-22, about 16:22 UTC (§C307 B7's chapter picker built locally on B4: the reader's own chapters stand first, as cards; Heim's continue button, the row's other half, is not built) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-22:** keep the filters in the Sía menu and record it (done, in the entry below), then build B7's chapter picker on `feat/b4-edit-box`, test-first, and commit locally without pushing.
+- **Built:** branch `feat/b7-chapter-picker`, three commits on `2d199f718`, in the A3 worktree. Local, not pushed.
+- **`a3854991b`, the picker:**
+  - The chapters assigned to the reader stand as cards under "Kaflarnir þínir", Heim's name for them. The book and chapter boxes stand below, under "Allir kaflar". With no chapter assigned, or none readable, the picker is as it was.
+  - A card is a link to its chapter's units, the link Heim uses, and it opens no unit. It has the name and the place that the chapter box gives the chapter, so the appendices come last. A chapter that its book does not offer gets no card. The card of the chapter whose units are listed is marked. Yfirlestrar's view goes along.
+  - `GET /api/my-work/chapters` answers with the list Heim shows. An account with no `users` row gets an empty list, and no row is made.
+- **`37f995075`:** the generated route list, which the docs check had failed on.
+- **`1aca41fd4`, from the advisor's review:**
+  - Cards that arrived after the units moved them about 158 px down (measured), so a press meant for one unit could open another, and an opening is recorded. The page now waits up to two seconds for the cards before it fills a list. Later cards wait for the next choice in a box. A link to a unit does not wait.
+  - One assigned book that cannot be read took every card away; now it takes only its own.
+- **Test first:** `server/e2e/b7-chapter-picker.spec.js` has 15 tests and `myWorkToday.test.js` three new ones; each was red before the code it tests. Thirteen mutants were each caught, the first eight on the first commit's code.
+- **Gate, local, all on the tip `1aca41fd4`:** lint, prettier, the docs check, the whole unit suite (17071 passed), and one full E2E run with the calibration (1067 passed, 1 skipped).
+- **Left out:**
+  - Heim's "Halda áfram: Kafli X, N eftir". It needs IR-24's counts (`feat/ir24-counts`), which are not in this stack.
+  - Counts on the cards, for the same reason. ⚠️ When IR-24 lands, the list behind the cards also counts rows and gets slower. If it takes over two seconds the cards show late, by the rule above; measure it then.
+- **Found, not fixed (read in the code, not reproduced):** two quick picks in the chapter box can leave the first chapter's units listed under the second, if the first answer comes last. The chapter list has a guard for this and the unit list has none. It is older than B7.
+- **For [USER], none blocking:**
+  1. The boxes stay in view under the cards; they are not folded away. The box lists every chapter, the reader's own included, because links from other pages choose from it. The row's plan says "the rest".
+  2. New words: "Allir kaflar", as the handoff has it.
+  3. With slow answers a chapter link can show its units up to two seconds later than before.
+  4. On the plain picker the two boxes still move down when the cards arrive.
+  5. The guide's text is updated in both languages; its screenshot is still the old page.
+- **Next:**
+  - [USER]: the list above; B4's five points, B1's seven and B3's six; W6 and §7's four questions (§C307); the wordings; A1's items 1 to 5 and A2's items 1 to 7; when A4, A6, A1, A2, A3, A8, B2, B3, B1, B4 and B7 go out as PRs, and whether IR-24 joins them.
+  - Claude: nothing in Phase B can start without an answer. B5 waits for §7's question 1, B6 for its question 3, and Heim's half of B7 for IR-24.
+- **Dashboard:** rolled to this entry (roll hm).
+
+### ⏭ 2026-12-22, about 15:04 UTC (§C307 B4 built locally on B1: an open row shows its Icelandic once, in the box; a double click on Breyta that put a code in the text was found and closed) — RECORDS NO RULING AS WRITTEN; [USER]'s answer on the filters (W2) was added the same day
 
 - **Asked by [USER] on 2026-12-22:** build B4 on `feat/b1-toolbar` as proposed, with the "Meira" menu, test-first, and commit locally without pushing. The proposal and the agreement to it were in the session; what was agreed is what "Built" lists, except where "For [USER]" says otherwise.
 - **Why now and not after the go/no-go:** Phase C is built behind a switch that defaults to B4's textarea, so B4 is needed either way.
@@ -119,7 +148,7 @@
 - **⚠️ A correction to B1's item 1, for [USER] to decide:** W2's ruling is recorded as "the toolbar keeps the filters in view", while B1's row plans a Sía menu, and B1 was built with the menu. Only the Sía button and its count of filters in force stay in view. Is that enough, or do the filters come back into the bar? ✅ **Answered by [USER] on 2026-12-22: it is enough; the filters stay in the Sía menu.** For the filters, "in view" in W2 is met by the Sía button and its count. B1 stays as built.
 - **Next:**
   - [USER]: ~~the W2 question~~ (answered, above); the list above; B1's seven points and B3's six; W6 and §7's four questions (§C307); the wordings; A1's items 1 to 5 and A2's items 1 to 7; when A4, A6, A1, A2, A3, A8, B2, B3, B1 and B4 go out as PRs.
-  - Claude: B7's picker, by §C307's order, because B5 waits for §7's question 1.
+  - Claude: B7's picker, by §C307's order, because B5 waits for §7's question 1. ✏️ Built the same day; see the entry above.
 - **Dashboard:** rolled to this entry (roll hl).
 
 ### ⏭ 2026-12-22, about 12:27 UTC (§C307 B1 built locally on B3: one toolbar above the rows, with the panels in menus; the first row starts at 351 px for an admin, before 1019) — RECORDS NO RULING
@@ -861,7 +890,7 @@
   - **W2:** three rulings are reversed.
     - Ruling 11 of 19 December (IR-27: the Aðlögun link stays until after the study). The link now changes with A5 and B6, once the handoff's §7 Q3 is answered. [USER]'s answer 12 of 14 November, on who sees Aðlögun, is not part of this ruling.
     - Ruling 12 of 19 December (IR-29's new grey and o28's four status colours go in as the last change). They go into A3's palette instead, so the colours change once.
-    - Row 8's sticky filter line (#1042) is built and stays until B1's toolbar takes its place; the toolbar keeps the filters in view. #1041 to #1046 still merge as they are.
+    - Row 8's sticky filter line (#1042) is built and stays until B1's toolbar takes its place; the toolbar keeps the filters in view. ✏️ 2026-12-22, [USER]: the Sía button and its count are enough for this; the filters stay in the menu. #1041 to #1046 still merge as they are.
   - **W3 (a):** the 28 error alerts move into the page. The 14 confirms and the one prompt stay native until after the study.
     - Claude's reading, not ruled: W1 puts A2 before the freeze, so the protocol written at the freeze describes it and no dated note is needed.
     - To check when A2 is built: what the B1 protocol and the calibration say about alerts.
@@ -5806,7 +5835,7 @@
 | B4 | **Edit box quick wins, if C slips. Holds, and the review understates it:** while editing there are three copies of the text: the old Icelandic (up to 200 px), the rendered preview and the textarea. The six format buttons show B, I, T, U, x₂ and x². | IR-07 and IR-08 (design one); IR-17, a second press undoes a format (row 9, #1043) ✏️ *2026-12-22: built locally on `feat/b4-edit-box`, before the go/no-go; see its ⏭ entry (about 15:04 UTC).* | yes | no | 1.5 |
 | B5 | **Category of change. Partly.** Each option's explanation is in a `title` on its `<option>`, and also in the fold-out "Litaskýring flokka". **What the code does today:** neither the page nor the server requires a category; the route checks only one that is present, and the column allows none. ✏️ *2026-12-21 (A3-2, A3-3 and A3-7 (5), ruled): B5 also settles the category labels' colours (Hugtök and Stíll share info's blue; Nákvæmni, Læsileiki and Úrfelling use the status colours) and names the change-category list, which only its title labels.* | §7 Q1 | yes | yes, if it is made required (§7 Q1) | 0.5 |
 | B6 | **Navigation. Partly.** Editors do see "Yfirlestrar"; it opens the editor filtered to rows waiting for review. The theme switch is in the sidebar's footer, for everyone. "Aðlögun" shows to head editors and admins. ✏️ *2026-12-21 (A3-7 (3), ruled): B6 also owns the theme button's name, "Skipta um þema", which does not contain its visible word "Ljóst".* | IR-27 (W2); §7 Q3 | the menu is on every page | no | 0.5 |
-| B7 | **Home and chapter picker. Holds.** Heim has no continue button. The picker lists chapters in the server's order, with the assigned ones neither first nor marked. **Already on it:** row 8 (#1042) adds "Halda áfram við bút N" inside an open unit; IR-24 (`feat/ir24-counts`, local) puts each chapter's title and count on Heim and on the unit cards; IR-21 and IR-26 are merged. **Plan:** Heim's "Halda áfram: Kafli X, N eftir" opens the unit at row 8's row; the picker shows the assigned chapters as cards first and the rest under "Allir kaflar". | IR-15 (row 8), IR-24, IR-26 | the picker yes; Heim no | no | 1.5 |
+| B7 | **Home and chapter picker. Holds.** Heim has no continue button. The picker lists chapters in the server's order, with the assigned ones neither first nor marked. **Already on it:** row 8 (#1042) adds "Halda áfram við bút N" inside an open unit; IR-24 (`feat/ir24-counts`, local) puts each chapter's title and count on Heim and on the unit cards; IR-21 and IR-26 are merged. **Plan:** Heim's "Halda áfram: Kafli X, N eftir" opens the unit at row 8's row; the picker shows the assigned chapters as cards first and the rest under "Allir kaflar". ✏️ **2026-12-22: the picker is built locally** (`feat/b7-chapter-picker`, not pushed); Heim's half is not, and needs IR-24. | IR-15 (row 8), IR-24, IR-26 | the picker yes; Heim no | no | 1.5 |
 | B8 | **Login page. Holds.** Dark colours are hard-coded; the page loads neither `common.css` nor `theme.js`, and it lists the roles. | §C304 (a login page about roles) | no | no | 0.5 |
 
 **Order, once W1 is ruled (Claude's proposal)**
