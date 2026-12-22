@@ -176,7 +176,7 @@ Stikan efst sýnir heiti einingarinnar, hve margir textabútar eru eftir (_N af 
 
 1. Smelltu á **Breyta** í línu textabútsins
 2. Gerðu leiðréttingu þína. Textareiturinn kemur í stað vistaða textans á meðan línan er opin. Undir honum eru hnapparnir **Feitletra** (Ctrl+B), **Skáletra** (Ctrl+I), **Hugtak**, **Undirstrika**, **Lækka** (niðurskrift) og **Hækka** (uppskrift). Ef textinn er með sniðmerkjum sést neðst hvernig hann lítur út. Ctrl+Z tekur sniðið af aftur, og það gerir líka annar smellur á sama hnapp.
-3. Veldu **flokk** fyrir breytinguna þína (_Flokkur_):
+3. Þú getur valið **flokk** fyrir breytinguna þína (_Flokkur (valkvætt)_). Listinn skýrir hvern flokk, og það má sleppa honum:
    - **Hugtök** — Skipt um hugtak eða stöðlun
    - **Nákvæmni** — Staðreyndaleiðrétting eða lagfæring á rangþýðingu
    - **Læsileiki** — Málfar, stafsetning eða skýrleikabætur

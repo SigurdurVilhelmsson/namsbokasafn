@@ -286,6 +286,18 @@ const UI = {
     style: 'Stíll',
     omission: 'Úrfelling',
   },
+  // §C307 B5: the list in an open row says that the category is optional, and what each one is for.
+  editCategoryChoice: {
+    name: 'Flokkur breytingar (valkvætt)',
+    none: 'Flokkur (valkvætt)',
+    hints: {
+      terminology: 'fagorð og skilgreiningar',
+      accuracy: 'efnislegir gallar eða rangar þýðingar',
+      readability: 'málfar og setningaskipan',
+      style: 'tónn og orðalag',
+      omission: 'vantar efni',
+    },
+  },
 
   // ── Module source labels ────────────────────────────────────
   sourceLabels: {

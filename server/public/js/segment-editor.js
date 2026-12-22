@@ -2941,12 +2941,15 @@
   // ---- The second click of a double click on Breyta (§C307 B4) ----
   // The box opens under the pointer, and a format button can come to stand where Breyta stood: measured on m68667, 4 in
   // 10 double clicks there put an empty code in the text. So a press where, and right after, the press that opened a
-  // pane is not answered, by a control or by the caret. Decided by place and time, not by the browser's click count.
+  // pane is not answered, by a control or by the caret. Decided by place and time, not by the browser's click count,
+  // and only in the row it opened: a press on another row's Breyta is a new one, wherever it is. Text entered in
+  // between ends it too, or a quick Vista, which can stand where Breyta stood, would save nothing.
   const REOPEN_PRESS_MS = 500; // Windows' default double-click time
   const REOPEN_PRESS_PX = 5;
   let lastPress = null; // the latest press of the mouse
   let openingPress = null; // the press that opened a pane
   let pressSwallowed = false;
+  const rowIdAt = (target) => target.closest?.('tr[data-segment-id]')?.dataset.segmentId;
   document.addEventListener(
     'mousedown',
     (e) => {
@@ -2954,17 +2957,19 @@
       pressSwallowed =
         from !== null &&
         e.timeStamp - from.at < REOPEN_PRESS_MS &&
+        rowIdAt(e.target) === from.rowId &&
         Math.abs(e.clientX - from.x) <= REOPEN_PRESS_PX &&
         Math.abs(e.clientY - from.y) <= REOPEN_PRESS_PX;
       if (pressSwallowed) {
         e.preventDefault(); // the caret stays in the box, and no list opens
       } else {
-        lastPress = { at: e.timeStamp, x: e.clientX, y: e.clientY };
+        lastPress = { at: e.timeStamp, x: e.clientX, y: e.clientY, rowId: rowIdAt(e.target) };
         openingPress = null; // a press answered in between: what follows is no part of that double click
       }
     },
     true
   );
+  document.addEventListener('input', () => (openingPress = null), true);
   document.addEventListener(
     'click',
     (e) => {
@@ -3523,22 +3528,17 @@
               </div>
               <div class="format-toolbar">${formatButtonsHtml(seg.segmentId)}</div>
               <div class="edit-controls">
-                <select id="cat-${cssId(seg.segmentId)}" title="Veldu flokk breytingar">
-                  <option value="">Flokkur...</option>
-                  <option value="terminology" title="Fagorð, skilgreiningar, samræmi hugtaka" ${selectedCat === 'terminology' ? 'selected' : ''}>Hugtök</option>
-                  <option value="accuracy" title="Efnislegir gallar eða rangar þýðingar" ${selectedCat === 'accuracy' ? 'selected' : ''}>Nákvæmni</option>
-                  <option value="readability" title="Málfar, setningaskipan, læsileiki" ${selectedCat === 'readability' ? 'selected' : ''}>Læsileiki</option>
-                  <option value="style" title="Tónn, orðalag, stílbrigði" ${selectedCat === 'style' ? 'selected' : ''}>Stíll</option>
-                  <option value="omission" title="Vantar efni eða hluta úr upprunalega textanum" ${selectedCat === 'omission' ? 'selected' : ''}>Úrfelling</option>
-                </select>
+                <select id="cat-${cssId(seg.segmentId)}" aria-label="${UI.editCategoryChoice.name}">${categoryOptionsHtml(selectedCat)}</select>
                 <input type="text" id="note-${cssId(seg.segmentId)}" placeholder="Athugasemd (valkvætt)" value="${escapeHtml(ownLatest?.editor_note || '')}">
-                <button class="btn btn-sm btn-primary" data-action="saveEdit" data-segment-id="${escapeHtml(seg.segmentId)}">Vista</button>
-                <button class="btn btn-sm btn-secondary" data-action="closeEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}">Hætta við</button>
-                <button type="button" class="btn btn-sm btn-secondary edit-more-button" data-action="toggleEditMore" data-segment-id="${escapeHtml(seg.segmentId)}" aria-expanded="false" aria-controls="more-${cssId(seg.segmentId)}">${UI.editBox.more}</button>
-                <span class="edit-more-items" id="more-${cssId(seg.segmentId)}" hidden>
-                  <button class="btn btn-sm btn-secondary btn-propagate" data-action="propagateSegment" data-segment-id="${escapeHtml(seg.segmentId)}" title="${UI.segmentEditor.propagateTooltip}">${UI.segmentEditor.propagateButton}</button>
-                  <button class="btn btn-sm btn-secondary btn-revert" data-action="revertEdit" data-segment-id="${escapeHtml(seg.segmentId)}" title="${editorLabels().revertTooltip}">&#8617; ${UI.segmentEditor.revertButton}</button>
-                </span>
+                <div class="edit-buttons">
+                  <button class="btn btn-sm btn-primary" data-action="saveEdit" data-segment-id="${escapeHtml(seg.segmentId)}">Vista</button>
+                  <button class="btn btn-sm btn-secondary" data-action="closeEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}">Hætta við</button>
+                  <button type="button" class="btn btn-sm btn-secondary edit-more-button" data-action="toggleEditMore" data-segment-id="${escapeHtml(seg.segmentId)}" aria-expanded="false" aria-controls="more-${cssId(seg.segmentId)}">${UI.editBox.more}</button>
+                  <span class="edit-more-items" id="more-${cssId(seg.segmentId)}" hidden>
+                    <button class="btn btn-sm btn-secondary btn-propagate" data-action="propagateSegment" data-segment-id="${escapeHtml(seg.segmentId)}" title="${UI.segmentEditor.propagateTooltip}">${UI.segmentEditor.propagateButton}</button>
+                    <button class="btn btn-sm btn-secondary btn-revert" data-action="revertEdit" data-segment-id="${escapeHtml(seg.segmentId)}" title="${editorLabels().revertTooltip}">&#8617; ${UI.segmentEditor.revertButton}</button>
+                  </span>
+                </div>
               </div>
               <div class="edit-preview" hidden>
                 <div class="edit-preview-label">${UI.editBox.previewLabel}</div>
@@ -5593,6 +5593,16 @@
 
   function categoryLabel(cat) {
     return UI.editCategory[cat] || cat;
+  }
+
+  /** The choices of an open row's category list, each with its explanation in the text: a tooltip on one is not shown. */
+  function categoryOptionsHtml(selected) {
+    const { none, hints } = UI.editCategoryChoice;
+    const options = Object.entries(hints).map(
+      ([value, hint]) =>
+        `<option value="${value}"${value === selected ? ' selected' : ''}>${categoryLabel(value)} — ${hint}</option>`
+    );
+    return `<option value="">${none}</option>${options.join('')}`;
   }
 
   // ================================================================
