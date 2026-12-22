@@ -38,7 +38,8 @@
         moonIcon.style.display = theme === 'dark' ? 'none' : 'block';
       }
       if (label) {
-        label.textContent = theme === 'dark' ? 'Dimmt' : 'Ljóst';
+        // What a press does; it is the button's whole name (A3-7 (3))
+        label.textContent = theme === 'dark' ? 'Skipta í ljóst útlit' : 'Skipta í dökkt útlit';
       }
     });
   }

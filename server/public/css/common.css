@@ -624,7 +624,9 @@ pre {
   background: transparent;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  color: var(--text-muted);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
   cursor: pointer;
   transition: all var(--transition-fast);
 }

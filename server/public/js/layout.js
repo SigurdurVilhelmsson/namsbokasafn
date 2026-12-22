@@ -46,7 +46,7 @@
       </a>
       <a href="/editor" class="nav-link" data-paths="/editor,/segment-editor">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-        <span>Ritill</span>
+        <span>Þýðingar</span>
       </a>
       <a href="/progress" class="nav-link" data-paths="/progress,/status">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
@@ -58,7 +58,7 @@
       </a>
     </div>
 
-    <!-- Review section — reviewer+ roles only -->
+    <!-- Review section — admin/head-editor only: an editor decides on no edits (§C307 B6) -->
     <div class="sidebar-section" id="sidebar-section-review" style="display:none">
       <div class="sidebar-section-label">Yfirlestur</div>
       <a href="/editor?view=reviews" class="nav-link" data-paths="/editor?view=reviews">
@@ -111,11 +111,6 @@
         <option value="viewer">Áhorfandi</option>
       </select>
     </div>
-    <button class="theme-toggle" title="Skipta um þema" aria-label="Skipta um þema">
-      <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-      <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-      <span class="theme-label" style="font-size:var(--text-sm);color:var(--text-secondary);margin-left:var(--spacing-sm)"></span>
-    </button>
     <div class="sidebar-user" id="sidebar-user-info">
       <a href="/login" class="nav-link">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
@@ -234,7 +229,6 @@
     // 9. Post-injection setup
     setupSidebarInteractions();
     highlightActiveNav();
-    bindThemeToggle();
     setupRolePreview();
     bindLogout();
   }
@@ -293,31 +287,6 @@
         overlay.classList.remove('active');
       });
     }
-  }
-
-  /* ====================================================================
-     6. THEME TOGGLE BINDING
-     ==================================================================== */
-
-  /**
-   * Bind click handlers on newly injected theme toggle buttons.
-   * Only binds if theme.js hasn't already set up window.toggleTheme;
-   * otherwise theme.js init() handles binding after layout injection.
-   */
-  function bindThemeToggle() {
-    // theme.js (loaded after layout.js) binds its own click listeners
-    // in its init(). If we also bind here, the toggle fires twice
-    // (light→dark→light). So we only bind as a fallback if theme.js
-    // hasn't loaded yet (e.g., on a page that doesn't include theme.js).
-    if (typeof window.toggleTheme === 'function') return;
-
-    document.querySelectorAll('.theme-toggle').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (typeof window.toggleTheme === 'function') {
-          window.toggleTheme();
-        }
-      });
-    });
   }
 
   /* ====================================================================
@@ -402,7 +371,7 @@
     const adminSection = document.getElementById('sidebar-section-admin');
 
     if (reviewSection) {
-      reviewSection.style.display = showReviewer ? '' : 'none';
+      reviewSection.style.display = showAdmin ? '' : 'none';
     }
     if (adminSection) {
       adminSection.style.display = showAdmin ? '' : 'none';

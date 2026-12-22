@@ -217,7 +217,7 @@ test.describe('Layout shell', () => {
   });
 
   test('theme toggle works', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/profile'); // §C307 B6: the switch stands in Um mig
     await page.waitForLoadState('networkidle');
 
     const toggleBtn = page.locator('.theme-toggle').first();

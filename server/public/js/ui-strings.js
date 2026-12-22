@@ -460,7 +460,7 @@ const UI = {
   },
 
   segmentEditor: {
-    title: 'Ritill',
+    title: 'Þýðingar',
     noEnglish: 'Engin enska',
     // The reader's own last "Merkja sem lokið" (register §C222; [USER]-approved 2026-11-17)
     doneTrace: function (when) {

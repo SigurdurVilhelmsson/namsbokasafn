@@ -120,7 +120,7 @@ test.describe('Inline handlers execute', () => {
   });
 
   test('theme toggle button works (uses addEventListener, not inline)', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/profile'); // §C307 B6: the switch stands in Um mig
     await page.waitForLoadState('networkidle');
 
     const errors = [];

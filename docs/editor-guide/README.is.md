@@ -74,7 +74,7 @@ Eftir innskráningu ferðu á heimasíðuna (**Heim**). Þar birtist kveðja me�
 Mælaborðið sýnir:
 
 - **Núverandi verkefni**, með hnappi til að hefja vinnu, og **Næst á dagskrá**
-- **Kaflarnir þínir**: kaflarnir sem þér hefur verið úthlutað, hver með tengli sem opnar kaflann í **Ritli**. Listinn birtist ekki ef engum kafla hefur verið úthlutað þér
+- **Kaflarnir þínir**: kaflarnir sem þér hefur verið úthlutað, hver með tengli sem opnar kaflann í **Þýðingum**. Listinn birtist ekki ef engum kafla hefur verið úthlutað þér
 - **Tölfræði**: yfirlesarar sjá hvað þeir kláruðu í vikunni (_Kláruð í vikunni_), hvað bíður yfirlestrar (_Bíður yfirlestrar_) og orðatillögur sínar (_Orðatillögur_: aðeins eldri tillögur, því Orðasafn tekur ekki lengur við nýjum); aðalritstjórar og stjórnendur sjá hvað bíður úrskurðar þeirra og hvað er samþykkt en óbirt
 - **Nákvæmt yfirlit**: innsendingar þínar sem bíða yfirlestrar, breytingar sem voru sendar aftur til þín með athugasemd aðalritstjóra (_Breytingar óskast_), orðatillögur þínar og nýleg virkni þín
 - **Stillingar**: veldu hvers konar tilkynningar þú færð, í kerfinu og í tölvupósti (tölvupóstur er aðeins sendur þegar þjónninn er settur upp til þess)
@@ -86,36 +86,35 @@ Stikan vinstra megin er aðalleiðsögnin þín. Hlutar sem sjást fara eftir hl
 **Allir innskráðir sjá:**
 
 - **Heim** — Mælaborðið þitt
-- **Ritill** — Textaritillinn fyrir yfirferð 1
+- **Þýðingar** — Textaritillinn fyrir yfirferð 1
 - **Framvinda** — Yfirlit yfir framvindu þýðinga
 - **Orðasafn** — Uppflettisíða í hugtakasafni verkefnisins, eingöngu til lestrar
 
-**Yfirlesarar, aðalritstjórar og stjórnendur sjá einnig hlutann Yfirlestur:**
+**Aðalritstjórar og stjórnendur sjá einnig hlutann Yfirlestur:**
 
 - **Yfirlestrar** — Listi yfir einingar þar sem breytingar bíða ákvörðunar (bók, kafli, hluti, fjöldi og elsta breyting), elstu fyrst; hver opnast síuð á þær breytingar
-- **Staðfærsla** — Staðfærsluritillinn fyrir yfirferð 2 (aðeins aðalritstjórar og stjórnendur)
+- **Staðfærsla** — Staðfærsluritillinn fyrir yfirferð 2
 
-**Aðalritstjórar og stjórnendur sjá einnig hlutann Stjórnun:**
+**Þeir sjá einnig hlutann Stjórnun:**
 
 - **Bókasafn**, **Úthlutanir** og **Orðasafn bókar** (eigið orðasafn bókarinnar); stjórnendur sjá einnig **Stjórnandi**
 
 **Neðst:**
 
-- **Um mig** — Prófíllinn þinn
+- **Um mig** — Prófíllinn þinn, og hnappur sem skiptir á milli ljóss og dökks útlits
 - **Ábendingar** — Sendu inn ábendingar um þýðingar
-- **Þemaskiptir** — Skiptu á milli ljósrar og dökkrar stillingar
 
 ---
 
-## 3. Yfirferð 1: Ritill (málfarsleg yfirferð)
+## 3. Yfirferð 1: Þýðingar (málfarsleg yfirferð)
 
-Þú munt eyða mestum tíma þínum í **Ritli**. Hann sýnir staka textabúta (málsgreinar, fyrirsagnir, atriði í listum) svo þú getir farið yfir textann sem þú byrjar með og leiðrétt villur.
+Þú munt eyða mestum tíma þínum í **Þýðingum**. Þar sérðu staka textabúta (málsgreinar, fyrirsagnir, atriði í listum) svo þú getir farið yfir textann sem þú byrjar með og leiðrétt villur.
 
 > **Markmið:** Að búa til _trúa þýðingu_ — eðlilega, nákvæma íslensku sem endurspeglar frumtextann náið. EKKI staðfæra (það er gert í yfirferð 2).
 
 ### Velja einingu
 
-1. Farðu í **Ritil** á hliðarstikunni
+1. Farðu í **Þýðingar** á hliðarstikunni
 2. Smelltu á kaflann þinn undir **Kaflarnir þínir**. Þar eru kaflarnir sem þér hefur verið úthlutað; listinn birtist ekki ef þeir eru engir
 3. Ef þú vilt opna annan kafla, eða ef listinn birtist ekki, skaltu velja **bók** (_Bók_, t.d. „Efnafræði 2e“ fyrir Chemistry) og **kafla** (_Kafli_) í reitunum
 4. Þú sérð einingarnar í kaflanum (_Einingar í kafla_) — smelltu á eina til að hefja vinnu
@@ -224,7 +223,7 @@ eins og hverja aðra breytingu.
 
 **Fleiri hjálpartæki í ritlinum:**
 
-- **Hugtakaleit** (_Fletta upp hugtaki…_, undir **Leita**) — flettu upp hugtaki í orðasafni bókarinnar án þess að fara af síðunni, og smelltu á niðurstöðu til að setja íslenska orðið inn í opna textareitinn (Ctrl+Z tekur það út aftur); sé enginn textareitur opinn er orðið afritað í staðinn (sjá [Orðasafn í Ritli](#orðasafn-í-ritli))
+- **Hugtakaleit** (_Fletta upp hugtaki…_, undir **Leita**) — flettu upp hugtaki í orðasafni bókarinnar án þess að fara af síðunni, og smelltu á niðurstöðu til að setja íslenska orðið inn í opna textareitinn (Ctrl+Z tekur það út aftur); sé enginn textareitur opinn er orðið afritað í staðinn (sjá [Orðasafn í ritlinum](#orðasafn-í-ritlinum))
 - **Leit í fyrri þýðingum** (_Leita í fyrri þýðingum…_, undir **Leita**) — sjáðu hvernig svipað orðalag var þýtt áður, í samþykktum þýðingum
 - **Þegar samþykkt í …** — sami texti hefur þegar verið samþykktur annars staðar; **Nota þessa þýðingu** endurnýtir hann
 - **Beita víðar** (undir **Meira** í opnum textabút) — beittu þýðingunni þinni á eins textabúta annars staðar í bókinni, en aðeins í köflum sem þú ritstýrir (spurningin nefnir kaflana)
@@ -353,7 +352,7 @@ Orðasafnssíðan býður upp á:
 2. Síaðu að vild eftir bók, fagi, stöðu eða uppruna
 3. Smelltu á **„Leita“**
 
-### Orðasafn í Ritli
+### Orðasafn í ritlinum
 
 Í yfirferð 1 svarar hugtakaleitin (_Fletta upp hugtaki…_) úr **orðasafni bókarinnar**: hugtökunum
 sem aðalritstjórar bókarinnar hafa ákveðið og, að þeim frátöldum, hugtakasafni verkefnisins fyrir
@@ -413,7 +412,7 @@ Ritstjórn einnar bókar er líka hluti af rannsókn á vinnunni við ritstjórn
 
 - Þar til samþykkistexti rannsóknarinnar hefur verið birtur segir hún „Samþykkistexti rannsóknarinnar hefur ekki verið birtur enn. Ekkert er skráð.“, og ekkert er skráð.
 - Ef þú tekur þátt segir síðan það og býður upp á **Draga samþykki til baka**. Staðfestingin útskýrir hverju er eytt og að það verður ekki aftur tekið.
-- Á meðan virkur tími þinn er skráður vegna rannsóknarinnar sýnir Ritill línuna „Virkur tími er skráður vegna rannsóknar.“, sem tengir á þessa síðu.
+- Á meðan virkur tími þinn er skráður vegna rannsóknarinnar sýnir ritillinn línuna „Virkur tími er skráður vegna rannsóknar.“, sem tengir á þessa síðu.
 
 Hvað rannsóknin skráir, og hvernig, kemur fram í samþykkistexta hennar.
 
@@ -436,7 +435,7 @@ Síðan **Ábendingar** er opið eyðublað — engin innskráning nauðsynleg �
 
 ### „Ég veit ekki hvernig ég á að þýða þetta hugtak“
 
-1. Notaðu hugtakaleitina í Ritli (_Fletta upp hugtaki…_), eða leitaðu í **Orðasafni**
+1. Notaðu hugtakaleitina í ritlinum (_Fletta upp hugtaki…_), eða leitaðu í **Orðasafni**
 2. Ef hugtakið finnst ekki, eða þú ert í vafa, spurðu aðalritstjóra
 3. Aðalritstjórar ákveða hugtök bókarinnar í **Orðasafni bókar**
 
@@ -478,19 +477,19 @@ Ef eining opnast ekki og ritillinn segir „Texti gervigreindar fyrir þessa ein
 
 ## Flýtileiðbeiningar
 
-| Verkefni                            | Hvert á að fara                                     |
-| ----------------------------------- | --------------------------------------------------- |
-| Breyta þýðingum (yfirferð 1)        | **Ritill**                                          |
-| Merkja einingu sem lokið            | **Merkja sem lokið** í **Ritli**                    |
-| Sjá breytingar sem bíða yfirlestrar | **Yfirlestrar**                                     |
-| Staðfæra efni (yfirferð 2)          | **Staðfærsla** — aðalritstjórar og stjórnendur      |
-| Fletta upp hugtökum                 | _Fletta upp hugtaki…_ í **Ritli**, eða **Orðasafn** |
-| Ákveða hugtök bókar                 | **Orðasafn bókar** — aðalritstjórar og stjórnendur  |
-| Úthluta köflum                      | **Úthlutanir** — aðalritstjórar og stjórnendur      |
-| Athuga framvindu                    | **Framvinda**                                       |
-| Þátttaka í rannsókn                 | **Þátttaka í rannsókn**, frá **Um mig**             |
-| Senda inn ábendingu                 | **Ábendingar**                                      |
-| Skoða prófílinn þinn                | **Um mig**                                          |
+| Verkefni                            | Hvert á að fara                                        |
+| ----------------------------------- | ------------------------------------------------------ |
+| Breyta þýðingum (yfirferð 1)        | **Þýðingar**                                           |
+| Merkja einingu sem lokið            | **Merkja sem lokið** í **Þýðingum**                    |
+| Sjá breytingar sem bíða yfirlestrar | **Yfirlestrar** — aðalritstjórar og stjórnendur        |
+| Staðfæra efni (yfirferð 2)          | **Staðfærsla** — aðalritstjórar og stjórnendur         |
+| Fletta upp hugtökum                 | _Fletta upp hugtaki…_ í **Þýðingum**, eða **Orðasafn** |
+| Ákveða hugtök bókar                 | **Orðasafn bókar** — aðalritstjórar og stjórnendur     |
+| Úthluta köflum                      | **Úthlutanir** — aðalritstjórar og stjórnendur         |
+| Athuga framvindu                    | **Framvinda**                                          |
+| Þátttaka í rannsókn                 | **Þátttaka í rannsókn**, frá **Um mig**                |
+| Senda inn ábendingu                 | **Ábendingar**                                         |
+| Skoða prófílinn þinn                | **Um mig**                                             |
 
 ---
 
