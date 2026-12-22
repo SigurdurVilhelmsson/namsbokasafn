@@ -63,6 +63,48 @@
         cursor: not-allowed;
       }
 
+      /* --- The reader's own chapters (§C307 B7) --- */
+      #my-chapters h3 {
+        font-family: var(--font-heading);
+        font-size: var(--text-lg);
+        margin-bottom: var(--spacing-sm);
+      }
+
+      .chapter-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+        gap: var(--spacing-sm);
+        margin-bottom: var(--spacing-lg);
+      }
+
+      .chapter-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
+        padding: 0.75rem var(--spacing-md);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--bg-elevated);
+        color: var(--text-primary);
+        text-decoration: none;
+      }
+
+      .chapter-card:hover,
+      .chapter-card[aria-current='true'] {
+        border-color: var(--accent);
+        background: var(--accent-subtle);
+      }
+
+      .chapter-card-name {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+
+      .chapter-card-book {
+        font-size: var(--text-sm);
+        color: var(--text-secondary);
+      }
+
       /* --- Modules list --- */
       .modules-list h3 {
         font-family: var(--font-heading);
@@ -2370,6 +2412,12 @@
          ============================================================ -->
       <div class="selector-card" id="module-selector">
         <h2>Velja einingu til að ritstýra</h2>
+        <!-- §C307 B7: the chapters assigned to the reader; hidden without any (segment-editor.js, showMyChapters) -->
+        <div id="my-chapters" hidden>
+          <h3>Kaflarnir þínir</h3>
+          <div class="chapter-cards" id="my-chapter-cards"></div>
+          <h3>Allir kaflar</h3>
+        </div>
         <div class="selector-grid">
           <div>
             <label for="book-select">Bók</label>

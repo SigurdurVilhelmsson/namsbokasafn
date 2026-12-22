@@ -759,6 +759,84 @@
   // three runs (bookSelector's init, its second init in autoLoadFromParams, the dispatch after the value is set), and
   // each used to append its list when its answer came, so the box held the list three times, at first another book's.
   let chapterListRun = 0;
+  const MY_CHAPTERS_WAIT_MS = 2000; // how long a list waits for the reader's cards above it
+
+  /** A chapter as the chapter box and the reader's cards name it: "Kafli 9 — Gös", the appendices by their title. */
+  function chapterName({ chapter, title, titleIs }) {
+    const label = titleIs || title;
+    if (chapter === -1) return label || 'Viðaukar';
+    return label ? `Kafli ${chapter} — ${label}` : `Kafli ${chapter}`;
+  }
+
+  /**
+   * §C307 B7: the chapters assigned to the reader, as cards above the two boxes. A card is a link, so it opens its
+   * chapter the way a link from Heim does. The names and the order are the chapter box's; a chapter that its book does
+   * not offer gets no card. With no chapter assigned, or none readable, the boxes stand alone.
+   */
+  async function showMyChapters() {
+    const asJson = { credentials: 'include' };
+    try {
+      const { chapters: held } = await fetchJson('/api/my-work/chapters', asJson);
+      const books = [...new Set(held.map((c) => c.book))];
+      const cards = await Promise.all(
+        books.map(async (book) => {
+          try {
+            const mine = new Map(held.filter((c) => c.book === book).map((c) => [c.chapter, c]));
+            const { chapters } = await fetchJson(
+              `${API_BASE}/${encodeURIComponent(book)}/chapters`,
+              asJson
+            );
+            return chapters
+              .filter((ch) => mine.has(ch.chapter))
+              .map((ch) => ({ ...mine.get(ch.chapter), name: chapterName(ch) }));
+          } catch (err) {
+            // One book that cannot be read takes only its own cards away.
+            console.error('Failed to load the chapters of an assigned book:', book, err);
+            return [];
+          }
+        })
+      );
+      const shown = cards.flat();
+      if (!shown.length) return;
+      // Yfirlestrar's view goes along: it filters the rows of the unit opened next.
+      const view = new URLSearchParams(window.location.search).get('view');
+      const keepView = view === 'reviews' ? '&view=reviews' : '';
+      document.getElementById('my-chapter-cards').innerHTML = shown
+        .map(
+          (c) =>
+            `<a class="chapter-card" href="${escapeHtml(c.editorUrl + keepView)}" data-book="${escapeHtml(c.book)}" data-chapter="${escapeHtml(String(c.chapter))}"><span class="chapter-card-name">${escapeHtml(c.name)}</span><span class="chapter-card-book">${escapeHtml(c.bookLabel)}</span></a>`
+        )
+        .join('');
+      markMyChapter();
+      revealMyChapters();
+    } catch (err) {
+      console.error('Failed to load the assigned chapters:', err);
+    }
+  }
+
+  /**
+   * Show the cards, unless units are listed below them, there or in Yfirlestrar's list: the list would move down under the pointer, and a press meant
+   * for one unit would open another, which is recorded. Cards that come too late wait for the next choice in a box.
+   */
+  function revealMyChapters() {
+    const drawn = document.querySelector('#my-chapter-cards .chapter-card');
+    const listed =
+      (document.getElementById('modules-list').style.display !== 'none' &&
+        document.querySelector('#modules-container .module-card')) ||
+      document.querySelector('#review-list a');
+    if (drawn && !listed) document.getElementById('my-chapters').hidden = false;
+  }
+
+  /** Mark the card of the chapter whose units are listed, if the reader holds it. */
+  function markMyChapter() {
+    for (const card of document.querySelectorAll('#my-chapter-cards .chapter-card')) {
+      const listed =
+        card.dataset.book === bookSelect.value && card.dataset.chapter === chapterSelect.value;
+      if (listed) card.setAttribute('aria-current', 'true');
+      else card.removeAttribute('aria-current');
+    }
+  }
+
   bookSelect.addEventListener('change', async () => {
     // A session is bound to its book (§7.2): another book ends it, and the next unit load asks for the new book's.
     // Only a real switch: bookSelector.js dispatches `change` again whenever it repopulates, keeping the value.
@@ -768,6 +846,8 @@
     chapterSelect.disabled = !currentBook;
     chapterSelect.innerHTML = '<option value="">' + UI.common.loadingChapter + '</option>';
     document.getElementById('modules-list').style.display = 'none';
+    markMyChapter();
+    revealMyChapters();
 
     if (currentBook) {
       try {
@@ -777,12 +857,8 @@
         if (run !== chapterListRun) return; // a later run owns the box
         for (const ch of data.chapters) {
           const opt = document.createElement('option');
-          // ch is now an object { chapter, title, titleIs } from the enriched API
-          const num = ch.chapter ?? ch;
-          const label = ch.titleIs || ch.title;
-          opt.value = num;
-          opt.textContent =
-            num === -1 ? label || 'Viðaukar' : label ? `Kafli ${num} — ${label}` : `Kafli ${num}`;
+          opt.value = ch.chapter;
+          opt.textContent = chapterName(ch);
           chapterSelect.appendChild(opt);
         }
       } catch (err) {
@@ -800,6 +876,7 @@
 
   chapterSelect.addEventListener('change', async () => {
     currentChapter = parseInt(chapterSelect.value, 10);
+    markMyChapter();
     if (!currentChapter) return;
 
     const container = document.getElementById('modules-container');
@@ -807,6 +884,7 @@
       '<div class="loading-state"><span class="spinner"></span><span>' +
       UI.common.loading +
       '</span></div>';
+    revealMyChapters(); // while the spinner stands in the units' place
     document.getElementById('modules-list').style.display = 'block';
 
     try {
@@ -6877,8 +6955,14 @@
   // panels (pipeline, apply) see the real role, not the default 'viewer'.
   (async function autoLoadFromParams() {
     await checkAuth();
+    const myChapters = showMyChapters();
 
     const params = new URLSearchParams(window.location.search);
+    // The cards come before the lists that stand below them, or those would move (revealMyChapters). Not for ever, and
+    // a link to a unit does not wait: it leaves the picker.
+    if (!params.get('module')) {
+      await Promise.race([myChapters, new Promise((r) => setTimeout(r, MY_CHAPTERS_WAIT_MS))]);
+    }
     const book = params.get('book');
     let chapter = params.get('chapter');
     // Item 14: status-page deep links and old bookmarks say 'appendices';

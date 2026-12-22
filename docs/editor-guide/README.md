@@ -116,8 +116,8 @@ The segment editor (**Ritill**) is where you will spend most of your time. It di
 ### Selecting a Module
 
 1. Navigate to **Ritill** in the sidebar
-2. Select a **book** (_Bók_, e.g. "Efnafræði 2e" for Chemistry)
-3. Select a **chapter** (_Kafli_)
+2. Click your chapter under **Kaflarnir þínir** (your chapters). It holds the chapters assigned to you, and does not appear when there are none
+3. To open another chapter, or if that list does not appear, select a **book** (_Bók_, e.g. "Efnafræði 2e" for Chemistry) and a **chapter** (_Kafli_) in the boxes
 4. You will see the modules in the chapter (_Einingar í kafla_) — click one to start editing
 
 ![Segment editor — selecting a module](screenshots/03-editor-select.png)
@@ -196,7 +196,7 @@ The toolbar at the top shows the module's title, how many segments are left (_N 
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Ctrl+S           | Save the open edit                                                                                                                                                                                                                                                                                                                                                                                     |
 | Ctrl+Enter       | Save the open edit and open the next segment that has no edit or confirmation yet, skipping rows the filters hide. If the text is unchanged, nothing is saved, and the editor points you to Ctrl+Shift+Enter instead. Head editors and admins: outside an edit box, it moves to the next edit you may approve, without approving anything.                                                             |
-| Esc              | Close the term box, an open toolbar menu or **Meira**, if one is open. Otherwise: Throw away unsaved text (the editor asks first); press again to close the edit pane                                                                                                                                                                                                                                            |
+| Esc              | Close the term box, an open toolbar menu or **Meira**, if one is open. Otherwise: Throw away unsaved text (the editor asks first); press again to close the edit pane                                                                                                                                                                                                                                  |
 | Enter            | Opens the highlighted segment for editing, or the one you clicked. It does nothing while a field, button or list is active.                                                                                                                                                                                                                                                                            |
 | Ctrl+Shift+Enter | Confirm and move on: confirms the highlighted segment's starting text and moves to the next one that can be confirmed. If no segment is highlighted, the first press highlights the next one. Segments that already have an edit or a confirmation are skipped. If you are in an open segment, that segment is the one confirmed, unless it holds unsaved text. Segments the filters hide are skipped. |
 
