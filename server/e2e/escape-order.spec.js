@@ -3,6 +3,7 @@ const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
 const { pressInRow } = require('./helpers/rows');
 const { errorNotices } = require('./helpers/error-notices');
+const { openMenu } = require('./helpers/toolbar');
 
 /**
  * IR-06 (Pass 1 design 2026-12-13): Escape closes the lookup list, then the term box, and only then reaches the pane;
@@ -156,6 +157,7 @@ test.describe('IR-06 Escape order', () => {
     const { dialogs } = await setUp(page);
     const row = await openTermRow(page);
     await row.locator('textarea').fill(`${await row.locator('textarea').inputValue()}${SUFFIX}`);
+    await openMenu(page, 'manage');
     await page.locator('#btn-history').click();
     const overlay = page.locator('#vh-overlay');
     await expect(overlay).toHaveClass(/active/);
@@ -189,7 +191,7 @@ test.describe('IR-06 Escape order', () => {
     await expect(row.locator('textarea')).toHaveValue(`${discussRow.is}${SUFFIX}`);
   });
 
-  test('the lookup list, then the term box, then the pane', async ({ page }) => {
+  test('the lookup list, then its menu, then the term box, then the pane', async ({ page }) => {
     const { dialogs } = await setUp(page);
     await page.route('**/api/segment-editor/terminology/lookup*', (route) =>
       route.fulfill({
@@ -204,9 +206,8 @@ test.describe('IR-06 Escape order', () => {
     await note.fill(NOTE);
     await expect(row.locator(ACCEPT)).toBeDisabled();
 
-    await row.locator('.col-en .term-highlight').first().click();
-    const popup = page.locator('#term-popup');
-    await expect(popup).toHaveClass(/active/);
+    // §C307 B1: the lookup stands in the Leita menu, which Escape closes after the list.
+    const menu = await openMenu(page, 'search');
     const lookup = page.locator('#term-lookup');
     const list = page.locator('#term-lookup-results');
     await lookup.fill('toy');
@@ -214,8 +215,17 @@ test.describe('IR-06 Escape order', () => {
 
     await page.keyboard.press('Escape');
     await expect(list).not.toHaveClass(/active/);
-    await expect(popup).toHaveClass(/active/);
+    await expect(menu).toBeVisible();
     await expect(row.locator('.edit-panel.active')).toHaveCount(1);
+
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+    await expect(row.locator('.edit-panel.active')).toHaveCount(1);
+    await expect(note).toHaveValue(NOTE);
+
+    await row.locator('.col-en .term-highlight').first().click();
+    const popup = page.locator('#term-popup');
+    await expect(popup).toHaveClass(/active/);
 
     await page.keyboard.press('Escape');
     await expect(popup).not.toHaveClass(/active/);

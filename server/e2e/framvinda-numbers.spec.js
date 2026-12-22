@@ -149,7 +149,7 @@ test.describe('IR-28: Framvinda counts what the unit counts', () => {
     expect(handled).toBeGreaterThanOrEqual(2);
     await page.reload();
     await expect(page.locator('#module-progress-text')).toHaveText(
-      UI.segmentEditor.progress(handled, data.segments.length),
+      UI.segmentEditor.remaining(data.segments.length - handled, data.segments.length),
       { timeout: 15000 }
     );
 

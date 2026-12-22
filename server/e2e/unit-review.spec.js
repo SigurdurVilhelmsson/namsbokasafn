@@ -2,6 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
 const { pressInRow } = require('./helpers/rows');
+const { openMenu, setFilter } = require('./helpers/toolbar');
 const segmentValidation = require('../public/js/segment-validation');
 
 /**
@@ -212,14 +213,15 @@ test.describe.serial('G1.21 + s25: rows in place and the unit review (fixture m6
 
     // The counters follow the rows.
     // Each chip's own number, exactly (§C262: a substring check let "1 samþykkt" match "11 samþykkt").
-    await expect(statChip(page, 'samþykkt').locator('strong')).toHaveText(
-      String((data.stats.approved || 0) + 1)
-    );
-    await expect(statChip(page, 'staðfest').locator('strong')).toHaveText(
-      String((data.stats.accepted || 0) + 1)
-    );
+    // §C307 B1: a chip counts the rows its filter shows, by each row's latest edit, not the edits in the unit.
+    const approvedRows = data.segments.filter(
+      (s) => (data.edits[s.segmentId] || [])[0]?.status === 'approved'
+    ).length;
+    const acceptedRows = data.segments.filter((s) => data.acceptances[s.segmentId]).length;
+    await expect(statChip(page, 'samþykkt').locator('strong')).toHaveText(String(approvedRows + 1));
+    await expect(statChip(page, 'staðfest').locator('strong')).toHaveText(String(acceptedRows + 1));
     await expect(page.locator('#module-progress-text')).toHaveText(
-      `${handledBefore + 2}/${data.segments.length} bútar afgreiddir`
+      `${data.segments.length - handledBefore - 2} af ${data.segments.length} eftir`
     );
     expect(errors).toEqual([]);
   });
@@ -571,6 +573,7 @@ test.describe.serial('G1.21 + s25: rows in place and the unit review (fixture m6
     const cursorRows = page.locator('#segments-body tr.kbd-cursor');
     await expect(cursorRows).toHaveCount(0);
 
+    await openMenu(page, 'manage');
     await page.locator('#btn-history').click();
     await expect(page.locator('#vh-overlay')).toHaveClass(/active/);
     await page.locator('#vh-list').click(); // not focusable: the focus moves to the page
@@ -606,6 +609,7 @@ test.describe.serial('G1.21 + s25: rows in place and the unit review (fixture m6
     });
     await openUnit(page, { waitRow: first.segmentId });
 
+    await openMenu(page, 'manage');
     await page.locator('#btn-history').click();
     await expect(page.locator('#vh-overlay')).toHaveClass(/active/);
     await page.locator('#vh-list').click(); // not focusable: the focus moves to the page
@@ -764,7 +768,7 @@ test.describe('s25 in a book that refuses self-approval (efnafraedi-2e m68704)',
   /** Open the unit as "Yfirlestrar" does, then show only rows with an edit of this test's category. */
   async function openOwnRows(page, segmentId) {
     await openUnit(page, { unit: CHEM, reviews: true, waitRow: segmentId });
-    await page.locator('#filter-category').selectOption(CATEGORY);
+    await setFilter(page, 'category', CATEGORY);
     await expect(page.locator('#segments-body tr[data-segment-id]')).toHaveCount(1);
     await expect(rowOf(page, segmentId)).toBeVisible();
   }

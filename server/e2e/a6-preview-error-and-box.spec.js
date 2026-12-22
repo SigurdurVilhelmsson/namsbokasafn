@@ -2,6 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
 const { pressInRow } = require('./helpers/rows');
+const { openMenu } = require('./helpers/toolbar');
 
 /**
  * §C307 A6 (c) and (d), on the segment editor.
@@ -26,7 +27,7 @@ const PREVIEW = '**/api/segment-editor/efnafraedi-2e/1/m68664/preview?*';
 async function openUnit(page) {
   await loginAs(page, 'admin');
   await page.goto('/editor?book=efnafraedi-2e&chapter=1&module=m68664');
-  await expect(page.locator('#btn-preview')).toBeVisible({ timeout: 15000 });
+  await expect(page.locator('#btn-tool-preview')).toBeVisible({ timeout: 15000 });
 }
 
 test.describe('§C307 A6 (c): a failed preview says so in Icelandic', () => {
@@ -72,6 +73,7 @@ test.describe('§C307 A6 (c): a failed preview says so in Icelandic', () => {
     test(`${what}: the short line, in the error style`, async ({ page }) => {
       await openUnit(page);
       await page.route(PREVIEW, stub);
+      await openMenu(page, 'preview');
       await page.locator('#btn-preview').click();
       const badge = page.locator('#preview-badge');
       await expect(badge).toHaveText(FAILED);
@@ -81,6 +83,7 @@ test.describe('§C307 A6 (c): a failed preview says so in Icelandic', () => {
 
   test("the server's own 404 keeps its line, in the error style", async ({ page }) => {
     await openUnit(page);
+    await openMenu(page, 'preview');
     await page.locator('#preview-track').selectOption('faithful');
     await page.locator('#btn-preview').click();
     const badge = page.locator('#preview-badge');

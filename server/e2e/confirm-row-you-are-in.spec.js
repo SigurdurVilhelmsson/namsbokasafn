@@ -3,6 +3,7 @@ const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
 const { pressInRow } = require('./helpers/rows');
 const { errorNotices, recordErrorNotices } = require('./helpers/error-notices');
+const { setFilter } = require('./helpers/toolbar');
 const segmentValidation = require('../public/js/segment-validation');
 
 /**
@@ -569,7 +570,7 @@ test.describe('IR-04: Ctrl+Shift+Enter acts on the row you are in', () => {
     const hidden = await cursorRow(page).getAttribute('data-segment-id');
     // Show only the other type: the highlighted row leaves the table, and a row the stream may confirm stays.
     const shown = typeOf.get(hidden) === 'para' ? 'title' : 'para';
-    await page.locator('#filter-type').selectOption(shown);
+    await setFilter(page, 'type', shown);
     await expect(rowOf(page, hidden)).toHaveCount(0);
     await page.keyboard.press(KEY);
     await expect(cursorRow(page)).toHaveCount(1); // moved to a drawn row ...
@@ -626,7 +627,7 @@ test.describe('IR-04: Ctrl+Shift+Enter acts on the row you are in', () => {
 
   test('when the filters hide every row left, the key says so', async ({ page }) => {
     const { rows, posts } = await setUp(page);
-    await page.locator('#filter-status').selectOption('accepted'); // only the planted accepted row is drawn
+    await setFilter(page, 'status', 'accepted'); // only the planted accepted row is drawn
     await expect(page.locator(`#segments-body ${ACCEPT}`)).toHaveCount(0);
     await page.keyboard.press(KEY);
     await expect(page.locator('#toast-container .toast', { hasText: NONE_SHOWN })).toHaveText([
@@ -637,7 +638,7 @@ test.describe('IR-04: Ctrl+Shift+Enter acts on the row you are in', () => {
       '1'
     ); // once: the same text again adds no box (IR-18)
     await expect(cursorRow(page)).toHaveCount(0);
-    await page.locator('#filter-status').selectOption('all');
+    await setFilter(page, 'status', 'all');
     await controlClick(page, posts, rows.b);
   });
 

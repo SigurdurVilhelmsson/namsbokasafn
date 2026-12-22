@@ -4,6 +4,7 @@ const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
 const { pressInRow } = require('./helpers/rows');
+const { openMenu, setFilter } = require('./helpers/toolbar');
 
 /**
  * Interface design two, row 8 (§2, and §7 items 5 and 6): IR-14's line that stays and IR-15's button.
@@ -11,6 +12,7 @@ const { pressInRow } = require('./helpers/rows');
  * IR-14: in a window of at least 1024 × 600 px the filters and the term lookup stay in view in a line under the title
  * bar, and the scroll padding grows with the line, so a row the page goes to stands below it. Below that size the line
  * scrolls away, as today.
+ * Since §C307 B1 the line is the unit's toolbar, and the filters and the lookup open from its buttons.
  * IR-15: when an editor comes back to a unit, a button offers the first unhandled row after their own last work there
  * ("Halda áfram við bút N"). Nothing moves until it is pressed. The rule itself is server/__tests__/resumeRow.test.js.
  *
@@ -142,7 +144,7 @@ async function settled(page) {
 /** The line's bottom and the row's top, in the window. */
 const lineAndRow = (page, segmentId) =>
   page.evaluate((id) => {
-    const line = document.querySelector('.filter-bar').getBoundingClientRect();
+    const line = document.querySelector('.unit-toolbar').getBoundingClientRect();
     const row = document
       .querySelector(`#segments-body tr[data-segment-id="${id}"]`)
       .getBoundingClientRect();
@@ -230,7 +232,7 @@ test.describe('IR-15: coming back to a unit, a button offers the row where you s
   }) => {
     const { segs, id } = await open(page);
     const hiding = segs[OFFERED - 1].segmentType === 'title' ? 'para' : 'title';
-    await page.locator('#filter-type').selectOption(hiding);
+    await setFilter(page, 'type', hiding);
     await expect(rowOf(page, id(OFFERED))).toHaveCount(0);
     await page.locator(BUTTON).click();
     await expect(page.locator('#filter-type')).toHaveValue('all');
@@ -269,7 +271,7 @@ test.describe('IR-14: the filters and the term lookup stay in view', () => {
       await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(2000);
       const m = await page.evaluate(() => {
         const bar = document.querySelector('.topbar').getBoundingClientRect();
-        const line = document.querySelector('.filter-bar');
+        const line = document.querySelector('.unit-toolbar');
         const r = line.getBoundingClientRect();
         // A grid over the whole line, not one point: anything a row positions can come through anywhere on it.
         const covered = [];
@@ -287,16 +289,17 @@ test.describe('IR-14: the filters and the term lookup stay in view', () => {
           covered,
           background: getComputedStyle(line).backgroundColor,
           padding: parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop),
-          lookupInView: (() => {
-            const q = document.getElementById('term-lookup').getBoundingClientRect();
-            return q.top >= r.top && q.bottom <= r.bottom;
-          })(),
+          // The searches and the filters open from here (§C307 B1).
+          menusInView: ['btn-tool-search', 'btn-tool-filter'].every((id) => {
+            const q = document.getElementById(id).getBoundingClientRect();
+            return q.height > 0 && q.top >= r.top && q.bottom <= r.bottom;
+          }),
         };
       });
       expect(Math.abs(m.lineTop - m.topbarBottom)).toBeLessThanOrEqual(1);
       expect(m.covered).toEqual([]);
       expect(m.background).not.toBe('rgba(0, 0, 0, 0)');
-      expect(m.lookupInView).toBe(true);
+      expect(m.menusInView).toBe(true);
       // The scroll padding grows with the line: the title bar, the line, and the space under it.
       expect(m.padding).toBeGreaterThanOrEqual(m.topbarBottom + m.lineHeight);
     });
@@ -314,7 +317,7 @@ test.describe('IR-14: the filters and the term lookup stay in view', () => {
       await page.evaluate(() => window.scrollTo(0, 2500));
       await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(2000);
       const m = await page.evaluate(() => ({
-        lineBottom: document.querySelector('.filter-bar').getBoundingClientRect().bottom,
+        lineBottom: document.querySelector('.unit-toolbar').getBoundingClientRect().bottom,
         padding: parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop),
         topbar: document.querySelector('.topbar').getBoundingClientRect().height,
       }));
@@ -333,11 +336,11 @@ test.describe('IR-14: the filters and the term lookup stay in view', () => {
     // The box's positioned pieces (its wrapper, the marker layer under the text) are what could come through.
     await page.evaluate(() => {
       const ta = document.querySelector('.edit-panel.active textarea');
-      const line = document.querySelector('.filter-bar').getBoundingClientRect();
+      const line = document.querySelector('.unit-toolbar').getBoundingClientRect();
       window.scrollBy(0, ta.getBoundingClientRect().top - line.top - 4);
     });
     const m = await page.evaluate(() => {
-      const line = document.querySelector('.filter-bar');
+      const line = document.querySelector('.unit-toolbar');
       const r = line.getBoundingClientRect();
       const ta = document.querySelector('.edit-panel.active textarea').getBoundingClientRect();
       const covered = [];
@@ -383,6 +386,7 @@ test.describe('IR-14: the filters and the term lookup stay in view', () => {
     await open(page);
     await page.evaluate(() => window.scrollTo(0, 2500));
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(2000);
+    await openMenu(page, 'search');
     await page.locator('#term-lookup').fill('atom');
     const results = page.locator('#term-lookup-results.active');
     await expect(results).toBeVisible();

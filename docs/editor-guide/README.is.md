@@ -157,7 +157,13 @@ Eftir að smellt er á einingu hleður ritillinn öllum textabútum hennar inn �
 
 Undir **Flýtilyklar** fyrir ofan töfluna er stutt yfirlit yfir lyklana.
 
-Fyrir ofan töfluna eru síur: hvað á að sýna (*Sýna*), staða (*Staða*: óbreyttir, óyfirfarnir, breyttir, samþykktir, staðfestir, hafnaðir, í umræðu) og flokkur (*Flokkur*).
+Stikan efst sýnir heiti einingarinnar, hve margir textabútar eru eftir (*N af M eftir*) og hvort eitthvað er óvistað. Hún helst á sínum stað þegar þú flettir, nema í litlum glugga eða síma. Á henni eru hnapparnir:
+
+- **Leita** — hugtakaleit og samhengisleit
+- **Sía** — hvað á að sýna (*Sýna*), staða (*Staða*: óbreyttir, óyfirfarnir, breyttir, samþykktir, staðfestir, hafnaðir, í umræðu) og flokkur (*Flokkur*). Þar eru líka flýtihnappar með fjölda, til dæmis *3 bíða*; smelltu á einn til að sjá aðeins þá textabúta. Þegar sía er virk sýnir hnappurinn það, til dæmis *Sía (1)*, og **Sýna alla búta** tekur síurnar af
+- **Forskoða** — forskoðun einingarinnar
+- **Umsjón** — aðeins fyrir aðalritstjóra og stjórnendur
+- **Merkja sem lokið**
 
 **Til að breyta textabút:**
 
@@ -184,7 +190,7 @@ Fyrir ofan töfluna eru síur: hvað á að sýna (*Sýna*), staða (*Staða*: �
 |---|---|
 | Ctrl+S | Vista breytinguna sem er opin |
 | Ctrl+Enter | Vista breytinguna sem er opin og opna næsta textabút sem hefur hvorki breytingu né staðfestingu, en sleppa línum sem síurnar fela. Ef textinn er óbreyttur er ekkert vistað og ritillinn bendir þér á Ctrl+Shift+Enter í staðinn. Aðalritstjórar og stjórnendur: utan textareits færir hann bendilinn að næstu breytingu sem þú mátt samþykkja, án þess að samþykkja neitt. |
-| Esc | Loka hugtakaglugganum ef hann er opinn. Annars: Henda óvistuðum texta (ritillinn spyr fyrst); ýttu aftur til að loka breytingarglugganum |
+| Esc | Loka hugtakaglugganum eða valmynd á stikunni ef annað er opið. Annars: Henda óvistuðum texta (ritillinn spyr fyrst); ýttu aftur til að loka breytingarglugganum |
 | Enter | Opnar auðkennda textabútinn til breytinga, eða þann sem þú smelltir á. Virkar ekki þegar reitur, hnappur eða listi er virkur. |
 | Ctrl+Shift+Enter | Staðfesta og halda áfram: staðfestir texta auðkennda textabútsins og fer í þann næsta sem hægt er að staðfesta. Ef enginn textabútur er auðkenndur er sá næsti auðkenndur fyrst. Textabútum sem þegar hafa breytingu eða staðfestingu er sleppt. Ef þú ert í opnum textabút er það hann sem er staðfestur, nema þar sé óvistaður texti. Textabútum sem síurnar fela er sleppt. |
 
@@ -210,11 +216,11 @@ breytingarnar inn í breytinguna þína, aðeins á skjánum, og ekkert er sent 
 eins og hverja aðra breytingu.
 
 **Fleiri hjálpartæki í ritlinum:**
-- **Hugtakaleit** (*Fletta upp hugtaki…*) — flettu upp hugtaki í orðasafni bókarinnar án þess að fara af síðunni, og smelltu á niðurstöðu til að setja íslenska orðið inn í opna textareitinn (Ctrl+Z tekur það út aftur); sé enginn textareitur opinn er orðið afritað í staðinn (sjá [Orðasafn í Ritli](#orðasafn-í-ritli))
-- **Samhengisleit** — leitaðu í áður samþykktum þýðingum
+- **Hugtakaleit** (*Fletta upp hugtaki…*, undir **Leita**) — flettu upp hugtaki í orðasafni bókarinnar án þess að fara af síðunni, og smelltu á niðurstöðu til að setja íslenska orðið inn í opna textareitinn (Ctrl+Z tekur það út aftur); sé enginn textareitur opinn er orðið afritað í staðinn (sjá [Orðasafn í Ritli](#orðasafn-í-ritli))
+- **Samhengisleit** (undir **Leita**) — leitaðu í áður samþykktum þýðingum
 - **Þegar samþykkt í …** — sami texti hefur þegar verið samþykktur annars staðar; **Nota þessa þýðingu** endurnýtir hann
 - **Beita víðar** — beittu þýðingunni þinni á eins textabúta annars staðar í bókinni, en aðeins í köflum sem þú ritstýrir (spurningin nefnir kaflana)
-- **Forskoðun** — sjáðu hvernig einingin mun líta út fyrir lesendur. Forskoðun sýnir textann eins og hann var síðast undirbúinn fyrir vefinn. Breytingar sem þú hefur vistað sjást ekki þar fyrr en þær hafa verið færðar í skrár. Æfingar, samantekt og lykiljöfnur sjást ekki í forskoðun.
+- **Forskoðun** (undir **Forskoða**) — sjáðu hvernig einingin mun líta út fyrir lesendur. Forskoðun sýnir textann eins og hann var síðast undirbúinn fyrir vefinn. Breytingar sem þú hefur vistað sjást ekki þar fyrr en þær hafa verið færðar í skrár. Æfingar, samantekt og lykiljöfnur sjást ekki í forskoðun.
 
 ### Hvað á að laga (og hvað ekki)
 
@@ -260,7 +266,7 @@ við textann sem nú er birtur. Hnappurinn **Nota þessa þýðingu** setur þau
 
 - **Yfirlestrarstikan.** Fyrir ofan töfluna telur *Yfirlestur: N breytingar bíða samþykktar* breytingarnar sem bíða þín. **Samþykkja allar N** samþykkir allar breytingar sem bíða og sjást í töflunni, eftir að þú hefur staðfest; þær breytingar sem hún sleppir eru nefndar.
 - **Eigin breytingar.** Í bók rannsóknarinnar samþykkir enginn eigin breytingu, stjórnendur ekki heldur: annar aðalritstjóri samþykkir hana (*þín eigin breyting, sem annar aðalritstjóri samþykkir*).
-- **Vista + Birta** skrifar samþykktu breytingarnar og býr til síður einingarinnar. Ef það mistekst sýnir **Sýna úttak** það sem tólið skrifaði, og **Fela úttak** felur það aftur; sendu stjórnanda það úttak.
+- **Vista + Birta** (undir **Umsjón**) skrifar samþykktu breytingarnar og býr til síður einingarinnar. Ef það mistekst sýnir **Sýna úttak** það sem tólið skrifaði, og **Fela úttak** felur það aftur; sendu stjórnanda það úttak.
 - **Úthlutanir.** Í bók rannsóknarinnar fá aðalritstjórar úthlutun fyrir kaflana sem þeir ritstýra, eins og yfirlesarar. Kafla er aðeins hægt að úthluta notanda þegar afstaða hans til þátttöku í rannsókninni og undirritað leyfisákvæði eru skráð. **Úthlutanir** segir hvort vantar.
 
 ---

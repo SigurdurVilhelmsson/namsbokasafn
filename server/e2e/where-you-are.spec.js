@@ -5,6 +5,7 @@ const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
 const { pressInRow } = require('./helpers/rows');
 const { answerMayWrite } = require('./helpers/unit-answer');
+const { setFilter } = require('./helpers/toolbar');
 
 /**
  * Interface design two, row 5 (§2 and §7, items 5 and 6): IR-14's row numbers and title-bar status, and IR-15's
@@ -93,7 +94,7 @@ test.describe('IR-14: you can see where you are', () => {
     const row = page.locator(`#segments-body tr[data-segment-id="${para.segmentId}"]`);
     await pressInRow(row.locator('.btn-edit').first());
     await row.locator('textarea').first().fill('IR-14 róf');
-    await page.selectOption('#filter-type', 'title');
+    await setFilter(page, 'type', 'title');
     const titles = data.segments
       .filter((/** @type {any} */ s) => s.segmentType === 'title')
       .map((/** @type {any} */ s) => s.segmentId);
@@ -105,17 +106,22 @@ test.describe('IR-14: you can see where you are', () => {
     expect(shown.some((n, i) => n !== i + 1)).toBe(true);
   });
 
-  test('the title bar shows, beside the title, how many rows are handled and whether anything is unsaved', async ({
+  test('in a window too small for the toolbar to stay in view, the title bar shows beside the title what is left and what is unsaved', async ({
     page,
   }) => {
     await answerMayWrite(page, moduleUrl('1', 'm68664')); // §C307 A1, as in the test above
     const data = await (await page.request.get(moduleUrl('1', 'm68664'))).json();
     await openByLink(page, unitLink('1', 'm68664'));
-    const counted = UI.segmentEditor.progress(handledCount(data), data.segments.length);
-    expect(counted).toMatch(/bútar afgreiddir$/);
+    const total = data.segments.length;
+    const counted = UI.segmentEditor.remaining(total - handledCount(data), total);
+    expect(counted).toMatch(/ eftir$/);
     const status = page.locator('#topbar-status');
     await expect(status).toHaveText(counted);
     await expect(page.locator('#module-progress-text')).toHaveText(counted);
+    // §C307 B1: at 1280 × 720 the toolbar stays in view and says it, so the title bar does not say it again.
+    await expect(status).toBeHidden();
+    await page.setViewportSize({ width: 1000, height: 720 });
+    await expect(status).toBeVisible();
     // Beside the title, not in it.
     expect(
       await page.evaluate(() => {
@@ -169,7 +175,7 @@ test.describe('IR-14: you can see where you are', () => {
   test('the strip stays unfinished with one row left in a long unit', async ({ page }) => {
     expect(await openWithAllButHandled(page, 1)).not.toBe('var(--success)');
     await expect(page.locator('#module-progress-text')).toHaveText(
-      UI.segmentEditor.progress(399, 400)
+      UI.segmentEditor.remaining(1, 400)
     );
   });
 

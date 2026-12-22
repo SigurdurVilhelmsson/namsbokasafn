@@ -4,6 +4,7 @@
 // server/__tests__/previewPictures.test.js. Read only: the preview and the picture address write nothing.
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { openMenu } = require('./helpers/toolbar');
 
 const BASE = '/api/segment-editor/efnafraedi-2e';
 
@@ -13,7 +14,8 @@ test.describe('Forskoðun shows its pictures (design three, IR-30)', () => {
   }) => {
     await loginAs(page, 'admin');
     await page.goto('/editor?book=efnafraedi-2e&chapter=1&module=m68664');
-    await expect(page.locator('#btn-preview')).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('#btn-tool-preview')).toBeVisible({ timeout: 15000 });
+    await openMenu(page, 'preview');
     const [popup] = await Promise.all([
       page.waitForEvent('popup'),
       page.locator('#btn-preview').click(),
@@ -121,7 +123,8 @@ test.describe('Forskoðun shows its pictures (design three, IR-30)', () => {
   }) => {
     await loginAs(page, 'admin');
     await page.goto('/editor?book=efnafraedi-2e&chapter=1&module=m68664');
-    await expect(page.locator('#btn-preview')).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('#btn-tool-preview')).toBeVisible({ timeout: 15000 });
+    await openMenu(page, 'preview');
     await page.locator('#preview-track').selectOption('faithful');
     await page.locator('#btn-preview').click();
     await expect(page.locator('#preview-badge')).toHaveText(

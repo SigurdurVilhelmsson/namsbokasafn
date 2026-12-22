@@ -3,6 +3,7 @@ const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
 const { loginAs } = require('./helpers/auth');
+const { setFilter } = require('./helpers/toolbar');
 
 /**
  * IR-13 (Pass 1 design two, row 7): a row's formulas stand on a line under its English, each beside its code, drawn by the
@@ -240,8 +241,8 @@ test.describe('IR-13: formulas under the English', () => {
     await expect(wide).toHaveAttribute('tabindex', '0');
     await wide.evaluate((box) => box.setAttribute('data-first-drawing', ''));
     // A filter change draws the rows again.
-    await page.locator('#filter-type').selectOption('title');
-    await page.locator('#filter-type').selectOption('all');
+    await setFilter(page, 'type', 'title');
+    await setFilter(page, 'type', 'all');
     // The control: the row on the page now is a new one.
     await expect(tableRow).toHaveCount(1);
     await expect(tableRow.locator('[data-first-drawing]')).toHaveCount(0);

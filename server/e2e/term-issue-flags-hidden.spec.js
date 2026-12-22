@@ -2,6 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
 const { pressInRow } = require('./helpers/rows');
+const { openMenu } = require('./helpers/toolbar');
 
 /**
  * Register §C267, [USER]'s ruling of 2026-11-29 (option A): the segment editor does not show the term QA
@@ -143,6 +144,7 @@ for (const role of ['head-editor', 'admin']) {
     await openUnit(page);
 
     // Control: the box the list stood in is shown, with its other button.
+    await openMenu(page, 'manage');
     await expect(page.locator('#review-summary-panel')).toBeVisible();
     await expect(page.locator('#btn-repetition-report')).toBeVisible();
 
