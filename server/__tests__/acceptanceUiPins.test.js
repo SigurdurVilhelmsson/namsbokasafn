@@ -49,8 +49,9 @@ describe('acceptance UI pins', () => {
     expect(html).toContain('.segment-row.kbd-cursor');
   });
 
-  it('stats bar renders the accepted chip; progress counts acceptances', () => {
-    expect(clientJs).toContain('s.accepted');
+  // §C307 B1: the chip is a shortcut that counts the rows its filter shows (server/e2e/toolbar.spec.js drives it).
+  it('the count shortcuts offer the accepted rows; progress counts acceptances', () => {
+    expect(clientJs).toContain("{ word: 'staðfest', filter: 'status', value: 'accepted' }");
     expect(clientJs).toContain('moduleData.acceptances');
   });
 
