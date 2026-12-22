@@ -82,7 +82,7 @@ You can participate in discussions by adding comments on individual edits.
 
 After Pass 1 produces a faithful translation, Pass 2 adapts it for Icelandic students.
 
-**Localization is done by head editors and admins.** As an editor you will not see Aðlögun in the menu, and
+**Localization is done by head editors and admins.** As an editor you will not see Staðfærsla in the menu, and
 `/localization` sends you to the front page. The rest of this section is for head editors.
 
 ### Opening the Localization Editor

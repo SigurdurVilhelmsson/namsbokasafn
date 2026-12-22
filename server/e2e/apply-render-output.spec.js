@@ -322,7 +322,7 @@ async function startRun(page, ctl) {
 /** Back to the module list, then open the other unit, as an editor does, and wait until its apply panel has loaded. */
 async function switchToOtherUnit(page) {
   await page.locator('#btn-back').click();
-  const card = page.locator(`.module-card[title^="${OTHER_MODULE} "]`);
+  const card = page.locator(`.module-card[data-module-id="${OTHER_MODULE}"]`);
   await expect(card).toBeVisible({ timeout: 10000 });
   const background = Promise.all([
     page.waitForResponse((r) => r.url().endsWith(`${OTHER_URL}/terms`)),
@@ -340,7 +340,7 @@ async function switchToOtherUnit(page) {
  */
 async function reopenUnit(page, { waitForStatus = true } = {}) {
   await page.locator('#btn-back').click();
-  const card = page.locator(`.module-card[title^="${MODULE} "]`);
+  const card = page.locator(`.module-card[data-module-id="${MODULE}"]`);
   await expect(card).toBeVisible({ timeout: 10000 });
   const background = backgroundLoads(page);
   await card.click();

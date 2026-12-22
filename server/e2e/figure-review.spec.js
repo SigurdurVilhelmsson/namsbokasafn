@@ -186,7 +186,7 @@ async function openFixtureModule(page, moduleId, { figures = true } = {}) {
     .poll(() => chapterSelect.locator('option').count(), { timeout: 10000 })
     .toBeGreaterThan(1);
   await chapterSelect.selectOption('1');
-  await page.locator(`.module-card[title^="${moduleId}"]`).click();
+  await page.locator(`.module-card[data-module-id="${moduleId}"]`).click();
   await expect(page.locator('.segment-row').first()).toBeVisible({ timeout: 10000 });
   if (figures) await page.locator('#figure-review-section > summary').click();
 }

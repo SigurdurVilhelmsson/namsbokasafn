@@ -265,7 +265,7 @@ test.describe('§4c pipeline/apply controls are role-gated', () => {
       .poll(() => page.evaluate(() => sessionStorage.getItem('rolePreviewOverride')))
       .toBe('head-editor');
 
-    await page.locator(`.module-card[title^="${CHEM.module}"]`).click();
+    await page.locator(`.module-card[data-module-id="${CHEM.module}"]`).click();
     await expect(firstRow(page)).toBeVisible({ timeout: 10000 });
     await openMenu(page, 'manage');
     await expect(pipelinePanel(page)).toBeHidden();

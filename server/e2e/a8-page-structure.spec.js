@@ -5,8 +5,8 @@
  * - One main landmark. Each view carries `<main class="page-content">`, but layout.js puts its shell where that
  *   element was, so the page's content must sit in a `main` the shell builds. It holds the page's own content and
  *   not the menu.
- * - Headings never skip a level. The panels under a unit's title (Yfirlit yfirlesara, Ferill, Forskoðun, Vista
- *   samþykkt í skrár) are its sections. Which of them a reader sees depends on the role, so both roles are checked.
+ * - Headings never skip a level. The panels under a unit's title (Hugtök og endurtekningar, Ferill, Forskoðun,
+ *   Vista samþykkt í skrár) are its sections. Which of them a reader sees depends on the role, so both roles are checked.
  *   Since §C307 B1 they stand in the toolbar's menus, so each menu is opened.
  * - The pipeline panel's track list is named by its label.
  * - Heim (the home page): the menu's site name is the page's one h1, as on every page the layout draws, and
@@ -31,7 +31,7 @@ async function openUnit(page) {
     .first()
     .getAttribute('value');
   await chapterSelect.selectOption(firstCh);
-  await page.locator('.module-card[title^="m68667"]').click();
+  await page.locator('.module-card[data-module-id="m68667"]').click();
   await expect(page.locator('.segment-row').first()).toBeVisible({ timeout: 10000 });
   await expect(page.locator('#btn-tool-preview')).toBeVisible();
 }
@@ -55,7 +55,7 @@ const visibleHeadings = (page) =>
   );
 
 /** The unit's sections: the panels under its title. */
-const PANELS = ['Yfirlit yfirlesara', 'Ferill', 'Forskoðun', 'Vista samþykkt í skrár'];
+const PANELS = ['Hugtök og endurtekningar', 'Ferill', 'Forskoðun', 'Vista samþykkt í skrár'];
 
 /**
  * The level of each visible panel heading, in document order.

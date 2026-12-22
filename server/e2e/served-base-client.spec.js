@@ -554,7 +554,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     await page.locator('#book-select').selectOption(BOOK);
     await expect(page.locator('#chapter-select')).toBeEnabled({ timeout: 5000 });
     await page.locator('#chapter-select').selectOption(CHAPTER);
-    await page.locator(`.module-card[title^="${MODULE}"]`).first().click();
+    await page.locator(`.module-card[data-module-id="${MODULE}"]`).first().click();
     await expect(
       rowOf(page, target.segmentId).locator('.draft-notice[data-notice="DUPLICATE_ID"]')
     ).toBeVisible({

@@ -64,7 +64,7 @@ const rowOf = (page, segmentId) =>
   page.locator(`#segments-body tr[data-segment-id="${segmentId}"]`);
 
 /** The unit's card on the module list. @param {import('@playwright/test').Page} page */
-const moduleCard = (page) => page.locator(`.module-card[title^="${MODULE}"]`);
+const moduleCard = (page) => page.locator(`.module-card[data-module-id="${MODULE}"]`);
 
 /**
  * One block of one of the unit's figure cards, typed into and never saved. figure-review.spec.js saves other blocks
@@ -644,7 +644,7 @@ test.describe('§C218: unsaved text stays with the person who typed it', () => {
     if (backShown) await page.locator('#btn-back').click();
     await page.unroute('**/api/auth/me');
     const otherLoads = backgroundLoads(page, OTHER_MODULE_URL);
-    await page.locator(`.module-card[title^="${OTHER_MODULE}"]`).click();
+    await page.locator(`.module-card[data-module-id="${OTHER_MODULE}"]`).click();
     await otherLoads;
     await expect(page.locator('#segments-body tr').first()).toBeVisible({ timeout: 10000 });
 

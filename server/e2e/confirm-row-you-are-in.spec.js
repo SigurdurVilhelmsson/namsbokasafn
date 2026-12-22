@@ -722,7 +722,7 @@ test.describe('IR-04: Ctrl+Shift+Enter acts on the row you are in', () => {
     await expect(a.locator(ACCEPT)).toBeDisabled();
     await page.locator('#btn-back').click(); // a text whose save is on its way is not lost: Back asks nothing
     const background = backgroundLoads(page, OTHER_URL);
-    await page.locator(`.module-card[title^="${OTHER_MODULE}"]`).click();
+    await page.locator(`.module-card[data-module-id="${OTHER_MODULE}"]`).click();
     await background;
     const buttons = page.locator(`#segments-body ${ACCEPT}`);
     expect(await buttons.count()).toBeGreaterThan(0);

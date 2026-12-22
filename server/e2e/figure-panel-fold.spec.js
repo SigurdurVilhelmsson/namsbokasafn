@@ -302,7 +302,7 @@ test('the fold stays open through a save and a reload of the unit, and closes wh
     );
   await page.getByRole('button', { name: 'Til baka' }).click();
   answered = again();
-  await page.locator(`.module-card[title^="${FIXTURE.module}"]`).click();
+  await page.locator(`.module-card[data-module-id="${FIXTURE.module}"]`).click();
   await answered;
   await expect(
     page.locator('[data-figure-card]:not([data-e2e-before-leave])').first()
