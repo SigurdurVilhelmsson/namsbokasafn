@@ -1563,7 +1563,7 @@
         align-items: center;
         gap: 0.5rem;
       }
-      .review-summary-head h4 {
+      .review-summary-head h3 {
         margin: 0;
         font-size: var(--text-sm);
       }
@@ -1796,7 +1796,7 @@
         border-radius: var(--radius-md);
       }
 
-      .pipeline-panel h4 {
+      .pipeline-panel h3 {
         margin: 0 0 var(--spacing-sm) 0;
         font-size: var(--text-base);
         font-family: var(--font-heading);
@@ -1877,7 +1877,7 @@
         border-radius: var(--radius-md);
       }
 
-      .apply-panel h4 {
+      .apply-panel h3 {
         margin: 0 0 var(--spacing-sm) 0;
         font-size: var(--text-base);
         font-family: var(--font-heading);
@@ -2315,7 +2315,7 @@
         <!-- Review summary (HEAD_EDITOR only): terminology violations + repeated sentences -->
         <div class="review-summary-panel" id="review-summary-panel" style="display: none">
           <div class="review-summary-head">
-            <h4>Yfirlit yfirlesara</h4>
+            <h3>Yfirlit yfirlesara</h3>
             <div style="display: flex; gap: 0.4rem">
               <button
                 class="btn btn-secondary btn-sm"
@@ -2332,13 +2332,13 @@
 
         <!-- Pipeline Panel (HEAD_EDITOR only) -->
         <div class="pipeline-panel" id="pipeline-panel" style="display: none">
-          <h4
+          <h3
             title="Setur þýðingar inn í CNXML skrár (inject) og breytir í HTML (render) til birtingar á vef"
           >
             Ferill (innsetja &#8594; birta)
-          </h4>
+          </h3>
           <div class="pipeline-controls">
-            <label>Rás:</label>
+            <label for="pipeline-track">Rás:</label>
             <select id="pipeline-track">
               <option value="faithful">Bein þýðing (faithful)</option>
               <option value="mt-preview">MT forskoðun</option>
@@ -2372,7 +2372,7 @@
               margin-bottom: var(--spacing-sm);
             "
           >
-            <h4 style="margin: 0">Forskoðun</h4>
+            <h3 style="margin: 0; font-size: var(--text-md)">Forskoðun</h3>
             <button
               class="btn btn-secondary btn-sm"
               id="btn-preview"
@@ -2408,7 +2408,7 @@
 
         <!-- Apply Panel (HEAD_EDITOR only) -->
         <div class="apply-panel" id="apply-panel" style="display: none">
-          <h4>Vista samþykkt í skrár</h4>
+          <h3>Vista samþykkt í skrár</h3>
           <div class="apply-controls">
             <span class="apply-status" id="apply-status">Hleður...</span>
             <button
