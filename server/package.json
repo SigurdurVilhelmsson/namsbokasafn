@@ -49,7 +49,7 @@
   "author": "Sigurður E. Vilhelmsson",
   "license": "SEE LICENSE FILE",
   "devDependencies": {
-    "@playwright/test": "^1.66.0"
+    "@playwright/test": "^1.66.1"
   },
   "allowScripts": {
     "better-sqlite3": true
