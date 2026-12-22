@@ -116,8 +116,8 @@ The segment editor (**Ritill**) is where you will spend most of your time. It di
 ### Selecting a Module
 
 1. Navigate to **Ritill** in the sidebar
-2. Select a **book** (_Bók_, e.g. "Efnafræði 2e" for Chemistry)
-3. Select a **chapter** (_Kafli_)
+2. Click your chapter under **Kaflarnir þínir** (your chapters). It holds the chapters assigned to you, and does not appear when there are none
+3. To open another chapter, select a **book** (_Bók_, e.g. "Efnafræði 2e" for Chemistry) and a **chapter** (_Kafli_) under **Allir kaflar** (all chapters)
 4. You will see the modules in the chapter (_Einingar í kafla_) — click one to start editing
 
 ![Segment editor — selecting a module](screenshots/03-editor-select.png)

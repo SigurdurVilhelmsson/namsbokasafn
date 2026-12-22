@@ -131,6 +131,31 @@ describe('the chapters assigned to the reader (HM-01)', () => {
   });
 });
 
+describe("GET /chapters: the same list, for the editor's chapter picker (§C307 B7)", () => {
+  const ask = (headers) => fetch(`${base}/api/my-work/chapters`, { headers });
+  const as = (person) => ({
+    cookie: `auth_token=${createToken({ ...person, name: person.username, books: [] })}`,
+  });
+
+  it('is what Heim lists', async () => {
+    const res = await ask(as(EDITOR));
+    expect(res.status).toBe(200);
+    const { chapters } = await res.json();
+    expect(chapters).toHaveLength(2); // control: two empty lists would agree as well
+    expect(chapters).toEqual((await today(EDITOR)).assignedChapters);
+  });
+
+  it('is empty for a session with no account row, and creates none', async () => {
+    const guest = { id: 'p-no-row', username: 'gestur@skoli.example', role: 'viewer' };
+    expect(await (await ask(as(guest))).json()).toEqual({ chapters: [] });
+    expect(require('../services/userService').findByProviderId(guest.id)).toBeFalsy();
+  });
+
+  it('refuses a request that is not signed in', async () => {
+    expect((await ask({})).status).toBe(401);
+  });
+});
+
 describe('a question and a rejection are two kinds (HM-03), and each opens its row (HM-04)', () => {
   it('a discussion is a question, and a rejection is a rejection', async () => {
     const data = await today(EDITOR);

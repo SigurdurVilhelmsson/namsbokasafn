@@ -116,8 +116,8 @@ Stikan vinstra megin er aðalleiðsögnin þín. Hlutar sem sjást fara eftir hl
 ### Velja einingu
 
 1. Farðu í **Ritil** á hliðarstikunni
-2. Veldu **bók** (_Bók_, t.d. „Efnafræði 2e“ fyrir Chemistry)
-3. Veldu **kafla** (_Kafli_)
+2. Smelltu á kaflann þinn undir **Kaflarnir þínir**. Þar eru kaflarnir sem þér hefur verið úthlutað; listinn birtist ekki ef þeir eru engir
+3. Ef þú vilt opna annan kafla skaltu velja **bók** (_Bók_, t.d. „Efnafræði 2e“ fyrir Chemistry) og **kafla** (_Kafli_) undir **Allir kaflar**
 4. Þú sérð einingarnar í kaflanum (_Einingar í kafla_) — smelltu á eina til að hefja vinnu
 
 ![Ritill — velja einingu](screenshots/03-editor-select.png)

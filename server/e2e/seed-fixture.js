@@ -238,7 +238,8 @@ try {
   }
 
   // The editor of server/e2e/front-page.spec.js (Heim lists a member's chapters, interface audit 2026-11-13,
-  // HM-01): efnafraedi-2e chapter 5, which that spec owns. It only reads Heim, so it opens no module.
+  // HM-01): efnafraedi-2e chapter 5, which that spec owns. It only reads Heim, so it opens no module. b7-chapter-picker.spec.js signs in as
+  // the same editor and lists the chapter's units, which opens none either.
   const heimEditor = Number(
     addAssignEditor.run('90301', 'e2e-heim-editor', 'E2E Heim Editor').lastInsertRowid
   );

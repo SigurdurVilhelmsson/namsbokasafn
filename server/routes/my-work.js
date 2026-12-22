@@ -6,6 +6,7 @@
  *
  * Endpoints:
  *   GET /api/my-work          Get all work items for current user
+ *   GET /api/my-work/chapters The chapters assigned to the current user
  *   GET /api/my-work/summary  Get summary counts
  */
 
@@ -449,6 +450,14 @@ router.get('/today', requireAuth, (req, res) => {
       message: err.message,
     });
   }
+});
+
+/**
+ * GET /api/my-work/chapters
+ * The chapters assigned to the reader, as Heim lists them: the editor's chapter picker shows them first (§C307 B7).
+ */
+router.get('/chapters', requireAuth, (req, res) => {
+  res.json({ chapters: getAssignedChapters(req.user) });
 });
 
 /**
