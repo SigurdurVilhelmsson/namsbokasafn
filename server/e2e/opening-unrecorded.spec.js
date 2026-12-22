@@ -219,7 +219,7 @@ async function reopen(page) {
     const recovery = [1, 2, 3].some((n) => d.message() === UI.confirm.draftRecovery(n));
     (recovery ? d.accept() : d.dismiss()).catch(() => {});
   });
-  await page.locator('.module-card[title^="m68664"]').click();
+  await page.locator('.module-card[data-module-id="m68664"]').click();
   await background;
   return asked;
 }
@@ -337,7 +337,9 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
     expect(res.ok()).toBe(true);
     const segmentId = (await res.json()).segments[0].segmentId;
     await page.goto('/editor?book=efnafraedi-2e&chapter=1');
-    await expect(page.locator('.module-card[title^="m68664"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('.module-card[data-module-id="m68664"]')).toBeVisible({
+      timeout: 10000,
+    });
     // What Back leaves when it held a refused save's text (PR1 Task 19: clearDraft, then writeDraft(kept)): that
     // text, under this tab's key for the unit. The catch's saveDraft, run with nothing dirty or held, would remove
     // exactly this key, which is why a first load skips the branch (plan decision 13).
@@ -366,7 +368,7 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
       d.accept().catch(() => {});
     };
     page.on('dialog', acceptAll);
-    await page.locator('.module-card[title^="m68664"]').click();
+    await page.locator('.module-card[data-module-id="m68664"]').click();
     await expect.poll(() => errorNotices(page)).toEqual([UI.segmentEditor.openingUnrecorded]);
     expect(asked).toEqual([]); // the notice is in the page: no dialog opened
     page.off('dialog', acceptAll);
@@ -384,7 +386,7 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
       d.dismiss().catch(() => {}); // a background re-render's closePanels, declined: the pane stays
     };
     page.on('dialog', keepPanes);
-    await page.locator('.module-card[title^="m68664"]').click();
+    await page.locator('.module-card[data-module-id="m68664"]').click();
     await background;
     await expect(
       page.locator(`#segments-body tr[data-segment-id="${segmentId}"] textarea`)
@@ -444,7 +446,7 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
       (dialogs.length === 1 ? dlg.accept() : dlg.dismiss()).catch(() => {});
     };
     page.on('dialog', answer);
-    await page.locator('.module-card[title^="m68664"]').click();
+    await page.locator('.module-card[data-module-id="m68664"]').click();
     await background;
     await expect.poll(() => dialogs[0]).toBe(UI.confirm.draftRecovery(1));
     await expect(page.locator('.edit-panel.active textarea').first()).toHaveValue(typed);
@@ -650,7 +652,7 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
       page.waitForResponse((r) => r.url().endsWith('/efnafraedi-2e/1/m68663/terms')),
       page.waitForResponse((r) => r.url().endsWith('/efnafraedi-2e/1/m68663/repetitions')),
     ]);
-    await page.locator('.module-card[title^="m68663"]').click();
+    await page.locator('.module-card[data-module-id="m68663"]').click();
     await expect(page.locator('#editor-container')).toBeVisible({ timeout: 10000 });
     await background;
     // Control: a text typed in the other unit IS written under its key within one draft-timer period, so a text of
@@ -741,7 +743,7 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
       page.waitForResponse((r) => r.url().endsWith('/efnafraedi-2e/1/m68663/terms')),
       page.waitForResponse((r) => r.url().endsWith('/efnafraedi-2e/1/m68663/repetitions')),
     ]);
-    await page.locator('.module-card[title^="m68663"]').click();
+    await page.locator('.module-card[data-module-id="m68663"]').click();
     await expect(page.locator('#editor-container')).toBeVisible({ timeout: 10000 });
     await background;
     // Control: a text typed in the other unit IS written under its key within one draft-timer period.

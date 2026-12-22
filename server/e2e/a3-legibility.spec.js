@@ -21,7 +21,7 @@ async function openUnit(page) {
     .first()
     .getAttribute('value');
   await chapterSelect.selectOption(firstCh);
-  await page.locator('.module-card[title^="m68667"]').click();
+  await page.locator('.module-card[data-module-id="m68667"]').click();
   await expect(page.locator('.segment-row').first()).toBeVisible({ timeout: 10000 });
 }
 

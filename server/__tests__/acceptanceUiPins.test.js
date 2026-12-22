@@ -19,7 +19,8 @@ const gitattributes = readFileSync(join(serverDir, '..', '.gitattributes'), 'utf
 
 describe('acceptance UI pins', () => {
   it('ui-strings carries the acceptance vocabulary (spec §3)', () => {
-    expect(strings).toContain('Staðfesta MT');
+    expect(strings).toContain("acceptButton: 'Staðfesta',");
+    expect(strings).not.toMatch(/Staðfesta (MT|upphafstexta)/);
     expect(strings).toContain('acceptance: {');
   });
 

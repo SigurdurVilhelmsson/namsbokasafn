@@ -2473,7 +2473,7 @@
                   <input
                     type="text"
                     id="concordance-q"
-                    placeholder="Samhengisleit — leitaðu í fyrri samþykktum þýðingum…"
+                    placeholder="Leita í fyrri þýðingum…"
                     autocomplete="off"
                   />
                   <button class="btn btn-secondary btn-sm" id="btn-concordance">Leita</button>
@@ -2584,7 +2584,7 @@
                     aria-label="Útgáfa til forskoðunar"
                     style="font-size: var(--text-xs); padding: 2px 4px"
                   >
-                    <option value="mt-preview">MT</option>
+                    <option value="mt-preview">Vélþýðing</option>
                     <option value="faithful">Bein þýðing</option>
                   </select>
                   <span
@@ -2610,7 +2610,7 @@
               <!-- Review summary (HEAD_EDITOR only): terminology violations + repeated sentences -->
               <div class="review-summary-panel" id="review-summary-panel" style="display: none">
                 <div class="review-summary-head">
-                  <h3>Yfirlit yfirlesara</h3>
+                  <h3>Hugtök og endurtekningar</h3>
                   <div style="display: flex; gap: 0.4rem">
                     <button
                       class="btn btn-secondary btn-sm"
@@ -2767,7 +2767,7 @@
           <!--
           One line until it is opened (design 2026-12-12). It is hidden with `visibility`, never `display`, so its
           space is kept free from the start: a line that arrived with the figures would push the rows down under the
-          pointer, and turn a click on "Breyta" into one on "Staðfesta upphafstexta". The heading's text comes from
+          pointer, and turn a click on "Breyta" into one on "Staðfesta". The heading's text comes from
           renderFigureCards; the one here only gives the hidden line its height.
         -->
           <details class="figure-review" id="figure-review-section" style="visibility: hidden">

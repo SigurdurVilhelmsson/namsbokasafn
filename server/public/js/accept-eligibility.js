@@ -1,7 +1,7 @@
 /**
  * Accept-eligibility for "Staðfesta vélþýðingu" (MTA-R3).
  *
- * Single source of truth for the CLIENT half of the rule: the "Staðfesta MT"
+ * Single source of truth for the CLIENT half of the rule: the "Staðfesta"
  * button gate and the Óyfirfarnir facet both call it, so they can no longer
  * drift apart. The SERVER remains authoritative — POST …/accept is directly
  * reachable, so acceptanceService.acceptSegment enforces the same rule in SQL

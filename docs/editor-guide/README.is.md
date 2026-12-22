@@ -93,7 +93,7 @@ Stikan vinstra megin er aðalleiðsögnin þín. Hlutar sem sjást fara eftir hl
 **Yfirlesarar, aðalritstjórar og stjórnendur sjá einnig hlutann Yfirlestur:**
 
 - **Yfirlestrar** — Listi yfir einingar þar sem breytingar bíða ákvörðunar (bók, kafli, hluti, fjöldi og elsta breyting), elstu fyrst; hver opnast síuð á þær breytingar
-- **Aðlögun** — Staðfærsluritillinn fyrir yfirferð 2 (aðeins aðalritstjórar og stjórnendur)
+- **Staðfærsla** — Staðfærsluritillinn fyrir yfirferð 2 (aðeins aðalritstjórar og stjórnendur)
 
 **Aðalritstjórar og stjórnendur sjá einnig hlutann Stjórnun:**
 
@@ -140,9 +140,8 @@ texta þú ert að ritstýra:
 | **Upphafstexti, yfirfarinn af gervigreind** | Vélþýðingu sem gervigreind hefur farið yfir; ritillinn kallar hana _upphafstexta_. Vélþýðingin sjálf er geymd óbreytt undir |
 | **Ritstýrt — bein þýðing**                  | Trúa þýðingu sem var þegar samþykkt í fyrri yfirferð                                                                        |
 
-Þegar heimildin er _upphafstexti_ fylgja heiti ritilsins henni. Staðfestingarhnappurinn heitir þá
-**✓ Staðfesta upphafstexta** í stað **✓ Staðfesta MT**, og skilaboð hans tala um
-_upphafstextann_.
+Þegar heimildin er _upphafstexti_ fylgja skilaboð ritilsins henni: þau tala um _upphafstextann_ í stað
+vélþýðingarinnar. Staðfestingarhnappurinn heitir **✓ Staðfesta** í báðum tilvikum.
 
 **Merkingarflögg.** Þar sem yfirferð gervigreindarinnar breytti merkingu textabúts sýnir hann:
 „⚠ Gervigreindin breytti merkingu þessa bútar. Berðu hann saman við enska textann.“ Smelltu á
@@ -160,13 +159,13 @@ Eftir að smellt er á einingu hleður ritillinn öllum textabútum hennar inn �
 
 - **Enska (frumtexti):** Enskur frumtexti (ekki hægt að breyta)
 - **Íslenska (þýðing):** Íslensk þýðing
-- Undir íslenska textanum er staða textabútsins og hnapparnir **✓ Staðfesta MT** og **Breyta**. Hnapparnir birtast þegar þú bendir á línuna eða ferð í hana með lyklaborðinu; á snertiskjá sjást þeir alltaf
+- Undir íslenska textanum er staða textabútsins og hnapparnir **✓ Staðfesta** og **Breyta**. Hnapparnir birtast þegar þú bendir á línuna eða ferð í hana með lyklaborðinu; á snertiskjá sjást þeir alltaf
 
 Undir **Flýtilyklar** fyrir ofan töfluna er stutt yfirlit yfir lyklana.
 
 Stikan efst sýnir heiti einingarinnar, hve margir textabútar eru eftir (_N af M eftir_) og hvort eitthvað er óvistað. Hún helst á sínum stað þegar þú flettir, nema í litlum glugga eða síma. Á henni eru hnapparnir:
 
-- **Leita** — hugtakaleit og samhengisleit
+- **Leita** — hugtakaleit og leit í fyrri þýðingum
 - **Sía** — hvað á að sýna (_Sýna_), staða (_Staða_: óbreyttir, óyfirfarnir, breyttir, samþykktir, staðfestir, hafnaðir, í umræðu) og flokkur (_Flokkur_). Þar eru líka flýtihnappar með fjölda, til dæmis _3 bíða_; smelltu á einn til að sjá aðeins þá textabúta. Þegar sía er virk sýnir hnappurinn það, til dæmis _Sía (1)_, og **Sýna alla búta** tekur síurnar af
 - **Forskoða** — forskoðun einingarinnar
 - **Umsjón** — aðeins fyrir aðalritstjóra og stjórnendur
@@ -189,7 +188,7 @@ Stikan efst sýnir heiti einingarinnar, hve margir textabútar eru eftir (_N af 
 > drög á nokkurra sekúndna fresti, svo hægt er að endurheimta þau ef flipanum er lokað, en
 > enginn annar sér þau.
 
-**Ef textinn er þegar réttur** skaltu smella á **✓ Staðfesta MT** (eða **✓ Staðfesta upphafstexta**) í stað þess að breyta. Þá telst textabúturinn yfirfarinn; hægt er að afturkalla það.
+**Ef textinn er þegar réttur** skaltu smella á **✓ Staðfesta** í stað þess að breyta. Þá telst textabúturinn yfirfarinn; hægt er að afturkalla það.
 
 **Flýtilyklar** (á Mac er Cmd notað í stað Ctrl):
 
@@ -226,7 +225,7 @@ eins og hverja aðra breytingu.
 **Fleiri hjálpartæki í ritlinum:**
 
 - **Hugtakaleit** (_Fletta upp hugtaki…_, undir **Leita**) — flettu upp hugtaki í orðasafni bókarinnar án þess að fara af síðunni, og smelltu á niðurstöðu til að setja íslenska orðið inn í opna textareitinn (Ctrl+Z tekur það út aftur); sé enginn textareitur opinn er orðið afritað í staðinn (sjá [Orðasafn í Ritli](#orðasafn-í-ritli))
-- **Samhengisleit** (undir **Leita**) — leitaðu í áður samþykktum þýðingum
+- **Leit í fyrri þýðingum** (_Leita í fyrri þýðingum…_, undir **Leita**) — sjáðu hvernig svipað orðalag var þýtt áður, í samþykktum þýðingum
 - **Þegar samþykkt í …** — sami texti hefur þegar verið samþykktur annars staðar; **Nota þessa þýðingu** endurnýtir hann
 - **Beita víðar** (undir **Meira** í opnum textabút) — beittu þýðingunni þinni á eins textabúta annars staðar í bókinni, en aðeins í köflum sem þú ritstýrir (spurningin nefnir kaflana)
 - **Forskoðun** (undir **Forskoða**) — sjáðu hvernig einingin mun líta út fyrir lesendur. Forskoðun sýnir textann eins og hann var síðast undirbúinn fyrir vefinn. Breytingar sem þú hefur vistað sjást ekki þar fyrr en þær hafa verið færðar í skrár. Æfingar, samantekt og lykiljöfnur sjást ekki í forskoðun.
@@ -283,11 +282,11 @@ við textann sem nú er birtur. Hnappurinn **Nota þessa þýðingu** setur þau
 
 ## 4. Yfirferð 2: Staðfærsluritill
 
-Eftir að yfirferð 1 skilar af sér nákvæmri þýðingu er hún aðlöguð fyrir íslenska nemendur í yfirferð 2. Þetta er sérstakur ritill sem er hannaður fyrir menningarlega aðlögun. Hann er opnaður úr **Aðlögun** á hliðarstikunni (aðalritstjórar og stjórnendur). Einingu er aðeins hægt að staðfæra þegar samþykkt nákvæm þýðing hennar er til.
+Eftir að yfirferð 1 skilar af sér nákvæmri þýðingu er hún aðlöguð fyrir íslenska nemendur í yfirferð 2. Þetta er sérstakur ritill sem er hannaður fyrir menningarlega aðlögun. Hann er opnaður úr **Staðfærslu** á hliðarstikunni (aðalritstjórar og stjórnendur). Einingu er aðeins hægt að staðfæra þegar samþykkt nákvæm þýðing hennar er til.
 
 ### Opna staðfærsluritilinn
 
-1. Farðu í **Aðlögun** á hliðarstikunni
+1. Farðu í **Staðfærslu** á hliðarstikunni
 2. Veldu bók og kafla
 3. Smelltu á einingu til að byrja
 
@@ -306,7 +305,7 @@ Staðfærsluritillinn hefur tvo flipa efst:
 
 - **Enska (viðmið):** Enskur frumtexti (tilvísun)
 - **Trú þýðing (Pass 1):** Nákvæm íslensk þýðing úr yfirferð 1 (skrifvarin, með hnappinum **Afrita**)
-- **Staðfært (Pass 2):** Staðfærð útgáfa (breytanleg)
+- **Staðfært:** Staðfærð útgáfa (breytanleg)
 
 ### Tegundir staðfæringar
 
@@ -447,7 +446,7 @@ Síðan **Ábendingar** er opið eyðublað — engin innskráning nauðsynleg �
 
 ### „Textinn sem ég fékk er þegar réttur“
 
-Smelltu á **✓ Staðfesta MT** (eða **✓ Staðfesta upphafstexta**) svo textabúturinn teljist yfirfarinn.
+Smelltu á **✓ Staðfesta** svo textabúturinn teljist yfirfarinn.
 
 ### „Ég get ekki vistað“
 
@@ -484,7 +483,7 @@ Ef eining opnast ekki og ritillinn segir „Texti gervigreindar fyrir þessa ein
 | Breyta þýðingum (yfirferð 1)        | **Ritill**                                          |
 | Merkja einingu sem lokið            | **Merkja sem lokið** í **Ritli**                    |
 | Sjá breytingar sem bíða yfirlestrar | **Yfirlestrar**                                     |
-| Staðfæra efni (yfirferð 2)          | **Aðlögun** — aðalritstjórar og stjórnendur         |
+| Staðfæra efni (yfirferð 2)          | **Staðfærsla** — aðalritstjórar og stjórnendur      |
 | Fletta upp hugtökum                 | _Fletta upp hugtaki…_ í **Ritli**, eða **Orðasafn** |
 | Ákveða hugtök bókar                 | **Orðasafn bókar** — aðalritstjórar og stjórnendur  |
 | Úthluta köflum                      | **Úthlutanir** — aðalritstjórar og stjórnendur      |

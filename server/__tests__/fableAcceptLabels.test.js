@@ -21,7 +21,7 @@ describe('the approved Fable-unit labels, byte for byte', () => {
   const F = UI.fableLabels;
 
   it('the accept button and its tooltip', () => {
-    expect(F.acceptButton).toBe('Staðfesta upphafstexta');
+    expect(F.acceptButton).toBe('Staðfesta');
     expect(F.acceptTooltip).toBe(
       'Staðfesta að upphafstextinn sé réttur eins og hann er (Ctrl+Shift+Enter)'
     );
@@ -37,11 +37,11 @@ describe('the approved Fable-unit labels, byte for byte', () => {
   it('the rows-still-waiting notice ends with the new button name, with number agreement kept', () => {
     expect(F.noneLeftContested(1)).toBe(
       'Engir ósnertir bútar eftir — 1 bútur með fyrri breytingu bíður staðfestingar. ' +
-        'Smelltu á „Staðfesta upphafstexta" í þeim röðum.'
+        'Smelltu á „Staðfesta" í þeim röðum.'
     );
     expect(F.noneLeftContested(3)).toBe(
       'Engir ósnertir bútar eftir — 3 bútar með fyrri breytingu bíða staðfestingar. ' +
-        'Smelltu á „Staðfesta upphafstexta" í þeim röðum.'
+        'Smelltu á „Staðfesta" í þeim röðum.'
     );
     expect(F.noneLeftContested(11)).toContain('11 bútar með fyrri breytingu bíða');
     expect(F.noneLeftContested(21)).toContain('21 bútur með fyrri breytingu bíður');
@@ -75,16 +75,16 @@ describe('the unchanged-text notices, in the wording [USER] approved on 2026-12-
       'Textinn er óbreyttur — engin breyting er vistuð. ' +
         'Flokkur/athugasemd fylgja ekki með staðfestingu, aðeins með breytingu á textanum.\n\n' +
         'Ef upphafstextinn er réttur eins og hann er, taktu flokkinn og athugasemdina út og ' +
-        'notaðu svo „Staðfesta upphafstexta".'
+        'notaðu svo „Staðfesta".'
     );
   });
 
-  it('on an MT unit, the same notice names the MT button', () => {
+  it('on an MT unit, the same notice names the same button', () => {
     expect(UI.acceptance.unchangedNothingSaved).toBe(
       'Textinn er óbreyttur — engin breyting er vistuð. ' +
         'Flokkur/athugasemd fylgja ekki með staðfestingu, aðeins með breytingu á textanum.\n\n' +
         'Ef vélþýðingin er rétt eins og hún er, taktu flokkinn og athugasemdina út og ' +
-        'notaðu svo „Staðfesta MT".'
+        'notaðu svo „Staðfesta".'
     );
   });
 
@@ -103,7 +103,7 @@ describe('the unchanged-text notices, in the wording [USER] approved on 2026-12-
 
 describe('the MT wording other books show is unchanged (control)', () => {
   it('keeps every MT string', () => {
-    expect(UI.acceptance.acceptButton).toBe('Staðfesta MT');
+    expect(UI.acceptance.acceptButton).toBe('Staðfesta');
     expect(UI.acceptance.acceptTooltip).toBe(
       'Staðfesta að vélþýðingin sé rétt eins og hún er (Ctrl+Shift+Enter)'
     );
@@ -112,7 +112,7 @@ describe('the MT wording other books show is unchanged (control)', () => {
     );
     expect(UI.acceptance.noneLeftContested(2)).toBe(
       'Engir ósnertir bútar eftir — 2 bútar með fyrri breytingu bíða staðfestingar. ' +
-        'Smelltu á „Staðfesta MT" í þeim röðum.'
+        'Smelltu á „Staðfesta" í þeim röðum.'
     );
     expect(UI.segmentEditor.revertTooltip).toBe(
       'Endurstilla bútinn í síðast vistaða útgáfu (eða vélþýðingu)'

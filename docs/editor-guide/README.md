@@ -93,7 +93,7 @@ The sidebar on the left is your main navigation. The sections visible depend on 
 **Editors, head editors and admins also see a Yfirlestur (Review) section:**
 
 - **Yfirlestrar** (Reviews) — A list of the modules with edits waiting for a decision (book, chapter, section, how many, the oldest), oldest first; each opens the module filtered to those edits
-- **Aðlögun** (Localization) — The localization editor for Pass 2 (head editors and admins only)
+- **Staðfærsla** (Localization) — The localization editor for Pass 2 (head editors and admins only)
 
 **Head editors and admins also see a Stjórnun (Administration) section:**
 
@@ -140,9 +140,8 @@ text you are editing:
 | **Upphafstexti, yfirfarinn af gervigreind** | Machine translation that an AI has reviewed, which the editor calls _upphafstexti_. The machine translation itself is kept unchanged underneath |
 | **Ritstýrt — bein þýðing**                  | A faithful translation already approved in an earlier review                                                                                    |
 
-When the source is _upphafstexti_, the editor's labels follow it. The confirm button reads
-**✓ Staðfesta upphafstexta** instead of **✓ Staðfesta MT**, and its messages refer to the
-_upphafstexti_.
+When the source is _upphafstexti_, the editor's messages follow it: they refer to the _upphafstexti_
+instead of the machine translation. The confirm button reads **✓ Staðfesta** (Confirm) in both cases.
 
 **Meaning flags.** Where the AI review changed what a segment means, the segment shows:
 „⚠ Gervigreindin breytti merkingu þessa bútar. Berðu hann saman við enska textann.“ Click
@@ -160,13 +159,13 @@ After clicking a module, the editor loads all segments in a table:
 
 - **Enska (frumtexti):** English source text (read-only)
 - **Íslenska (þýðing):** Icelandic translation
-- Under the Icelandic text are the segment's status and the buttons **✓ Staðfesta MT** (confirm) and **Breyta** (edit). The buttons appear when you point at the row or reach it with the keyboard; on a touch screen they always show
+- Under the Icelandic text are the segment's status and the buttons **✓ Staðfesta** (confirm) and **Breyta** (edit). The buttons appear when you point at the row or reach it with the keyboard; on a touch screen they always show
 
 **Flýtilyklar** (keyboard shortcuts) above the table has a short list of the keys.
 
 The toolbar at the top shows the module's title, how many segments are left (_N af M eftir_, N of M left) and whether anything is unsaved. It stays in place as you scroll, except in a small window or on a phone. Its buttons:
 
-- **Leita** (Search) — the term lookup and the context search
+- **Leita** (Search) — the term lookup and the search of earlier translations
 - **Sía** (Filter) — by what to show (_Sýna_), by status (_Staða_: unchanged, unreviewed, edited, approved, confirmed, rejected, in discussion) and by category (_Flokkur_). It also has shortcuts with counts, such as _3 bíða_ (3 waiting); click one to see only those segments. While a filter is on, the button says so, for example _Sía (1)_, and **Sýna alla búta** (Show all segments) turns the filters off
 - **Forskoða** (Preview) — preview the module
 - **Umsjón** (Management) — head editors and admins only
@@ -188,7 +187,7 @@ The toolbar at the top shows the module's title, how many segments are left (_N 
 > **Saving:** your edit reaches the server only when you save it. Until then the browser keeps a
 > local draft every few seconds, so a closed tab can be recovered, but nobody else sees it.
 
-**If the starting text is already right**, click **✓ Staðfesta MT** (or **✓ Staðfesta upphafstexta**) instead of editing. It marks the segment as checked; you can undo it.
+**If the starting text is already right**, click **✓ Staðfesta** instead of editing. It marks the segment as checked; you can undo it.
 
 **Keyboard shortcuts** (on a Mac, Cmd instead of Ctrl):
 
@@ -225,7 +224,7 @@ like any other change.
 **Other help in the editor:**
 
 - **Term lookup** (_Fletta upp hugtaki…_, under **Leita**) — look up a term in the book's glossary without leaving the page, and click a result to insert the Icelandic word into the open edit box (Ctrl+Z takes it out again); with no box open, the word is copied instead (see [Terminology in Ritill](#terminology-in-ritill))
-- **Samhengisleit** (context search, under **Leita**) — search earlier approved translations
+- **Search of earlier translations** (_Leita í fyrri þýðingum…_, under **Leita**) — see how similar wording was translated before, in approved translations
 - **Þegar samþykkt í …** — the same text was already approved elsewhere; **Nota þessa þýðingu** reuses it
 - **Beita víðar** (under **Meira** in an open segment) — apply your translation to identical segments in the book, only in chapters you hold (the question names them)
 - **Forskoðun** (Preview, under **Forskoða**) — see how the module will look to readers. The preview shows the text as it was last prepared for the web. Changes you have saved show there only once they have been written to files. Exercises, the summary and the key equations are not shown in the preview.
@@ -284,11 +283,11 @@ would clear the note.
 
 ## 4. Pass 2: Localization Editor
 
-After Pass 1 produces a faithful translation, Pass 2 adapts it for Icelandic students. This is a separate editor designed for cultural adaptation, opened from **Aðlögun** in the sidebar (head editors and admins). A module can be localized only once it has an approved faithful translation.
+After Pass 1 produces a faithful translation, Pass 2 adapts it for Icelandic students. This is a separate editor designed for cultural adaptation, opened from **Staðfærsla** in the sidebar (head editors and admins). A module can be localized only once it has an approved faithful translation.
 
 ### Opening the Localization Editor
 
-1. Navigate to **Aðlögun** in the sidebar
+1. Navigate to **Staðfærsla** in the sidebar
 2. Select a book and chapter
 3. Click a module to start
 
@@ -307,7 +306,7 @@ When a module is loaded, the editor shows three columns:
 
 - **Enska (viðmið):** English source (reference)
 - **Trú þýðing (Pass 1):** Faithful Icelandic translation (read-only, with an **Afrita** (Copy) button)
-- **Staðfært (Pass 2):** Localized version (editable)
+- **Staðfært:** Localized version (editable)
 
 ### Types of Localization
 
@@ -448,7 +447,7 @@ That is expected! Your job is to fix it. Do not hesitate to rewrite entire sente
 
 ### "The starting text is already right"
 
-Click **✓ Staðfesta MT** (or **✓ Staðfesta upphafstexta**) so the segment counts as checked.
+Click **✓ Staðfesta** so the segment counts as checked.
 
 ### "I can't save"
 
@@ -485,7 +484,7 @@ If a module will not open and the editor says „Texti gervigreindar fyrir þess
 | Edit translations (Pass 1) | **Ritill** (Editor)                                                |
 | Mark a module as done      | **Merkja sem lokið** in **Ritill**                                 |
 | See edits awaiting review  | **Yfirlestrar** (Reviews)                                          |
-| Localize content (Pass 2)  | **Aðlögun** (Localization) — head editors and admins               |
+| Localize content (Pass 2)  | **Staðfærsla** (Localization) — head editors and admins            |
 | Look up terms              | _Fletta upp hugtaki…_ in **Ritill**, or **Orðasafn** (Terminology) |
 | Set a book's terms         | **Orðasafn bókar** — head editors and admins                       |
 | Assign chapters            | **Úthlutanir** (Assignments) — head editors and admins             |

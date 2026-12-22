@@ -62,7 +62,7 @@ async function navigateToFirstModule(page) {
   await expect(firstCard).toBeVisible({ timeout: 10000 });
 
   // Find and click the card for the pinned MODULE (title starts with the module ID)
-  const targetCard = page.locator(`.module-card[title^="${MODULE}"]`).first();
+  const targetCard = page.locator(`.module-card[data-module-id="${MODULE}"]`).first();
   const cardExists = await targetCard.count();
   const cardToClick = cardExists > 0 ? targetCard : firstCard;
 
@@ -111,9 +111,8 @@ test.describe('Editor lifecycle', () => {
     const rowCount = await page.locator('#segments-body tr').count();
     expect(rowCount).toBeGreaterThan(0);
 
-    // Module title should contain the module ID
-    const title = await page.locator('#module-title').textContent();
-    expect(title).toContain(moduleId);
+    // The heading names the unit it opened; a head editor finds its id on hover (§C307 A5)
+    await expect(page.locator('#module-title')).toHaveAttribute('title', moduleId);
   });
 
   // ------------------------------------------------------------------
@@ -427,7 +426,7 @@ test.describe('Editor lifecycle', () => {
     // Wait for the chapter's cards before choosing one (as navigateToFirstModule does): counted at once,
     // the pinned card is not there yet and the fallback opens another module (measured: m68663).
     await expect(page.locator('.module-card').first()).toBeVisible({ timeout: 10000 });
-    const targetCard = page.locator(`.module-card[title^="${MODULE}"]`).first();
+    const targetCard = page.locator(`.module-card[data-module-id="${MODULE}"]`).first();
     const moduleCard =
       (await targetCard.count()) > 0 ? targetCard : page.locator('.module-card').first();
     await expect(moduleCard).toBeVisible({ timeout: 10000 });

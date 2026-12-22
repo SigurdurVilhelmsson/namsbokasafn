@@ -103,14 +103,11 @@ test.describe('Segment editor', () => {
 
     await chapterSelect.selectOption(firstValue);
 
-    // One card per module of the chapter, in the server's order. Each card names its module at the start of its
-    // title ("m68663 — Smelltu til að opna"). The check used to be that some card, or a list element this page
+    // One card per module of the chapter, in the server's order. Each card carries its module's id. The check used to be that some card, or a list element this page
     // does not have, was visible: it passed on a page that showed one module, another chapter's, or the right
     // ones in the wrong order.
     const idsShown = () =>
-      cards.evaluateAll((shown) =>
-        shown.map((card) => (card.getAttribute('title') || '').split(' — ')[0])
-      );
+      cards.evaluateAll((shown) => shown.map((card) => card.getAttribute('data-module-id')));
     await expect.poll(idsShown, { timeout: 10000 }).toEqual(moduleIds);
     // A comparison of attributes also holds for cards in a hidden list, so a card must be seen too.
     await expect(cards.first()).toBeVisible();
@@ -278,7 +275,7 @@ test.describe('B-4 save-block revert hint', () => {
       .getAttribute('value');
     await chapterSelect.selectOption(firstCh);
     // Open m68667 specifically (has [[MATH:N]] markers)
-    await page.locator('.module-card[title^="m68667"]').click();
+    await page.locator('.module-card[data-module-id="m68667"]').click();
     await expect(page.locator('.segment-row').first()).toBeVisible({ timeout: 10000 });
 
     // Find a segment row whose EN cell renders a math placeholder — guaranteed in m68667

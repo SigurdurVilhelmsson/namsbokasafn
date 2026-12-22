@@ -127,7 +127,7 @@
   // ================================================================
 
   /**
-   * The accept, contested-edit, unchanged-text, revert and legend labels for the open unit. A unit served
+   * The accept, contested-edit, unchanged-text, revert, legend and preview-version labels for the open unit. A unit served
    * from the Fable layer (chemistry) names its starting text "upphafstexti", as its source label does
    * (serving spec, dated note of 2026-11-25); every other unit keeps the MT wording. Read these strings only
    * through here.
@@ -137,6 +137,7 @@
     if (fable) return UI.fableLabels;
     return {
       acceptButton: UI.acceptance.acceptButton,
+      previewStart: UI.acceptance.previewStart,
       acceptTooltip: UI.acceptance.acceptTooltip,
       contestedRejected: UI.acceptance.contestedRejected,
       contestedSuperseded: UI.acceptance.contestedSuperseded,
@@ -897,13 +898,15 @@
         return;
       }
 
+      // §C307 A5: the pipeline's id is for head editors and admins, on hover
+      const showIds = ['head-editor', 'admin'].includes(getEffectiveRole());
       container.innerHTML = data.modules
         .map((m) => {
           // IR-28: the server's name for the unit (lib/unitName), "9.1 Gasþrýstingur", and the unit's heading says
           // the same. It is text that editors change, so it is escaped like everything else here.
           const displayTitle = m.name || m.moduleId;
           return `
-            <div class="module-card" data-action="loadModule" data-module-id="${escapeHtml(m.moduleId)}" title="${escapeHtml(m.moduleId)} — Smelltu til að opna">
+            <div class="module-card" data-action="loadModule" data-module-id="${escapeHtml(m.moduleId)}" title="${showIds ? escapeHtml(m.moduleId) + ' — ' : ''}Smelltu til að opna">
               <strong>${escapeHtml(displayTitle)}</strong>
               <div class="module-badges">
                 ${m.hasEnSource ? '<span class="module-badge en">EN</span>' : ''}
@@ -2012,20 +2015,14 @@
   // RENDER MODULE
   // ================================================================
   function renderModule() {
-    // Editor-facing header speaks the human title; the pipeline module id is a
-    // muted tag shown only to head-editors/admins (de-jargon, audit 4.3).
+    // Editor-facing header speaks the human title; head editors and admins find the
+    // pipeline module id on hover (§C307 A5; de-jargon, audit 4.3).
     const isHeadEditorView = ['head-editor', 'admin'].includes(getEffectiveRole());
     const titleEl = document.getElementById('module-title');
     // IR-28: the name the unit's card gives it, "9.1 Gasþrýstingur", sent with the unit.
     titleEl.textContent =
       moduleData.name || moduleData.titleIs || moduleData.title || moduleData.moduleId;
-    if (isHeadEditorView && (moduleData.name || moduleData.titleIs || moduleData.title)) {
-      const idTag = document.createElement('span');
-      idTag.textContent = moduleData.moduleId;
-      idTag.style.cssText =
-        'margin-left:0.5rem;font-size:var(--text-xs);color:var(--text-muted);font-weight:400;';
-      titleEl.appendChild(idTag);
-    }
+    titleEl.title = isHeadEditorView ? moduleData.moduleId : '';
     const sourceLabels = UI.sourceLabels;
     const sourceLabel = sourceLabels[moduleData.isSource] || moduleData.isSource || 'engin';
     const metaEl = document.getElementById('module-meta');
@@ -2044,6 +2041,8 @@
           )
         : metaText;
     metaEl.title = editorLabels().sourceTypes;
+    document.querySelector('#preview-track option[value="mt-preview"]').textContent =
+      editorLabels().previewStart;
     renderDoneTrace(moduleData.myLastDoneAt); // register §C222: the reader's own last "Merkja sem lokið"
 
     // Update topbar breadcrumb — human title, not the pipeline module id
@@ -3204,7 +3203,7 @@
     //
     // MTA-R12: only an edit still IN FLIGHT gets to override the file. This
     // used to count applied edits too, so after a "Útgáfusaga" restore past an
-    // applied edit the row displayed the edit's stale text while "Staðfesta MT"
+    // applied edit the row displayed the edit's stale text while "Staðfesta"
     // attested the on-disk bytes (the accept posts the row's data-is, which
     // rowDataAttributes renders from seg.is — anything else 409s STALE_CONTENT).
     // The editor read one string and attested another.
@@ -4808,7 +4807,7 @@
   }
 
   /**
-   * IR-03: a row's confirm button ("Staðfesta MT") is grey while its row holds unsaved text or its open box holds a new
+   * IR-03: a row's confirm button ("Staðfesta") is grey while its row holds unsaved text or its open box holds a new
    * note or category, until Vista or Hætta við. renderSegmentRow always draws the button enabled, so this runs
    * wherever that state can change: the status line's update, a save sent and answered, a pane opened, a note or a
    * category changed.
@@ -6774,7 +6773,7 @@
       return;
     }
 
-    // Ctrl/Cmd+Shift+Enter: accept-and-advance (Staðfesta MT, item 20b)
+    // Ctrl/Cmd+Shift+Enter: accept-and-advance (Staðfesta, item 20b)
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.shiftKey) {
       e.preventDefault();
       // §C262 (ruled 2026-11-28): not while the version history covers the table. The row under the cursor is out

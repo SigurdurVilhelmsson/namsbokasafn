@@ -312,7 +312,7 @@ test.describe('the tick client on the two pages (B1 spec §7.3, §7.7, §7.8)', 
       expect(sessions).toHaveLength(1); // and stop() asks for nothing
 
       // Opening the unit again asks for a new session, sending the ended one as prevSessions.
-      await page.locator(`.module-card[title^="${MODULE} "]`).click();
+      await page.locator(`.module-card[data-module-id="${MODULE}"]`).click();
       await expect(page.locator('#editor-container')).toBeVisible({ timeout: 15000 });
       await expect.poll(() => sessions.length, { timeout: 10000 }).toBe(2);
       expect(sessions[1]).toEqual({

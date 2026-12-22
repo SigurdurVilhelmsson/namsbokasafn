@@ -21,17 +21,19 @@ test.describe('IR-28: one name for each unit', () => {
   }) => {
     await loginAs(page, 'admin');
     await page.goto(`/editor?book=${BOOK}&chapter=9`);
-    const card = page.locator('.module-card[title^="m68750 "] strong');
+    const card = page.locator('.module-card[data-module-id="m68750"] strong');
     await expect(card).toBeVisible({ timeout: 15000 });
     const name = ((await card.textContent()) || '').trim();
     expect(name.startsWith('9.1 ')).toBe(true);
-    await expect(page.locator('.module-card[title^="m68748 "] strong')).not.toContainText('intro');
+    await expect(page.locator('.module-card[data-module-id="m68748"] strong')).not.toContainText(
+      'intro'
+    );
     // Control: the metadata unit's card keeps its label.
-    await expect(page.locator('.module-card[title^="chapter-metadata "] strong')).toHaveText(
+    await expect(page.locator('.module-card[data-module-id="chapter-metadata"] strong')).toHaveText(
       'Lýsigögn kafla'
     );
 
-    await page.locator('.module-card[title^="m68750 "]').click();
+    await page.locator('.module-card[data-module-id="m68750"]').click();
     const heading = page.locator('#module-title');
     await expect(heading).toContainText(name, { timeout: 15000 });
     // The heading's own text; for an admin the unit id stands beside it in an element of its own.
@@ -50,7 +52,7 @@ test.describe('IR-28: one name for each unit', () => {
       })
     );
     await page.goto(`/editor?book=${BOOK}&chapter=9`);
-    await expect(page.locator('.module-card[title^="m68750 "] strong')).toHaveText(PLANTED, {
+    await expect(page.locator('.module-card[data-module-id="m68750"] strong')).toHaveText(PLANTED, {
       timeout: 15000,
     });
     await expect(page.locator('.module-card img')).toHaveCount(0);

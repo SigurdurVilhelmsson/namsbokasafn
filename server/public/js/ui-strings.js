@@ -141,7 +141,9 @@ const UI = {
 
   // ── MT acceptance (Staðfesta vélþýðingu, item 20b) ─────────
   acceptance: {
-    acceptButton: 'Staðfesta MT',
+    // §C307 A5: the word alone on every unit ([USER], 2026-12-22); the tooltip says what a press records.
+    acceptButton: 'Staðfesta',
+    previewStart: 'Vélþýðing', // the starting text's version in the preview list
     acceptTooltip: 'Staðfesta að vélþýðingin sé rétt eins og hún er (Ctrl+Shift+Enter)',
     chip: 'Staðfest',
     chipTitle: function (by, at) {
@@ -161,7 +163,7 @@ const UI = {
     // "none left" must not imply the module is done while accept buttons are
     // still on screen.
     noneLeftContested: function (n) {
-      return contestedWaiting(n) + ' Smelltu á „Staðfesta MT" í þeim röðum.';
+      return contestedWaiting(n) + ' Smelltu á „Staðfesta" í þeim röðum.';
     },
     // MTA-R3: a contested row may be attested, but the reason must be ON SCREEN
     // — a title= tooltip is invisible on a keyboard or touch pass, and this is
@@ -175,7 +177,7 @@ const UI = {
       'Textinn er óbreyttur — engin breyting er vistuð. ' +
       'Flokkur/athugasemd fylgja ekki með staðfestingu, aðeins með breytingu á textanum.\n\n' +
       'Ef vélþýðingin er rétt eins og hún er, taktu flokkinn og athugasemdina út og ' +
-      'notaðu svo „Staðfesta MT".',
+      'notaðu svo „Staðfesta".',
     unchangedWithdrawConfirm:
       'Textinn er aftur eins og upprunalega — breytingin í bið verður dregin til baka og ' +
       'flokkur/athugasemd falla niður.\n\n' +
@@ -193,18 +195,19 @@ const UI = {
   // 2026-12-14). The term is the approved source label's "upphafstexti" (masculine: réttur … hann, óbreyttur). The
   // client reads these, and the MT ones above, only through editorLabels() in segment-editor.js.
   fableLabels: {
-    acceptButton: 'Staðfesta upphafstexta',
+    acceptButton: 'Staðfesta',
+    previewStart: 'Upphafstexti',
     acceptTooltip: 'Staðfesta að upphafstextinn sé réttur eins og hann er (Ctrl+Shift+Enter)',
     contestedRejected: 'Breytingu var hafnað — upphafstextinn stendur óbreyttur.',
     contestedSuperseded: 'Fyrri breyting var dregin til baka — upphafstextinn stendur óbreyttur.',
     noneLeftContested: function (n) {
-      return contestedWaiting(n) + ' Smelltu á „Staðfesta upphafstexta" í þeim röðum.';
+      return contestedWaiting(n) + ' Smelltu á „Staðfesta" í þeim röðum.';
     },
     unchangedNothingSaved:
       'Textinn er óbreyttur — engin breyting er vistuð. ' +
       'Flokkur/athugasemd fylgja ekki með staðfestingu, aðeins með breytingu á textanum.\n\n' +
       'Ef upphafstextinn er réttur eins og hann er, taktu flokkinn og athugasemdina út og ' +
-      'notaðu svo „Staðfesta upphafstexta".',
+      'notaðu svo „Staðfesta".',
     unchangedWithdrawConfirm:
       'Textinn er aftur eins og upprunalega — breytingin í bið verður dregin til baka og ' +
       'flokkur/athugasemd falla niður.\n\n' +
@@ -856,7 +859,7 @@ const UI = {
     confirmFirstOn:
       'Sláðu inn heiti bókarinnar til að kveikja á tillögum gervigreindar. Fyrsti tíminn sem kveikt er á verður ekki færður.',
     killSwitchNote:
-      'Ef slökkt er hverfa allar tillögur strax. Á meðan slökkt er lokar hvorki „Staðfesta MT“ né samþykkt neinum tillögum, svo þær birtast aftur þegar kveikt er á ný.',
+      'Ef slökkt er hverfa allar tillögur strax. Á meðan slökkt er lokar hvorki „Staðfesta“ né samþykkt neinum tillögum, svo þær birtast aftur þegar kveikt er á ný.',
     confirmMismatch: 'Heitið passaði ekki við bókina. Ekki var kveikt á tillögum gervigreindar.',
     confirmOff:
       'Slökkva á tillögum gervigreindar í þessari bók? Þær hverfa strax hjá öllum ritstjórum.',
