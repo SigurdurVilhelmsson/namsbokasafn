@@ -5879,11 +5879,11 @@
 **For [USER]**
 - **Ruled 2026-12-20:** W1 to W5, as recommended. The §7 questions are open, and W6 (when the new dates are set) is new. → ⏭ 2026-12-20, early afternoon.
 - **Ruled 2026-12-21:** A3's nine items, as recommended; A8 is new; A3-7 (6), who names the pipeline panel's track list, is open. → ⏭ 2026-12-21, about 04:55 UTC. ✏️ *Later that day: (6) ruled (a), into A8, and A8 built locally (`e681ee3b4`). → ⏭ 2026-12-21, about 05:45 UTC.* ✏️ *Later: the home page's headings ruled A8's and built (`94908f5ba`). → ⏭ 2026-12-21, about 09:20 UTC.* ✏️ *Later: `/status`'s heading and the 404 page ruled Phase D. → ⏭ 2026-12-21, about 11:10 UTC.*
-- *The handoff's §7, carried verbatim, not answered:*
-  1. Is "Flokkur" (category of change) required on every edit? *(A code fact, not an answer: today neither the page nor the server requires one.)*
-  2. Do any study materials quote "Staðfesta upphafstexta" or other labels being renamed? *(Searched in the repo only, not an answer: the label is in both editor guides and in three design specs; the consent text and the calibration spec do not contain it; nothing outside the repo was searched.)*
-  3. The menu name for the segment editor ("Mín verkefni", "Þýðingar", or other).
-  4. Which teacher(s) can try Phase C before it is switched on by default?
+- *The handoff's §7, carried verbatim; all four answered on 2026-12-22:*
+  1. Is "Flokkur" (category of change) required on every edit? *(A code fact, not an answer: today neither the page nor the server requires one.)* ✅ **Answered by [USER] on 2026-12-22: no, it is optional.** The page says so and shows the explanations in the list. The share of edits per category cannot be reported from it, because many edits will have none.
+  2. Do any study materials quote "Staðfesta upphafstexta" or other labels being renamed? *(Searched in the repo only, not an answer: the label is in both editor guides and in three design specs; the consent text and the calibration spec do not contain it; nothing outside the repo was searched.)* ✅ **Answered by [USER] on 2026-12-22: nothing quotes them.** The confirm button becomes "Staðfesta", not the handoff's "Í lagi": it matches the "Staðfest" mark. A5 builds it, before the freeze.
+  3. The menu name for the segment editor ("Mín verkefni", "Þýðingar", or other). ✅ **Answered by [USER] on 2026-12-22: "Þýðingar".** B6 builds it. The handoff's other menu changes, "Yfirlestrar" hidden from editors and the theme switch in Um mig, were named beside the question as part of B6, and [USER] did not object.
+  4. Which teacher(s) can try Phase C before it is switched on by default? ✅ **Answered by [USER] on 2026-12-22: a teacher who will not edit in the study.** No name is recorded here; the register is public.
 - *Found while planning, each with Claude's recommendation:*
   - **W1. Launch against the freeze.**
     - (a) Keep the dates. What fits goes in by 28 December; the rest of A and B waits until after the study if it is on a timed page, and goes in after the freeze PR if it is on another page.
