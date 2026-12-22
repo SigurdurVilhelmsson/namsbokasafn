@@ -213,12 +213,13 @@ test.describe.serial('G1.21 + s25: rows in place and the unit review (fixture m6
 
     // The counters follow the rows.
     // Each chip's own number, exactly (§C262: a substring check let "1 samþykkt" match "11 samþykkt").
-    await expect(statChip(page, 'samþykkt').locator('strong')).toHaveText(
-      String((data.stats.approved || 0) + 1)
-    );
-    await expect(statChip(page, 'staðfest').locator('strong')).toHaveText(
-      String((data.stats.accepted || 0) + 1)
-    );
+    // §C307 B1: a chip counts the rows its filter shows, by each row's latest edit, not the edits in the unit.
+    const approvedRows = data.segments.filter(
+      (s) => (data.edits[s.segmentId] || [])[0]?.status === 'approved'
+    ).length;
+    const acceptedRows = data.segments.filter((s) => data.acceptances[s.segmentId]).length;
+    await expect(statChip(page, 'samþykkt').locator('strong')).toHaveText(String(approvedRows + 1));
+    await expect(statChip(page, 'staðfest').locator('strong')).toHaveText(String(acceptedRows + 1));
     await expect(page.locator('#module-progress-text')).toHaveText(
       `${data.segments.length - handledBefore - 2} af ${data.segments.length} eftir`
     );

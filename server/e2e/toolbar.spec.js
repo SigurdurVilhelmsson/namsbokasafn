@@ -124,6 +124,22 @@ test.describe('what the toolbar holds', () => {
     }
   });
 
+  test('at the end of a unit, "Merkja sem lokið" says in view that it was recorded', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await openUnit(page);
+    await page.route(`**${MODULE_URL}/done`, (route) =>
+      route.fulfill({ json: { success: true, doneAt: '2026-12-22 10:00:00' } })
+    );
+    page.on('dialog', (d) => d.accept().catch(() => {}));
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(2000);
+    await page.locator('#btn-done').click();
+    await expect(page.locator('#done-trace')).toContainText('Merkt sem lokið ');
+    await expect(page.locator('#done-trace')).toBeInViewport({ ratio: 1 });
+  });
+
   test('what is left counts the rows without an edit or a confirmation', async ({ page }) => {
     const data = await openUnit(page, {
       plan: (segs) => ({

@@ -130,6 +130,7 @@ test.describe('"Vista + Birta" shows a failed run\'s whole output (§C153, P7)',
     await openModule(page);
 
     await expect(control(page)).toHaveCount(1);
+    await openMenu(page, 'manage'); // a closed menu would hide it whatever was painted
     await expect(control(page)).toBeHidden();
     await expect(box(page)).toBeHidden();
 
@@ -143,6 +144,7 @@ test.describe('"Vista + Birta" shows a failed run\'s whole output (§C153, P7)',
     await expect(control(page)).toBeVisible();
     await expect(control(page)).toHaveText(UI.apply.showOutput);
     await expect(control(page)).toHaveAttribute('aria-expanded', 'false');
+    await openMenu(page, 'manage'); // a closed menu would hide it whatever was painted
     await expect(box(page)).toBeHidden();
 
     await control(page).click();
@@ -152,6 +154,7 @@ test.describe('"Vista + Birta" shows a failed run\'s whole output (§C153, P7)',
     expect(await boxText(page)).toBe(WHOLE_OUTPUT);
 
     await control(page).click();
+    await openMenu(page, 'manage'); // a closed menu would hide it whatever was painted
     await expect(box(page)).toBeHidden();
     await expect(control(page)).toHaveText(UI.apply.showOutput);
     await expect(control(page)).toHaveAttribute('aria-expanded', 'false');
@@ -170,6 +173,7 @@ test.describe('"Vista + Birta" shows a failed run\'s whole output (§C153, P7)',
     expect(seen.runs).toBe(1);
 
     await expect(control(page)).toHaveCount(1);
+    await openMenu(page, 'manage'); // a closed menu would hide it whatever was painted
     await expect(control(page)).toBeHidden();
     await expect(box(page)).toBeHidden();
   });
@@ -197,6 +201,7 @@ test.describe('"Vista + Birta" shows a failed run\'s whole output (§C153, P7)',
     });
     expect(seen.runs).toBe(2);
 
+    await openMenu(page, 'manage'); // a closed menu would hide it whatever was painted
     await expect(control(page)).toBeHidden();
     await expect(box(page)).toBeHidden();
     expect(await boxText(page)).toBe('');
@@ -346,6 +351,7 @@ async function reopenUnit(page, { waitForStatus = true } = {}) {
 
 /** The other unit's apply panel shows nothing of the first unit's run. */
 async function expectNothingOfTheRun(page) {
+  await openMenu(page, 'manage'); // a closed menu would hide it whatever was painted
   await expect(control(page)).toBeHidden();
   await expect(box(page)).toBeHidden();
   await expect(page.locator('#btn-apply-render')).toBeDisabled();
@@ -449,6 +455,7 @@ test.describe('the pipeline panel is idle on the next unit (§C153)', () => {
     await openModule(page);
 
     // The panel at page load, the state the next unit should find it in.
+    await openMenu(page, 'manage'); // a closed menu would hide it whatever was painted
     await expect(page.locator('#pipeline-badge')).toBeHidden();
     await expect(page.locator('#pipeline-output')).toBeHidden();
     for (const id of PIPELINE_BUTTONS) await expect(page.locator(id)).toBeEnabled();
@@ -475,6 +482,7 @@ test.describe('the pipeline panel is idle on the next unit (§C153)', () => {
     await page.waitForTimeout(TWO_POLL_TICKS_MS);
 
     expect(pipe.pollsAfterSwitch).toBe(0); // leaving stopped the poll (leaveModule already did)
+    await openMenu(page, 'manage'); // a closed menu would hide it whatever was painted
     await expect(page.locator('#pipeline-badge')).toBeHidden();
     await expect(page.locator('#pipeline-output')).toBeHidden();
     expect(await page.locator('#pipeline-output').evaluate((el) => el.textContent)).toBe('');
@@ -526,6 +534,7 @@ async function answerStartAfterSwitch(page, mock, button, answer, onSwitched) {
 
 /** The other unit's pipeline panel is as the page loaded it. */
 async function expectPipelinePanelIdle(page) {
+  await openMenu(page, 'manage'); // a closed menu would hide it whatever was painted
   await expect(page.locator('#pipeline-badge')).toBeHidden();
   await expect(page.locator('#pipeline-output')).toBeHidden();
   expect(await page.locator('#pipeline-output').evaluate((el) => el.textContent)).toBe('');
@@ -552,6 +561,7 @@ test.describe("an answer to a run's start request after its unit is left paints 
 
     expect(ctl.polls).toBe(0);
     await expectNothingOfTheRun(page);
+    await openMenu(page, 'manage'); // a closed menu would hide it whatever was painted
     await expect(page.locator('#apply-badge')).toBeHidden();
   });
 
@@ -569,6 +579,7 @@ test.describe("an answer to a run's start request after its unit is left paints 
     expect(dialogs).toEqual([]);
     expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
     await expectNothingOfTheRun(page);
+    await openMenu(page, 'manage'); // a closed menu would hide it whatever was painted
     await expect(page.locator('#apply-badge')).toBeHidden();
   });
 
@@ -683,6 +694,7 @@ async function answerStartAfterReopen(
   await page.locator(button).click();
   const route = await held;
   await reopenUnit(page, { waitForStatus });
+  await openMenu(page, 'manage'); // a closed menu would hide it whatever was painted
   await expect(page.locator(badge)).toBeHidden(); // precondition: the answer has the run to show again
   if (onReopened) onReopened();
   const landed = page.waitForResponse((r) => r.request() === route.request());
@@ -968,6 +980,7 @@ test.describe('"Vista" alone: an answer after its unit is left does nothing ther
     expect(dialogs).toEqual([]);
     expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
     await expectNothingOfTheRun(page);
+    await openMenu(page, 'manage'); // a closed menu would hide it whatever was painted
     await expect(page.locator('#apply-badge')).toBeHidden();
   });
 });

@@ -841,7 +841,7 @@
 
   /**
    * End the tick session (activity-ticks.js stop(): beacon with finalSeq, line hidden). Called when the editor leaves
-   * the unit and when the book changes, so the module list is never captured: the consent line sits beside the save
+   * the unit and when the book changes, so the module list is never captured: the consent line stands above the rows, below the save
    * status, which the module list hides (§7.8), and time there would be filed under a book left behind (§7.2).
    * Guarded: a page without the tick client, or a cached one older than stop(), does nothing.
    */
@@ -973,7 +973,7 @@
       // Show save status bar and update it
       document.getElementById('save-status-bar').style.display = 'flex';
       updateSaveStatusBar();
-      // The consent line sits beside it and shows only while a session captures (§7.8).
+      // The consent line stands below the toolbar and shows only while a session captures (§7.8).
       startTicks();
 
       // Load term data + repetition suggestions in background (non-blocking)

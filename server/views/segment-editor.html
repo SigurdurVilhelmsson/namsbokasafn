@@ -2392,6 +2392,9 @@
                 <span id="save-status-text">Engar breytingar</span>
                 <span class="save-status-time" id="save-status-time"></span>
               </span>
+              <!-- A polite live region, empty until a press, never hidden: a screen reader hears the trace when it
+                   changes (§C222's final review). In the bar with the button, so a press at the end of a unit is seen. -->
+              <span id="done-trace" class="done-trace" role="status" aria-live="polite"></span>
             </div>
           </div>
           <!-- IR-15: the row where the editor stopped, offered when they come back to the unit -->
@@ -2677,9 +2680,6 @@
 
         <div class="unit-line">
           <div class="module-meta" id="module-meta"></div>
-          <!-- A polite live region, empty until a press, never hidden: a screen reader hears the trace when it
-               changes (§C222's final review). -->
-          <span id="done-trace" class="done-trace" role="status" aria-live="polite"></span>
         </div>
 
         <!-- §C307 A1: shown when the unit's answer says this reader may not write here (mayWrite false); set before
