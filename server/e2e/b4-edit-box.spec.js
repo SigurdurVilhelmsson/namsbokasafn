@@ -16,6 +16,11 @@ const MODULE = 'm68664';
 const MODULE_URL = `/api/segment-editor/${BOOK}/1/${MODULE}`;
 const USERNAME = 'e2e-b4-edit-box';
 const PLAIN = 'Efni hefur massa og tekur rúm.';
+/** Several lines, so that an open row's format buttons come to stand where its Breyta stood. */
+const LONG = Array.from(
+  { length: 6 },
+  () => 'Efni hefur massa og tekur rúm, og það er allt í kringum okkur.'
+).join(' ');
 const CODED = 'Efni er [[b:fast]] eða fljótandi.';
 
 /** Open the fixture unit with `change` applied to its answer. @param {import('@playwright/test').Page} page @param {(data: any, paras: any[]) => void} [change] */
@@ -199,6 +204,84 @@ test.describe('the format buttons', () => {
     await openUnit(page);
     await expect(page.locator('#shortcuts-help')).toContainText('Ctrl+B, Ctrl+I');
     await expect(page.locator('#shortcuts-help')).not.toContainText('Ctrl+T');
+  });
+});
+
+test.describe('a double click on Breyta', () => {
+  // The box opens under the pointer, and a format button can stand where Breyta stood. The second click of the same
+  // double click was meant for Breyta.
+  for (const alone of [false, true]) {
+    test(`changes no text and leaves the caret in the box, ${alone ? 'Breyta first in its row' : 'Breyta after Staðfesta'}`, async ({
+      page,
+    }) => {
+      const [row] = await openUnit(page, (data, paras) => {
+        paras[0].is = LONG;
+        if (!alone) return;
+        data.edits[paras[0].segmentId] = [
+          {
+            id: 978002,
+            segment_id: paras[0].segmentId,
+            status: 'approved',
+            editor_username: USERNAME,
+            category: null,
+            editor_note: null,
+            original_content: paras[0].is,
+            edited_content: LONG,
+            created_at: '2026-12-22 10:00:00',
+            applied_at: '2026-12-22 11:00:00',
+          },
+        ];
+      });
+      const edit = row.locator('.btn-edit');
+      await edit.scrollIntoViewIfNeeded();
+      await row.hover();
+      const at = /** @type {{x: number, y: number, width: number, height: number}} */ (
+        await edit.boundingBox()
+      );
+      // Across the whole button: what stands under it afterwards depends on where it was pressed.
+      let onFormat = 0;
+      for (const part of [0.1, 0.5, 0.9]) {
+        const x = at.x + at.width * part;
+        const y = at.y + at.height / 2;
+        await page.mouse.click(x, y);
+        const box = row.locator('.edit-panel.active textarea');
+        await expect(box).toBeFocused();
+        onFormat += await page.evaluate(
+          ([px, py]) => (document.elementFromPoint(px, py)?.closest('[data-format]') ? 1 : 0),
+          [x, y]
+        );
+        await page.mouse.down({ clickCount: 2 });
+        await page.mouse.up({ clickCount: 2 });
+        await expect(box).toHaveValue(LONG);
+        await expect(box).toBeFocused();
+        await expect(row.locator('.seg-save-ind')).not.toHaveClass(/dirty/);
+        await row.getByRole('button', { name: 'Hætta við', exact: true }).click();
+        await expect(row.locator('.edit-panel.active')).toHaveCount(0);
+        await row.hover();
+        await page.waitForTimeout(600); // past the time of a double click, so the next press starts anew
+      }
+      expect(onFormat).toBeGreaterThan(0); // control: without the guard, a code would go in
+    });
+  }
+
+  test('a press elsewhere in the box straight after Breyta is answered', async ({ page }) => {
+    const [row] = await openUnit(page);
+    await openBox(row);
+    await row.locator('.edit-more-button').click();
+    await expect(row.locator('.btn-revert')).toBeVisible();
+  });
+
+  test('a double click on a format button still puts its code on and takes it off', async ({
+    page,
+  }) => {
+    const [row] = await openUnit(page);
+    const box = await openBox(row);
+    await box.fill('Efni');
+    await box.selectText();
+    await row.locator('.tb-bold').dblclick();
+    await expect(box).toHaveValue('Efni');
+    await row.locator('.tb-bold').click({ delay: 20 });
+    await expect(box).toHaveValue('[[b:Efni]]');
   });
 });
 

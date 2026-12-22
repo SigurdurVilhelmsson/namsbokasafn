@@ -537,6 +537,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     expect(posts).toHaveLength(1); // positive control: the first save was sent
     await expect(row.locator('textarea')).toHaveValue(text);
     await expect(row.getByRole('button', { name: 'Vista', exact: true })).toBeDisabled();
+    await expect(row.locator('.btn-propagate')).toBeDisabled(); // behind "Meira" too (§C307 B4)
     await row.locator('textarea').press('Control+Enter');
     await row.locator('textarea').press('Control+s');
     await page.waitForTimeout(500);

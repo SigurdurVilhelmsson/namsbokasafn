@@ -2860,6 +2860,43 @@
     true
   );
 
+  // ---- The second click of a double click on Breyta (§C307 B4) ----
+  // The box opens under the pointer, and a format button can come to stand where Breyta stood: measured on m68667, 4 in
+  // 10 double clicks there put an empty code in the text. So a press where, and right after, the press that opened a
+  // pane is not answered, by a control or by the caret. Decided by place and time, not by the browser's click count.
+  const REOPEN_PRESS_MS = 500; // Windows' default double-click time
+  const REOPEN_PRESS_PX = 5;
+  let lastPress = null; // the latest press of the mouse
+  let openingPress = null; // the press that opened a pane
+  let pressSwallowed = false;
+  document.addEventListener(
+    'mousedown',
+    (e) => {
+      const from = openingPress;
+      pressSwallowed =
+        from !== null &&
+        e.timeStamp - from.at < REOPEN_PRESS_MS &&
+        Math.abs(e.clientX - from.x) <= REOPEN_PRESS_PX &&
+        Math.abs(e.clientY - from.y) <= REOPEN_PRESS_PX;
+      if (pressSwallowed) {
+        e.preventDefault(); // the caret stays in the box, and no list opens
+      } else {
+        lastPress = { at: e.timeStamp, x: e.clientX, y: e.clientY };
+        openingPress = null; // a press answered in between: what follows is no part of that double click
+      }
+    },
+    true
+  );
+  document.addEventListener(
+    'click',
+    (e) => {
+      if (!pressSwallowed || e.detail === 0) return; // detail 0: a key pressed the button
+      e.stopPropagation();
+      e.preventDefault();
+    },
+    true
+  );
+
   // ================================================================
   // CLICK ACTIONS (§C305 slice 2)
   // ================================================================
@@ -3713,6 +3750,7 @@
     const panel = document.getElementById('edit-' + cssId(segmentId));
     if (panel) {
       if (!paneState.has(segmentId)) paneState.set(segmentId, freshPaneState(segmentId));
+      if (!panel.classList.contains('active')) openingPress = lastPress;
       panel.classList.add('active');
       // Add copper left-border to the row
       const row = document.getElementById('row-' + cssId(segmentId));

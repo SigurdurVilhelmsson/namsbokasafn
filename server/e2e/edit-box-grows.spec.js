@@ -627,7 +627,7 @@ test.describe('IR-02, IR-08, IR-05: the edit box', () => {
       const innerHeight = await page.evaluate(() => window.innerHeight);
       const row = rowOf(page, own.segmentId);
       const insert = row.getByRole('button', { name: 'Nota þessa þýðingu' });
-      await putAt(page, insert, innerHeight - 60); // near the window's bottom: the pane opens below it
+      await putAt(page, insert, innerHeight - 60); // near the window's bottom: the open pane reaches past it
       await mouseClick(page, insert);
       await expect(boxOf(row)).toHaveValue(suggestion.is_text);
       await expect(row.locator('.preview-panel')).toContainText('suggested sentence 15.');
@@ -645,7 +645,7 @@ test.describe('IR-02, IR-08, IR-05: the edit box', () => {
       const padding = await scrollPaddingTop(page);
       const innerHeight = await page.evaluate(() => window.innerHeight);
       const row = rowOf(page, own.segmentId);
-      // Breyta near the window's bottom: the pane opens below it and is shown with its Vista at the bottom.
+      // Breyta near the window's bottom: the open pane reaches past it, and is shown with its Vista at the bottom.
       await putAt(page, row.locator('.btn-edit'), innerHeight - 60);
       await openByBreyta(page, row);
       const nota = row.locator('button.sugg-nota');
@@ -690,7 +690,7 @@ test.describe('IR-02, IR-08, IR-05: the edit box', () => {
       await expect(row.locator('.edit-panel.active')).toHaveCount(0); // the row is closed
       const nota = row.locator('button.sugg-nota');
       await expect(nota).toHaveCount(1);
-      // Nota near the window's bottom: the pane opens below it, and the accepted text grows its box.
+      // Nota near the window's bottom: the open pane reaches past it, and the accepted text grows its box.
       await putAt(page, nota, innerHeight - 60);
       await page.waitForFunction(() => !document.documentElement.hasAttribute('data-sugg-paused'));
       await mouseClick(page, nota);
