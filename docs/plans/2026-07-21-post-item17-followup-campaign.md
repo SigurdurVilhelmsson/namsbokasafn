@@ -93,6 +93,31 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-22, about 22:45 UTC (§C307's 13 finished branches pushed, opened as PRs and merged, with three Dependabot PRs and the handoff #1048; not deployed) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-22:** "Push the finished §C307 branches to GitHub and open them as PRs in stacking order. Don't merge or deploy anything." Then, while CI ran: "Review the dependabot PRs and then start merging all PRs in the order you see fit."
+- **Merged first:** #1056 (nodemailer 10.6.7, a security fix in how addresses are read), #1055 (prettier 3.10.3), #1057 (Playwright 1.66.1) and #1048 (the handoff §C307 was planned from, documents only). Each was green on its own.
+- **Then the stack, bottom to top, each with a merge commit:**
+
+  | PR | Step | PR | Step |
+  |---|---|---|---|
+  | #1058 | A4 | #1065 | B1 |
+  | #1059 | A6 (c, d) | #1066 | B4 |
+  | #1060 | A1 | #1067 | B7's picker |
+  | #1061 | A2, without `fetchJson` | #1068 | B5 |
+  | #1062 | A3 | #1069 | A5 |
+  | #1063 | A8 | #1070 | B6 |
+  | #1064 | B2 and B3 | | |
+
+- **What CI tested:** a PR based on another branch gets almost no CI, so #1070 was pointed at `main` and reopened before anything in the stack merged. All five checks passed on the 13 steps together with the four PRs above. `main` at `38c4da4b6` has exactly that tree (`9148d2ed0`). #1058 also passed alone; the steps between had only their local runs.
+- **B4's two double-click faults** were fixed in #1068, so `main` does not carry them. A deploy of a commit between #1066 and #1068 would.
+- **Nothing is deployed.** Every "local, not pushed" in the entries below and in §C307's rows about these 13 branches is out of date from here.
+- **Not in the merge:** IR-24 (`feat/ir24-counts`), and every branch held local.
+- **Next:**
+  - [USER]: the deploy; whether IR-24 goes out too; the open points of A1, A2, B1, B3, B4, B5, B7, A5 and B6 and the wordings, in the entries below; W6 (§C307).
+  - Claude: A6 (b), A7 and B8, which wait for no answer. Heim's half of B7 waits for IR-24.
+- **Dashboard:** rolled to this entry (roll hp).
+
 ### ⏭ 2026-12-22, about 20:35 UTC (§C307 A5 and B6 built locally on B5: the editor's words, "Þýðingar" in the menu, "Yfirlestrar" for those who decide, the theme switch in Um mig) — RECORDS [USER]'S TWO ANSWERS ON THE MENU
 
 - **Asked by [USER] on 2026-12-22:** "Hide "Yfirlestrar" from editors and move the theme switch to Um mig. Record both answers in the register, then build A5 and B6 on feat/b5-category, test-first, and commit locally without pushing."
@@ -5845,6 +5870,7 @@
 - **Found** while measuring B1b's inline drawings (the 2026-12-10 ⏭ entry for B1 to B3).
 
 #### §C307 (NEW, 2026-12-20) — the editor relaunch for teacher-editors: the handoff on draft [PR #1048](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1048) as a plan in four phases, usability first; A and B required before launch, C before launch only if its go/no-go passes, D after; launch collides with the B1 freeze (W1); not built
+- ✏️ **2026-12-22: Phases A and B are merged except A2's `fetchJson` half, A6 (b), A7, B8 and Heim's half of B7. Not deployed.** → ⏭ 2026-12-22, about 22:45 UTC.
 - **Source.** `docs/handoffs/2026-12-20-editor-relaunch-ui/README.md` with its mockup (`mockup-segment-editor.svg` and `.png`), on `claude/project-thread-0blz6j` at `949b03bd2`, draft [PR #1048](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1048), not merged. The handoff says it owns no status; this item does. Its review ran on `main` at `66c8939e0` (2026-12-19).
 - **Asked, [USER], 2026-12-20:** "Turn it into a development plan in the register. Phases A and B are required before launch. Phase C (in-place rich-text editing) is before launch if possible, otherwise shortly after, with a go/no-go date and criteria. Phase D is after launch. Focus on usability, not aesthetics. The review was done on main at 66c8939e, so re-check each finding against the current code. Carry the §7 questions to me rather than answering them."
 - **The handoff's brief, which it gives as [USER]'s "verbatim in substance":** most editors will be science teachers, not translators, so the interface should be simple, easy to read and easy to understand. In the handoff's words: "Earlier design decisions do not bind the relaunch, which is a couple of weeks away; rearranging and redesigning are allowed." Whether that sentence reverses rulings recorded here is W2.
