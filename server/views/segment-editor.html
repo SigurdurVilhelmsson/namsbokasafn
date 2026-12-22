@@ -382,31 +382,16 @@
         display: none;
       }
 
-      /* --- Category legend --- */
-      .category-legend {
+      /* --- Shortcuts fold-out --- */
+      .shortcuts-help {
         margin: 0.25rem 0 var(--spacing-sm);
         font-size: var(--text-sm);
       }
 
-      .category-legend summary {
+      .shortcuts-help summary {
         cursor: pointer;
         color: var(--text-muted);
         font-size: var(--text-sm);
-      }
-
-      .category-legend .legend-items {
-        display: flex;
-        gap: var(--spacing-md);
-        flex-wrap: wrap;
-        padding: var(--spacing-sm) 0;
-      }
-
-      /* §C307 B3: the two fold-outs share a line, so the second takes no height from the rows. */
-      .legend-line {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-start;
-        gap: 0 var(--spacing-lg);
       }
 
       .shortcuts-list {
@@ -996,6 +981,9 @@
       }
 
       .edit-controls select {
+        width: 11.5rem; /* its first text whole, not its longest choice's */
+        max-width: 100%;
+        text-overflow: ellipsis;
         padding: 0.35rem 0.5rem;
         border: 1px solid var(--border);
         border-radius: var(--radius-md);
@@ -1006,6 +994,14 @@
         cursor: pointer;
       }
 
+      /* §C307 B5: Vista, Hætta við and Meira go to a new line together, where the list and the note need the first. */
+      .edit-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--spacing-sm);
+      }
+
       .edit-controls select:focus {
         outline: none;
         border-color: var(--accent);
@@ -1013,7 +1009,7 @@
 
       .edit-controls input[type='text'] {
         flex: 1;
-        min-width: 120px; /* so Vista, Hætta við and Meira stay on its line at 1280 px */
+        min-width: 10rem; /* its placeholder whole */
         padding: 0.35rem 0.5rem;
         border: 1px solid var(--border);
         border-radius: var(--radius-md);
@@ -1127,38 +1123,15 @@
       }
 
       /* --- Category badges --- */
+      /* §C307 B5: one quiet look for every category; colour is left to the status beside it. */
       .category-badge {
         display: inline-block;
         padding: 0.1rem 0.4rem;
+        border: 1px solid var(--border);
         border-radius: var(--radius-sm);
         font-size: var(--text-xs);
         background: var(--bg-elevated);
-        color: var(--text-muted);
-      }
-
-      .category-badge.terminology {
-        background: var(--accent-subtle);
-        color: var(--accent);
-      }
-
-      .category-badge.accuracy {
-        background: var(--error-subtle);
-        color: var(--error);
-      }
-
-      .category-badge.readability {
-        background: var(--success-subtle);
-        color: var(--success);
-      }
-
-      .category-badge.style {
-        background: var(--info-subtle);
-        color: var(--info);
-      }
-
-      .category-badge.omission {
-        background: var(--warning-subtle);
-        color: var(--warning);
+        color: var(--text-secondary);
       }
 
       /* --- Review actions --- */
@@ -2764,37 +2737,24 @@
         <div class="editor-card">
           <!-- B1 spec §7.8: the consent line, filled and shown by activity-ticks.js only while a tick session captures. -->
           <span id="research-capture-line" class="research-capture-line" hidden></span>
-          <div class="legend-line">
-            <details class="category-legend">
-              <summary>Litaskýring flokka</summary>
-              <div class="legend-items">
-                <span class="category-badge terminology">Hugtök — fagorð og skilgreiningar</span>
-                <span class="category-badge accuracy">Nákvæmni — efnislegir gallar</span>
-                <span class="category-badge readability">Læsileiki — málfar og lestur</span>
-                <span class="category-badge style">Stíll — tónn og orðalag</span>
-                <span class="category-badge omission">Úrfelling — vantar efni</span>
-              </div>
-            </details>
-
-            <!-- §C307 B3: the keys the table answers to. The editor guide holds the full account of each. -->
-            <details class="category-legend" id="shortcuts-help">
-              <summary>Flýtilyklar</summary>
-              <dl class="shortcuts-list">
-                <dt>Enter</dt>
-                <dd>Opna textabútinn til breytinga</dd>
-                <dt>Ctrl+Enter</dt>
-                <dd>Vista og opna næsta textabút</dd>
-                <dt>Ctrl+Shift+Enter</dt>
-                <dd>Staðfesta textann og fara í næsta textabút</dd>
-                <dt>Ctrl+S</dt>
-                <dd>Vista breytinguna sem er opin</dd>
-                <dt>Esc</dt>
-                <dd>Henda óvistuðum texta; ýttu aftur til að loka</dd>
-                <dt>Ctrl+B, Ctrl+I</dt>
-                <dd>Feitletra, skáletra</dd>
-              </dl>
-            </details>
-          </div>
+          <!-- §C307 B3: the keys the table answers to. The editor guide holds the full account of each. -->
+          <details class="shortcuts-help" id="shortcuts-help">
+            <summary>Flýtilyklar</summary>
+            <dl class="shortcuts-list">
+              <dt>Enter</dt>
+              <dd>Opna textabútinn til breytinga</dd>
+              <dt>Ctrl+Enter</dt>
+              <dd>Vista og opna næsta textabút</dd>
+              <dt>Ctrl+Shift+Enter</dt>
+              <dd>Staðfesta textann og fara í næsta textabút</dd>
+              <dt>Ctrl+S</dt>
+              <dd>Vista breytinguna sem er opin</dd>
+              <dt>Esc</dt>
+              <dd>Henda óvistuðum texta; ýttu aftur til að loka</dd>
+              <dt>Ctrl+B, Ctrl+I</dt>
+              <dd>Feitletra, skáletra</dd>
+            </dl>
+          </details>
 
           <!--
           Figure-text review. Sits beside the segment rows rather than among

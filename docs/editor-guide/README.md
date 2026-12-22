@@ -176,7 +176,7 @@ The toolbar at the top shows the module's title, how many segments are left (_N 
 
 1. Click **Breyta** (Edit) in the segment's row
 2. Make your correction. The text box takes the place of the saved text while the row is open. Below it are the buttons **Feitletra** (bold, Ctrl+B), **Skáletra** (italic, Ctrl+I), **Hugtak** (term), **Undirstrika** (underline), **Lækka** (subscript) and **Hækka** (superscript). If the text has formatting markers, how it will look is shown at the bottom. Ctrl+Z takes a format off again, and so does a second press of the same button.
-3. Select a **category** for your edit (_Flokkur_):
+3. Optionally select a **category** for your edit (_Flokkur (valkvætt)_). The list explains each one, and you may leave it out:
    - **Hugtök** (terminology) — Term replacement or standardization
    - **Nákvæmni** (accuracy) — Factual correction or mistranslation fix
    - **Læsileiki** (readability) — Grammar, spelling, or clarity improvement

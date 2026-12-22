@@ -3526,22 +3526,17 @@
               </div>
               <div class="format-toolbar">${formatButtonsHtml(seg.segmentId)}</div>
               <div class="edit-controls">
-                <select id="cat-${cssId(seg.segmentId)}" title="Veldu flokk breytingar">
-                  <option value="">Flokkur...</option>
-                  <option value="terminology" title="Fagorð, skilgreiningar, samræmi hugtaka" ${selectedCat === 'terminology' ? 'selected' : ''}>Hugtök</option>
-                  <option value="accuracy" title="Efnislegir gallar eða rangar þýðingar" ${selectedCat === 'accuracy' ? 'selected' : ''}>Nákvæmni</option>
-                  <option value="readability" title="Málfar, setningaskipan, læsileiki" ${selectedCat === 'readability' ? 'selected' : ''}>Læsileiki</option>
-                  <option value="style" title="Tónn, orðalag, stílbrigði" ${selectedCat === 'style' ? 'selected' : ''}>Stíll</option>
-                  <option value="omission" title="Vantar efni eða hluta úr upprunalega textanum" ${selectedCat === 'omission' ? 'selected' : ''}>Úrfelling</option>
-                </select>
+                <select id="cat-${cssId(seg.segmentId)}" aria-label="${UI.editCategoryChoice.name}">${categoryOptionsHtml(selectedCat)}</select>
                 <input type="text" id="note-${cssId(seg.segmentId)}" placeholder="Athugasemd (valkvætt)" value="${escapeHtml(ownLatest?.editor_note || '')}">
-                <button class="btn btn-sm btn-primary" data-action="saveEdit" data-segment-id="${escapeHtml(seg.segmentId)}">Vista</button>
-                <button class="btn btn-sm btn-secondary" data-action="closeEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}">Hætta við</button>
-                <button type="button" class="btn btn-sm btn-secondary edit-more-button" data-action="toggleEditMore" data-segment-id="${escapeHtml(seg.segmentId)}" aria-expanded="false" aria-controls="more-${cssId(seg.segmentId)}">${UI.editBox.more}</button>
-                <span class="edit-more-items" id="more-${cssId(seg.segmentId)}" hidden>
-                  <button class="btn btn-sm btn-secondary btn-propagate" data-action="propagateSegment" data-segment-id="${escapeHtml(seg.segmentId)}" title="${UI.segmentEditor.propagateTooltip}">${UI.segmentEditor.propagateButton}</button>
-                  <button class="btn btn-sm btn-secondary btn-revert" data-action="revertEdit" data-segment-id="${escapeHtml(seg.segmentId)}" title="${editorLabels().revertTooltip}">&#8617; ${UI.segmentEditor.revertButton}</button>
-                </span>
+                <div class="edit-buttons">
+                  <button class="btn btn-sm btn-primary" data-action="saveEdit" data-segment-id="${escapeHtml(seg.segmentId)}">Vista</button>
+                  <button class="btn btn-sm btn-secondary" data-action="closeEditPanel" data-segment-id="${escapeHtml(seg.segmentId)}">Hætta við</button>
+                  <button type="button" class="btn btn-sm btn-secondary edit-more-button" data-action="toggleEditMore" data-segment-id="${escapeHtml(seg.segmentId)}" aria-expanded="false" aria-controls="more-${cssId(seg.segmentId)}">${UI.editBox.more}</button>
+                  <span class="edit-more-items" id="more-${cssId(seg.segmentId)}" hidden>
+                    <button class="btn btn-sm btn-secondary btn-propagate" data-action="propagateSegment" data-segment-id="${escapeHtml(seg.segmentId)}" title="${UI.segmentEditor.propagateTooltip}">${UI.segmentEditor.propagateButton}</button>
+                    <button class="btn btn-sm btn-secondary btn-revert" data-action="revertEdit" data-segment-id="${escapeHtml(seg.segmentId)}" title="${editorLabels().revertTooltip}">&#8617; ${UI.segmentEditor.revertButton}</button>
+                  </span>
+                </div>
               </div>
               <div class="edit-preview" hidden>
                 <div class="edit-preview-label">${UI.editBox.previewLabel}</div>
@@ -5596,6 +5591,16 @@
 
   function categoryLabel(cat) {
     return UI.editCategory[cat] || cat;
+  }
+
+  /** The choices of an open row's category list, each with its explanation in the text: a tooltip on one is not shown. */
+  function categoryOptionsHtml(selected) {
+    const { none, hints } = UI.editCategoryChoice;
+    const options = Object.entries(hints).map(
+      ([value, hint]) =>
+        `<option value="${value}"${value === selected ? ' selected' : ''}>${categoryLabel(value)} — ${hint}</option>`
+    );
+    return `<option value="">${none}</option>${options.join('')}`;
   }
 
   // ================================================================

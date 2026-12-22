@@ -305,7 +305,7 @@ test.describe('IR-03: the confirm button waits for unsaved text, a new note or a
     await expect(button).toBeEnabled();
     await categoryOf(a).selectOption('accuracy');
     await expect(button).toBeDisabled();
-    await categoryOf(a).selectOption(''); // „Flokkur..."
+    await categoryOf(a).selectOption(''); // „Flokkur (valkvætt)"
     await expect(button).toBeEnabled();
   });
 
@@ -503,7 +503,7 @@ test.describe('IR-04: Ctrl+Shift+Enter acts on the row you are in', () => {
     await noteOf(a).fill(NEW_NOTE);
     await categoryOf(a).selectOption('readability');
     await noteOf(a).fill('');
-    await categoryOf(a).selectOption(''); // „Flokkur..."
+    await categoryOf(a).selectOption(''); // „Flokkur (valkvætt)"
     await a.locator('textarea').focus();
     await pressAndReload(page, posts);
     expect(posts.map((p) => [p.segmentId, p.acceptOrigin])).toEqual([
