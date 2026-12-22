@@ -2942,7 +2942,8 @@
   // The box opens under the pointer, and a format button can come to stand where Breyta stood: measured on m68667, 4 in
   // 10 double clicks there put an empty code in the text. So a press where, and right after, the press that opened a
   // pane is not answered, by a control or by the caret. Decided by place and time, not by the browser's click count,
-  // and only in the row it opened: a press on another row's Breyta is a new one, wherever it is.
+  // and only in the row it opened: a press on another row's Breyta is a new one, wherever it is. Text entered in
+  // between ends it too, or a quick Vista, which can stand where Breyta stood, would save nothing.
   const REOPEN_PRESS_MS = 500; // Windows' default double-click time
   const REOPEN_PRESS_PX = 5;
   let lastPress = null; // the latest press of the mouse
@@ -2968,6 +2969,7 @@
     },
     true
   );
+  document.addEventListener('input', () => (openingPress = null), true);
   document.addEventListener(
     'click',
     (e) => {

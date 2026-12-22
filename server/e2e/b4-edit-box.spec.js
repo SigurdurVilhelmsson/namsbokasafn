@@ -296,6 +296,38 @@ test.describe('a double click on Breyta', () => {
     await expect(second.locator('.edit-panel.active')).toHaveCount(1);
   });
 
+  for (const typed of [false, true]) {
+    test(`a press at the same place, ${typed ? 'text entered in between, is answered' : 'nothing entered in between, is not'}`, async ({
+      page,
+    }) => {
+      const [row] = await openUnit(page);
+      const edit = row.locator('.btn-edit');
+      const more = row.locator('.edit-more-button');
+      await edit.scrollIntoViewIfNeeded();
+      await row.hover();
+      const at = /** @type {{x: number, y: number, width: number, height: number}} */ (
+        await edit.boundingBox()
+      );
+      const x = at.x + at.width / 2;
+      const y = at.y + at.height / 2;
+      await page.mouse.click(x, y);
+      if (typed) await row.locator('.edit-panel.active textarea').fill('Nýr texti');
+      // Meira is brought under the point of the press: any button of the box can come to stand there.
+      const there = await more.evaluate(
+        (b, [px, py]) => {
+          const r = b.getBoundingClientRect();
+          /** @type {HTMLElement} */ (b).style.cssText =
+            `transition: none; position: relative; z-index: 99; translate: ${px - r.left - r.width / 2}px ${py - r.top - r.height / 2}px`;
+          return document.elementFromPoint(px, py) === b;
+        },
+        [x, y]
+      );
+      expect(there).toBe(true); // control: the press does meet the button
+      await page.mouse.click(x, y);
+      await expect(more).toHaveAttribute('aria-expanded', String(typed));
+    });
+  }
+
   test('a press elsewhere in the box straight after Breyta is answered', async ({ page }) => {
     const [row] = await openUnit(page);
     await openBox(row);
