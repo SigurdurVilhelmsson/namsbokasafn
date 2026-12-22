@@ -1,6 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 
 /**
  * The figure panel above the segment rows is folded to one line, and shown for reading only to a reader whose saves
@@ -283,7 +284,7 @@ test('the fold stays open through a save and a reload of the unit, and closes wh
     })
   );
   const row = firstRow(page);
-  await row.getByRole('button', { name: 'Breyta', exact: true }).click();
+  await pressInRow(row.locator('.btn-edit'));
   const box = row.locator('textarea');
   await box.fill(`${await box.inputValue()} zz`);
   answered = again();
@@ -375,7 +376,7 @@ test('figure text typed just before the unit is loaded again is kept', async ({ 
     })
   );
   const row = firstRow(page);
-  await row.getByRole('button', { name: 'Breyta', exact: true }).click();
+  await pressInRow(row.locator('.btn-edit'));
   const box = row.locator('textarea');
   await box.fill(`${await box.inputValue()} zz`);
 

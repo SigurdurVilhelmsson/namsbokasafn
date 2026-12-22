@@ -2,6 +2,7 @@
 const http = require('http');
 const { test, expect } = require('@playwright/test');
 const { loginAs, getTestToken } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 const { SESSION_ID, TICK_MS, CAPTURE, REFUSAL, stubResearch } = require('./helpers/research');
 const segmentValidation = require('../public/js/segment-validation');
 
@@ -217,7 +218,7 @@ test.describe('the tick client on the two pages (B1 spec §7.3, §7.7, §7.8)', 
 
     // An open pane comes before the cursor: a tick names its segment, with the chapter and the module typed for the
     // server.
-    await rowOf(page, seg.segmentId).locator('.btn-edit').click();
+    await pressInRow(rowOf(page, seg.segmentId).locator('.btn-edit'));
     await expect(rowOf(page, seg.segmentId).locator('.edit-panel.active')).toBeVisible();
     await expect
       .poll(
@@ -251,7 +252,7 @@ test.describe('the tick client on the two pages (B1 spec §7.3, §7.7, §7.8)', 
     await openModule(page);
     await expect.poll(() => sessions.length).toBeGreaterThan(0);
 
-    await rowOf(page, seg.segmentId).locator('.btn-edit').click();
+    await pressInRow(rowOf(page, seg.segmentId).locator('.btn-edit'));
     const body = await stubbedSave(page, seg);
     expect(body.segmentId).toBe(seg.segmentId);
     expect('sessionId' in body).toBe(false);

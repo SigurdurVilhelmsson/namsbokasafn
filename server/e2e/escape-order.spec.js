@@ -1,6 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 const { errorNotices } = require('./helpers/error-notices');
 
 /**
@@ -9,7 +10,7 @@ const { errorNotices } = require('./helpers/error-notices');
  *
  * It runs on efnafraedi-2e's m68664, where seed-fixture.js plants the glossary terms ('toys', 'ancestors') a term box
  * needs; term-popup.spec.js reads the same unit. It saves, accepts and reviews nothing: no test presses Vista or a
- * green button, and the version list and the thread are stubs. The unit GET is rewritten on this page alone, so every
+ * confirm button, and the version list and the thread are stubs. The unit GET is rewritten on this page alone, so every
  * row is virgin (no edits, no acceptances) whatever a sibling spec has written, and the one discuss edit the thread
  * test needs is planted there. The unit GETs (the page's and the test's own) still reach the server, which records a
  * served version (`served_text_versions`) of any text it has not served before. User id 88650 is this spec's alone.
@@ -121,7 +122,7 @@ async function setUp(page, { discuss = false } = {}) {
 async function openTermRow(page) {
   const row = page.locator('#segments-body tr', { has: page.locator('.term-highlight') }).first();
   await expect(row.locator('.term-highlight').first()).toBeVisible({ timeout: 15000 });
-  await row.locator('.btn-edit').click();
+  await pressInRow(row.locator('.btn-edit'));
   await expect(row.locator('.edit-panel.active')).toHaveCount(1);
   return row;
 }
@@ -173,7 +174,7 @@ test.describe('IR-06 Escape order', () => {
   test('Escape in the discussion window closes only the window', async ({ page }) => {
     const { discussRow, dialogs } = await setUp(page, { discuss: true });
     const row = rowOf(page, discussRow.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     await expect(row.locator('.edit-panel.active')).toHaveCount(1);
     await row.locator('textarea').fill(`${discussRow.is}${SUFFIX}`);
     await row.locator('.btn-thread').click();
@@ -198,7 +199,7 @@ test.describe('IR-06 Escape order', () => {
       })
     );
     const row = await openTermRow(page);
-    // The pane holds a new note and no changed text, so its green button is grey while the box is open.
+    // The pane holds a new note and no changed text, so its confirm button is grey while the box is open.
     const note = row.locator('.edit-panel.active input[id^="note-"]');
     await note.fill(NOTE);
     await expect(row.locator(ACCEPT)).toBeDisabled();
@@ -225,7 +226,7 @@ test.describe('IR-06 Escape order', () => {
     await expect(row.locator('.edit-panel.active')).toHaveCount(0);
     expect(dialogs).toEqual([]);
     expect(await errorNotices(page)).toEqual([]); // nor an error notice (§C307 A2)
-    // Closing the pane drops the new note, so the row's green button is offered again.
+    // Closing the pane drops the new note, so the row's confirm button is offered again.
     await expect(row.locator(ACCEPT)).toBeEnabled();
   });
 });

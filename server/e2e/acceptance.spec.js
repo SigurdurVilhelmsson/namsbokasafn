@@ -1,6 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 const { MTA_R3_ROWS } = require('./helpers/segments');
 
 /**
@@ -34,7 +35,7 @@ test.describe('MT acceptance', () => {
 
     // Accept the LAST unhandled row (other specs edit early rows of m68664)
     const posted = page.waitForRequest((r) => r.url().endsWith('/accept') && r.method() === 'POST');
-    await acceptButtons.last().click();
+    await pressInRow(acceptButtons.last());
     expect((await posted).postDataJSON().acceptOrigin).toBe('single');
 
     await expect(page.locator('#segments-body .edit-status.accepted').first()).toBeVisible({
@@ -93,7 +94,7 @@ test.describe('MT acceptance', () => {
     const row = rowOf(MTA_R3_ROWS.target);
 
     // Give the target row a REJECTED edit.
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     const textarea = row.locator('textarea');
     // Append rather than replace: keeps any structural markers intact so the
     // save isn't blocked by segment-validation.
@@ -105,6 +106,7 @@ test.describe('MT acceptance', () => {
     await expect(row.locator('.edit-status.rejected')).toBeVisible({ timeout: 10000 });
 
     // THE FIX: contested, but the MT still stands and may be attested.
+    await row.hover(); // its buttons show when it is pointed at (§C307 B3)
     await expect(row.locator('.btn-accept')).toBeVisible();
 
     // The reason is ON SCREEN, not in a title= tooltip (the whole argument for
@@ -124,7 +126,7 @@ test.describe('MT acceptance', () => {
     // the rejected row to the one after it. Asserting the exact landing row keeps the check strong wherever the
     // three rows sit: the old form pressed Ctrl+Shift+Enter on a fresh page, which only meant something while the
     // contested row happened to be the first one the stream would reach.
-    await rowOf(MTA_R3_ROWS.before).locator('.btn-accept').click();
+    await pressInRow(rowOf(MTA_R3_ROWS.before).locator('.btn-accept'));
     await expect(rowOf(MTA_R3_ROWS.before).locator('.edit-status.accepted')).toBeVisible({
       timeout: 10000,
     });
@@ -132,7 +134,7 @@ test.describe('MT acceptance', () => {
     await expect(rowOf(MTA_R3_ROWS.after)).toHaveClass(/kbd-cursor/);
     await expect(row).not.toHaveClass(/kbd-cursor/);
 
-    await row.locator('.btn-accept').click();
+    await pressInRow(row.locator('.btn-accept'));
 
     // Compound chip — acceptance NEXT TO the retained history, not instead of it.
     await expect(row.locator('.edit-status.accepted')).toBeVisible({ timeout: 10000 });
@@ -184,6 +186,7 @@ test.describe('MT acceptance', () => {
     await page.reload();
     await expect(page.locator('#editor-container')).toBeVisible({ timeout: 15000 });
     await expect(row.locator('.edit-status')).toHaveCount(0);
+    await row.hover(); // its buttons show when it is pointed at (§C307 B3)
     await expect(row.locator('.btn-accept')).toBeVisible();
   });
 

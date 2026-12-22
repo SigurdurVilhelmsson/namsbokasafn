@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 const { answerMayWrite } = require('./helpers/unit-answer');
 
 /**
@@ -90,7 +91,7 @@ test.describe('IR-14: you can see where you are', () => {
       (/** @type {any} */ s, /** @type {number} */ i) => i > 2 && s.segmentType === 'para'
     );
     const row = page.locator(`#segments-body tr[data-segment-id="${para.segmentId}"]`);
-    await row.locator('.btn-edit').first().click();
+    await pressInRow(row.locator('.btn-edit').first());
     await row.locator('textarea').first().fill('IR-14 róf');
     await page.selectOption('#filter-type', 'title');
     const titles = data.segments
@@ -130,7 +131,7 @@ test.describe('IR-14: you can see where you are', () => {
       (/** @type {any} */ s, /** @type {number} */ i) => i > 2 && s.segmentType === 'para'
     );
     const row = page.locator(`#segments-body tr[data-segment-id="${para.segmentId}"]`);
-    await row.locator('.btn-edit').first().click();
+    await pressInRow(row.locator('.btn-edit').first());
     await row.locator('textarea').first().fill('IR-14 róf');
     await expect(status).toContainText(UI.save.unsaved(1));
     await expect(status).toContainText(counted);

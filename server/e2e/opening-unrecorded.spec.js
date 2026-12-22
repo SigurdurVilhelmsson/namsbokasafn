@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 const { errorNotices, noticeShown } = require('./helpers/error-notices');
 const { answerMayWrite } = require('./helpers/unit-answer');
 
@@ -153,7 +154,7 @@ async function freeRows(page, tags, moduleId = 'm68664') {
 }
 async function typeInto(page, segmentId, text) {
   const row = rowOf(page, segmentId);
-  await row.locator('.btn-edit').first().click();
+  await pressInRow(row.locator('.btn-edit').first());
   await row.locator('textarea').fill(text);
   await row.locator('textarea').dispatchEvent('input');
 }
@@ -400,7 +401,7 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
     page,
   }) => {
     await openForReal(page);
-    await page.locator('button.btn-edit').first().click();
+    await pressInRow(page.locator('button.btn-edit').first());
     const textarea = page.locator('.edit-panel.active textarea').first();
     const typed = `OPNUN-503-${Date.now()}`;
     await textarea.fill(typed);
@@ -849,7 +850,7 @@ test.describe('a serve whose opening was not recorded (spec §5.4)', () => {
       d.accept().catch(() => {});
     });
     await typeInto(page, v.segmentId, v.text);
-    await rowOf(page, a.segmentId).locator('.btn-accept').click();
+    await pressInRow(rowOf(page, a.segmentId).locator('.btn-accept'));
     await held.sent;
     await page.route(MODULE_GET, stub(503, OPENING));
     await rowOf(page, v.segmentId).getByRole('button', { name: 'Vista', exact: true }).click();

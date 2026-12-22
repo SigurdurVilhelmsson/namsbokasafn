@@ -1,6 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 const segmentValidation = require('../public/js/segment-validation');
 
 /**
@@ -141,7 +142,7 @@ async function openUnit(page, { unit = UNIT, reviews = false, waitRow }) {
 /** Open a row's pane, type `text`, and press Vista; returns the save's response. */
 async function saveInPane(page, segmentId, text) {
   const row = rowOf(page, segmentId);
-  await row.locator('.btn-edit').click();
+  await pressInRow(row.locator('.btn-edit'));
   await row.locator('textarea').fill(text);
   const saved = nextPost(page, `${MODULE_URL}/edit`);
   await row.getByRole('button', { name: 'Vista', exact: true }).click();
@@ -192,7 +193,7 @@ test.describe.serial('G1.21 + s25: rows in place and the unit review (fixture m6
 
     // Accept another row's MT.
     const accepted = nextPost(page, `${MODULE_URL}/accept`);
-    await rowOf(page, acceptRow.segmentId).locator('.btn-accept').click();
+    await pressInRow(rowOf(page, acceptRow.segmentId).locator('.btn-accept'));
     expect((await accepted).status()).toBe(200);
     await expect(rowOf(page, acceptRow.segmentId).locator('.edit-status.accepted')).toHaveCount(1);
 
@@ -432,7 +433,7 @@ test.describe.serial('G1.21 + s25: rows in place and the unit review (fixture m6
     const errors = collectPageErrors(page);
     await openUnit(page, { waitRow: typed.segmentId });
     const row = rowOf(page, typed.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     const box = row.locator('textarea');
     await box.fill(`${typed.is}${SUFFIX}`);
     const saved = nextPost(page, `${MODULE_URL}/edit`);
@@ -523,18 +524,18 @@ test.describe.serial('G1.21 + s25: rows in place and the unit review (fixture m6
 
     // Control row: once accepted, Ctrl+Shift+Enter would not accept it again, so its unchanged pane gets no hint.
     const acceptedRes = nextPost(page, `${MODULE_URL}/accept`);
-    await rowOf(page, attested.segmentId).locator('.btn-accept').click();
+    await pressInRow(rowOf(page, attested.segmentId).locator('.btn-accept'));
     expect((await acceptedRes).status()).toBe(200);
     const attestedRow = rowOf(page, attested.segmentId);
     await expect(attestedRow.locator('.edit-status.accepted')).toHaveCount(1);
-    await attestedRow.locator('.btn-edit').click();
+    await pressInRow(attestedRow.locator('.btn-edit'));
     await attestedRow.locator('textarea').focus();
     await attestedRow.locator('textarea').press('Control+Enter');
     await expect(attestedRow.locator('.edit-panel.active')).toHaveCount(0);
 
     // The row Ctrl+Shift+Enter would accept: the hint, the cursor on it, no save and no next pane.
     const row = rowOf(page, plain.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     await row.locator('textarea').focus();
     await row.locator('textarea').press('Control+Enter');
     await expect(toast(page, HINT_MT)).toHaveCount(1);

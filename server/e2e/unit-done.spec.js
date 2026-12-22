@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 const { errorNotices, recordErrorNotices } = require('./helpers/error-notices');
 const segmentValidation = require('../public/js/segment-validation');
 
@@ -222,7 +223,7 @@ test.describe('Merkja sem lokið (§C222)', () => {
       .locator('#segments-body tr')
       .filter({ has: page.locator('.btn-edit') })
       .nth(3);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     const box = row.locator('textarea');
     await box.fill(`${await box.inputValue()} ó`);
     const asked = answerDialogs(page, true);
@@ -244,7 +245,7 @@ test.describe('Merkja sem lokið (§C222)', () => {
     const target = plainRow(await loadModuleJson(page), 0);
     await openModule(page);
     const row = rowOf(page, target.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     const box = row.locator('textarea');
     await box.fill(`${target.is}${SUFFIX}`);
     const posts = await holdSaves(page); // never answered in this test
@@ -266,7 +267,7 @@ test.describe('Merkja sem lokið (§C222)', () => {
     const target = plainRow(await loadModuleJson(page), 1);
     await openModule(page);
     const row = rowOf(page, target.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     await row.locator('textarea').fill(`${target.is}${SUFFIX}`);
     await page.route(
       `**${MODULE_URL}/edit`,
@@ -305,7 +306,7 @@ test.describe('Merkja sem lokið (§C222)', () => {
     const target = plainRow(await loadModuleJson(page), 2);
     await openModule(page);
     const row = rowOf(page, target.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     const kept = `${target.is}${SUFFIX}`;
     await row.locator('textarea').fill(kept);
     await page.route(

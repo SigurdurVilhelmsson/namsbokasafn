@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 
 /**
  * Interface design two, row 8 (§2, and §7 items 5 and 6): IR-14's line that stays and IR-15's button.
@@ -326,7 +327,7 @@ test.describe('IR-14: the filters and the term lookup stay in view', () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     const { id } = await open(page);
     const row = rowOf(page, id(OFFERED));
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     const box = row.locator('.edit-panel.active textarea');
     await expect(box).toBeVisible();
     // The box's positioned pieces (its wrapper, the marker layer under the text) are what could come through.

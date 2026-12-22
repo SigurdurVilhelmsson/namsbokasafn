@@ -1,6 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 
 /**
  * A4 manual-QA coverage — automated regression tests for the checklist items
@@ -326,12 +327,11 @@ test.describe('§4c pipeline/apply controls are role-gated', () => {
     await openUnit(page, CHEM);
     await expect(applyPanel(page)).toBeHidden();
 
-    const edit = { name: 'Breyta', exact: true };
     const row = page
       .locator('#segments-body tr')
-      .filter({ has: page.getByRole('button', edit) })
+      .filter({ has: page.locator('.btn-edit') }) // by class: a hidden button has no role to find (§C307 B3)
       .first();
-    await row.getByRole('button', edit).click();
+    await pressInRow(row.locator('.btn-edit'));
     const box = row.locator('textarea');
     await box.fill(`${await box.inputValue()} zz`);
     const refreshed = page.waitForResponse((r) => r.url().endsWith(`${unitApi(CHEM)}/terms`));

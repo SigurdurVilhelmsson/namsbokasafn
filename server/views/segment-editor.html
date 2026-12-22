@@ -287,6 +287,28 @@
         padding: var(--spacing-sm) 0;
       }
 
+      /* §C307 B3: the two fold-outs share a line, so the second takes no height from the rows. */
+      .legend-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 0 var(--spacing-lg);
+      }
+
+      .shortcuts-list {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 0.25rem var(--spacing-md);
+        margin: 0;
+        padding: var(--spacing-sm) 0;
+      }
+      .shortcuts-list dt {
+        font-weight: 600;
+      }
+      .shortcuts-list dd {
+        margin: 0;
+      }
+
       /* --- Figure-text review cards --- */
       .figure-review {
         margin-bottom: var(--spacing-lg);
@@ -489,6 +511,24 @@
       .row-actions .review-note {
         flex-basis: 100%;
       }
+      /* §C307 B3: Staðfesta and Breyta show on the paragraph being worked on: pointed at, holding the focus, highlighted
+         or open. Hidden, never left out: the keyboard path reads them from the row. `visibility` keeps their space, so
+         no row moves when they show, and takes no click, so a click on a blank place cannot confirm a text (`opacity`
+         would). Without a pointer that can rest on a row (a touch screen) they always show. */
+      @media (hover: hover) {
+        .row-actions .btn-accept,
+        .row-actions .btn-edit {
+          visibility: hidden;
+          /* Not `all`, as .btn has: a visibility that fades in is still hidden to a Tab pressed right after the focus. */
+          transition-property: color, background-color, border-color;
+        }
+        .segment-row:hover .row-actions .btn,
+        .segment-row:focus-within .row-actions .btn,
+        .segment-row.kbd-cursor .row-actions .btn,
+        .segment-row.editing .row-actions .btn {
+          visibility: visible;
+        }
+      }
       /* A long label wraps in a narrow column instead of widening it. */
       .row-actions .btn {
         white-space: normal;
@@ -526,8 +566,16 @@
       }
 
       /* Keyboard accept-and-advance cursor */
-      .segment-row.kbd-cursor td:first-child {
-        box-shadow: inset 3px 0 0 var(--accent);
+      .segment-row.kbd-cursor {
+        outline: 2px solid var(--accent);
+        outline-offset: -2px;
+      }
+
+      /* §C307 B3: the text the keyboard is on */
+      .segment-content:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: var(--radius-sm);
       }
 
       .segment-row.no-translation {
@@ -849,11 +897,6 @@
       }
 
       /* --- Action buttons --- */
-      .btn-edit {
-        font-size: var(--text-sm);
-        padding: 0.3rem 0.6rem;
-      }
-
       .btn-approve,
       .btn-reject,
       .btn-discuss,
@@ -891,14 +934,6 @@
         filter: brightness(1.1);
       }
       .btn-reopen:hover {
-        filter: brightness(1.1);
-      }
-      .btn-accept {
-        background: var(--success-subtle);
-        color: var(--success);
-        border: 1px solid var(--success);
-      }
-      .btn-accept:hover {
         filter: brightness(1.1);
       }
 
@@ -2530,16 +2565,37 @@
             </div>
           </div>
 
-          <details class="category-legend">
-            <summary>Litaskýring flokka</summary>
-            <div class="legend-items">
-              <span class="category-badge terminology">Hugtök — fagorð og skilgreiningar</span>
-              <span class="category-badge accuracy">Nákvæmni — efnislegir gallar</span>
-              <span class="category-badge readability">Læsileiki — málfar og lestur</span>
-              <span class="category-badge style">Stíll — tónn og orðalag</span>
-              <span class="category-badge omission">Úrfelling — vantar efni</span>
-            </div>
-          </details>
+          <div class="legend-line">
+            <details class="category-legend">
+              <summary>Litaskýring flokka</summary>
+              <div class="legend-items">
+                <span class="category-badge terminology">Hugtök — fagorð og skilgreiningar</span>
+                <span class="category-badge accuracy">Nákvæmni — efnislegir gallar</span>
+                <span class="category-badge readability">Læsileiki — málfar og lestur</span>
+                <span class="category-badge style">Stíll — tónn og orðalag</span>
+                <span class="category-badge omission">Úrfelling — vantar efni</span>
+              </div>
+            </details>
+
+            <!-- §C307 B3: the keys the table answers to. The editor guide holds the full account of each. -->
+            <details class="category-legend" id="shortcuts-help">
+              <summary>Flýtilyklar</summary>
+              <dl class="shortcuts-list">
+                <dt>Enter</dt>
+                <dd>Opna textabútinn til breytinga</dd>
+                <dt>Ctrl+Enter</dt>
+                <dd>Vista og opna næsta textabút</dd>
+                <dt>Ctrl+Shift+Enter</dt>
+                <dd>Staðfesta textann og fara í næsta textabút</dd>
+                <dt>Ctrl+S</dt>
+                <dd>Vista breytinguna sem er opin</dd>
+                <dt>Esc</dt>
+                <dd>Henda óvistuðum texta; ýttu aftur til að loka</dd>
+                <dt>Ctrl+B, Ctrl+I, Ctrl+T</dt>
+                <dd>Feitletra, skáletra, merkja hugtak</dd>
+              </dl>
+            </details>
+          </div>
 
           <!--
           Figure-text review. Sits beside the segment rows rather than among

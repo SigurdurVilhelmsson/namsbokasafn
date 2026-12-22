@@ -1,6 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 const { pickPastReservedBlock } = require('./helpers/segments');
 
 /**
@@ -124,7 +125,7 @@ test.describe('Editor lifecycle', () => {
 
     // Click its "Breyta" button
     const editBtn = row.locator('button.btn-edit');
-    await editBtn.click();
+    await pressInRow(editBtn);
 
     // Wait for edit panel to appear
     const editPanel = row.locator('.edit-panel.active');
@@ -223,7 +224,7 @@ test.describe('Editor lifecycle', () => {
 
     // Open edit panel
     const editBtn = editRow.locator('button.btn-edit');
-    await editBtn.click();
+    await pressInRow(editBtn);
     const editPanel = editRow.locator('.edit-panel.active');
     await expect(editPanel).toBeVisible({ timeout: 5000 });
 
@@ -291,7 +292,7 @@ test.describe('Editor lifecycle', () => {
 
     // Open edit panel
     const editBtn = row.locator('button.btn-edit');
-    await editBtn.click();
+    await pressInRow(editBtn);
     const editPanel = row.locator('.edit-panel.active');
     await expect(editPanel).toBeVisible({ timeout: 5000 });
 
@@ -338,7 +339,7 @@ test.describe('Editor lifecycle', () => {
     const textarea = editPanel.locator('textarea');
     const draftMarker = `DRAFT-TEST-${Date.now()}`;
     await expect(async () => {
-      await editBtn.click({ timeout: 1000 });
+      await pressInRow(editBtn, { timeout: 1000 });
       await textarea.fill(draftMarker, { timeout: 1000 });
     }).toPass({ timeout: 10000 });
     await expect(editPanel).toBeVisible();
@@ -489,7 +490,7 @@ test.describe('Editor lifecycle', () => {
     // Open edit panel and type text
     const row = rowOf(page, await claimedRowId(page, moduleId));
     const editBtn = row.locator('button.btn-edit');
-    await editBtn.click();
+    await pressInRow(editBtn);
     const editPanel = row.locator('.edit-panel.active');
     await expect(editPanel).toBeVisible({ timeout: 5000 });
 

@@ -3,6 +3,7 @@ const fs = require('fs');
 const { test, expect } = require('@playwright/test');
 const Database = require('better-sqlite3');
 const { getTestToken, loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 const { installPresence, setPresence } = require('./helpers/presence');
 const CAL = require('./calibration-paths');
 const { CALIBRATION_TEXT } = require('./calibration-text');
@@ -251,7 +252,7 @@ async function openPane(tl) {
   const rows = tl.page.locator('#segments-body tr:has(.btn-edit)');
   await expect(rows.first()).toBeVisible({ timeout: 15000 });
   const row = rows.nth(Math.floor((await rows.count()) / 2));
-  await row.locator('.btn-edit').first().click();
+  await pressInRow(row.locator('.btn-edit').first());
   const textarea = row.locator('.edit-panel.active textarea');
   await expect(textarea).toBeVisible();
   await textarea.focus();
@@ -1126,7 +1127,7 @@ test.describe('B1 calibration: the real tick chain against known truths (design 
         'harness: the preview offers occurrences, so the button asks'
       ).toBeGreaterThan(0);
       const row = tl.page.locator(`#segments-body tr[data-segment-id="${SEGMENT}"]`);
-      await row.locator('.btn-edit').first().click();
+      await pressInRow(row.locator('.btn-edit').first());
       await expect(row.locator('.edit-panel.active textarea')).toBeVisible();
       await advanceTo(tl, TICK_MS + 100); // the first tick has fired, so the dialog can fit before the second
       let dialogType = null;

@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 const { errorNotices, recordErrorNotices } = require('./helpers/error-notices');
 const { pickPastReservedBlock } = require('./helpers/segments');
 
@@ -251,7 +252,7 @@ async function leaveDrafts(page, picked, sentinel) {
   await openUnit(page, 'goto');
   const row = rowOf(page, picked.segmentId);
   await expect(async () => {
-    await row.locator('button.btn-edit').click({ timeout: 1000 });
+    await pressInRow(row.locator('button.btn-edit'), { timeout: 1000 });
     await row.locator('textarea').fill(picked.editedContent, { timeout: 1000 });
   }).toPass({ timeout: 10000 });
   await row.locator('textarea').dispatchEvent('input');
@@ -342,7 +343,7 @@ test.describe('§C218: unsaved text stays with the person who typed it', () => {
     await openUnit(page, 'goto');
     const row = rowOf(page, picked.segmentId);
     await expect(async () => {
-      await row.locator('button.btn-edit').click({ timeout: 1000 });
+      await pressInRow(row.locator('button.btn-edit'), { timeout: 1000 });
       await row.locator('textarea').fill(picked.editedContent, { timeout: 1000 });
     }).toPass({ timeout: 10000 });
     await row.locator('textarea').dispatchEvent('input');
@@ -415,7 +416,7 @@ test.describe('§C218: unsaved text stays with the person who typed it', () => {
 
     const row = rowOf(page, picked.segmentId);
     await expect(async () => {
-      await row.locator('button.btn-edit').click({ timeout: 1000 });
+      await pressInRow(row.locator('button.btn-edit'), { timeout: 1000 });
       await row.locator('textarea').fill(picked.editedContent, { timeout: 1000 });
     }).toPass({ timeout: 10000 });
     await row.getByRole('button', { name: 'Vista', exact: true }).click();

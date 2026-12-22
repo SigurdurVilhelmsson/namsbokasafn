@@ -181,7 +181,7 @@
       : '';
     // A row whose pane holds unsaved text is not counted by the review bar (spec §10), so the bar follows this set.
     renderReviewBar();
-    // ... and its green button waits for Vista or Hætta við (IR-03).
+    // ... and its confirm button waits for Vista or Hætta við (IR-03).
     refreshAcceptButtons();
   }
 
@@ -3298,7 +3298,7 @@
             : '';
       actionsHtml += `
           ${contestedHint}
-          <button class="btn btn-sm btn-accept" data-action="acceptSegmentAndAdvance" data-segment-id="${escapeHtml(seg.segmentId)}" data-mode="single" title="${editorLabels().acceptTooltip}">&#10003; ${editorLabels().acceptButton}</button>
+          <button class="btn btn-sm btn-secondary btn-accept" data-action="acceptSegmentAndAdvance" data-segment-id="${escapeHtml(seg.segmentId)}" data-mode="single" title="${editorLabels().acceptTooltip}">&#10003; ${editorLabels().acceptButton}</button>
         `;
     } else if (blockReason === 'DISCUSS_OPEN') {
       actionsHtml += `<div class="accept-context-hint">${UI.acceptance.discussBlocked}</div>`;
@@ -3416,7 +3416,7 @@
    * exhausted-stream toast.
    *
    * The key pressed with the focus inside a row's open box is not the stream and does not ask this: it confirms the
-   * row the box belongs to whenever that row offers its green button, whatever its history, contested rows included
+   * row the box belongs to whenever that row offers its confirm button, whatever its history, contested rows included
    * (IR-04, R9). Both are recorded as acceptOrigin 'keyboard-stream'.
    */
   function isKeyboardAcceptTarget(seg) {
@@ -3550,7 +3550,7 @@
 
   /** Accept a segment and advance the cursor to the next unhandled row. */
   async function acceptSegmentAndAdvance(segmentId, acceptOrigin = 'single') {
-    // R7: never over text that is not saved yet (its green button is grey, IR-03); the toast says why.
+    // R7: never over text that is not saved yet (its confirm button is grey, IR-03); the toast says why.
     if (rowHoldsUnsavedText(segmentId)) {
       saveRetry.showToast(UI.save.unsaved(1), 'info');
       return;
@@ -3575,7 +3575,7 @@
         ? focused.closest('.edit-panel.active')
         : null;
     if (box) {
-      // R9, in this order. A row that offers no green button at all (drawn, enabled or not): nothing, said or done.
+      // R9, in this order. A row that offers no confirm button at all (drawn, enabled or not): nothing, said or done.
       const row = box.closest('tr');
       const segmentId = row && row.getAttribute('data-segment-id');
       if (!segmentId || !row.querySelector('.btn-accept[data-mode="single"]')) return;
@@ -3999,7 +3999,7 @@
     }
 
     savesInFlight.add(segmentId);
-    refreshAcceptButtons(); // its row's green button waits for the answer (IR-03)
+    refreshAcceptButtons(); // its row's confirm button waits for the answer (IR-03)
     const assistsSent = paneAssists(segmentId).length; // what the body above carries; later ones are not in it
     /** The pane's box, only while the pane is still open and dirty: closed or reset meanwhile, it holds no typing. */
     const boxNow = () => (dirtyEdits.has(segmentId) ? openBox(segmentId) : null);
@@ -4625,7 +4625,7 @@
   }
 
   /**
-   * IR-03: a row's green button ("Staðfesta MT") is grey while its row holds unsaved text or its open box holds a new
+   * IR-03: a row's confirm button ("Staðfesta MT") is grey while its row holds unsaved text or its open box holds a new
    * note or category, until Vista or Hætta við. renderSegmentRow always draws the button enabled, so this runs
    * wherever that state can change: the status line's update, a save sent and answered, a pane opened, a note or a
    * category changed.
@@ -4639,7 +4639,7 @@
   }
 
   /**
-   * IR-04 (R10): the Ctrl+Shift+Enter stream sees a row only while it is drawn and its green button would be enabled
+   * IR-04 (R10): the Ctrl+Shift+Enter stream sees a row only while it is drawn and its confirm button would be enabled
    * (IR-03): it holds no unsaved text, and its open box holds no new note or category. So with the focus outside such
    * a box the key neither confirms that row, which would lose the note with the pane, nor highlights it.
    */
@@ -4669,7 +4669,7 @@
     return category.value !== (opening ? opening.value : '');
   }
 
-  // IR-03: a note typed or a category chosen in an open pane greys or frees its row's green button.
+  // IR-03: a note typed or a category chosen in an open pane greys or frees its row's confirm button.
   for (const type of ['input', 'change']) {
     document.addEventListener(type, (e) => {
       const field = e.target;
@@ -4725,7 +4725,7 @@
       paneState.delete(id); // its pane closed with the row; it held no unsaved text (keepsRowInPlace)
     }
     if (redrawn) pauseSuggestionButtons(); // rows below may have moved on a server answer, with no click
-    // A row redrawn while its save is on its way is drawn with its green button enabled (IR-03). The in-place
+    // A row redrawn while its save is on its way is drawn with its confirm button enabled (IR-03). The in-place
     // refresh calls this with no status-line update after it.
     if (redrawn) refreshAcceptButtons();
   }

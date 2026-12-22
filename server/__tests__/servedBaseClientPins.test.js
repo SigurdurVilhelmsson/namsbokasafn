@@ -37,7 +37,7 @@ describe('the save and the accept read the row, not moduleData (§5.18, T23)', (
 
   it("acceptSegment attests the row's text and passes its origin", () => {
     const acc = fnBody('acceptSegment', 'acceptSegmentAndAdvance');
-    // The row's own values, never moduleData's. IR-03 leaves no enabled green button on a row older than
+    // The row's own values, never moduleData's. IR-03 leaves no enabled confirm button on a row older than
     // moduleData, so served-base-client.spec.js's T4 cannot tell the two apart; this pin holds that half.
     expect(acc).toContain('rowValues(segmentId)');
     expect(acc).toContain('segmentSaveState.buildAcceptBody(');

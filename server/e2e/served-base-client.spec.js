@@ -1,6 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 const { errorNotices } = require('./helpers/error-notices');
 const segmentValidation = require('../public/js/segment-validation');
 const { scopedNamespace } = require('../public/js/user-storage');
@@ -162,7 +163,7 @@ async function storedDraftEntry(page, segmentId) {
  */
 async function keepDuplicateId(page, target) {
   const row = rowOf(page, target.segmentId);
-  await row.locator('.btn-edit').click();
+  await pressInRow(row.locator('.btn-edit'));
   const text = `${target.is}${SUFFIX}`;
   await row.locator('textarea').fill(text);
   await page.route(`**${MODULE_URL}/edit`, (route) =>
@@ -239,7 +240,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     await openModule(page);
     const row = rowOf(page, target.segmentId);
     await expect(row).toHaveAttribute('data-base-sha256', target.baseSha256);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     await row.locator('textarea').fill(`${target.is}${SUFFIX}`);
     const { posted } = await captureAndStub(page, 'edit', 200, STUB_SAVED);
     await row.getByRole('button', { name: 'Vista', exact: true }).click();
@@ -267,7 +268,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     });
     await openModule(page);
     const row = rowOf(page, target.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     await row.locator('textarea').fill(`${target.is}${SUFFIX}`);
     await declineReRender(page); // moduleData now holds the real base; the screen does not
     await expect(row).toHaveAttribute('data-base-sha256', FAKE_SHA);
@@ -282,7 +283,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     const [target] = middleVirginRows(await loadModuleJson(page));
     await openModule(page);
     const { posted } = await captureAndStub(page, 'accept', 200, { success: true });
-    await rowOf(page, target.segmentId).locator('.btn-accept').click();
+    await pressInRow(rowOf(page, target.segmentId).locator('.btn-accept'));
     const body = await posted;
     expect(body.acceptedContent).toBe(target.is);
     expect(body.acceptOrigin).toBe('single');
@@ -291,7 +292,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
 
   /**
    * Until IR-03 this test typed in the target's pane, so that a declined re-render left its row older than moduleData,
-   * and then clicked the green button over the typed text. IR-03 greys that button while its row holds unsaved text,
+   * and then clicked the confirm button over the typed text. IR-03 greys that button while its row holds unsaved text,
    * and R7 refuses such an accept, and a row whose button is enabled is never older than moduleData: only the unit
    * GET (loadModule) renews moduleData, and its full render rebuilds every row whose pane holds no unsaved text
    * (measured 2026-12-13, Task 4 of the Pass 1 design). So this E2E cannot tell the row's text from moduleData's,
@@ -308,9 +309,9 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
       s.is = shownIs;
     });
     await openModule(page);
-    // The pane open, its text unchanged: the green button stays enabled (IR-03 greys it only over unsaved text or a
+    // The pane open, its text unchanged: the confirm button stays enabled (IR-03 greys it only over unsaved text or a
     // new note or category).
-    await rowOf(page, target.segmentId).locator('.btn-edit').click();
+    await pressInRow(rowOf(page, target.segmentId).locator('.btn-edit'));
     await expect(rowOf(page, target.segmentId).locator('.edit-panel.active')).toHaveCount(1);
     await expect(rowOf(page, target.segmentId)).toHaveAttribute('data-is', JSON.stringify(shownIs));
     await expect(rowOf(page, target.segmentId).locator('.btn-accept')).toBeEnabled();
@@ -328,7 +329,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
       page.waitForResponse((r) => r.url().endsWith(`${MODULE_URL}/terms`)),
       page.waitForResponse((r) => r.url().endsWith(`${MODULE_URL}/repetitions`)),
     ]);
-    await rowOf(page, target.segmentId).locator('.btn-accept').click();
+    await pressInRow(rowOf(page, target.segmentId).locator('.btn-accept'));
     expect((await posted).postDataJSON().acceptedContent).toBe(shownIs); // the text the row shows
     const res = await answered;
     expect(res.status()).toBe(409);
@@ -365,7 +366,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     await row.locator('.format-toolbar .tb-bold').click(); // markup-wrap, toolbar
     await ta.press('Control+i'); // markup-wrap, keyboard
     // A term goes into the LAST-FOCUSED textarea: the target's, though another pane opened after it.
-    await rowOf(page, other.segmentId).locator('.btn-edit').click();
+    await pressInRow(rowOf(page, other.segmentId).locator('.btn-edit'));
     await ta.focus();
     await page.evaluate(() => window.insertTermFromLookup('hugtak'));
     const { posted } = await captureAndStub(page, 'edit', 200, STUB_SAVED);
@@ -398,7 +399,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     const [target] = middleVirginRows(await loadModuleJson(page), { plain: true });
     await openModule(page);
     const row = rowOf(page, target.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     const ta = row.locator('textarea');
     await ta.focus();
     await ta.evaluate((el) => el.setSelectionRange(el.value.length, el.value.length));
@@ -513,7 +514,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     const [target] = middleVirginRows(await loadModuleJson(page));
     await openModule(page);
     const row = rowOf(page, target.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     const text = `${target.is}${SUFFIX}`;
     await row.locator('textarea').fill(text);
     const posts = [];
@@ -713,13 +714,13 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     });
     page.on('dialog', (d) => d.accept().catch(() => {})); // the refusal alert and the propagate confirm; no other pane is dirty
     // Positive control: a save that lands goes on to propagate, so the stubs can see a propagation.
-    await rowOf(page, other.segmentId).locator('.btn-edit').click();
+    await pressInRow(rowOf(page, other.segmentId).locator('.btn-edit'));
     await rowOf(page, other.segmentId).locator('textarea').fill(`${other.is}${SUFFIX}`);
     await rowOf(page, other.segmentId).locator('.btn-propagate').click();
     await expect.poll(() => propagated).toEqual([other.segmentId]);
     // The refused one: its save is sent once, then nothing.
     const row = rowOf(page, target.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     await row.locator('textarea').fill(`${target.is}${SUFFIX}`);
     await row.locator('.btn-propagate').click();
     await expect(row.locator('.draft-notice[data-notice="DUPLICATE_ID"]')).toBeVisible();
@@ -754,7 +755,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
       }
     );
     const row = rowOf(page, target.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     // The whole toast, compared by value: the newest error toast, against the page's own wording of the detail.
     const errorToasts = page.locator('.toast-error');
     const toastText = (detail) => page.evaluate((d) => UI.segmentEditor.propagateError(d), detail);
@@ -775,7 +776,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     const [target] = middleVirginRows(await loadModuleJson(page));
     await openModule(page);
     const row = rowOf(page, target.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     await row.locator('textarea').fill(`${target.is}${SUFFIX}`);
     await page.route(`**${MODULE_URL}/edit`, (route) =>
       route.fulfill({
@@ -805,7 +806,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     const [target] = middleVirginRows(await loadModuleJson(page));
     await openModule(page);
     const row = rowOf(page, target.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     const typed = `${target.is}${SUFFIX}`;
     await row.locator('textarea').fill(typed);
     const bodies = [];
@@ -901,7 +902,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
       if (bodies.length === 1) return stub502(route);
       return stubJson(route, bodies.length === 2 ? echo : STUB_SAVED);
     });
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     await expect(row.locator('textarea')).toHaveValue(shown);
     const typed = `${shown}${SUFFIX}`;
     await row.locator('textarea').fill(typed);
@@ -953,7 +954,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
       await paneClosed;
       return stubJson(route, replayEcho(target));
     });
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     await row.locator('textarea').fill(`${target.is}${SUFFIX}`);
     await row.getByRole('button', { name: 'Vista', exact: true }).click();
     await expect(page.locator('.toast-error').first()).toBeVisible();
@@ -974,7 +975,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     const [target] = middleVirginRows(await loadModuleJson(page));
     await openModule(page);
     const row = rowOf(page, target.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     const typed = `${target.is}${SUFFIX}`;
     await row.locator('textarea').fill(typed); // dirty: only the module in the key keeps the echo off this row
     const OTHER = 'm99999'; // as long as MODULE, so a missing module check would still find this segment's row
@@ -1010,7 +1011,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     const [target] = middleVirginRows(await loadModuleJson(page));
     await openModule(page);
     const row = rowOf(page, target.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     const older = `${target.is}${SUFFIX}`;
     const newer = `${target.is}${SUFFIX} newer`;
     // Save 1 (older) gets a 500, so saveRetry queues its replay. Save 2 (newer), sent live while that replay is
@@ -1115,7 +1116,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     const [target] = middleVirginRows(await loadModuleJson(page));
     await openModule(page);
     const row = rowOf(page, target.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     const typed = `${target.is}${SUFFIX}`;
     await row.locator('textarea').fill(typed);
     const bodies = [];
@@ -1148,7 +1149,7 @@ test.describe('G1.1 client: the row is what the save and the accept echo', () =>
     const [target] = middleVirginRows(await loadModuleJson(page));
     await openModule(page);
     const row = rowOf(page, target.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     const typed = `${target.is}${SUFFIX}`;
     await row.locator('textarea').fill(typed);
     const bodies = [];
@@ -1238,7 +1239,7 @@ test.describe("§C248: the toolbar writes the segment's dialect", () => {
     if (rewrite) await rewriteFirstServe(page, target.segmentId, rewrite);
     await openModule(page);
     const row = rowOf(page, target.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     const ta = row.locator('textarea');
     return { row, ta, before: await ta.inputValue() };
   }

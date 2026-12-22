@@ -1,6 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 
 /**
  * §C307 A4, labels: the edit box has a name; the format toolbar's U, subscript and superscript buttons each have one
@@ -58,7 +59,7 @@ test.describe('§C307 A4: the edit box and its toolbar have names', () => {
   test('the edit box is named', async ({ page }) => {
     await openUnit(page);
     const row = editableRow(page);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     const box = row.locator('.edit-panel.active textarea');
     await expect(box).toHaveCount(1);
     await expect(box).toHaveAccessibleName('Íslenski textinn');
@@ -69,7 +70,7 @@ test.describe('§C307 A4: the edit box and its toolbar have names', () => {
   }) => {
     await openUnit(page);
     const row = editableRow(page);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     const toolbar = row.locator('.edit-panel.active .format-toolbar');
     await expect(toolbar.locator('[data-format="underline"]')).toHaveAccessibleName('Undirstrikað');
     await expect(toolbar.locator('[data-format="sub"]')).toHaveAccessibleName('Niðurskrift');
@@ -83,7 +84,7 @@ test.describe('§C307 A4: the edit box and its toolbar have names', () => {
   test("no two of the toolbar's six buttons share a name", async ({ page }) => {
     await openUnit(page);
     const row = editableRow(page);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     const snapshot = await row.locator('.edit-panel.active .format-toolbar').ariaSnapshot();
     const names = [...snapshot.matchAll(/- button "([^"]*)"/g)].map((m) => m[1]);
     expect(names).toHaveLength(6); // the parse saw every button, so the set below is not vacuous

@@ -1,6 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 
 /**
  * §C307 A6 (c) and (d), on the segment editor.
@@ -101,7 +102,7 @@ test.describe('§C307 A6 (d): the edit box looks like a box', () => {
       .locator('#segments-body tr[data-segment-id]')
       .filter({ has: page.locator('.btn-edit') })
       .first();
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     const box = row.locator('.edit-panel.active textarea');
     await expect(box).toHaveCount(1);
     return box;

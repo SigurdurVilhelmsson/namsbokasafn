@@ -1,6 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 
 /**
  * Register §C267, [USER]'s ruling of 2026-11-29 (option A): the segment editor does not show the term QA
@@ -195,7 +196,7 @@ test('after a save: no list, no "Hugtakaviðvörun", and the number message stil
   await openUnit(page);
 
   const row = page.locator('#segments-body tr').first();
-  await row.getByRole('button', { name: 'Breyta', exact: true }).click();
+  await pressInRow(row.locator('.btn-edit'));
   const box = row.locator('textarea');
   await box.fill(`${await box.inputValue()} zz`);
 

@@ -1,6 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 
 /**
  * IR-12 (Pass 1 design 2026-12-13): Enter opens the highlighted row, or the row whose text was clicked, and only when
@@ -153,6 +154,7 @@ test.describe('IR-12 Enter opens a row', () => {
 
     // A focused Breyta opens through its own click, and Enter must not open the highlighted row as well.
     const other = highlighted === first.segmentId ? second : first;
+    await rowOf(page, other.segmentId).hover(); // a closed row's buttons are hidden, and take no focus (§C307 B3)
     await rowOf(page, other.segmentId).locator('.btn-edit').focus();
     await page.keyboard.press('Enter');
     await expect(rowOf(page, other.segmentId).locator('.edit-panel.active')).toHaveCount(1);
@@ -204,7 +206,7 @@ test.describe('IR-12 Enter opens a row', () => {
     // Precondition: the box closed below is not the highlighted row, so "the highlight stays" can fail.
     expect(highlighted).not.toBe(first.segmentId);
     const row = rowOf(page, first.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     await expect(row.locator('.edit-panel.active')).toHaveCount(1);
     await page.evaluate(
       () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))

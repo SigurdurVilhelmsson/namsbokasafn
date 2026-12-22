@@ -1,6 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 
 /**
  * The text in the segment editor's edit box can be read in both themes (interface audit 2026-11-13, ED-10).
@@ -59,7 +60,7 @@ for (const colorScheme of ['dark', 'light']) {
       expect(body[0] + body[1] + body[2] < 384).toBe(colorScheme === 'dark');
 
       const row = page.locator('#segments-body tr:has(.btn-edit)').nth(3);
-      await row.locator('.btn-edit').click();
+      await pressInRow(row.locator('.btn-edit'));
       await row.locator('textarea').fill('Texti með merki [[MATH:1]] í miðju.');
       const backdrop = row.locator('.marker-backdrop');
       await expect(backdrop).toContainText('Texti með merki');

@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
+const { pressInRow } = require('./helpers/rows');
 
 /**
  * IR-11 (design two, row 4: docs/superpowers/specs/2026-12-13-pass1-messages-undo-returned-rows-design.md, approved by
@@ -350,7 +351,7 @@ test.describe('IR-11 the button asks before it replaces changed text', () => {
   }) => {
     const { own } = await setUp(page);
     const row = rowOf(page, own.segmentId);
-    await row.locator('.btn-edit').click();
+    await pressInRow(row.locator('.btn-edit'));
     const typed = `${own.is} breytt`;
     await row.locator('textarea').fill(typed);
     const asked = [];
