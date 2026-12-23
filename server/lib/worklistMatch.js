@@ -32,7 +32,9 @@ function findWholeWord(text, words, { exactCase }) {
         }
         break;
       }
-      re.lastIndex = index + 1;
+      // One whole character on, never one UTF-16 unit: from inside a surrogate pair the engine may
+      // step back and find this same match again, for ever (§C312).
+      re.lastIndex = index + (text.codePointAt(index) > 0xffff ? 2 : 1);
     }
   }
   return best;
