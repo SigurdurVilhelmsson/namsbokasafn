@@ -26,6 +26,19 @@ const CODED = 'Efni er [[b:fast]] eða fljótandi.';
 /** Open the fixture unit with `change` applied to its answer. @param {import('@playwright/test').Page} page @param {(data: any, paras: any[]) => void} [change] */
 async function openUnit(page, change = () => {}) {
   await loginAs(page, 'admin', 88790, { username: USERNAME });
+  // The page draws the rows three times as it opens: with the unit's answer, then with the terms and with the
+  // repetitions. Each draw replaces every row but one with typed text (an open box is put back: §C311), so a test
+  // starts after the third. The answers alone are not enough: the page draws a moment after each one arrives.
+  await page.addInitScript(() => {
+    const w = /** @type {any} */ (window);
+    w.__rowDraws = 0;
+    document.addEventListener('DOMContentLoaded', () => {
+      const rows = /** @type {Element} */ (document.querySelector('#segments-body'));
+      new MutationObserver((changes) => {
+        w.__rowDraws += changes.filter((c) => c.addedNodes.length > 0).length;
+      }).observe(rows, { childList: true });
+    });
+  });
   /** @type {any[]} */
   let paras = [];
   await page.route(`**${MODULE_URL}`, async (route) => {
@@ -47,6 +60,9 @@ async function openUnit(page, change = () => {}) {
   await page.goto(`/editor?book=${BOOK}&chapter=1&module=${MODULE}`);
   await expect(page.locator('#editor-container')).toBeVisible({ timeout: 15000 });
   await background;
+  await expect
+    .poll(() => page.evaluate(() => /** @type {any} */ (window).__rowDraws))
+    .toBeGreaterThanOrEqual(3);
   return paras.map((s) => page.locator(`#segments-body tr[data-segment-id="${s.segmentId}"]`));
 }
 /** @param {import('@playwright/test').Locator} row */

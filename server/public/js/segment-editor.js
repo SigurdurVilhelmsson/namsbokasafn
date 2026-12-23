@@ -1131,7 +1131,7 @@
   /**
    * `inPlace` (G1.21, schedulePanelRefresh only): the answer redraws just the shown rows whose term data changed
    * (rerenderRows, leaving a row with an open pane alone), never the table. A full render after an action would
-   * close the pane Ctrl+Enter just opened and apply the filters to rows updated in place (plan ruling 5). It also
+   * redraw the row whose pane Ctrl+Enter just opened and apply the filters to rows updated in place (plan ruling 5). It also
    * answers only into the unit it was asked from (Back does not change currentModuleId), and a failed refresh keeps
    * the data the rows were drawn with.
    */
@@ -1155,7 +1155,7 @@
       }
 
       // Re-render to show term highlights and issues
-      renderSegments();
+      renderSegments({ keepOpenPanes: true });
       renderStats();
     } catch {
       // Term loading is non-critical, fail silently
@@ -1187,7 +1187,7 @@
         rerenderRows(unitRows.changedIds(before, repetitionData), { leaveOpenPanes: true });
         return;
       }
-      renderSegments();
+      renderSegments({ keepOpenPanes: true });
     } catch {
       // Non-critical
       if (!inPlace) repetitionData = {};
@@ -2407,6 +2407,52 @@
     return rows;
   }
 
+  /**
+   * §C311: the other open panes, with nothing typed in the box: what each holds that a redrawn row does not (its
+   * category and note, its state, an open Meira, its caret, and whether a looked-up term goes into it). A pane with
+   * unsaved text is live; a kept text's is in the hold.
+   * @param {Map<string, Element>} live the rows of liveRows()
+   */
+  function untypedPanes(live) {
+    const panes = [];
+    for (const tr of document.querySelectorAll('#segments-body tr[data-segment-id]')) {
+      const segmentId = tr.getAttribute('data-segment-id');
+      if (live.has(segmentId) || heldDrafts.has(segmentId)) continue;
+      const panel = tr.querySelector('.edit-panel.active');
+      if (!panel) continue;
+      const box = panel.querySelector('textarea');
+      panes.push({
+        segmentId,
+        fields: paneFields(segmentId),
+        state: paneState.get(segmentId),
+        moreOpen: !!panel.querySelector('.edit-more-button[aria-expanded="true"]'),
+        caret: [box.selectionStart, box.selectionEnd],
+        takesTerms: box === lastFocusedTextarea,
+      });
+    }
+    return panes;
+  }
+
+  /** §C311: open these panes again on their redrawn rows, as they were. The focus is renderSegments' to give back. */
+  function reopenUntypedPanes(panes) {
+    const press = openingPress; // no press opens a pane here, so the double click on Breyta (B4) is judged as before
+    for (const { segmentId, fields, state, moreOpen, caret, takesTerms } of panes) {
+      openEditPanel(segmentId, { focus: false });
+      const box = openBox(segmentId);
+      if (!box) continue;
+      box.setSelectionRange(caret[0], caret[1]);
+      if (takesTerms) lastFocusedTextarea = box;
+      const cat = document.getElementById('cat-' + cssId(segmentId));
+      const note = document.getElementById('note-' + cssId(segmentId));
+      if (cat) cat.value = fields.category;
+      if (note) note.value = fields.note;
+      if (state) paneState.set(segmentId, state);
+      setMoreOpen(document.getElementById('edit-' + cssId(segmentId)), moreOpen);
+    }
+    openingPress = press;
+    if (panes.length > 0) refreshAcceptButtons(); // a note or category put back greys the row's confirm button
+  }
+
   /** The module's segments the three filters (as set, unless given) let through, in module order. */
   function filteredSegments(filters = filterValues()) {
     const { type: filterType, category: filterCat, status: filterStatus } = filters;
@@ -2544,7 +2590,11 @@
     if (offer) jumpToSegment(offer.segmentId);
   });
 
-  function renderSegments() {
+  /**
+   * `keepOpenPanes` (§C311): for a redraw the editor did not ask for, as the terms or the repetitions arrive. A pane
+   * with nothing typed in it then stays open on its redrawn row; any other redraw closes it.
+   */
+  function renderSegments({ keepOpenPanes = false } = {}) {
     // Whoever is typing keeps the focus and the caret: a kept pane re-installed below must not take them.
     const focused = document.activeElement;
     const caret =
@@ -2576,6 +2626,8 @@
         heldDrafts.set(segId, { entry, addRestoreItem: false, fields: paneFields(segId) });
       }
     }
+    const untyped = keepOpenPanes ? untypedPanes(live) : [];
+    const reopened = new Set(untyped.map((pane) => pane.segmentId));
     // Every other pane closes with its row: it holds no unsaved text (a kept one is in the hold above).
     for (const segId of [...dirtyEdits]) if (!live.has(segId)) dirtyEdits.delete(segId);
     for (const segId of [...paneState.keys()]) if (!live.has(segId)) paneState.delete(segId);
@@ -2591,7 +2643,11 @@
     // the first is not touched at all, the second is rebuilt so its text has a pane to come back to.
     const passes = new Set(filteredSegments());
     const segments = moduleData.segments.filter(
-      (seg) => passes.has(seg) || live.has(seg.segmentId) || heldDrafts.has(seg.segmentId)
+      (seg) =>
+        passes.has(seg) ||
+        live.has(seg.segmentId) ||
+        heldDrafts.has(seg.segmentId) ||
+        reopened.has(seg.segmentId)
     );
     if (live.size === 0) {
       tbody.innerHTML = segments.map((seg) => renderSegmentRow(seg)).join('');
@@ -2620,6 +2676,7 @@
       flushBefore(null);
     }
     reinstallHeldDrafts();
+    reopenUntypedPanes(untyped);
     let refocus = focused && focused.isConnected ? focused : null;
     if (!refocus && focusedSeg && focusedKind) {
       const again = document.getElementById(focusedKind + cssId(focusedSeg));

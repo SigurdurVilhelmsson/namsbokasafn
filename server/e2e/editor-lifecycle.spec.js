@@ -70,8 +70,8 @@ async function navigateToFirstModule(page) {
   const moduleId = cardTitle.split(' ')[0]; // e.g. "m68664"
 
   // Once the module is drawn the page finishes two background loads (/terms and /repetitions; loadTermData,
-  // loadRepetitions), and each redraws the rows. A redraw closes an edit panel that holds no typed text, so a
-  // case that clicks "Breyta" before both have answered can have its panel closed under it. Interact only after
+  // loadRepetitions), and each redraws the rows. A redraw replaces a row that holds no typed text (an open
+  // panel is put back on the new row: §C311), so a case can lose the element it is acting on. Interact only after
   // both have answered, as served-base-client.spec.js and edit-box-contrast.spec.js do.
   const moduleUrl = `/api/segment-editor/${BOOK}/${CHAPTER}/${moduleId.trim()}`;
   const background = Promise.all([
@@ -326,8 +326,8 @@ test.describe('Editor lifecycle', () => {
     // Open the row's edit panel and type into it, as one step that is retried.
     //
     // After a module is drawn the page finishes two background loads (loadTermData, loadRepetitions), and each
-    // redraws the rows. A redraw closes a panel that holds no typed text, and leaves a row with typed text alone
-    // (liveRows in segment-editor.js). So a panel opened here can close again until something is typed. In CI
+    // redraws the rows. A redraw replaces a row that holds no typed text, and leaves a row with typed text alone
+    // (liveRows in segment-editor.js). Until §C311 (2026-12-23) it also closed the replaced row's panel. In CI
     // this case once clicked "Breyta" just before a redraw: the panel was closed again before the next line
     // looked, and "expect the panel to be visible" timed out. navigateToFirstModule now waits for both loads to
     // answer; this step stays because the page redraws a moment after an answer arrives, and because clicking
