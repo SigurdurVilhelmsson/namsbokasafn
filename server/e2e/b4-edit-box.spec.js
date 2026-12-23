@@ -27,8 +27,8 @@ const CODED = 'Efni er [[b:fast]] eða fljótandi.';
 async function openUnit(page, change = () => {}) {
   await loginAs(page, 'admin', 88790, { username: USERNAME });
   // The page draws the rows three times as it opens: with the unit's answer, then with the terms and with the
-  // repetitions. Each draw replaces every row, and closes a box with nothing typed in it, so a test starts after the
-  // third. The answers alone are not enough: the page draws a moment after each one arrives.
+  // repetitions. Each draw replaces every row but one with typed text (an open box is put back: §C311), so a test
+  // starts after the third. The answers alone are not enough: the page draws a moment after each one arrives.
   await page.addInitScript(() => {
     const w = /** @type {any} */ (window);
     w.__rowDraws = 0;
