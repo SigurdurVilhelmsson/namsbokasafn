@@ -26,8 +26,8 @@ ssh root@<linode-ip>
 # Update system
 apt update && apt upgrade -y
 
-# Install Node.js 20.x
-curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+# Install Node.js: the major in the repo's .nvmrc (deploy.sh refuses any other)
+curl -fsSL https://deb.nodesource.com/setup_26.x | bash -
 apt install -y nodejs
 
 # Install build essentials (for better-sqlite3)
@@ -41,7 +41,7 @@ useradd -m -s /bin/bash namsbokasafn
 ```
 
 - [ ] System updated
-- [ ] Node.js 20.x installed (`node --version`)
+- [ ] Node.js installed, on the major in `.nvmrc` (`node --version`)
 - [ ] Build tools installed
 - [ ] Git installed
 - [ ] App user created
