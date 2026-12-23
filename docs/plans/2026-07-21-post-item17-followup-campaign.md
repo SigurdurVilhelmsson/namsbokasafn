@@ -93,6 +93,18 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-23, about 16:30 UTC (§C312 fixed test-first on a local branch: the worklist's word search no longer loops for ever; the full unit suite green under Node 26 with the fix and the Node 26 commit together; not pushed) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-23:** "Fix §C312 in server/lib/worklistMatch.js on its own local branch from main, with a test for the case-insensitive search too. Then run the full unit suite under Node 26 with the fix and chore/node-26 together, record it in the register and the dashboard, and commit locally without pushing."
+- **The commit:** `d9207e9e8` on `fix/c312-worklist-loop`, on `main` at `2186de9ed`. After a match that is not a whole word, the search restarts after the whole first character, not one UTF-16 unit on. Every one-unit letter still steps one unit, as before.
+- **Tests:** §C244 T1a's test, kept and renamed, and a new one for the case-insensitive search. Its old comment, which called the restart safe, is corrected.
+  - **Seen failing first,** each run alone under a shell time limit of 40 seconds: the case-insensitive test hung under Node 22.22.2 and 26.15.1, the exact-case one under 26.15.1 only. An unrelated test of the same file passed on both.
+  - **With the fix:** the file's 25 tests pass on both versions.
+- **The full unit suite, under Node 26.15.1,** on a throwaway merge of `d9207e9e8` and `af8af3d4a` (tree `7ba91939a`, on no branch): 17,110 passed, 3 skipped, 1 expected failure, no test left out. That is the earlier 17,108 and the two tests above.
+- **Not run:** the browser suite on this fix, and the full unit suite under Node 22 with it. The fix branch's own CI runs both, on Node 22.
+- **Next:** [USER]: the push of `fix/c312-worklist-loop`, its PR and merge; then the same for `chore/node-26`; then the deploy, while the server is still on Node 22; then the server's Node. The day is [USER]'s. W6 as before.
+- **Dashboard:** rolled to this entry (roll hv).
+
 ### ⏭ 2026-12-23, about 14:55 UTC (efni's Node 26 commit prepared on a local branch; under Node 26 one unit test never ends, and it is a fault in the server, §C312; everything else green; not pushed) — RECORDS NO RULING
 
 - **Asked by [USER] on 2026-12-23:** "Prepare efni's Node 26 commit on a local branch from main: only .nvmrc, the workflow pins, both engines floors and the docs. Run the full unit and browser suites under Node 26, record it in the register and the dashboard, and commit locally without pushing."
@@ -105,7 +117,7 @@
   - Lint, formatting, `validate`, `docs:check` and both audits pass. npm 11 leaves both lockfiles unchanged.
 - **The server's install, replayed locally:** the commit is deployed while the server is still on Node 22. Under Node 22.22.2 and npm 10.9.7, `deploy.sh`'s two `npm ci` lines exit 0 with an `EBADENGINE` warning, and better-sqlite3 then loads under 22 and 26. A deploy on the server itself was not tried.
 - **Left alone, out of the asked scope:** `deploy.sh`'s message "Install Node 20 system-wide" and `rerender-remediation-delivery.sh`'s check for major 22, which only warns.
-- **Next:** [USER]: whether to fix §C312, on its own branch and merged before this commit; then the push of `chore/node-26`. The deploy and W6 as before.
+- **Next:** [USER]: whether to fix §C312, on its own branch and merged before this commit (✏️ *fixed the same day on a local branch → ⏭ 2026-12-23, about 16:30 UTC*); then the push of `chore/node-26`. The deploy and W6 as before.
 - **Dashboard:** rolled to this entry (roll hu).
 
 ### ⏭ 2026-12-23, about 11:55 UTC (§C311 and the two test fixes merged as #1072 on [USER]'s word; `main` green on it; not deployed) — RECORDS NO RULING
@@ -6076,7 +6088,7 @@
 - **Measured here, 2026-12-21, on efni `origin/main` `bd9f45107`:** no `noindex`, `X-Robots-Tag` or `robots.txt` anywhere outside `books/` and `docs/` (`git grep`; the control, `requirePageAuth`, is found), and `server/public/` holds only `css/` and `js/`. Whether production's nginx adds such a header was not checked. ✏️ *Checked the same day: six live paths carry none → ⏭ 2026-12-21, about 16:37 UTC.*
 - **Not built.** Owner and timing are [USER]'s. ✏️ *Ruled 2026-12-21: an `X-Robots-Tag: noindex` header on every Ritstjóri response, test-first, shipped with the next efni deploy; no `robots.txt` block. → ⏭ 2026-12-21, about 12:48 UTC.* ✏️ *Built the same day, local `2a0ea3bc9` on `fix/c309-noindex-header`, not pushed; live after the next efni deploy. → ⏭ 2026-12-21, about 16:37 UTC.* ✏️ *Merged as efni PR #1052 (`a4ac94149`) at 17:03 UTC; not deployed. → ⏭ 2026-12-21, about 17:04 UTC.* ✏️ *Deployed the same day at about 18:25 UTC; live, checked on six paths. → ⏭ 2026-12-21, about 18:45 UTC.*
 
-#### §C312 (NEW, 2026-12-23) — the glossary worklist's word search can loop for ever, which freezes Ritstjóri; on Node 22 already, and more easily on Node 26; not fixed
+#### §C312 (NEW, 2026-12-23) — the glossary worklist's word search can loop for ever, which freezes Ritstjóri; on Node 22 already, and more easily on Node 26; ✏️ *fixed 2026-12-23 on a local branch, not merged → ⏭ 2026-12-23, about 16:30 UTC*
 
 - **What happens:** `findWholeWord` (`server/lib/worklistMatch.js`) restarts its search one UTF-16 unit after a match that is not a whole word. When the match begins with a character of two units (such as 𝛼), that point is inside the character. The regex engine may step back to its start, find the same match again, and never end. The server has one thread, so every request would wait until a restart.
 - **Measured 2026-12-23** on `𝛼𝛼 𝛼`, searching for `𝛼`:
@@ -6085,8 +6097,8 @@
 - **Why the tests missed it:** §C244 T1a's test covers only exact case, measured on Node 22. Under Node 26 that test itself never ends.
 - **Reach:** only `GET /api/book-glossary/:book/worklist` (head editors and up), and only when a word of the glossary change begins with a two-unit character and stands inside a longer word in the text. No file under `books/*/glossary/` holds a two-unit character today; production's database was not read. So it is unlikely, but the cost is the whole server.
 - **The fix, tried on a scratch copy only:** step past the whole character, `index + (text.codePointAt(index) > 0xffff ? 2 : 1)`. All four cases above then end with the right match.
-- **Blocks:** the Node 26 commit (`af8af3d4a`), whose CI would hang. **Not built;** the word is [USER]'s.
-- **Recorded in:** ⏭ 2026-12-23, about 14:55 UTC.
+- **Blocks:** the Node 26 commit (`af8af3d4a`), whose CI would hang. **Not built;** the word is [USER]'s. ✏️ *Built the same day so, `d9207e9e8` on `fix/c312-worklist-loop`; the Node 26 commit still waits for its merge.*
+- **Recorded in:** ⏭ 2026-12-23, about 14:55 UTC and about 16:30 UTC.
 
 #### §C311 (NEW, 2026-12-23) — a box opened with Breyta right after the unit opens can close by itself; ✏️ *built and merged 2026-12-23 (#1072), not deployed → ⏭ 2026-12-23, about 11:55 UTC*
 
