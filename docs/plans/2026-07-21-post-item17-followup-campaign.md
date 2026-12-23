@@ -93,6 +93,336 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-23, about 18:25 UTC (deployed by [USER]: the editor relaunch, §C311 and §C312 are live, and the server runs Node 26 after a reboot; two background services of the server were not running right after it) — RECORDS NO RULING
+
+- **Done by [USER]:** `./scripts/deploy.sh`, then the vefur session's `apply.sh`, then the reboot, which also took up a waiting kernel update.
+- **`verify.sh`, pasted by [USER], run less than a minute after the start:** Ritstjóri as healthy as before and every port listening, Node 26.15.1, every site answering as before, the newest installed kernel. **One line differs:** `udisks2.service` and `upower.service` ran before and did not run now. Neither is ours: they look after disks and battery for desktop programs, and nothing in efni's `scripts/` or deployment docs names them. Whether they start later was not checked.
+- **Checked from outside at about 18:20 UTC:** `/api/health` answers `ok` with every check passing; the login page and the reader answer 200.
+- **What is live is `main` at `828ab4ecf`:** three editor files served by the site (`segment-editor.js`, `layout.js`, `theme.js`) equal `main`'s byte for byte, and `apply.sh` refuses to start unless the server's `.nvmrc` says 26, which only #1074 brought. The server's own checkout was not read.
+- **So live now:** §C307's #1058–#1070, §C311 (#1072), §C312 (#1073), Node 26 (#1074), and #1055–#1057 and #1071.
+- **Next:** [USER]: run `verify.sh` once more; W6, the date of the last editor change; IR-24 and the open points of A1–B7.
+- **Dashboard:** rolled to this entry (roll hx).
+
+### ⏭ 2026-12-23, about 17:50 UTC (§C312's fix merged as #1073 and the Node 26 commit as #1074, on [USER]'s word; `main` green on both; not deployed) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-23:** "Push fix/c312-worklist-loop, open a PR, and merge it into main once CI is green. Then do the same for chore/node-26, and confirm that main's CI finishes green. Don't deploy; I'll run deploy.sh myself."
+- **Merged first:** [#1073](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1073) on its tested head `d9207e9e8`, as `550463aa6`, after `lint`, `audit`, `test` and `e2e` had passed, on Node 22.
+- **Then:** [#1074](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1074) on its tested head `af8af3d4a`, as `828ab4ecf`, after those four and `check-docs` had passed. Both test jobs ran on Node 26.15.0 and npm 11.21.3. `main`'s tree is `7ba91939a`, the one whose unit suite passed locally before the push (→ the entry below).
+- **CI on `main`:** Lint, Security Audit and Tests passed on `550463aa6` and on `828ab4ecf`.
+- 🔴 **The next deploy carries the Node 26 bump, so the order now binds:** deploy while the server is still on Node 22, then swap its Node, then reboot. No second deploy between the first two: `deploy.sh`'s step 0 would find `.nvmrc` 26 against Node 22 and stop.
+- **The same deploy also carries** the editor relaunch (#1058–#1070), §C311 (#1072) and the dependency updates (#1055–#1057, #1071), unless a deploy has run since `5b55c0c3d`; the server was not read.
+- **Next:** [USER]: `./scripts/deploy.sh` and the day; then the server's Node, with the vefur session's script (✏️ *all done the same day → ⏭ 2026-12-23, about 18:25 UTC*). W6 as before.
+- **Dashboard:** rolled to this entry (roll hw).
+
+### ⏭ 2026-12-23, about 16:30 UTC (§C312 fixed test-first on a local branch: the worklist's word search no longer loops for ever; the full unit suite green under Node 26 with the fix and the Node 26 commit together; not pushed) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-23:** "Fix §C312 in server/lib/worklistMatch.js on its own local branch from main, with a test for the case-insensitive search too. Then run the full unit suite under Node 26 with the fix and chore/node-26 together, record it in the register and the dashboard, and commit locally without pushing."
+- **The commit:** `d9207e9e8` on `fix/c312-worklist-loop`, on `main` at `2186de9ed`. After a match that is not a whole word, the search restarts after the whole first character, not one UTF-16 unit on. Every one-unit letter still steps one unit, as before.
+- **Tests:** §C244 T1a's test, kept and renamed, and a new one for the case-insensitive search. Its old comment, which called the restart safe, is corrected.
+  - **Seen failing first,** each run alone under a shell time limit of 40 seconds: the case-insensitive test hung under Node 22.22.2 and 26.15.1, the exact-case one under 26.15.1 only. An unrelated test of the same file passed on both.
+  - **With the fix:** the file's 25 tests pass on both versions.
+- **The full unit suite, under Node 26.15.1,** on a throwaway merge of `d9207e9e8` and `af8af3d4a` (tree `7ba91939a`, on no branch): 17,110 passed, 3 skipped, 1 expected failure, no test left out. That is the earlier 17,108 and the two tests above.
+- **Not run:** the browser suite on this fix, and the full unit suite under Node 22 with it. The fix branch's own CI runs both, on Node 22.
+- **Next:** [USER]: the push of `fix/c312-worklist-loop`, its PR and merge; then the same for `chore/node-26` (✏️ *both merged the same day, #1073 and #1074 → ⏭ 2026-12-23, about 17:50 UTC*); then the deploy, while the server is still on Node 22; then the server's Node. The day is [USER]'s. W6 as before.
+- **Dashboard:** rolled to this entry (roll hv).
+
+### ⏭ 2026-12-23, about 14:55 UTC (efni's Node 26 commit prepared on a local branch; under Node 26 one unit test never ends, and it is a fault in the server, §C312; everything else green; not pushed) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-23:** "Prepare efni's Node 26 commit on a local branch from main: only .nvmrc, the workflow pins, both engines floors and the docs. Run the full unit and browser suites under Node 26, record it in the register and the dashboard, and commit locally without pushing."
+- **The commit:** `af8af3d4a` on `chore/node-26`, on `main` at `2186de9ed`. `.nvmrc` 26, the six workflow pins, both engines floors at `>=26.0.0`, and CLAUDE.md, the README and the deployment checklist.
+  - **Two things beyond that list, both forced by it:** the lockfiles' own copies of the engines floors, and the fourth test of `ci-node-version.test.js`, retired. It required a 22.x minor for `require(esm)`, which every Node 26 has, and was written to fail on this bump.
+- 🔴 **It must not merge before §C312 is fixed.** One unit test, "restarts safely inside a surrogate pair", loops for ever under Node 26, so CI's `test` job would hang.
+- **Measured under Node 26.15.1 and npm 11.21.3** (the newest release on the day), on a fresh install:
+  - **Unit suite:** the first run hung on that test for 48 minutes and was stopped. Without the test: 17,108 passed, 3 skipped, 1 expected failure. That is this morning's Node 22 count, less the retired test and the hanging one.
+  - **Browser suite:** 1,111 passed, 1 skipped; the B1 calibration's 16 passed. Together that is this morning's count. The test server ran on 26.15.1.
+  - Lint, formatting, `validate`, `docs:check` and both audits pass. npm 11 leaves both lockfiles unchanged.
+- **The server's install, replayed locally:** the commit is deployed while the server is still on Node 22. Under Node 22.22.2 and npm 10.9.7, `deploy.sh`'s two `npm ci` lines exit 0 with an `EBADENGINE` warning, and better-sqlite3 then loads under 22 and 26. A deploy on the server itself was not tried.
+- **Left alone, out of the asked scope:** `deploy.sh`'s message "Install Node 20 system-wide" and `rerender-remediation-delivery.sh`'s check for major 22, which only warns.
+- **Next:** [USER]: whether to fix §C312, on its own branch and merged before this commit (✏️ *fixed the same day on a local branch → ⏭ 2026-12-23, about 16:30 UTC*); then the push of `chore/node-26`. The deploy and W6 as before.
+- **Dashboard:** rolled to this entry (roll hu).
+
+### ⏭ 2026-12-23, about 11:55 UTC (§C311 and the two test fixes merged as #1072 on [USER]'s word; `main` green on it; not deployed) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-23:** "Push fix/e2e-editor-waits, open a PR, and merge it into main once CI is green. Then confirm that main's CI finishes green. Don't deploy; I'll run deploy.sh myself."
+- **Merged:** [#1072](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1072), a merge commit on its tested head `f2b9cef9d`, after `lint`, `audit`, `test` and `e2e` had passed. `main` is `2186de9ed`, the same tree as that head.
+- **CI on `2186de9ed`:** Lint, Security Audit and Tests all passed.
+- **Node 26, from the vefur session (its report of [USER]'s word, not given here):** the server moves to Node 26 and reboots between 28 December and the editors' start. The order both sessions agree on: deploy efni's Node 26 commit while the server is still on Node 22, then swap Node, then reboot. The other way round stops `deploy.sh` at step 0, which compares Node with the `.nvmrc` the last deploy left on the server. efni's Node 26 commit is not started. ✏️ *Prepared the same day → ⏭ 2026-12-23, about 14:55 UTC.*
+- **Corrected:** today's two entries below, §C311 and the dashboard called 28 December the limit for changes to the timed Pass 1 page. [USER]'s ruling of 20 December (W1, §C307) had replaced it: the last editor change and the editors' start move together, to after Phases A and B, and the new date is not set (W6). The wording is corrected in all of them.
+- **Next:** [USER]: `./scripts/deploy.sh`; the word on efni's Node 26 commit; W6, the date of the last editor change.
+- **Dashboard:** rolled to this entry (roll ht).
+
+### ⏭ 2026-12-23, about 11:10 UTC (§C311 built test-first on the local branch: a box opened with Breyta stays open when the terms or repetitions arrive; full unit and browser suites green; not pushed) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-23:** fix §C311 on `fix/e2e-editor-waits`, test-first; run the full unit and browser suites; record it here and on the dashboard; commit locally, don't push.
+- **Built:** `f2b9cef9d`, on `c54910595`, on `main` at `456c775e1`. The two draws that follow the terms and the repetitions still redraw the row, then open its box again as it was: focus, caret, category, note, an open Meira, and the place a looked-up term goes.
+- **Why the row is redrawn and not left alone,** as a row with typed text is: left alone, the row being edited would have no marked terms and no "Þegar samþykkt" hint until its box closed.
+- **Unchanged:** a filter change still closes a box with nothing typed in it, and the guard on a double click on Breyta (B4) works as before.
+- **Tests:** `open-box-stays.spec.js`, 10 tests, each seen failing before its part was written. The full unit suite: 17,110 passed, 3 skipped, 1 expected failure. The full browser suite: 1,127 passed, 1 skipped. Lint and formatting pass. CI has not run on the branch.
+- **Known limit:** the focus comes back to the box, the category or the note. If it stands on one of the pane's buttons as the answer arrives, it is lost, as it was before.
+- **The worktree's packages:** it borrowed another worktree's, with Playwright 1.66.0, whose browser left the shared cache this morning. It now has its own install from the lockfiles (1.66.1).
+- **Next:** [USER]: the push of `fix/e2e-editor-waits` (both commits), then its PR and merge (✏️ *merged the same day as #1072 → ⏭ 2026-12-23, about 11:55 UTC*). It changes the timed Pass 1 page, so it has to be live before the last editor change's date (W6, not set).
+- **Dashboard:** rolled to this entry (roll hs).
+
+### ⏭ 2026-12-23, about 10:30 UTC (the figure-text failure on #1063's merge: the page was not seen to lose text and the cause is not proved; B4's specs fixed on a local branch; §C311 found on the way) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-23:** find why the test "figure text typed just before the unit is loaded again is kept" failed on #1063's merge; if the page loses the text, fix it test-first on a local branch from `main`; also fix the wait in `b4-edit-box.spec.js`; commit locally, don't push.
+- **The figure test: not reproduced, and no fault found in the page.** The page's draft code is the same at `741bef3a7` and on `main`. What was run:
+  - the same steps, repeated about 790 times in all, 150 of them on `741bef3a7` itself, on two cores beside `figure-review.spec.js`: none lost the text (two stopped earlier, one on the probe's own stub and one on §C311);
+  - 2,377 rounds of typing and reloading inside one page, with random gaps and a random order of the unit's answers: none lost;
+  - a late terms, repetitions, apply-status or picture answer, the role event, or a 250 ms pause, each at six points of the sequence, one of them between focusing the field and typing: the text was kept in all 34 cells that reached it (the other two are §C311).
+  - Not covered: real keyboard typing, and CI's own machines.
+  - The CI evidence fits the text never having reached the field (Playwright focuses a field and types into it in two steps) as well as it fits a lost draft. The failing test could not tell the two apart.
+- **B4's specs: cause proved.** They waited for the terms and repetitions answers, not for the redraw after each, which replaces every row. With the two answers held 250 ms in the page, 4 of the 24 tests failed, one with CI's error. They now wait for the third draw of the rows; with the same delay 24 of 24 pass.
+- **Built:** `fix/e2e-editor-waits`, `c54910595` on `456c775e1`, tests only. The figure test now also checks that the text is in the field and marked unsaved before the reload, so a repeat says which half failed. Both files passed three times over; lint and formatting pass. The full suites were not run. Local, not pushed.
+- **Next:** [USER]: whether to push that branch, and §C311 (✏️ *built the same day → ⏭ 2026-12-23, about 11:10 UTC*).
+- **Dashboard:** rolled to this entry (roll hr).
+
+### ⏭ 2026-12-23, about 09:25 UTC (#1071 merged on [USER]'s word and `main` green on it; three in-between runs of 22 December failed one or two browser tests; Ritstjóri's browser suite passes under Node 26; not deployed) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-23:** "Yes, merge #1071 into main, then confirm that main's CI finishes green. Don't deploy; I'll run deploy.sh myself."
+- **Merged:** #1071 (semver 7.8.0 → 7.8.6, one entry of `server/package-lock.json`), a merge commit on its reviewed head `688f51e9d`. `main` is `456c775e1`.
+- **CI on `456c775e1`:** Lint, Security Audit and Tests (`test` and `e2e`) all passed. So did the three on `38c4da4b6`, which the entry below left queued.
+- **Three merge commits in between are red, each in `e2e` only:** `741bef3a7` (#1063), `2474bc75e` (#1066) and `0f37e8efb` (#1069). The commits after them pass with the same code, so the tests fail now and then:
+  - `b4-edit-box.spec.js`, "a double click on Breyta": the row was drawn again between opening the unit and scrolling to its button ("Element is not attached to the DOM"). Three failures in two runs. By the message this is the test's own wait, not the editor.
+  - `figure-panel-fold.spec.js`, "figure text typed just before the unit is loaded again is kept": the field showed the server's text instead of the typed text. One failure. **The cause is not found.** If the page did it, an editor could lose figure text typed in the seconds before a reload. `figure-review.spec.js` was saving figures of the same fixture unit beside it, and this test does not pin the figure list as its neighbours do, so the test may be at fault.
+  - Repeated locally on `d41bdf91d` with 6 workers: 40 of 40 and 84 of 84 passed, so neither was reproduced.
+- **Node 26, measured for the vefur session's question on holiday updates** (ruling: vefur `docs/decisions/2026-12-07-node-26-with-npm-11-in-january.md`): on the dev machine, on `d41bdf91d` with the dependencies installed under Node 22, Ritstjóri starts under Node 26.14.0 and its browser suite passes, 1063 passed and 1 skipped. Not measured: the unit suite and the B1 calibration project under Node 26, and an install or a deploy on the server.
+- **Nothing is deployed.** The last deploy on record is 21 December's.
+- **Next:**
+  - [USER]: the deploy; the other points of the entry below.
+  - Claude, on [USER]'s word: find the cause of the figure-text failure, and make the two tests wait for the right thing. ✏️ *Done the same day, as far as it goes → ⏭ 2026-12-23, about 10:30 UTC.*
+- **Dashboard:** rolled to this entry (roll hq).
+
+### ⏭ 2026-12-22, about 22:45 UTC (§C307's 13 finished branches pushed, opened as PRs and merged, with three Dependabot PRs and the handoff #1048; not deployed) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-22:** "Push the finished §C307 branches to GitHub and open them as PRs in stacking order. Don't merge or deploy anything." Then, while CI ran: "Review the dependabot PRs and then start merging all PRs in the order you see fit."
+- **Merged first:** #1056 (nodemailer 10.6.7, a security fix in how addresses are read), #1055 (prettier 3.10.3), #1057 (Playwright 1.66.1) and #1048 (the handoff §C307 was planned from, documents only). Each was green on its own.
+- **Then the stack, bottom to top, each with a merge commit:**
+
+  | PR | Step | PR | Step |
+  |---|---|---|---|
+  | #1058 | A4 | #1065 | B1 |
+  | #1059 | A6 (c, d) | #1066 | B4 |
+  | #1060 | A1 | #1067 | B7's picker |
+  | #1061 | A2, without `fetchJson` | #1068 | B5 |
+  | #1062 | A3 | #1069 | A5 |
+  | #1063 | A8 | #1070 | B6 |
+  | #1064 | B2 and B3 | | |
+
+- **What CI tested:** a PR based on another branch gets almost no CI, so #1070 was pointed at `main` and reopened before anything in the stack merged. All five checks passed on the 13 steps together with the four PRs above. `main` at `38c4da4b6` has exactly that tree (`9148d2ed0`). #1058 also passed alone; the steps between had only their local runs.
+- **B4's two double-click faults** were fixed in #1068, so `main` does not carry them. A deploy of a commit between #1066 and #1068 would.
+- **Nothing is deployed.** Every "local, not pushed" in the entries below and in §C307's rows about these 13 branches is out of date from here.
+- **Not in the merge:** IR-24 (`feat/ir24-counts`), and every branch held local.
+- **Next:**
+  - [USER]: the deploy; whether IR-24 goes out too; the open points of A1, A2, B1, B3, B4, B5, B7, A5 and B6 and the wordings, in the entries below; W6 (§C307).
+  - Claude: A6 (b), A7 and B8, which wait for no answer. Heim's half of B7 waits for IR-24.
+- **Dashboard:** rolled to this entry (roll hp).
+
+### ⏭ 2026-12-22, about 20:35 UTC (§C307 A5 and B6 built locally on B5: the editor's words, "Þýðingar" in the menu, "Yfirlestrar" for those who decide, the theme switch in Um mig) — RECORDS [USER]'S TWO ANSWERS ON THE MENU
+
+- **Asked by [USER] on 2026-12-22:** "Hide "Yfirlestrar" from editors and move the theme switch to Um mig. Record both answers in the register, then build A5 and B6 on feat/b5-category, test-first, and commit locally without pushing."
+- **The answers** stand at §7's question 3 in §C307 and in B6's row (`860270d1e`, before the build).
+- **Built:** two branches in the A3 worktree, one commit each. Local, not pushed.
+- **A5, `feat/a5-words`, `5a6975931` on `0808c37d5`:**
+  - The confirm button is "Staðfesta" on every unit, so "Staðfesta MT" is gone too. Its tooltip still says what a press records, and the messages that quoted the old labels quote the new one.
+  - The preview list says "Vélþýðing", or "Upphafstexti" on a unit served from the Fable layer, instead of "MT". "Bein þýðing" stays: the handoff's "Mín útgáfa" would be wrong, because that version holds every editor's approved text.
+  - The unit's id is out of its heading. Head editors and admins find it on hover, there and on the cards; an editor is not shown it.
+  - "Samhengisleit" is "Leita í fyrri þýðingum…", "Yfirlit yfirlesara" is "Hugtök og endurtekningar", the menu's "Aðlögun" is "Staðfærsla" and its "Ritstjórnarumhverfi" is "Ritstjórn". Staðfærsla's page no longer says "Pass 2".
+  - The raw type codes were B2's and are already gone. What is stored, sent and recorded did not change.
+- **B6, `feat/b6-navigation`, `d41bdf91d` on A5:**
+  - The segment editor is "Þýðingar" in the menu, in the top bar, in the browser tab and on the 404 page.
+  - The menu's whole Yfirlestur section shows to head editors and admins only; for an editor it would have been a heading with nothing under it. The page behind the link still answers an editor who has the address.
+  - The theme switch stands in Um mig under "Útlit", for guests too. Its name is what a press does, "Skipta í dökkt útlit" or "Skipta í ljóst útlit", so the name holds the visible words (A3-7 (3)).
+  - Framvinda now loads `theme.js`. Without it the choice made in Um mig did not hold there (a test was red on it). This settles A6 (a): Framvinda's dead button is gone with the menu's.
+- **Test first:** `server/e2e/a5-words.spec.js` has eight tests, all red before the build; six unit tests, one test of `fable-flag.spec.js` and one of `a8-page-structure.spec.js` were changed to the new words and red first. `server/e2e/b6-navigation.spec.js` has 13 tests: nine red before the build, four that guard what must not change. Three mutants of A5 and two of B6 were each caught. Specs that found a card by its tooltip now use `data-module-id`. The two older tests of the theme switch moved to Um mig.
+- **Gate, local, all on the tip `d41bdf91d`:** lint, prettier, the docs check, the whole unit suite (17071 passed), and one full E2E run with the calibration (1098 passed, 1 skipped).
+- **For [USER], none blocking:**
+  1. The words Claude chose or took from the handoff: "Vélþýðing" and "Upphafstexti" in the preview list, "Leita í fyrri þýðingum…", "Hugtök og endurtekningar", "Ritstjórn", "Útlit", "Skipta í dökkt útlit" and "Skipta í ljóst útlit". Only "Staðfesta" and "Þýðingar" are [USER]'s own.
+  2. "MT" is still on the cards' badge, in the source label "MT — vélþýðing", in the head editors' list in Ferill ("MT forskoðun") and on Framvinda. A5's row did not name them.
+  3. "Ritill" is still used as the word for the tool, as on Heim's "Opna ritil". Only the menu's name for the page changed.
+  4. Both guides have the new words; their screenshots still show the old page.
+- **Next:**
+  - [USER]: the list above; B5's four points, B7's five, B4's five, B1's seven and B3's six; W6 (§C307); the wordings; A1's items 1 to 5 and A2's items 1 to 7; when A4, A6, A1, A2, A3, A8, B2, B3, B1, B4, B7, B5, A5 and B6 go out as PRs, and whether IR-24 joins them.
+  - Claude: the first group of §C307's order is built, except A2's `fetchJson` half (A2's item 7). The second group is not started and waits for no answer: A6 (b), A7 and B8. Heim's half of B7 waits for IR-24.
+- **Dashboard:** rolled to this entry (roll ho).
+
+### ⏭ 2026-12-22, about 19:20 UTC (§C307's four §7 questions answered; B5 built locally on B7: the category is marked optional and explained in its list; two faults in B4's double-click guard found and fixed) — RECORDS [USER]'S FOUR ANSWERS
+
+- **Asked by [USER] on 2026-12-22:** "1a, 2a and nothing quotes them, 3a, 4a", then record the answers and build B5 on `feat/b7-chapter-picker`, test-first, and commit locally without pushing.
+- **The answers** stand at the questions in §C307: the category is optional (1); nothing quotes the labels, and the confirm button becomes "Staðfesta" (2, A5); the menu says "Þýðingar" (3, B6); Phase C is tried first by a teacher who will not edit in the study (4).
+- **Built:** branch `feat/b5-category`, three commits on `1aca41fd4`, in the A3 worktree. Local, not pushed.
+- **`b07f653b5`, the category:**
+  - The list in an open row reads "Flokkur (valkvætt)", has a name for screen readers, and explains each category in the choice's own text.
+  - "Litaskýring flokka" is gone. A category's tag has one quiet style, which leaves colour on a row to its status (A3-2 and A3-3 left this to B5). Its contrast is 6.39 in light and 4.77 in dark.
+  - The values, the filter, what is saved and Staðfærsla's page did not change.
+  - Vista, Hætta við and Meira stay together. At 1280 px the list and the note need the line, so the buttons take the next one: the open example row in m68664 is 396 px tall, 356 before. At 1920 px and 390 px its height did not change.
+- **Two faults in B4's double-click guard, both fixed on this branch:**
+  - **`336e75f0c`:** it ignored a press on *another* row's Breyta at the same place within 500 ms. Two tests in `unsaved-text.spec.js` failed on it each time they were run on B5's code, and once on B7's app files.
+  - **`0808c37d5`:** it ignored a press on Vista when new text had been entered since the row opened. B5's layout exposed it: Vista came to stand where Breyta was pressed. Entering text now ends the guard.
+  - ⚠️ **The tips of `feat/b4-edit-box` and `feat/b7-chapter-picker` still carry both.** Their full E2E runs had passed; why was not measured. The two fixes must go out together with B4 and B7.
+- **Test first:** `server/e2e/b5-category.spec.js` has seven tests; three were red before the build, the others guard what must not change. The one on the line of buttons was rewritten during the build, when no width of the list kept everything readable on one line at 1280 px. `b4-edit-box.spec.js` has three new tests of the guard, two of them red before their fix; the third keeps a double click ignored. Eight mutants of the category and two of the guard were each caught.
+- **Gate, local, all on the tip `0808c37d5`:** lint, prettier, the docs check, the whole unit suite (17071 passed), and one full E2E run with the calibration (1077 passed, 1 skipped). The first full run, on `b07f653b5`, had one failure, which is how the second fault was found.
+- **Not seen:** the opened list. The browser draws it outside the page, so its choices were checked by their text.
+- **For [USER], none blocking:**
+  1. The tags are no longer coloured by category.
+  2. At 1280 px an open row is one line taller. The other way was a list too narrow for its own text.
+  3. The explanations are the old tooltips, shortened. A chosen category's explanation is cut off in the closed list.
+  4. The guide's text is updated in both languages; its screenshot is still the old page.
+- **Next:**
+  - [USER]: the list above; whether A5 and B6 are built next; for B6, whether "Yfirlestrar" is hidden from editors and whether the theme switch moves to Um mig ✏️ *(all three answered later the same day: build both, hide it, move it)*; B7's five points, B4's five, B1's seven and B3's six; W6 (§C307); the wordings; A1's items 1 to 5 and A2's items 1 to 7; when A4, A6, A1, A2, A3, A8, B2, B3, B1, B4, B7 and B5 go out as PRs, and whether IR-24 joins them.
+  - Claude: A5 and B6, the last two on the timed pages, can be built on [USER]'s word ✏️ *(built the same day; see the entry above)*. The order's second group is not started and waits for no answer: A6 (a) and (b), A7 and B8. Heim's half of B7 waits for IR-24.
+- **Dashboard:** rolled to this entry (roll hn).
+
+### ⏭ 2026-12-22, about 16:22 UTC (§C307 B7's chapter picker built locally on B4: the reader's own chapters stand first, as cards; Heim's continue button, the row's other half, is not built) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-22:** keep the filters in the Sía menu and record it (done, in the entry below), then build B7's chapter picker on `feat/b4-edit-box`, test-first, and commit locally without pushing.
+- **Built:** branch `feat/b7-chapter-picker`, three commits on `2d199f718`, in the A3 worktree. Local, not pushed.
+- **`a3854991b`, the picker:**
+  - The chapters assigned to the reader stand as cards under "Kaflarnir þínir", Heim's name for them. The book and chapter boxes stand below, under "Allir kaflar". With no chapter assigned, or none readable, the picker is as it was.
+  - A card is a link to its chapter's units, the link Heim uses, and it opens no unit. It has the name and the place that the chapter box gives the chapter, so the appendices come last. A chapter that its book does not offer gets no card. The card of the chapter whose units are listed is marked. Yfirlestrar's view goes along.
+  - `GET /api/my-work/chapters` answers with the list Heim shows. An account with no `users` row gets an empty list, and no row is made.
+- **`37f995075`:** the generated route list, which the docs check had failed on.
+- **`1aca41fd4`, from the advisor's review:**
+  - Cards that arrived after the units moved them about 158 px down (measured), so a press meant for one unit could open another, and an opening is recorded. The page now waits up to two seconds for the cards before it fills a list. Later cards wait for the next choice in a box. A link to a unit does not wait.
+  - One assigned book that cannot be read took every card away; now it takes only its own.
+- **Test first:** `server/e2e/b7-chapter-picker.spec.js` has 15 tests and `myWorkToday.test.js` three new ones; each was red before the code it tests. Thirteen mutants were each caught, the first eight on the first commit's code.
+- **Gate, local, all on the tip `1aca41fd4`:** lint, prettier, the docs check, the whole unit suite (17071 passed), and one full E2E run with the calibration (1067 passed, 1 skipped).
+- **Left out:**
+  - Heim's "Halda áfram: Kafli X, N eftir". It needs IR-24's counts (`feat/ir24-counts`), which are not in this stack.
+  - Counts on the cards, for the same reason. ⚠️ When IR-24 lands, the list behind the cards also counts rows and gets slower. If it takes over two seconds the cards show late, by the rule above; measure it then.
+- **Found, not fixed (read in the code, not reproduced):** two quick picks in the chapter box can leave the first chapter's units listed under the second, if the first answer comes last. The chapter list has a guard for this and the unit list has none. It is older than B7.
+- **For [USER], none blocking:**
+  1. The boxes stay in view under the cards; they are not folded away. The box lists every chapter, the reader's own included, because links from other pages choose from it. The row's plan says "the rest".
+  2. New words: "Allir kaflar", as the handoff has it.
+  3. With slow answers a chapter link can show its units up to two seconds later than before.
+  4. On the plain picker the two boxes still move down when the cards arrive.
+  5. The guide's text is updated in both languages; its screenshot is still the old page.
+- **Next:**
+  - [USER]: the list above; B4's five points, B1's seven and B3's six; W6 and §7's four questions (§C307); the wordings; A1's items 1 to 5 and A2's items 1 to 7; when A4, A6, A1, A2, A3, A8, B2, B3, B1, B4 and B7 go out as PRs, and whether IR-24 joins them.
+  - Claude: nothing in Phase B can start without an answer. B5 waits for §7's question 1, B6 for its question 3, and Heim's half of B7 for IR-24. ✏️ *Answered the same day, and B5 built; see the entry above. The first sentence was wrong about B8, which waits for no answer.*
+- **Dashboard:** rolled to this entry (roll hm).
+
+### ⏭ 2026-12-22, about 15:04 UTC (§C307 B4 built locally on B1: an open row shows its Icelandic once, in the box; a double click on Breyta that put a code in the text was found and closed) — RECORDS NO RULING AS WRITTEN; [USER]'s answer on the filters (W2) was added the same day
+
+- **Asked by [USER] on 2026-12-22:** build B4 on `feat/b1-toolbar` as proposed, with the "Meira" menu, test-first, and commit locally without pushing. The proposal and the agreement to it were in the session; what was agreed is what "Built" lists, except where "For [USER]" says otherwise.
+- **Why now and not after the go/no-go:** Phase C is built behind a switch that defaults to B4's textarea, so B4 is needed either way.
+- **Built:** branch `feat/b4-edit-box`, three commits on `30b67402f`, in the A3 worktree. Local, not pushed.
+- **`235f9cc8d`, the box:**
+  - The box takes the saved text's place while the row is open, and its text starts level with the English. The saved text comes back when it closes. A row with marked suggestions keeps its saved text, which alone shows them.
+  - The rendered text stands below, under "Svona lítur textinn út", and only where drawing the text changes something. A text without codes shows once.
+  - The format buttons read Feitletra, Skáletra, Hugtak, Undirstrika, Lækka x₂ and Hækka x².
+  - Vista and Hætta við stand side by side. Beita víðar and Endurstilla are behind "Meira", which Escape closes before it reaches the text. Breyta is hidden while the row is open; Staðfesta stands below the box.
+  - What is stored and sent did not change. The calibration, which compares the study's activity records with known truths, passes.
+  - The open example row in m68667 is 575 px tall at 1280 px, 770 before.
+- **`a85f22df2`, from the advisor's review:** a format button can come to stand where Breyta stood. Measured with real presses on m68667 at 1280 px, 38 of 90 second clicks of a double click put an empty code in the text. A press at the same place, directly after the press that opened the pane and within 500 ms, is no longer answered. ✏️ *Two faults in this guard were fixed later the same day, on `feat/b5-category`; see the entry of about 19:20 UTC.* Closing needs no guard: 40 of 40 second clicks on Hætta við met plain text and sent nothing.
+- **`2d199f718`:** B3's test of the "Flýtilyklar" list, which still named Ctrl+T.
+- **Ctrl+T never worked in Chromium:** a real key press opens a browser tab and does not reach the page; Ctrl+B and Ctrl+I do. It is gone from the tooltip, the list and both guides. The handler is left in the code.
+- **Test first:** the first 17 tests of `server/e2e/b4-edit-box.spec.js` were red on `30b67402f`'s app files. Of four added for the double click, the two that test the guard were red before it on a long row; their first form, on a one-line row, passed without the guard and showed nothing. Fourteen mutants, ten of the box and four of the guard, were each caught.
+- **Gate, local:** lint, prettier, the docs check and the whole unit suite passed on `a85f22df2`, and one full E2E run, the calibration included, passed whole on the tip `2d199f718`, which changes one line of a browser test: 1052 passed, 1 skipped.
+- **For [USER], none blocking:**
+  1. "Meira" opens in place, on the line or the next one, and not as a floating menu: the table's frame would cut a floating one off on the last row.
+  2. The reviewer's reason, the term warnings and the row's state now stand below the box and its buttons. The proposal did not say so.
+  3. New words: "Meira" and "Svona lítur textinn út". A4's screen-reader names for three buttons changed with the visible words, to Undirstrika, Lækka and Hækka.
+  4. At 390 px wide the open example row is 2309 px tall. There is no figure from before.
+  5. The guide's text is updated in both languages; its screenshot is still the old page.
+- **⚠️ A correction to B1's item 1, for [USER] to decide:** W2's ruling is recorded as "the toolbar keeps the filters in view", while B1's row plans a Sía menu, and B1 was built with the menu. Only the Sía button and its count of filters in force stay in view. Is that enough, or do the filters come back into the bar? ✅ **Answered by [USER] on 2026-12-22: it is enough; the filters stay in the Sía menu.** For the filters, "in view" in W2 is met by the Sía button and its count. B1 stays as built.
+- **Next:**
+  - [USER]: ~~the W2 question~~ (answered, above); the list above; B1's seven points and B3's six; W6 and §7's four questions (§C307); the wordings; A1's items 1 to 5 and A2's items 1 to 7; when A4, A6, A1, A2, A3, A8, B2, B3, B1 and B4 go out as PRs.
+  - Claude: B7's picker, by §C307's order, because B5 waits for §7's question 1. ✏️ Built the same day; see the entry above.
+- **Dashboard:** rolled to this entry (roll hl).
+
+### ⏭ 2026-12-22, about 12:27 UTC (§C307 B1 built locally on B3: one toolbar above the rows, with the panels in menus; the first row starts at 351 px for an admin, before 1019) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-22:** build B1 on `04dc4f0cf`, test-first, and commit locally without pushing.
+- **Built:** branch `feat/b1-toolbar`, three commits on `04dc4f0cf`, in the A3 worktree. Local, not pushed.
+- **`1d89a6095`, the toolbar:**
+  - One bar holds "Til baka", the title, "N af M eftir", the save state, "Halda áfram við bút N", Leita, Sía, Forskoða, Umsjón (head editors and admins) and "Merkja sem lokið". It stays under the title bar in a window of at least 1024 × 600 px, where row 8's filter line stood; in a smaller one it scrolls away.
+  - The four menus open over the rows, one at a time, and move no row. A press or a Tab outside closes one. Escape closes it before it reaches an open edit box.
+  - **Leita** holds the term lookup and Samhengisleit; **Sía** the filters and the counts; **Forskoða** the preview with its MT / Bein þýðing list; **Umsjón** the review summary, the pipeline panel and the apply panel, unchanged.
+  - **The counts are shortcuts, and they changed meaning:** each counts the rows its filter shows, by a row's latest edit, not the edits in the unit. An edit sent back and then replaced used to be counted, and its shortcut would have opened an empty table. A zero is not shown.
+  - A filter in force, a failed run and a run still going show on the closed menu's button.
+  - The recording line, the read-only banner and "Halda áfram við bút N" stand in no menu.
+- **`ce921cad2`, from the advisor's review:** the button stayed in view while "Merkt sem lokið …" scrolled away, so a press at the end of a unit showed nothing. The trace is now in the bar. The browser tests that a run paints nothing on another unit read "hidden", which a closed menu gives anyway; they now open the menu first.
+- **`30b67402f`:** one unit-test pin on the page's source text, renamed to the new shortcut.
+- **Where the first row starts,** unit m68667, px from the top, measured on the first commit's tree:
+
+  | Window | Admin | Head editor | Editor (read-only banner showing) |
+  |---|---|---|---|
+  | 1280 × 900 | 1019 → 351 | 812 → 351 | 803 → 407 |
+  | 390 px wide | 1353 → 507 | 1070 → 507 | 1060 → 548 |
+
+- **Test first:** the first 16 tests of `server/e2e/toolbar.spec.js` all failed on `04dc4f0cf`'s app files. Two more were added after the build and were green from the start. The nineteenth, for the trace, was red before its fix. Eleven mutants of the toolbar and one of the left-unit guard were each caught.
+- **Gate, local:**
+  - At `ce921cad2`: lint, prettier and the docs check passed. One full E2E run, the calibration included, passed whole: 1031 passed, 1 skipped.
+  - The unit suite at `ce921cad2` had one failure, the pin above. `30b67402f` changes only that test file, which then passed alone; the whole unit suite was not run again. ✏️ *About 15:04 UTC: it passed whole on B4's commit `a85f22df2`, which includes `30b67402f`.*
+- **IR-14's browser test changed:** it required the term lookup to stay in view while the rows scroll. It now requires the menu buttons to. Item 1 below is that choice.
+- **Found, not B1's:** at 1024 px the side menu is cut to 56 px and shows clipped words. It is the same on `04dc4f0cf`. Not fixed.
+- **For [USER], chosen by Claude, none blocking:**
+  1. The term lookup is one press away, under Leita, and the filters under Sía. Until now both were always in view. ✏️ *About 15:04 UTC: for the filters this pulls against W2's ruling and is [USER]'s to decide; see the entry above.* ✅ *Answered the same day: the filters stay under Sía.*
+  2. A preview takes two presses, because its MT / Bein þýðing list is in the menu.
+  3. The counts count rows, not edits, under the same words.
+  4. New words: "Umsjón", "Sýna alla búta", "Sía (N)", "(villa)", "(í gangi)", and "0 af M eftir" when nothing is left.
+  5. "Merkja sem lokið" is kept where the plan says "Merkja lokið", and "Engar óvistaðar breytingar" where the handoff says "Allt vistað".
+  6. In a window smaller than 1024 × 600 px the status is shown in both the title bar and the toolbar.
+  7. The guide's text is updated in both languages; its screenshot is still the old page.
+- **Next:**
+  - [USER]: the list above; B3's six points; W6 and §7's four questions (§C307); the wordings; A1's items 1 to 5 and A2's items 1 to 7; when A4, A6, A1, A2, A3, A8, B2, B3 and B1 go out as PRs.
+  - Claude: B4, by §C307's order. ✏️ *Built the same day, about 15:04 UTC: the entry above.*
+- **Dashboard:** rolled to this entry (roll hk).
+
+### ⏭ 2026-12-22, about 10:25 UTC (§C307 B2 and B3 built locally as two commits on A8: two columns, and the buttons on the paragraph being worked on; the 390 px overflow was the top bar, not the table) — RECORDS NO RULING
+
+- **Built:** branch `feat/b2-b3-two-columns`, two commits on A8's tip `94908f5ba`, in the A3 worktree. Local, not pushed. ✏️ *About 11:00 UTC: a third commit, `04dc4f0cf`, fixes the calibration's race below (a test file only).*
+- **B2, `8f8e790b7`, layout only:**
+  - The columns are the English and the Icelandic, and the two texts of a row start level. The row's number and type stand under the English, its state and buttons under the Icelandic.
+  - A title is drawn as one, by styling and not as a heading element. The type has an Icelandic label in small plain text (A3-4), and a plain paragraph has none. A test requires an entry for every type in chemistry's `02-for-mt`.
+  - ✏️ **A3-8's cause is corrected.** The page was 412 px wide at 390 px because of the top bar (the name and the sign-out button), not the four-column table, which scrolled inside its own frame. Both now fit, and the test reads both.
+  - Unit m68667, 214 rows, as an admin: 37,234 px tall before and 31,668 after at 1280 px. At 390 px it grew, from 80,973 to 91,485.
+- **B3, `c8e49cbce`:**
+  - Staðfesta and Breyta are hidden on a closed row. They show when the row is pointed at, holds the focus, is the highlighted row or is open. On a touch screen they always show.
+  - They are hidden, never left out, because the keyboard path reads them from the row. They keep their space, so no row moves, and a hidden one takes no click, so a click on a blank place cannot confirm a text.
+  - Staðfesta is no longer green and has Breyta's look and size. The highlighted row is outlined whole, a text reached with the keyboard has a focus ring, and a "Flýtilyklar" fold-out stands beside the colour key.
+  - **W4 (a) is met.** A test drives each of the four ways to confirm and reads the origin sent: the button clicked and the button pressed with the keyboard send `single`; the key on the highlighted row and the key in an open box send `keyboard-stream`. Each was seen to fail when its origin was changed in the code.
+  - The B1 protocol draft said "green confirm button" in three places and now says "confirm button". What each origin covers is unchanged.
+  - The editor guide, in both languages, no longer describes an actions column. Its screenshot still shows the old page.
+- **Test first:** `b2-two-columns.spec.js` had 6 of 7 tests red on `94908f5ba`, and `b3-row-actions.spec.js` 9 of 14 red on `8f8e790b7`; the ones green from the start are pins. Fifteen mutants of B3 were each caught: eleven of the show and hide rules, the look and the marks, one of the highlighted row's outline, and three of the origins. One of the eleven (`.btn`'s `transition: all`, which kept a button out of a Tab pressed at once) was caught only after a test was added for it. B2 had no mutants.
+- **The browser specs** now press a row's button as an editor does, pointer to the row first (`server/e2e/helpers/rows.js`).
+- **Gate, local, at `c8e49cbce`:** lint, prettier and the docs check passed, and so did the unit tests (on `37f47d825`, which differs only in a browser-test helper; the 25 test files that name the e2e tree were re-run). The full E2E run passed except one calibration test, `unfocused_second_tab_sends_no_ticks`; the whole calibration, run again alone, then passed. The next bullet says why. B2 alone also passed the full E2E suite and the calibration. ✏️ *About 11:00 UTC: on the branch's tip `04dc4f0cf` one full E2E run, the calibration included, passed whole: 1012 passed, 1 skipped, exit 0.*
+- **Found, not B2's or B3's: a race in the calibration's harness.** ✏️ *Fixed about 11:00 UTC, asked by [USER], `04dc4f0cf`: see the last point below.* `unfocused_second_tab_sends_no_ticks` waits forever when the second tab's session began 3 to 5 s before the first's. `openPage` pauses the simulated clock 2 s into the first tab's session; in that window the jump passes the second tab's first tick, its timer restarts from the pause, and the test waits at the old boundary. The page's ticks are right. It was met on a slow machine: another session's test suite was running.
+  - It stalls on B2 alone too. Gaps of 3.1, 3.2, 3.2, 3.6 and 4.3 s stalled; 2.8, 5.0 and 6.3 s passed.
+  - `killed_tab_keeps_no_end_other_session_unaffected` has the same cause. With the gap forced on a quiet machine, both cases stalled at 3.3 and 4.3 s and passed at 2.5 and 5.3 s, so a slow machine only makes such a gap likely.
+  - ✏️ The fix: `openPage` is told of the page already ticking, and when a tick of it is due before the pause, the clock runs past that tick first. No truth and no time limit changed. Both cases pass with the gap forced to 2.5, 2.9, 3.3, 3.8, 4.3, 4.7, 5.0 and 5.3 s. The forced gap was a throwaway edit; no committed test forces it.
+- **Pace, for W6:** both items were built and gated in one session, from 07:28 to about 10:25 UTC, of which about an hour went to a loaded machine and the race above.
+- **For [USER], kept as today or chosen by Claude, none blocking:**
+  1. The wordings: the 15 type labels, the six Flýtilyklar lines (they say Ctrl only; the guide adds Cmd for a Mac) and the guide's two new sentences.
+  2. The button still says "Staðfesta upphafstexta", and a click on a text opens no box.
+  3. The head editor's ✓ ✗ 💬 stay visible at rest.
+  4. The buttons stand under the text, so on a row taller than the window Breyta is at its end.
+  5. A hidden button is not in a screen reader's browse mode; Tab reaches it, through the row's text.
+  6. The guide's screenshot.
+- **Next:**
+  - [USER]: the list above; W6 and §7's four questions (§C307); the wordings; A1's items 1 to 5 and A2's items 1 to 7; when A4, A6, A1, A2, A3, A8, B2 and B3 go out as PRs.
+  - Claude: B1, by §C307's order. ✏️ *Built the same day, about 12:27 UTC: the entry above.*
+- **Dashboard:** rolled to this entry (roll hj).
+
+### ⏭ 2026-12-21, about 22:07 UTC (efni PR #1054, the register's 19:07, 20:55 and 21:10 entries, merged after its CI passed on `ee3ae39dc`) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-21:** push `docs/register-2026-12-21-1050-merged`, open a PR for it, merge it as a merge commit pinned to `ee3ae39dc` once its CI passes, and record it here.
+- **Before the push:**
+  - The tip was `ee3ae39dc`, three commits on `main` `b3689a2a3`, where the branch was cut, and `main` had not moved.
+  - Diffed from the merge base, the branch changes only this file.
+  - A scan of its 98 added lines for the people involved, the law firm, email addresses, fund names and claude.ai addresses found none. Its control phrase was found 7 times.
+- **PR #1054**, pushed at about 21:46 UTC. All checks passed on `ee3ae39dc`: Security Audit, Lint and Tests (the unit and e2e jobs; e2e took 10m26s, and the unit job finished last).
+- **Merged** at 22:06:20 UTC as `052786c02`, pinned with `--match-head-commit`. Its parents are `b3689a2a3` and `ee3ae39dc`, and its tree, `35b9330`, equals the `git merge-tree` prediction. GitHub deleted the branch.
+- **This entry** is on a new branch, `docs/register-2026-12-21-1054-merged`, cut from `052786c02` in the same worktree with no upstream. The merged branch's local copy is deleted, because pushing it again would recreate the PR's branch.
+- **Article 9's text, corroborated (21:10 entry).** [USER] saved Alþingi's PDF of Act 90/2018 (law collection version 158a) in the private folder.
+  - Article 9 there is one paragraph: its opening sentence and points 1 to 6, then Article 10. The reply's quotation from it matches word for word.
+  - Article 2 gives the regulation force of law in Iceland, which is why the reply can cite the regulation's Art. 6(1) directly.
+  - Alþingi's site answers automated requests from this machine with a Cloudflare block (403), at both the current-law and the 158a addresses. The act's text reaches a session only through [USER].
+- **Production's content backup:** `main` was already ahead of production since #1050's merge, and this merge adds to that. The next content-backup run with something to push fails until the next deploy, which picks the stranded commit back up.
+- **Dashboard:** checked; no card names this branch or the PR. Not rolled.
+- **Next:** unchanged: [USER] sends the reply to the lawyer (21:10 entry); the vefur handoff's decisions (20:55 entry); the vefur train (#475–#477, #484–#489); at the next chemistry re-render, the §C308 census (15:20 entry).
+
 ### ⏭ 2026-12-21, about 21:10 UTC (G1.4: the privacy lawyer's review of consent version 4 is in; the school's contact corrects who its data protection officer is; Claude checked item 1a's time logging in the code) — RECORDS NO RULING
 
 - **Asked by [USER] on 2026-12-21:** record the lawyer's reply and the school contact's correction here, without names, and check the time-logging code so [USER] can answer the lawyer's question about item 1a.
@@ -449,7 +779,7 @@
   - **A3-5, keep 16 px:** reading text stays 16 px and the rest 14 px. A size each editor chooses is Phase D's text-size setting.
   - **A3-6, keep:** the logo keeps its rust and its serif.
   - **A3-7, owners as suggested:** (1) no main landmark and (2) the heading out of order become a row of their own, **A8**, in §C307's Phase A; (3) the theme button's name goes to B6; (4) the x₂ and x² buttons keep the names A4 gave them; (5) the change-category list goes to B5; (6) the track list's name was to stay on "o28's line", which does not exist (below).
-  - **A3-8, B1 and B2:** B1 owns where the first row starts (at 1280 × 900, 1015 px for an admin and 799 px for an editor); B2 owns the four-column table that makes the page 412 px wide at 390 px.
+  - **A3-8, B1 and B2:** B1 owns where the first row starts (at 1280 × 900, 1015 px for an admin and 799 px for an editor); B2 owns the four-column table that makes the page 412 px wide at 390 px. ✏️ *2026-12-22: the cause was the top bar, not the table (that day's entry).*
   - **A3-9, keep:** the marker chips in the edit box stay peach and blue.
 - **Nothing is built for these rulings.** A3's tip stays `03b655416`. The rows that were given something in §C307 (A8, B1, B2, B5 and B6) now say so.
 - **Found while recording, in the code at A3's tip:**
@@ -740,7 +1070,7 @@
   - **W2:** three rulings are reversed.
     - Ruling 11 of 19 December (IR-27: the Aðlögun link stays until after the study). The link now changes with A5 and B6, once the handoff's §7 Q3 is answered. [USER]'s answer 12 of 14 November, on who sees Aðlögun, is not part of this ruling.
     - Ruling 12 of 19 December (IR-29's new grey and o28's four status colours go in as the last change). They go into A3's palette instead, so the colours change once.
-    - Row 8's sticky filter line (#1042) is built and stays until B1's toolbar takes its place; the toolbar keeps the filters in view. #1041 to #1046 still merge as they are.
+    - Row 8's sticky filter line (#1042) is built and stays until B1's toolbar takes its place; the toolbar keeps the filters in view. ✏️ 2026-12-22, [USER]: the Sía button and its count are enough for this; the filters stay in the menu. #1041 to #1046 still merge as they are.
   - **W3 (a):** the 28 error alerts move into the page. The 14 confirms and the one prompt stay native until after the study.
     - Claude's reading, not ruled: W1 puts A2 before the freeze, so the protocol written at the freeze describes it and no dated note is needed.
     - To check when A2 is built: what the B1 protocol and the calibration say about alerts.
@@ -5640,6 +5970,7 @@
 - **Found** while measuring B1b's inline drawings (the 2026-12-10 ⏭ entry for B1 to B3).
 
 #### §C307 (NEW, 2026-12-20) — the editor relaunch for teacher-editors: the handoff on draft [PR #1048](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1048) as a plan in four phases, usability first; A and B required before launch, C before launch only if its go/no-go passes, D after; launch collides with the B1 freeze (W1); not built
+- ✏️ **2026-12-22: Phases A and B are merged except A2's `fetchJson` half, A6 (b), A7, B8 and Heim's half of B7. Not deployed.** → ⏭ 2026-12-22, about 22:45 UTC.
 - **Source.** `docs/handoffs/2026-12-20-editor-relaunch-ui/README.md` with its mockup (`mockup-segment-editor.svg` and `.png`), on `claude/project-thread-0blz6j` at `949b03bd2`, draft [PR #1048](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1048), not merged. The handoff says it owns no status; this item does. Its review ran on `main` at `66c8939e0` (2026-12-19).
 - **Asked, [USER], 2026-12-20:** "Turn it into a development plan in the register. Phases A and B are required before launch. Phase C (in-place rich-text editing) is before launch if possible, otherwise shortly after, with a go/no-go date and criteria. Phase D is after launch. Focus on usability, not aesthetics. The review was done on main at 66c8939e, so re-check each finding against the current code. Carry the §7 questions to me rather than answering them."
 - **The handoff's brief, which it gives as [USER]'s "verbatim in substance":** most editors will be science teachers, not translators, so the interface should be simple, easy to read and easy to understand. In the handoff's words: "Earlier design decisions do not bind the relaunch, which is a couple of weeks away; rearranging and redesigning are allowed." Whether that sentence reverses rulings recorded here is W2.
@@ -5670,8 +6001,8 @@
 | A2 | **No pop-ups for errors. Holds.** The segment editor has 43 calls: 14 confirm, 1 prompt and 28 alert, all through `ActivityTicks.modal`, which logs a native dialog as one `modal` record (an in-page one would be ticked). **Also found:** `fetchJson` (`htmlUtils.js`) reads the server's `error` before its `message`, so a 403 outside the save path shows an English code ("Insufficient permissions"). | Row 1 (IR-18's notices, merged) gave the page in-page notices; #1040 removes the 401 alerts; §C305's note on dialogs | yes | **yes, W3** | 1.5 for the 28 alerts and `fetchJson`; the 15 decisions as W3 rules |
 | A3 | **Text size, contrast and palette. Holds, with one correction.** Body text is 14 px (`--text-base`), small text 13 and 12 px. `--text-muted` #9a938a is 2.84:1 on the sidebar's #faf7f2 and 3.04:1 on white, and colours text on 239 lines of CSS and views. The active menu's #a85e2d on its tint (#f2e8de) is 4.04:1. Headings are serif. **Correction:** the row type tag is 12 px, not 10 px; the 10 px tags are on other pages (Staðfærsla, Framvinda, books). **The proposed palette measures:** #57606a 6.39:1 on white and 6.00:1 on #f6f8fa; #1f5fbf 6.09:1 on white and 5.36:1 on #eaf1fb. **Plan:** re-run axe first; change the tokens in `common.css`; reading text 16 to 17 px; sans for UI text; the light theme now, the dark theme in D. | IR-29's new grey and o28's four status colours, ruled 2026-12-19 to go in "as the last change" (W2) | yes (shared CSS) | no | 2 |
 | A4 | **Labels. Holds.** The edit box's textarea has no label. Framvinda's book select (`status.html`) has none. The "U" button is named "U" and has no title. Sub- and superscript are both named "x2"; their titles are descriptions only. There is no `lang="en"` anywhere: all 14 views are `lang="is"`. | — | yes | no | 0.5 |
-| A5 | **Words. Holds for the segment editor except one.** On the page: "Staðfesta upphafstexta" (`ui-strings.js`, `fableLabels.acceptButton`); the Forskoðun list's "MT"; raw type codes (`seg.segmentType`, capitalised by CSS); module ids beside the heading for head editors and in every card's tooltip; "Samhengisleit"; "Yfirlit yfirlesara" (head editors only); "Aðlögun" in the menu against "Staðfærsla" on its page; "Ritstjórnarumhverfi". **The exception:** "Pass 2" shows only on the Staðfærsla page (its heading and a table header), not in the segment editor. | IR-28 (the names, #1046); IR-27 (Aðlögun stays until after the study, W2); §7 Q2 | yes | the accept button's label: §7 Q2 | 0.5 |
-| A6 | **Small bugs.** (a) **Holds, and worse:** Framvinda does not load `theme.js`, so its theme button has no label and does nothing. (b) **Holds:** in Orðasafn, "Flytja út CSV" has the upload arrow and "Flytja inn" the download arrow. (c) **Partly:** a missing preview gives an English 404 sentence with no path, which IR-30 (#1044) makes Icelandic; a path can still show through the 500 branch ("Preview render failed: " and the error), and the badge has no error style. (d) **Holds:** `.editor-overlay-wrap textarea {padding: inherit}` sets the edit box's padding to 0, and unfocused the box has no border and no background either. | IR-30 (#1044) for (c)'s 404 | (a) and (b) no; (c) and (d) yes | no | 0.5 |
+| A5 | **Words. Holds for the segment editor except one.** On the page: "Staðfesta upphafstexta" (`ui-strings.js`, `fableLabels.acceptButton`); the Forskoðun list's "MT"; raw type codes (`seg.segmentType`, capitalised by CSS); module ids beside the heading for head editors and in every card's tooltip; "Samhengisleit"; "Yfirlit yfirlesara" (head editors only); "Aðlögun" in the menu against "Staðfærsla" on its page; "Ritstjórnarumhverfi". **The exception:** "Pass 2" shows only on the Staðfærsla page (its heading and a table header), not in the segment editor. ✏️ *2026-12-22 (§7 Q2 answered): nothing quotes the labels; the confirm button becomes "Staðfesta". Ready to build.* ✏️ *Built locally the same day (`feat/a5-words`, `5a6975931`, not pushed). → ⏭ 2026-12-22, about 20:35 UTC.* | IR-28 (the names, #1046); IR-27 (Aðlögun stays until after the study, W2); §7 Q2 | yes | the accept button's label: §7 Q2 | 0.5 |
+| A6 | **Small bugs.** (a) **Holds, and worse:** Framvinda does not load `theme.js`, so its theme button has no label and does nothing. (b) **Holds:** in Orðasafn, "Flytja út CSV" has the upload arrow and "Flytja inn" the download arrow. (c) **Partly:** a missing preview gives an English 404 sentence with no path, which IR-30 (#1044) makes Icelandic; a path can still show through the 500 branch ("Preview render failed: " and the error), and the badge has no error style. (d) **Holds:** `.editor-overlay-wrap textarea {padding: inherit}` sets the edit box's padding to 0, and unfocused the box has no border and no background either. ✏️ *2026-12-22: (a) is settled by B6, locally: Framvinda loads `theme.js`, and the menu's button is gone. (b) is not built.* | IR-30 (#1044) for (c)'s 404 | (a) and (b) no; (c) and (d) yes | no | 0.5 |
 | A7 | **Orðasafn's buttons. Holds.** `terminology.html` says it is read-only for every role but shows "Flytja út CSV" and "Flytja inn" to everyone. All five import routes require a head editor, so an editor gets an error and nothing is imported. **Plan:** show import to head editors only, and make the notice say what each role can do. | — | no | no | 0.25 |
 | A8 | **Page structure (new 2026-12-21: A3-7 (1) and (2), ruled on A3's page).** No page that uses the layout has a main landmark: each view carries `<main class="page-content">`, but `layout.js` moves its children into a `div.page-main` and puts its shell where the `<main>` was, so axe counts 661 to 670 of the editor's elements outside any region. One heading is out of order: "Yfirlit yfirlesara" (head editors) is an `h4`. **Plan:** the layout's content area is a `main`; that heading takes the level its place calls for. ✏️ *2026-12-21 (A3-7 (6), ruled (a)): A8 also names the pipeline panel's track list, `#pipeline-track`, whose `<label>Rás:</label>` has no `for`.* ✏️ *2026-12-21, built locally (`e681ee3b4`, not pushed): the content area is a `main`; all four panel headings under a unit's title are `h3`, not Yfirlit alone, because an editor's page failed on Forskoðun and the four are siblings; the label has its `for`. → ⏭ 2026-12-21, about 05:45 UTC.* ✏️ *2026-12-21, the home page's headings ruled A8's and built as a second local commit (`94908f5ba`): the greeting is an `h2` under the menu's site name, the page's one `h1`. → ⏭ 2026-12-21, about 09:20 UTC.* | — | yes (`layout.js` is shared by every page) | no | 0.1 |
 
@@ -5679,13 +6010,13 @@
 
 | # | Finding, as re-checked | Already on it | Timed page | Research records | Size |
 |---|---|---|---|---|---|
-| B1 | **One sticky toolbar. Partly: there is more above the rows than the review listed.** In order: the header with "Merkja sem lokið"; Samhengisleit; Yfirlit yfirlesara (head editors); the pipeline panel (head editors); Forskoðun with its MT / Bein þýðing list (everyone); the apply panel (head editors); the save-status bar; 6 to 8 count chips, usually 7; the progress box, whose "N/M bútar afgreiddir" is also in the top bar; the filter line with the term lookup; two fold-outs (Litaskýring flokka, the figure review); the review bar. **Plan:** one sticky toolbar holding the title, the progress ("N af M eftir"), Leita, Sía (the counts become shortcuts there, shown when nonzero), Forskoða and Merkja lokið, with the save state shown once; the head editors' panels go behind one menu. ✏️ *2026-12-21 (A3-8, ruled): B1 also owns where the first row starts, measured on A3's tree at 1280 × 900: 1015 px for an admin, 799 px for an editor.* | Row 8 (#1042) makes the filter line stick under the top bar and adds "Halda áfram við bút N" to it (W2) | yes | no | 3 |
-| B2 | **Two columns. Holds.** Each row has four columns: Tegund (the row number, the raw type and a conflict mark), Enska, Íslenska, Aðgerðir. Row 7 (#1041) adds a formula line under the English. **Plan:** two columns; a title drawn as a heading; a type label only where it helps. ✏️ *2026-12-21 (A3-8 and A3-4, ruled): B2 also owns the four-column table's overflow at 390 px (the page is 412 px wide on A3's tree), and making the plain type label quiet by size, weight or style, since its grey is now the secondary text's.* | Row 7 (#1041) | yes | no | 2 |
-| B3 | **Actions on the open paragraph, equal weight. Partly.** The accept button is a green tint, not solid, and only slightly larger than "Breyta", mostly because its label is longer. It shows on each row that can be confirmed, not on every row. **Holds:** the keyboard path exists (Enter opens a row, Ctrl+Shift+Enter confirms and moves on, Ctrl+Enter saves and opens the next); the cursor row has only a 3 px bar, the focusable cells have no focus style, and there is no "Flýtilyklar" help. | IR-03, IR-04 and IR-12 (design one, #1003, merged); the acceptance origins #1003 records | yes | **yes, W4** | 2 |
-| B4 | **Edit box quick wins, if C slips. Holds, and the review understates it:** while editing there are three copies of the text: the old Icelandic (up to 200 px), the rendered preview and the textarea. The six format buttons show B, I, T, U, x₂ and x². | IR-07 and IR-08 (design one); IR-17, a second press undoes a format (row 9, #1043) | yes | no | 1.5 |
-| B5 | **Category of change. Partly.** Each option's explanation is in a `title` on its `<option>`, and also in the fold-out "Litaskýring flokka". **What the code does today:** neither the page nor the server requires a category; the route checks only one that is present, and the column allows none. ✏️ *2026-12-21 (A3-2, A3-3 and A3-7 (5), ruled): B5 also settles the category labels' colours (Hugtök and Stíll share info's blue; Nákvæmni, Læsileiki and Úrfelling use the status colours) and names the change-category list, which only its title labels.* | §7 Q1 | yes | yes, if it is made required (§7 Q1) | 0.5 |
-| B6 | **Navigation. Partly.** Editors do see "Yfirlestrar"; it opens the editor filtered to rows waiting for review. The theme switch is in the sidebar's footer, for everyone. "Aðlögun" shows to head editors and admins. ✏️ *2026-12-21 (A3-7 (3), ruled): B6 also owns the theme button's name, "Skipta um þema", which does not contain its visible word "Ljóst".* | IR-27 (W2); §7 Q3 | the menu is on every page | no | 0.5 |
-| B7 | **Home and chapter picker. Holds.** Heim has no continue button. The picker lists chapters in the server's order, with the assigned ones neither first nor marked. **Already on it:** row 8 (#1042) adds "Halda áfram við bút N" inside an open unit; IR-24 (`feat/ir24-counts`, local) puts each chapter's title and count on Heim and on the unit cards; IR-21 and IR-26 are merged. **Plan:** Heim's "Halda áfram: Kafli X, N eftir" opens the unit at row 8's row; the picker shows the assigned chapters as cards first and the rest under "Allir kaflar". | IR-15 (row 8), IR-24, IR-26 | the picker yes; Heim no | no | 1.5 |
+| B1 | **One sticky toolbar. Partly: there is more above the rows than the review listed.** In order: the header with "Merkja sem lokið"; Samhengisleit; Yfirlit yfirlesara (head editors); the pipeline panel (head editors); Forskoðun with its MT / Bein þýðing list (everyone); the apply panel (head editors); the save-status bar; 6 to 8 count chips, usually 7; the progress box, whose "N/M bútar afgreiddir" is also in the top bar; the filter line with the term lookup; two fold-outs (Litaskýring flokka, the figure review); the review bar. **Plan:** one sticky toolbar holding the title, the progress ("N af M eftir"), Leita, Sía (the counts become shortcuts there, shown when nonzero), Forskoða and Merkja lokið, with the save state shown once; the head editors' panels go behind one menu. ✏️ *2026-12-21 (A3-8, ruled): B1 also owns where the first row starts, measured on A3's tree at 1280 × 900: 1015 px for an admin, 799 px for an editor.* ✏️ *2026-12-22: built locally, `1d89a6095` to `30b67402f`; the first row now starts at 351 and 407 px (that day's entry).* | Row 8 (#1042) makes the filter line stick under the top bar and adds "Halda áfram við bút N" to it (W2) | yes | no | 3 |
+| B2 | **Two columns. Holds.** Each row has four columns: Tegund (the row number, the raw type and a conflict mark), Enska, Íslenska, Aðgerðir. Row 7 (#1041) adds a formula line under the English. **Plan:** two columns; a title drawn as a heading; a type label only where it helps. ✏️ *2026-12-21 (A3-8 and A3-4, ruled): B2 also owns the four-column table's overflow at 390 px (the page is 412 px wide on A3's tree), and making the plain type label quiet by size, weight or style, since its grey is now the secondary text's.* ✏️ *2026-12-22: built locally, `8f8e790b7`; the overflow was the top bar's (that day's entry).* | Row 7 (#1041) | yes | no | 2 |
+| B3 | **Actions on the open paragraph, equal weight. Partly.** The accept button is a green tint, not solid, and only slightly larger than "Breyta", mostly because its label is longer. It shows on each row that can be confirmed, not on every row. **Holds:** the keyboard path exists (Enter opens a row, Ctrl+Shift+Enter confirms and moves on, Ctrl+Enter saves and opens the next); the cursor row has only a 3 px bar, the focusable cells have no focus style, and there is no "Flýtilyklar" help. ✏️ *2026-12-22: built locally, `c8e49cbce`, with W4 (a)'s test (that day's entry).* | IR-03, IR-04 and IR-12 (design one, #1003, merged); the acceptance origins #1003 records | yes | **yes, W4** | 2 |
+| B4 | **Edit box quick wins, if C slips. Holds, and the review understates it:** while editing there are three copies of the text: the old Icelandic (up to 200 px), the rendered preview and the textarea. The six format buttons show B, I, T, U, x₂ and x². | IR-07 and IR-08 (design one); IR-17, a second press undoes a format (row 9, #1043) ✏️ *2026-12-22: built locally on `feat/b4-edit-box`, before the go/no-go; see its ⏭ entry (about 15:04 UTC).* | yes | no | 1.5 |
+| B5 | **Category of change. Partly.** Each option's explanation is in a `title` on its `<option>`, and also in the fold-out "Litaskýring flokka". **What the code does today:** neither the page nor the server requires a category; the route checks only one that is present, and the column allows none. ✏️ *2026-12-21 (A3-2, A3-3 and A3-7 (5), ruled): B5 also settles the category labels' colours (Hugtök and Stíll share info's blue; Nákvæmni, Læsileiki and Úrfelling use the status colours) and names the change-category list, which only its title labels.* ✏️ *2026-12-22 (§7 Q1 answered: optional), built locally (`feat/b5-category`, tip `0808c37d5`, not pushed). → ⏭ 2026-12-22, about 19:20 UTC.* | §7 Q1 | yes | yes, if it is made required (§7 Q1) | 0.5 |
+| B6 | **Navigation. Partly.** Editors do see "Yfirlestrar"; it opens the editor filtered to rows waiting for review. The theme switch is in the sidebar's footer, for everyone. "Aðlögun" shows to head editors and admins. ✏️ *2026-12-21 (A3-7 (3), ruled): B6 also owns the theme button's name, "Skipta um þema", which does not contain its visible word "Ljóst".* ✏️ *2026-12-22 (§7 Q3 answered): the name is "Þýðingar". Hiding "Yfirlestrar" and moving the theme switch are open for [USER].* ✏️ *2026-12-22, later: [USER] answered both, yes: "Yfirlestrar" is hidden from editors and the theme switch moves to Um mig. Ready to build.* ✏️ *Built locally the same day (`feat/b6-navigation`, `d41bdf91d`, not pushed), with A3-7 (3)'s name. → ⏭ 2026-12-22, about 20:35 UTC.* | IR-27 (W2); §7 Q3 | the menu is on every page | no | 0.5 |
+| B7 | **Home and chapter picker. Holds.** Heim has no continue button. The picker lists chapters in the server's order, with the assigned ones neither first nor marked. **Already on it:** row 8 (#1042) adds "Halda áfram við bút N" inside an open unit; IR-24 (`feat/ir24-counts`, local) puts each chapter's title and count on Heim and on the unit cards; IR-21 and IR-26 are merged. **Plan:** Heim's "Halda áfram: Kafli X, N eftir" opens the unit at row 8's row; the picker shows the assigned chapters as cards first and the rest under "Allir kaflar". ✏️ **2026-12-22: the picker is built locally** (`feat/b7-chapter-picker`, not pushed); Heim's half is not, and needs IR-24. | IR-15 (row 8), IR-24, IR-26 | the picker yes; Heim no | no | 1.5 |
 | B8 | **Login page. Holds.** Dark colours are hard-coded; the page loads neither `common.css` nor `theme.js`, and it lists the roles. | §C304 (a login page about roles) | no | no | 0.5 |
 
 **Order, once W1 is ruled (Claude's proposal)**
@@ -5727,13 +6058,13 @@
 - `/status`'s heading (the menu's `h1`, then the `h3` "Kaflaframvinda") and the 404 page (no main landmark, no `h1`), ruled Phase D by [USER] on 2026-12-21. → ⏭ 2026-12-21, about 11:10 UTC.
 
 **For [USER]**
-- **Ruled 2026-12-20:** W1 to W5, as recommended. The §7 questions are open, and W6 (when the new dates are set) is new. → ⏭ 2026-12-20, early afternoon.
+- **Ruled 2026-12-20:** W1 to W5, as recommended. The §7 questions were open (✏️ *all four answered 2026-12-22*), and W6 (when the new dates are set) is new. → ⏭ 2026-12-20, early afternoon.
 - **Ruled 2026-12-21:** A3's nine items, as recommended; A8 is new; A3-7 (6), who names the pipeline panel's track list, is open. → ⏭ 2026-12-21, about 04:55 UTC. ✏️ *Later that day: (6) ruled (a), into A8, and A8 built locally (`e681ee3b4`). → ⏭ 2026-12-21, about 05:45 UTC.* ✏️ *Later: the home page's headings ruled A8's and built (`94908f5ba`). → ⏭ 2026-12-21, about 09:20 UTC.* ✏️ *Later: `/status`'s heading and the 404 page ruled Phase D. → ⏭ 2026-12-21, about 11:10 UTC.*
-- *The handoff's §7, carried verbatim, not answered:*
-  1. Is "Flokkur" (category of change) required on every edit? *(A code fact, not an answer: today neither the page nor the server requires one.)*
-  2. Do any study materials quote "Staðfesta upphafstexta" or other labels being renamed? *(Searched in the repo only, not an answer: the label is in both editor guides and in three design specs; the consent text and the calibration spec do not contain it; nothing outside the repo was searched.)*
-  3. The menu name for the segment editor ("Mín verkefni", "Þýðingar", or other).
-  4. Which teacher(s) can try Phase C before it is switched on by default?
+- *The handoff's §7, carried verbatim; all four answered on 2026-12-22:*
+  1. Is "Flokkur" (category of change) required on every edit? *(A code fact, not an answer: today neither the page nor the server requires one.)* ✅ **Answered by [USER] on 2026-12-22: no, it is optional.** The page says so and shows the explanations in the list. The share of edits per category cannot be reported from it, because many edits will have none.
+  2. Do any study materials quote "Staðfesta upphafstexta" or other labels being renamed? *(Searched in the repo only, not an answer: the label is in both editor guides and in three design specs; the consent text and the calibration spec do not contain it; nothing outside the repo was searched.)* ✅ **Answered by [USER] on 2026-12-22: nothing quotes them.** The confirm button becomes "Staðfesta", not the handoff's "Í lagi": it matches the "Staðfest" mark. A5 builds it, before the freeze.
+  3. The menu name for the segment editor ("Mín verkefni", "Þýðingar", or other). ✅ **Answered by [USER] on 2026-12-22: "Þýðingar".** B6 builds it. The handoff's other menu changes, "Yfirlestrar" hidden from editors and the theme switch in Um mig, are not covered by this answer: they are open for [USER] to confirm before B6. ✏️ *Both answered by [USER] later on 2026-12-22: hide "Yfirlestrar" from editors, and move the theme switch to Um mig.*
+  4. Which teacher(s) can try Phase C before it is switched on by default? ✅ **Answered by [USER] on 2026-12-22: a teacher who will not edit in the study.** No name is recorded here; the register is public.
 - *Found while planning, each with Claude's recommendation:*
   - **W1. Launch against the freeze.**
     - (a) Keep the dates. What fits goes in by 28 December; the rest of A and B waits until after the study if it is on a timed page, and goes in after the freeze PR if it is on another page.
@@ -5777,6 +6108,26 @@
 - **From:** the same vefur decision record. Its Search Console export lists `/`, `/library`, `/admin` and `/editor` on `ritstjorn.namsbokasafn.is`. Search Console is [USER]'s, so this was not re-measured.
 - **Measured here, 2026-12-21, on efni `origin/main` `bd9f45107`:** no `noindex`, `X-Robots-Tag` or `robots.txt` anywhere outside `books/` and `docs/` (`git grep`; the control, `requirePageAuth`, is found), and `server/public/` holds only `css/` and `js/`. Whether production's nginx adds such a header was not checked. ✏️ *Checked the same day: six live paths carry none → ⏭ 2026-12-21, about 16:37 UTC.*
 - **Not built.** Owner and timing are [USER]'s. ✏️ *Ruled 2026-12-21: an `X-Robots-Tag: noindex` header on every Ritstjóri response, test-first, shipped with the next efni deploy; no `robots.txt` block. → ⏭ 2026-12-21, about 12:48 UTC.* ✏️ *Built the same day, local `2a0ea3bc9` on `fix/c309-noindex-header`, not pushed; live after the next efni deploy. → ⏭ 2026-12-21, about 16:37 UTC.* ✏️ *Merged as efni PR #1052 (`a4ac94149`) at 17:03 UTC; not deployed. → ⏭ 2026-12-21, about 17:04 UTC.* ✏️ *Deployed the same day at about 18:25 UTC; live, checked on six paths. → ⏭ 2026-12-21, about 18:45 UTC.*
+
+#### §C312 (NEW, 2026-12-23) — the glossary worklist's word search can loop for ever, which freezes Ritstjóri; on Node 22 already, and more easily on Node 26; ✏️ *fixed, merged (#1073) and live 2026-12-23 → ⏭ 2026-12-23, about 18:25 UTC*
+
+- **What happens:** `findWholeWord` (`server/lib/worklistMatch.js`) restarts its search one UTF-16 unit after a match that is not a whole word. When the match begins with a character of two units (such as 𝛼), that point is inside the character. The regex engine may step back to its start, find the same match again, and never end. The server has one thread, so every request would wait until a restart.
+- **Measured 2026-12-23** on `𝛼𝛼 𝛼`, searching for `𝛼`:
+  - case-insensitive: loops under Node 22.22.2 and 26.15.1. The Icelandic side of the worklist searches this way.
+  - exact case: ends under 22.22.2, loops under 26.15.1.
+- **Why the tests missed it:** §C244 T1a's test covers only exact case, measured on Node 22. Under Node 26 that test itself never ends.
+- **Reach:** only `GET /api/book-glossary/:book/worklist` (head editors and up), and only when a word of the glossary change begins with a two-unit character and stands inside a longer word in the text. No file under `books/*/glossary/` holds a two-unit character today; production's database was not read. So it is unlikely, but the cost is the whole server.
+- **The fix, tried on a scratch copy only:** step past the whole character, `index + (text.codePointAt(index) > 0xffff ? 2 : 1)`. All four cases above then end with the right match.
+- **Blocks:** the Node 26 commit (`af8af3d4a`), whose CI would hang. **Not built;** the word is [USER]'s. ✏️ *Built the same day so, `d9207e9e8` on `fix/c312-worklist-loop`; merged as #1073, and the Node 26 commit after it as #1074 → ⏭ 2026-12-23, about 17:50 UTC.*
+- **Recorded in:** ⏭ 2026-12-23, about 14:55 UTC and about 16:30 UTC.
+
+#### §C311 (NEW, 2026-12-23) — a box opened with Breyta right after the unit opens can close by itself; ✏️ *built, merged (#1072) and live 2026-12-23 → ⏭ 2026-12-23, about 18:25 UTC*
+
+- **What happens:** the page draws the rows again when the terms and when the repetitions arrive (`loadTermData` and `loadRepetitions` call `renderSegments`), and that draw closes a box with no changed text in it. Measured on `456c775e1`: with either answer held back until after Breyta was pressed, the box closed.
+- **What it costs:** the editor presses Breyta again. A box with changed text stays open and keeps its text (measured in the same run). A first letter typed at the very moment of the redraw was not tested.
+- **How long:** until both answers are in. Locally that was about 0.1 to 0.2 seconds after the rows appeared; not measured on production.
+- **Known to the tests, not recorded as a fault:** `editor-lifecycle.spec.js` waits for the two answers because of it.
+- **If built:** a redraw the editor did not ask for leaves an open box open (✏️ *built so, `f2b9cef9d`*). It changes the timed Pass 1 page, so it has to be live before the last editor change's date (W6, not set).
 
 #### §C310 (NEW, 2026-12-21) — an unknown `/api/…` path gets the HTML 404 page, not the JSON 404 `index.js` intends; found while building §C309, not built
 - **Measured 2026-12-21:** live `GET /api/nope` on `ritstjorn.namsbokasafn.is` answers 404 with `content-type: text/html`. In code, `server/routes/views.js` ends in a catch-all `router.use` that answers every unmatched path with the HTML 404 page. `server/index.js` mounts that router at `/` before its `app.use('/api/*path', …)` JSON handler, which therefore never runs.
