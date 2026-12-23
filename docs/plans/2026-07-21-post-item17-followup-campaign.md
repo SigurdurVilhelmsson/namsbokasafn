@@ -93,6 +93,22 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-23, about 09:25 UTC (#1071 merged on [USER]'s word and `main` green on it; three in-between runs of 22 December failed one or two browser tests; Ritstjóri's browser suite passes under Node 26; not deployed) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-23:** "Yes, merge #1071 into main, then confirm that main's CI finishes green. Don't deploy; I'll run deploy.sh myself."
+- **Merged:** #1071 (semver 7.8.0 → 7.8.6, one entry of `server/package-lock.json`), a merge commit on its reviewed head `688f51e9d`. `main` is `456c775e1`.
+- **CI on `456c775e1`:** Lint, Security Audit and Tests (`test` and `e2e`) all passed. So did the three on `38c4da4b6`, which the entry below left queued.
+- **Three merge commits in between are red, each in `e2e` only:** `741bef3a7` (#1063), `2474bc75e` (#1066) and `0f37e8efb` (#1069). The commits after them pass with the same code, so the tests fail now and then:
+  - `b4-edit-box.spec.js`, "a double click on Breyta": the row was drawn again between opening the unit and scrolling to its button ("Element is not attached to the DOM"). Three failures in two runs. By the message this is the test's own wait, not the editor.
+  - `figure-panel-fold.spec.js`, "figure text typed just before the unit is loaded again is kept": the field showed the server's text instead of the typed text. One failure. **The cause is not found.** If the page did it, an editor could lose figure text typed in the seconds before a reload. `figure-review.spec.js` was saving figures of the same fixture unit beside it, and this test does not pin the figure list as its neighbours do, so the test may be at fault.
+  - Repeated locally on `d41bdf91d` with 6 workers: 40 of 40 and 84 of 84 passed, so neither was reproduced.
+- **Node 26, measured for the vefur session's question on holiday updates** (ruling: vefur `docs/decisions/2026-12-07-node-26-with-npm-11-in-january.md`): on the dev machine, on `d41bdf91d` with the dependencies installed under Node 22, Ritstjóri starts under Node 26.14.0 and its browser suite passes, 1063 passed and 1 skipped. Not measured: the unit suite and the B1 calibration project under Node 26, and an install or a deploy on the server.
+- **Nothing is deployed.** The last deploy on record is 21 December's.
+- **Next:**
+  - [USER]: the deploy; the other points of the entry below.
+  - Claude, on [USER]'s word: find the cause of the figure-text failure, and make the two tests wait for the right thing.
+- **Dashboard:** rolled to this entry (roll hq).
+
 ### ⏭ 2026-12-22, about 22:45 UTC (§C307's 13 finished branches pushed, opened as PRs and merged, with three Dependabot PRs and the handoff #1048; not deployed) — RECORDS NO RULING
 
 - **Asked by [USER] on 2026-12-22:** "Push the finished §C307 branches to GitHub and open them as PRs in stacking order. Don't merge or deploy anything." Then, while CI ran: "Review the dependabot PRs and then start merging all PRs in the order you see fit."
