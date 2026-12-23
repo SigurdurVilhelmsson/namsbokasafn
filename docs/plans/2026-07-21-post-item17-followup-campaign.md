@@ -93,6 +93,16 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-23, about 18:25 UTC (deployed by [USER]: the editor relaunch, §C311 and §C312 are live, and the server runs Node 26 after a reboot; two background services of the server were not running right after it) — RECORDS NO RULING
+
+- **Done by [USER]:** `./scripts/deploy.sh`, then the vefur session's `apply.sh`, then the reboot, which also took up a waiting kernel update.
+- **`verify.sh`, pasted by [USER], run less than a minute after the start:** Ritstjóri as healthy as before and every port listening, Node 26.15.1, every site answering as before, the newest installed kernel. **One line differs:** `udisks2.service` and `upower.service` ran before and did not run now. Neither is ours: they look after disks and battery for desktop programs, and nothing in efni's `scripts/` or deployment docs names them. Whether they start later was not checked.
+- **Checked from outside at about 18:20 UTC:** `/api/health` answers `ok` with every check passing; the login page and the reader answer 200.
+- **What is live is `main` at `828ab4ecf`:** three editor files served by the site (`segment-editor.js`, `layout.js`, `theme.js`) equal `main`'s byte for byte, and `apply.sh` refuses to start unless the server's `.nvmrc` says 26, which only #1074 brought. The server's own checkout was not read.
+- **So live now:** §C307's #1058–#1070, §C311 (#1072), §C312 (#1073), Node 26 (#1074), and #1055–#1057 and #1071.
+- **Next:** [USER]: run `verify.sh` once more; W6, the date of the last editor change; IR-24 and the open points of A1–B7.
+- **Dashboard:** rolled to this entry (roll hx).
+
 ### ⏭ 2026-12-23, about 17:50 UTC (§C312's fix merged as #1073 and the Node 26 commit as #1074, on [USER]'s word; `main` green on both; not deployed) — RECORDS NO RULING
 
 - **Asked by [USER] on 2026-12-23:** "Push fix/c312-worklist-loop, open a PR, and merge it into main once CI is green. Then do the same for chore/node-26, and confirm that main's CI finishes green. Don't deploy; I'll run deploy.sh myself."
@@ -101,7 +111,7 @@
 - **CI on `main`:** Lint, Security Audit and Tests passed on `550463aa6` and on `828ab4ecf`.
 - 🔴 **The next deploy carries the Node 26 bump, so the order now binds:** deploy while the server is still on Node 22, then swap its Node, then reboot. No second deploy between the first two: `deploy.sh`'s step 0 would find `.nvmrc` 26 against Node 22 and stop.
 - **The same deploy also carries** the editor relaunch (#1058–#1070), §C311 (#1072) and the dependency updates (#1055–#1057, #1071), unless a deploy has run since `5b55c0c3d`; the server was not read.
-- **Next:** [USER]: `./scripts/deploy.sh` and the day; then the server's Node, with the vefur session's script. W6 as before.
+- **Next:** [USER]: `./scripts/deploy.sh` and the day; then the server's Node, with the vefur session's script (✏️ *all done the same day → ⏭ 2026-12-23, about 18:25 UTC*). W6 as before.
 - **Dashboard:** rolled to this entry (roll hw).
 
 ### ⏭ 2026-12-23, about 16:30 UTC (§C312 fixed test-first on a local branch: the worklist's word search no longer loops for ever; the full unit suite green under Node 26 with the fix and the Node 26 commit together; not pushed) — RECORDS NO RULING
@@ -6099,7 +6109,7 @@
 - **Measured here, 2026-12-21, on efni `origin/main` `bd9f45107`:** no `noindex`, `X-Robots-Tag` or `robots.txt` anywhere outside `books/` and `docs/` (`git grep`; the control, `requirePageAuth`, is found), and `server/public/` holds only `css/` and `js/`. Whether production's nginx adds such a header was not checked. ✏️ *Checked the same day: six live paths carry none → ⏭ 2026-12-21, about 16:37 UTC.*
 - **Not built.** Owner and timing are [USER]'s. ✏️ *Ruled 2026-12-21: an `X-Robots-Tag: noindex` header on every Ritstjóri response, test-first, shipped with the next efni deploy; no `robots.txt` block. → ⏭ 2026-12-21, about 12:48 UTC.* ✏️ *Built the same day, local `2a0ea3bc9` on `fix/c309-noindex-header`, not pushed; live after the next efni deploy. → ⏭ 2026-12-21, about 16:37 UTC.* ✏️ *Merged as efni PR #1052 (`a4ac94149`) at 17:03 UTC; not deployed. → ⏭ 2026-12-21, about 17:04 UTC.* ✏️ *Deployed the same day at about 18:25 UTC; live, checked on six paths. → ⏭ 2026-12-21, about 18:45 UTC.*
 
-#### §C312 (NEW, 2026-12-23) — the glossary worklist's word search can loop for ever, which freezes Ritstjóri; on Node 22 already, and more easily on Node 26; ✏️ *fixed and merged 2026-12-23 (#1073), not deployed → ⏭ 2026-12-23, about 17:50 UTC*
+#### §C312 (NEW, 2026-12-23) — the glossary worklist's word search can loop for ever, which freezes Ritstjóri; on Node 22 already, and more easily on Node 26; ✏️ *fixed, merged (#1073) and live 2026-12-23 → ⏭ 2026-12-23, about 18:25 UTC*
 
 - **What happens:** `findWholeWord` (`server/lib/worklistMatch.js`) restarts its search one UTF-16 unit after a match that is not a whole word. When the match begins with a character of two units (such as 𝛼), that point is inside the character. The regex engine may step back to its start, find the same match again, and never end. The server has one thread, so every request would wait until a restart.
 - **Measured 2026-12-23** on `𝛼𝛼 𝛼`, searching for `𝛼`:
@@ -6111,7 +6121,7 @@
 - **Blocks:** the Node 26 commit (`af8af3d4a`), whose CI would hang. **Not built;** the word is [USER]'s. ✏️ *Built the same day so, `d9207e9e8` on `fix/c312-worklist-loop`; merged as #1073, and the Node 26 commit after it as #1074 → ⏭ 2026-12-23, about 17:50 UTC.*
 - **Recorded in:** ⏭ 2026-12-23, about 14:55 UTC and about 16:30 UTC.
 
-#### §C311 (NEW, 2026-12-23) — a box opened with Breyta right after the unit opens can close by itself; ✏️ *built and merged 2026-12-23 (#1072), not deployed → ⏭ 2026-12-23, about 11:55 UTC*
+#### §C311 (NEW, 2026-12-23) — a box opened with Breyta right after the unit opens can close by itself; ✏️ *built, merged (#1072) and live 2026-12-23 → ⏭ 2026-12-23, about 18:25 UTC*
 
 - **What happens:** the page draws the rows again when the terms and when the repetitions arrive (`loadTermData` and `loadRepetitions` call `renderSegments`), and that draw closes a box with no changed text in it. Measured on `456c775e1`: with either answer held back until after Breyta was pressed, the box closed.
 - **What it costs:** the editor presses Breyta again. A box with changed text stays open and keeps its text (measured in the same run). A first letter typed at the very moment of the redraw was not tested.
