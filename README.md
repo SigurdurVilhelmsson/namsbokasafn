@@ -56,7 +56,7 @@ fixtures, and `_slug-maps/` holds a dated page-rename record.
 
 ## Tech Stack
 
-- **Runtime:** Node.js — the major is in `.nvmrc` and the minimum minor in `package.json`'s `engines` (it is not `.0`); lockfiles must be generated under the npm that ships with it
+- **Runtime:** Node.js — the major is in `.nvmrc`; lockfiles must be generated under the npm that ships with it
 - **Pipeline tools:** Custom CLI scripts in `tools/` (ES modules)
 - **Server:** Express (CommonJS), better-sqlite3, Helmet, express-rate-limit — versions in `server/package.json`
 - **Auth:** Microsoft Entra ID (Azure AD), JWT sessions
@@ -70,7 +70,7 @@ fixtures, and `_slug-maps/` holds a dated page-rename record.
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) — the major version is in `.nvmrc`, the minimum minor in `package.json`'s `engines`. Install at least that minor: `engines` is advisory (Node never reads it), so an older minor of the same major installs cleanly and then throws the first time you run a tool that needs a newer one.
+- [Node.js](https://nodejs.org/) — the major version is in `.nvmrc`. Install its latest release. `package.json`'s `engines` names the same major but is advisory: npm only warns about an older Node.
 - npm
 - For the server: `python3` and `make` — npm runs node-gyp when it installs `better-sqlite3`. A C++ compiler is used only where better-sqlite3 bundles no prebuilt binary for your platform; having one installed is the safe choice
 - Optional, for the TLA+ checks in [Formal verification](#formal-verification): Java and the TLC jar (`tla2tools.jar`); each `check.sh` pins the jar's version and hash
