@@ -93,6 +93,20 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-23, about 10:30 UTC (the figure-text failure on #1063's merge: the page was not seen to lose text and the cause is not proved; B4's specs fixed on a local branch; §C311 found on the way) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-23:** find why the test "figure text typed just before the unit is loaded again is kept" failed on #1063's merge; if the page loses the text, fix it test-first on a local branch from `main`; also fix the wait in `b4-edit-box.spec.js`; commit locally, don't push.
+- **The figure test: not reproduced, and no fault found in the page.** The page's draft code is the same at `741bef3a7` and on `main`. What was run:
+  - the same steps, repeated about 790 times in all, 150 of them on `741bef3a7` itself, on two cores beside `figure-review.spec.js`: none lost the text (two stopped earlier, one on the probe's own stub and one on §C311);
+  - 2,377 rounds of typing and reloading inside one page, with random gaps and a random order of the unit's answers: none lost;
+  - a late terms, repetitions, apply-status or picture answer, the role event, or a 250 ms pause, each at six points of the sequence, one of them between focusing the field and typing: the text was kept in all 34 cells that reached it (the other two are §C311).
+  - Not covered: real keyboard typing, and CI's own machines.
+  - The CI evidence fits the text never having reached the field (Playwright focuses a field and types into it in two steps) as well as it fits a lost draft. The failing test could not tell the two apart.
+- **B4's specs: cause proved.** They waited for the terms and repetitions answers, not for the redraw after each, which replaces every row. With the two answers held 250 ms in the page, 4 of the 24 tests failed, one with CI's error. They now wait for the third draw of the rows; with the same delay 24 of 24 pass.
+- **Built:** `fix/e2e-editor-waits`, `c54910595` on `456c775e1`, tests only. The figure test now also checks that the text is in the field and marked unsaved before the reload, so a repeat says which half failed. Both files passed three times over; lint and formatting pass. The full suites were not run. Local, not pushed.
+- **Next:** [USER]: whether to push that branch, and §C311.
+- **Dashboard:** rolled to this entry (roll hr).
+
 ### ⏭ 2026-12-23, about 09:25 UTC (#1071 merged on [USER]'s word and `main` green on it; three in-between runs of 22 December failed one or two browser tests; Ritstjóri's browser suite passes under Node 26; not deployed) — RECORDS NO RULING
 
 - **Asked by [USER] on 2026-12-23:** "Yes, merge #1071 into main, then confirm that main's CI finishes green. Don't deploy; I'll run deploy.sh myself."
@@ -106,7 +120,7 @@
 - **Nothing is deployed.** The last deploy on record is 21 December's.
 - **Next:**
   - [USER]: the deploy; the other points of the entry below.
-  - Claude, on [USER]'s word: find the cause of the figure-text failure, and make the two tests wait for the right thing.
+  - Claude, on [USER]'s word: find the cause of the figure-text failure, and make the two tests wait for the right thing. ✏️ *Done the same day, as far as it goes → ⏭ 2026-12-23, about 10:30 UTC.*
 - **Dashboard:** rolled to this entry (roll hq).
 
 ### ⏭ 2026-12-22, about 22:45 UTC (§C307's 13 finished branches pushed, opened as PRs and merged, with three Dependabot PRs and the handoff #1048; not deployed) — RECORDS NO RULING
@@ -6024,6 +6038,14 @@
 - **From:** the same vefur decision record. Its Search Console export lists `/`, `/library`, `/admin` and `/editor` on `ritstjorn.namsbokasafn.is`. Search Console is [USER]'s, so this was not re-measured.
 - **Measured here, 2026-12-21, on efni `origin/main` `bd9f45107`:** no `noindex`, `X-Robots-Tag` or `robots.txt` anywhere outside `books/` and `docs/` (`git grep`; the control, `requirePageAuth`, is found), and `server/public/` holds only `css/` and `js/`. Whether production's nginx adds such a header was not checked. ✏️ *Checked the same day: six live paths carry none → ⏭ 2026-12-21, about 16:37 UTC.*
 - **Not built.** Owner and timing are [USER]'s. ✏️ *Ruled 2026-12-21: an `X-Robots-Tag: noindex` header on every Ritstjóri response, test-first, shipped with the next efni deploy; no `robots.txt` block. → ⏭ 2026-12-21, about 12:48 UTC.* ✏️ *Built the same day, local `2a0ea3bc9` on `fix/c309-noindex-header`, not pushed; live after the next efni deploy. → ⏭ 2026-12-21, about 16:37 UTC.* ✏️ *Merged as efni PR #1052 (`a4ac94149`) at 17:03 UTC; not deployed. → ⏭ 2026-12-21, about 17:04 UTC.* ✏️ *Deployed the same day at about 18:25 UTC; live, checked on six paths. → ⏭ 2026-12-21, about 18:45 UTC.*
+
+#### §C311 (NEW, 2026-12-23) — a box opened with Breyta right after the unit opens can close by itself; not built
+
+- **What happens:** the page draws the rows again when the terms and when the repetitions arrive (`loadTermData` and `loadRepetitions` call `renderSegments`), and that draw closes a box with no changed text in it. Measured on `456c775e1`: with either answer held back until after Breyta was pressed, the box closed.
+- **What it costs:** the editor presses Breyta again. A box with changed text stays open and keeps its text (measured in the same run). A first letter typed at the very moment of the redraw was not tested.
+- **How long:** until both answers are in. Locally that was about 0.1 to 0.2 seconds after the rows appeared; not measured on production.
+- **Known to the tests, not recorded as a fault:** `editor-lifecycle.spec.js` waits for the two answers because of it.
+- **If built:** a redraw the editor did not ask for leaves an open box open. It changes the timed Pass 1 page, so it falls under the 28 December limit.
 
 #### §C310 (NEW, 2026-12-21) — an unknown `/api/…` path gets the HTML 404 page, not the JSON 404 `index.js` intends; found while building §C309, not built
 - **Measured 2026-12-21:** live `GET /api/nope` on `ritstjorn.namsbokasafn.is` answers 404 with `content-type: text/html`. In code, `server/routes/views.js` ends in a catch-all `router.use` that answers every unmatched path with the HTML 404 page. `server/index.js` mounts that router at `/` before its `app.use('/api/*path', …)` JSON handler, which therefore never runs.
