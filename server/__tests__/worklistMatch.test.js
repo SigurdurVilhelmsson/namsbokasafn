@@ -47,14 +47,22 @@ describe('findWholeWord', () => {
     expect(findWholeWord('ker og kerið', [], ci)).toBeNull();
   });
 
-  // §C244 T1a: after a match that is not a whole word, the search restarts one UTF-16 unit on,
-  // which for a letter outside the BMP is between the halves of its surrogate pair. Under the `u`
-  // flag the next exec simply carries on from there; it neither loops on the same match nor
-  // misses the next one. Measured 2026-11-26 in Node 22.
-  it('restarts safely inside a surrogate pair after a match that is not a whole word', () => {
-    const alpha = '\u{1D6FC}'; // MATHEMATICAL ITALIC SMALL ALPHA: a letter, two UTF-16 units
+  // §C244 T1a, §C312: after a match that is not a whole word, the search must restart after the
+  // whole first character. A letter outside the BMP is two UTF-16 units, and a restart between them
+  // can find the same match again, for ever: under the `u` flag the engine may step back to the
+  // start of the pair. Measured 2026-12-23: Node 22 steps back with `iu`, Node 26 with `u` too.
+  // A regression HANGS these two tests; the test time limit cannot stop a loop that holds the thread.
+  describe('a letter of two UTF-16 units, first found inside a longer word', () => {
+    const alpha = '\u{1D6FC}'; // MATHEMATICAL ITALIC SMALL ALPHA
     const text = alpha + alpha + ' ' + alpha;
-    expect(findWholeWord(text, [alpha], { exactCase: true })).toEqual({ index: 5, length: 2 });
+
+    it('is found where it stands alone, in its own case', () => {
+      expect(findWholeWord(text, [alpha], { exactCase: true })).toEqual({ index: 5, length: 2 });
+    });
+
+    it('is found where it stands alone, in any case', () => {
+      expect(findWholeWord(text, [alpha], ci)).toEqual({ index: 5, length: 2 });
+    });
   });
 });
 
