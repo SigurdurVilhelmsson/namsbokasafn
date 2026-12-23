@@ -93,12 +93,27 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-23, about 14:55 UTC (efni's Node 26 commit prepared on a local branch; under Node 26 one unit test never ends, and it is a fault in the server, §C312; everything else green; not pushed) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-23:** "Prepare efni's Node 26 commit on a local branch from main: only .nvmrc, the workflow pins, both engines floors and the docs. Run the full unit and browser suites under Node 26, record it in the register and the dashboard, and commit locally without pushing."
+- **The commit:** `af8af3d4a` on `chore/node-26`, on `main` at `2186de9ed`. `.nvmrc` 26, the six workflow pins, both engines floors at `>=26.0.0`, and CLAUDE.md, the README and the deployment checklist.
+  - **Two things beyond that list, both forced by it:** the lockfiles' own copies of the engines floors, and the fourth test of `ci-node-version.test.js`, retired. It required a 22.x minor for `require(esm)`, which every Node 26 has, and was written to fail on this bump.
+- 🔴 **It must not merge before §C312 is fixed.** One unit test, "restarts safely inside a surrogate pair", loops for ever under Node 26, so CI's `test` job would hang.
+- **Measured under Node 26.15.1 and npm 11.21.3** (the newest release on the day), on a fresh install:
+  - **Unit suite:** the first run hung on that test for 48 minutes and was stopped. Without the test: 17,108 passed, 3 skipped, 1 expected failure. That is this morning's Node 22 count, less the retired test and the hanging one.
+  - **Browser suite:** 1,111 passed, 1 skipped; the B1 calibration's 16 passed. Together that is this morning's count. The test server ran on 26.15.1.
+  - Lint, formatting, `validate`, `docs:check` and both audits pass. npm 11 leaves both lockfiles unchanged.
+- **The server's install, replayed locally:** the commit is deployed while the server is still on Node 22. Under Node 22.22.2 and npm 10.9.7, `deploy.sh`'s two `npm ci` lines exit 0 with an `EBADENGINE` warning, and better-sqlite3 then loads under 22 and 26. A deploy on the server itself was not tried.
+- **Left alone, out of the asked scope:** `deploy.sh`'s message "Install Node 20 system-wide" and `rerender-remediation-delivery.sh`'s check for major 22, which only warns.
+- **Next:** [USER]: whether to fix §C312, on its own branch and merged before this commit; then the push of `chore/node-26`. The deploy and W6 as before.
+- **Dashboard:** rolled to this entry (roll hu).
+
 ### ⏭ 2026-12-23, about 11:55 UTC (§C311 and the two test fixes merged as #1072 on [USER]'s word; `main` green on it; not deployed) — RECORDS NO RULING
 
 - **Asked by [USER] on 2026-12-23:** "Push fix/e2e-editor-waits, open a PR, and merge it into main once CI is green. Then confirm that main's CI finishes green. Don't deploy; I'll run deploy.sh myself."
 - **Merged:** [#1072](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1072), a merge commit on its tested head `f2b9cef9d`, after `lint`, `audit`, `test` and `e2e` had passed. `main` is `2186de9ed`, the same tree as that head.
 - **CI on `2186de9ed`:** Lint, Security Audit and Tests all passed.
-- **Node 26, from the vefur session (its report of [USER]'s word, not given here):** the server moves to Node 26 and reboots between 28 December and the editors' start. The order both sessions agree on: deploy efni's Node 26 commit while the server is still on Node 22, then swap Node, then reboot. The other way round stops `deploy.sh` at step 0, which compares Node with the `.nvmrc` the last deploy left on the server. efni's Node 26 commit is not started.
+- **Node 26, from the vefur session (its report of [USER]'s word, not given here):** the server moves to Node 26 and reboots between 28 December and the editors' start. The order both sessions agree on: deploy efni's Node 26 commit while the server is still on Node 22, then swap Node, then reboot. The other way round stops `deploy.sh` at step 0, which compares Node with the `.nvmrc` the last deploy left on the server. efni's Node 26 commit is not started. ✏️ *Prepared the same day → ⏭ 2026-12-23, about 14:55 UTC.*
 - **Corrected:** today's two entries below, §C311 and the dashboard called 28 December the limit for changes to the timed Pass 1 page. [USER]'s ruling of 20 December (W1, §C307) had replaced it: the last editor change and the editors' start move together, to after Phases A and B, and the new date is not set (W6). The wording is corrected in all of them.
 - **Next:** [USER]: `./scripts/deploy.sh`; the word on efni's Node 26 commit; W6, the date of the last editor change.
 - **Dashboard:** rolled to this entry (roll ht).
@@ -6060,6 +6075,18 @@
 - **From:** the same vefur decision record. Its Search Console export lists `/`, `/library`, `/admin` and `/editor` on `ritstjorn.namsbokasafn.is`. Search Console is [USER]'s, so this was not re-measured.
 - **Measured here, 2026-12-21, on efni `origin/main` `bd9f45107`:** no `noindex`, `X-Robots-Tag` or `robots.txt` anywhere outside `books/` and `docs/` (`git grep`; the control, `requirePageAuth`, is found), and `server/public/` holds only `css/` and `js/`. Whether production's nginx adds such a header was not checked. ✏️ *Checked the same day: six live paths carry none → ⏭ 2026-12-21, about 16:37 UTC.*
 - **Not built.** Owner and timing are [USER]'s. ✏️ *Ruled 2026-12-21: an `X-Robots-Tag: noindex` header on every Ritstjóri response, test-first, shipped with the next efni deploy; no `robots.txt` block. → ⏭ 2026-12-21, about 12:48 UTC.* ✏️ *Built the same day, local `2a0ea3bc9` on `fix/c309-noindex-header`, not pushed; live after the next efni deploy. → ⏭ 2026-12-21, about 16:37 UTC.* ✏️ *Merged as efni PR #1052 (`a4ac94149`) at 17:03 UTC; not deployed. → ⏭ 2026-12-21, about 17:04 UTC.* ✏️ *Deployed the same day at about 18:25 UTC; live, checked on six paths. → ⏭ 2026-12-21, about 18:45 UTC.*
+
+#### §C312 (NEW, 2026-12-23) — the glossary worklist's word search can loop for ever, which freezes Ritstjóri; on Node 22 already, and more easily on Node 26; not fixed
+
+- **What happens:** `findWholeWord` (`server/lib/worklistMatch.js`) restarts its search one UTF-16 unit after a match that is not a whole word. When the match begins with a character of two units (such as 𝛼), that point is inside the character. The regex engine may step back to its start, find the same match again, and never end. The server has one thread, so every request would wait until a restart.
+- **Measured 2026-12-23** on `𝛼𝛼 𝛼`, searching for `𝛼`:
+  - case-insensitive: loops under Node 22.22.2 and 26.15.1. The Icelandic side of the worklist searches this way.
+  - exact case: ends under 22.22.2, loops under 26.15.1.
+- **Why the tests missed it:** §C244 T1a's test covers only exact case, measured on Node 22. Under Node 26 that test itself never ends.
+- **Reach:** only `GET /api/book-glossary/:book/worklist` (head editors and up), and only when a word of the glossary change begins with a two-unit character and stands inside a longer word in the text. No file under `books/*/glossary/` holds a two-unit character today; production's database was not read. So it is unlikely, but the cost is the whole server.
+- **The fix, tried on a scratch copy only:** step past the whole character, `index + (text.codePointAt(index) > 0xffff ? 2 : 1)`. All four cases above then end with the right match.
+- **Blocks:** the Node 26 commit (`af8af3d4a`), whose CI would hang. **Not built;** the word is [USER]'s.
+- **Recorded in:** ⏭ 2026-12-23, about 14:55 UTC.
 
 #### §C311 (NEW, 2026-12-23) — a box opened with Breyta right after the unit opens can close by itself; ✏️ *built and merged 2026-12-23 (#1072), not deployed → ⏭ 2026-12-23, about 11:55 UTC*
 
