@@ -383,6 +383,9 @@ test('figure text typed just before the unit is loaded again is kept', async ({ 
   // Last, so that the draft timer (every 5 s) has had no turn when the page loads the unit again.
   const field = page.locator('[data-block-input]').first();
   await field.fill('zz óvistað');
+  // Before the reload: the text is in the field and marked unsaved. A failure here is the typing, one below the page.
+  await expect(field).toHaveValue('zz óvistað');
+  await expect(fold(page).locator('[data-block-unsaved]')).toHaveCount(1);
   const answered = page.waitForResponse((r) => r.url().endsWith(`${apiOf(FIXTURE)}/figures`));
   await row.getByRole('button', { name: 'Vista', exact: true }).click();
   await answered;
