@@ -93,6 +93,14 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-24, about 18:30 UTC (§C313's equation label file merged on [USER]'s word as #1082; not deployed) — RECORDS A MERGE; NO DEPLOY OF ITS OWN
+
+- **Asked by [USER] on 2026-12-24:** "push data/c313-equation-text-koldioxid and docs/register-2026-12-24-ordasafn-live, open a PR for each, and merge them into main once CI is green. Don't deploy."
+- **Merged:** #1082, `5f996e3fb`, a merge commit pinned to `0eb944792`, every check green on the first attempt. It changes one line, and `main` had not moved since the 16:00 backup, `21279afd8`. This entry goes in with the second PR.
+- **No editor and no reader sees a change from it** (why → the entry below). It does put production behind `main`: until the next deploy the content backup cannot push a new edit, and the edits stay on the server.
+- **Next:** [USER]: the deploy, with the next code change or sooner if editors are working; W6, IR-24 and the open points of A1–B7 as before.
+- **Dashboard:** rolled to this entry (roll ii).
+
 ### ⏭ 2026-12-24, about 16:30 UTC ([USER] rules §C313's second question: *carbon dioxide* is *koldíoxíð* everywhere in chemistry; the equation label file follows, on a local branch; the 16:00 backup confirms the deploy and the released glossary) — RECORDS A RULING
 
 - **Ruled by [USER] on 2026-12-24:** "(a), koldíoxíð everywhere. Record it as my ruling in §C313 and on the dashboard, and change the equation label for carbon dioxide in books/efnafraedi-2e/glossary/equation-text.json from koltvísýringur to koldíoxíð, test-first on a local branch from main. Commit locally without pushing." What it settles is in §C313. Provisional, like every wording ruling on chemistry.
@@ -6245,7 +6253,7 @@
     - **What the term check does now** (code read): for either of the other two it says „carbon dioxide“ → „koldíoxíð“ fannst ekki. Before, it named *koltvísýringur* as a known alternative, which came from the biology row that is now excluded.
     - **(a) *Koldíoxíð* everywhere.** Nothing to build: the editors change the others as they reach them, and the equation label follows. **(b) Both are right.** A book glossary entry holds one Icelandic word, so accepting a second without a warning is a small build. **Recommended: (a).** ✏️ *Ruled: (a).* Two figures carry *Koltvísýringur* as a label, `CNX_Chem_01_02_Molecules` and `CNX_Chem_10_05_MolSolids`: an editor changes the label in the figure review, and the picture is then redrawn.
   - **Recommended: *koldíoxíð*,** set by [USER] in Orðasafn bókar ("Setja þýðingu bókar", replacing the current row). It changes the hints and the next glossary export, not the text. The hints would then question *koltvíoxíð* and *koltvísýringur* wherever they stand, so say whether *koltvísýringur* is also right in running text.
-  - **Also to change if it is ruled:** `books/efnafraedi-2e/glossary/equation-text.json` gives *koltvísýringur* for the label in an equation. ✏️ *Changed 2026-12-24 (`0eb944792`, local). The label itself comes from the glossary, not from this file, so no page in* `05-publication` *shows* koltvísýringur *in an equation → ⏭ 2026-12-24, about 16:30 UTC.*
+  - **Also to change if it is ruled:** `books/efnafraedi-2e/glossary/equation-text.json` gives *koltvísýringur* for the label in an equation. ✏️ *Changed 2026-12-24 (`0eb944792`, #1082). The label itself comes from the glossary, not from this file, so no page in* `05-publication` *shows* koltvísýringur *in an equation → ⏭ 2026-12-24, about 16:30 UTC.*
 - **Orðasafn and the hints still read different tables** (TE-03, §C220): in August Orðasafn's had *koldíoxíð* for *carbon dioxide*. So a search that works can still show another word than the hint, whatever is ruled.
 
 #### §C312 (NEW, 2026-12-23) — the glossary worklist's word search can loop for ever, which freezes Ritstjóri; on Node 22 already, and more easily on Node 26; ✏️ *fixed, merged (#1073) and live 2026-12-23 → ⏭ 2026-12-23, about 18:25 UTC*
