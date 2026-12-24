@@ -76,7 +76,7 @@ for (const scheme of /** @type {const} */ (['light', 'dark'])) {
     test('all of its text is legible', async ({ page }) => {
       await page.goto('/login');
       const { measured, faint } = await faintText(page);
-      expect(measured).toBeGreaterThanOrEqual(5); // the control: it measured the page's text
+      expect(measured).toBeGreaterThanOrEqual(4); // the control: it measured the page's text
       expect(faint).toEqual([]);
     });
 
@@ -96,6 +96,14 @@ test('the page declares no colour of its own', async ({ page }) => {
   const style = /<style>([\s\S]*?)<\/style>/.exec(html)?.[1] ?? '';
   expect(style).toContain('.login-card'); // the control: this is the page's own style
   expect(style.match(/#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\([^)]*\)/gi) ?? []).toEqual([]);
+});
+
+// [USER] ruling 2026-12-24: a visitor can neither choose a role nor act on a list of them.
+test('the page does not explain the roles', async ({ page }) => {
+  await page.goto('/login');
+  const card = page.locator('.login-card');
+  await expect(card).toContainText('Skráðu þig inn með skólareikningnum þínum.'); // the control
+  await expect(card).not.toContainText(/hlutverk|stjórnand|aðalritstjór|yfirlesar|áhorfand/i);
 });
 
 test('the name is drawn as the logo is on the other pages', async ({ page }) => {
