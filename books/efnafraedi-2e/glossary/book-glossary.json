@@ -1,7 +1,7 @@
 {
   "schema": "book-glossary/1",
   "book": "efnafraedi-2e",
-  "generated": "2026-12-05T16:00:02.450Z",
+  "generated": "2026-12-24T10:00:02.509Z",
   "exclusions": [
     {
       "english": "ADP",
@@ -631,6 +631,16 @@
       "source": "c19 pre-screen",
       "createdBy": "c19-load ([USER] rulings 2026-11-18)",
       "createdAt": "2026-11-19",
+      "reviewStatus": "provisional"
+    },
+    {
+      "english": "carbon dioxide",
+      "conceptId": 49627,
+      "idordabankiId": 687781,
+      "reason": "Notað við kennslu",
+      "source": "",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-24",
       "reviewStatus": "provisional"
     },
     {
@@ -1421,6 +1431,21 @@
       "source": "c19 pre-screen",
       "createdBy": "c19-load ([USER] rulings 2026-11-18)",
       "createdAt": "2026-11-19",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70271,
+      "english": [
+        "carbon dioxide"
+      ],
+      "icelandic": "koldíoxíð",
+      "domain": "chemistry",
+      "reason": "Notað við kennslu",
+      "source": "",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-24",
       "updatedBy": null,
       "updatedAt": null,
       "reviewStatus": "provisional"
@@ -3973,6 +3998,40 @@
       },
       "reason": "the official chemistry glossary has standard cell potential = staðalíspenna ([USER], 2026-11-18; register §C234 ⑧)",
       "source": "§C234"
+    },
+    {
+      "id": 153,
+      "at": "2026-12-24",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "carbon dioxide",
+      "before": null,
+      "after": {
+        "english": [
+          "carbon dioxide"
+        ],
+        "icelandic": "koldíoxíð",
+        "replaces": [
+          49627
+        ]
+      },
+      "reason": "Notað við kennslu",
+      "source": ""
+    },
+    {
+      "id": 154,
+      "at": "2026-12-24",
+      "by": "aðalritstjóri",
+      "action": "exclude",
+      "english": "carbon dioxide",
+      "before": null,
+      "after": {
+        "english": "carbon dioxide",
+        "conceptId": 49627,
+        "idordabankiId": 687781
+      },
+      "reason": "Notað við kennslu",
+      "source": ""
     }
   ],
   "reviews": [],
