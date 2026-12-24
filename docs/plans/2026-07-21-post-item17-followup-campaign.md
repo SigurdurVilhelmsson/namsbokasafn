@@ -93,13 +93,21 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-24, about 23:00 UTC (the editor guide's two new pictures merged on [USER]'s word as #1084; nothing in it to deploy) — RECORDS A MERGE; NO DEPLOY OF ITS OWN
+
+- **Asked by [USER] on 2026-12-24:** "Push docs/guide-pictures-2026-12-24 and docs/register-2026-12-24-deployed-2, open a PR for each, and merge them into main once CI is green. Don't deploy."
+- **Merged:** #1084, `f54f17888`, a merge commit pinned to `b5d4ef72c`, every check green on the first attempt. `main` had not moved since #1083. This entry goes in with the second PR, together with the two entries below.
+- **Documentation only,** so nothing changes for editors or readers. It does put production behind `main` again: until the next deploy the content backup cannot push a new edit, and the edits stay on the server.
+- **Next:** [USER]: the deploy, with the next code change or sooner if editors are working; whether to retake the other seven pictures after W6. W6, IR-24 and the open points of A1–B7 as before.
+- **Dashboard:** rolled to this entry (roll il).
+
 ### ⏭ 2026-12-24, about 22:45 UTC (the editor guide's pictures of the login page and Orðasafn retaken on a local branch; the other seven still show the look before the relaunch; not pushed) — RECORDS NO RULING
 
 - **Asked by [USER] on 2026-12-24:** "Retake the guide pictures 01-login.png and 06-terminology.png so they show the current login page and Orðasafn, on a new local branch from main. Record it in the register and the dashboard, and commit locally without pushing."
 - **Done, `b5d4ef72c` on `docs/guide-pictures-2026-12-24`,** on `main` at `9ab27251c`, local. The login page has no role list and is in the light theme. Orðasafn is shown as an editor sees it: the approved notice, the download arrow on "Flytja út CSV", no "Flytja inn".
 - **How:** as on 2026-12-06 (`f771d2dcc`, `d40f5797b`): 1280 × 800, a local server on a throwaway database, a test editor, the book's 70 committed words, so all of them show as "Í bið". The login page's file is byte for byte the one production serves.
 - **Left:** the other seven pictures (02 to 05 and 07 to 09) are from 6 December. They have the colours before §C307's A3 and "Ritill" in the menu where it now says "Þýðingar" (B6). The note at the top of both guides now says which pictures are old. **Recommended:** retake them once, after the last editor change (W6), so that they are not out of date again.
-- **Next:** [USER]: the word to push both branches, open the PRs and merge, best with the next code change, because a merge puts production behind `main`; whether to retake the seven after W6. W6, IR-24 and the open points of A1–B7 as before.
+- **Next:** [USER]: the word to push both branches, open the PRs and merge, best with the next code change, because a merge puts production behind `main`; whether to retake the seven after W6. ✏️ *Merged later the same evening → ⏭ 2026-12-24, about 23:00 UTC.* W6, IR-24 and the open points of A1–B7 as before.
 - **Dashboard:** rolled to this entry (roll ik).
 
 ### ⏭ 2026-12-24, about 22:10 UTC (deployed by [USER], with #1082 and #1083 on `main`; the content backup is healthy; the server's own deploy file confirms the commit) — RECORDS NO RULING
