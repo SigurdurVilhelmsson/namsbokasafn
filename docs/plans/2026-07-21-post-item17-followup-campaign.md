@@ -93,6 +93,15 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-24, about 22:45 UTC (the editor guide's pictures of the login page and Orðasafn retaken on a local branch; the other seven still show the look before the relaunch; not pushed) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-24:** "Retake the guide pictures 01-login.png and 06-terminology.png so they show the current login page and Orðasafn, on a new local branch from main. Record it in the register and the dashboard, and commit locally without pushing."
+- **Done, `b5d4ef72c` on `docs/guide-pictures-2026-12-24`,** on `main` at `9ab27251c`, local. The login page has no role list and is in the light theme. Orðasafn is shown as an editor sees it: the approved notice, the download arrow on "Flytja út CSV", no "Flytja inn".
+- **How:** as on 2026-12-06 (`f771d2dcc`, `d40f5797b`): 1280 × 800, a local server on a throwaway database, a test editor, the book's 70 committed words, so all of them show as "Í bið". The login page's file is byte for byte the one production serves.
+- **Left:** the other seven pictures (02 to 05 and 07 to 09) are from 6 December. They have the colours before §C307's A3 and "Ritill" in the menu where it now says "Þýðingar" (B6). The note at the top of both guides now says which pictures are old. **Recommended:** retake them once, after the last editor change (W6), so that they are not out of date again.
+- **Next:** [USER]: the word to push both branches, open the PRs and merge, best with the next code change, because a merge puts production behind `main`; whether to retake the seven after W6. W6, IR-24 and the open points of A1–B7 as before.
+- **Dashboard:** rolled to this entry (roll ik).
+
 ### ⏭ 2026-12-24, about 22:10 UTC (deployed by [USER], with #1082 and #1083 on `main`; the content backup is healthy; the server's own deploy file confirms the commit) — RECORDS NO RULING
 
 - **Done by [USER], reported at 22:05 UTC:** `./scripts/deploy.sh`. `main` has been at `9ab27251c`, #1083's merge, since 18:47 UTC, so that is what the deploy should have fetched.
@@ -220,7 +229,7 @@
 - **For [USER], neither blocks the merge:** ✏️ *Both answered the same day, in the entry above: the wording is approved, and the list is dropped.*
   1. **The notice's first sentence is Claude's wording.** The one approved on 29 November, "Þetta orðasafn er eingöngu til uppflettingar.", was not true of those who can import. Now: "Þetta orðasafn er til uppflettingar: allir geta leitað í því og flutt hugtök út, en aðeins aðalritstjórar og stjórnendur geta flutt hugtök inn." The other two sentences are unchanged.
   2. **The login page's role list: keep or drop?** It is restyled and still there. The handoff says to keep the button and one sentence and drop the list, and §C304 says why: a new user can neither choose a role nor act on the list. **Recommended: drop it**, and with it "Hlutverki þínu er úthlutað af stjórnanda."
-- **Left as they are:** the guides' two pictures (`01-login.png`, `06-terminology.png`) show the old pages. The fonts still come from Google, now through `common.css` only (§C304).
+- **Left as they are:** the guides' two pictures (`01-login.png`, `06-terminology.png`) show the old pages. ✏️ *Retaken the same day → ⏭ 2026-12-24, about 22:45 UTC.* The fonts still come from Google, now through `common.css` only (§C304).
 - **Found, not fixed:** `theme.js` stores the system's theme on the first visit, so its own "follow the system" code never runs after that (→ §C304).
 - **Next:** [USER]: the two points above, and the word to push, open the PR and merge. W6, IR-24 and the open points of A1–B7 as before. Claude: of Phases A and B, A2's `fetchJson` half waits for its item 7, and Heim's half of B7 for IR-24.
 - **Dashboard:** rolled to this entry (roll hy).
