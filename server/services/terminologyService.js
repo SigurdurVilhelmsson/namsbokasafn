@@ -150,10 +150,14 @@ function upsertHeadword(db, english, pos, definitionEn) {
 /**
  * Search headwords with optional filters.
  * Returns headwords with nested translations + subject tags.
+ *
+ * `options.subject` is one subject or a list of them; a list finds a headword tagged with any. An empty list
+ * filters nothing.
  */
 function searchTerms(query = '', options = {}) {
   const db = getDb();
   const { subject, status, limit = 50, offset = 0 } = options;
+  const subjects = [].concat(subject || []);
 
   let sql = `
     SELECT DISTINCT h.id
@@ -163,10 +167,10 @@ function searchTerms(query = '', options = {}) {
   const params = [];
 
   // If filtering by subject or status, join translations
-  if (subject || status || query) {
+  if (subjects.length || status || query) {
     joins.push('LEFT JOIN terminology_translations t ON t.headword_id = h.id');
   }
-  if (subject) {
+  if (subjects.length) {
     joins.push('LEFT JOIN terminology_translation_subjects ts ON ts.translation_id = t.id');
   }
 
@@ -179,9 +183,9 @@ function searchTerms(query = '', options = {}) {
     params.push(pattern, pattern);
   }
 
-  if (subject) {
-    sql += ` AND ts.subject = ?`;
-    params.push(subject);
+  if (subjects.length) {
+    sql += ` AND ts.subject IN (${subjects.map(() => '?').join(', ')})`;
+    params.push(...subjects);
   }
 
   if (status) {
@@ -756,6 +760,32 @@ function addDiscussion(headwordId, comment, userId, username, proposedTranslatio
 function getBookSubject(bookSlug) {
   if (!bookSlug) return null;
   return getBookSubjectBySlug(getDb(), bookSlug);
+}
+
+/**
+ * The subjects a search limited to a book covers (§C313): the book's own subject, then every subject its hints
+ * use, in their order. The hints' subjects are read from the table conceptResolver.buildScope reads, whose
+ * owner is lib/domains.js. A domain that no old translation is tagged with ('anatomy-physiology') finds nothing
+ * and does no harm. A book with neither, or no book, gives an empty list, which filters nothing.
+ *
+ * For searching only. Imports, the review queue and the exports take the book's ONE subject (getBookSubject).
+ */
+function getBookSearchSubjects(bookSlug) {
+  if (!bookSlug) return [];
+  const db = getDb();
+  const hintSubjects = db
+    .prepare(
+      `
+      SELECT p.domain
+      FROM book_domain_priority p
+      JOIN registered_books rb ON rb.id = p.book_id
+      WHERE rb.slug = ?
+      ORDER BY p.position
+    `
+    )
+    .all(bookSlug)
+    .map((row) => row.domain);
+  return [...new Set([getBookSubjectBySlug(db, bookSlug), ...hintSubjects])].filter(Boolean);
 }
 
 const REVIEW_QUEUE_DEFAULT_STATUSES = ['proposed', 'disputed', 'needs_review'];
@@ -2441,6 +2471,7 @@ module.exports = {
   getTranslationReviewQueue,
   getReviewQueueCounts,
   getBookSubject,
+  getBookSearchSubjects,
 
   // Delete
   deleteHeadword,

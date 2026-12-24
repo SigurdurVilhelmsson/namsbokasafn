@@ -813,7 +813,7 @@
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           <input type="text" id="search-input" placeholder="Leita a&eth; or&eth;i (enska e&eth;a &iacute;slenska)..." autocomplete="off">
         </div>
-        <button class="btn btn-primary" onclick="searchTerms()">
+        <button class="btn btn-primary" onclick="newSearch()">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           Leita
         </button>
@@ -826,17 +826,17 @@
       <div class="filter-bar">
         <div class="filter-item">
           <label for="filter-book">B&#243;k:</label>
-          <select id="filter-book" class="book-select" data-allow-all="true" onchange="searchTerms(); loadStats(); updateFilterBadge(); maybeReloadMined(); maybeReloadQueue();"></select>
+          <select id="filter-book" class="book-select" data-allow-all="true" onchange="newSearch(); loadStats(); updateFilterBadge(); maybeReloadMined(); maybeReloadQueue();"></select>
         </div>
         <div class="filter-item">
           <label for="filter-subject">Fag:</label>
-          <select id="filter-subject" onchange="searchTerms(); loadStats(); updateFilterBadge();">
+          <select id="filter-subject" onchange="newSearch(); loadStats(); updateFilterBadge();">
             <option value="">&#214;ll f&#246;g</option>
           </select>
         </div>
         <div class="filter-item">
           <label for="filter-status">Sta&#240;a:</label>
-          <select id="filter-status" onchange="searchTerms(); updateFilterBadge();">
+          <select id="filter-status" onchange="newSearch(); updateFilterBadge();">
             <option value="">Allar st&#246;&#240;ur</option>
             <option value="approved">Sam&#254;ykkt</option>
             <option value="proposed">&#205; bi&#240;</option>
@@ -847,7 +847,7 @@
         </div>
         <div class="filter-item">
           <label for="filter-source">Uppruni:</label>
-          <select id="filter-source" onchange="searchTerms(); updateFilterBadge();">
+          <select id="filter-source" onchange="newSearch(); updateFilterBadge();">
             <option value="">Allir upprunar</option>
           </select>
         </div>
@@ -1241,7 +1241,7 @@
 
       // Setup event listeners
       document.getElementById('search-input').addEventListener('keyup', (e) => {
-        if (e.key === 'Enter') searchTerms();
+        if (e.key === 'Enter') newSearch();
       });
     }
 
@@ -1672,6 +1672,13 @@
 
     // ─── Search & Display ─────────────────────────────────────────
 
+    /** A new search or a changed filter starts on page 1: the old page may lie beyond the new list (§C313). */
+    function newSearch() {
+      currentPage = 0;
+      return searchTerms();
+    }
+
+    /** Load the page of the list that currentPage names. The page buttons and a reload after a change stay on it. */
     async function searchTerms() {
       const query = document.getElementById('search-input').value;
       const subject = document.getElementById('filter-subject').value;
