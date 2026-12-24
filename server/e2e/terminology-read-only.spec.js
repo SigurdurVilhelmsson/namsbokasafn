@@ -17,8 +17,8 @@ const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
 
 const API = '/api/terminology';
-// The last two sentences: approved by [USER] on 2026-11-29. The first is §C307 A7's, 2026-12-23: the approved one
-// ("Þetta orðasafn er eingöngu til uppflettingar.") was not true of those who can import.
+// Approved by [USER]: the last two sentences on 2026-11-29, the first on 2026-12-24 (§C307 A7). The first one of
+// 2026-11-29 ("Þetta orðasafn er eingöngu til uppflettingar.") was not true of those who can import.
 const NOTICE =
   'Þetta orðasafn er til uppflettingar: allir geta leitað í því og flutt hugtök út, en aðeins ' +
   'aðalritstjórar og stjórnendur geta flutt hugtök inn. Hugtök bókar ákveða aðalritstjórar í Orðasafni ' +
