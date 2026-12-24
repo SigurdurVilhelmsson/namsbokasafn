@@ -120,7 +120,7 @@ When creating a new view file:
 ## Special Pages
 
 ### login.html
-Standalone login page with unique centered card design. Does not use common.css or standard header.
+Standalone login page with unique centered card design. Uses common.css for the theme and theme.js for the user's chosen theme, but not the standard header. Its own `<style>` declares no colour (`server/e2e/b8-login-theme.spec.js`).
 
 ### teacher-guide.html
 Public-facing guide with unique full-width banner header. Uses common.css for base styles and dark mode.

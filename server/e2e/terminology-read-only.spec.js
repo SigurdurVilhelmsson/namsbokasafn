@@ -1,8 +1,9 @@
 /**
  * G1.17 ([USER] 2026-11-29, option A): Orðasafn is a lookup. Every write control on the page is hidden
- * for every role, a notice at the top says where book terms are decided, and search and term details
- * stay readable. The admin import tools are unchanged, and so are the server routes
- * (terminology.spec.js keeps driving them over the API).
+ * for every role, a notice at the top says what each role can do and where book terms are decided, and
+ * search and term details stay readable. Import stays, for head editors and admins (§C307 A7,
+ * a7-glossary-buttons.spec.js), and so do the server routes (terminology.spec.js keeps driving them over
+ * the API).
  *
  * This retires the UI flows glossary-dialog.spec.js drove: the term dialog's TE-01/TE-02/TE-04 and the
  * correction of a translation (docs/decisions/2026-11-14-glossary-translation-corrections.md).
@@ -16,9 +17,11 @@ const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
 
 const API = '/api/terminology';
-// Approved by [USER] on 2026-11-29.
+// Approved by [USER]: the last two sentences on 2026-11-29, the first on 2026-12-24 (§C307 A7). The first one of
+// 2026-11-29 ("Þetta orðasafn er eingöngu til uppflettingar.") was not true of those who can import.
 const NOTICE =
-  'Þetta orðasafn er eingöngu til uppflettingar. Hugtök bókar ákveða aðalritstjórar í Orðasafni ' +
+  'Þetta orðasafn er til uppflettingar: allir geta leitað í því og flutt hugtök út, en aðeins ' +
+  'aðalritstjórar og stjórnendur geta flutt hugtök inn. Hugtök bókar ákveða aðalritstjórar í Orðasafni ' +
   'bókar. Spurningum um hugtök má beina til aðalritstjóra.';
 
 const created = [];
