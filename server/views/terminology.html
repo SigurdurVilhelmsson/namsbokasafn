@@ -1174,6 +1174,7 @@
     let sources = [];
     let currentPage = 0;
     const pageSize = 50;
+    let listFilters = null; // what the list was last searched for: only newSearch() sets it
 
     const SUBJECT_NAMES = {
       'chemistry': 'Efnafr\u00E6\u00F0i',
@@ -1227,7 +1228,7 @@
         try { await loadQueueCounts(); } catch (e) { console.error('Queue counts failed:', e); }
         try { await loadQueue(0); } catch (e) { console.error('Queue load failed:', e); }
       }
-      try { await searchTerms(); } catch (e) { console.error('Search failed:', e); }
+      try { await newSearch(); } catch (e) { console.error('Search failed:', e); }
 
       // The added-terms CSV is an export, so it stays. Mined term-decision candidates are a
       // head-editor write tool, so the read-only page neither shows nor loads them.
@@ -1672,28 +1673,41 @@
 
     // ─── Search & Display ─────────────────────────────────────────
 
-    /** A new search or a changed filter starts on page 1: the old page may lie beyond the new list (§C313). */
-    function newSearch() {
-      currentPage = 0;
-      return searchTerms();
-    }
-
-    /** Load the page of the list that currentPage names. The page buttons and a reload after a change stay on it. */
-    async function searchTerms() {
+    /** The search box and the filters as they stand now. */
+    function readFilters() {
       const query = document.getElementById('search-input').value;
       const subject = document.getElementById('filter-subject').value;
       const status = document.getElementById('filter-status').value;
       const bookSlug = document.getElementById('filter-book')?.value || '';
 
-      const params = new URLSearchParams({
-        limit: pageSize,
-        offset: currentPage * pageSize
-      });
-
+      const params = new URLSearchParams();
       if (query) params.set('q', query);
       if (subject) params.set('subject', subject);
       else if (bookSlug) params.set('bookSlug', bookSlug);
       if (status) params.set('status', status);
+      return params;
+    }
+
+    /**
+     * The list's own filters, for its pages and its export: a text typed and not searched for is not among them.
+     * Before the first list there are none, so the filters as they stand do.
+     */
+    function filtersOfList() {
+      return new URLSearchParams(listFilters || readFilters());
+    }
+
+    /** A new search or a changed filter starts on page 1: the old page may lie beyond the new list (§C313). */
+    function newSearch() {
+      currentPage = 0;
+      listFilters = readFilters();
+      return searchTerms();
+    }
+
+    /** Load the page of the list that currentPage names. The page buttons and a reload after a change stay on it. */
+    async function searchTerms() {
+      const params = filtersOfList();
+      params.set('limit', pageSize);
+      params.set('offset', currentPage * pageSize);
 
       const tbody = document.getElementById('terms-body');
       tbody.innerHTML = '<div class="terms-state">Hle\u00F0ur...</div>';
@@ -2451,17 +2465,10 @@
 
     // ─── Export ────────────────────────────────────────────────────
 
+    /** Save the words of the list, from all its pages (§C313). */
     async function exportGlossary(format) {
-      const bookSlug = document.getElementById('filter-book')?.value || '';
-      const subject = document.getElementById('filter-subject').value;
-      const status = document.getElementById('filter-status').value;
-      const query = document.getElementById('search-input').value;
-
-      const params = new URLSearchParams({ format: format });
-      if (subject) params.set('subject', subject);
-      else if (bookSlug) params.set('bookSlug', bookSlug);
-      if (status) params.set('status', status);
-      if (query) params.set('q', query);
+      const params = filtersOfList();
+      params.set('format', format);
 
       const url = '/api/terminology/export?' + params.toString();
       try {

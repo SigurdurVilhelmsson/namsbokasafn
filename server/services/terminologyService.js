@@ -152,7 +152,7 @@ function upsertHeadword(db, english, pos, definitionEn) {
  * Returns headwords with nested translations + subject tags.
  *
  * `options.subject` is one subject or a list of them; a list finds a headword tagged with any. An empty list
- * filters nothing.
+ * filters nothing. `options.limit` null gives every headword found.
  */
 function searchTerms(query = '', options = {}) {
   const db = getDb();
@@ -200,14 +200,14 @@ function searchTerms(query = '', options = {}) {
 
   // Get page of headword IDs
   sql += ` ORDER BY h.english COLLATE NOCASE ASC LIMIT ? OFFSET ?`;
-  params.push(limit, offset);
+  params.push(limit ?? -1, offset); // SQLite reads a negative LIMIT as no limit
 
   const headwordIds = db
     .prepare(sql)
     .all(...params)
     .map((r) => r.id);
 
-  const terms = headwordIds.map((id) => loadHeadword(db, id));
+  const terms = headwordIds.map(headwordLoader(db));
 
   return {
     terms,
@@ -768,7 +768,8 @@ function getBookSubject(bookSlug) {
  * owner is lib/domains.js. A domain that no old translation is tagged with ('anatomy-physiology') finds nothing
  * and does no harm. A book with neither, or no book, gives an empty list, which filters nothing.
  *
- * For searching only. Imports, the review queue and the exports take the book's ONE subject (getBookSubject).
+ * For the list and its export. Imports, the review queue and the added-terms export take the book's ONE subject
+ * (getBookSubject).
  */
 function getBookSearchSubjects(bookSlug) {
   if (!bookSlug) return [];
@@ -2263,64 +2264,62 @@ function buildModuleTerminologyReport(segments, bookSlug = null, chapter) {
 // ─────────────────────────────────────────
 
 /**
- * Load a full headword with translations, subjects, and optionally discussions.
+ * A function that loads a headword by id, with its translations and their subjects; null when there is none.
+ * The statements are prepared here, once for all the headwords it loads: an export loads the whole glossary.
  */
-function loadHeadword(db, id, options = {}) {
-  const hw = db
-    .prepare(
-      `
-      SELECT h.* FROM terminology_headwords h WHERE h.id = ?
-    `
-    )
-    .get(id);
-
-  if (!hw) return null;
-
-  // Load translations
-  const translations = db
-    .prepare(
-      `
-      SELECT t.*
-      FROM terminology_translations t
-      WHERE t.headword_id = ?
-      ORDER BY t.status = 'approved' DESC, t.created_at ASC
-    `
-    )
-    .all(id);
-
-  // Load subjects for each translation
+function headwordLoader(db) {
+  const headwordStmt = db.prepare('SELECT h.* FROM terminology_headwords h WHERE h.id = ?');
+  const translationsStmt = db.prepare(`
+    SELECT t.*
+    FROM terminology_translations t
+    WHERE t.headword_id = ?
+    ORDER BY t.status = 'approved' DESC, t.created_at ASC
+  `);
   const subjectStmt = db.prepare(
     'SELECT subject FROM terminology_translation_subjects WHERE translation_id = ?'
   );
 
-  const formattedTranslations = translations.map((t) => ({
-    id: t.id,
-    icelandic: t.icelandic,
-    definitionIs: t.definition_is || null,
-    inflections: t.inflections ? JSON.parse(t.inflections) : [],
-    source: t.source,
-    idordabankiId: t.idordabanki_id || null,
-    notes: t.notes,
-    status: t.status,
-    proposedBy: t.proposed_by,
-    proposedByName: t.proposed_by_name,
-    approvedBy: t.approved_by,
-    approvedByName: t.approved_by_name,
-    approvedAt: t.approved_at,
-    createdAt: t.created_at,
-    updatedAt: t.updated_at,
-    subjects: subjectStmt.all(t.id).map((s) => s.subject),
-  }));
+  return (id) => {
+    const hw = headwordStmt.get(id);
+    if (!hw) return null;
 
-  const result = {
-    id: hw.id,
-    english: hw.english,
-    pos: hw.pos || null,
-    definitionEn: hw.definition_en || null,
-    translations: formattedTranslations,
-    createdAt: hw.created_at,
-    updatedAt: hw.updated_at,
+    const translations = translationsStmt.all(id).map((t) => ({
+      id: t.id,
+      icelandic: t.icelandic,
+      definitionIs: t.definition_is || null,
+      inflections: t.inflections ? JSON.parse(t.inflections) : [],
+      source: t.source,
+      idordabankiId: t.idordabanki_id || null,
+      notes: t.notes,
+      status: t.status,
+      proposedBy: t.proposed_by,
+      proposedByName: t.proposed_by_name,
+      approvedBy: t.approved_by,
+      approvedByName: t.approved_by_name,
+      approvedAt: t.approved_at,
+      createdAt: t.created_at,
+      updatedAt: t.updated_at,
+      subjects: subjectStmt.all(t.id).map((s) => s.subject),
+    }));
+
+    return {
+      id: hw.id,
+      english: hw.english,
+      pos: hw.pos || null,
+      definitionEn: hw.definition_en || null,
+      translations,
+      createdAt: hw.created_at,
+      updatedAt: hw.updated_at,
+    };
   };
+}
+
+/**
+ * Load a full headword with translations, subjects, and optionally discussions.
+ */
+function loadHeadword(db, id, options = {}) {
+  const result = headwordLoader(db)(id);
+  if (!result) return null;
 
   if (options.includeDiscussions) {
     result.discussions = db
