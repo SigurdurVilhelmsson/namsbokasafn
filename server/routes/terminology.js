@@ -70,6 +70,18 @@ const upload = createUpload({
 // ============================================================================
 
 /**
+ * The headwords a request for the list, or for the list's export, asks for. Both read their filters here and nowhere
+ * else, so that the export holds the words of the list (§C313).
+ */
+function searchListed({ q, subject, bookSlug, status }, page) {
+  return terminology.searchTerms(q, {
+    subject: subject || terminology.getBookSearchSubjects(bookSlug),
+    status,
+    ...page,
+  });
+}
+
+/**
  * GET /api/terminology
  * Search headwords with optional filters
  *
@@ -82,12 +94,10 @@ const upload = createUpload({
  *   offset: Pagination offset
  */
 router.get('/', requireAuth, (req, res) => {
-  const { q, subject, bookSlug, status, limit, offset } = req.query;
+  const { limit, offset } = req.query;
 
   try {
-    const result = terminology.searchTerms(q, {
-      subject: subject || terminology.getBookSearchSubjects(bookSlug),
-      status,
+    const result = searchListed(req.query, {
       limit: Math.min(Math.max(parseInt(limit, 10) || 50, 1), 200),
       offset: Math.max(parseInt(offset, 10) || 0, 0),
     });
@@ -225,27 +235,17 @@ router.get('/categories', requireAuth, (req, res) => {
 
 /**
  * GET /api/terminology/export
- * Export the glossary as JSON or CSV
+ * Export the words of the list as JSON or CSV: all of them, however many
  *
  * Query params:
- *   subject: Filter by subject domain
- *   bookSlug: Shorthand for subject
- *   status: Filter by status
- *   q: Search query
+ *   q, subject, bookSlug, status: as for the list
  *   format: 'json' or 'csv' (default: json)
  */
 router.get('/export', requireAuth, (req, res) => {
-  const { format = 'json', q, subject, bookSlug, status } = req.query;
-
-  const effectiveSubject = subject || terminology.getBookSubject(bookSlug);
+  const { format = 'json' } = req.query;
 
   try {
-    const result = terminology.searchTerms(q || '', {
-      subject: effectiveSubject || undefined,
-      status,
-      limit: 10000,
-      offset: 0,
-    });
+    const result = searchListed(req.query, { limit: null });
 
     const terms = forReader(req, result.terms);
 
@@ -255,7 +255,8 @@ router.get('/export', requireAuth, (req, res) => {
       const lines = [header];
 
       for (const hw of terms) {
-        for (const tr of hw.translations || []) {
+        // The list shows a word without a translation too: one row, its Icelandic columns empty.
+        for (const tr of hw.translations.length ? hw.translations : [{}]) {
           lines.push(
             [
               csvEscapeField(hw.english),

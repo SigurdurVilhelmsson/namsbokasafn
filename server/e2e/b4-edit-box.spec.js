@@ -226,11 +226,26 @@ test.describe('the format buttons', () => {
 test.describe('a double click on Breyta', () => {
   // The box opens under the pointer, and a format button can stand where Breyta stood. The second click of the same
   // double click was meant for Breyta.
+  //
+  // The page tells the two clicks of one double click by the time between them. Here that time is the page's own clock,
+  // stopped, and moved only by runFor: in real time a busy machine brought the second press too late (2026-12-24).
+  const SOON_MS = 100; // well inside a double click
+  const LATER_MS = 2000; // well after one
+  /** openUnit, and then the page's clock stops. The page draws its rows by that clock, so it runs until they stand.
+   * It stops at a time ahead of the page's, for it cannot stop at one that has passed: 10 s leaves a slow machine room.
+   * @param {import('@playwright/test').Page} page @param {(data: any, paras: any[]) => void} [change] */
+  async function openUnitAndStopTheClock(page, change) {
+    await page.clock.install();
+    const rows = await openUnit(page, change);
+    await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 10000);
+    return rows;
+  }
+
   for (const alone of [false, true]) {
     test(`changes no text and leaves the caret in the box, ${alone ? 'Breyta first in its row' : 'Breyta after Staðfesta'}`, async ({
       page,
     }) => {
-      const [row] = await openUnit(page, (data, paras) => {
+      const [row] = await openUnitAndStopTheClock(page, (data, paras) => {
         paras[0].is = LONG;
         if (!alone) return;
         data.edits[paras[0].segmentId] = [
@@ -266,6 +281,7 @@ test.describe('a double click on Breyta', () => {
           ([px, py]) => (document.elementFromPoint(px, py)?.closest('[data-format]') ? 1 : 0),
           [x, y]
         );
+        await page.clock.runFor(SOON_MS);
         await page.mouse.down({ clickCount: 2 });
         await page.mouse.up({ clickCount: 2 });
         await expect(box).toHaveValue(LONG);
@@ -274,7 +290,7 @@ test.describe('a double click on Breyta', () => {
         await row.getByRole('button', { name: 'Hætta við', exact: true }).click();
         await expect(row.locator('.edit-panel.active')).toHaveCount(0);
         await row.hover();
-        await page.waitForTimeout(600); // past the time of a double click, so the next press starts anew
+        await page.clock.runFor(LATER_MS); // the next press starts anew
       }
       expect(onFormat).toBeGreaterThan(0); // control: without the guard, a code would go in
     });
@@ -283,7 +299,7 @@ test.describe('a double click on Breyta', () => {
   test("a press on another row's Breyta is answered, even at the same place straight after", async ({
     page,
   }) => {
-    const [first, second] = await openUnit(page);
+    const [first, second] = await openUnitAndStopTheClock(page);
     await first.locator('.btn-edit').scrollIntoViewIfNeeded();
     await first.hover();
     const at = /** @type {{x: number, y: number, width: number, height: number}} */ (
@@ -307,16 +323,19 @@ test.describe('a double click on Breyta', () => {
     );
     expect(left).toBeLessThanOrEqual(5); // control: it is the same place, by the guard's own measure
     await page.mouse.move(x, y);
+    await page.clock.runFor(SOON_MS);
     await page.mouse.click(x, y);
     await expect(first.locator('.edit-panel.active')).toHaveCount(1);
     await expect(second.locator('.edit-panel.active')).toHaveCount(1);
   });
 
-  for (const typed of [false, true]) {
-    test(`a press at the same place, ${typed ? 'text entered in between, is answered' : 'nothing entered in between, is not'}`, async ({
-      page,
-    }) => {
-      const [row] = await openUnit(page);
+  for (const { when, typed, after, answered } of [
+    { when: 'nothing entered in between, is not', typed: false, after: SOON_MS, answered: false },
+    { when: 'text entered in between, is answered', typed: true, after: SOON_MS, answered: true },
+    { when: 'long after, is answered', typed: false, after: LATER_MS, answered: true },
+  ]) {
+    test(`a press at the same place, ${when}`, async ({ page }) => {
+      const [row] = await openUnitAndStopTheClock(page);
       const edit = row.locator('.btn-edit');
       const more = row.locator('.edit-more-button');
       await edit.scrollIntoViewIfNeeded();
@@ -339,13 +358,14 @@ test.describe('a double click on Breyta', () => {
         [x, y]
       );
       expect(there).toBe(true); // control: the press does meet the button
+      await page.clock.runFor(after);
       await page.mouse.click(x, y);
-      await expect(more).toHaveAttribute('aria-expanded', String(typed));
+      await expect(more).toHaveAttribute('aria-expanded', String(answered));
     });
   }
 
   test('a press elsewhere in the box straight after Breyta is answered', async ({ page }) => {
-    const [row] = await openUnit(page);
+    const [row] = await openUnitAndStopTheClock(page);
     await openBox(row);
     await row.locator('.edit-more-button').click();
     await expect(row.locator('.btn-revert')).toBeVisible();

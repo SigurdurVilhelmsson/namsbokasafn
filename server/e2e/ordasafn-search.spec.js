@@ -57,6 +57,15 @@ test.describe('a new list starts on page 1', () => {
     await expect(words(page).first()).toHaveText('listed 01');
   });
 
+  test('turning the page does not search for a text that was typed and not searched for', async ({
+    page,
+  }) => {
+    await page.fill('#search-input', WANTED);
+    await page.locator('.pagination-btn', { hasText: /^1$/ }).click();
+    await expect(words(page).first()).toHaveText('listed 01');
+    await expect(page.locator('.pagination-btn')).not.toHaveCount(0); // the list still has its two pages
+  });
+
   test('"Leita" finds the word from page 2', async ({ page }) => {
     await page.fill('#search-input', WANTED);
     await page.locator('.search-row').getByRole('button', { name: 'Leita' }).click();
