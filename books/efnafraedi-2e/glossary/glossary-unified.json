@@ -1,6 +1,6 @@
 {
   "producer": "export-terminology-resolved",
-  "generated": "2026-11-19T19:21:26.336Z",
+  "generated": "2026-12-24T15:11:32.091Z",
   "book": "efnafraedi-2e",
   "stats": {
     "total": 1638,
@@ -2693,16 +2693,13 @@
     },
     {
       "english": "carbon dioxide",
-      "icelandic": "koltvíoxíð",
+      "icelandic": "koldíoxíð",
       "status": "approved",
-      "reason": "head-form",
-      "domain": "biology",
-      "position": 3,
-      "conceptId": 49627,
-      "alternatives": [
-        "koltvíildi",
-        "koltvísýringur"
-      ]
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70271,
+      "alternatives": []
     },
     {
       "english": "carbon monoxide",
@@ -17395,6 +17392,6 @@
     }
   ],
   "bookLayer": {
-    "lastChangeId": 152
+    "lastChangeId": 154
   }
 }
