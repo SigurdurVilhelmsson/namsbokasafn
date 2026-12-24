@@ -330,10 +330,12 @@ Hver lína hefur flokkaval (**Flokkur…**). Veldu þá tegund sem á við breyt
 
 ### Uppflettisíðan (Orðasafn)
 
-**Orðasafn** á hliðarstikunni er uppflettisíða í sameiginlegu hugtakasafni verkefnisins. Þar er
-engu hægt að breyta, í neinu hlutverki, og síðan segir það: „Þetta orðasafn er eingöngu til
-uppflettingar. Hugtök bókar ákveða aðalritstjórar í Orðasafni bókar. Spurningum um hugtök má
-beina til aðalritstjóra.“
+**Orðasafn** á hliðarstikunni er uppflettisíða í sameiginlegu hugtakasafni verkefnisins. Allir geta
+leitað í því og flutt hugtök út, en enginn getur breytt hugtaki þar. Aðeins aðalritstjórar og
+stjórnendur geta flutt hugtök inn, og því sjá aðeins þeir hnappinn **Flytja inn**. Síðan segir það:
+„Þetta orðasafn er til uppflettingar: allir geta leitað í því og flutt hugtök út, en aðeins
+aðalritstjórar og stjórnendur geta flutt hugtök inn. Hugtök bókar ákveða aðalritstjórar í Orðasafni
+bókar. Spurningum um hugtök má beina til aðalritstjóra.“
 
 ![Orðasafnssíðan](screenshots/06-terminology.png)
 

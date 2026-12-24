@@ -332,9 +332,11 @@ Each segment row has a category picker (**Flokkur…**). Choose the type that fi
 ### The Terminology Lookup (Orðasafn)
 
 **Orðasafn** (Terminology) in the sidebar is a lookup of the project's shared terminology.
-Nothing can be changed there, for any role, and the page says so: „Þetta orðasafn er eingöngu til
-uppflettingar. Hugtök bókar ákveða aðalritstjórar í Orðasafni bókar. Spurningum um hugtök má
-beina til aðalritstjóra.“
+Everybody can search it and export terms, and nobody can edit a term there. Only head editors and
+admins can import terms, so only they see the **Flytja inn** button. The page says so: „Þetta orðasafn
+er til uppflettingar: allir geta leitað í því og flutt hugtök út, en aðeins aðalritstjórar og
+stjórnendur geta flutt hugtök inn. Hugtök bókar ákveða aðalritstjórar í Orðasafni bókar. Spurningum
+um hugtök má beina til aðalritstjóra.“
 
 ![Terminology page](screenshots/06-terminology.png)
 
