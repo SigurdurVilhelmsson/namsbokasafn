@@ -93,13 +93,14 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
-### ⏭ 2026-12-24, about 22:10 UTC (deployed by [USER], with #1082 and #1083 on `main`; the content backup is healthy; which commit the server has is not confirmed from outside) — RECORDS NO RULING
+### ⏭ 2026-12-24, about 22:10 UTC (deployed by [USER], with #1082 and #1083 on `main`; the content backup is healthy; the server's own deploy file confirms the commit) — RECORDS NO RULING
 
 - **Done by [USER], reported at 22:05 UTC:** `./scripts/deploy.sh`. `main` has been at `9ab27251c`, #1083's merge, since 18:47 UTC, so that is what the deploy should have fetched.
-- **Not confirmed: that production has #1082 and #1083.** They changed one value in `equation-text.json` and this register. No public page shows either, and `/api/health` names no commit. Two things would show it: `pipeline-output/.deployed-commit` on the server, whose `upstream` should begin `9ab27251c`, or the parent of the next content commit from production. The first needs [USER], or [USER]'s word for a read over ssh.
-- **The content backup is healthy:** at 22:05 UTC `/api/health` is `ok`, every check passing. The 22:00 run says "Nothing to commit", which it writes only when nothing is left unpushed. With `9ab27251c` on the server it is level with `main` and can push the next edit.
+- **Production has #1082 and #1083, confirmed at 22:33 UTC.** On [USER]'s word the session read one file on the server over ssh, `pipeline-output/.deployed-commit`, and changed nothing. Its `upstream` and its `head` are both `9ab27251c`: the deploy pulled #1083's merge, and the server had no commit of its own waiting to be pushed.
+- **Why it took a read on the server:** the two PRs changed one value in `equation-text.json` and this register. No public page shows either, and `/api/health` names no commit. From outside, only the parent of production's next content commit would show it.
+- **The content backup is healthy:** at 22:05 UTC `/api/health` is `ok`, every check passing. The 22:00 run says "Nothing to commit", which it writes only when nothing is left unpushed. At `9ab27251c` the server is level with `main`, so it can push the next edit.
 - **Nothing for the editors or readers to notice** (why → the 16:30 entry). Ch01's equation says *koldíoxíð* to readers after chapter 1 is injected and rendered again and [USER] syncs. Not run.
-- **Next:** [USER]: the check of the commit above; W6, IR-24 and the open points of A1–B7 as before.
+- **Next:** [USER]: W6, IR-24 and the open points of A1–B7 as before.
 - **Dashboard:** rolled to this entry (roll ij).
 
 ### ⏭ 2026-12-24, about 18:30 UTC (§C313's equation label file merged on [USER]'s word as #1082; not deployed) — RECORDS A MERGE; NO DEPLOY OF ITS OWN
