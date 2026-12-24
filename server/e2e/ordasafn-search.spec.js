@@ -3,8 +3,12 @@ const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
 
 /**
- * §C313: Orðasafn's search said "Engin orð fundust." about a word that was there: a new search, or a changed
- * filter, kept the page number of the list before it (TE-08 of the 2026-11-13 interface audit).
+ * §C313: two ways Orðasafn's search said "Engin orð fundust." about a word that was there.
+ *
+ * 1. A new search, or a changed filter, kept the page number of the list before it (TE-08 of the 2026-11-13
+ *    interface audit).
+ * 2. With a book chosen, the search covered the book's own subject and not the others its hints use. The page
+ *    chooses the last book by itself, so this happened without anybody touching the filter.
  */
 const API = '/api/terminology';
 const BOOK = 'efnafraedi-2e';
@@ -76,5 +80,42 @@ test.describe('a new list starts on page 1', () => {
       await expect(words(page).first()).toHaveText('listed 01');
       await expect(page.locator('.pagination-btn.active')).toHaveText('1');
     });
+  }
+});
+
+test('with a book chosen, the search covers every subject its hints use', async ({ page }) => {
+  const word = `e2e-c313-${Date.now()}`;
+  /** @type {number[]} */
+  const created = [];
+  await loginAs(page, 'admin');
+  try {
+    for (const subject of ['chemistry', 'physics', 'biology', 'mathematics']) {
+      const res = await page.request.post(API, {
+        data: { english: `${word} ${subject}`, icelandic: 'orð', subjects: [subject] },
+      });
+      expect(res.status()).toBe(201);
+      created.push((await res.json()).term.id);
+    }
+
+    // The book was chosen on an earlier page: nobody touches the filter here.
+    await page.addInitScript((slug) => localStorage.setItem('selectedBook', slug), BOOK);
+    await page.goto('/terminology');
+    await expect(page.locator('#filter-book')).toHaveValue(BOOK);
+    await page.waitForLoadState('networkidle');
+
+    await page.fill('#search-input', word);
+    await page.press('#search-input', 'Enter');
+    // Mathematics is no subject of chemistry's hints (lib/domains.js), so that word stays out.
+    await expect(words(page)).toHaveText([
+      `${word} biology`,
+      `${word} chemistry`,
+      `${word} physics`,
+    ]);
+
+    // Control: a chosen subject still beats the book.
+    await page.selectOption('#filter-subject', 'chemistry');
+    await expect(words(page)).toHaveText([`${word} chemistry`]);
+  } finally {
+    for (const id of created) await page.request.delete(`${API}/${id}`);
   }
 });

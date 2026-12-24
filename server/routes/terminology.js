@@ -76,7 +76,7 @@ const upload = createUpload({
  * Query params:
  *   q: Search query (matches English or Icelandic)
  *   subject: Filter by subject domain (chemistry, biology, etc.)
- *   bookSlug: Shorthand — resolves to the book's primary subject
+ *   bookSlug: Search every subject the book's hints use (§C313); an explicit subject beats it
  *   status: Filter by translation status
  *   limit: Max results (default 50)
  *   offset: Pagination offset
@@ -85,11 +85,8 @@ router.get('/', requireAuth, (req, res) => {
   const { q, subject, bookSlug, status, limit, offset } = req.query;
 
   try {
-    // bookSlug is a convenience alias: resolve to subject
-    const effectiveSubject = subject || terminology.getBookSubject(bookSlug);
-
     const result = terminology.searchTerms(q, {
-      subject: effectiveSubject || undefined,
+      subject: subject || terminology.getBookSearchSubjects(bookSlug),
       status,
       limit: Math.min(Math.max(parseInt(limit, 10) || 50, 1), 200),
       offset: Math.max(parseInt(offset, 10) || 0, 0),
