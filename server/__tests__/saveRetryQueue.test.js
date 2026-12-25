@@ -1640,8 +1640,9 @@ describe("saveRetry keeps each person's queue (§C218)", () => {
       expect(h.queue().map((q) => q.key)).toEqual(['seg:k1']);
       expect(h.timers.size).toBe(1);
       expect(err.message).not.toBe(NOT_QUEUED);
-      if (branch === 'a network failure') expect(h.sr.isRetryable(err)).toBe(true);
-      else expect(err.message).toMatch(/reyni aftur/); // a queued 5xx rejects as before (it carries no .status)
+      // §C307 A2: queued, so the queue's own notice says it, and the page adds no error of its own (isRetryable).
+      expect(h.sr.isRetryable(err)).toBe(true);
+      if (branch !== 'a network failure') expect(err.message).toMatch(/reyni aftur/);
     });
   }
 

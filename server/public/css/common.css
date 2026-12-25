@@ -1750,6 +1750,14 @@ a:focus-visible,
   padding-right: 2.75rem;
 }
 
+/* §C307 A2: an error that comes again replaces the notice already up, so the new one flashes, once. A change of
+   colour, not of place, so it stands for a reader who asked for less motion too. */
+#toast-container .toast-again { animation: toast-again 0.7s ease-out; }
+
+@keyframes toast-again {
+  from { background: var(--text-primary); color: var(--bg-surface); }
+}
+
 /* The close button of a lasting notice: a cross drawn here, so the notice's text is only its message. */
 #toast-container .toast-close {
   position: absolute;

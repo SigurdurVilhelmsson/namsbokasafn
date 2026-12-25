@@ -100,8 +100,14 @@ describe('segment-editor.js native dialogs', () => {
     const a = src.indexOf('function showError(');
     expect(a).toBeGreaterThan(-1);
     const shown = [];
+    const notice = { classList: { add: (name) => shown.push(['class', name]) } };
     const ctx = vm.createContext({
-      saveRetry: { showToast: (...args) => shown.push(args) },
+      saveRetry: {
+        showToast: (...args) => {
+          shown.push(args);
+          return notice;
+        },
+      },
       window: { alert: () => shown.push(['native']) },
       document: { getElementById: () => null },
     });
@@ -109,13 +115,15 @@ describe('segment-editor.js native dialogs', () => {
       src.slice(a, src.indexOf('\n  }', a) + 4) + '\nthis.showError = showError;',
       ctx
     );
-    expect(ctx.showError('Villa: x')).toBeUndefined();
+    // The notice comes back, so an open that failed can take its own down later (§C307 A2). A first one does not flash.
+    expect(ctx.showError('Villa: x')).toBe(notice);
     expect(shown).toEqual([['Villa: x', 'error', true]]);
   });
 
   // IR-18 counts a repeat on the notice already up (data-shown), which nobody sees or hears; an alert answered each
-  // failure. So a repeat is drawn again: the error notice with the same text goes first, and only that one.
-  it('a repeated error replaces the same-text error notice, before the new one is shown', () => {
+  // failure. So a repeat is drawn again: the error notice with the same text goes first, and only that one. The new one
+  // flashes, because it looks like the one it replaced (§C307 A2).
+  it('a repeated error replaces the same-text error notice, before the new one is shown and flashes', () => {
     const a = src.indexOf('function showError(');
     const log = [];
     const box = (text) => ({
@@ -126,7 +134,12 @@ describe('segment-editor.js native dialogs', () => {
       querySelectorAll: (sel) => (sel === '.toast-error' ? [box('Villa: x'), box('Villa: y')] : []),
     };
     const ctx = vm.createContext({
-      saveRetry: { showToast: (...args) => log.push(['shown', ...args]) },
+      saveRetry: {
+        showToast: (...args) => {
+          log.push(['shown', ...args]);
+          return { classList: { add: (name) => log.push(['class', name]) } };
+        },
+      },
       document: { getElementById: (id) => (id === 'toast-container' ? frame : null) },
     });
     vm.runInContext(
@@ -137,6 +150,7 @@ describe('segment-editor.js native dialogs', () => {
     expect(log).toEqual([
       ['removed', 'Villa: x'],
       ['shown', 'Villa: x', 'error', true],
+      ['class', 'toast-again'],
     ]);
   });
 

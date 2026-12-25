@@ -1803,11 +1803,14 @@ test.describe('an expired sign-in raises no save-error alert over the move to si
     await expect.poll(() => keptWith(page, SUFFIX)).not.toEqual([]);
     await page.evaluate(() => new Promise((r) => setTimeout(r, 200)));
     expect(await draftKeysWith(page, SUFFIX)).toEqual([]);
-    // As before E1: the queued save still says it will be tried again, in the page (§C307 A2), asking nothing.
-    // (IR-18's own "Vista mistókst" notice is beside it, as before; this counts the editor's.)
+    // As before E1: the queued save still says it will be tried again, in the page, asking nothing. IR-18's notice says
+    // it; the editor's own, which stayed on the page beside it, is gone ([USER] 2026-12-25, §C307 A2).
     expect(seen).toEqual([]);
+    await expect(
+      page.locator('.toast-error', { hasText: 'Vista mistókst — reyni aftur...' })
+    ).toBeVisible();
     const said = (await errorNotices(page)).filter((m) => m.startsWith(UI.common.errorSaving));
-    expect(said).toHaveLength(1);
+    expect(said).toEqual([]);
   });
 
   test('control: a save refused with 400 after its unit was left still says so (E1 changes only a 401)', async ({

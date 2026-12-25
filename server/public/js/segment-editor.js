@@ -38,18 +38,25 @@
    *
    * A repeat is a new notice. IR-18 counts a repeat on the notice already up (data-shown), which nothing draws and the
    * frame does not announce, where an alert answered every failure. So the error notice with the same text goes first,
-   * and the new one is added to the frame, a live region, as a new node. On screen it looks as the one it replaces did:
-   * a second failure shows nothing new. Whether a screen reader reads it again is not measured.
+   * and the new one is added to the frame as a new node, which flashes once (toast-again, common.css): the second
+   * failure shows on screen too. Whether a screen reader reads it again is not measured.
    * @param {string} message
+   * @returns {HTMLElement} the notice
    */
   function showError(message) {
     const frame = document.getElementById('toast-container');
+    let again = false;
     if (frame) {
       for (const shown of frame.querySelectorAll('.toast-error')) {
-        if (shown.firstChild && shown.firstChild.nodeValue === String(message)) shown.remove();
+        if (shown.firstChild && shown.firstChild.nodeValue === String(message)) {
+          shown.remove();
+          again = true;
+        }
       }
     }
-    saveRetry.showToast(message, 'error', true);
+    const notice = saveRetry.showToast(message, 'error', true);
+    if (again) notice.classList.add('toast-again');
+    return notice;
   }
 
   // ================================================================
@@ -59,6 +66,8 @@
   let currentChapter = 0;
   let currentModuleId = '';
   let _loadingModuleId = null; // re-entrancy guard for loadModule()
+  let openedLast = null; // the unit opened last, as book/chapter/unit; it outlives leaving the unit (§C307 A2)
+  let openFailed = null; // the notice of an open that failed, until a unit opens (§C307 A2)
   let moduleData = null;
   /**
    * §C307 A1: whether this reader may write in the open unit, as the unit's answer says (`mayWrite`). The page never
@@ -1026,6 +1035,14 @@
     _loadingModuleId = moduleId;
     if (moduleId !== currentModuleId) resetFableComparisons();
     currentModuleId = moduleId;
+    // §C307 A2: the errors up now go when another unit than the last one has opened. One that comes while it is on its
+    // way (the refusal of a save the editor left) stays, and so does every error where the same unit is read again.
+    // The page's first unit clears nothing: what is up by then is the save queue's, about texts from before the load.
+    const opening = `${currentBook}/${currentChapter}/${moduleId}`;
+    const oldErrors =
+      openedLast === null || openedLast === opening
+        ? []
+        : [...document.querySelectorAll('#toast-container .toast-error.toast-lasting')];
 
     // Show loading spinner immediately to prevent double-clicks
     const modulesContainer = document.getElementById('modules-container');
@@ -1067,6 +1084,10 @@
       moduleData = await fetchJson(`${API_BASE}/${currentBook}/${currentChapter}/${moduleId}`, {
         credentials: 'include',
       });
+      for (const notice of oldErrors) notice.remove();
+      if (openFailed) openFailed.remove();
+      openFailed = null;
+      openedLast = opening;
 
       // IR-25: before the first render, which shows the rows the filter lets through. Not when the same unit is read
       // again: by then the address may have lost its view, and the filter can be one the reader chose.
@@ -1142,7 +1163,7 @@
         err.data &&
         err.data.error === 'FABLE_LAYER_MISSING' &&
         err.data.message;
-      showError(
+      openFailed = showError(
         unrecorded
           ? UI.segmentEditor.openingUnrecorded
           : fableMissing
