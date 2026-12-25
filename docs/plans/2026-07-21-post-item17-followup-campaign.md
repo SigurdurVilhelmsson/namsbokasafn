@@ -93,6 +93,15 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-25, about 23:45 UTC (the deletion script and the three rulings go in as #1093; not deployed, the script not run) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-25:** "Yes, push feat/g118-delete-old-concordance-rows, open one PR for the script and the register together, and merge it into main once CI is green. Don't deploy."
+- **#1093** holds the script (`7da053aff`), the entry below and this one. It is merged once its CI is green.
+- **By the wide rule it undoes nothing:** outside `docs/` it changes only `server/scripts` and `server/__tests__`, so the calibration on `91a88c1d2` still counts and the stopwatch re-run can go ahead.
+- **From the merge until the next deploy** production is behind `main`, and an editor's new work stays on the server without reaching GitHub.
+- **Next:** [USER]: the deploy, which also brings the script to production; then its dry run, and the same with `--write`, before anyone opens a chemistry unit, chapters 1 and 2 included. The rest as in the entry below.
+- **Dashboard:** rolled to this entry once it is merged (roll jb).
+
 ### ⏭ 2026-12-25, about 19:55 UTC (three open questions ruled: the 83 old concordance rows are deleted, the two head editors review chapters 1 and 2, acceptance stays per segment; the deletion script built on a local branch, not run; the evening deploy checked) — RECORDS THREE RULINGS
 
 - **[USER]'s rulings, 25 December:** "Yes, (a) on all three: delete the 83 old rows, the two head editors take chapters 1 and 2 and sign off each other's, and acceptance stays per segment with both numbers reported against 21,251." The options and recommendations were given in the session; what was chosen is written out below.
@@ -115,7 +124,7 @@
 - **The evening deploy ([USER], checked 19:26 UTC):** `pipeline-output/.deployed-commit` names `b24e9bfce` for both `upstream` and `head`, so #1091 and #1092 are on production. Nothing outside `docs/` has changed since `91a88c1d2`. `/api/health` is `ok`, and the content backup of 18:00 had nothing to commit.
 - **Checks on `7da053aff`:** the script's tests, seen failing first; 15 faults planted in it, each caught by a test; a rehearsal on a throwaway database holding the 83 rebuilt rows (the dry run changes nothing, `--write` deletes the 83 and saves them, a second run refuses); the full unit suite passes; lint and format. The browser suite was not run, because no page and no code the server runs has changed.
 - **Next:**
-  - [USER]: the word to push this branch, open the PR and merge; then a deploy, and the script's two runs. Which head editor takes which chapter, and the funding line. The two recurring lines' wording.
+  - [USER]: the word to push this branch, open the PR and merge (✏️ *given the same day, #1093 → ⏭ 2026-12-25, about 23:45 UTC*); then a deploy, and the script's two runs. Which head editor takes which chapter, and the funding line. The two recurring lines' wording.
   - [USER], as before: a look at the live pages while signed in, then the stopwatch re-run; the dates to the editors; the reply to the lawyer (an answer is needed by about 8 January); when the small faults are to be fixed.
   - Claude: after the `--write` run, record its output here and close G1.18.
 - **Dashboard:** rolled to this entry (roll ja).
