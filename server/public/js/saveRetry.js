@@ -575,9 +575,11 @@
           if (isRetryableResponse(response)) {
             return queueFailedSave(key, url, options).then(
               function () {
-                return Promise.reject(
-                  new Error('Server villa (' + response.status + ') \u2014 reyni aftur')
-                );
+                // §C307 A2: with its status it reads as retryable (isRetryable), as a queued network failure does: the
+                // queue's own notice has said the save is tried again, and the page adds no error of its own.
+                const err = new Error('Server villa (' + response.status + ') \u2014 reyni aftur');
+                err.status = response.status;
+                return Promise.reject(err);
               },
               function () {
                 // R7: nothing was queued, so it must not say it will retry, nor read as retryable (no .status).
@@ -813,6 +815,8 @@
         toast = document.createElement('div');
         toast.className = 'toast toast-' + kind + ' show';
         toast.dataset.shown = '1';
+        // §C307 A2: an error interrupts a screen reader; the frame's own role (status) lets any other notice wait.
+        if (kind === 'error') toast.setAttribute('role', 'alert');
         toast.appendChild(document.createTextNode(text));
         toastText.set(toast, text);
         container.appendChild(toast);

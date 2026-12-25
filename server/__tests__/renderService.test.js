@@ -250,3 +250,88 @@ describe('renderModule source-keyed heading (H3 item 1)', () => {
     );
   });
 });
+
+/**
+ * §C300 F1 ([USER] 2026-12-25, W6): the editor's preview renders the words inside equations from the book's
+ * glossary/equation-text.json, as the published page does. Without the dictionary they stayed English there, so an
+ * editor could not see what readers get.
+ *
+ * The dictionary is a sentinel, whose words the committed one cannot hold, and it is served at the book's ABSOLUTE
+ * path only. The server runs with cwd=server/, where a relative 'books/…' misses, and this suite runs from the repo
+ * root, where it would hit: a relative read here gets the real file and fails.
+ */
+describe('renderModule equation text (§C300 F1)', () => {
+  const PROJECT_ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+  const book = 'efnafraedi-2e';
+  const moduleId = '__c300-equation-probe__';
+  const cnxmlPath = path.join(
+    PROJECT_ROOT,
+    'books',
+    book,
+    '03-translated',
+    'mt-preview',
+    'ch01',
+    `${moduleId}.cnxml`
+  );
+  const dictionaryPath = path.join(PROJECT_ROOT, 'books', book, 'glossary', 'equation-text.json');
+  const CNXML =
+    '<document xmlns="http://cnx.rice.edu/cnxml" xmlns:m="http://www.w3.org/1998/Math/MathML">' +
+    '<title>T</title><content><para id="p1">Texti.</para>' +
+    '<equation id="eq-probe"><m:math><m:mtext>qzword</m:mtext></m:math></equation>' +
+    '</content></document>';
+
+  /** Render the probe, with `dictionary` as the file's text, or no file at all (null). */
+  async function preview(dictionary) {
+    const exists = fs.existsSync.bind(fs);
+    const read = fs.readFileSync.bind(fs);
+    const existsSpy = vi.spyOn(fs, 'existsSync').mockImplementation((p) => {
+      if (String(p) === cnxmlPath) return true;
+      if (String(p) === dictionaryPath) return dictionary !== null;
+      return exists(p);
+    });
+    const readSpy = vi.spyOn(fs, 'readFileSync').mockImplementation((p, ...rest) => {
+      if (String(p) === cnxmlPath) return CNXML;
+      if (String(p) === dictionaryPath) {
+        if (dictionary === null) throw Object.assign(new Error('ENOENT'), { code: 'ENOENT' });
+        return dictionary;
+      }
+      return read(p, ...rest);
+    });
+    try {
+      const renderService = require('../services/renderService.js');
+      return (await renderService.renderModule(book, 1, moduleId, 'mt-preview')).html;
+    } finally {
+      existsSpy.mockRestore();
+      readSpy.mockRestore();
+    }
+  }
+  /** The words the probe equation is drawn from: its MathML, which also makes the picture. */
+  const wordsOf = (html) => {
+    const start = html.indexOf('id="eq-probe"');
+    expect(start).toBeGreaterThan(-1);
+    return /<mtext[^>]*>([^<]*)<\/mtext>/.exec(html.slice(start))?.[1];
+  };
+  /** What the probe equation, found by its id, says to a reader's LaTeX copy button. */
+  const latexOf = (html) => {
+    const start = html.indexOf('id="eq-probe"');
+    expect(start).toBeGreaterThan(-1);
+    return /data-latex="([^"]*)"/.exec(html.slice(start))?.[1];
+  };
+
+  it('puts the book’s words into an equation', async () => {
+    const html = await preview(JSON.stringify({ translations: { qzword: 'QZORÐ' } }));
+    expect(wordsOf(html)).toBe('QZORÐ');
+    expect(latexOf(html)).toContain('QZORÐ');
+    expect(html).not.toContain('qzword');
+  });
+
+  it('leaves the English where the book has no such file', async () => {
+    const html = await preview(null);
+    expect(wordsOf(html)).toBe('qzword');
+    expect(latexOf(html)).toContain('qzword');
+  });
+
+  it('still shows the preview when the file cannot be read', async () => {
+    expect(latexOf(await preview('{ not json'))).toContain('qzword');
+  });
+});

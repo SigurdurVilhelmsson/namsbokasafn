@@ -79,4 +79,27 @@ test.describe('IR-28: Framvinda names each unit', () => {
     await expect(page.locator('#attention-list img, #detail-modules-body img')).toHaveCount(0);
     expect(await page.evaluate(() => /** @type {any} */ (window).__ir28f)).toBeUndefined();
   });
+
+  test('a chapter’s steps say "Vélþýðing", not "MT" (§C307 A5)', async ({ page }) => {
+    await page.route('**/api/status/*/editorial-progress', (route) =>
+      route.fulfill({ json: STUB })
+    );
+    await page.route('**/api/status/efnafraedi-2e/1', (route) =>
+      route.fulfill({
+        json: {
+          stages: [
+            { stage: 'mtOutput', complete: true },
+            { stage: 'publication', mtPreview: { complete: true } },
+          ],
+        },
+      })
+    );
+    await loginAs(page, 'admin');
+    await page.goto('/progress');
+    await page.locator('#chapter-list .chapter-row[onclick="showChapterDetail(1)"]').click();
+    const steps = page.locator('#detail-pipeline .pipe-badge');
+    await expect(steps.nth(1)).toHaveText('✓ Vélþýðing');
+    await expect(steps.last()).toHaveText('✓ Vélþýðing birt');
+    await expect(page.locator('#detail-pipeline')).not.toContainText(/\bMT\b/);
+  });
 });

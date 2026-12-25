@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Þýðingar - Námsbókasafn</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/css/common.css" />
     <style>
       /* ================================================================
@@ -112,7 +113,12 @@
         margin-bottom: var(--spacing-sm);
       }
 
+      /* A button (IR-29), so its own width, font, colour and alignment are given back. */
       .module-card {
+        width: 100%;
+        font: inherit;
+        color: inherit;
+        text-align: left;
         background: var(--bg-surface);
         border: 1px solid var(--border);
         border-radius: var(--radius-md);
@@ -121,6 +127,8 @@
         cursor: pointer; /* a pointer cursor lets iOS Safari deliver the delegated click (§C305) */
         transition: all var(--transition-fast);
         display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-xs) var(--spacing-md);
         justify-content: space-between;
         align-items: center;
       }
@@ -135,9 +143,29 @@
         font-size: var(--text-base);
       }
 
+      .module-card:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
       .module-card .module-badges {
         display: flex;
+        flex-wrap: wrap;
         gap: var(--spacing-sm);
+      }
+
+      /* IR-24: the unit's name, and under it the count the unit's own bar shows, in plain grey. */
+      .module-card .module-card-name {
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
+        min-width: 0;
+      }
+
+      .module-card .module-count,
+      .chapter-card-count {
+        font-size: var(--text-sm);
+        color: var(--text-secondary);
       }
 
       .module-badge {
@@ -2636,7 +2664,7 @@
                   <label for="pipeline-track">Rás:</label>
                   <select id="pipeline-track">
                     <option value="faithful">Bein þýðing (faithful)</option>
-                    <option value="mt-preview">MT forskoðun</option>
+                    <option value="mt-preview">Vélþýðing (mt-preview)</option>
                     <option value="localized">Staðfærð (localized)</option>
                   </select>
                   <button
@@ -2730,9 +2758,7 @@
 
         <!-- §C307 A1: shown when the unit's answer says this reader may not write here (mayWrite false); set before
              the first rows are drawn, so they do not move down under it. -->
-        <p class="read-only-banner" id="read-only-banner" style="display: none">
-          Þú getur lesið þennan kafla en ekki breytt honum.
-        </p>
+        <p class="read-only-banner" id="read-only-banner" style="display: none"></p>
 
         <div class="editor-card">
           <!-- B1 spec §7.8: the consent line, filled and shown by activity-ticks.js only while a tick session captures. -->

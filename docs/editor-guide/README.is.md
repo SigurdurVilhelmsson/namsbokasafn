@@ -75,7 +75,8 @@ Eftir innskráningu ferðu á heimasíðuna (**Heim**). Þar birtist kveðja me�
 Mælaborðið sýnir:
 
 - **Núverandi verkefni**, með hnappi til að hefja vinnu, og **Næst á dagskrá**
-- **Kaflarnir þínir**: kaflarnir sem þér hefur verið úthlutað, hver með tengli sem opnar kaflann í **Þýðingum**. Listinn birtist ekki ef engum kafla hefur verið úthlutað þér
+- **Halda áfram**: hnappur sem fer með þig á næsta óafgreidda textabút á eftir þeim sem þú vannst síðast við, eða á einingalista kaflans ef enginn slíkur er í einingunni. Á honum stendur hve margir bútar eru eftir í kaflanum. Hann birtist þegar þú hefur breytt eða staðfest texta í kafla sem þér hefur verið úthlutað og eitthvað er þar eftir
+- **Kaflarnir þínir**: kaflarnir sem þér hefur verið úthlutað, hver með heiti sínu, fjölda afgreiddra textabúta og tengli sem opnar kaflann í **Þýðingum**. Listinn birtist ekki ef engum kafla hefur verið úthlutað þér
 - **Tölfræði**: yfirlesarar sjá hvað þeir kláruðu í vikunni (_Kláruð í vikunni_), hvað bíður yfirlestrar (_Bíður yfirlestrar_) og orðatillögur sínar (_Orðatillögur_: aðeins eldri tillögur, því Orðasafn tekur ekki lengur við nýjum); aðalritstjórar og stjórnendur sjá hvað bíður úrskurðar þeirra og hvað er samþykkt en óbirt
 - **Nákvæmt yfirlit**: innsendingar þínar sem bíða yfirlestrar, breytingar sem voru sendar aftur til þín með athugasemd aðalritstjóra (_Breytingar óskast_), orðatillögur þínar og nýleg virkni þín
 - **Stillingar**: veldu hvers konar tilkynningar þú færð, í kerfinu og í tölvupósti (tölvupóstur er aðeins sendur þegar þjónninn er settur upp til þess)
@@ -103,6 +104,7 @@ Stikan vinstra megin er aðalleiðsögnin þín. Hlutar sem sjást fara eftir hl
 **Neðst:**
 
 - **Um mig** — Prófíllinn þinn, og hnappur sem skiptir á milli ljóss og dökks útlits
+- **Leiðbeiningar** — Þessar leiðbeiningar
 - **Ábendingar** — Sendu inn ábendingar um þýðingar
 
 ---
@@ -125,9 +127,11 @@ Stikan vinstra megin er aðalleiðsögnin þín. Hlutar sem sjást fara eftir hl
 Hver eining sýnir stöðumerki, til dæmis:
 
 - **EN** — Enskir frumtextabútar eru til staðar
-- **MT** — Vélþýðing er til
+- **Vélþýðing** — Einingin hefur verið vélþýdd
 - **Ritstýrt** / **Staðfært** — Einingunni hefur verið ritstýrt / hún hefur verið staðfærð
 - **⚠ N** — Sjálfvirk vélþýðingarskoðun merkti N textabúta (sést ekki á einingu þar sem gervigreind hefur farið yfir textann)
+
+Á spjaldi hverrar einingar og hvers kafla stendur hve margir textabútar eru afgreiddir, þ.e. breyttir eða staðfestir.
 
 ### Textinn sem þú byrjar með
 
@@ -136,7 +140,7 @@ texta þú ert að ritstýra:
 
 | Heimild                                     | Hvað þú ert að ritstýra                                                                                                     |
 | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| **MT — vélþýðing**                          | Vélþýðingu, eins og þýðingarþjónustan skilaði henni                                                                         |
+| **Vélþýðing**                               | Vélþýðingu, eins og þýðingarþjónustan skilaði henni                                                                         |
 | **Upphafstexti, yfirfarinn af gervigreind** | Vélþýðingu sem gervigreind hefur farið yfir; ritillinn kallar hana _upphafstexta_. Vélþýðingin sjálf er geymd óbreytt undir |
 | **Ritstýrt — bein þýðing**                  | Trúa þýðingu sem var þegar samþykkt í fyrri yfirferð                                                                        |
 

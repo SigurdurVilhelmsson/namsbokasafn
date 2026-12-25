@@ -387,6 +387,25 @@ router.get(
       enrichModules(req.params.book, modules, req.chapterNum);
       // IR-28: the card's name, "9.1 Gasþrýstingur" (lib/unitName). Text: the page escapes it.
       for (const m of modules) m.name = unitName(m);
+      // IR-24: each card's count, as the unit's own bar shows it. In a try of its own: every link from Heim waits on
+      // this list, so a count that cannot be read leaves the list whole, without the two fields (design three, build
+      // note 6).
+      try {
+        const counts = segmentEditor.getUnitCounts(
+          req.params.book,
+          req.chapterNum,
+          modules.map((m) => m.moduleId)
+        );
+        for (const m of modules) {
+          m.handled = counts[m.moduleId].handled;
+          m.total = counts[m.moduleId].total;
+        }
+      } catch (err) {
+        log.warn(
+          { err, book: req.params.book, chapter: req.chapterNum },
+          'module list: no unit counts'
+        );
+      }
       res.json({
         book: req.params.book,
         chapter: req.chapterNum,
@@ -1553,7 +1572,12 @@ router.delete(
       if (err.code === 'HAS_DISCUSSION') {
         return res.status(409).json({ error: 'HAS_DISCUSSION', message: err.message });
       }
-      res.status(err.message === 'Not your edit' ? 403 : 400).json({ error: err.message });
+      if (err.message === 'Not your edit') {
+        return res
+          .status(403)
+          .json({ error: err.message, message: 'Þú getur aðeins eytt þinni eigin breytingu.' });
+      }
+      res.status(400).json({ error: err.message });
     }
   }
 );

@@ -137,8 +137,8 @@ app.use(
         defaultSrc: ["'self'"],
         scriptSrc: ["'self'", "'unsafe-inline'"],
         scriptSrcAttr: ["'self'", "'unsafe-inline'"],
-        styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-        fontSrc: ["'self'", 'https://fonts.gstatic.com'],
+        styleSrc: ["'self'", "'unsafe-inline'"],
+        fontSrc: ["'self'"],
         imgSrc: ["'self'", 'data:'],
         connectSrc: ["'self'"],
       },
@@ -169,6 +169,11 @@ const publicSubmitLimiter = createPublicSubmitLimiter();
 const publicPath = path.join(__dirname, 'public');
 // G1.11: the bracket-marker taxonomy as a script, built from tools/lib/marker-types.json (its one owner).
 app.get('/js/marker-types.js', require('./lib/markerTypesScript').markerTypesScript);
+// §C304: a font's file name carries its version, so a browser may keep it for a year without asking again.
+app.use(
+  '/fonts',
+  express.static(path.join(publicPath, 'fonts'), { maxAge: '1y', immutable: true })
+);
 app.use(express.static(publicPath));
 
 // Request-duration logging (register C23) — mounted HERE, directly after

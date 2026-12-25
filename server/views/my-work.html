@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Heim - Námsbókasafn</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/css/common.css">
   <style>
     /* ==========================================================================
@@ -229,6 +230,13 @@
     }
 
     .item-title { font-weight: 500; }
+
+    /* IR-24: a chapter's line, its title and under it its count, in plain grey. */
+    .item-content.item-chapter { flex-direction: column; align-items: flex-start; gap: 0.125rem; }
+    .item-count { font-size: var(--text-sm); color: var(--text-secondary); }
+
+    /* §C307 B7: "Halda áfram", under the current task */
+    .continue-work { margin-bottom: var(--spacing-xl); }
 
     /* IR-19: an answer's author and first words, under the row's place. */
     .item-content.item-answer { flex-direction: column; align-items: flex-start; gap: 0.125rem; }
@@ -886,6 +894,9 @@
         </div>
       </div>
 
+      <!-- Where the reader was working (§C307 B7) -->
+      <div class="continue-work" id="continue-work" hidden></div>
+
       <!-- Up Next Section -->
       <div class="up-next-section" id="up-next-section" style="display: none;">
         <div class="section-label">N&aelig;st &aacute; dagskr&aacute; <span class="count-badge" id="up-next-count">0</span></div>
@@ -1093,6 +1104,7 @@
   <script src="/js/theme.js"></script>
   <script src="/js/htmlUtils.js"></script>
   <script src="/js/chapter-label.js"></script>
+  <script src="/js/ui-strings.js"></script>
   <script>
     // ========================================================================
     // HOME PAGE — Merged my-work + dashboard JavaScript
@@ -1200,6 +1212,9 @@
 
         // Answers to the reader's questions (IR-19). A server older than IR-19 has no such field.
         renderAnswers(todayData.answers);
+
+        // Where the reader was working (after the current task, whose own button decides this one's rank)
+        renderContinueWork(todayData.continueWork);
 
         // The reader's chapters (HM-01)
         renderMyChapters(todayData.assignedChapters || []);
@@ -1368,6 +1383,19 @@
         '</div>';
     }
 
+    // §C307 B7: "Halda áfram: Kafli X, N eftir". The page has one first choice: where the current task has a button of
+    // its own, this one is the second.
+    function renderContinueWork(at) {
+      var row = document.getElementById('continue-work');
+      row.hidden = !at;
+      if (!at) return;
+      var taken = document.querySelector('#current-task-card .btn-primary');
+      row.innerHTML =
+        '<a href="' + escapeHtml(at.editorUrl) + '" class="btn btn-large ' + (taken ? 'btn-secondary' : 'btn-primary') + '">' +
+          escapeHtml(UI.home.continueWork(chapterLabel.full(at.chapter), at.left)) +
+        '</a>';
+    }
+
     // ========================================================================
     // THE READER'S CHAPTERS (HM-01)
     // ========================================================================
@@ -1380,9 +1408,18 @@
       }
       document.getElementById('my-chapters-count').textContent = chapters.length;
       document.getElementById('my-chapters-list').innerHTML = chapters.map(function(c) {
+        // IR-24: the chapter's title, in the form the editor's chapter box uses ("Kafli 9 — Gös"; the appendices by
+        // their title alone), and the count its units show, in plain grey. Each part is left out when the server could
+        // not read it.
+        var place = chapterLabel.full(c.chapter);
+        if (c.title) place = c.chapter === -1 ? c.title : place + ' \u2014 ' + c.title;
+        var count = Number.isInteger(c.handled) && Number.isInteger(c.total) && c.total > 0
+          ? '<span class="item-count">' + escapeHtml(UI.segmentEditor.progress(c.handled, c.total)) + '</span>'
+          : '';
         return '<a href="' + escapeHtml(c.editorUrl) + '" class="up-next-item">' +
-          '<div class="item-content">' +
-            '<span class="item-title">' + escapeHtml(c.bookLabel + ' \u00B7 ' + chapterLabel.full(c.chapter)) + '</span>' +
+          '<div class="item-content item-chapter">' +
+            '<span class="item-title">' + escapeHtml(c.bookLabel + ' \u00B7 ' + place) + '</span>' +
+            count +
           '</div>' +
           '<span class="item-arrow">\u2192</span>' +
         '</a>';

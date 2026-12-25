@@ -27,6 +27,9 @@ const { headedBooks } = require('../lib/activityScope');
 const { isEditorWritableBook } = require('../lib/editorScope');
 // Through the module, not destructured, so a test can make it fail.
 const bookDataLoader = require('../services/bookDataLoader');
+const segmentEditorService = require('../services/segmentEditorService');
+const segmentParser = require('../services/segmentParser');
+const { continuePoint } = require('../services/continueWork');
 const { unitLabel } = require('../lib/unitName');
 
 // Database path (same as other services)
@@ -197,15 +200,75 @@ function getAssignedChapters(user) {
   try {
     const row = userService.findByProviderId(user.id);
     if (!row) return [];
-    return userService.getAllChapterAssignments(row.id).map((a) => ({
-      book: a.book_slug,
-      bookLabel: BOOK_LABELS[a.book_slug] || a.book_slug,
-      chapter: a.chapter,
-      editorUrl: `/editor?book=${encodeURIComponent(a.book_slug)}&chapter=${a.chapter}`,
-    }));
+    const handledByBook = new Map();
+    return userService.getAllChapterAssignments(row.id).map((a) => {
+      const chapter = {
+        book: a.book_slug,
+        bookLabel: BOOK_LABELS[a.book_slug] || a.book_slug,
+        chapter: a.chapter,
+        editorUrl: `/editor?book=${encodeURIComponent(a.book_slug)}&chapter=${a.chapter}`,
+      };
+      // IR-24 (design three, build note 6): the chapter's title, as the chapter box shows it, and its count, the sum of
+      // its units' counts as each unit's own bar counts them. Each in a try inside the loop, so a chapter that cannot
+      // be read keeps its link and empties nothing else.
+      try {
+        const [c] = bookDataLoader.enrichChapters(a.book_slug, [a.chapter]);
+        const title = c && (c.titleIs || c.title);
+        if (title) chapter.title = title;
+      } catch (err) {
+        log.warn({ err, book: a.book_slug, chapter: a.chapter }, 'Heim: no chapter title');
+      }
+      try {
+        if (!handledByBook.has(a.book_slug)) {
+          handledByBook.set(
+            a.book_slug,
+            segmentEditorService.getHandledSegmentsByModule(a.book_slug)
+          );
+        }
+        const ids = segmentParser.listChapterModules(a.book_slug, a.chapter).map((m) => m.moduleId);
+        const counts = segmentEditorService.getUnitCounts(
+          a.book_slug,
+          a.chapter,
+          ids,
+          handledByBook.get(a.book_slug)
+        );
+        let handled = 0;
+        let total = 0;
+        for (const c of Object.values(counts)) {
+          handled += c.handled;
+          total += c.total;
+        }
+        chapter.handled = handled;
+        chapter.total = total;
+      } catch (err) {
+        log.warn({ err, book: a.book_slug, chapter: a.chapter }, 'Heim: no chapter count');
+      }
+      return chapter;
+    });
   } catch (err) {
     log.error({ err }, 'Error getting assigned chapters');
     return [];
+  }
+}
+
+/**
+ * Heim's "Halda áfram: Kafli X, N eftir" (§C307 B7; services/continueWork). Null when there is nothing to continue, or
+ * when it cannot be read: the rest of Heim stands without it.
+ * @param {object} user `req.user`
+ * @param {object[]} held getAssignedChapters(user)
+ */
+function getContinueWork(user, held) {
+  try {
+    const at = continuePoint(user, held);
+    if (!at) return null;
+    return {
+      chapter: at.chapter,
+      left: at.left,
+      editorUrl: buildEditorUrl(at.book, at.chapter, at.moduleId, null, at.segmentId),
+    };
+  } catch (err) {
+    log.warn({ err }, 'Heim: nowhere to continue');
+    return null;
   }
 }
 
@@ -421,6 +484,8 @@ router.get('/today', requireAuth, (req, res) => {
       }
     }
 
+    const assignedChapters = getAssignedChapters(req.user);
+
     res.json({
       user: {
         id: req.user.id,
@@ -428,6 +493,7 @@ router.get('/today', requireAuth, (req, res) => {
         name: req.user.name || req.user.username,
         role: req.user.role,
       },
+      continueWork: getContinueWork(req.user, assignedChapters),
       currentTask,
       upNext,
       needsAttention,
@@ -441,7 +507,7 @@ router.get('/today', requireAuth, (req, res) => {
       adminStats,
       allTasks,
       answers: withUnitLabels(dashboardReadModel.getAnswersForAsker(req.user.id).map(formatAnswer)),
-      assignedChapters: getAssignedChapters(req.user),
+      assignedChapters,
     });
   } catch (err) {
     log.error({ err }, 'My work today error');

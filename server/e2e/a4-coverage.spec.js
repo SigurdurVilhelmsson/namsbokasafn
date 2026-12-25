@@ -3,6 +3,7 @@ const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
 const { pressInRow } = require('./helpers/rows');
 const { closeMenu, menuButton, openMenu } = require('./helpers/toolbar');
+const { answerMayWrite } = require('./helpers/unit-answer');
 
 /**
  * A4 manual-QA coverage — automated regression tests for the checklist items
@@ -172,6 +173,10 @@ test.describe('§5a page-auth + console sweep', () => {
  * Both directions are asserted: hidden for `editor` (least-privilege), and
  * both panels visible for `head-editor` on the fixture book (role-sensitivity
  * proof — so the chemistry arms' "hidden" isn't vacuously "always hidden").
+ * §C307 A1 (item 5): the panels also need a reader who may write in the unit.
+ * The fixture book is closed to everyone but admins, so the server's own answer
+ * hides them from a head editor there; the proof answers for a book open to
+ * head editors, which chemistry is not for these two panels (its holds).
  *
  * Since §C307 B1 the panels stand in the Umsjón menu, so each check opens it first: a closed menu would hide them
  * whatever the rule said. An editor is offered no such menu.
@@ -209,10 +214,26 @@ test.describe('§4c pipeline/apply controls are role-gated', () => {
     await expect(page.locator('#apply-panel')).toBeHidden();
   });
 
-  test('§4c head-editor sees both on a book with no hold (role-sensitivity proof)', async ({
+  test('§4c head-editor sees both where they may write and nothing is held (role-sensitivity proof)', async ({
     page,
   }) => {
     await loginAs(page, 'head-editor');
+    await answerMayWrite(page, `/api/segment-editor/${FIXTURE.book}/1/${FIXTURE.module}`);
+    await openUnit(page, FIXTURE);
+    await openMenu(page, 'manage');
+    await expect(pipelinePanel(page)).toBeVisible();
+    await expect(applyPanel(page)).toBeVisible();
+  });
+
+  test('§4c A1: a head editor sees neither in a book closed to them, and an admin sees both', async ({
+    page,
+  }) => {
+    await loginAs(page, 'head-editor');
+    await openUnit(page, FIXTURE);
+    await openMenu(page, 'manage'); // the menu itself stays: the chapter's repetitions are for reading
+    await expect(pipelinePanel(page)).toBeHidden();
+    await expect(applyPanel(page)).toBeHidden();
+    await loginAs(page, 'admin');
     await openUnit(page, FIXTURE);
     await openMenu(page, 'manage');
     await expect(pipelinePanel(page)).toBeVisible();

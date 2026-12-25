@@ -2,6 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { loginAs } = require('./helpers/auth');
 const { rewriteUnitAnswer } = require('./helpers/unit-answer');
+const { openMenu } = require('./helpers/toolbar');
 
 /**
  * §C307 A1: a reader who may not write in a chapter can read it. A banner says so, the page offers no edit action by
@@ -19,7 +20,9 @@ const { rewriteUnitAnswer } = require('./helpers/unit-answer');
  */
 const FIXTURE = { book: '__e2e-fixture__', chapter: '1', module: 'm68664' };
 const CHEM = { book: 'efnafraedi-2e', chapter: '1', module: 'm68664' };
+const APPENDIX = { book: 'efnafraedi-2e', chapter: '-1', module: 'm68859' };
 const BANNER = 'Þú getur lesið þennan kafla en ekki breytt honum.';
+const APPENDIX_BANNER = 'Þú getur lesið þennan hluta en ekki breytt honum.';
 /** One block of one of the fixture unit's figure cards (drafts-per-person.spec.js types into the same one). */
 const FIGURE = 'CNX_Chem_01_01_WaterDom';
 const FIGURE_BLOCK = 'Quantity';
@@ -104,6 +107,19 @@ test.describe('§C307 A1: the whole chain, with no stub', () => {
     await expect(page.locator('#segments-body .btn-edit')).toHaveCount(0);
     await expect(page.locator('#segments-body .btn-accept')).toHaveCount(0);
     await expect(page.locator('#btn-done')).toBeHidden();
+  });
+
+  test('an appendix is no chapter: its banner says "hluta", and the next chapter’s says "kafla"', async ({
+    page,
+  }) => {
+    await loginAs(page, 'editor', REFUSED_EDITOR.id, { username: REFUSED_EDITOR.username });
+    await openUnit(page, APPENDIX);
+    await expect(page.locator('#read-only-banner')).toHaveText(APPENDIX_BANNER);
+    await page.locator('#btn-back').click();
+    await page.locator('#chapter-select').selectOption(CHEM.chapter);
+    await page.locator(`.module-card[data-module-id="${CHEM.module}"]`).click();
+    await expect(page.locator('#read-only-banner')).toHaveText(BANNER);
+    await expect(page.locator('#read-only-banner')).toBeVisible();
   });
 
   test('control: an admin on the same unit gets no banner, and the edit actions', async ({
@@ -403,6 +419,37 @@ test.describe('§C307 A1: the page follows mayWrite (an admin, the answer rewrit
       // Allowed by the server either way: they stay.
       await expect(row(rows.ownAcc).locator('[data-action="revokeAcceptance"]')).toHaveCount(1);
       await expect(row(rows.discuss).locator('[data-action="openDiscussion"]')).toHaveCount(1);
+    });
+  }
+
+  // §C307 A1, item 5 ([USER] 2026-12-25): writing the approved text, publishing it and restoring a version are refused
+  // to every reader whose answer says mayWrite false, so their panels are not offered. The version history opens from
+  // the apply panel and goes with it. What the menu holds for reading stays.
+  for (const [what, mayWrite] of [
+    ['read-only: Umsjón offers no panel that writes, and still the chapter’s repetitions', false],
+    ['control: with mayWrite, Umsjón offers them all', true],
+  ]) {
+    test(what, async ({ page }) => {
+      await rewriteUnit(page, FIXTURE, mayWrite);
+      const asked = [];
+      page.on('request', (r) => {
+        if (r.url().endsWith(`${apiOf(FIXTURE)}/apply-status`)) asked.push(r.url());
+      });
+      await openUnit(page, FIXTURE);
+      const menu = await openMenu(page, 'manage');
+      const check = async () => {
+        await expect(menu.locator('#btn-repetition-report')).toBeVisible();
+        for (const id of ['#pipeline-panel', '#apply-panel', '#btn-history']) {
+          await expect(menu.locator(id)).toBeVisible({ visible: mayWrite });
+        }
+      };
+      await check();
+      // The page draws its panels again when the shown role changes (layout.js): no panel comes back then either.
+      await page.locator('#role-preview-select').selectOption('head-editor');
+      await check();
+      await page.locator('#role-preview-select').selectOption('');
+      await check();
+      expect(asked.length > 0).toBe(mayWrite);
     });
   }
 

@@ -25,7 +25,9 @@ function escapeHtml(text) {
 /**
  * Fetch JSON with automatic res.ok check.
  * On success: returns parsed JSON.
- * On error: throws Error with server message or HTTP status.
+ * On error: throws Error with server message or HTTP status. A refusal (403) reads `message` first: it is the
+ * server's Icelandic sentence, and `error` beside it is a code. Every other failure reads `error` first, because
+ * most 500 answers carry the raw exception as `message`.
  * @param {string} url - URL to fetch
  * @param {RequestInit} [options] - fetch options (method, headers, body, etc.)
  * @returns {Promise<any>} Parsed JSON response
@@ -45,7 +47,7 @@ async function fetchJson(url, options) {
     let data;
     try {
       data = await res.json();
-      msg = data.error || data.message || msg;
+      msg = (res.status === 403 ? data.message || data.error : data.error || data.message) || msg;
     } catch {
       /* non-JSON error body */
     }

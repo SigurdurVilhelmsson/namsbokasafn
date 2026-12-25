@@ -141,6 +141,9 @@ test.describe('Fable meaning flag and comparison on m68685', () => {
       'Upphafstexti = vélþýðing yfirfarin af gervigreind · Yfirlesið = mannlegur yfirlestur lokinn · Staðfærð = aðlöguð að Íslandi'
     );
     await expect(page.locator('#preview-track option')).toHaveText(['Upphafstexti', 'Bein þýðing']);
+    await expect(page.locator('#pipeline-track option[value="mt-preview"]')).toHaveText(
+      'Upphafstexti (mt-preview)'
+    );
     // No accept button anywhere in the unit still says MT.
     await expect(page.locator('#segments-body .btn-accept', { hasText: 'MT' })).toHaveCount(0);
   });

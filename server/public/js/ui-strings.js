@@ -304,7 +304,7 @@ const UI = {
 
   // ── Module source labels ────────────────────────────────────
   sourceLabels: {
-    'mt-output': 'MT — vélþýðing',
+    'mt-output': 'Vélþýðing',
     faithful: 'Ritstýrt — bein þýðing',
     localized: 'Staðfærð — aðlöguð að íslensku samhengi',
     fable: 'Upphafstexti, yfirfarinn af gervigreind',
@@ -459,12 +459,31 @@ const UI = {
     'glossary-def': 'Skilgreining',
   },
 
+  // §C307 B7: Heim's button, where the reader was working
+  home: {
+    continueWork: function (chapterLabel, left) {
+      return 'Halda áfram: ' + chapterLabel + ', ' + left + ' eftir';
+    },
+  },
+
   segmentEditor: {
     title: 'Þýðingar',
     noEnglish: 'Engin enska',
+    // §C307 A1: the unit is open for reading only. An appendix is no chapter ([USER] 2026-12-25).
+    readOnly: function (chapter) {
+      return (
+        'Þú getur lesið þennan ' +
+        (Number(chapter) === -1 ? 'hluta' : 'kafla') +
+        ' en ekki breytt honum.'
+      );
+    },
     // The reader's own last "Merkja sem lokið" (register §C222; [USER]-approved 2026-11-17)
     doneTrace: function (when) {
       return 'Merkt sem lokið ' + when;
+    },
+    // IR-24, on the unit and chapter cards and on Heim: the rows with an edit or a confirmation (design three's wording)
+    progress: function (handled, total) {
+      return handled + '/' + total + ' bútar afgreiddir';
     },
     // §C307 B1's toolbar (the handoff's wording): the rows without an edit or a confirmation
     remaining: function (left, total) {
@@ -801,6 +820,7 @@ const UI = {
 
   // ── Module badges ───────────────────────────────────────────
   badges: {
+    mt: 'Vélþýðing',
     pass1Done: 'Yfirlestur 1',
     pass1Missing: 'Vantar yfirlestur 1',
     localized: 'Staðfært',
@@ -809,7 +829,7 @@ const UI = {
   // ── Tooltip strings ─────────────────────────────────────────
   tooltips: {
     sourceTypes:
-      'MT = óyfirfarin vélþýðing · Yfirlesið = mannlegur yfirlestur lokinn · Staðfærð = aðlöguð að Íslandi',
+      'Vélþýðing = óyfirfarin · Yfirlesið = mannlegur yfirlestur lokinn · Staðfærð = aðlöguð að Íslandi',
     otherEditor: 'Annar yfirlesari hefur breytt þessum bút',
     reopenEdit: 'Opna aftur til yfirferðar',
   },

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Framvinda - Námsbókasafn</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/css/common.css">
   <style>
     /* ==========================================================================
@@ -650,7 +651,7 @@
 
         var badges = [
           { key: 'extraction', label: '\u00datdr\u00e1ttur' },
-          { key: 'mtOutput', label: 'MT' },
+          { key: 'mtOutput', label: 'Vélþýðing' },
           { key: 'linguisticReview', label: 'Yfirlestur' },
           { key: 'injection', label: 'Inndr\u00e1ttur' },
           { key: 'rendering', label: 'Birting' },
@@ -662,7 +663,7 @@
             return '<span class="pipe-badge' + (done ? ' done' : '') + '">' +
               (done ? '\u2713 ' : '') + b.label + '</span>';
           }).join('') +
-          (pub.mtPreview && pub.mtPreview.complete ? '<span class="pipe-badge done">\u2713 MT birt</span>' : '') +
+          (pub.mtPreview && pub.mtPreview.complete ? '<span class="pipe-badge done">\u2713 Vélþýðing birt</span>' : '') +
           (pub.faithful && pub.faithful.complete ? '<span class="pipe-badge done">\u2713 Birt</span>' : '') +
         '</div>';
       } catch (e) {

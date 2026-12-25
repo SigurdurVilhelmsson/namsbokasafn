@@ -98,6 +98,12 @@
       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
       <span>Um mig</span>
     </a>
+    <!-- IR-23: the editor guide, in the public repository. No data-paths: it is no page of this site. Shown to those
+         who are signed in, because /feedback draws this menu for everyone. -->
+    <a href="https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/blob/main/docs/editor-guide/README.is.md" class="nav-link" id="nav-guide" target="_blank" rel="noopener" style="display:none">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      <span>Leiðbeiningar</span>
+    </a>
     <a href="/feedback" class="nav-link" data-paths="/feedback">
       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
       <span>Ábendingar</span>
@@ -383,6 +389,12 @@
       navProfile.style.display = effectiveRole ? '' : 'none';
     }
 
+    // The editor guide — the same (IR-23)
+    const navGuide = document.getElementById('nav-guide');
+    if (navGuide) {
+      navGuide.style.display = effectiveRole ? '' : 'none';
+    }
+
     // The admin panel link — the admin role only. /admin is
     // requirePageAuth(ROLES.ADMIN) (routes/views.js), so showing the link to head
     // editors, as the rest of the Stjórnun section is, sent them to a bounce (§C210).
@@ -444,7 +456,14 @@
       select.value = saved;
     }
 
+    // Chromium counts a clicked select as keyboard focus (:focus-visible), and that holds the narrow menu open
+    // (common.css). So a choice made with the mouse gives the focus back; one made with a key keeps it.
+    let byPointer = false;
+    select.addEventListener('pointerdown', () => (byPointer = true));
+    select.addEventListener('keydown', () => (byPointer = false));
+
     select.addEventListener('change', function () {
+      if (byPointer) select.blur();
       const value = select.value;
       if (value) {
         sessionStorage.setItem('rolePreviewOverride', value);

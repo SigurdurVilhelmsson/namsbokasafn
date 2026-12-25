@@ -65,7 +65,7 @@ function refuseOtherBook(res, book) {
   return res.status(403).json({
     error: 'Insufficient permissions',
     code: 'NOT_YOUR_BOOK',
-    message: `The activity log of ${book} is for the people who work on that book`,
+    message: `Virkniskráin er aðeins sýnileg þeim sem vinna við þessa bók (${book}).`,
   });
 }
 

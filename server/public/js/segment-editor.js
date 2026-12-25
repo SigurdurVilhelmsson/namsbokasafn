@@ -38,18 +38,25 @@
    *
    * A repeat is a new notice. IR-18 counts a repeat on the notice already up (data-shown), which nothing draws and the
    * frame does not announce, where an alert answered every failure. So the error notice with the same text goes first,
-   * and the new one is added to the frame, a live region, as a new node. On screen it looks as the one it replaces did:
-   * a second failure shows nothing new. Whether a screen reader reads it again is not measured.
+   * and the new one is added to the frame as a new node, which flashes once (toast-again, common.css): the second
+   * failure shows on screen too. Whether a screen reader reads it again is not measured.
    * @param {string} message
+   * @returns {HTMLElement} the notice
    */
   function showError(message) {
     const frame = document.getElementById('toast-container');
+    let again = false;
     if (frame) {
       for (const shown of frame.querySelectorAll('.toast-error')) {
-        if (shown.firstChild && shown.firstChild.nodeValue === String(message)) shown.remove();
+        if (shown.firstChild && shown.firstChild.nodeValue === String(message)) {
+          shown.remove();
+          again = true;
+        }
       }
     }
-    saveRetry.showToast(message, 'error', true);
+    const notice = saveRetry.showToast(message, 'error', true);
+    if (again) notice.classList.add('toast-again');
+    return notice;
   }
 
   // ================================================================
@@ -59,6 +66,8 @@
   let currentChapter = 0;
   let currentModuleId = '';
   let _loadingModuleId = null; // re-entrancy guard for loadModule()
+  let openedLast = null; // the unit opened last, as book/chapter/unit; it outlives leaving the unit (§C307 A2)
+  let openFailed = null; // the notice of an open that failed, until a unit opens (§C307 A2)
   let moduleData = null;
   /**
    * §C307 A1: whether this reader may write in the open unit, as the unit's answer says (`mayWrite`). The page never
@@ -770,6 +779,15 @@
   }
 
   /**
+   * IR-24: "12/202 bútar afgreiddir" for a unit or a chapter, the numbers the open unit's bar counts by. '' when the
+   * server could not count, and for one with no rows. Shown in plain grey: a row sent back counts as handled too.
+   */
+  function countText({ handled, total }) {
+    const counted = Number.isInteger(handled) && Number.isInteger(total) && total > 0;
+    return counted ? UI.segmentEditor.progress(handled, total) : '';
+  }
+
+  /**
    * §C307 B7: the chapters assigned to the reader, as cards above the two boxes. A card is a link, so it opens its
    * chapter the way a link from Heim does. The names and the order are the chapter box's; a chapter that its book does
    * not offer gets no card. With no chapter assigned, or none readable, the boxes stand alone.
@@ -805,7 +823,7 @@
       document.getElementById('my-chapter-cards').innerHTML = shown
         .map(
           (c) =>
-            `<a class="chapter-card" href="${escapeHtml(c.editorUrl + keepView)}" data-book="${escapeHtml(c.book)}" data-chapter="${escapeHtml(String(c.chapter))}"><span class="chapter-card-name">${escapeHtml(c.name)}</span><span class="chapter-card-book">${escapeHtml(c.bookLabel)}</span></a>`
+            `<a class="chapter-card" href="${escapeHtml(c.editorUrl + keepView)}" data-book="${escapeHtml(c.book)}" data-chapter="${escapeHtml(String(c.chapter))}"><span class="chapter-card-name">${escapeHtml(c.name)}</span><span class="chapter-card-book">${escapeHtml(c.bookLabel)}</span>${countText(c) ? `<span class="chapter-card-count">${escapeHtml(countText(c))}</span>` : ''}</a>`
         )
         .join('');
       markMyChapter();
@@ -862,6 +880,7 @@
           opt.textContent = chapterName(ch);
           chapterSelect.appendChild(opt);
         }
+        chapterSelect.options[0].textContent = UI.common.selectChapter; // it said that the chapters were on their way
       } catch (err) {
         if (run !== chapterListRun) return; // also after a failed request
         console.error('Failed to load chapters:', err);
@@ -875,10 +894,15 @@
     }
   });
 
+  // The newest choice in the chapter box owns the list of units: an earlier choice's answer can come last, and its cards
+  // would stand under the chapter chosen since, whose number they are opened with (loadModule).
+  let unitListRun = 0;
+
   chapterSelect.addEventListener('change', async () => {
     currentChapter = parseInt(chapterSelect.value, 10);
     markMyChapter();
     if (!currentChapter) return;
+    const run = ++unitListRun;
 
     const container = document.getElementById('modules-container');
     container.innerHTML =
@@ -892,6 +916,7 @@
       const data = await fetchJson(`${API_BASE}/${currentBook}/${currentChapter}`, {
         credentials: 'include',
       });
+      if (run !== unitListRun) return; // a later choice owns the list
 
       if (!data.modules || data.modules.length === 0) {
         container.innerHTML = '<p class="text-muted">' + UI.common.noModulesFound + '</p>';
@@ -905,21 +930,27 @@
           // IR-28: the server's name for the unit (lib/unitName), "9.1 Gasþrýstingur", and the unit's heading says
           // the same. It is text that editors change, so it is escaped like everything else here.
           const displayTitle = m.name || m.moduleId;
+          const count = countText(m);
+          // IR-29: a button, so the keyboard opens it too; a button holds only inline elements
           return `
-            <div class="module-card" data-action="loadModule" data-module-id="${escapeHtml(m.moduleId)}" title="${showIds ? escapeHtml(m.moduleId) + ' — ' : ''}Smelltu til að opna">
-              <strong>${escapeHtml(displayTitle)}</strong>
-              <div class="module-badges">
+            <button type="button" class="module-card" data-action="loadModule" data-module-id="${escapeHtml(m.moduleId)}" title="${showIds ? escapeHtml(m.moduleId) + ' — ' : ''}Smelltu til að opna">
+              <span class="module-card-name">
+                <strong>${escapeHtml(displayTitle)}</strong>
+                ${count ? `<span class="module-count">${escapeHtml(count)}</span>` : ''}
+              </span>
+              <span class="module-badges">
                 ${m.hasEnSource ? '<span class="module-badge en">EN</span>' : ''}
-                ${m.hasMtOutput ? '<span class="module-badge mt">MT</span>' : ''}
+                ${m.hasMtOutput ? `<span class="module-badge mt">${escapeHtml(UI.badges.mt)}</span>` : ''}
                 ${m.hasFaithful ? '<span class="module-badge faithful">Ritstýrt</span>' : ''}
                 ${m.hasLocalized ? '<span class="module-badge localized">Staðfært</span>' : ''}
                 ${m.mtFindingCount > 0 ? `<span class="module-badge mt-finding" title="Vélþýðingarskoðun fann ${m.mtFindingCount} bút til skoðunar">&#9888; ${m.mtFindingCount}</span>` : ''}
-              </div>
-            </div>
+              </span>
+            </button>
           `;
         })
         .join('');
     } catch (err) {
+      if (run !== unitListRun) return; // also after a failed request
       container.innerHTML = `<p style="color: var(--error);">Villa: ${escapeHtml(err.message)}</p>`;
     }
   });
@@ -1004,6 +1035,14 @@
     _loadingModuleId = moduleId;
     if (moduleId !== currentModuleId) resetFableComparisons();
     currentModuleId = moduleId;
+    // §C307 A2: the errors up now go when another unit than the last one has opened. One that comes while it is on its
+    // way (the refusal of a save the editor left) stays, and so does every error where the same unit is read again.
+    // The page's first unit clears nothing: what is up by then is the save queue's, about texts from before the load.
+    const opening = `${currentBook}/${currentChapter}/${moduleId}`;
+    const oldErrors =
+      openedLast === null || openedLast === opening
+        ? []
+        : [...document.querySelectorAll('#toast-container .toast-error.toast-lasting')];
 
     // Show loading spinner immediately to prevent double-clicks
     const modulesContainer = document.getElementById('modules-container');
@@ -1045,11 +1084,21 @@
       moduleData = await fetchJson(`${API_BASE}/${currentBook}/${currentChapter}/${moduleId}`, {
         credentials: 'include',
       });
+      for (const notice of oldErrors) notice.remove();
+      if (openFailed) openFailed.remove();
+      openFailed = null;
+      openedLast = opening;
+
+      // IR-25: before the first render, which shows the rows the filter lets through. Not when the same unit is read
+      // again: by then the address may have lost its view, and the filter can be one the reader chose.
+      if (!force) endReviewMode(moduleId);
 
       // §C307 A1: a reader who may not write here reads the unit: the banner, and no edit action. Set before the first
       // render, so the banner is drawn with the rows. Only an answer that says false makes it read-only.
       unitMayWrite = moduleData.mayWrite !== false;
-      document.getElementById('read-only-banner').style.display = unitMayWrite ? 'none' : '';
+      const readOnlyBanner = document.getElementById('read-only-banner');
+      readOnlyBanner.textContent = UI.segmentEditor.readOnly(currentChapter);
+      readOnlyBanner.style.display = unitMayWrite ? 'none' : '';
       document.getElementById('btn-done').style.display = unitMayWrite ? '' : 'none';
 
       // Claim module for cross-tab conflict detection
@@ -1116,7 +1165,7 @@
         err.data &&
         err.data.error === 'FABLE_LAYER_MISSING' &&
         err.data.message;
-      showError(
+      openFailed = showError(
         unrecorded
           ? UI.segmentEditor.openingUnrecorded
           : fableMissing
@@ -2043,6 +2092,8 @@
     metaEl.title = editorLabels().sourceTypes;
     document.querySelector('#preview-track option[value="mt-preview"]').textContent =
       editorLabels().previewStart;
+    document.querySelector('#pipeline-track option[value="mt-preview"]').textContent =
+      `${editorLabels().previewStart} (mt-preview)`;
     renderDoneTrace(moduleData.myLastDoneAt); // register §C222: the reader's own last "Merkja sem lokið"
 
     // Update topbar breadcrumb — human title, not the pipeline module id
@@ -5151,8 +5202,13 @@
   // ================================================================
   document.getElementById('btn-back').addEventListener('click', () => {
     if (!confirmLeaveUnit()) return; // interface audit ED-01: Back asked nothing
+    const fromReviews = isReviewAddressOf(currentModuleId); // read before the unit is left
     clearDraft(); // writes back only the texts refused saves kept, and discards the rest
     leaveModule();
+    if (fromReviews) {
+      returnToReviews();
+      return;
+    }
 
     // Reload module list (otherwise the spinner from loadModule persists)
     // Guard: if no chapter selected, show clean state instead of infinite spinner
@@ -5673,8 +5729,10 @@
     const role = getEffectiveRole();
     // IR-09: not for a role the server's pipeline guard refuses on this book (the unit's answer names them). Read
     // null-safely: the roleVisibilityChanged listener can run after Back, when moduleData is null.
+    // §C307 A1: nor where the reader may not write, which the server refuses here too.
     const refused = (moduleData && moduleData.pipelineRefusedFor) || [];
-    const shown = ['head-editor', 'admin'].includes(role) && !refused.includes(role);
+    const shown =
+      unitMayWrite && ['head-editor', 'admin'].includes(role) && !refused.includes(role);
     const panel = document.getElementById('pipeline-panel');
     panel.style.display = shown ? 'block' : 'none';
   }
@@ -5936,8 +5994,11 @@
     const role = getEffectiveRole();
     // IR-09: the faithful-write hold refuses every role, admins included. On a held book an admin still sees the
     // panel, which shows the hold's text, and no other role does. Null-safe, as showPipelinePanel.
+    // §C307 A1: nor where the reader may not write. The version history, whose restore the server refuses there too,
+    // opens from this panel and goes with it.
     const applyHeld = (moduleData && moduleData.applyHeld) || null;
-    const shown = ['head-editor', 'admin'].includes(role) && !(applyHeld && role !== 'admin');
+    const shown =
+      unitMayWrite && ['head-editor', 'admin'].includes(role) && !(applyHeld && role !== 'admin');
     const panel = document.getElementById('apply-panel');
     panel.style.display = shown ? 'block' : 'none';
     if (shown) {
@@ -6961,6 +7022,47 @@
   // ================================================================
   // INIT
   // ================================================================
+
+  /**
+   * IR-25: is the page's address the one "Yfirlestrar"'s list gives this unit? nameUnitInAddress keeps the view while
+   * the unit is the same, so it still says so when the unit is left.
+   * @param {string} moduleId
+   */
+  function isReviewAddressOf(moduleId) {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('view') === 'reviews' && params.get('module') === moduleId;
+  }
+
+  /**
+   * A unit has been opened: take away what "Yfirlestrar" put on the page for another purpose. The list always goes. The
+   * banner and the filter stay for a unit opened from the list, and for the first unit opened from a chapter card, whose
+   * address carries the view and names no unit yet (§C307 B7).
+   * @param {string} moduleId the unit now open; its address has not been written yet
+   */
+  function endReviewMode(moduleId) {
+    document.getElementById('review-list')?.remove();
+    const banner = document.getElementById('review-mode-banner');
+    if (!banner) return;
+    const params = new URLSearchParams(window.location.search);
+    const fromCard =
+      params.get('view') === 'reviews' && params.has('chapter') && !params.has('module');
+    if (fromCard || isReviewAddressOf(moduleId)) return;
+    banner.remove();
+    document.getElementById('filter-status').value = 'all';
+  }
+
+  /** IR-25: "Til baka" from a unit opened in "Yfirlestrar": that page again, with the list as it is now. */
+  function returnToReviews() {
+    history.replaceState(history.state, '', '/editor?view=reviews');
+    window.navUtils.highlightActiveNav();
+    // No chapter is chosen, as when the page opens. No `change`: it would list the chapter's units.
+    unitListRun++;
+    chapterSelect.value = '';
+    document.getElementById('modules-list').style.display = 'none';
+    markMyChapter();
+    revealMyChapters();
+    renderReviewList();
+  }
 
   /**
    * "Yfirlestrar": the units with edits waiting for a decision, oldest first, each a link that opens the unit

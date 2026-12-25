@@ -10,6 +10,7 @@ const userService = require('../services/userService');
 const bookRegistration = require('../services/bookRegistration');
 const log = require('../lib/logger');
 const { isAlwaysEnforced } = require('../lib/editorScope');
+const { needsRole, needsHeadEditorOf } = require('../lib/refusalTexts');
 // UMD display half of the chapter-label contract: -1 → 'Viðaukar', N → 'Kafli N' (no DB read).
 const chapterLabel = require('../public/js/chapter-label');
 
@@ -35,7 +36,7 @@ function requireRole(minimumRole) {
     if (!hasRole(req.user.role, minimumRole)) {
       return res.status(403).json({
         error: 'Insufficient permissions',
-        message: `This action requires ${minimumRole} role or higher`,
+        message: needsRole(minimumRole),
         yourRole: req.user.role,
         requiredRole: minimumRole,
       });
@@ -82,7 +83,7 @@ function requireHeadEditor(bookParam = 'book') {
 
     return res.status(403).json({
       error: 'Insufficient permissions',
-      message: `Head editor access for ${book} is required`,
+      message: needsHeadEditorOf(book),
       yourRole: req.user.role,
       yourBooks: req.user.books,
     });
@@ -129,7 +130,7 @@ function requireHeadEditorFor(resolveBook) {
     if (!hasRole(req.user.role, ROLES.HEAD_EDITOR)) {
       return res.status(403).json({
         error: 'Insufficient permissions',
-        message: `This action requires ${ROLES.HEAD_EDITOR} role or higher`,
+        message: needsRole(ROLES.HEAD_EDITOR),
         yourRole: req.user.role,
       });
     }
@@ -157,7 +158,7 @@ function requireHeadEditorFor(resolveBook) {
 
     return res.status(403).json({
       error: 'Insufficient permissions',
-      message: `Head editor access for ${book} is required`,
+      message: needsHeadEditorOf(book),
       yourRole: req.user.role,
       yourBooks: req.user.books,
     });
@@ -199,7 +200,7 @@ function requireBookAccessForSection(resolveSectionId) {
     if (!hasRole(req.user.role, ROLES.EDITOR)) {
       return res.status(403).json({
         error: 'Insufficient permissions',
-        message: 'This action requires editor role or higher',
+        message: needsRole(ROLES.EDITOR),
         yourRole: req.user.role,
       });
     }
@@ -280,7 +281,7 @@ function bookAccessVerdict(user, book, chapter) {
       status: 403,
       body: {
         error: 'Insufficient permissions',
-        message: 'This action requires editor role or higher',
+        message: needsRole(ROLES.EDITOR),
         yourRole: user.role,
       },
     };

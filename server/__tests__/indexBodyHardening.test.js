@@ -34,16 +34,18 @@ describe('index.js request-body hardening (§C200)', () => {
 });
 
 describe('index.js static mounts', () => {
-  const staticArgs = [...indexSource.matchAll(/express\.static\(([^)]*)\)/g)].map((m) =>
-    m[1].trim()
-  );
+  // The folder of each mount: its first argument, a path.join(…) included.
+  const staticArgs = [
+    ...indexSource.matchAll(/express\.static\(\s*(path\.join\([^)]*\)|[^,)]*)/g),
+  ].map((m) => m[1].trim());
 
   it('control: the detector finds the public/ mount', () => {
     expect(staticArgs).toContain('publicPath');
   });
 
+  // The fonts' own mount is a folder of public/, there for its cache rule (§C304).
   it('serves nothing statically but public/ (no /downloads over pipeline-output/)', () => {
-    expect(staticArgs).toEqual(['publicPath']);
+    expect(staticArgs).toEqual(["path.join(publicPath, 'fonts')", 'publicPath']);
     expect(indexSource).not.toMatch(/['"`]\/downloads['"`]/);
   });
 });

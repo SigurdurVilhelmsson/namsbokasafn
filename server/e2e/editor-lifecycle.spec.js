@@ -304,10 +304,10 @@ test.describe('Editor lifecycle', () => {
     // Click save
     await editPanel.locator('button.btn-primary').click();
 
-    // Two error notices for the 500 response: IR-18's own, passing, which says it will try again, and since §C307 A2
-    // the editor's own, which was an alert and is now a lasting notice.
+    // One error notice for the 500 response: IR-18's own, passing, which says it will try again. The editor's own, a
+    // lasting one that stayed after the retry had worked, is not shown for a save that will be tried ([USER] 2026-12-25).
     await expect(page.locator('.toast-error:not(.toast-lasting)')).toBeVisible({ timeout: 10000 });
-    await expect(page.locator('.toast-error.toast-lasting')).toBeVisible();
+    await expect(page.locator('.toast-error.toast-lasting')).toHaveCount(0);
 
     // Wait for success toast — appears when a background retry succeeds
     const successToast = page.locator('.toast-success');
@@ -315,6 +315,8 @@ test.describe('Editor lifecycle', () => {
 
     // 2 failures + 1 success = 3 total intercepted POSTs
     expect(failCount).toBeGreaterThanOrEqual(2);
+    // Nothing is left on the page saying that the save failed.
+    await expect(page.locator('.toast-error.toast-lasting')).toHaveCount(0);
   });
 
   // ------------------------------------------------------------------
