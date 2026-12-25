@@ -99,7 +99,7 @@
 - **Production has #1084, #1085 and #1086.** On [USER]'s word the session read one file on the server over ssh, `pipeline-output/.deployed-commit`, and changed nothing. Its `upstream` and its `head` are both `371674930`, #1086's merge and the newest commit on `main`: the deploy pulled all three, and the server had no commit of its own waiting to be pushed.
 - **The content backup is healthy:** at 07:15 UTC `/api/health` is `ok`, every check passing. The last run, at 06:00 and so before the deploy, says "Nothing to commit", which it writes only when nothing is left unpushed. The server is level with `main`, so the next run can push a new edit.
 - **Nothing for the editors to notice.** Since the deploy of 24 December (`9ab27251c`) only files under `books/` and `docs/` changed: chemistry's rendered pages with one CNXML file, the editor guide, and this register. No server code did.
-- **This entry and the one below are local,** on `docs/register-2026-12-25-chemistry-synced`. **Recommended:** merge them with the next code change, since a merge alone would put production behind `main` again.
+- **This entry and the one below are local,** on `docs/register-2026-12-25-chemistry-synced`. **Recommended:** merge them with the next code change, since a merge alone would put production behind `main` again. ✏️ *Merged the same morning on [USER]'s word, as #1087; not deployed. It changes this register alone, so nothing waits on the deploy but the content backup, which cannot push a new edit until then.*
 - **Next:** [USER]: W6, IR-24 and the open points of A1–B7 as before; whether to retake the guide's other seven pictures after W6.
 - **Dashboard:** rolled to this entry (roll iq).
 
