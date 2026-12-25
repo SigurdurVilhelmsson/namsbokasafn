@@ -446,6 +446,10 @@ pre {
   white-space: nowrap;
 }
 
+.nav-link svg {
+  flex-shrink: 0; /* the closed menu (below) is narrower than the word beside the icon */
+}
+
 .nav-link:hover {
   color: var(--text-primary);
   background: var(--bg-hover);
@@ -788,28 +792,31 @@ pre {
 }
 
 /* --- Responsive Sidebar --- */
-@media (max-width: 1279px) {
+/* From 1024 to 1279 px the menu is a strip of icons. It opens over the page under the mouse, and for a key's focus
+   (:focus-visible: a click in it must not hold it open). While it is closed its words are hidden, not cut in the
+   middle; opacity keeps them for a screen reader. */
+@media (min-width: 1024px) and (max-width: 1279px) {
   .sidebar {
     width: var(--sidebar-collapsed);
     overflow: hidden;
   }
 
-  .sidebar:hover {
+  .sidebar-nav {
+    overflow-x: hidden;
+  }
+
+  .sidebar:is(:hover, :has(:focus-visible)) {
     width: var(--sidebar-width);
     box-shadow: 4px 0 24px rgba(0,0,0,0.3);
   }
 
-  .sidebar .sidebar-section-label,
-  .sidebar .sidebar-logo h1 span,
-  .sidebar .sidebar-user span {
-    opacity: 0;
+  .sidebar :is(.nav-link span, .sidebar-logo h1, .sidebar-logo .logo-sub, .sidebar-section-label, .sidebar-user span, .role-preview-wrapper) {
     transition: opacity var(--transition-fast);
   }
 
-  .sidebar:hover .sidebar-section-label,
-  .sidebar:hover .sidebar-logo h1 span,
-  .sidebar:hover .sidebar-user span {
-    opacity: 1;
+  .sidebar:not(:hover, :has(:focus-visible))
+    :is(.nav-link span, .sidebar-logo h1, .sidebar-logo .logo-sub, .sidebar-section-label, .sidebar-user span, .role-preview-wrapper) {
+    opacity: 0;
   }
 
   .content-area {

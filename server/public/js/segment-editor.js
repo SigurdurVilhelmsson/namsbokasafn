@@ -875,10 +875,15 @@
     }
   });
 
+  // The newest choice in the chapter box owns the list of units: an earlier choice's answer can come last, and its cards
+  // would stand under the chapter chosen since, whose number they are opened with (loadModule).
+  let unitListRun = 0;
+
   chapterSelect.addEventListener('change', async () => {
     currentChapter = parseInt(chapterSelect.value, 10);
     markMyChapter();
     if (!currentChapter) return;
+    const run = ++unitListRun;
 
     const container = document.getElementById('modules-container');
     container.innerHTML =
@@ -892,6 +897,7 @@
       const data = await fetchJson(`${API_BASE}/${currentBook}/${currentChapter}`, {
         credentials: 'include',
       });
+      if (run !== unitListRun) return; // a later choice owns the list
 
       if (!data.modules || data.modules.length === 0) {
         container.innerHTML = '<p class="text-muted">' + UI.common.noModulesFound + '</p>';
@@ -920,6 +926,7 @@
         })
         .join('');
     } catch (err) {
+      if (run !== unitListRun) return; // also after a failed request
       container.innerHTML = `<p style="color: var(--error);">Villa: ${escapeHtml(err.message)}</p>`;
     }
   });

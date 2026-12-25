@@ -444,7 +444,14 @@
       select.value = saved;
     }
 
+    // Chromium counts a clicked select as keyboard focus (:focus-visible), and that holds the narrow menu open
+    // (common.css). So a choice made with the mouse gives the focus back; one made with a key keeps it.
+    let byPointer = false;
+    select.addEventListener('pointerdown', () => (byPointer = true));
+    select.addEventListener('keydown', () => (byPointer = false));
+
     select.addEventListener('change', function () {
+      if (byPointer) select.blur();
       const value = select.value;
       if (value) {
         sessionStorage.setItem('rolePreviewOverride', value);
