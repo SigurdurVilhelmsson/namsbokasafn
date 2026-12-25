@@ -93,12 +93,22 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-25, about 17:36 UTC (the Orðasafn picture retaken as well, so all nine guide pictures match the live pages; the note's wording approved; not pushed) — RECORDS ONE RULING
+
+- **Ruled by [USER] on 2026-12-25:** "The new note is approved. Yes, retake 06-terminology.png on docs/guide-pictures-2026-12-25 so it shows the current menu with "Leiðbeiningar", update the note's dates in both guides, record it in the register and the dashboard, and commit locally without pushing."
+- **Done, `5ecb02edd`,** on top of `bf06aca39` on `docs/guide-pictures-2026-12-25`: the picture, taken with the script of 24 December on `91a88c1d2`, and the note's dates. The note now says the login page was retaken on 24 December and the other eight on 25 December. That changed the first sentence's grammar in Icelandic ("myndin … var tekin aftur"), and nothing else in it.
+- **All nine pictures now match the pages production runs.** The login picture was taken again in the same run and is byte for byte the committed one.
+- **Seen in Orðasafn's "Uppruni" list, not changed:** "Efnafræðifélag Íslands" stands there twice, for two different source codes, and one choice is the bare code "mined-postedit". The filter itself still does nothing (TE-08's first defect, §C220), so these belong with that fix, after the freeze PR.
+- **This entry is local,** on `docs/register-2026-12-25-w6-deployed`, above the 17:20 one.
+- **Next:** [USER]: when the faults are to be fixed (the 17:20 entry's four, and these); the word to push both branches, open the PRs and merge, best with the next change that needs a deploy. The rest as in the 17:05 entry.
+- **Dashboard:** rolled to this entry (roll iy).
+
 ### ⏭ 2026-12-25, about 17:20 UTC (the editor guide's other seven pictures retaken on a local branch, as the pages are since the deploy; four small faults seen in them; not pushed) — RECORDS NO RULING
 
 - **Asked by [USER] on 2026-12-25:** "Retake the editor guide's other seven pictures so they show the pages as they are now, on a new local branch from main. Record it in the register and the dashboard, and commit locally without pushing."
 - **Done, `bf06aca39` on `docs/guide-pictures-2026-12-25`,** on `main` at `91a88c1d2`, the commit production runs: 02 to 05 and 07 to 09. They show what §C307 and W6's list changed: "Halda áfram", the chapter with its count, "Upphafstexti" on the unit cards, the buttons on the row the pointer is on, "Leiðbeiningar" in the menu. The note at the top of both guides now gives the two dates.
 - **How:** as on 24 December: 1280 × 800, a local server on a throwaway database, a test editor who holds chapter 1, and a test head editor for Staðfærsla. Two rows were confirmed and one edit saved through the page itself. No page error, no failed request, and no request to another address.
-- **Compared with today's pages too:** the login picture of 24 December is the same, pixel for pixel. **The Orðasafn picture of 24 December is out of date again:** its menu lacks "Leiðbeiningar", which #1088 added the day after. It was not among the seven, so it is left as it is.
+- **Compared with today's pages too:** the login picture of 24 December is the same, pixel for pixel. **The Orðasafn picture of 24 December is out of date again:** its menu lacks "Leiðbeiningar", which #1088 added the day after. It was not among the seven, so it is left as it is. ✏️ *Retaken the same day → ⏭ 2026-12-25, about 17:36 UTC.*
 - **Seen in the pictures, not changed:**
   - **PR-01 is still there, checked now:** with one edit in discussion, Framvinda's "Þarfnast skoðunar" shows two lines and the number 2.
   - The first of those lines says "1 breytingar í umræðu"; one is "1 breyting".
@@ -106,7 +116,7 @@
   - Staðfærsla lists the units by their English titles, and the first as "chapter-metadata", where Þýðingar has the Icelandic titles and "Lýsigögn kafla".
 - **None of the four is on a page the study times.** By the wide rule a fix still counts against the freeze until the freeze PR merges, and today's calibration and deploy would be due again. **Recommended:** after the freeze PR, with IR-27 and IA-10 (the 08:25 entry's list).
 - **This entry is local,** on `docs/register-2026-12-25-w6-deployed`, above the deploy's.
-- **Next:** [USER]: whether to retake the Orðasafn picture as well; when the four faults are to be fixed; the word to push both branches, open the PRs and merge. The rest as in the entry below.
+- **Next:** [USER]: whether to retake the Orðasafn picture as well; when the four faults are to be fixed; the word to push both branches, open the PRs and merge. The rest as in the entry below. ✏️ *Retaken the same day → ⏭ 2026-12-25, about 17:36 UTC.*
 - **Dashboard:** rolled to this entry (roll ix).
 
 ### ⏭ 2026-12-25, about 17:05 UTC (Ritstjóri deployed by [USER], with #1088, #1089 and #1090: the whole 6 January list is live; the calibration passes on the deployed commit; the content backup is healthy) — RECORDS NO RULING
