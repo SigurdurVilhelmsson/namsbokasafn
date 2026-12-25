@@ -93,6 +93,17 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-25, about 16:20 UTC (the approved wordings go to `main` on [USER]'s word as #1090; not deployed) — RECORDS A RULING AND A MERGE; NO DEPLOY OF ITS OWN
+
+- **Asked by [USER] on 2026-12-25:** "The guide sentence is approved. Yes, push fix/w6-wordings-approved, open one PR for the code and the register together, and merge it into main once CI is green. Don't deploy."
+- **Ruled:** the guide's sentence on the chemistry cards, "Í efnafræði stendur **Upphafstexti**: gervigreind hefur farið yfir vélþýðinguna", is approved. With it, every wording of the 6 January list is.
+- **#1090** holds the code and the entry below (`2d905431f`, `45011fc58`) and this entry, which is why the entry cannot name its own merge commit. On `main`, it is the merge that brought it.
+- **Not deployed.** Production stays behind `main`, as #1088 already left it: its content backup cannot push a new edit to GitHub until the deploy, and the edits stay on the server.
+- **Next:**
+  - Claude: the calibration on `main`, before the deploy.
+  - [USER]: the deploy, by 6 January, which brings #1088 and #1090 together. The dates to the editors, the reply to the lawyer, G1.18, D13 and SD5 as before.
+- **Dashboard:** rolled to this entry (roll iv).
+
 ### ⏭ 2026-12-25, about 16:00 UTC (the 6 January list's wordings are approved with two changes, and both are built on a local branch; not pushed) — RECORDS A RULING
 
 - **[USER]'s ruling, 25 December,** on the list of every new text from the 6 January list (#1088), numbered 1 to 17 and given in the session with where each stands and what it replaced: "Yes, I approve the list with those two changes: "Upphafstexti" on the unit cards in chemistry, and no "(efnafraedi-2e)" in the refusals."
@@ -108,12 +119,12 @@
   - The unit list says which units start from the AI-reviewed text (`hasFable`), from the book's served layer and the file itself, and the card reads it.
   - Three texts lose the slug: the two above and the log's "Virkniskráin er aðeins sýnileg þeim sem vinna við þessa bók."
   - The census of refusals now also fails on any 403 text that names a book by its slug.
-  - Both guides say what the card says in chemistry. Those two sentences are Claude's and were not on the list: "Í efnafræði stendur **Upphafstexti**: gervigreind hefur farið yfir vélþýðinguna", and the same in English.
+  - Both guides say what the card says in chemistry. Those two sentences are Claude's and were not on the list: "Í efnafræði stendur **Upphafstexti**: gervigreind hefur farið yfir vélþýðinguna", and the same in English. ✏️ *Approved by [USER] the same day → the entry above.*
 - **Checks on `2d905431f`:** lint, the format check, `docs:check`, the full browser suite (1,238 passed, 1 skipped) and the B1 calibration (16 of 16) pass. In the full `npm test` 17,239 tests passed and one ran into its own 90-second limit (`duplicate-id-survivor-corpus`, 106 seconds) while another session's browser suite loaded the machine; alone, on a free machine, its file passes 3 of 3. A first browser run failed on one test, which passed its 30-second limit while a page was loading (`served-base-client.spec.js:567`, "Endurstilla"), and so 35 tests of the suite's second group did not run. The count above is the whole suite, run again. That test's four variants took 18 to 31 seconds in the first run and 10 to 12 in the second, so the machine was slower during the first; what slowed it was not measured. Six faults planted in the new code were all caught.
 - **Seen, not changed:** in Bækur, a unit's row in the chapter panel still says "Vélþýðing" in chemistry too, and so does Framvinda's "Vélþýðing birt". The approval covers the unit cards. Texts that are not refusals can also still name a book by its slug: `server/services/notifications.js` (a new role, an assignment, a finished stage), the digest's line on units waiting for review (`teamDigestService.js`), and "Ógild bók: …" with some job and log lines in `server/routes/`. Which of them an editor gets to see was not checked.
 - **This entry is on the same branch as the code,** so one PR carries both.
 - **Next:**
-  - [USER]: the word to push this branch, open the PR and merge. Then the calibration on `main` and the deploy, by 6 January, which brings #1088 and this together. The dates to the editors, the reply to the lawyer, G1.18, D13 and SD5 as before.
+  - [USER]: the word to push this branch, open the PR and merge. ✏️ *Given the same day → the entry above.* Then the calibration on `main` and the deploy, by 6 January, which brings #1088 and this together. The dates to the editors, the reply to the lawyer, G1.18, D13 and SD5 as before.
   - Claude: nothing of the list is left to build.
 - **Dashboard:** rolled to this entry (roll iu).
 
