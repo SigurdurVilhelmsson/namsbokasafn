@@ -154,6 +154,7 @@ describe('the Framvinda timeline (GET /api/status/activity/timeline)', () => {
       const r = await get(reader, `/api/status/activity/timeline?book=${OTHER}`);
       expect(r.status).toBe(403);
       expect(r.body.code).toBe('NOT_YOUR_BOOK');
+      expect(r.body.message).toBe('Virkniskráin er aðeins sýnileg þeim sem vinna við þessa bók.');
       expect(JSON.stringify(r.body)).not.toContain('Skrifari-Annar');
     }
   );

@@ -127,7 +127,7 @@ The segment editor (**Þýðingar**) is where you will spend most of your time. 
 Each module card shows status badges, such as:
 
 - **EN** — English source segments exist
-- **Vélþýðing** — The module has been machine-translated
+- **Vélþýðing** — The module has been machine-translated. In chemistry it says **Upphafstexti** (starting text): an AI has reviewed the machine translation
 - **Ritstýrt** / **Staðfært** — The module has been edited / localized
 - **⚠ N** — The automatic machine-translation check flagged N segments (not shown on a module whose starting text an AI has reviewed)
 

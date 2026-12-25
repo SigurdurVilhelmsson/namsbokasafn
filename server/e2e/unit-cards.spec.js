@@ -121,7 +121,7 @@ test('at 390 px the badges stand clear of the name and the count, inside the car
         '10.4 Fasarit og yfirborðsspenna';
       /** @type {HTMLElement} */ (el.querySelector('.module-badges')).innerHTML = [
         'EN',
-        'Vélþýðing',
+        'Upphafstexti',
         'Ritstýrt',
         'Staðfært',
         '⚠ 12',
@@ -146,4 +146,19 @@ test('the machine translation’s badge says "Vélþýðing"', async ({ page }) 
   expect(await badge.count()).toBeGreaterThan(0);
   await expect(badge.first()).toHaveText('Vélþýðing');
   expect(await page.locator('#modules-container').innerText()).not.toMatch(/\bMT\b/);
+});
+
+// The unit itself says "Upphafstexti, yfirfarinn af gervigreind" (fable-flag.spec.js). The list opens no unit.
+test('in chemistry the badge says "Upphafstexti", the word the open unit uses ([USER] 2026-12-25)', async ({
+  page,
+}) => {
+  await loginAs(page, 'admin');
+  await page.goto('/editor?book=efnafraedi-2e&chapter=2');
+  await expect(cards(page).first()).toBeVisible({ timeout: 15000 });
+  const count = await cards(page).count();
+  expect(count).toBeGreaterThan(1); // control
+  await expect(page.locator('.module-card .module-badge.mt')).toHaveText(
+    Array(count).fill('Upphafstexti')
+  );
+  await expect(page.locator('#modules-container')).not.toContainText('Vélþýðing');
 });

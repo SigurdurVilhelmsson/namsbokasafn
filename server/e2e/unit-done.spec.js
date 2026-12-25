@@ -134,7 +134,7 @@ test.describe('Merkja sem lokið (§C222)', () => {
     await loginAs(page, 'admin', 50900 + RUN);
     await openModule(page);
     const asked = answerDialogs(page, true);
-    const REASON = `Þér hefur ekki verið úthlutað þessum hluta bókarinnar (Kafli 1, ${BOOK}).`;
+    const REASON = 'Þér hefur ekki verið úthlutað þessum hluta bókarinnar (Kafli 1).';
     let answer = { status: 403, body: { error: 'Chapter access denied', message: REASON } };
     await page.route(`**${MODULE_URL}/done`, (route) =>
       route.fulfill({

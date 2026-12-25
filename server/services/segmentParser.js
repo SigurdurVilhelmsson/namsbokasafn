@@ -471,7 +471,7 @@ function getLocalizedMtime(book, chapter, moduleId) {
  *
  * @param {string} book - Book slug
  * @param {number} chapter - Chapter number
- * @returns {Array<{moduleId: string, hasEnSource: boolean, hasMtOutput: boolean, hasFaithful: boolean, hasLocalized: boolean}>}
+ * @returns {Array<{moduleId: string, hasEnSource: boolean, hasMtOutput: boolean, hasFable: boolean, hasFaithful: boolean, hasLocalized: boolean, mtFindingCount: number}>}
  */
 /**
  * List chapters available for a given book by scanning the 02-for-mt directory.
@@ -528,6 +528,8 @@ function listChapterModules(book, chapter) {
       moduleId,
       hasEnSource: true,
       hasMtOutput: fs.existsSync(path.join(mtDir, `${moduleId}-segments.is.md`)),
+      // The text an editor of this book starts from is the AI-reviewed one: the card says so, as the open unit does.
+      hasFable: fableServed && fs.existsSync(getModulePaths(book, chapter, moduleId).fable),
       hasFaithful,
       hasLocalized: fs.existsSync(path.join(localizedDir, `${moduleId}-segments.is.md`)),
       // Counted against the track this module is actually edited on, mirroring

@@ -22,7 +22,7 @@ const activityLog = require('../services/activityLog');
 const { requireAuth } = require('../middleware/requireAuth');
 const { requireRole, requireHeadEditor, ROLES } = require('../middleware/requireRole');
 const { mayReadLogOf, refuseOtherBook } = require('../lib/activityScope');
-const { needsHeadEditorOf } = require('../lib/refusalTexts');
+const { NEEDS_HEAD_EDITOR_OF_BOOK } = require('../lib/refusalTexts');
 
 /**
  * GET /api/activity?book=&chapter=&type=&user=
@@ -39,7 +39,7 @@ router.get('/', requireAuth, requireRole(ROLES.HEAD_EDITOR), (req, res) => {
         error: 'Insufficient permissions',
         message:
           typeof book === 'string' && book
-            ? needsHeadEditorOf(book)
+            ? NEEDS_HEAD_EDITOR_OF_BOOK
             : 'Tilgreindu bók þar sem þú ert aðalritstjóri (?book=).',
         yourRole: req.user.role,
         yourBooks: req.user.books,
@@ -139,7 +139,7 @@ router.get(
     const { limit } = req.query;
 
     if (!mayReadLogOf(req.user, book)) {
-      return refuseOtherBook(res, book);
+      return refuseOtherBook(res);
     }
 
     try {

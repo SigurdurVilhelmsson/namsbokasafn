@@ -821,6 +821,7 @@ const UI = {
   // ── Module badges ───────────────────────────────────────────
   badges: {
     mt: 'Vélþýðing',
+    fable: 'Upphafstexti', // in a book whose editors start from the AI-reviewed text ([USER] 2026-12-25)
     pass1Done: 'Yfirlestur 1',
     pass1Missing: 'Vantar yfirlestur 1',
     localized: 'Staðfært',

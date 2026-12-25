@@ -940,7 +940,7 @@
               </span>
               <span class="module-badges">
                 ${m.hasEnSource ? '<span class="module-badge en">EN</span>' : ''}
-                ${m.hasMtOutput ? `<span class="module-badge mt">${escapeHtml(UI.badges.mt)}</span>` : ''}
+                ${m.hasMtOutput ? `<span class="module-badge mt">${escapeHtml(m.hasFable ? UI.badges.fable : UI.badges.mt)}</span>` : ''}
                 ${m.hasFaithful ? '<span class="module-badge faithful">Ritstýrt</span>' : ''}
                 ${m.hasLocalized ? '<span class="module-badge localized">Staðfært</span>' : ''}
                 ${m.mtFindingCount > 0 ? `<span class="module-badge mt-finding" title="Vélþýðingarskoðun fann ${m.mtFindingCount} bút til skoðunar">&#9888; ${m.mtFindingCount}</span>` : ''}

@@ -383,7 +383,7 @@ router.get('/activity/timeline', requireAuth, requireRole(ROLES.EDITOR), (req, r
 
   const readable = readableLogBooks(req.user);
   if (book && readable !== null && !readable.includes(book)) {
-    return refuseOtherBook(res, book);
+    return refuseOtherBook(res);
   }
 
   try {

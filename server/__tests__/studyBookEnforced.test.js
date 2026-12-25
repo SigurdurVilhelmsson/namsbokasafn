@@ -254,13 +254,13 @@ describe('requireBookAccess, chapter-denied refusal', () => {
     expect(out.status).toBe(403);
     expect(out.body.error).toBe('Chapter access denied');
     expect(out.body.message).toBe(
-      `Þér hefur ekki verið úthlutað þessum hluta bókarinnar (Kafli 3, ${CHEM}).`
+      'Þér hefur ekki verið úthlutað þessum hluta bókarinnar (Kafli 3).'
     );
   });
 
   it('the appendices chapter reads as "Viðaukar", never "-1"', () => {
     const msg = deny('-1').body.message;
-    expect(msg).toBe(`Þér hefur ekki verið úthlutað þessum hluta bókarinnar (Viðaukar, ${CHEM}).`);
+    expect(msg).toBe('Þér hefur ekki verið úthlutað þessum hluta bókarinnar (Viðaukar).');
     expect(msg).not.toContain('-1');
   });
 });
