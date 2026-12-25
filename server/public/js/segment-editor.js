@@ -1096,7 +1096,9 @@
       // §C307 A1: a reader who may not write here reads the unit: the banner, and no edit action. Set before the first
       // render, so the banner is drawn with the rows. Only an answer that says false makes it read-only.
       unitMayWrite = moduleData.mayWrite !== false;
-      document.getElementById('read-only-banner').style.display = unitMayWrite ? 'none' : '';
+      const readOnlyBanner = document.getElementById('read-only-banner');
+      readOnlyBanner.textContent = UI.segmentEditor.readOnly(currentChapter);
+      readOnlyBanner.style.display = unitMayWrite ? 'none' : '';
       document.getElementById('btn-done').style.display = unitMayWrite ? '' : 'none';
 
       // Claim module for cross-tab conflict detection
@@ -5727,8 +5729,10 @@
     const role = getEffectiveRole();
     // IR-09: not for a role the server's pipeline guard refuses on this book (the unit's answer names them). Read
     // null-safely: the roleVisibilityChanged listener can run after Back, when moduleData is null.
+    // §C307 A1: nor where the reader may not write, which the server refuses here too.
     const refused = (moduleData && moduleData.pipelineRefusedFor) || [];
-    const shown = ['head-editor', 'admin'].includes(role) && !refused.includes(role);
+    const shown =
+      unitMayWrite && ['head-editor', 'admin'].includes(role) && !refused.includes(role);
     const panel = document.getElementById('pipeline-panel');
     panel.style.display = shown ? 'block' : 'none';
   }
@@ -5990,8 +5994,11 @@
     const role = getEffectiveRole();
     // IR-09: the faithful-write hold refuses every role, admins included. On a held book an admin still sees the
     // panel, which shows the hold's text, and no other role does. Null-safe, as showPipelinePanel.
+    // §C307 A1: nor where the reader may not write. The version history, whose restore the server refuses there too,
+    // opens from this panel and goes with it.
     const applyHeld = (moduleData && moduleData.applyHeld) || null;
-    const shown = ['head-editor', 'admin'].includes(role) && !(applyHeld && role !== 'admin');
+    const shown =
+      unitMayWrite && ['head-editor', 'admin'].includes(role) && !(applyHeld && role !== 'admin');
     const panel = document.getElementById('apply-panel');
     panel.style.display = shown ? 'block' : 'none';
     if (shown) {

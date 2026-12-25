@@ -469,6 +469,14 @@ const UI = {
   segmentEditor: {
     title: 'Þýðingar',
     noEnglish: 'Engin enska',
+    // §C307 A1: the unit is open for reading only. An appendix is no chapter ([USER] 2026-12-25).
+    readOnly: function (chapter) {
+      return (
+        'Þú getur lesið þennan ' +
+        (Number(chapter) === -1 ? 'hluta' : 'kafla') +
+        ' en ekki breytt honum.'
+      );
+    },
     // The reader's own last "Merkja sem lokið" (register §C222; [USER]-approved 2026-11-17)
     doneTrace: function (when) {
       return 'Merkt sem lokið ' + when;
