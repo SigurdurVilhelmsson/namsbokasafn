@@ -57,6 +57,11 @@ MIT grant above and are not sublicensed by it. *(No count is given here: derive
 it with `git ls-files -z 'books/*/media/*.svg' | xargs -0 grep -la "font-family:'FigIS'" | wc -l`;
 it moves whenever a figure is published.)*
 
+**`server/public/fonts/` holds the editorial server's webfonts**: Libre Baskerville,
+Source Sans 3 and JetBrains Mono, under the SIL Open Font License 1.1, as Google Fonts
+serves them and unmodified. The licence text and the copyright notices are in
+`server/public/fonts/OFL.txt`. The server's AGPL grant does not cover them either.
+
 **Older rendered copies under `books/*/05-publication/` may embed the same
 typeface in an earlier form.** They were rendered before the rule above. Some
 embed a woff2 subset of Liberation Sans 2.1.5 that keeps the font's original
