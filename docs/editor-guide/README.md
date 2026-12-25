@@ -104,6 +104,7 @@ The sidebar on the left is your main navigation. The sections visible depend on 
 **At the bottom:**
 
 - **Um mig** (About me) — Your profile, and a button that switches between light and dark mode
+- **Leiðbeiningar** (Guide) — This guide
 - **Ábendingar** (Feedback) — Submit feedback about translations
 
 ---

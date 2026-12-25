@@ -871,6 +871,7 @@
           opt.textContent = chapterName(ch);
           chapterSelect.appendChild(opt);
         }
+        chapterSelect.options[0].textContent = UI.common.selectChapter; // it said that the chapters were on their way
       } catch (err) {
         if (run !== chapterListRun) return; // also after a failed request
         console.error('Failed to load chapters:', err);
@@ -1066,6 +1067,10 @@
       moduleData = await fetchJson(`${API_BASE}/${currentBook}/${currentChapter}/${moduleId}`, {
         credentials: 'include',
       });
+
+      // IR-25: before the first render, which shows the rows the filter lets through. Not when the same unit is read
+      // again: by then the address may have lost its view, and the filter can be one the reader chose.
+      if (!force) endReviewMode(moduleId);
 
       // §C307 A1: a reader who may not write here reads the unit: the banner, and no edit action. Set before the first
       // render, so the banner is drawn with the rows. Only an answer that says false makes it read-only.
@@ -5174,8 +5179,13 @@
   // ================================================================
   document.getElementById('btn-back').addEventListener('click', () => {
     if (!confirmLeaveUnit()) return; // interface audit ED-01: Back asked nothing
+    const fromReviews = isReviewAddressOf(currentModuleId); // read before the unit is left
     clearDraft(); // writes back only the texts refused saves kept, and discards the rest
     leaveModule();
+    if (fromReviews) {
+      returnToReviews();
+      return;
+    }
 
     // Reload module list (otherwise the spinner from loadModule persists)
     // Guard: if no chapter selected, show clean state instead of infinite spinner
@@ -6984,6 +6994,47 @@
   // ================================================================
   // INIT
   // ================================================================
+
+  /**
+   * IR-25: is the page's address the one "Yfirlestrar"'s list gives this unit? nameUnitInAddress keeps the view while
+   * the unit is the same, so it still says so when the unit is left.
+   * @param {string} moduleId
+   */
+  function isReviewAddressOf(moduleId) {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('view') === 'reviews' && params.get('module') === moduleId;
+  }
+
+  /**
+   * A unit has been opened: take away what "Yfirlestrar" put on the page for another purpose. The list always goes. The
+   * banner and the filter stay for a unit opened from the list, and for the first unit opened from a chapter card, whose
+   * address carries the view and names no unit yet (§C307 B7).
+   * @param {string} moduleId the unit now open; its address has not been written yet
+   */
+  function endReviewMode(moduleId) {
+    document.getElementById('review-list')?.remove();
+    const banner = document.getElementById('review-mode-banner');
+    if (!banner) return;
+    const params = new URLSearchParams(window.location.search);
+    const fromCard =
+      params.get('view') === 'reviews' && params.has('chapter') && !params.has('module');
+    if (fromCard || isReviewAddressOf(moduleId)) return;
+    banner.remove();
+    document.getElementById('filter-status').value = 'all';
+  }
+
+  /** IR-25: "Til baka" from a unit opened in "Yfirlestrar": that page again, with the list as it is now. */
+  function returnToReviews() {
+    history.replaceState(history.state, '', '/editor?view=reviews');
+    window.navUtils.highlightActiveNav();
+    // No chapter is chosen, as when the page opens. No `change`: it would list the chapter's units.
+    unitListRun++;
+    chapterSelect.value = '';
+    document.getElementById('modules-list').style.display = 'none';
+    markMyChapter();
+    revealMyChapters();
+    renderReviewList();
+  }
 
   /**
    * "Yfirlestrar": the units with edits waiting for a decision, oldest first, each a link that opens the unit

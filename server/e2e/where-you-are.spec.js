@@ -225,11 +225,13 @@ test.describe('IR-15: a reload brings back the unit you were in', () => {
       segment,
     ]);
 
+    // "Til baka" from a review is back on its list, at the list's own address (§C307 IR-25).
     await page.locator('#btn-back').click();
+    await expect(page.locator('#review-list')).toBeVisible({ timeout: 10000 });
+    await page.locator('#book-select').selectOption(BOOK);
+    await page.locator('#chapter-select').selectOption('1');
     const card = page.locator('.module-card[data-module-id="m68667"]');
     await expect(card).toBeVisible({ timeout: 10000 });
-    // Leaving does not touch the address (never in leaveModule).
-    expect(new URL(page.url()).searchParams.get('module')).toBe('m68664');
     const background = backgroundLoads(page, '1', 'm68667');
     await card.click();
     await expect(page.locator('#segments-body tr').first()).toBeVisible({ timeout: 10000 });
@@ -241,5 +243,24 @@ test.describe('IR-15: a reload brings back the unit you were in', () => {
       'm68667',
     ]);
     expect([params.get('view'), params.get('segment')]).toEqual([null, null]);
+  });
+
+  test('leaving a unit for its chapter does not touch the address, and the next unit drops the segment', async ({
+    page,
+  }) => {
+    const data = await (await page.request.get(moduleUrl('1', 'm68664'))).json();
+    await openByLink(page, `${unitLink('1', 'm68664')}&segment=${data.segments[2].segmentId}`);
+    const before = page.url();
+    expect(new URL(before).searchParams.get('segment')).toBe(data.segments[2].segmentId);
+    await page.locator('#btn-back').click();
+    const card = page.locator('.module-card[data-module-id="m68667"]');
+    await expect(card).toBeVisible({ timeout: 10000 });
+    expect(page.url()).toBe(before);
+    const background = backgroundLoads(page, '1', 'm68667');
+    await card.click();
+    await expect(page.locator('#segments-body tr').first()).toBeVisible({ timeout: 10000 });
+    await background;
+    const params = new URL(page.url()).searchParams;
+    expect([params.get('module'), params.get('segment')]).toEqual(['m68667', null]);
   });
 });

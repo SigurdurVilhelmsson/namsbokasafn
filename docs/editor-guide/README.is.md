@@ -104,6 +104,7 @@ Stikan vinstra megin er aðalleiðsögnin þín. Hlutar sem sjást fara eftir hl
 **Neðst:**
 
 - **Um mig** — Prófíllinn þinn, og hnappur sem skiptir á milli ljóss og dökks útlits
+- **Leiðbeiningar** — Þessar leiðbeiningar
 - **Ábendingar** — Sendu inn ábendingar um þýðingar
 
 ---
