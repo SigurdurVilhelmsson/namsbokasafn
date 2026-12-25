@@ -93,6 +93,34 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-25, about 08:25 UTC (W6 ruled: the last editor change is Wednesday 6 January 2027, and the editors start on Monday 18 January, provisionally; the last list of changes to the editors' pages is ruled with it; #1087's deploy checked) — RECORDS A RULING
+
+- **[USER]'s ruling, 25 December:** "Yes, 6 January as the last editor change and 18 January as the provisional start, with answers 1–10 as recommended." The questions and recommendations were given in the session; each is written out below.
+- **W6 is ruled:**
+  - **The last editor change: Wednesday 6 January 2027.** From then until the study ends, the timed pages take only bug fixes and dated interventions (§C305).
+  - **The editors' start: Monday 18 January 2027, provisional.** It is confirmed, or moved, on 11 January. It holds only if the lawyer's answer on the consent text is in by about 8 January.
+  - **This changes W1 (b) in one point:** the two dates no longer move together. If the start moves, 6 January stays.
+  - **The steps between:** 6 January, the calibration on `main` and the deploy; then [USER]'s stopwatch check, the freeze PR and the OSF registration; then the consent text listed, a second deploy, the editors' consent, and the chapters assigned.
+- **The ten answers, all as recommended:**
+  1. **IR-24 is built,** with Heim's "Halda áfram" button (B7's other half). `feat/ir24-counts` (`7fa029eb8`) conflicts with `main`, so it is rebuilt.
+  2. **Errors in the page (A2's items 2, 3, 5 and 6):** the notice flashes when the same error comes again; a save that will be tried again leaves its message to IR-18's notice, and the editor's own error shows only when the save has finally failed; errors are cleared when another unit is opened; and an error interrupts a screen reader. A row's errors beside the row (item 4): after the study.
+  3. **The server's refusals in Icelandic, and `fetchJson` reading `message` first** (A2's item 7). It is the first to drop if time runs short.
+  4. **A reader who may not write (A1's items 2, 4 and 5):** the apply and pipeline panels and the version history's restore are hidden when the server would refuse them. Revoking one's own acceptance and answering a discussion stay. In the appendices the banner says "Þú getur lesið þennan hluta en ekki breytt honum."
+  5. **"MT" becomes "Vélþýðing"** where A5 left it (A5/B6's item 2): the cards' badge, the source label, Ferill's list and Framvinda.
+  6. **§C300's F1 is fixed:** the editor preview gets the book's equation texts, so an editor sees the words readers get. F3, F4 and F5 are not part of it.
+  7. **§C304: the webfonts and a favicon are served by Ritstjóri itself.**
+  8. **After the study:** the editor-note branch, the flag count on the unit cards (its tooltip), "Skoða sem" (IA-11) and Pass 2's older faults.
+  9. **Phase C is no-go before launch, and comes after the study** (W5's (a)).
+  10. **Every other open point of A1 to B7 stays as built.** The two protocol notes (A1's item 1, A2's item 1) go into the freeze PR.
+- **Also built now, already ruled or a bug:** IR-25 ("Til baka" from a review returns to the list of reviews), IR-23 (the guide in the menu), the unit cards opened by keyboard (IR-29), and two bugs: a quick second choice in the chapter box can leave the first chapter's units listed (B7's entry), and at 1024 px the menu is cut to 56 px (B1's entry).
+- **May come after the freeze PR, because no timed page changes:** Heim's management part (IR-27), three filters without a name in Úthlutanir and Orðasafn (IA-10), and Framvinda listing one discussion twice (PR-01, not checked again).
+- **Not part of this ruling, still [USER]'s:** the 83 old concordance rows (G1.18; recommended: delete them), who reviews chapters 1 and 2 (D13), and whether acceptance stays per segment (SD5; recommended: yes).
+- **#1087's deploy, checked at 08:06 UTC:** [USER] ran `./scripts/deploy.sh`. The server's `pipeline-output/.deployed-commit` says `311a9e8fa` for both `upstream` and `head`, the newest commit on `main`. `/api/health` is `ok`, every check passing. The content backup of 08:00 had nothing to commit.
+- **Next:**
+  - Claude: build the list above, test-first, on local branches from `main`, with the full unit and browser suites. Not pushed.
+  - [USER]: tell the editors the dates; send the reply to the lawyer; the Paris buckets and the log limits; the three questions above; the guide's other seven pictures, after 6 January.
+- **Dashboard:** rolled to this entry (roll ir).
+
 ### ⏭ 2026-12-25, about 07:16 UTC (Ritstjóri deployed by [USER], with #1084, #1085 and #1086; the server's own deploy file confirms the commit; the content backup is healthy) — RECORDS NO RULING
 
 - **Done by [USER], reported at about 07:15 UTC:** `./scripts/deploy.sh`.
@@ -1277,7 +1305,7 @@
 - **[USER]'s rulings, 20 December:** "W1 to W5: all as recommended." Each question, with its options, is in §C307.
   - **W1 (b):** the last editor change and the start of the editors' review move together, so that Phases A and B land before the B1 freeze.
     - This replaces the dates of 12 December: 22 December as the target, 28 December as the limit, and the review's start in the first week of January 2027.
-    - **The new dates are not set (W6, below).**
+    - **The new dates are not set (W6, below).** ✏️ *Set by [USER] on 2026-12-25: the last editor change 6 January 2027, the start 18 January, provisional. The two no longer move together. → ⏭ 2026-12-25, about 08:25 UTC.*
     - Phase C's go/no-go moves with them, by §C307's rule: the last full working day that leaves one and a half working days before the new last change.
   - **W2:** three rulings are reversed.
     - Ruling 11 of 19 December (IR-27: the Aðlögun link stays until after the study). The link now changes with A5 and B6, once the handoff's §7 Q3 is answered. [USER]'s answer 12 of 14 November, on who sees Aðlögun, is not part of this ruling.
@@ -1290,7 +1318,7 @@
   - **W5:** Phase C's trial runs on a book outside the study, or on a copy. After a no-go, C comes after the study or as one dated change for every editor, never as a switch per user. Which of the two is decided at the go/no-go.
 - **Still open for [USER]:**
   - The handoff's §7 questions 1 to 4 (§C307), unanswered.
-  - **W6 (new): when are the new dates set?**
+  - **W6 (new): when are the new dates set?** ✅ *Ruled 2026-12-25 → ⏭ 2026-12-25, about 08:25 UTC.*
     - (a) Now.
     - (b) Once Phase A's timed-page items are built and the pace is measured.
     - **Recommendation: (b).** It sets the dates from a measured pace instead of an estimate.
@@ -6099,7 +6127,7 @@
 
 #### §C300 (NEW, 2026-12-06) — equation text outside the published MathML: the editor preview applies no `equation-text.json`, its LaTeX falls back to a stale hard-coded copy, the published render's loader resolves against the cwd, and the dictionary's word match and its second pass over `data-latex` can rewrite Icelandic; found by §C295's (6b) trace, not built
 - **Found 2026-12-06 by §C295 blocker 6's (6b) trace** (`tools/trace-math-label-stores.js`, [PR #938](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/938), not merged; the 2026-12-06 entry that records it), and logged here on [USER]'s word: "log F1–F5 in the register as found defects". They are numbered as the trace's report numbered them. Counts are chemistry's at `5a0d434ef`, after [USER]'s answers to (6b)'s questions. "Measured" means in-memory calls to the real functions on `01-source`, with the probe scripts kept off-repo; "code read" means not run. ✏️ *2026-12-06: #938 merged as `6c40f29ed` and deployed (the 2026-12-06 #934–#938 entry); it fixes none of the findings below.*
-- **F1. The editor preview applies no `equation-text.json`.** `server/services/renderService.js` calls `renderCnxmlToHtml` without `equationTextDictionary`, so the render's dictionary step does nothing (code read). Measured by calling `renderCnxmlToHtml` with no dictionary, not by driving the preview: the 243 equation leaves the dictionary writes for readers stay English. For example, ch03/m68702's `mass compound` shows as `massi efnasambands` on the published page. An editor reviewing a chapter cannot see those words.
+- **F1. The editor preview applies no `equation-text.json`.** `server/services/renderService.js` calls `renderCnxmlToHtml` without `equationTextDictionary`, so the render's dictionary step does nothing (code read). Measured by calling `renderCnxmlToHtml` with no dictionary, not by driving the preview: the 243 equation leaves the dictionary writes for readers stay English. For example, ch03/m68702's `mass compound` shows as `massi efnasambands` on the published page. An editor reviewing a chapter cannot see those words. ✏️ *2026-12-25, [USER]: fix it before the last editor change. → ⏭ 2026-12-25, about 08:25 UTC.*
 - **F2. With no dictionary, the LaTeX falls back to a hard-coded third copy.** `translateLatexText` (`tools/lib/cnxml-elements.js`) uses its own `LATEX_TEXT_TRANSLATIONS` when it is given none. That list holds older values. Since (6b)'s Q1 and Q4 it is the only store still holding `rebar → stál`, `bomb → sprengju` and `final → loka`, and it also holds `reaction → hvarf`, the value Q3 kept in `equation-text.json`. Measured in the no-dictionary configuration: 75 of 5,369 chemistry equations get a `data-latex` that differs from their own MathML, half-translated, for example `molar massi C` beside the MathML's `molar mass C`. The count was 77 before Q2 gave the two no-reaction leaves map entries. Unchecked: whether anything in the editor reads the preview's `data-latex`.
 - **F3. The published render's loader resolves `books/…` against the cwd and returns `null` on any error.** `loadEquationTextDictionary` (`tools/cnxml-render.js`) joins a relative path, the idiom CLAUDE.md § "resolve resource paths against something intrinsic" forbids. Publishing spawns the render CLI with `cwd: PROJECT_ROOT` (`server/services/pipelineService.js`, code read), so the file loads today. Measured: called from another cwd, the loader returns `null`. A render would then go on and exit 0, the 243 leaves would stay English, and F2's fallback would write the LaTeX.
 - **F4. The dictionary's `\b` is ASCII-only**, so a key can match inside an Icelandic word at an accented letter (`\bl\b` matches the `l` of `ál`); the trace's fixture pins the mechanism. Measured: in chemistry, one leaf is written by both steps, ch04/m68713's `eggs` → the map's `egg` → the dictionary's `egg` → `egg`, which changes nothing visible.
@@ -6132,7 +6160,7 @@
 - **Whether teachers may claim work, and under which rule, is [USER]'s.**
 
 #### §C304 (NEW, 2026-12-07) — three small shell findings from #367's audit, still on `main` (code read, not run): webfonts from Google, no favicon, a login page about roles; not built
-- **Webfonts:** a live `@import` in `common.css`, and links in `login.html` and `404.html`, load fonts from `fonts.googleapis.com` at run time. It slows the first paint on school networks, and every page view sends the visitor's IP address to Google. Self-host or keep: [USER]'s.
+- **Webfonts:** a live `@import` in `common.css`, and links in `login.html` and `404.html`, load fonts from `fonts.googleapis.com` at run time. It slows the first paint on school networks, and every page view sends the visitor's IP address to Google. Self-host or keep: [USER]'s. ✏️ *2026-12-25, [USER]: self-host, and add the favicon. → ⏭ 2026-12-25, about 08:25 UTC.*
 - **No favicon:** no route serves one, no view links an icon, and `server/public/` has none, so browsers ask for `/favicon.ico` and get a 404.
 - **The login page** spends its space on the role list (Stjórnandi, Aðalritstjóri, Áhorfandi …), which a first-time user can neither choose nor act on. ✏️ *2026-12-24: dropped on [USER]'s ruling, with §C307's B8 (#1076). → ⏭ 2026-12-24, about 07:40 UTC.*
 - **The system's theme is followed only on the first visit** (found 2026-12-24, by reading the code): `theme.js` stores the theme it picked, and its listener for a change of the system's theme acts only while nothing is stored. So a browser that never chose a theme keeps the first one. Not fixed.
@@ -6273,6 +6301,7 @@
 
 **For [USER]**
 - **Ruled 2026-12-20:** W1 to W5, as recommended. The §7 questions were open (✏️ *all four answered 2026-12-22*), and W6 (when the new dates are set) is new. → ⏭ 2026-12-20, early afternoon.
+- **Ruled 2026-12-25:** W6, the last editor change on 6 January 2027 and the start on 18 January, provisional; the open points of A1 to B7; Phase C after the study. → ⏭ 2026-12-25, about 08:25 UTC.
 - **Ruled 2026-12-21:** A3's nine items, as recommended; A8 is new; A3-7 (6), who names the pipeline panel's track list, is open. → ⏭ 2026-12-21, about 04:55 UTC. ✏️ *Later that day: (6) ruled (a), into A8, and A8 built locally (`e681ee3b4`). → ⏭ 2026-12-21, about 05:45 UTC.* ✏️ *Later: the home page's headings ruled A8's and built (`94908f5ba`). → ⏭ 2026-12-21, about 09:20 UTC.* ✏️ *Later: `/status`'s heading and the 404 page ruled Phase D. → ⏭ 2026-12-21, about 11:10 UTC.*
 - *The handoff's §7, carried verbatim; all four answered on 2026-12-22:*
   1. Is "Flokkur" (category of change) required on every edit? *(A code fact, not an answer: today neither the page nor the server requires one.)* ✅ **Answered by [USER] on 2026-12-22: no, it is optional.** The page says so and shows the explanations in the list. The share of edits per category cannot be reported from it, because many edits will have none.
