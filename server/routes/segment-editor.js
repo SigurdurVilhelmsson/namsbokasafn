@@ -1572,7 +1572,12 @@ router.delete(
       if (err.code === 'HAS_DISCUSSION') {
         return res.status(409).json({ error: 'HAS_DISCUSSION', message: err.message });
       }
-      res.status(err.message === 'Not your edit' ? 403 : 400).json({ error: err.message });
+      if (err.message === 'Not your edit') {
+        return res
+          .status(403)
+          .json({ error: err.message, message: 'Þú getur aðeins eytt þinni eigin breytingu.' });
+      }
+      res.status(400).json({ error: err.message });
     }
   }
 );

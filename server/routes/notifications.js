@@ -136,7 +136,7 @@ router.put('/preferences', requireAuth, (req, res) => {
   if (!userService.findByProviderId(req.user.id)) {
     return res.status(403).json({
       error: 'Visitor',
-      message: 'Visitors have no account, so no settings are stored.',
+      message: 'Gestir eru ekki skráðir notendur, svo engar stillingar eru vistaðar.',
       visitor: true,
     });
   }

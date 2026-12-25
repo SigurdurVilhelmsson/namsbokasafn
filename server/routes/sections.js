@@ -430,7 +430,7 @@ router.post(
     if (section.linguisticReviewer !== req.user.id && req.user.role !== ROLES.ADMIN) {
       return res.status(403).json({
         error: 'Not assigned',
-        message: 'Only the assigned reviewer can submit this section',
+        message: 'Aðeins yfirlesarinn sem fékk þennan hluta úthlutað getur skilað yfirlestrinum.',
       });
     }
 

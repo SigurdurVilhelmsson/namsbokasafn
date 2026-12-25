@@ -509,7 +509,7 @@ function correctTranslation(id, updates, user) {
     throw refuse(
       'NOT_YOUR_TRANSLATION',
       403,
-      'Only the person who proposed this translation, or a head editor, may correct it'
+      'Aðeins sá sem lagði þýðinguna til, eða aðalritstjóri, getur leiðrétt hana.'
     );
   }
 
