@@ -93,6 +93,16 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-25, about 07:16 UTC (Ritstjóri deployed by [USER], with #1084, #1085 and #1086; the server's own deploy file confirms the commit; the content backup is healthy) — RECORDS NO RULING
+
+- **Done by [USER], reported at about 07:15 UTC:** `./scripts/deploy.sh`.
+- **Production has #1084, #1085 and #1086.** On [USER]'s word the session read one file on the server over ssh, `pipeline-output/.deployed-commit`, and changed nothing. Its `upstream` and its `head` are both `371674930`, #1086's merge and the newest commit on `main`: the deploy pulled all three, and the server had no commit of its own waiting to be pushed.
+- **The content backup is healthy:** at 07:15 UTC `/api/health` is `ok`, every check passing. The last run, at 06:00 and so before the deploy, says "Nothing to commit", which it writes only when nothing is left unpushed. The server is level with `main`, so the next run can push a new edit.
+- **Nothing for the editors to notice.** Since the deploy of 24 December (`9ab27251c`) only files under `books/` and `docs/` changed: chemistry's rendered pages with one CNXML file, the editor guide, and this register. No server code did.
+- **This entry and the one below are local,** on `docs/register-2026-12-25-chemistry-synced`. **Recommended:** merge them with the next code change, since a merge alone would put production behind `main` again.
+- **Next:** [USER]: W6, IR-24 and the open points of A1–B7 as before; whether to retake the guide's other seven pictures after W6.
+- **Dashboard:** rolled to this entry (roll iq).
+
 ### ⏭ 2026-12-25, about 07:10 UTC (chemistry synced and live on the reader site, run by Claude on [USER]'s word: §C308 is done for chemistry, and §C313's equation says *koldíoxíð* for readers) — RECORDS NO RULING
 
 - **Asked by [USER] on 2026-12-25:** "You do the sync and then check when it is live."
@@ -103,14 +113,14 @@
 - **Checked live:** all 251 chemistry pages equal the build byte for byte. 280 page links and 114 copies, 0 without the slash (control: the paused `edlisfraedi-2e` still has 16 of 16 without). At the equation's own id the page says *koldíoxíð*, and *koltvíoxíð* stands in no equation label of the book. In a browser, exercise 25 was looked at, and a link to viðauki B and one to exercise 1.42 land with no redirect; the same address without the slash answers 301.
 - **Still the other words, for the editors to change:** exercise 25's own text says *koltvísýring-* three times, and two figures say *Koltvísýringur* (§C313).
 - **Still without the slash:** the three paused books' links, until those books are published again (§C109).
-- **Next:** [USER]: a deploy of Ritstjóri, sooner if editors are working. W6, IR-24 and the open points of A1–B7 as before.
+- **Next:** [USER]: a deploy of Ritstjóri, sooner if editors are working. ✏️ *Done the same morning → ⏭ 2026-12-25, about 07:16 UTC.* W6, IR-24 and the open points of A1–B7 as before.
 - **Dashboard:** rolled to this entry (roll ip); the rows for §C308–§C310 and §C313 are finished and left off.
 
 ### ⏭ 2026-12-25, about 00:30 UTC (chemistry's re-rendered pages go to `main` on [USER]'s word as #1086: §C313's equation and §C308's slashes; not deployed, not synced) — RECORDS A MERGE; NO DEPLOY OF ITS OWN
 
 - **Asked by [USER] on 2026-12-25:** "push content/ch01-koldioxid-2026-12-24, open a PR, and merge it into main once CI is green. Don't deploy or sync."
 - **#1086** holds the work of the two entries below (`df7766297`, `696f3f23d`) and this entry, which is why the entry cannot name its own merge commit. On `main`, it is the merge that brought it.
-- **Nothing changes for editors.** It keeps production behind `main`, as #1084 and #1085 already did: until the next deploy the content backup cannot push a new edit, and the edits stay on the server.
+- **Nothing changes for editors.** It keeps production behind `main`, as #1084 and #1085 already did: until the next deploy the content backup cannot push a new edit, and the edits stay on the server. ✏️ *Deployed the same morning → ⏭ 2026-12-25, about 07:16 UTC.*
 - **Next:** [USER]: the sync, which brings readers both changes. Then two live checks close §C308 and §C313's last point for chemistry: `1-exercises.html` has *koldíoxíð* in exercise 25, and no page link is without the slash. ✏️ *Synced and checked live the same morning → ⏭ 2026-12-25, about 07:10 UTC.* Also a deploy, sooner if editors are working. W6, IR-24 and the open points of A1–B7 as before.
 - **Dashboard:** rolled to this entry (roll io).
 
@@ -151,7 +161,7 @@
 - **Asked by [USER] on 2026-12-24:** "Push docs/guide-pictures-2026-12-24 and docs/register-2026-12-24-deployed-2, open a PR for each, and merge them into main once CI is green. Don't deploy."
 - **Merged:** #1084, `f54f17888`, a merge commit pinned to `b5d4ef72c`, every check green on the first attempt. `main` had not moved since #1083. This entry goes in with the second PR, together with the two entries below.
 - **Documentation only,** so nothing changes for editors or readers. It does put production behind `main` again: until the next deploy the content backup cannot push a new edit, and the edits stay on the server.
-- **Next:** [USER]: the deploy, with the next code change or sooner if editors are working; whether to retake the other seven pictures after W6. W6, IR-24 and the open points of A1–B7 as before.
+- **Next:** [USER]: the deploy, with the next code change or sooner if editors are working (✏️ *done 2026-12-25 → ⏭ 2026-12-25, about 07:16 UTC*); whether to retake the other seven pictures after W6. W6, IR-24 and the open points of A1–B7 as before.
 - **Dashboard:** rolled to this entry (roll il).
 
 ### ⏭ 2026-12-24, about 22:45 UTC (the editor guide's pictures of the login page and Orðasafn retaken on a local branch; the other seven still show the look before the relaunch; not pushed) — RECORDS NO RULING
