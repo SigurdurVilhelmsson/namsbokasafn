@@ -11,8 +11,8 @@
  * it reads `01-source`, both stores and the glossary, runs inject's map step and render's dictionary
  * step on each equation leaf in memory (tools/lib/math-store-trace.js), and writes nothing.
  *
- * What it does not see: the editor preview applies no equation-text.json, and a block equation's
- * `data-latex` runs the dictionary again through `translateLatexText`. It reports the MathML only.
+ * What it does not see: a block equation's `data-latex` runs the dictionary again through
+ * `translateLatexText`. It reports the MathML only.
  *
  * Usage:
  *   node tools/trace-math-label-stores.js --book efnafraedi-2e [--json]

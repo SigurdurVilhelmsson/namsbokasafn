@@ -104,6 +104,19 @@ async function renderModule(book, chapter, moduleId, track = 'faithful') {
   );
   const sourceCnxml = loadSourceCnxml(book, chapterStr, moduleId);
 
+  // §C300 F1: the book's words for the text inside equations, as the published page has them. Read by an absolute
+  // path, for the cwd reason above: the CLI's own loader (cnxml-render.js) resolves against the cwd. A book with no
+  // such file has none (null), and a file that cannot be read costs the preview its words, not the page.
+  const { loadEquationText } = await import(
+    path.join(PROJECT_ROOT, 'tools', 'lib', 'math-store-trace.js')
+  );
+  let equationTextDictionary = null;
+  try {
+    equationTextDictionary = loadEquationText(path.join(PROJECT_ROOT, 'books', book));
+  } catch (err) {
+    log.error({ err, book }, 'Equation text not loaded; the preview shows equations in English');
+  }
+
   // Load book config for note labels, section types, etc.
   // getBookRenderConfig throws if the book has no book-config.json — surface it
   // as a clean, book-scoped error rather than an unhandled throw.
@@ -126,6 +139,7 @@ async function renderModule(book, chapter, moduleId, track = 'faithful') {
     // OpenStax's own id and restarts in every module.
     termEnglish: termEnglishByModule.get(moduleId) || null,
     sourceCnxml,
+    equationTextDictionary,
     // Chapter-wide numbering maps — empty for preview (shows "?" for cross-refs)
     chapterFigureNumbers: new Map(),
     chapterTableNumbers: new Map(),
