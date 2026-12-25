@@ -93,13 +93,37 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-25, about 16:00 UTC (the 6 January list's wordings are approved with two changes, and both are built on a local branch; not pushed) — RECORDS A RULING
+
+- **[USER]'s ruling, 25 December,** on the list of every new text from the 6 January list (#1088), numbered 1 to 17 and given in the session with where each stands and what it replaced: "Yes, I approve the list with those two changes: "Upphafstexti" on the unit cards in chemistry, and no "(efnafraedi-2e)" in the refusals."
+- **The two changes:**
+  - **A unit's card in chemistry says "Upphafstexti", not "Vélþýðing"** (item 2). The unit itself already said "Upphafstexti, yfirfarinn af gervigreind", so the card and the unit named one text in two ways. Every other book keeps "Vélþýðing". This narrows answer 5 of W6's ruling (the 08:25 entry) for the cards alone.
+  - **No refusal names a book by its system name** (item 11): "Þú þarft að vera aðalritstjóri þessarar bókar til að gera þetta." and "Þér hefur ekki verið úthlutað þessum hluta bókarinnar (Kafli 9)."
+- **Approved as merged:**
+  - On the pages: "12/202 bútar afgreiddir"; "Vélþýðing" as the source label, in the source line's tooltip, in the pipeline panel ("Vélþýðing (mt-preview)", in chemistry "Upphafstexti (mt-preview)") and in Framvinda ("Vélþýðing birt"); "Halda áfram: Kafli 9, 190 eftir"; "Kafli 9 — Gös" on Heim; "Leiðbeiningar" in the menu; "Þú getur lesið þennan hluta en ekki breytt honum."
+  - In a refusal: "Þú þarft að vera aðalritstjóri til að gera þetta.", also with *yfirlesari* and *stjórnandi*. With it, the older Icelandic refusals a page now shows where a code or an English label stood: "Þessi bók er ekki opin til ritstjórnar." and "Beiðnin tilgreinir engan kafla, svo ekki er hægt að staðfesta úthlutun."
+  - In the guide: the sentences on the button "Halda áfram", on "Kaflarnir þínir", on the counts, on the card's label and on the menu's guide.
+- **Six refusals are Icelandic, but no page shows them today:** the log's two, the notification settings', the review submission's, the deletion's and the term correction's. The page has its own text there or never makes the request. The list said so.
+- **Built test-first on `fix/w6-wordings-approved`** (`2d905431f`), from `main` at `412c6d42f`:
+  - The unit list says which units start from the AI-reviewed text (`hasFable`), from the book's served layer and the file itself, and the card reads it.
+  - Three texts lose the slug: the two above and the log's "Virkniskráin er aðeins sýnileg þeim sem vinna við þessa bók."
+  - The census of refusals now also fails on any 403 text that names a book by its slug.
+  - Both guides say what the card says in chemistry. Those two sentences are Claude's and were not on the list: "Í efnafræði stendur **Upphafstexti**: gervigreind hefur farið yfir vélþýðinguna", and the same in English.
+- **Checks on `2d905431f`:** lint, the format check, `docs:check`, the full browser suite (1,238 passed, 1 skipped) and the B1 calibration (16 of 16) pass. In the full `npm test` 17,239 tests passed and one ran into its own 90-second limit (`duplicate-id-survivor-corpus`, 106 seconds) while another session's browser suite loaded the machine; alone, on a free machine, its file passes 3 of 3. A first browser run failed on one test, which passed its 30-second limit while a page was loading (`served-base-client.spec.js:567`, "Endurstilla"), and so 35 tests of the suite's second group did not run. The count above is the whole suite, run again. That test's four variants took 18 to 31 seconds in the first run and 10 to 12 in the second, so the machine was slower during the first; what slowed it was not measured. Six faults planted in the new code were all caught.
+- **Seen, not changed:** in Bækur, a unit's row in the chapter panel still says "Vélþýðing" in chemistry too, and so does Framvinda's "Vélþýðing birt". The approval covers the unit cards. Texts that are not refusals can also still name a book by its slug: `server/services/notifications.js` (a new role, an assignment, a finished stage), the digest's line on units waiting for review (`teamDigestService.js`), and "Ógild bók: …" with some job and log lines in `server/routes/`. Which of them an editor gets to see was not checked.
+- **This entry is on the same branch as the code,** so one PR carries both.
+- **Next:**
+  - [USER]: the word to push this branch, open the PR and merge. Then the calibration on `main` and the deploy, by 6 January, which brings #1088 and this together. The dates to the editors, the reply to the lawyer, G1.18, D13 and SD5 as before.
+  - Claude: nothing of the list is left to build.
+- **Dashboard:** rolled to this entry (roll iu).
+
 ### ⏭ 2026-12-25, about 12:50 UTC (the 6 January list merged on [USER]'s word as #1088; not deployed) — RECORDS A MERGE; NO DEPLOY OF ITS OWN
 
 - **Asked by [USER] on 2026-12-25:** "Yes, push feat/w6-refusals-in-icelandic and docs/register-2026-12-25-w6, open a PR for each, and merge them into main once CI is green. Don't deploy."
 - **Merged:** #1088, all eight steps of the entry below, as `c9f5b83f1` (12:48 UTC), pinned to `81e41bb16`. `main` had not moved since the build, so the merged tree is the tested one. CI passed on the first attempt, the unit and browser suites included. That closes the entry below's one gap: the full browser suite has now run on `81e41bb16` itself. This register goes in as #1089.
 - **Not deployed.** Editors see none of it yet. Until the deploy production is behind `main`, so its content backup cannot push a new edit to GitHub; the edits stay safe on the server.
 - **Next:**
-  - [USER]: the deploy, by 6 January, with the calibration on `main` before it; the wordings listed in the entry below; the dates to the editors, and the reply to the lawyer; G1.18, D13 and SD5.
+  - [USER]: the deploy, by 6 January, with the calibration on `main` before it; the wordings listed in the entry below; the dates to the editors, and the reply to the lawyer; G1.18, D13 and SD5. ✏️ *The wordings were approved the same day, with two changes → the entry above.*
   - Claude: nothing of the list is left to build.
 - **Dashboard:** rolled to this entry (roll it).
 
@@ -125,7 +149,7 @@
   - The guide's other seven pictures show the old menu and cards.
   - What a screen reader says of the notices, the cards and the menu was not measured.
   - §C304's last finding: the system's theme is followed only on the first visit.
-- **Wordings that are Claude's, for [USER] to read:** "Þú þarft að vera aðalritstjóri til að gera þetta." with its forms for the other roles and for one book; the refusals about the log, the notification settings, a review, a term's correction and a deletion; "Halda áfram: Kafli X, N eftir"; and the guides' new sentences.
+- **Wordings that are Claude's, for [USER] to read:** "Þú þarft að vera aðalritstjóri til að gera þetta." with its forms for the other roles and for one book; the refusals about the log, the notification settings, a review, a term's correction and a deletion; "Halda áfram: Kafli X, N eftir"; and the guides' new sentences. ✏️ *Approved the same day, with two changes → ⏭ 2026-12-25, about 16:00 UTC.*
 - **Next:**
   - [USER]: the word to push, open the PRs and merge. **Recommended: one PR with all eight commits, and one for this register, so that one deploy brings everything.** Then the deploy, by 6 January, with the calibration on `main` before it. ✏️ *Merged the same day, so: → the entry above.*
   - Claude: nothing of the list is left to build.
@@ -144,7 +168,7 @@
   2. **Errors in the page (A2's items 2, 3, 5 and 6):** the notice flashes when the same error comes again; a save that will be tried again leaves its message to IR-18's notice, and the editor's own error shows only when the save has finally failed; errors are cleared when another unit is opened; and an error interrupts a screen reader. A row's errors beside the row (item 4): after the study.
   3. **The server's refusals in Icelandic, and `fetchJson` reading `message` first** (A2's item 7). It is the first to drop if time runs short.
   4. **A reader who may not write (A1's items 2, 4 and 5):** the apply and pipeline panels and the version history's restore are hidden when the server would refuse them. Revoking one's own acceptance and answering a discussion stay. In the appendices the banner says "Þú getur lesið þennan hluta en ekki breytt honum."
-  5. **"MT" becomes "Vélþýðing"** where A5 left it (A5/B6's item 2): the cards' badge, the source label, Ferill's list and Framvinda.
+  5. **"MT" becomes "Vélþýðing"** where A5 left it (A5/B6's item 2): the cards' badge, the source label, Ferill's list and Framvinda. ✏️ *Narrowed the same day: in chemistry the cards' badge says "Upphafstexti" → ⏭ 2026-12-25, about 16:00 UTC.*
   6. **§C300's F1 is fixed:** the editor preview gets the book's equation texts, so an editor sees the words readers get. F3, F4 and F5 are not part of it.
   7. **§C304: the webfonts and a favicon are served by Ritstjóri itself.**
   8. **After the study:** the editor-note branch, the flag count on the unit cards (its tooltip), "Skoða sem" (IA-11) and Pass 2's older faults.
