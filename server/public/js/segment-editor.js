@@ -770,6 +770,15 @@
   }
 
   /**
+   * IR-24: "12/202 bútar afgreiddir" for a unit or a chapter, the numbers the open unit's bar counts by. '' when the
+   * server could not count, and for one with no rows. Shown in plain grey: a row sent back counts as handled too.
+   */
+  function countText({ handled, total }) {
+    const counted = Number.isInteger(handled) && Number.isInteger(total) && total > 0;
+    return counted ? UI.segmentEditor.progress(handled, total) : '';
+  }
+
+  /**
    * §C307 B7: the chapters assigned to the reader, as cards above the two boxes. A card is a link, so it opens its
    * chapter the way a link from Heim does. The names and the order are the chapter box's; a chapter that its book does
    * not offer gets no card. With no chapter assigned, or none readable, the boxes stand alone.
@@ -805,7 +814,7 @@
       document.getElementById('my-chapter-cards').innerHTML = shown
         .map(
           (c) =>
-            `<a class="chapter-card" href="${escapeHtml(c.editorUrl + keepView)}" data-book="${escapeHtml(c.book)}" data-chapter="${escapeHtml(String(c.chapter))}"><span class="chapter-card-name">${escapeHtml(c.name)}</span><span class="chapter-card-book">${escapeHtml(c.bookLabel)}</span></a>`
+            `<a class="chapter-card" href="${escapeHtml(c.editorUrl + keepView)}" data-book="${escapeHtml(c.book)}" data-chapter="${escapeHtml(String(c.chapter))}"><span class="chapter-card-name">${escapeHtml(c.name)}</span><span class="chapter-card-book">${escapeHtml(c.bookLabel)}</span>${countText(c) ? `<span class="chapter-card-count">${escapeHtml(countText(c))}</span>` : ''}</a>`
         )
         .join('');
       markMyChapter();
@@ -911,17 +920,22 @@
           // IR-28: the server's name for the unit (lib/unitName), "9.1 Gasþrýstingur", and the unit's heading says
           // the same. It is text that editors change, so it is escaped like everything else here.
           const displayTitle = m.name || m.moduleId;
+          const count = countText(m);
+          // IR-29: a button, so the keyboard opens it too; a button holds only inline elements
           return `
-            <div class="module-card" data-action="loadModule" data-module-id="${escapeHtml(m.moduleId)}" title="${showIds ? escapeHtml(m.moduleId) + ' — ' : ''}Smelltu til að opna">
-              <strong>${escapeHtml(displayTitle)}</strong>
-              <div class="module-badges">
+            <button type="button" class="module-card" data-action="loadModule" data-module-id="${escapeHtml(m.moduleId)}" title="${showIds ? escapeHtml(m.moduleId) + ' — ' : ''}Smelltu til að opna">
+              <span class="module-card-name">
+                <strong>${escapeHtml(displayTitle)}</strong>
+                ${count ? `<span class="module-count">${escapeHtml(count)}</span>` : ''}
+              </span>
+              <span class="module-badges">
                 ${m.hasEnSource ? '<span class="module-badge en">EN</span>' : ''}
-                ${m.hasMtOutput ? '<span class="module-badge mt">MT</span>' : ''}
+                ${m.hasMtOutput ? `<span class="module-badge mt">${escapeHtml(UI.badges.mt)}</span>` : ''}
                 ${m.hasFaithful ? '<span class="module-badge faithful">Ritstýrt</span>' : ''}
                 ${m.hasLocalized ? '<span class="module-badge localized">Staðfært</span>' : ''}
                 ${m.mtFindingCount > 0 ? `<span class="module-badge mt-finding" title="Vélþýðingarskoðun fann ${m.mtFindingCount} bút til skoðunar">&#9888; ${m.mtFindingCount}</span>` : ''}
-              </div>
-            </div>
+              </span>
+            </button>
           `;
         })
         .join('');
@@ -2050,6 +2064,8 @@
     metaEl.title = editorLabels().sourceTypes;
     document.querySelector('#preview-track option[value="mt-preview"]').textContent =
       editorLabels().previewStart;
+    document.querySelector('#pipeline-track option[value="mt-preview"]').textContent =
+      `${editorLabels().previewStart} (mt-preview)`;
     renderDoneTrace(moduleData.myLastDoneAt); // register §C222: the reader's own last "Merkja sem lokið"
 
     // Update topbar breadcrumb — human title, not the pipeline module id

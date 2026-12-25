@@ -1899,7 +1899,7 @@ function getReviewedSegmentsByModule(book) {
  * Per-module handled-segment counts: DISTINCT(segment with any edit, whatever its status ∪ segment with an active
  * acceptance), keyed like getReviewedSegmentsByModule. This is the rule the unit's own progress bar counts by
  * (`handledCounts()` in public/js/segment-editor.js: a row with an edit or a confirmation), so Framvinda's
- * "Yfirfarnir" names the number the unit shows (IR-28, interface design three, build note 5; IR-24 is to use it too).
+ * "Yfirfarnir" names the number the unit shows (IR-28, interface design three, build note 5); getUnitCounts below uses it.
  * Every reviewed segment is handled, so handled is never below reviewed.
  *
  * @param {string} book - Book slug
@@ -1924,6 +1924,37 @@ function getHandledSegmentsByModule(book) {
     handledByModule[row.chapter][row.module_id] = row.handled;
   }
   return handledByModule;
+}
+
+/**
+ * IR-24 (interface design three, build note 6): each unit's count as the unit's own progress bar shows it, "12/202 bútar
+ * afgreiddir": the rows handled (any edit or an active acceptance, as getHandledSegmentsByModule counts them) out of the
+ * unit's rows. Handled is never above the total: an edited row can be gone from the English file.
+ *
+ * The total is countModuleSegments, which Framvinda counts by too; a test over every unit holds it equal to the rows the
+ * unit shows (unitCounts.test.js).
+ *
+ * @param {string} book - Book slug
+ * @param {number} chapter - Chapter number (-1 for the appendices)
+ * @param {string[]} moduleIds - The units to count
+ * @param {Object<number, Object<string, number>>} [handledByModule] - getHandledSegmentsByModule(book), when the caller
+ *   already has it
+ * @returns {Object<string, {handled: number, total: number}>} moduleId -> its count
+ */
+function getUnitCounts(
+  book,
+  chapter,
+  moduleIds,
+  handledByModule = getHandledSegmentsByModule(book)
+) {
+  const segmentParser = require('./segmentParser');
+  const counts = {};
+  for (const moduleId of moduleIds) {
+    const total = segmentParser.countModuleSegments(book, chapter, moduleId);
+    const handled = handledByModule[chapter]?.[moduleId] || 0;
+    counts[moduleId] = { handled: Math.min(handled, total), total };
+  }
+  return counts;
 }
 
 /**
@@ -2129,6 +2160,7 @@ module.exports = {
   getEditorialProgress,
   getHandledSegmentsByModule,
   getReviewedSegmentsByModule,
+  getUnitCounts,
   // Test helpers
   _setTestDb,
   _setTestBooksDir,

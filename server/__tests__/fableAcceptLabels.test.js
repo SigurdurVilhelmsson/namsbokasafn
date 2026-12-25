@@ -118,7 +118,7 @@ describe('the MT wording other books show is unchanged (control)', () => {
       'Endurstilla bútinn í síðast vistaða útgáfu (eða vélþýðingu)'
     );
     expect(UI.tooltips.sourceTypes).toBe(
-      'MT = óyfirfarin vélþýðing · Yfirlesið = mannlegur yfirlestur lokinn · Staðfærð = aðlöguð að Íslandi'
+      'Vélþýðing = óyfirfarin · Yfirlesið = mannlegur yfirlestur lokinn · Staðfærð = aðlöguð að Íslandi'
     );
   });
 });

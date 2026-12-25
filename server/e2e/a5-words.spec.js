@@ -43,6 +43,19 @@ test('the preview list names its versions without "MT"', async ({ page }) => {
   await expect(page.locator('#preview-track option')).toHaveText(['Vélþýðing', 'Bein þýðing']);
 });
 
+test('the unit line and the publishing list say "Vélþýðing", not "MT"', async ({ page }) => {
+  await loginAs(page, 'admin');
+  await openUnit(page);
+  const line = page.locator('#module-meta');
+  await expect(line).toHaveText(/ · Heimild: Vélþýðing$/);
+  await expect(line).toHaveAttribute('title', /^Vélþýðing = óyfirfarin · /);
+  await expect(page.locator('#pipeline-track option')).toHaveText([
+    'Bein þýðing (faithful)',
+    'Vélþýðing (mt-preview)',
+    'Staðfærð (localized)',
+  ]);
+});
+
 test('the search of earlier translations says what it searches', async ({ page }) => {
   await loginAs(page, 'admin');
   await openUnit(page);
