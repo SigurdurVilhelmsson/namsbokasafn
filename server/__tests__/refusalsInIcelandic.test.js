@@ -19,10 +19,11 @@ import { Linter } from 'eslint';
 process.env.JWT_SECRET = process.env.JWT_SECRET || 'test-secret';
 const require = createRequire(import.meta.url);
 const SERVER = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const { needsRole, needsHeadEditorOf } = require('../lib/refusalTexts');
+const { needsRole, NEEDS_HEAD_EDITOR_OF_BOOK } = require('../lib/refusalTexts');
 const {
   requireRole,
   requireHeadEditor,
+  requireHeadEditorFor,
   bookAccessVerdict,
   ROLES,
 } = require('../middleware/requireRole');
@@ -53,7 +54,10 @@ const propertyOf = (object, name) =>
 /** The texts an expression can come to: a string's own, both arms of a condition, or `@code` for a reference. */
 function textsOf(node, source) {
   if (node?.type === 'Literal') return [String(node.value)];
-  if (node?.type === 'TemplateLiteral') return [node.quasis.map((q) => q.value.cooked).join('…')];
+  if (node?.type === 'TemplateLiteral') {
+    const holes = node.expressions.map((e) => '${' + source.slice(...e.range) + '}');
+    return [node.quasis.map((q, i) => q.value.cooked + (holes[i] ?? '')).join('')];
+  }
   if (node?.type === 'ConditionalExpression') {
     return [...textsOf(node.consequent, source), ...textsOf(node.alternate, source)];
   }
@@ -111,8 +115,8 @@ const REFERENCES = {
   'middleware/requireRole.js @needsRole(minimumRole)': () => Object.values(ROLES).map(needsRole),
   'middleware/requireRole.js @needsRole(ROLES.HEAD_EDITOR)': () => [needsRole(ROLES.HEAD_EDITOR)],
   'middleware/requireRole.js @needsRole(ROLES.EDITOR)': () => [needsRole(ROLES.EDITOR)],
-  'middleware/requireRole.js @needsHeadEditorOf(book)': () => [needsHeadEditorOf('bok')],
-  'routes/activity.js @needsHeadEditorOf(book)': () => [needsHeadEditorOf('bok')],
+  'middleware/requireRole.js @NEEDS_HEAD_EDITOR_OF_BOOK': () => [NEEDS_HEAD_EDITOR_OF_BOOK],
+  'routes/activity.js @NEEDS_HEAD_EDITOR_OF_BOOK': () => [NEEDS_HEAD_EDITOR_OF_BOOK],
   'routes/research.js @CONSENT_MESSAGES.visitor': () => [
     thrownWith('routes/research.js', 'visitor'),
   ],
@@ -172,6 +176,26 @@ describe('the server’s refusals (403)', () => {
     expect(bad).toEqual([]);
   });
 
+  // "(efnafraedi-2e)" is the system's name for a book, not one an editor knows ([USER] 2026-12-25).
+  const namesTheBook = (text) => /\$\{[^}]*\b(book|slug)|^@.*\b(book|slug)\b/i.test(text);
+  it('none names the book by its system name', () => {
+    const naming = refusals.filter((r) => r.texts.some(namesTheBook));
+    expect(naming.map((r) => `${r.at}: ${r.texts}`)).toEqual([]);
+  });
+
+  it('control: the search for a system name sees one in a text and in a helper’s argument', () => {
+    const shapes = {
+      'res.status(403).json({ message: `Þú mátt þetta ekki (${book}).` });': true,
+      'res.status(403).json({ message: `Þú mátt þetta ekki (${req.params.bookSlug}).` });': true,
+      'res.status(403).json({ message: needsHeadEditorOf(book) });': true,
+      'res.status(403).json({ message: `Þú mátt þetta ekki (${label(chapter)}).` });': false,
+      "res.status(403).json({ message: 'Tilgreindu bók (?book=).' });": false,
+    };
+    for (const [source, names] of Object.entries(shapes)) {
+      expect([source, refusalsIn(source)[0].texts.some(namesTheBook)]).toEqual([source, names]);
+    }
+  });
+
   it('a text that is only err.message belongs to one refusal, the one REFERENCES names', () => {
     const passedOn = refusals.filter((r) => r.texts.includes('@err.message'));
     expect(passedOn.map((r) => r.file)).toEqual(['routes/segment-editor.js']);
@@ -217,11 +241,15 @@ describe('the guards say what the reader needs', () => {
     );
   });
 
-  it('the book, when that is what is missing', () => {
-    const body = answer(requireHeadEditor(), editor, { book: 'efnafraedi-2e' });
-    expect(body.message).toBe(
-      'Þú þarft að vera aðalritstjóri þessarar bókar til að gera þetta (efnafraedi-2e).'
+  it('the book, when that is what is missing, and not by its system name', () => {
+    const own = 'Þú þarft að vera aðalritstjóri þessarar bókar til að gera þetta.';
+    const headOfAnother = { ...editor, role: ROLES.HEAD_EDITOR, books: ['liffraedi-2e'] };
+    const byParam = answer(requireHeadEditor(), headOfAnother, { book: 'efnafraedi-2e' });
+    const byResolver = answer(
+      requireHeadEditorFor(() => 'efnafraedi-2e'),
+      headOfAnother
     );
+    expect([byParam.message, byResolver.message]).toEqual([own, own]);
   });
 
   it('and keep the codes other code reads', () => {

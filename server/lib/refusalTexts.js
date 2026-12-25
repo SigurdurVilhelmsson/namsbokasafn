@@ -18,8 +18,8 @@ const ROLE_NAMES = Object.freeze({
 /** @param {string} role the least role that may do it */
 const needsRole = (role) => `Þú þarft að vera ${ROLE_NAMES[role] || role} til að gera þetta.`;
 
-/** @param {string} book the slug of the book the reader does not head */
-const needsHeadEditorOf = (book) =>
-  `Þú þarft að vera aðalritstjóri þessarar bókar til að gera þetta (${book}).`;
+/** For a reader who does not head the book. It does not name the book: the slug is the system's word ([USER] 2026-12-25). */
+const NEEDS_HEAD_EDITOR_OF_BOOK =
+  'Þú þarft að vera aðalritstjóri þessarar bókar til að gera þetta.';
 
-module.exports = { needsRole, needsHeadEditorOf };
+module.exports = { needsRole, NEEDS_HEAD_EDITOR_OF_BOOK };

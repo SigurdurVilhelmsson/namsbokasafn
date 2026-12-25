@@ -127,7 +127,7 @@ Stikan vinstra megin er aðalleiðsögnin þín. Hlutar sem sjást fara eftir hl
 Hver eining sýnir stöðumerki, til dæmis:
 
 - **EN** — Enskir frumtextabútar eru til staðar
-- **Vélþýðing** — Einingin hefur verið vélþýdd
+- **Vélþýðing** — Einingin hefur verið vélþýdd. Í efnafræði stendur **Upphafstexti**: gervigreind hefur farið yfir vélþýðinguna
 - **Ritstýrt** / **Staðfært** — Einingunni hefur verið ritstýrt / hún hefur verið staðfærð
 - **⚠ N** — Sjálfvirk vélþýðingarskoðun merkti N textabúta (sést ekki á einingu þar sem gervigreind hefur farið yfir textann)
 

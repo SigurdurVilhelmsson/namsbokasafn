@@ -10,7 +10,7 @@ const userService = require('../services/userService');
 const bookRegistration = require('../services/bookRegistration');
 const log = require('../lib/logger');
 const { isAlwaysEnforced } = require('../lib/editorScope');
-const { needsRole, needsHeadEditorOf } = require('../lib/refusalTexts');
+const { needsRole, NEEDS_HEAD_EDITOR_OF_BOOK } = require('../lib/refusalTexts');
 // UMD display half of the chapter-label contract: -1 → 'Viðaukar', N → 'Kafli N' (no DB read).
 const chapterLabel = require('../public/js/chapter-label');
 
@@ -83,7 +83,7 @@ function requireHeadEditor(bookParam = 'book') {
 
     return res.status(403).json({
       error: 'Insufficient permissions',
-      message: needsHeadEditorOf(book),
+      message: NEEDS_HEAD_EDITOR_OF_BOOK,
       yourRole: req.user.role,
       yourBooks: req.user.books,
     });
@@ -158,7 +158,7 @@ function requireHeadEditorFor(resolveBook) {
 
     return res.status(403).json({
       error: 'Insufficient permissions',
-      message: needsHeadEditorOf(book),
+      message: NEEDS_HEAD_EDITOR_OF_BOOK,
       yourRole: req.user.role,
       yourBooks: req.user.books,
     });
@@ -334,7 +334,7 @@ function bookAccessVerdict(user, book, chapter) {
       status: 403,
       body: {
         error: 'Chapter access denied',
-        message: `Þér hefur ekki verið úthlutað þessum hluta bókarinnar (${chapterLabel.full(chapter)}, ${book}).`,
+        message: `Þér hefur ekki verið úthlutað þessum hluta bókarinnar (${chapterLabel.full(chapter)}).`,
         yourRole: user.role,
       },
       noUsersRow: !dbUser,

@@ -60,12 +60,12 @@ function headedBooks(user) {
   return [...new Set(user.books || [])];
 }
 
-/** The 403 every log read answers for a book that is not the reader's. It names no row and no person. */
-function refuseOtherBook(res, book) {
+/** The 403 every log read answers for a book that is not the reader's. It names no row, no person and no slug. */
+function refuseOtherBook(res) {
   return res.status(403).json({
     error: 'Insufficient permissions',
     code: 'NOT_YOUR_BOOK',
-    message: `Virkniskráin er aðeins sýnileg þeim sem vinna við þessa bók (${book}).`,
+    message: 'Virkniskráin er aðeins sýnileg þeim sem vinna við þessa bók.',
   });
 }
 
