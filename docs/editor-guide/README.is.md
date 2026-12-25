@@ -5,9 +5,9 @@ Velkomin í þýðingateymi Námsbókasafnsins! Þessar leiðbeiningar fara með
 > **Sjá einnig:** [Yfirlestur 1: Málfarsyfirlestur](../editorial/pass1-linguistic.md) og [Yfirlestur 2: Staðfærsla](../editorial/pass2-localization.md) fyrir nákvæmar leiðbeiningar um ritstýringu.
 
 > **Um skjámyndirnar:** myndirnar af innskráningarsíðunni og Orðasafni voru teknar aftur
-> 24. desember 2026. Hinar sjö eru frá 6. desember 2026 og sýna eldri liti og eldri valmynd. Allar voru
-> teknar á staðbundnum þjóni, með prufunotendum og prufugögnum. Þar sem skjámynd og texti stangast á lýsir
-> textinn kerfinu eins og það er núna.
+> 24. desember 2026 og hinar sjö 25. desember 2026. Allar voru teknar á staðbundnum þjóni, með
+> prufunotendum og prufugögnum. Þar sem skjámynd og texti stangast á lýsir textinn kerfinu eins og það
+> er núna.
 
 ---
 
