@@ -93,6 +93,22 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-25, about 17:20 UTC (the editor guide's other seven pictures retaken on a local branch, as the pages are since the deploy; four small faults seen in them; not pushed) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-25:** "Retake the editor guide's other seven pictures so they show the pages as they are now, on a new local branch from main. Record it in the register and the dashboard, and commit locally without pushing."
+- **Done, `bf06aca39` on `docs/guide-pictures-2026-12-25`,** on `main` at `91a88c1d2`, the commit production runs: 02 to 05 and 07 to 09. They show what §C307 and W6's list changed: "Halda áfram", the chapter with its count, "Upphafstexti" on the unit cards, the buttons on the row the pointer is on, "Leiðbeiningar" in the menu. The note at the top of both guides now gives the two dates.
+- **How:** as on 24 December: 1280 × 800, a local server on a throwaway database, a test editor who holds chapter 1, and a test head editor for Staðfærsla. Two rows were confirmed and one edit saved through the page itself. No page error, no failed request, and no request to another address.
+- **Compared with today's pages too:** the login picture of 24 December is the same, pixel for pixel. **The Orðasafn picture of 24 December is out of date again:** its menu lacks "Leiðbeiningar", which #1088 added the day after. It was not among the seven, so it is left as it is.
+- **Seen in the pictures, not changed:**
+  - **PR-01 is still there, checked now:** with one edit in discussion, Framvinda's "Þarfnast skoðunar" shows two lines and the number 2.
+  - The first of those lines says "1 breytingar í umræðu"; one is "1 breyting".
+  - Framvinda's bar for a chapter with nothing done can hardly be seen: the bar is `rgb(254, 254, 254)` on a card of `rgb(249, 251, 251)`. It was faint before the new colours as well.
+  - Staðfærsla lists the units by their English titles, and the first as "chapter-metadata", where Þýðingar has the Icelandic titles and "Lýsigögn kafla".
+- **None of the four is on a page the study times.** By the wide rule a fix still counts against the freeze until the freeze PR merges, and today's calibration and deploy would be due again. **Recommended:** after the freeze PR, with IR-27 and IA-10 (the 08:25 entry's list).
+- **This entry is local,** on `docs/register-2026-12-25-w6-deployed`, above the deploy's.
+- **Next:** [USER]: whether to retake the Orðasafn picture as well; when the four faults are to be fixed; the word to push both branches, open the PRs and merge. The rest as in the entry below.
+- **Dashboard:** rolled to this entry (roll ix).
+
 ### ⏭ 2026-12-25, about 17:05 UTC (Ritstjóri deployed by [USER], with #1088, #1089 and #1090: the whole 6 January list is live; the calibration passes on the deployed commit; the content backup is healthy) — RECORDS NO RULING
 
 - **Done by [USER], reported at about 17:00 UTC:** `./scripts/deploy.sh`.
@@ -104,7 +120,7 @@
 - **This entry is local,** on `docs/register-2026-12-25-w6-deployed`. **Recommended:** merge it with the next change that needs a deploy, since a merge alone would put production behind `main` again.
 - **Next:**
   - [USER]: a look at the live pages while signed in. If nothing is to change, the stopwatch re-run at `91a88c1d2`; it need not wait for 6 January, which is the last day for a change and not a day to wait for. Then the freeze PR.
-  - [USER], as before: the dates to the editors, the reply to the lawyer (the 18 January start needs an answer by about 8 January), G1.18, D13 and SD5; whether to retake the guide's other seven pictures, whose pages are now live as they will stay unless something changes.
+  - [USER], as before: the dates to the editors, the reply to the lawyer (the 18 January start needs an answer by about 8 January), G1.18, D13 and SD5; whether to retake the guide's other seven pictures, whose pages are now live as they will stay unless something changes. ✏️ *Retaken the same day → ⏭ 2026-12-25, about 17:20 UTC.*
   - Claude: nothing of the list is left to build or check.
 - **Dashboard:** rolled to this entry (roll iw).
 
@@ -172,7 +188,7 @@
   - "MT" still stands in three places: the figure warning "Orðalag MT stakra merkinga", Bækur's "Birta MT" and Orðasafn's source label "OpenStax MT".
   - The cards say "12/202 bútar afgreiddir", while the open unit's bar says how many are left.
   - The first unit opened from a chapter card on Yfirlestrar still keeps the pending filter (B7).
-  - The guide's other seven pictures show the old menu and cards.
+  - The guide's other seven pictures show the old menu and cards. ✏️ *Retaken the same day → ⏭ 2026-12-25, about 17:20 UTC.*
   - What a screen reader says of the notices, the cards and the menu was not measured.
   - §C304's last finding: the system's theme is followed only on the first visit.
 - **Wordings that are Claude's, for [USER] to read:** "Þú þarft að vera aðalritstjóri til að gera þetta." with its forms for the other roles and for one book; the refusals about the log, the notification settings, a review, a term's correction and a deletion; "Halda áfram: Kafli X, N eftir"; and the guides' new sentences. ✏️ *Approved the same day, with two changes → ⏭ 2026-12-25, about 16:00 UTC.*
@@ -201,12 +217,12 @@
   9. **Phase C is no-go before launch, and comes after the study** (W5's (a)).
   10. **Every other open point of A1 to B7 stays as built.** The two protocol notes (A1's item 1, A2's item 1) go into the freeze PR.
 - **Also built now, already ruled or a bug:** IR-25 ("Til baka" from a review returns to the list of reviews), IR-23 (the guide in the menu), the unit cards opened by keyboard (IR-29), and two bugs: a quick second choice in the chapter box can leave the first chapter's units listed (B7's entry), and at 1024 px the menu is cut to 56 px (B1's entry).
-- **May come after the freeze PR, because no timed page changes:** Heim's management part (IR-27), three filters without a name in Úthlutanir and Orðasafn (IA-10), and Framvinda listing one discussion twice (PR-01, not checked again).
+- **May come after the freeze PR, because no timed page changes:** Heim's management part (IR-27), three filters without a name in Úthlutanir and Orðasafn (IA-10), and Framvinda listing one discussion twice (PR-01, not checked again). ✏️ *PR-01 checked the same day: still there → ⏭ 2026-12-25, about 17:20 UTC.*
 - **Not part of this ruling, still [USER]'s:** the 83 old concordance rows (G1.18; recommended: delete them), who reviews chapters 1 and 2 (D13), and whether acceptance stays per segment (SD5; recommended: yes).
 - **#1087's deploy, checked at 08:06 UTC:** [USER] ran `./scripts/deploy.sh`. The server's `pipeline-output/.deployed-commit` says `311a9e8fa` for both `upstream` and `head`, the newest commit on `main`. `/api/health` is `ok`, every check passing. The content backup of 08:00 had nothing to commit.
 - **Next:**
   - Claude: build the list above, test-first, on local branches from `main`, with the full unit and browser suites. Not pushed. ✏️ *Built the same day, local. → ⏭ 2026-12-25, about 11:30 UTC.*
-  - [USER]: tell the editors the dates; send the reply to the lawyer; the Paris buckets and the log limits; the three questions above; the guide's other seven pictures, after 6 January.
+  - [USER]: tell the editors the dates; send the reply to the lawyer; the Paris buckets and the log limits; the three questions above; the guide's other seven pictures, after 6 January. ✏️ *The pictures were retaken the same day → ⏭ 2026-12-25, about 17:20 UTC.*
 - **Dashboard:** rolled to this entry (roll ir).
 
 ### ⏭ 2026-12-25, about 07:16 UTC (Ritstjóri deployed by [USER], with #1084, #1085 and #1086; the server's own deploy file confirms the commit; the content backup is healthy) — RECORDS NO RULING
@@ -285,7 +301,7 @@
 - **Asked by [USER] on 2026-12-24:** "Retake the guide pictures 01-login.png and 06-terminology.png so they show the current login page and Orðasafn, on a new local branch from main. Record it in the register and the dashboard, and commit locally without pushing."
 - **Done, `b5d4ef72c` on `docs/guide-pictures-2026-12-24`,** on `main` at `9ab27251c`, local. The login page has no role list and is in the light theme. Orðasafn is shown as an editor sees it: the approved notice, the download arrow on "Flytja út CSV", no "Flytja inn".
 - **How:** as on 2026-12-06 (`f771d2dcc`, `d40f5797b`): 1280 × 800, a local server on a throwaway database, a test editor, the book's 70 committed words, so all of them show as "Í bið". The login page's file is byte for byte the one production serves.
-- **Left:** the other seven pictures (02 to 05 and 07 to 09) are from 6 December. They have the colours before §C307's A3 and "Ritill" in the menu where it now says "Þýðingar" (B6). The note at the top of both guides now says which pictures are old. **Recommended:** retake them once, after the last editor change (W6), so that they are not out of date again.
+- **Left:** the other seven pictures (02 to 05 and 07 to 09) are from 6 December. They have the colours before §C307's A3 and "Ritill" in the menu where it now says "Þýðingar" (B6). The note at the top of both guides now says which pictures are old. **Recommended:** retake them once, after the last editor change (W6), so that they are not out of date again. ✏️ *Retaken on 25 December → ⏭ 2026-12-25, about 17:20 UTC.*
 - **Next:** [USER]: the word to push both branches, open the PRs and merge, best with the next code change, because a merge puts production behind `main`; whether to retake the seven after W6. ✏️ *Merged later the same evening → ⏭ 2026-12-24, about 23:00 UTC.* W6, IR-24 and the open points of A1–B7 as before.
 - **Dashboard:** rolled to this entry (roll ik).
 
@@ -1358,7 +1374,7 @@
 - **Found while trimming, in the code:** IR-28, merged as #1045 and #1046 and not deployed, already does part of two items this register still lists as not built.
   - IA-8's first half and PR-01's English lines: Framvinda's three attention lines are Icelandic on `main` ("…: 1 hafnað", "…: 1 í umræðu", "…: bíður yfirlestrar"; IR-28's names, slice 4, `00140abcf`). Production, on `7414fc87f`, still builds the English ones.
   - Framvinda's "Samþ." now counts each reviewed row once, as the unit's badge does (IR-28's numbers, `6b7bc1d86`). This may be what IA-8 meant by "what its badge counts"; it was not checked against the 2026-12-06 note.
-  - Not checked: PR-01's "one edit in discussion is listed twice". It stays open, with IA-10 on the other pages and IA-11.
+  - Not checked: PR-01's "one edit in discussion is listed twice". It stays open, with IA-10 on the other pages and IA-11. ✏️ *Checked on 25 December: still there → ⏭ 2026-12-25, about 17:20 UTC.*
 - **Dashboard:** roll gb trims every task row to where it stands, what is next and what is yours; the history stays in this register.
   - s32 and o23 cite this entry.
   - o28 is dropped: W2 (the early-afternoon entry) took its four colours into A3, so s34 carries them.
