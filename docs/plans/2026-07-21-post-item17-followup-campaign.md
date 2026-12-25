@@ -93,13 +93,22 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-25, about 17:50 UTC (the guide pictures go in as #1091 and this register as #1092; not deployed) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-25:** "Push docs/guide-pictures-2026-12-25 and docs/register-2026-12-25-w6-deployed, open a PR for each, and merge them into main once CI is green. Don't deploy."
+- **#1091** holds the pictures (`bf06aca39`, `5ecb02edd`); **#1092** holds this entry and the three below it. Each is merged once its CI is green, #1091 first.
+- **Documentation only,** so by the wide rule neither undoes the calibration or today's deploy: nothing under `server/` or `tools/` changes.
+- **From the first merge until the next deploy** production is behind `main`, and an editor's new work stays on the server without reaching GitHub.
+- **Next:** [USER]: the deploy, with the next change that needs one, or sooner if editors are working. The rest as in the 17:36 and 17:05 entries.
+- **Dashboard:** rolled to this entry once both are merged (roll iz).
+
 ### ⏭ 2026-12-25, about 17:36 UTC (the Orðasafn picture retaken as well, so all nine guide pictures match the live pages; the note's wording approved; not pushed) — RECORDS ONE RULING
 
 - **Ruled by [USER] on 2026-12-25:** "The new note is approved. Yes, retake 06-terminology.png on docs/guide-pictures-2026-12-25 so it shows the current menu with "Leiðbeiningar", update the note's dates in both guides, record it in the register and the dashboard, and commit locally without pushing."
 - **Done, `5ecb02edd`,** on top of `bf06aca39` on `docs/guide-pictures-2026-12-25`: the picture, taken with the script of 24 December on `91a88c1d2`, and the note's dates. The note now says the login page was retaken on 24 December and the other eight on 25 December. That changed the first sentence's grammar in Icelandic ("myndin … var tekin aftur"), and nothing else in it.
 - **All nine pictures now match the pages production runs.** The login picture was taken again in the same run and is byte for byte the committed one.
 - **Seen in Orðasafn's "Uppruni" list, not changed:** "Efnafræðifélag Íslands" stands there twice, for two different source codes, and one choice is the bare code "mined-postedit". The filter itself still does nothing (TE-08's first defect, §C220), so these belong with that fix, after the freeze PR.
-- **This entry is local,** on `docs/register-2026-12-25-w6-deployed`, above the 17:20 one.
+- **This entry is local,** on `docs/register-2026-12-25-w6-deployed`, above the 17:20 one. ✏️ *Pushed the same day, #1092 → ⏭ 2026-12-25, about 17:50 UTC.*
 - **Next:** [USER]: when the faults are to be fixed (the 17:20 entry's four, and these); the word to push both branches, open the PRs and merge, best with the next change that needs a deploy. The rest as in the 17:05 entry.
 - **Dashboard:** rolled to this entry (roll iy).
 
@@ -115,7 +124,7 @@
   - Framvinda's bar for a chapter with nothing done can hardly be seen: the bar is `rgb(254, 254, 254)` on a card of `rgb(249, 251, 251)`. It was faint before the new colours as well.
   - Staðfærsla lists the units by their English titles, and the first as "chapter-metadata", where Þýðingar has the Icelandic titles and "Lýsigögn kafla".
 - **None of the four is on a page the study times.** By the wide rule a fix still counts against the freeze until the freeze PR merges, and today's calibration and deploy would be due again. **Recommended:** after the freeze PR, with IR-27 and IA-10 (the 08:25 entry's list).
-- **This entry is local,** on `docs/register-2026-12-25-w6-deployed`, above the deploy's.
+- **This entry is local,** on `docs/register-2026-12-25-w6-deployed`, above the deploy's. ✏️ *Pushed the same day, #1092 → ⏭ 2026-12-25, about 17:50 UTC.*
 - **Next:** [USER]: whether to retake the Orðasafn picture as well; when the four faults are to be fixed; the word to push both branches, open the PRs and merge. The rest as in the entry below. ✏️ *Retaken the same day → ⏭ 2026-12-25, about 17:36 UTC.*
 - **Dashboard:** rolled to this entry (roll ix).
 
@@ -127,7 +136,7 @@
 - **The calibration passes on `main` at the deployed commit,** by value, 16 of 16. Twice on `91a88c1d2`: before the deploy on the dev machine (16:39 UTC, Node 26.15.1), and in CI (Tests run 51815664928, the e2e job's "Run the B1 calibration" step). So the first two steps of B1's order from the last change on (the ⏭ 2026-12-12 entry on the January start) are done for this code, but for the stopwatch re-run.
   - **What would undo that:** by the wide rule a later change under `server/public`, `server/routes`, `server/views`, `server/services`, `server/lib` or `tools/`, merged before the freeze PR. Then the calibration, the deploy and the stopwatch re-run are due at the new commit.
 - **The content backup is healthy:** at 17:00 UTC `/api/health` is `ok`, every check passing. The last run, at 16:00 and so before the deploy, says "Nothing to commit", which it writes only when nothing is left unpushed. The server is level with `main`, so the next run can push a new edit.
-- **This entry is local,** on `docs/register-2026-12-25-w6-deployed`. **Recommended:** merge it with the next change that needs a deploy, since a merge alone would put production behind `main` again.
+- **This entry is local,** on `docs/register-2026-12-25-w6-deployed`. **Recommended:** merge it with the next change that needs a deploy, since a merge alone would put production behind `main` again. ✏️ *Pushed the same day, #1092 → ⏭ 2026-12-25, about 17:50 UTC.*
 - **Next:**
   - [USER]: a look at the live pages while signed in. If nothing is to change, the stopwatch re-run at `91a88c1d2`; it need not wait for 6 January, which is the last day for a change and not a day to wait for. Then the freeze PR.
   - [USER], as before: the dates to the editors, the reply to the lawyer (the 18 January start needs an answer by about 8 January), G1.18, D13 and SD5; whether to retake the guide's other seven pictures, whose pages are now live as they will stay unless something changes. ✏️ *Retaken the same day → ⏭ 2026-12-25, about 17:20 UTC.*
