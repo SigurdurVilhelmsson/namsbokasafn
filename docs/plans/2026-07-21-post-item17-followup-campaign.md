@@ -93,14 +93,64 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-25, about 17:50 UTC (the guide pictures go in as #1091 and this register as #1092; not deployed) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-25:** "Push docs/guide-pictures-2026-12-25 and docs/register-2026-12-25-w6-deployed, open a PR for each, and merge them into main once CI is green. Don't deploy."
+- **#1091** holds the pictures (`bf06aca39`, `5ecb02edd`); **#1092** holds this entry and the three below it. Each is merged once its CI is green, #1091 first.
+- **Documentation only,** so by the wide rule neither undoes the calibration or today's deploy: nothing under `server/` or `tools/` changes.
+- **From the first merge until the next deploy** production is behind `main`, and an editor's new work stays on the server without reaching GitHub.
+- **Next:** [USER]: the deploy, with the next change that needs one, or sooner if editors are working. The rest as in the 17:36 and 17:05 entries.
+- **Dashboard:** rolled to this entry once both are merged (roll iz).
+
+### ⏭ 2026-12-25, about 17:36 UTC (the Orðasafn picture retaken as well, so all nine guide pictures match the live pages; the note's wording approved; not pushed) — RECORDS ONE RULING
+
+- **Ruled by [USER] on 2026-12-25:** "The new note is approved. Yes, retake 06-terminology.png on docs/guide-pictures-2026-12-25 so it shows the current menu with "Leiðbeiningar", update the note's dates in both guides, record it in the register and the dashboard, and commit locally without pushing."
+- **Done, `5ecb02edd`,** on top of `bf06aca39` on `docs/guide-pictures-2026-12-25`: the picture, taken with the script of 24 December on `91a88c1d2`, and the note's dates. The note now says the login page was retaken on 24 December and the other eight on 25 December. That changed the first sentence's grammar in Icelandic ("myndin … var tekin aftur"), and nothing else in it.
+- **All nine pictures now match the pages production runs.** The login picture was taken again in the same run and is byte for byte the committed one.
+- **Seen in Orðasafn's "Uppruni" list, not changed:** "Efnafræðifélag Íslands" stands there twice, for two different source codes, and one choice is the bare code "mined-postedit". The filter itself still does nothing (TE-08's first defect, §C220), so these belong with that fix, after the freeze PR.
+- **This entry is local,** on `docs/register-2026-12-25-w6-deployed`, above the 17:20 one. ✏️ *Pushed the same day, #1092 → ⏭ 2026-12-25, about 17:50 UTC.*
+- **Next:** [USER]: when the faults are to be fixed (the 17:20 entry's four, and these); the word to push both branches, open the PRs and merge, best with the next change that needs a deploy. The rest as in the 17:05 entry.
+- **Dashboard:** rolled to this entry (roll iy).
+
+### ⏭ 2026-12-25, about 17:20 UTC (the editor guide's other seven pictures retaken on a local branch, as the pages are since the deploy; four small faults seen in them; not pushed) — RECORDS NO RULING
+
+- **Asked by [USER] on 2026-12-25:** "Retake the editor guide's other seven pictures so they show the pages as they are now, on a new local branch from main. Record it in the register and the dashboard, and commit locally without pushing."
+- **Done, `bf06aca39` on `docs/guide-pictures-2026-12-25`,** on `main` at `91a88c1d2`, the commit production runs: 02 to 05 and 07 to 09. They show what §C307 and W6's list changed: "Halda áfram", the chapter with its count, "Upphafstexti" on the unit cards, the buttons on the row the pointer is on, "Leiðbeiningar" in the menu. The note at the top of both guides now gives the two dates.
+- **How:** as on 24 December: 1280 × 800, a local server on a throwaway database, a test editor who holds chapter 1, and a test head editor for Staðfærsla. Two rows were confirmed and one edit saved through the page itself. No page error, no failed request, and no request to another address.
+- **Compared with today's pages too:** the login picture of 24 December is the same, pixel for pixel. **The Orðasafn picture of 24 December is out of date again:** its menu lacks "Leiðbeiningar", which #1088 added the day after. It was not among the seven, so it is left as it is. ✏️ *Retaken the same day → ⏭ 2026-12-25, about 17:36 UTC.*
+- **Seen in the pictures, not changed:**
+  - **PR-01 is still there, checked now:** with one edit in discussion, Framvinda's "Þarfnast skoðunar" shows two lines and the number 2.
+  - The first of those lines says "1 breytingar í umræðu"; one is "1 breyting".
+  - Framvinda's bar for a chapter with nothing done can hardly be seen: the bar is `rgb(254, 254, 254)` on a card of `rgb(249, 251, 251)`. It was faint before the new colours as well.
+  - Staðfærsla lists the units by their English titles, and the first as "chapter-metadata", where Þýðingar has the Icelandic titles and "Lýsigögn kafla".
+- **None of the four is on a page the study times.** By the wide rule a fix still counts against the freeze until the freeze PR merges, and today's calibration and deploy would be due again. **Recommended:** after the freeze PR, with IR-27 and IA-10 (the 08:25 entry's list).
+- **This entry is local,** on `docs/register-2026-12-25-w6-deployed`, above the deploy's. ✏️ *Pushed the same day, #1092 → ⏭ 2026-12-25, about 17:50 UTC.*
+- **Next:** [USER]: whether to retake the Orðasafn picture as well; when the four faults are to be fixed; the word to push both branches, open the PRs and merge. The rest as in the entry below. ✏️ *Retaken the same day → ⏭ 2026-12-25, about 17:36 UTC.*
+- **Dashboard:** rolled to this entry (roll ix).
+
+### ⏭ 2026-12-25, about 17:05 UTC (Ritstjóri deployed by [USER], with #1088, #1089 and #1090: the whole 6 January list is live; the calibration passes on the deployed commit; the content backup is healthy) — RECORDS NO RULING
+
+- **Done by [USER], reported at about 17:00 UTC:** `./scripts/deploy.sh`.
+- **Production has #1088, #1089 and #1090.** On [USER]'s word the session read one file on the server over ssh, `pipeline-output/.deployed-commit`, and changed nothing. Its `upstream` and its `head` are both `91a88c1d2`, #1090's merge and the newest commit on `main`: the deploy pulled all three, and the server had no commit of its own waiting to be pushed.
+- **Seen from outside, without signing in:** all 33 files under `server/public` that changed since the last deploy (`311a9e8fa`) come back from production byte for byte as on `main`, the editors' own fonts and the icon among them. The login page names no Google address, and its security header lets fonts come from Ritstjóri only. **Not checked:** the signed-in pages, which the session cannot open.
+- **The calibration passes on `main` at the deployed commit,** by value, 16 of 16. Twice on `91a88c1d2`: before the deploy on the dev machine (16:39 UTC, Node 26.15.1), and in CI (Tests run 51815664928, the e2e job's "Run the B1 calibration" step). So the first two steps of B1's order from the last change on (the ⏭ 2026-12-12 entry on the January start) are done for this code, but for the stopwatch re-run.
+  - **What would undo that:** by the wide rule a later change under `server/public`, `server/routes`, `server/views`, `server/services`, `server/lib` or `tools/`, merged before the freeze PR. Then the calibration, the deploy and the stopwatch re-run are due at the new commit.
+- **The content backup is healthy:** at 17:00 UTC `/api/health` is `ok`, every check passing. The last run, at 16:00 and so before the deploy, says "Nothing to commit", which it writes only when nothing is left unpushed. The server is level with `main`, so the next run can push a new edit.
+- **This entry is local,** on `docs/register-2026-12-25-w6-deployed`. **Recommended:** merge it with the next change that needs a deploy, since a merge alone would put production behind `main` again. ✏️ *Pushed the same day, #1092 → ⏭ 2026-12-25, about 17:50 UTC.*
+- **Next:**
+  - [USER]: a look at the live pages while signed in. If nothing is to change, the stopwatch re-run at `91a88c1d2`; it need not wait for 6 January, which is the last day for a change and not a day to wait for. Then the freeze PR.
+  - [USER], as before: the dates to the editors, the reply to the lawyer (the 18 January start needs an answer by about 8 January), G1.18, D13 and SD5; whether to retake the guide's other seven pictures, whose pages are now live as they will stay unless something changes. ✏️ *Retaken the same day → ⏭ 2026-12-25, about 17:20 UTC.*
+  - Claude: nothing of the list is left to build or check.
+- **Dashboard:** rolled to this entry (roll iw).
+
 ### ⏭ 2026-12-25, about 16:20 UTC (the approved wordings go to `main` on [USER]'s word as #1090; not deployed) — RECORDS A RULING AND A MERGE; NO DEPLOY OF ITS OWN
 
 - **Asked by [USER] on 2026-12-25:** "The guide sentence is approved. Yes, push fix/w6-wordings-approved, open one PR for the code and the register together, and merge it into main once CI is green. Don't deploy."
 - **Ruled:** the guide's sentence on the chemistry cards, "Í efnafræði stendur **Upphafstexti**: gervigreind hefur farið yfir vélþýðinguna", is approved. With it, every wording of the 6 January list is.
 - **#1090** holds the code and the entry below (`2d905431f`, `45011fc58`) and this entry, which is why the entry cannot name its own merge commit. On `main`, it is the merge that brought it.
-- **Not deployed.** Production stays behind `main`, as #1088 already left it: its content backup cannot push a new edit to GitHub until the deploy, and the edits stay on the server.
+- **Not deployed.** Production stays behind `main`, as #1088 already left it: its content backup cannot push a new edit to GitHub until the deploy, and the edits stay on the server. ✏️ *Deployed the same day → the entry above.*
 - **Next:**
-  - Claude: the calibration on `main`, before the deploy.
+  - Claude: the calibration on `main`, before the deploy. ✏️ *Passed, 16 of 16 → the entry above.*
   - [USER]: the deploy, by 6 January, which brings #1088 and #1090 together. The dates to the editors, the reply to the lawyer, G1.18, D13 and SD5 as before.
 - **Dashboard:** rolled to this entry (roll iv).
 
@@ -132,7 +182,7 @@
 
 - **Asked by [USER] on 2026-12-25:** "Yes, push feat/w6-refusals-in-icelandic and docs/register-2026-12-25-w6, open a PR for each, and merge them into main once CI is green. Don't deploy."
 - **Merged:** #1088, all eight steps of the entry below, as `c9f5b83f1` (12:48 UTC), pinned to `81e41bb16`. `main` had not moved since the build, so the merged tree is the tested one. CI passed on the first attempt, the unit and browser suites included. That closes the entry below's one gap: the full browser suite has now run on `81e41bb16` itself. This register goes in as #1089.
-- **Not deployed.** Editors see none of it yet. Until the deploy production is behind `main`, so its content backup cannot push a new edit to GitHub; the edits stay safe on the server.
+- **Not deployed.** Editors see none of it yet. Until the deploy production is behind `main`, so its content backup cannot push a new edit to GitHub; the edits stay safe on the server. ✏️ *Deployed the same day → ⏭ 2026-12-25, about 17:05 UTC.*
 - **Next:**
   - [USER]: the deploy, by 6 January, with the calibration on `main` before it; the wordings listed in the entry below; the dates to the editors, and the reply to the lawyer; G1.18, D13 and SD5. ✏️ *The wordings were approved the same day, with two changes → the entry above.*
   - Claude: nothing of the list is left to build.
@@ -157,7 +207,7 @@
   - "MT" still stands in three places: the figure warning "Orðalag MT stakra merkinga", Bækur's "Birta MT" and Orðasafn's source label "OpenStax MT".
   - The cards say "12/202 bútar afgreiddir", while the open unit's bar says how many are left.
   - The first unit opened from a chapter card on Yfirlestrar still keeps the pending filter (B7).
-  - The guide's other seven pictures show the old menu and cards.
+  - The guide's other seven pictures show the old menu and cards. ✏️ *Retaken the same day → ⏭ 2026-12-25, about 17:20 UTC.*
   - What a screen reader says of the notices, the cards and the menu was not measured.
   - §C304's last finding: the system's theme is followed only on the first visit.
 - **Wordings that are Claude's, for [USER] to read:** "Þú þarft að vera aðalritstjóri til að gera þetta." with its forms for the other roles and for one book; the refusals about the log, the notification settings, a review, a term's correction and a deletion; "Halda áfram: Kafli X, N eftir"; and the guides' new sentences. ✏️ *Approved the same day, with two changes → ⏭ 2026-12-25, about 16:00 UTC.*
@@ -173,7 +223,7 @@
   - **The last editor change: Wednesday 6 January 2027.** From then until the study ends, the timed pages take only bug fixes and dated interventions (§C305).
   - **The editors' start: Monday 18 January 2027, provisional.** It is confirmed, or moved, on 11 January. It holds only if the lawyer's answer on the consent text is in by about 8 January.
   - **This changes W1 (b) in one point:** the two dates no longer move together. If the start moves, 6 January stays.
-  - **The steps between:** 6 January, the calibration on `main` and the deploy; then [USER]'s stopwatch check, the freeze PR and the OSF registration; then the consent text listed, a second deploy, the editors' consent, and the chapters assigned.
+  - **The steps between:** 6 January, the calibration on `main` and the deploy; then [USER]'s stopwatch check, the freeze PR and the OSF registration; then the consent text listed, a second deploy, the editors' consent, and the chapters assigned. ✏️ *The calibration and the deploy are done for the list as built → ⏭ 2026-12-25, about 17:05 UTC.*
 - **The ten answers, all as recommended:**
   1. **IR-24 is built,** with Heim's "Halda áfram" button (B7's other half). `feat/ir24-counts` (`7fa029eb8`) conflicts with `main`, so it is rebuilt.
   2. **Errors in the page (A2's items 2, 3, 5 and 6):** the notice flashes when the same error comes again; a save that will be tried again leaves its message to IR-18's notice, and the editor's own error shows only when the save has finally failed; errors are cleared when another unit is opened; and an error interrupts a screen reader. A row's errors beside the row (item 4): after the study.
@@ -186,12 +236,12 @@
   9. **Phase C is no-go before launch, and comes after the study** (W5's (a)).
   10. **Every other open point of A1 to B7 stays as built.** The two protocol notes (A1's item 1, A2's item 1) go into the freeze PR.
 - **Also built now, already ruled or a bug:** IR-25 ("Til baka" from a review returns to the list of reviews), IR-23 (the guide in the menu), the unit cards opened by keyboard (IR-29), and two bugs: a quick second choice in the chapter box can leave the first chapter's units listed (B7's entry), and at 1024 px the menu is cut to 56 px (B1's entry).
-- **May come after the freeze PR, because no timed page changes:** Heim's management part (IR-27), three filters without a name in Úthlutanir and Orðasafn (IA-10), and Framvinda listing one discussion twice (PR-01, not checked again).
+- **May come after the freeze PR, because no timed page changes:** Heim's management part (IR-27), three filters without a name in Úthlutanir and Orðasafn (IA-10), and Framvinda listing one discussion twice (PR-01, not checked again). ✏️ *PR-01 checked the same day: still there → ⏭ 2026-12-25, about 17:20 UTC.*
 - **Not part of this ruling, still [USER]'s:** the 83 old concordance rows (G1.18; recommended: delete them), who reviews chapters 1 and 2 (D13), and whether acceptance stays per segment (SD5; recommended: yes).
 - **#1087's deploy, checked at 08:06 UTC:** [USER] ran `./scripts/deploy.sh`. The server's `pipeline-output/.deployed-commit` says `311a9e8fa` for both `upstream` and `head`, the newest commit on `main`. `/api/health` is `ok`, every check passing. The content backup of 08:00 had nothing to commit.
 - **Next:**
   - Claude: build the list above, test-first, on local branches from `main`, with the full unit and browser suites. Not pushed. ✏️ *Built the same day, local. → ⏭ 2026-12-25, about 11:30 UTC.*
-  - [USER]: tell the editors the dates; send the reply to the lawyer; the Paris buckets and the log limits; the three questions above; the guide's other seven pictures, after 6 January.
+  - [USER]: tell the editors the dates; send the reply to the lawyer; the Paris buckets and the log limits; the three questions above; the guide's other seven pictures, after 6 January. ✏️ *The pictures were retaken the same day → ⏭ 2026-12-25, about 17:20 UTC.*
 - **Dashboard:** rolled to this entry (roll ir).
 
 ### ⏭ 2026-12-25, about 07:16 UTC (Ritstjóri deployed by [USER], with #1084, #1085 and #1086; the server's own deploy file confirms the commit; the content backup is healthy) — RECORDS NO RULING
@@ -270,7 +320,7 @@
 - **Asked by [USER] on 2026-12-24:** "Retake the guide pictures 01-login.png and 06-terminology.png so they show the current login page and Orðasafn, on a new local branch from main. Record it in the register and the dashboard, and commit locally without pushing."
 - **Done, `b5d4ef72c` on `docs/guide-pictures-2026-12-24`,** on `main` at `9ab27251c`, local. The login page has no role list and is in the light theme. Orðasafn is shown as an editor sees it: the approved notice, the download arrow on "Flytja út CSV", no "Flytja inn".
 - **How:** as on 2026-12-06 (`f771d2dcc`, `d40f5797b`): 1280 × 800, a local server on a throwaway database, a test editor, the book's 70 committed words, so all of them show as "Í bið". The login page's file is byte for byte the one production serves.
-- **Left:** the other seven pictures (02 to 05 and 07 to 09) are from 6 December. They have the colours before §C307's A3 and "Ritill" in the menu where it now says "Þýðingar" (B6). The note at the top of both guides now says which pictures are old. **Recommended:** retake them once, after the last editor change (W6), so that they are not out of date again.
+- **Left:** the other seven pictures (02 to 05 and 07 to 09) are from 6 December. They have the colours before §C307's A3 and "Ritill" in the menu where it now says "Þýðingar" (B6). The note at the top of both guides now says which pictures are old. **Recommended:** retake them once, after the last editor change (W6), so that they are not out of date again. ✏️ *Retaken on 25 December → ⏭ 2026-12-25, about 17:20 UTC.*
 - **Next:** [USER]: the word to push both branches, open the PRs and merge, best with the next code change, because a merge puts production behind `main`; whether to retake the seven after W6. ✏️ *Merged later the same evening → ⏭ 2026-12-24, about 23:00 UTC.* W6, IR-24 and the open points of A1–B7 as before.
 - **Dashboard:** rolled to this entry (roll ik).
 
@@ -1343,7 +1393,7 @@
 - **Found while trimming, in the code:** IR-28, merged as #1045 and #1046 and not deployed, already does part of two items this register still lists as not built.
   - IA-8's first half and PR-01's English lines: Framvinda's three attention lines are Icelandic on `main` ("…: 1 hafnað", "…: 1 í umræðu", "…: bíður yfirlestrar"; IR-28's names, slice 4, `00140abcf`). Production, on `7414fc87f`, still builds the English ones.
   - Framvinda's "Samþ." now counts each reviewed row once, as the unit's badge does (IR-28's numbers, `6b7bc1d86`). This may be what IA-8 meant by "what its badge counts"; it was not checked against the 2026-12-06 note.
-  - Not checked: PR-01's "one edit in discussion is listed twice". It stays open, with IA-10 on the other pages and IA-11.
+  - Not checked: PR-01's "one edit in discussion is listed twice". It stays open, with IA-10 on the other pages and IA-11. ✏️ *Checked on 25 December: still there → ⏭ 2026-12-25, about 17:20 UTC.*
 - **Dashboard:** roll gb trims every task row to where it stands, what is next and what is yours; the history stays in this register.
   - s32 and o23 cite this entry.
   - o28 is dropped: W2 (the early-afternoon entry) took its four colours into A3, so s34 carries them.
@@ -6200,7 +6250,7 @@
 
 #### §C300 (NEW, 2026-12-06) — equation text outside the published MathML: the editor preview applies no `equation-text.json`, its LaTeX falls back to a stale hard-coded copy, the published render's loader resolves against the cwd, and the dictionary's word match and its second pass over `data-latex` can rewrite Icelandic; found by §C295's (6b) trace, not built
 - **Found 2026-12-06 by §C295 blocker 6's (6b) trace** (`tools/trace-math-label-stores.js`, [PR #938](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/938), not merged; the 2026-12-06 entry that records it), and logged here on [USER]'s word: "log F1–F5 in the register as found defects". They are numbered as the trace's report numbered them. Counts are chemistry's at `5a0d434ef`, after [USER]'s answers to (6b)'s questions. "Measured" means in-memory calls to the real functions on `01-source`, with the probe scripts kept off-repo; "code read" means not run. ✏️ *2026-12-06: #938 merged as `6c40f29ed` and deployed (the 2026-12-06 #934–#938 entry); it fixes none of the findings below.*
-- **F1. The editor preview applies no `equation-text.json`.** `server/services/renderService.js` calls `renderCnxmlToHtml` without `equationTextDictionary`, so the render's dictionary step does nothing (code read). Measured by calling `renderCnxmlToHtml` with no dictionary, not by driving the preview: the 243 equation leaves the dictionary writes for readers stay English. For example, ch03/m68702's `mass compound` shows as `massi efnasambands` on the published page. An editor reviewing a chapter cannot see those words. ✏️ *2026-12-25, [USER]: fix it before the last editor change. → ⏭ 2026-12-25, about 08:25 UTC.* ✏️ *Built the same day (`5f5889ca8`), local, so F2's fallback is no longer reached by the preview of a book that has the file. → ⏭ 2026-12-25, about 11:30 UTC.* ✏️ *Merged the same day as #1088; not deployed.*
+- **F1. The editor preview applies no `equation-text.json`.** `server/services/renderService.js` calls `renderCnxmlToHtml` without `equationTextDictionary`, so the render's dictionary step does nothing (code read). Measured by calling `renderCnxmlToHtml` with no dictionary, not by driving the preview: the 243 equation leaves the dictionary writes for readers stay English. For example, ch03/m68702's `mass compound` shows as `massi efnasambands` on the published page. An editor reviewing a chapter cannot see those words. ✏️ *2026-12-25, [USER]: fix it before the last editor change. → ⏭ 2026-12-25, about 08:25 UTC.* ✏️ *Built the same day (`5f5889ca8`), local, so F2's fallback is no longer reached by the preview of a book that has the file. → ⏭ 2026-12-25, about 11:30 UTC.* ✏️ *Merged the same day as #1088; not deployed.* ✏️ *Deployed the same day → ⏭ 2026-12-25, about 17:05 UTC.*
 - **F2. With no dictionary, the LaTeX falls back to a hard-coded third copy.** `translateLatexText` (`tools/lib/cnxml-elements.js`) uses its own `LATEX_TEXT_TRANSLATIONS` when it is given none. That list holds older values. Since (6b)'s Q1 and Q4 it is the only store still holding `rebar → stál`, `bomb → sprengju` and `final → loka`, and it also holds `reaction → hvarf`, the value Q3 kept in `equation-text.json`. Measured in the no-dictionary configuration: 75 of 5,369 chemistry equations get a `data-latex` that differs from their own MathML, half-translated, for example `molar massi C` beside the MathML's `molar mass C`. The count was 77 before Q2 gave the two no-reaction leaves map entries. Unchecked: whether anything in the editor reads the preview's `data-latex`.
 - **F3. The published render's loader resolves `books/…` against the cwd and returns `null` on any error.** `loadEquationTextDictionary` (`tools/cnxml-render.js`) joins a relative path, the idiom CLAUDE.md § "resolve resource paths against something intrinsic" forbids. Publishing spawns the render CLI with `cwd: PROJECT_ROOT` (`server/services/pipelineService.js`, code read), so the file loads today. Measured: called from another cwd, the loader returns `null`. A render would then go on and exit 0, the 243 leaves would stay English, and F2's fallback would write the LaTeX.
 - **F4. The dictionary's `\b` is ASCII-only**, so a key can match inside an Icelandic word at an accented letter (`\bl\b` matches the `l` of `ál`); the trace's fixture pins the mechanism. Measured: in chemistry, one leaf is written by both steps, ch04/m68713's `eggs` → the map's `egg` → the dictionary's `egg` → `egg`, which changes nothing visible.
@@ -6233,7 +6283,7 @@
 - **Whether teachers may claim work, and under which rule, is [USER]'s.**
 
 #### §C304 (NEW, 2026-12-07) — three small shell findings from #367's audit, still on `main` (code read, not run): webfonts from Google, no favicon, a login page about roles; not built
-- **Webfonts:** a live `@import` in `common.css`, and links in `login.html` and `404.html`, load fonts from `fonts.googleapis.com` at run time. It slows the first paint on school networks, and every page view sends the visitor's IP address to Google. Self-host or keep: [USER]'s. ✏️ *2026-12-25, [USER]: self-host, and add the favicon. → ⏭ 2026-12-25, about 08:25 UTC.* ✏️ *Both built the same day (`7995b37fa`), local. → ⏭ 2026-12-25, about 11:30 UTC.* ✏️ *Merged the same day as #1088; not deployed.*
+- **Webfonts:** a live `@import` in `common.css`, and links in `login.html` and `404.html`, load fonts from `fonts.googleapis.com` at run time. It slows the first paint on school networks, and every page view sends the visitor's IP address to Google. Self-host or keep: [USER]'s. ✏️ *2026-12-25, [USER]: self-host, and add the favicon. → ⏭ 2026-12-25, about 08:25 UTC.* ✏️ *Both built the same day (`7995b37fa`), local. → ⏭ 2026-12-25, about 11:30 UTC.* ✏️ *Merged the same day as #1088; not deployed.* ✏️ *Deployed the same day → ⏭ 2026-12-25, about 17:05 UTC.*
 - **No favicon:** no route serves one, no view links an icon, and `server/public/` has none, so browsers ask for `/favicon.ico` and get a 404.
 - **The login page** spends its space on the role list (Stjórnandi, Aðalritstjóri, Áhorfandi …), which a first-time user can neither choose nor act on. ✏️ *2026-12-24: dropped on [USER]'s ruling, with §C307's B8 (#1076). → ⏭ 2026-12-24, about 07:40 UTC.*
 - **The system's theme is followed only on the first visit** (found 2026-12-24, by reading the code): `theme.js` stores the theme it picked, and its listener for a change of the system's theme acts only while nothing is stored. So a browser that never chose a theme keeps the first one. Not fixed.
@@ -6286,7 +6336,7 @@
 #### §C307 (NEW, 2026-12-20) — the editor relaunch for teacher-editors: the handoff on draft [PR #1048](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1048) as a plan in four phases, usability first; A and B required before launch, C before launch only if its go/no-go passes, D after; launch collides with the B1 freeze (W1); not built
 - ✏️ **2026-12-22: Phases A and B are merged except A2's `fetchJson` half, A6 (b), A7, B8 and Heim's half of B7. Not deployed.** → ⏭ 2026-12-22, about 22:45 UTC.
 - ✏️ **2026-12-24: what was merged is live since [USER]'s deploy of 23 December. A6 (b), A7 and B8 (#1076) are live since [USER]'s deploy of 24 December. Left of Phases A and B: A2's `fetchJson` half and Heim's half of B7.** → ⏭ 2026-12-24, about 08:40 UTC.
-- ✏️ **2026-12-25: the last two and the rest of W6's list are built, on local branches. With them Phases A and B are built.** → ⏭ 2026-12-25, about 11:30 UTC. ✏️ *Merged the same day as #1088; not deployed.*
+- ✏️ **2026-12-25: the last two and the rest of W6's list are built, on local branches. With them Phases A and B are built.** → ⏭ 2026-12-25, about 11:30 UTC. ✏️ *Merged the same day as #1088; not deployed.* ✏️ *Deployed the same day, so Phases A and B are live → ⏭ 2026-12-25, about 17:05 UTC.*
 - **Source.** `docs/handoffs/2026-12-20-editor-relaunch-ui/README.md` with its mockup (`mockup-segment-editor.svg` and `.png`), on `claude/project-thread-0blz6j` at `949b03bd2`, draft [PR #1048](https://github.com/SigurdurVilhelmsson/namsbokasafn-efni/pull/1048), not merged. The handoff says it owns no status; this item does. Its review ran on `main` at `66c8939e0` (2026-12-19).
 - **Asked, [USER], 2026-12-20:** "Turn it into a development plan in the register. Phases A and B are required before launch. Phase C (in-place rich-text editing) is before launch if possible, otherwise shortly after, with a go/no-go date and criteria. Phase D is after launch. Focus on usability, not aesthetics. The review was done on main at 66c8939e, so re-check each finding against the current code. Carry the §7 questions to me rather than answering them."
 - **The handoff's brief, which it gives as [USER]'s "verbatim in substance":** most editors will be science teachers, not translators, so the interface should be simple, easy to read and easy to understand. In the handoff's words: "Earlier design decisions do not bind the relaunch, which is a couple of weeks away; rearranging and redesigning are allowed." Whether that sentence reverses rulings recorded here is W2.
