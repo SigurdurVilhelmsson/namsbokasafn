@@ -105,7 +105,7 @@
   | 3 | §C254 (D3) | Confirmed: Ritstjóri stays stopped while a deploy's stash is out. Nothing more for D3. | closed |
   | 4 | §C303 | A teacher may not take on a chapter themselves during the study. | closed for the study |
   | 5 | §C294 | (a) Future Fable requests carry every matching ruling, satisfied ones included. (b) The real departures among the 60 flags are left to the editors. | (a) when a Fable request is next planned |
-  | 6a | C3, display-style equations | Yes: our display equations are set in the larger style, as on OpenStax's pages, and the chapters are rendered again. | after the freeze PR |
+  | 6a | C3, display-style equations | Yes: our display equations are set in the larger style, as on OpenStax's pages, and the chapters are rendered again. | [USER] named no time; recommended: after the freeze PR |
   | 6b | C5, Ctrl+P | Left as it is. | closed |
   | 7 | `SWEEP_BOOKS` | Organic comes out of the list in `tools/remt-sweep.js`. | after the freeze PR |
   | 8 | §C300 | F3 is fixed so that the loader fails loudly. F4 and F5 are left. | after the freeze PR |
@@ -122,17 +122,17 @@
   - All or none, in one transaction, through the layer's write API. It refuses when chemistry has another word than the ruling was made on, or when a chemistry unit has been opened. A second run finds nothing to do.
   - It then looks up the inflections. BÍN lacks 15 of the names and has two entries for *lútetíum*, so 16 have none, and the term check accepts those by their beginning (§C246).
 - **1. What it gives, measured on a throwaway database with today's `02-mt-fable`** (0 ISK, production not read):
-  - **Editors see a term warning for a name in 212 of the 22,591 segments,** 180 of them in chapters 3 to 21; 14 have one in the same database without the names, from the nine physics rows. A segment that names several elements has several, 350 in all. None is in a segment that already holds the official name for that element.
-  - **No page changes.** The whole book was injected and rendered with today's glossary file and with a simulated new one: every page and every injected file is the same. (Inject refuses the same few modules in both runs; those pages were rendered from the committed file.) No math label in the source is an element's name.
+  - **Editors see a term warning for a name in 212 of the 22,591 segments,** 180 of them in chapters 3 to 21; 14 have one in the same database without the names, from the nine physics rows. A segment that names several elements has several, 350 in all. The 22,591 are every segment of the book, appendices included. The database held only these names, so on production, where a longer term can take the same words first, the number can be a little lower. None is in a segment that already holds the official name for that element.
+  - **No page changes.** The whole book was injected and rendered with today's glossary file and with a simulated new one: every page and every injected file is the same. The glossary reaches a page only through the labels inside equations, and none of the 56,248 in the source is or holds an element's name; that covers the 11 modules inject refuses in both runs, which were rendered from the committed file. **Control:** the same run with two terms changed that do label equations (*specific heat*, *percent yield*) changed the four pages that show them and no other in chapters 4 and 5. A first control had changed no page, because its words are in the book's own label map, which goes before the glossary.
   - **The export's own checks pass** on the simulated file, which has 1,697 terms in place of 1,638.
   - **For the study:** the hints are the same for every chapter and in place before the first unit opens, so they are part of the starting conditions. An edit that follows a term hint is one the project asked for; **recommended:** the report says so beside the two recurring lines (the 12:25 entry).
 - **1. The run, [USER]'s,** after a deploy, **before 6 January and before anyone opens a chemistry unit.** In `~/repos/namsbokasafn-efni` on production:
-  1. `/usr/bin/node server/scripts/add-element-names.js`, to read what it lists; then the same with `--write`;
-  2. `/usr/bin/node server/scripts/export-terminology.js --book efnafraedi-2e`, which will hold the export, as it does after every change to the layer;
-  3. on the dev box, with `PROD_SSH` set, `scripts/check-held-glossary.sh efnafraedi-2e`, which tests the held file and prints the release command;
+  1. `/usr/bin/node server/scripts/add-element-names.js`, to read what it lists; then the same with `--write`. The dry run is the real test: the rehearsal's database held only the nine physics rows, so that chemistry has no word today for the other 59 is known from November's census, not from production now. If one has a word, the script names it and writes nothing;
+  2. `/usr/bin/node server/scripts/export-terminology.js --book efnafraedi-2e`, which holds the new file for testing, as after every change to the layer;
+  3. on the dev box, with `PROD_SSH` set, `scripts/check-held-glossary.sh --held-file-only efnafraedi-2e`, which tests the held file and prints the release command. The flag is needed because a `--book` export does not write the status file the check reads otherwise;
   4. that release command, on production.
 
-  The hints reach editors from step 1. Steps 2 to 4 bring the glossary file in git into line.
+  **Step 1 comes before opening a chemistry unit in the segment editor,** also for [USER]: the first opening by someone who holds the chapter is recorded, and after it the script refuses. The stopwatch check runs on a throwaway database and does not count. The hints reach editors from step 1. Steps 2 to 4 bring the glossary file in git into line.
 - **6a. What [USER] ruled on: what Claude showed, and measured** (a private page with the same equations in both sizes; every display equation in the book set both ways, in Chromium):
   - **The cause:** the source's `<math>` has no `display="block"`, so MathJax sets our display equations in the compact style. OpenStax's published pages set them in the larger one.
   - **What would change:** 843 equation pictures on 108 pages, and nothing else on those pages. In the running text 652 of 1,559 display equations change size, 442 of them by at least 5 px in height (median 15 px, about one and a half times). Chapters 18 and 20 have none of those.
