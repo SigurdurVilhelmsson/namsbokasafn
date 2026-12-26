@@ -243,6 +243,22 @@ eins og hverja aðra breytingu.
 | Athuga samræmi í hugtakanotkun     | Fjarlægja eða bæta við efni                  |
 | Staðfesta tæknilega nákvæmni       | Staðfæra nokkuð                              |
 
+### Línur sem koma fyrir aftur og aftur (Efnafræði 2e)
+
+Tvær línur koma fyrir í flestum einingum bókarinnar, og upphafstextinn þýðir þær ekki alltaf eins.
+Notaðu alltaf þessa þýðingu:
+
+| Enskur texti                                     | Þýðing                          |
+| ------------------------------------------------ | ------------------------------- |
+| By the end of this section, you will be able to: | Í lok þessa kafla muntu geta:   |
+| Chemistry End of Chapter Exercises               | Efnafræði – æfingar í lok kafla |
+
+Ef línan er þegar svona staðfestir þú hana eins og aðra textabúta. Annars leiðréttir þú hana einu
+sinni og velur **Beita víðar** (undir **Meira** í opnum textabút). Þá fá eins línur í köflum sem þú
+ritstýrir sömu þýðingu, og þær fara til yfirlestrar eins og aðrar breytingar. Línum sem aðrir hafa
+þegar breytt er sleppt. Einfaldast er að afrita seinni línuna úr töflunni, því strikið í henni er –
+en ekki -.
+
 ### Þegar þú lýkur við einingu
 
 Breytingar fara til yfirlestrar um leið og þær eru vistaðar; ekki þarf að senda þær sérstaklega. Aðalritstjórar finna þær undir **Yfirlestrar**.
