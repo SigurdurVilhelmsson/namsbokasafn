@@ -93,6 +93,34 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-26, about 01:10 UTC (chapter 1 skips re-attaching the June edits; the script that deletes its 52 old rows built on a local branch, not run; #1093 merged) — RECORDS ONE RULING
+
+- **[USER]'s ruling, 26 December:** "Yes, chapter 1 skips re-attaching: record it as my ruling in the register and on the dashboard, and write the script that deletes chapter 1's 52 old rows (m68663, m68664, m68667 and m68674), with a saved copy, test-first on a new local branch from main with a dry run as the default. Commit locally without pushing, and don't run anything on production."
+- **What it changes, for chapter 1 only,** in the per-module gate (the Skerfur plan, §3.1) and in step 4.2 of the 10 October plan:
+  - the June edits are not re-attached. The wordings that differ from today's text reach the head editors in the private list of 25 December, and a head editor who uses one enters it as an edit of their own;
+  - the old production rows are deleted, not marked superseded.
+- **What the check found,** on the rows of the committed harvest (`books/efnafraedi-2e/reference-translations/pre-remt-editorial-2026-08-23/`), with the editor's own rules:
+  - **The June text is written on the machine translation that has since been replaced.** Of the 46 approved edits in m68663 and m68664, 3 equal today's text and 43 differ. Entering the 43 again would bring back whole paragraphs of the older text, with faults today's text does not have ("að að" in 3, and 7 with old marker forms).
+  - **The old rows would mislead the head editors.** The editor counts a segment with any edit as handled, whatever the edit's status: 45 of m68664's 76 segments, 2 of m68663's 12, 4 of m68667's and 1 of m68674's would show as done, and the keys for the next segment would skip them. m68667's four were approved and never applied, so their text would show in place of today's: "-" for "Sr", and a title since ruled otherwise.
+  - **Marking them superseded is not enough.** It ends the last fault only: a superseded edit still counts as handled. With the rows gone, no segment in the four units counts as handled or approved, and none shows an old text.
+  - **Nothing in m68667's or m68674's five rows needs carrying over.**
+- **The script, `168853bb3` on `feat/ch01-delete-old-june-edits`:** `server/scripts/delete-old-chapter1-edits.js`, a dry run unless `--write`.
+  - It compares each of the 52 rows with the harvest by id, segment and both texts, and leaves the 99 old rows of chapters 3 and 5 alone.
+  - It refuses, deleting nothing, if a row is missing, changed or open again; if one of the four units holds a newer edit; if a row has a discussion; or if any chemistry unit has been opened.
+  - A write first saves the rows as JSON beside the database, then deletes them, in one transaction that keeps the server from writing in between.
+  - **The copy names nobody and holds times to the day only,** because a file outside the database is out of the reach of the retention rule for 2028 (`server/lib/editorialRetentionScope.js`). Its output prints no name either. The complete rows are in the database backups taken before the run, for as long as those are kept.
+- **What production's rows are expected to be:** the harvest of 30 August with the statuses written on 25 October, as the read-only count of 6 November had them. The rows themselves have not been read since; the dry run shows whether they still match.
+- **The run, [USER]'s,** after the merge and a deploy, together with G1.18's, and **before the first chemistry unit is opened, chapters 1 and 2 included**, since both scripts refuse after that. In `~/repos/namsbokasafn-efni` on production: `/usr/bin/node server/scripts/delete-old-chapter1-edits.js`; read what it lists; then the same with `--write`.
+- **By the wide rule it undoes nothing:** it changes only `server/scripts` and `server/__tests__`, so the calibration on `91a88c1d2` still counts.
+- **Still open: chapters 3 and 5** (99 rows: m68700 96, m68699 2, a chapter title 1). For them the gate stands as written, with §C107's *kalsíuminnihaldand* in m68699. They are study chapters, so what is done there bears on the measurement, and it has to be settled before those units open (from 18 January, provisional). **Recommended:** the same check as for chapter 1, then a ruling.
+- **#1093 is merged** (`889df99f3`, 26 December 00:03 UTC), CI green on it and on `main`. Not deployed, and G1.18's script has not been run.
+- **Checks on `168853bb3`:** the script's tests, seen failing first; faults planted in it, one of which survived until the test for the transaction was made stricter; a rehearsal on a throwaway database rebuilt from the harvest (the dry run changes nothing, `--write` deletes the 52 and saves them, a second run refuses); the full unit suite; lint and format. The suite's first run failed on the audit of who reads `original_content`, which now lists the script. The browser suite was not run, because no page and no code the server runs has changed.
+- **Next:**
+  - [USER]: the word to push this branch, open the PR and merge; then a deploy, and the two scripts' runs, dry run first. Whether chapters 3 and 5 get the same check.
+  - [USER], as before: who takes chapter 1 and who 2; a look at the live pages while signed in, then the stopwatch re-run; the dates to the editors; the reply to the lawyer (an answer is needed by about 8 January).
+  - Claude: after the `--write` runs, record their output here and close G1.18.
+- **Dashboard:** rolled to this entry (roll jc).
+
 ### ⏭ 2026-12-25, about 23:45 UTC (the deletion script and the three rulings go in as #1093; not deployed, the script not run) — RECORDS NO RULING
 
 - **Asked by [USER] on 2026-12-25:** "Yes, push feat/g118-delete-old-concordance-rows, open one PR for the script and the register together, and merge it into main once CI is green. Don't deploy."
@@ -13859,7 +13887,7 @@ Then ③ opens the editor phase.
 - Publish failures the editor cannot see: ⑰ (`m68700`/`m68733`/`m68747`/`m68844`) and §C153.
 - The §C53 save gate.
 - Runbook 4.2: re-apply the ch01/ch03/ch05 editorial work. Runbook 4.4: the prod MT re-lock, AFTER the top-up (✅ the top-up is done, 2026-09-28).
-  - ⚠️ **Since the faithful retirement (2026-10-03, `ac1a2f99d`, unpushed), 4.2 re-applies onto the NEW MT from the archive** (`books/efnafraedi-2e/reference-translations/pre-remt-editorial-2026-08-23/` and [USER]'s Word document). **It must FIX *kalsíuminnihaldand* (§C107, a review regression in the June 3-0 text), not carry it forward.**
+  - ⚠️ **Since the faithful retirement (2026-10-03, `ac1a2f99d`, unpushed), 4.2 re-applies onto the NEW MT from the archive** (`books/efnafraedi-2e/reference-translations/pre-remt-editorial-2026-08-23/` and [USER]'s Word document). **It must FIX *kalsíuminnihaldand* (§C107, a review regression in the June 3-0 text), not carry it forward.** ✏️ *2026-12-26: [USER] ruled that chapter 1 skips the re-attaching and that its 52 old rows are deleted; chapters 3 and 5 still wait (⏭ 2026-12-26, about 01:10 UTC).*
   - ⚠️ **§C105's fix must precede the first NEW faithful publication.** The first *Vista + Birta* after the retirement recreates `05-publication/faithful/` with no `glossary.json` or `index.json`, which is §C105's defect again.
 - Define the terminology-QA population before editors see it: §C157 book-wide and §C165.
 - The stale `status.json`, then PR #367.

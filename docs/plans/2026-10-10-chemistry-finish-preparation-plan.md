@@ -305,6 +305,7 @@ category of AI suggestions that fails the short look is not shown
 - **4.2 Re-attach by content.** This replaces the id-based script.
   - Re-enter the 137 human segments, minus any already entered under 2.2; 28 need marker conversion.
   - Supersede the 151 old production rows (register §C114 ①).
+  - ✏️ *2026-12-26: not for chapter 1. [USER] ruled that its edits are not re-entered and that its 52 rows are deleted; the 99 of chapters 3 and 5 still wait (the register, ⏭ 2026-12-26, about 01:10 UTC).*
 - **4.3 Figures.** Check figure labels against the ruled words, as plain string matches, and send findings to the figure register.
 - **4.4 Before editors open anything:**
   - the register's ③ gate list;
