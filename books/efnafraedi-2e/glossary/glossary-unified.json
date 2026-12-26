@@ -1,13 +1,13 @@
 {
   "producer": "export-terminology-resolved",
-  "generated": "2026-12-24T15:11:32.091Z",
+  "generated": "2026-12-26T18:59:44.772Z",
   "book": "efnafraedi-2e",
   "stats": {
-    "total": 1638,
-    "approved": 1638,
+    "total": 1697,
+    "approved": 1697,
     "ties": 333,
     "nominalTies": 98,
-    "outOfScopeOnly": 1511,
+    "outOfScopeOnly": 1497,
     "excludedByBook": 120,
     "censusStrings": 109271
   },
@@ -464,6 +464,16 @@
       "domain": "chemistry",
       "position": 1,
       "conceptId": 4636,
+      "alternatives": []
+    },
+    {
+      "english": "actinium",
+      "icelandic": "aktíníum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70317,
       "alternatives": []
     },
     {
@@ -933,6 +943,16 @@
       "alternatives": []
     },
     {
+      "english": "americium",
+      "icelandic": "ameríkíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70320,
+      "alternatives": []
+    },
+    {
       "english": "amide",
       "icelandic": "amíð",
       "status": "approved",
@@ -1385,12 +1405,12 @@
     },
     {
       "english": "astatine",
-      "icelandic": "astat",
+      "icelandic": "astatín",
       "status": "approved",
-      "reason": "head-form",
-      "domain": "physics",
-      "position": 2,
-      "conceptId": 141,
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70279,
       "alternatives": []
     },
     {
@@ -1655,6 +1675,16 @@
       "alternatives": []
     },
     {
+      "english": "barium",
+      "icelandic": "baríum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70297,
+      "alternatives": []
+    },
+    {
       "english": "bark",
       "icelandic": "börkur",
       "status": "approved",
@@ -1843,6 +1873,26 @@
       "domain": "biology",
       "position": 3,
       "conceptId": 48053,
+      "alternatives": []
+    },
+    {
+      "english": "berkelium",
+      "icelandic": "berkelíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70322,
+      "alternatives": []
+    },
+    {
+      "english": "beryllium",
+      "icelandic": "beryllíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70284,
       "alternatives": []
     },
     {
@@ -2218,6 +2268,16 @@
       "alternatives": []
     },
     {
+      "english": "bohrium",
+      "icelandic": "bohríum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70332,
+      "alternatives": []
+    },
+    {
       "english": "boiling",
       "icelandic": "suða",
       "status": "approved",
@@ -2517,6 +2577,16 @@
       ]
     },
     {
+      "english": "cadmium",
+      "icelandic": "kadmíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70294,
+      "alternatives": []
+    },
+    {
       "english": "calculate",
       "icelandic": "reikna",
       "status": "approved",
@@ -2572,6 +2642,16 @@
       "domain": "physics",
       "position": 2,
       "conceptId": 1950,
+      "alternatives": []
+    },
+    {
+      "english": "californium",
+      "icelandic": "kaliforníum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70323,
       "alternatives": []
     },
     {
@@ -2946,6 +3026,26 @@
       "domain": "chemistry",
       "position": 1,
       "conceptId": 5072,
+      "alternatives": []
+    },
+    {
+      "english": "cerium",
+      "icelandic": "seríum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70298,
+      "alternatives": []
+    },
+    {
+      "english": "cesium",
+      "icelandic": "sesíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70296,
       "alternatives": []
     },
     {
@@ -3893,6 +3993,16 @@
       "alternatives": []
     },
     {
+      "english": "copernicium",
+      "icelandic": "kópernikíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70337,
+      "alternatives": []
+    },
+    {
       "english": "copper",
       "icelandic": "kopar",
       "status": "approved",
@@ -4226,6 +4336,16 @@
       "alternatives": []
     },
     {
+      "english": "curium",
+      "icelandic": "curíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70321,
+      "alternatives": []
+    },
+    {
       "english": "current density",
       "icelandic": "straumþéttleiki",
       "status": "approved",
@@ -4287,6 +4407,16 @@
       "domain": "biology",
       "position": 3,
       "conceptId": 6139,
+      "alternatives": []
+    },
+    {
+      "english": "darmstadtium",
+      "icelandic": "darmstadtíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70335,
       "alternatives": []
     },
     {
@@ -5177,6 +5307,16 @@
       "alternatives": []
     },
     {
+      "english": "dubnium",
+      "icelandic": "dubníum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70330,
+      "alternatives": []
+    },
+    {
       "english": "ductile",
       "icelandic": "teygjanlegur",
       "status": "approved",
@@ -5204,6 +5344,16 @@
       "domain": "chemistry",
       "position": 1,
       "conceptId": 4878,
+      "alternatives": []
+    },
+    {
+      "english": "dysprosium",
+      "icelandic": "dysprósíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70304,
       "alternatives": []
     },
     {
@@ -5254,6 +5404,16 @@
       "domain": "physics",
       "position": 2,
       "conceptId": 4209,
+      "alternatives": []
+    },
+    {
+      "english": "einsteinium",
+      "icelandic": "einsteiníum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70324,
       "alternatives": []
     },
     {
@@ -6016,6 +6176,16 @@
       "alternatives": []
     },
     {
+      "english": "erbium",
+      "icelandic": "erbíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70306,
+      "alternatives": []
+    },
+    {
       "english": "error",
       "icelandic": "skekkja",
       "status": "approved",
@@ -6079,6 +6249,16 @@
       "domain": "biology",
       "position": 3,
       "conceptId": 50832,
+      "alternatives": []
+    },
+    {
+      "english": "europium",
+      "icelandic": "evrópíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70301,
       "alternatives": []
     },
     {
@@ -6360,6 +6540,16 @@
       ]
     },
     {
+      "english": "fermium",
+      "icelandic": "fermíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70325,
+      "alternatives": []
+    },
+    {
       "english": "fertilizer",
       "icelandic": "áburður",
       "status": "approved",
@@ -6520,6 +6710,16 @@
       ]
     },
     {
+      "english": "flerovium",
+      "icelandic": "fleróvíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70338,
+      "alternatives": []
+    },
+    {
       "english": "flower",
       "icelandic": "blóm",
       "status": "approved",
@@ -6667,6 +6867,16 @@
       "domain": "physics",
       "position": 2,
       "conceptId": 3597,
+      "alternatives": []
+    },
+    {
+      "english": "francium",
+      "icelandic": "fransíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70315,
       "alternatives": []
     },
     {
@@ -6867,6 +7077,16 @@
       "alternatives": []
     },
     {
+      "english": "gadolinium",
+      "icelandic": "gadólíníum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70302,
+      "alternatives": []
+    },
+    {
       "english": "galactose",
       "icelandic": "galaktósi",
       "status": "approved",
@@ -6874,6 +7094,16 @@
       "domain": "biology",
       "position": 3,
       "conceptId": 51983,
+      "alternatives": []
+    },
+    {
+      "english": "gallium",
+      "icelandic": "gallíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70287,
       "alternatives": []
     },
     {
@@ -7128,12 +7358,12 @@
     },
     {
       "english": "germanium",
-      "icelandic": "german",
+      "icelandic": "germaníum",
       "status": "approved",
-      "reason": "head-form",
-      "domain": "physics",
-      "position": 2,
-      "conceptId": 1013,
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70272,
       "alternatives": []
     },
     {
@@ -7377,6 +7607,16 @@
       "alternatives": []
     },
     {
+      "english": "hafnium",
+      "icelandic": "hafníum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70310,
+      "alternatives": []
+    },
+    {
       "english": "hair",
       "icelandic": "hár",
       "status": "approved",
@@ -7456,6 +7696,16 @@
       "domain": "physics",
       "position": 2,
       "conceptId": 1148,
+      "alternatives": []
+    },
+    {
+      "english": "hassium",
+      "icelandic": "hassíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70333,
       "alternatives": []
     },
     {
@@ -7569,6 +7819,16 @@
       "alternatives": []
     },
     {
+      "english": "helium",
+      "icelandic": "helíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70282,
+      "alternatives": []
+    },
+    {
       "english": "hematocrit",
       "icelandic": "blóðkornaskil",
       "status": "approved",
@@ -7670,6 +7930,16 @@
       "domain": "chemistry",
       "position": 1,
       "conceptId": 70208,
+      "alternatives": []
+    },
+    {
+      "english": "holmium",
+      "icelandic": "hólmíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70305,
       "alternatives": []
     },
     {
@@ -8138,6 +8408,16 @@
       "alternatives": [
         "efnaviti"
       ]
+    },
+    {
+      "english": "indium",
+      "icelandic": "indíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70295,
+      "alternatives": []
     },
     {
       "english": "infinite",
@@ -8688,6 +8968,16 @@
       "alternatives": []
     },
     {
+      "english": "iridium",
+      "icelandic": "iridíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70313,
+      "alternatives": []
+    },
+    {
       "english": "iron",
       "icelandic": "járn",
       "status": "approved",
@@ -9033,12 +9323,12 @@
     },
     {
       "english": "lanthanum",
-      "icelandic": "lantan",
+      "icelandic": "lanþan",
       "status": "approved",
-      "reason": "head-form",
-      "domain": "physics",
-      "position": 2,
-      "conceptId": 1993,
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70275,
       "alternatives": []
     },
     {
@@ -9132,6 +9422,16 @@
       "alternatives": [
         "regla"
       ]
+    },
+    {
+      "english": "lawrencium",
+      "icelandic": "lawrensíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70328,
+      "alternatives": []
     },
     {
       "english": "laxative",
@@ -9356,6 +9656,16 @@
       "alternatives": []
     },
     {
+      "english": "lithium",
+      "icelandic": "liþíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70283,
+      "alternatives": []
+    },
+    {
       "english": "litmus",
       "icelandic": "lakkmúslitur",
       "status": "approved",
@@ -9363,6 +9673,16 @@
       "domain": "biology",
       "position": 3,
       "conceptId": 53535,
+      "alternatives": []
+    },
+    {
+      "english": "livermorium",
+      "icelandic": "livermoríum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70339,
       "alternatives": []
     },
     {
@@ -9504,6 +9824,16 @@
       "alternatives": []
     },
     {
+      "english": "lutetium",
+      "icelandic": "lútetíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70309,
+      "alternatives": []
+    },
+    {
       "english": "lymph",
       "icelandic": "vessi",
       "status": "approved",
@@ -9584,6 +9914,16 @@
       "domain": "physics",
       "position": 2,
       "conceptId": 1942,
+      "alternatives": []
+    },
+    {
+      "english": "magnesium",
+      "icelandic": "magnesíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70281,
       "alternatives": []
     },
     {
@@ -9875,6 +10215,16 @@
       "alternatives": []
     },
     {
+      "english": "meitnerium",
+      "icelandic": "meitneríum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70334,
+      "alternatives": []
+    },
+    {
       "english": "melting",
       "icelandic": "bráðnun",
       "status": "approved",
@@ -9915,6 +10265,16 @@
       "alternatives": [
         "geymsla"
       ]
+    },
+    {
+      "english": "mendelevium",
+      "icelandic": "mendelevíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70326,
+      "alternatives": []
     },
     {
       "english": "meniscus",
@@ -10704,12 +11064,12 @@
     },
     {
       "english": "neodymium",
-      "icelandic": "neódým",
+      "icelandic": "neódýmíum",
       "status": "approved",
-      "reason": "head-form",
-      "domain": "physics",
-      "position": 2,
-      "conceptId": 2537,
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70277,
       "alternatives": []
     },
     {
@@ -10837,6 +11197,16 @@
       ]
     },
     {
+      "english": "niobium",
+      "icelandic": "níóbíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70290,
+      "alternatives": []
+    },
+    {
       "english": "nitric acid",
       "icelandic": "saltpéturssýra",
       "status": "approved",
@@ -10878,6 +11248,16 @@
       "domain": "biology",
       "position": 3,
       "conceptId": 5850,
+      "alternatives": []
+    },
+    {
+      "english": "nobelium",
+      "icelandic": "nóbelíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70327,
       "alternatives": []
     },
     {
@@ -11477,6 +11857,16 @@
       "alternatives": []
     },
     {
+      "english": "osmium",
+      "icelandic": "osmíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70312,
+      "alternatives": []
+    },
+    {
       "english": "osmosis",
       "icelandic": "himnuflæði",
       "status": "approved",
@@ -11630,6 +12020,16 @@
       "domain": "physics",
       "position": 2,
       "conceptId": 4284,
+      "alternatives": []
+    },
+    {
+      "english": "palladium",
+      "icelandic": "palladíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70293,
       "alternatives": []
     },
     {
@@ -12176,12 +12576,12 @@
     },
     {
       "english": "plutonium",
-      "icelandic": "plúton",
+      "icelandic": "plútóníum",
       "status": "approved",
-      "reason": "head-form",
-      "domain": "physics",
-      "position": 2,
-      "conceptId": 2699,
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70280,
       "alternatives": []
     },
     {
@@ -12280,12 +12680,12 @@
     },
     {
       "english": "polonium",
-      "icelandic": "pólon",
+      "icelandic": "póloníum",
       "status": "approved",
-      "reason": "head-form",
-      "domain": "physics",
-      "position": 2,
-      "conceptId": 2706,
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70278,
       "alternatives": []
     },
     {
@@ -12466,12 +12866,12 @@
     },
     {
       "english": "praseodymium",
-      "icelandic": "praseódým",
+      "icelandic": "praseódýmíum",
       "status": "approved",
-      "reason": "head-form",
-      "domain": "physics",
-      "position": 2,
-      "conceptId": 2712,
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70276,
       "alternatives": []
     },
     {
@@ -12748,6 +13148,16 @@
       ]
     },
     {
+      "english": "promethium",
+      "icelandic": "prómeþíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70299,
+      "alternatives": []
+    },
+    {
       "english": "propellant",
       "icelandic": "drifefni",
       "status": "approved",
@@ -12778,6 +13188,16 @@
       "alternatives": [
         "í beinu hlutfalli við"
       ]
+    },
+    {
+      "english": "protactinium",
+      "icelandic": "prótaktíníum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70319,
+      "alternatives": []
     },
     {
       "english": "protease",
@@ -13166,6 +13586,16 @@
       "alternatives": [
         "geislasamsæta"
       ]
+    },
+    {
+      "english": "radium",
+      "icelandic": "radíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70316,
+      "alternatives": []
     },
     {
       "english": "radius",
@@ -13753,6 +14183,26 @@
       ]
     },
     {
+      "english": "rhenium",
+      "icelandic": "reníum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70311,
+      "alternatives": []
+    },
+    {
+      "english": "rhodium",
+      "icelandic": "ródíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70292,
+      "alternatives": []
+    },
+    {
       "english": "rib",
       "icelandic": "rif",
       "status": "approved",
@@ -13835,6 +14285,16 @@
       "alternatives": []
     },
     {
+      "english": "roentgenium",
+      "icelandic": "röntgeníum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70336,
+      "alternatives": []
+    },
+    {
       "english": "room temperature",
       "icelandic": "stofuhiti",
       "status": "approved",
@@ -13884,6 +14344,16 @@
       "domain": "physics",
       "position": 2,
       "conceptId": 2124,
+      "alternatives": []
+    },
+    {
+      "english": "rubidium",
+      "icelandic": "rúbidíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70288,
       "alternatives": []
     },
     {
@@ -13945,12 +14415,22 @@
     },
     {
       "english": "ruthenium",
-      "icelandic": "rúten",
+      "icelandic": "rúþeníum",
       "status": "approved",
-      "reason": "head-form",
-      "domain": "physics",
-      "position": 2,
-      "conceptId": 2961,
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70274,
+      "alternatives": []
+    },
+    {
+      "english": "rutherfordium",
+      "icelandic": "rutherfordíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70329,
       "alternatives": []
     },
     {
@@ -14016,6 +14496,16 @@
       "alternatives": []
     },
     {
+      "english": "samarium",
+      "icelandic": "samaríum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70300,
+      "alternatives": []
+    },
+    {
       "english": "saturated",
       "icelandic": "mettaður",
       "status": "approved",
@@ -14043,6 +14533,16 @@
       "domain": "physics",
       "position": 2,
       "conceptId": 2364,
+      "alternatives": []
+    },
+    {
+      "english": "scandium",
+      "icelandic": "skandíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70285,
       "alternatives": []
     },
     {
@@ -14120,6 +14620,16 @@
       "domain": "physics",
       "position": 2,
       "conceptId": 3266,
+      "alternatives": []
+    },
+    {
+      "english": "seaborgium",
+      "icelandic": "seaborgíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70331,
       "alternatives": []
     },
     {
@@ -15241,6 +15751,16 @@
       ]
     },
     {
+      "english": "strontium",
+      "icelandic": "strontíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70289,
+      "alternatives": []
+    },
+    {
       "english": "structural formula",
       "icelandic": "byggingarformúla",
       "status": "approved",
@@ -15749,6 +16269,16 @@
       "alternatives": []
     },
     {
+      "english": "technetium",
+      "icelandic": "teknetíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70291,
+      "alternatives": []
+    },
+    {
       "english": "technique",
       "icelandic": "tækni",
       "status": "approved",
@@ -15831,6 +16361,16 @@
       "alternatives": []
     },
     {
+      "english": "terbium",
+      "icelandic": "terbíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70303,
+      "alternatives": []
+    },
+    {
       "english": "terrestrial",
       "icelandic": "jarð-",
       "status": "approved",
@@ -15871,6 +16411,16 @@
       "alternatives": [
         "ferflötungur"
       ]
+    },
+    {
+      "english": "thallium",
+      "icelandic": "þallíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70314,
+      "alternatives": []
     },
     {
       "english": "theorem",
@@ -16012,6 +16562,16 @@
       "alternatives": []
     },
     {
+      "english": "thorium",
+      "icelandic": "þóríum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70318,
+      "alternatives": []
+    },
+    {
       "english": "thought experiment",
       "icelandic": "hugsuð tilraun",
       "status": "approved",
@@ -16054,6 +16614,16 @@
       "alternatives": [
         "lágmarkstíðni"
       ]
+    },
+    {
+      "english": "thulium",
+      "icelandic": "túlíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70307,
+      "alternatives": []
     },
     {
       "english": "thymine",
@@ -16884,6 +17454,16 @@
       "alternatives": []
     },
     {
+      "english": "vanadium",
+      "icelandic": "vanadíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70286,
+      "alternatives": []
+    },
+    {
       "english": "vapor",
       "icelandic": "gufa",
       "status": "approved",
@@ -17371,6 +17951,16 @@
       ]
     },
     {
+      "english": "ytterbium",
+      "icelandic": "ytterbíum",
+      "status": "approved",
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70308,
+      "alternatives": []
+    },
+    {
       "english": "zinc",
       "icelandic": "sink",
       "status": "approved",
@@ -17382,16 +17972,16 @@
     },
     {
       "english": "zirconium",
-      "icelandic": "sirkon",
+      "icelandic": "sirkoníum",
       "status": "approved",
-      "reason": "head-form",
-      "domain": "physics",
-      "position": 2,
-      "conceptId": 3220,
+      "reason": "book-entry",
+      "domain": "chemistry",
+      "position": 1,
+      "conceptId": 70273,
       "alternatives": []
     }
   ],
   "bookLayer": {
-    "lastChangeId": 154
+    "lastChangeId": 231
   }
 }

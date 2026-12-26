@@ -1,7 +1,7 @@
 {
   "schema": "book-glossary/1",
   "book": "efnafraedi-2e",
-  "generated": "2026-12-24T10:00:02.509Z",
+  "generated": "2026-12-26T18:40:38.904Z",
   "exclusions": [
     {
       "english": "ADP",
@@ -494,6 +494,16 @@
       "reviewStatus": "provisional"
     },
     {
+      "english": "astatine",
+      "conceptId": 141,
+      "idordabankiId": 324422,
+      "reason": "[USER]: opinbera heitið er astatín (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „astat“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "reviewStatus": "provisional"
+    },
+    {
       "english": "atm",
       "conceptId": 0,
       "idordabankiId": null,
@@ -964,6 +974,16 @@
       "reviewStatus": "provisional"
     },
     {
+      "english": "germanium",
+      "conceptId": 1013,
+      "idordabankiId": 321512,
+      "reason": "[USER]: opinbera heitið er germaníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „german“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "reviewStatus": "provisional"
+    },
+    {
       "english": "gray",
       "conceptId": 0,
       "idordabankiId": null,
@@ -1001,6 +1021,16 @@
       "source": "c19 pre-screen",
       "createdBy": "c19-load ([USER] rulings 2026-11-18)",
       "createdAt": "2026-11-19",
+      "reviewStatus": "provisional"
+    },
+    {
+      "english": "lanthanum",
+      "conceptId": 1993,
+      "idordabankiId": 322947,
+      "reason": "[USER]: opinbera heitið er lanþan (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „lantan“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
       "reviewStatus": "provisional"
     },
     {
@@ -1061,6 +1091,16 @@
       "source": "c19 pre-screen",
       "createdBy": "c19-load ([USER] rulings 2026-11-18)",
       "createdAt": "2026-11-19",
+      "reviewStatus": "provisional"
+    },
+    {
+      "english": "neodymium",
+      "conceptId": 2537,
+      "idordabankiId": 324758,
+      "reason": "[USER]: opinbera heitið er neódýmíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „neódým“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
       "reviewStatus": "provisional"
     },
     {
@@ -1144,6 +1184,26 @@
       "reviewStatus": "provisional"
     },
     {
+      "english": "plutonium",
+      "conceptId": 2699,
+      "idordabankiId": 324107,
+      "reason": "[USER]: opinbera heitið er plútóníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „plúton“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "reviewStatus": "provisional"
+    },
+    {
+      "english": "polonium",
+      "conceptId": 2706,
+      "idordabankiId": 322026,
+      "reason": "[USER]: opinbera heitið er póloníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „pólon“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "reviewStatus": "provisional"
+    },
+    {
       "english": "power",
       "conceptId": 0,
       "idordabankiId": null,
@@ -1161,6 +1221,16 @@
       "source": "c19 pre-screen",
       "createdBy": "c19-load ([USER] rulings 2026-11-18)",
       "createdAt": "2026-11-19",
+      "reviewStatus": "provisional"
+    },
+    {
+      "english": "praseodymium",
+      "conceptId": 2712,
+      "idordabankiId": 324313,
+      "reason": "[USER]: opinbera heitið er praseódýmíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „praseódým“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
       "reviewStatus": "provisional"
     },
     {
@@ -1241,6 +1311,16 @@
       "source": "c19 pre-screen",
       "createdBy": "c19-load ([USER] rulings 2026-11-18)",
       "createdAt": "2026-11-19",
+      "reviewStatus": "provisional"
+    },
+    {
+      "english": "ruthenium",
+      "conceptId": 2961,
+      "idordabankiId": 325047,
+      "reason": "[USER]: opinbera heitið er rúþeníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „rúten“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
       "reviewStatus": "provisional"
     },
     {
@@ -1342,9 +1422,49 @@
       "createdBy": "c19-load ([USER] rulings 2026-11-18)",
       "createdAt": "2026-11-19",
       "reviewStatus": "provisional"
+    },
+    {
+      "english": "zirconium",
+      "conceptId": 3220,
+      "idordabankiId": 321727,
+      "reason": "[USER]: opinbera heitið er sirkoníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „sirkon“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "reviewStatus": "provisional"
     }
   ],
   "entries": [
+    {
+      "conceptId": 70317,
+      "english": [
+        "actinium"
+      ],
+      "icelandic": "aktíníum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er aktíníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 11 bútum: vélþýðingin skrifar „aktíníum“ í 1 tilviki en annað í 12 tilvikum („aktín“ 11, „aktiníum“ 1). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70320,
+      "english": [
+        "americium"
+      ],
+      "icelandic": "ameríkíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er ameríkíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 11 bútum: vélþýðingin skrifar „ameríkíum“ í 2 tilvikum en annað í 10 tilvikum („ameríkín“ 6, „amerísín“ 3, „americium“ 1). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
     {
       "conceptId": 70256,
       "english": [
@@ -1376,6 +1496,21 @@
       "reviewStatus": "provisional"
     },
     {
+      "conceptId": 70279,
+      "english": [
+        "astatine"
+      ],
+      "icelandic": "astatín",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er astatín (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „astat“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
       "conceptId": 70269,
       "english": [
         "band gap"
@@ -1386,6 +1521,51 @@
       "source": "c19 pre-screen",
       "createdBy": "c19-load ([USER] rulings 2026-11-18)",
       "createdAt": "2026-11-19",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70297,
+      "english": [
+        "barium"
+      ],
+      "icelandic": "baríum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er baríum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 47 bútum: vélþýðingin skrifar „baríum“ í 54 tilvikum en annað í 15 tilvikum („barín“ 12, „barium“ 3). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70322,
+      "english": [
+        "berkelium"
+      ],
+      "icelandic": "berkelíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er berkelíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar aldrei „berkelíum“, heldur „berkelín“ 5. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70284,
+      "english": [
+        "beryllium"
+      ],
+      "icelandic": "beryllíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er beryllíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 31 bút: vélþýðingin skrifar „beryllíum“ í 26 tilvikum en annað í 10 tilvikum („beryllín“ 7, „berillíum“ 2, „Berillínatómið“ 1). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
       "updatedBy": null,
       "updatedAt": null,
       "reviewStatus": "provisional"
@@ -1416,6 +1596,51 @@
       "source": "c19 pre-screen",
       "createdBy": "c19-load ([USER] rulings 2026-11-18)",
       "createdAt": "2026-11-19",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70332,
+      "english": [
+        "bohrium"
+      ],
+      "icelandic": "bohríum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er bohríum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 4 bútum: vélþýðingin skrifar aldrei „bohríum“, heldur „bohrín“ 4. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70294,
+      "english": [
+        "cadmium"
+      ],
+      "icelandic": "kadmíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er kadmíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 38 bútum: vélþýðingin skrifar „kadmíum“ í 43 tilvikum en annað í 7 tilvikum („kadmín“ 7). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70323,
+      "english": [
+        "californium"
+      ],
+      "icelandic": "kaliforníum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er kaliforníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar „kaliforníum“ í 1 tilviki en annað í 5 tilvikum („kalifornín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
       "updatedBy": null,
       "updatedAt": null,
       "reviewStatus": "provisional"
@@ -1466,6 +1691,82 @@
       "reviewStatus": "provisional"
     },
     {
+      "conceptId": 70298,
+      "english": [
+        "cerium"
+      ],
+      "icelandic": "seríum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er seríum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 7 bútum: vélþýðingin skrifar „seríum“ í 2 tilvikum en annað í 5 tilvikum („serín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70296,
+      "english": [
+        "cesium",
+        "caesium"
+      ],
+      "icelandic": "sesíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er sesíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 21 bút: vélþýðingin skrifar „sesíum“ í 11 tilvikum en annað í 20 tilvikum („sesín“ 19, „cesium“ 1). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70337,
+      "english": [
+        "copernicium"
+      ],
+      "icelandic": "kópernikíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er kópernikíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar „kópernikíum“ í 1 tilviki en annað í 5 tilvikum („kópernikín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70321,
+      "english": [
+        "curium"
+      ],
+      "icelandic": "curíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er curíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar aldrei „curíum“, heldur „kúríum“ 5, „kúrín“ 1. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70335,
+      "english": [
+        "darmstadtium"
+      ],
+      "icelandic": "darmstadtíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er darmstadtíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 4 bútum: vélþýðingin skrifar aldrei „darmstadtíum“, heldur „darmstadtín“ 4. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
       "conceptId": 70262,
       "english": [
         "decompose"
@@ -1476,6 +1777,51 @@
       "source": "c19 pre-screen",
       "createdBy": "c19-load ([USER] rulings 2026-11-18)",
       "createdAt": "2026-11-19",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70330,
+      "english": [
+        "dubnium"
+      ],
+      "icelandic": "dubníum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er dubníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar aldrei „dubníum“, heldur „dubnín“ 5. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70304,
+      "english": [
+        "dysprosium"
+      ],
+      "icelandic": "dysprósíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er dysprósíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar „dysprósíum“ í 2 tilvikum en annað í 4 tilvikum („dysprósín“ 4). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70324,
+      "english": [
+        "einsteinium"
+      ],
+      "icelandic": "einsteiníum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er einsteiníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar „einsteiníum“ í 1 tilviki en annað í 5 tilvikum („einsteinín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
       "updatedBy": null,
       "updatedAt": null,
       "reviewStatus": "provisional"
@@ -1496,6 +1842,36 @@
       "reviewStatus": "provisional"
     },
     {
+      "conceptId": 70306,
+      "english": [
+        "erbium"
+      ],
+      "icelandic": "erbíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er erbíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 4 bútum: vélþýðingin skrifar aldrei „erbíum“, heldur „erbín“ 4. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70301,
+      "english": [
+        "europium"
+      ],
+      "icelandic": "evrópíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er evrópíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 7 bútum: vélþýðingin skrifar „evrópíum“ í 3 tilvikum en annað í 4 tilvikum („evrópín“ 4). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
       "conceptId": 70259,
       "english": [
         "family"
@@ -1506,6 +1882,21 @@
       "source": "c19 pre-screen",
       "createdBy": "c19-load ([USER] rulings 2026-11-18)",
       "createdAt": "2026-11-19",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70325,
+      "english": [
+        "fermium"
+      ],
+      "icelandic": "fermíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er fermíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar aldrei „fermíum“, heldur „fermín“ 5. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
       "updatedBy": null,
       "updatedAt": null,
       "reviewStatus": "provisional"
@@ -1541,6 +1932,66 @@
       "reviewStatus": "provisional"
     },
     {
+      "conceptId": 70338,
+      "english": [
+        "flerovium"
+      ],
+      "icelandic": "fleróvíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er fleróvíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 7 bútum: vélþýðingin skrifar „fleróvíum“ í 2 tilvikum en annað í 5 tilvikum („fleróvín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70315,
+      "english": [
+        "francium"
+      ],
+      "icelandic": "fransíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er fransíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 8 bútum: vélþýðingin skrifar „fransíum“ í 1 tilviki en annað í 7 tilvikum („fransín“ 7). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70302,
+      "english": [
+        "gadolinium"
+      ],
+      "icelandic": "gadólíníum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er gadólíníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar aldrei „gadólíníum“, heldur „gadólín“ 5. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70287,
+      "english": [
+        "gallium"
+      ],
+      "icelandic": "gallíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er gallíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 19 bútum: vélþýðingin skrifar „gallíum“ í 13 tilvikum en annað í 10 tilvikum („gallín“ 10). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
       "conceptId": 70260,
       "english": [
         "geometry"
@@ -1551,6 +2002,246 @@
       "source": "c19 pre-screen",
       "createdBy": "c19-load ([USER] rulings 2026-11-18)",
       "createdAt": "2026-11-19",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70272,
+      "english": [
+        "germanium"
+      ],
+      "icelandic": "germaníum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er germaníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „german“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70310,
+      "english": [
+        "hafnium"
+      ],
+      "icelandic": "hafníum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er hafníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar „hafníum“ í 1 tilviki en annað í 4 tilvikum („hafnfn“ 4). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70333,
+      "english": [
+        "hassium"
+      ],
+      "icelandic": "hassíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er hassíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 4 bútum: vélþýðingin skrifar aldrei „hassíum“, heldur „hassín“ 4. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70282,
+      "english": [
+        "helium"
+      ],
+      "icelandic": "helíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er helíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 55 bútum: vélþýðingin skrifar „helíum“ í 54 tilvikum en annað í 27 tilvikum („helín“ 24, „helium“ 3). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70305,
+      "english": [
+        "holmium"
+      ],
+      "icelandic": "hólmíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er hólmíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar „hólmíum“ í 1 tilviki en annað í 4 tilvikum („hólmín“ 4). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70295,
+      "english": [
+        "indium"
+      ],
+      "icelandic": "indíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er indíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 9 bútum: vélþýðingin skrifar „indíum“ í 8 tilvikum en annað í 3 tilvikum („indín“ 3). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70313,
+      "english": [
+        "iridium"
+      ],
+      "icelandic": "iridíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er iridíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 11 bútum: vélþýðingin skrifar „iridíum“ í 4 tilvikum en annað í 7 tilvikum („iridín“ 7). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70275,
+      "english": [
+        "lanthanum"
+      ],
+      "icelandic": "lanþan",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er lanþan (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „lantan“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70328,
+      "english": [
+        "lawrencium"
+      ],
+      "icelandic": "lawrensíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er lawrensíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 7 bútum: vélþýðingin skrifar „lawrensíum“ í 1 tilviki en annað í 6 tilvikum („lawrensín“ 6). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70283,
+      "english": [
+        "lithium"
+      ],
+      "icelandic": "liþíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er liþíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 58 bútum: vélþýðingin skrifar aldrei „liþíum“, heldur „litíum“ 71, „litín“ 6, „lithium“ 1. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70339,
+      "english": [
+        "livermorium"
+      ],
+      "icelandic": "livermoríum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er livermoríum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar „livermoríum“ í 1 tilviki en annað í 4 tilvikum („livermorín“ 4). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70309,
+      "english": [
+        "lutetium"
+      ],
+      "icelandic": "lútetíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er lútetíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar „lútetíum“ í 1 tilviki en annað í 5 tilvikum („lútetín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70281,
+      "english": [
+        "magnesium"
+      ],
+      "icelandic": "magnesíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er magnesíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 119 bútum: vélþýðingin skrifar „magnesíum“ í 162 tilvikum en annað í 21 tilviki („magnesín“ 21). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70334,
+      "english": [
+        "meitnerium"
+      ],
+      "icelandic": "meitneríum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er meitneríum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar „meitneríum“ í 1 tilviki en annað í 5 tilvikum („meitnerín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70326,
+      "english": [
+        "mendelevium"
+      ],
+      "icelandic": "mendelevíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er mendelevíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar „mendelevíum“ í 1 tilviki en annað í 5 tilvikum („mendelevín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70277,
+      "english": [
+        "neodymium"
+      ],
+      "icelandic": "neódýmíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er neódýmíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „neódým“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
       "updatedBy": null,
       "updatedAt": null,
       "reviewStatus": "provisional"
@@ -1571,6 +2262,36 @@
       "reviewStatus": "provisional"
     },
     {
+      "conceptId": 70290,
+      "english": [
+        "niobium"
+      ],
+      "icelandic": "níóbíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er níóbíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar „níóbíum“ í 4 tilvikum en annað í 1 tilviki („níóbín“ 1). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70327,
+      "english": [
+        "nobelium"
+      ],
+      "icelandic": "nóbelíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er nóbelíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 7 bútum: vélþýðingin skrifar „nóbelíum“ í 1 tilviki en annað í 6 tilvikum („nóbelín“ 6). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
       "conceptId": 70258,
       "english": [
         "nuclear medicine"
@@ -1581,6 +2302,111 @@
       "source": "c19 pre-screen",
       "createdBy": "c19-load ([USER] rulings 2026-11-18)",
       "createdAt": "2026-11-19",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70312,
+      "english": [
+        "osmium"
+      ],
+      "icelandic": "osmíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er osmíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 9 bútum: vélþýðingin skrifar „osmíum“ í 3 tilvikum en annað í 6 tilvikum („osmín“ 6). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70293,
+      "english": [
+        "palladium"
+      ],
+      "icelandic": "palladíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er palladíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 11 bútum: vélþýðingin skrifar „palladíum“ í 11 tilvikum en annað í 2 tilvikum („palladín“ 2). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70280,
+      "english": [
+        "plutonium"
+      ],
+      "icelandic": "plútóníum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er plútóníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „plúton“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70278,
+      "english": [
+        "polonium"
+      ],
+      "icelandic": "póloníum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er póloníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „pólon“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70276,
+      "english": [
+        "praseodymium"
+      ],
+      "icelandic": "praseódýmíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er praseódýmíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „praseódým“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70299,
+      "english": [
+        "promethium"
+      ],
+      "icelandic": "prómeþíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er prómeþíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar aldrei „prómeþíum“, heldur „prómetín“ 5. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70319,
+      "english": [
+        "protactinium"
+      ],
+      "icelandic": "prótaktíníum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er prótaktíníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 4 bútum: vélþýðingin skrifar aldrei „prótaktíníum“, heldur „prótaktín“ 4. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
       "updatedBy": null,
       "updatedAt": null,
       "reviewStatus": "provisional"
@@ -1601,6 +2427,21 @@
       "reviewStatus": "provisional"
     },
     {
+      "conceptId": 70316,
+      "english": [
+        "radium"
+      ],
+      "icelandic": "radíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er radíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 12 bútum: vélþýðingin skrifar „radíum“ í 7 tilvikum en annað í 5 tilvikum („radín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
       "conceptId": 70257,
       "english": [
         "reverse osmosis"
@@ -1611,6 +2452,141 @@
       "source": "c19 pre-screen",
       "createdBy": "c19-load ([USER] rulings 2026-11-18)",
       "createdAt": "2026-11-19",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70311,
+      "english": [
+        "rhenium"
+      ],
+      "icelandic": "reníum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er reníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar „reníum“ í 1 tilviki en annað í 5 tilvikum („renín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70292,
+      "english": [
+        "rhodium"
+      ],
+      "icelandic": "ródíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er ródíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 8 bútum: vélþýðingin skrifar „ródíum“ í 6 tilvikum en annað í 2 tilvikum („ródín“ 2). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70336,
+      "english": [
+        "roentgenium"
+      ],
+      "icelandic": "röntgeníum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er röntgeníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar „röntgeníum“ í 1 tilviki en annað í 4 tilvikum („röntgenín“ 4). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70288,
+      "english": [
+        "rubidium"
+      ],
+      "icelandic": "rúbidíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er rúbidíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 16 bútum: vélþýðingin skrifar „rúbidíum“ í 14 tilvikum en annað í 4 tilvikum („rúbidín“ 4). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70274,
+      "english": [
+        "ruthenium"
+      ],
+      "icelandic": "rúþeníum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er rúþeníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „rúten“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70329,
+      "english": [
+        "rutherfordium"
+      ],
+      "icelandic": "rutherfordíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er rutherfordíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar „rutherfordíum“ í 1 tilviki en annað í 5 tilvikum („rutherfordín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70300,
+      "english": [
+        "samarium"
+      ],
+      "icelandic": "samaríum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er samaríum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar aldrei „samaríum“, heldur „samarín“ 5. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70285,
+      "english": [
+        "scandium"
+      ],
+      "icelandic": "skandíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er skandíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 12 bútum: vélþýðingin skrifar „skandíum“ í 12 tilvikum en annað í 3 tilvikum („skandín“ 3). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70331,
+      "english": [
+        "seaborgium"
+      ],
+      "icelandic": "seaborgíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er seaborgíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 7 bútum: vélþýðingin skrifar „seaborgíum“ í 2 tilvikum en annað í 5 tilvikum („seaborgín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
       "updatedBy": null,
       "updatedAt": null,
       "reviewStatus": "provisional"
@@ -1632,6 +2608,21 @@
       "reviewStatus": "provisional"
     },
     {
+      "conceptId": 70289,
+      "english": [
+        "strontium"
+      ],
+      "icelandic": "strontíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er strontíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 29 bútum: vélþýðingin skrifar „strontíum“ í 29 tilvikum en annað í 6 tilvikum („strontín“ 6). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
       "conceptId": 70255,
       "english": [
         "substitution reaction"
@@ -1642,6 +2633,126 @@
       "source": "c19 pre-screen",
       "createdBy": "c19-load ([USER] rulings 2026-11-18)",
       "createdAt": "2026-11-19",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70291,
+      "english": [
+        "technetium"
+      ],
+      "icelandic": "teknetíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er teknetíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 14 bútum: vélþýðingin skrifar „teknetíum“ í 6 tilvikum en annað í 13 tilvikum („teknetín“ 13). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70303,
+      "english": [
+        "terbium"
+      ],
+      "icelandic": "terbíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er terbíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar „terbíum“ í 1 tilviki en annað í 4 tilvikum („terbín“ 4). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70314,
+      "english": [
+        "thallium"
+      ],
+      "icelandic": "þallíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er þallíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 22 bútum: vélþýðingin skrifar „þallíum“ í 14 tilvikum en annað í 21 tilviki („þallín“ 12, „tallín“ 9). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70318,
+      "english": [
+        "thorium"
+      ],
+      "icelandic": "þóríum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er þóríum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 9 bútum: vélþýðingin skrifar „þóríum“ í 3 tilvikum en annað í 6 tilvikum („þórín“ 6). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70307,
+      "english": [
+        "thulium"
+      ],
+      "icelandic": "túlíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er túlíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar „túlíum“ í 1 tilviki en annað í 4 tilvikum („túlín“ 4). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70286,
+      "english": [
+        "vanadium"
+      ],
+      "icelandic": "vanadíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er vanadíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 11 bútum: vélþýðingin skrifar „vanadíum“ í 9 tilvikum en annað í 3 tilvikum („vanadín“ 2, „vanadium“ 1). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70308,
+      "english": [
+        "ytterbium"
+      ],
+      "icelandic": "ytterbíum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er ytterbíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 4 bútum: vélþýðingin skrifar aldrei „ytterbíum“, heldur „ytterbín“ 4. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
+      "updatedBy": null,
+      "updatedAt": null,
+      "reviewStatus": "provisional"
+    },
+    {
+      "conceptId": 70273,
+      "english": [
+        "zirconium"
+      ],
+      "icelandic": "sirkoníum",
+      "domain": "chemistry",
+      "reason": "[USER]: opinbera heitið er sirkoníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „sirkon“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909",
+      "createdBy": "aðalritstjóri",
+      "createdAt": "2026-12-26",
       "updatedBy": null,
       "updatedAt": null,
       "reviewStatus": "provisional"
@@ -4032,6 +5143,1316 @@
       },
       "reason": "Notað við kennslu",
       "source": ""
+    },
+    {
+      "id": 155,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "germanium",
+      "before": null,
+      "after": {
+        "english": [
+          "germanium"
+        ],
+        "icelandic": "germaníum",
+        "replaces": [
+          1013
+        ]
+      },
+      "reason": "[USER]: opinbera heitið er germaníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „german“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 156,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "exclude",
+      "english": "germanium",
+      "before": null,
+      "after": {
+        "english": "germanium",
+        "conceptId": 1013,
+        "idordabankiId": 321512
+      },
+      "reason": "[USER]: opinbera heitið er germaníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „german“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 157,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "zirconium",
+      "before": null,
+      "after": {
+        "english": [
+          "zirconium"
+        ],
+        "icelandic": "sirkoníum",
+        "replaces": [
+          3220
+        ]
+      },
+      "reason": "[USER]: opinbera heitið er sirkoníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „sirkon“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 158,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "exclude",
+      "english": "zirconium",
+      "before": null,
+      "after": {
+        "english": "zirconium",
+        "conceptId": 3220,
+        "idordabankiId": 321727
+      },
+      "reason": "[USER]: opinbera heitið er sirkoníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „sirkon“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 159,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "ruthenium",
+      "before": null,
+      "after": {
+        "english": [
+          "ruthenium"
+        ],
+        "icelandic": "rúþeníum",
+        "replaces": [
+          2961
+        ]
+      },
+      "reason": "[USER]: opinbera heitið er rúþeníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „rúten“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 160,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "exclude",
+      "english": "ruthenium",
+      "before": null,
+      "after": {
+        "english": "ruthenium",
+        "conceptId": 2961,
+        "idordabankiId": 325047
+      },
+      "reason": "[USER]: opinbera heitið er rúþeníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „rúten“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 161,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "lanthanum",
+      "before": null,
+      "after": {
+        "english": [
+          "lanthanum"
+        ],
+        "icelandic": "lanþan",
+        "replaces": [
+          1993
+        ]
+      },
+      "reason": "[USER]: opinbera heitið er lanþan (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „lantan“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 162,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "exclude",
+      "english": "lanthanum",
+      "before": null,
+      "after": {
+        "english": "lanthanum",
+        "conceptId": 1993,
+        "idordabankiId": 322947
+      },
+      "reason": "[USER]: opinbera heitið er lanþan (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „lantan“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 163,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "praseodymium",
+      "before": null,
+      "after": {
+        "english": [
+          "praseodymium"
+        ],
+        "icelandic": "praseódýmíum",
+        "replaces": [
+          2712
+        ]
+      },
+      "reason": "[USER]: opinbera heitið er praseódýmíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „praseódým“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 164,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "exclude",
+      "english": "praseodymium",
+      "before": null,
+      "after": {
+        "english": "praseodymium",
+        "conceptId": 2712,
+        "idordabankiId": 324313
+      },
+      "reason": "[USER]: opinbera heitið er praseódýmíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „praseódým“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 165,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "neodymium",
+      "before": null,
+      "after": {
+        "english": [
+          "neodymium"
+        ],
+        "icelandic": "neódýmíum",
+        "replaces": [
+          2537
+        ]
+      },
+      "reason": "[USER]: opinbera heitið er neódýmíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „neódým“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 166,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "exclude",
+      "english": "neodymium",
+      "before": null,
+      "after": {
+        "english": "neodymium",
+        "conceptId": 2537,
+        "idordabankiId": 324758
+      },
+      "reason": "[USER]: opinbera heitið er neódýmíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „neódým“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 167,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "polonium",
+      "before": null,
+      "after": {
+        "english": [
+          "polonium"
+        ],
+        "icelandic": "póloníum",
+        "replaces": [
+          2706
+        ]
+      },
+      "reason": "[USER]: opinbera heitið er póloníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „pólon“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 168,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "exclude",
+      "english": "polonium",
+      "before": null,
+      "after": {
+        "english": "polonium",
+        "conceptId": 2706,
+        "idordabankiId": 322026
+      },
+      "reason": "[USER]: opinbera heitið er póloníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „pólon“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 169,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "astatine",
+      "before": null,
+      "after": {
+        "english": [
+          "astatine"
+        ],
+        "icelandic": "astatín",
+        "replaces": [
+          141
+        ]
+      },
+      "reason": "[USER]: opinbera heitið er astatín (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „astat“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 170,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "exclude",
+      "english": "astatine",
+      "before": null,
+      "after": {
+        "english": "astatine",
+        "conceptId": 141,
+        "idordabankiId": 324422
+      },
+      "reason": "[USER]: opinbera heitið er astatín (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „astat“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 171,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "plutonium",
+      "before": null,
+      "after": {
+        "english": [
+          "plutonium"
+        ],
+        "icelandic": "plútóníum",
+        "replaces": [
+          2699
+        ]
+      },
+      "reason": "[USER]: opinbera heitið er plútóníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „plúton“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 172,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "exclude",
+      "english": "plutonium",
+      "before": null,
+      "after": {
+        "english": "plutonium",
+        "conceptId": 2699,
+        "idordabankiId": 324107
+      },
+      "reason": "[USER]: opinbera heitið er plútóníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Kemur í stað „plúton“ úr eðlisfræðiorðum Íðorðabankans. Úrskurðað 2026-11-20.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 173,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "magnesium",
+      "before": null,
+      "after": {
+        "english": [
+          "magnesium"
+        ],
+        "icelandic": "magnesíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er magnesíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 119 bútum: vélþýðingin skrifar „magnesíum“ í 162 tilvikum en annað í 21 tilviki („magnesín“ 21). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 174,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "helium",
+      "before": null,
+      "after": {
+        "english": [
+          "helium"
+        ],
+        "icelandic": "helíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er helíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 55 bútum: vélþýðingin skrifar „helíum“ í 54 tilvikum en annað í 27 tilvikum („helín“ 24, „helium“ 3). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 175,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "lithium",
+      "before": null,
+      "after": {
+        "english": [
+          "lithium"
+        ],
+        "icelandic": "liþíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er liþíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 58 bútum: vélþýðingin skrifar aldrei „liþíum“, heldur „litíum“ 71, „litín“ 6, „lithium“ 1. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 176,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "beryllium",
+      "before": null,
+      "after": {
+        "english": [
+          "beryllium"
+        ],
+        "icelandic": "beryllíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er beryllíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 31 bút: vélþýðingin skrifar „beryllíum“ í 26 tilvikum en annað í 10 tilvikum („beryllín“ 7, „berillíum“ 2, „Berillínatómið“ 1). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 177,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "scandium",
+      "before": null,
+      "after": {
+        "english": [
+          "scandium"
+        ],
+        "icelandic": "skandíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er skandíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 12 bútum: vélþýðingin skrifar „skandíum“ í 12 tilvikum en annað í 3 tilvikum („skandín“ 3). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 178,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "vanadium",
+      "before": null,
+      "after": {
+        "english": [
+          "vanadium"
+        ],
+        "icelandic": "vanadíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er vanadíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 11 bútum: vélþýðingin skrifar „vanadíum“ í 9 tilvikum en annað í 3 tilvikum („vanadín“ 2, „vanadium“ 1). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 179,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "gallium",
+      "before": null,
+      "after": {
+        "english": [
+          "gallium"
+        ],
+        "icelandic": "gallíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er gallíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 19 bútum: vélþýðingin skrifar „gallíum“ í 13 tilvikum en annað í 10 tilvikum („gallín“ 10). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 180,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "rubidium",
+      "before": null,
+      "after": {
+        "english": [
+          "rubidium"
+        ],
+        "icelandic": "rúbidíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er rúbidíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 16 bútum: vélþýðingin skrifar „rúbidíum“ í 14 tilvikum en annað í 4 tilvikum („rúbidín“ 4). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 181,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "strontium",
+      "before": null,
+      "after": {
+        "english": [
+          "strontium"
+        ],
+        "icelandic": "strontíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er strontíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 29 bútum: vélþýðingin skrifar „strontíum“ í 29 tilvikum en annað í 6 tilvikum („strontín“ 6). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 182,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "niobium",
+      "before": null,
+      "after": {
+        "english": [
+          "niobium"
+        ],
+        "icelandic": "níóbíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er níóbíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar „níóbíum“ í 4 tilvikum en annað í 1 tilviki („níóbín“ 1). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 183,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "technetium",
+      "before": null,
+      "after": {
+        "english": [
+          "technetium"
+        ],
+        "icelandic": "teknetíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er teknetíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 14 bútum: vélþýðingin skrifar „teknetíum“ í 6 tilvikum en annað í 13 tilvikum („teknetín“ 13). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 184,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "rhodium",
+      "before": null,
+      "after": {
+        "english": [
+          "rhodium"
+        ],
+        "icelandic": "ródíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er ródíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 8 bútum: vélþýðingin skrifar „ródíum“ í 6 tilvikum en annað í 2 tilvikum („ródín“ 2). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 185,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "palladium",
+      "before": null,
+      "after": {
+        "english": [
+          "palladium"
+        ],
+        "icelandic": "palladíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er palladíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 11 bútum: vélþýðingin skrifar „palladíum“ í 11 tilvikum en annað í 2 tilvikum („palladín“ 2). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 186,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "cadmium",
+      "before": null,
+      "after": {
+        "english": [
+          "cadmium"
+        ],
+        "icelandic": "kadmíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er kadmíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 38 bútum: vélþýðingin skrifar „kadmíum“ í 43 tilvikum en annað í 7 tilvikum („kadmín“ 7). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 187,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "indium",
+      "before": null,
+      "after": {
+        "english": [
+          "indium"
+        ],
+        "icelandic": "indíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er indíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 9 bútum: vélþýðingin skrifar „indíum“ í 8 tilvikum en annað í 3 tilvikum („indín“ 3). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 188,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "cesium",
+      "before": null,
+      "after": {
+        "english": [
+          "cesium",
+          "caesium"
+        ],
+        "icelandic": "sesíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er sesíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 21 bút: vélþýðingin skrifar „sesíum“ í 11 tilvikum en annað í 20 tilvikum („sesín“ 19, „cesium“ 1). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 189,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "barium",
+      "before": null,
+      "after": {
+        "english": [
+          "barium"
+        ],
+        "icelandic": "baríum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er baríum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 47 bútum: vélþýðingin skrifar „baríum“ í 54 tilvikum en annað í 15 tilvikum („barín“ 12, „barium“ 3). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 190,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "cerium",
+      "before": null,
+      "after": {
+        "english": [
+          "cerium"
+        ],
+        "icelandic": "seríum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er seríum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 7 bútum: vélþýðingin skrifar „seríum“ í 2 tilvikum en annað í 5 tilvikum („serín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 191,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "promethium",
+      "before": null,
+      "after": {
+        "english": [
+          "promethium"
+        ],
+        "icelandic": "prómeþíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er prómeþíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar aldrei „prómeþíum“, heldur „prómetín“ 5. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 192,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "samarium",
+      "before": null,
+      "after": {
+        "english": [
+          "samarium"
+        ],
+        "icelandic": "samaríum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er samaríum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar aldrei „samaríum“, heldur „samarín“ 5. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 193,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "europium",
+      "before": null,
+      "after": {
+        "english": [
+          "europium"
+        ],
+        "icelandic": "evrópíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er evrópíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 7 bútum: vélþýðingin skrifar „evrópíum“ í 3 tilvikum en annað í 4 tilvikum („evrópín“ 4). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 194,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "gadolinium",
+      "before": null,
+      "after": {
+        "english": [
+          "gadolinium"
+        ],
+        "icelandic": "gadólíníum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er gadólíníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar aldrei „gadólíníum“, heldur „gadólín“ 5. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 195,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "terbium",
+      "before": null,
+      "after": {
+        "english": [
+          "terbium"
+        ],
+        "icelandic": "terbíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er terbíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar „terbíum“ í 1 tilviki en annað í 4 tilvikum („terbín“ 4). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 196,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "dysprosium",
+      "before": null,
+      "after": {
+        "english": [
+          "dysprosium"
+        ],
+        "icelandic": "dysprósíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er dysprósíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar „dysprósíum“ í 2 tilvikum en annað í 4 tilvikum („dysprósín“ 4). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 197,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "holmium",
+      "before": null,
+      "after": {
+        "english": [
+          "holmium"
+        ],
+        "icelandic": "hólmíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er hólmíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar „hólmíum“ í 1 tilviki en annað í 4 tilvikum („hólmín“ 4). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 198,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "erbium",
+      "before": null,
+      "after": {
+        "english": [
+          "erbium"
+        ],
+        "icelandic": "erbíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er erbíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 4 bútum: vélþýðingin skrifar aldrei „erbíum“, heldur „erbín“ 4. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 199,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "thulium",
+      "before": null,
+      "after": {
+        "english": [
+          "thulium"
+        ],
+        "icelandic": "túlíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er túlíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar „túlíum“ í 1 tilviki en annað í 4 tilvikum („túlín“ 4). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 200,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "ytterbium",
+      "before": null,
+      "after": {
+        "english": [
+          "ytterbium"
+        ],
+        "icelandic": "ytterbíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er ytterbíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 4 bútum: vélþýðingin skrifar aldrei „ytterbíum“, heldur „ytterbín“ 4. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 201,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "lutetium",
+      "before": null,
+      "after": {
+        "english": [
+          "lutetium"
+        ],
+        "icelandic": "lútetíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er lútetíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar „lútetíum“ í 1 tilviki en annað í 5 tilvikum („lútetín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 202,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "hafnium",
+      "before": null,
+      "after": {
+        "english": [
+          "hafnium"
+        ],
+        "icelandic": "hafníum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er hafníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar „hafníum“ í 1 tilviki en annað í 4 tilvikum („hafnfn“ 4). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 203,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "rhenium",
+      "before": null,
+      "after": {
+        "english": [
+          "rhenium"
+        ],
+        "icelandic": "reníum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er reníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar „reníum“ í 1 tilviki en annað í 5 tilvikum („renín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 204,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "osmium",
+      "before": null,
+      "after": {
+        "english": [
+          "osmium"
+        ],
+        "icelandic": "osmíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er osmíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 9 bútum: vélþýðingin skrifar „osmíum“ í 3 tilvikum en annað í 6 tilvikum („osmín“ 6). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 205,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "iridium",
+      "before": null,
+      "after": {
+        "english": [
+          "iridium"
+        ],
+        "icelandic": "iridíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er iridíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 11 bútum: vélþýðingin skrifar „iridíum“ í 4 tilvikum en annað í 7 tilvikum („iridín“ 7). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 206,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "thallium",
+      "before": null,
+      "after": {
+        "english": [
+          "thallium"
+        ],
+        "icelandic": "þallíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er þallíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 22 bútum: vélþýðingin skrifar „þallíum“ í 14 tilvikum en annað í 21 tilviki („þallín“ 12, „tallín“ 9). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 207,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "francium",
+      "before": null,
+      "after": {
+        "english": [
+          "francium"
+        ],
+        "icelandic": "fransíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er fransíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 8 bútum: vélþýðingin skrifar „fransíum“ í 1 tilviki en annað í 7 tilvikum („fransín“ 7). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 208,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "radium",
+      "before": null,
+      "after": {
+        "english": [
+          "radium"
+        ],
+        "icelandic": "radíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er radíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 12 bútum: vélþýðingin skrifar „radíum“ í 7 tilvikum en annað í 5 tilvikum („radín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 209,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "actinium",
+      "before": null,
+      "after": {
+        "english": [
+          "actinium"
+        ],
+        "icelandic": "aktíníum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er aktíníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 11 bútum: vélþýðingin skrifar „aktíníum“ í 1 tilviki en annað í 12 tilvikum („aktín“ 11, „aktiníum“ 1). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 210,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "thorium",
+      "before": null,
+      "after": {
+        "english": [
+          "thorium"
+        ],
+        "icelandic": "þóríum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er þóríum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 9 bútum: vélþýðingin skrifar „þóríum“ í 3 tilvikum en annað í 6 tilvikum („þórín“ 6). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 211,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "protactinium",
+      "before": null,
+      "after": {
+        "english": [
+          "protactinium"
+        ],
+        "icelandic": "prótaktíníum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er prótaktíníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 4 bútum: vélþýðingin skrifar aldrei „prótaktíníum“, heldur „prótaktín“ 4. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 212,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "americium",
+      "before": null,
+      "after": {
+        "english": [
+          "americium"
+        ],
+        "icelandic": "ameríkíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er ameríkíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 11 bútum: vélþýðingin skrifar „ameríkíum“ í 2 tilvikum en annað í 10 tilvikum („ameríkín“ 6, „amerísín“ 3, „americium“ 1). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 213,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "curium",
+      "before": null,
+      "after": {
+        "english": [
+          "curium"
+        ],
+        "icelandic": "curíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er curíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar aldrei „curíum“, heldur „kúríum“ 5, „kúrín“ 1. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 214,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "berkelium",
+      "before": null,
+      "after": {
+        "english": [
+          "berkelium"
+        ],
+        "icelandic": "berkelíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er berkelíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar aldrei „berkelíum“, heldur „berkelín“ 5. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 215,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "californium",
+      "before": null,
+      "after": {
+        "english": [
+          "californium"
+        ],
+        "icelandic": "kaliforníum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er kaliforníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar „kaliforníum“ í 1 tilviki en annað í 5 tilvikum („kalifornín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 216,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "einsteinium",
+      "before": null,
+      "after": {
+        "english": [
+          "einsteinium"
+        ],
+        "icelandic": "einsteiníum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er einsteiníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar „einsteiníum“ í 1 tilviki en annað í 5 tilvikum („einsteinín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 217,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "fermium",
+      "before": null,
+      "after": {
+        "english": [
+          "fermium"
+        ],
+        "icelandic": "fermíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er fermíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar aldrei „fermíum“, heldur „fermín“ 5. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 218,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "mendelevium",
+      "before": null,
+      "after": {
+        "english": [
+          "mendelevium"
+        ],
+        "icelandic": "mendelevíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er mendelevíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar „mendelevíum“ í 1 tilviki en annað í 5 tilvikum („mendelevín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 219,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "nobelium",
+      "before": null,
+      "after": {
+        "english": [
+          "nobelium"
+        ],
+        "icelandic": "nóbelíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er nóbelíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 7 bútum: vélþýðingin skrifar „nóbelíum“ í 1 tilviki en annað í 6 tilvikum („nóbelín“ 6). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 220,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "lawrencium",
+      "before": null,
+      "after": {
+        "english": [
+          "lawrencium"
+        ],
+        "icelandic": "lawrensíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er lawrensíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 7 bútum: vélþýðingin skrifar „lawrensíum“ í 1 tilviki en annað í 6 tilvikum („lawrensín“ 6). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 221,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "rutherfordium",
+      "before": null,
+      "after": {
+        "english": [
+          "rutherfordium"
+        ],
+        "icelandic": "rutherfordíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er rutherfordíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar „rutherfordíum“ í 1 tilviki en annað í 5 tilvikum („rutherfordín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 222,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "dubnium",
+      "before": null,
+      "after": {
+        "english": [
+          "dubnium"
+        ],
+        "icelandic": "dubníum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er dubníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar aldrei „dubníum“, heldur „dubnín“ 5. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 223,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "seaborgium",
+      "before": null,
+      "after": {
+        "english": [
+          "seaborgium"
+        ],
+        "icelandic": "seaborgíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er seaborgíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 7 bútum: vélþýðingin skrifar „seaborgíum“ í 2 tilvikum en annað í 5 tilvikum („seaborgín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 224,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "bohrium",
+      "before": null,
+      "after": {
+        "english": [
+          "bohrium"
+        ],
+        "icelandic": "bohríum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er bohríum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 4 bútum: vélþýðingin skrifar aldrei „bohríum“, heldur „bohrín“ 4. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 225,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "hassium",
+      "before": null,
+      "after": {
+        "english": [
+          "hassium"
+        ],
+        "icelandic": "hassíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er hassíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 4 bútum: vélþýðingin skrifar aldrei „hassíum“, heldur „hassín“ 4. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 226,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "meitnerium",
+      "before": null,
+      "after": {
+        "english": [
+          "meitnerium"
+        ],
+        "icelandic": "meitneríum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er meitneríum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar „meitneríum“ í 1 tilviki en annað í 5 tilvikum („meitnerín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 227,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "darmstadtium",
+      "before": null,
+      "after": {
+        "english": [
+          "darmstadtium"
+        ],
+        "icelandic": "darmstadtíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er darmstadtíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 4 bútum: vélþýðingin skrifar aldrei „darmstadtíum“, heldur „darmstadtín“ 4. Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 228,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "roentgenium",
+      "before": null,
+      "after": {
+        "english": [
+          "roentgenium"
+        ],
+        "icelandic": "röntgeníum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er röntgeníum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar „röntgeníum“ í 1 tilviki en annað í 4 tilvikum („röntgenín“ 4). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 229,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "copernicium",
+      "before": null,
+      "after": {
+        "english": [
+          "copernicium"
+        ],
+        "icelandic": "kópernikíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er kópernikíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 6 bútum: vélþýðingin skrifar „kópernikíum“ í 1 tilviki en annað í 5 tilvikum („kópernikín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 230,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "flerovium",
+      "before": null,
+      "after": {
+        "english": [
+          "flerovium"
+        ],
+        "icelandic": "fleróvíum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er fleróvíum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 7 bútum: vélþýðingin skrifar „fleróvíum“ í 2 tilvikum en annað í 5 tilvikum („fleróvín“ 5). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
+    },
+    {
+      "id": 231,
+      "at": "2026-12-26",
+      "by": "aðalritstjóri",
+      "action": "entry-add",
+      "english": "livermorium",
+      "before": null,
+      "after": {
+        "english": [
+          "livermorium"
+        ],
+        "icelandic": "livermoríum",
+        "replaces": []
+      },
+      "reason": "[USER]: opinbera heitið er livermoríum (Vísindavefurinn 89909; ákvörðun docs/decisions/2026-11-20-official-element-names-visindavefur.md; §C73-úrskurður 2026-11-21, §C245 í docs/plans/2026-07-21-post-item17-followup-campaign.md). Talið í 5 bútum: vélþýðingin skrifar „livermoríum“ í 1 tilviki en annað í 4 tilvikum („livermorín“ 4). Úrskurðað 2026-11-21.",
+      "source": "Vísindavefurinn, svar 89909 (13.11.2026), https://www.visindavefur.is/svar.php?id=89909"
     }
   ],
   "reviews": [],
