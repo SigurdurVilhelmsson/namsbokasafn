@@ -242,6 +242,22 @@ like any other change.
 | Check terminology consistency   | Remove or add content                   |
 | Verify technical accuracy       | Localize anything                       |
 
+### Lines That Recur (Efnafræði 2e)
+
+Two lines appear in most of this book's modules, and the starting text does not always translate
+them the same way. Always use this translation:
+
+| English                                          | Translation                     |
+| ------------------------------------------------ | ------------------------------- |
+| By the end of this section, you will be able to: | Í lok þessa kafla muntu geta:   |
+| Chemistry End of Chapter Exercises               | Efnafræði – æfingar í lok kafla |
+
+If the line already reads like this, confirm it like any other segment. Otherwise correct it once
+and choose **Beita víðar** (under **Meira** in an open segment). Identical lines in the chapters
+you hold then get the same translation, and they go to review like any other edit. Lines someone
+else has already edited are skipped. It is easiest to copy the second line from the table, because
+its dash is – and not -.
+
 ### When You Finish a Module
 
 Your edits go to review as soon as you save them; there is no separate step to send them. Head editors find them under **Yfirlestrar**.

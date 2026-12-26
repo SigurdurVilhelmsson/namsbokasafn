@@ -93,6 +93,29 @@
   - **Leads to.** (a) nothing; (b) inject also hands over the modules it wrote, and the manifest keeps a prior refusal unless this run wrote that module, test-first on that branch; (c) (b) plus a health check and its test.
   - ✅ **Answered by [USER] on 2026-12-06: (a), the recommended option** ("go with (a), keep refused run-scoped as built"). Nothing more is built for P8: `refused` lists the run that wrote the manifest, as #932 builds it, so a later run that does not touch a refused module clears the flag. §C297 stays open, narrowed by #932.
 
+### ⏭ 2026-12-26, about 12:25 UTC (one wording each for two lines that recur in most chemistry units, and both are in the editor guide; on a local branch, not pushed) — RECORDS TWO RULINGS
+
+- **[USER]'s rulings, 26 December:** "Yes, I approve "Í lok þessa kafla muntu geta:" and "Efnafræði – æfingar í lok kafla". Record them as my rulings in the register and on the dashboard, and add them to the editor guide in both languages on docs/register-2026-12-26-old-rows-deleted. Commit locally without pushing."
+
+  | English | Ruled wording | Units with the line | Have it now | Would change |
+  |---|---|---|---|---|
+  | By the end of this section, you will be able to: | **Í lok þessa kafla muntu geta:** | 112 | 46 | 66 |
+  | Chemistry End of Chapter Exercises | **Efnafræði – æfingar í lok kafla** | 110 | 15 | 95 |
+
+- **The reasons** are those given with the recommendation (the note of 12:10 in the 19:55 entry of 25 December).
+- **The earlier wordings,** counted in `02-mt-fable` on 26 December, kept here because chemistry's wording rulings are provisional ([record](../decisions/2026-12-05-chemistry-rulings-provisional-and-reversible.md)):
+  - *The opening line:* "Í lok þessa kafla muntu geta:" 46; "Þegar þú hefur lokið við þennan kafla getur þú:" 28; "Þegar þú hefur lokið við þennan kafla muntu geta:" 17; "Þegar þú hefur lokið við þennan kafla munt þú geta:" 7; "Þegar þú hefur lokið þessum kafla muntu geta:" 4; "Þegar þú hefur lokið þessum kafla getur þú:" 4; "Þegar þú hefur lokið við þennan kafla geturðu:" 3; "Þegar þú hefur lokið þessum kafla munt þú geta:" 1; "Þegar þú hefur lokið þessum kafla geturðu:" 1; "Í lok þessa kafla munt þú geta:" 1.
+  - *The exercises heading:* "Efnafræði – verkefni í lok kafla" 55; "Efnafræði – Æfingar í lok kafla" 30; "Efnafræði – æfingar í lok kafla" 15; "Efnafræði – Verkefni í lok kafla" 4; "Efnafræðiæfingar í lok kafla" 2; "Verkefni í lok kafla í efnafræði" 1; "Efnafræði – Lokaæfingar kafla" 1; "Efnafræði - Lokaæfingar kafla" 1; "Efnafræði: Æfingar í lok kafla" 1.
+  - **To reverse either:** a new dated entry here, and the new wording in both guides.
+- **Where editors meet them:** a new section in the editor guide, "Línur sem koma fyrir aftur og aftur" (`docs/editor-guide/README.is.md`) and "Lines That Recur" (`README.md`), with the two wordings and how "Beita víðar" copies them. The guide's own sentences are Claude's and are shown to [USER] with this commit. **The menu's "Leiðbeiningar" opens the file on `main` at GitHub,** so editors see the section once this branch is merged; no deploy is needed for it.
+- **No text is changed:** neither MT layer is touched, and nothing enforces the wordings. Editors make the changes in their own layer.
+- **For the study:** 142 of the lines to change are in chapters 3–21 (59 and 83, in 92 units); in 25 of the 83 only a capital letter changes. Those edits follow an instruction, so they say little about how good the starting text was. **Recommended:** the report counts them apart. The measurement protocol says nothing about instructions to editors, and nothing in it is changed.
+- **Not ruled:** the preface (m68662) has "Dæmi og verkefni í lok kafla" and "verkefni í lok kafla" in running text, for "Example and end-of-chapter exercises". An editor may want "æfingar" there as well.
+- **Next:**
+  - [USER]: a look at the guide's new section; the word to push this branch, before the editors start on 18 January. The rest of the 11:30 entry's list stands.
+  - Claude: after the stopwatch re-run, the freeze PR.
+- **Dashboard:** rolled to this entry (roll jh).
+
 ### ⏭ 2026-12-26, about 11:30 UTC (chemistry's old rows are gone from production: the 83 concordance rows and the 151 old edits; G1.18 is closed; #1093 and #1094 deployed) — RECORDS NO RULING
 
 - **The deploy ([USER], checked 11:17 UTC):** `pipeline-output/.deployed-commit` names `458e04172`, #1094's merge, for both `upstream` and `head`, so #1093 and #1094 are on production. `/api/health` is `ok`, and the content backup of 10:00 had nothing to commit. That run was before the deploy; the first one after it is due at 12:00. ✏️ *It ran at 12:00 and is healthy: nothing to commit.*
@@ -114,7 +137,7 @@
 - **The two copies** name nobody and are not in git. They are the quick way back; the complete rows are only in the database backups taken before the run (the 01:10 entry says how long those last).
 - **The calibration still counts:** between `91a88c1d2` and `458e04172` nothing changed in the folders the wide rule names, only `docs/`, `server/scripts` and `server/__tests__`.
 - **Next:**
-  - [USER]: a look at the live pages while signed in, by 6 January, then the stopwatch re-run; the reply to the lawyer (an answer is needed by about 8 January); the dates to the editors; who takes chapter 1 and who 2, by when; one wording each for the two recurring lines; the word on one line about §C107's *kalsíuminnihaldand* in `books/efnafraedi-2e/tm/README.md` (✅ *given and written the same day*).
+  - [USER]: a look at the live pages while signed in, by 6 January, then the stopwatch re-run; the reply to the lawyer (an answer is needed by about 8 January); the dates to the editors; who takes chapter 1 and who 2, by when; one wording each for the two recurring lines (✅ *ruled the same day, the 12:25 entry*); the word on one line about §C107's *kalsíuminnihaldand* in `books/efnafraedi-2e/tm/README.md` (✅ *given and written the same day*).
   - Claude: after the stopwatch re-run, the freeze PR.
 - **Dashboard:** rolled to this entry (roll jf).
 
@@ -203,7 +226,7 @@
   - **43 of June's 46 edits** in m68663 and m68664 are in it too; the other three are already in today's text.
   - **It says what was not read,** so that a segment without a comment does not pass for reviewed.
 - **Found on the way, for [USER]:** two lines that recur in most units have many versions in the text editors start from. "By the end of this section, you will be able to:" has 10 in 112 units, and "Chemistry End of Chapter Exercises" has 9 in 110. **Recommended:** one wording for each, in the editors' instructions.
-  - ✏️ *26 December, about 12:10 UTC: every version listed for [USER], and one wording recommended for each. Not ruled.*
+  - ✏️ *26 December, about 12:10 UTC: every version listed for [USER], and one wording recommended for each.* ✅ *Both ruled as recommended the same day: the 12:25 entry of 26 December.*
     - *The opening line: "Í lok þessa kafla muntu geta:". It is the most common version (46 of 112), the old edits had it in both units where they touched the line (m68664, m68667), and it fits every list below it (the list items are all supines). 66 units would change.*
     - *The exercises heading: "Efnafræði – æfingar í lok kafla". It uses the word readers see on every chapter's exercises page ("Æfingar í lok kafla", which the renderer writes in the heading's place). 95 of 110 units would change; "Efnafræði – verkefni í lok kafla" is the most common (55) and would change 55. Readers meet the translated heading itself on one page only, §11.1's.*
     - *No text is changed for either: an editor changes the line once and "Beita víðar" offers it to the other units in the chapters that editor holds.*
