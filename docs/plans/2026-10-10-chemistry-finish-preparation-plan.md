@@ -229,7 +229,7 @@ category of AI suggestions that fails the short look is not shown
   - Give the right word for addition, valence and emission.
   - An AI pre-screen of the other ~390 approved rows that fire flags suspects, and [USER] rules only the flagged ones.
   - The fixes go into the concept model through **a committed script that [USER] runs on prod** (this box cannot export; prod writes are [USER]'s). Never through `terminology_translations.status`.
-- **1.6 The 38 pending pre-clean-break edit rows on production:** apply or drop.
+- **1.6 The 38 pending pre-clean-break edit rows on production:** apply or drop. ✏️ *2026-12-26: the ten ruled "apply" on 2026-10-23 were never applied, and [USER] reversed that ruling: they are deleted with the other old rows (the register, ⏭ 2026-12-26, about 10:30 UTC).*
 - **1.7 The masked blind reading test.**
   - About 150 pairs, drawn from carried segments whose two texts differ **in words that are not a ruled term or its competitor**. Report how many differing pairs that excludes.
   - Stratified by chapter, segment type and length.
@@ -305,6 +305,8 @@ category of AI suggestions that fails the short look is not shown
 - **4.2 Re-attach by content.** This replaces the id-based script.
   - Re-enter the 137 human segments, minus any already entered under 2.2; 28 need marker conversion.
   - Supersede the 151 old production rows (register §C114 ①).
+  - ✏️ *2026-12-26: not for chapter 1. [USER] ruled that its edits are not re-entered and that its 52 rows are deleted; the 99 of chapters 3 and 5 still wait (the register, ⏭ 2026-12-26, about 01:10 UTC).*
+  - ✏️ *2026-12-26, later: ruled for chapters 3 and 5 as well. All 151 old rows are deleted and none is re-entered (the register, ⏭ 2026-12-26, about 10:30 UTC).*
 - **4.3 Figures.** Check figure labels against the ruled words, as plain string matches, and send findings to the figure register.
 - **4.4 Before editors open anything:**
   - the register's ③ gate list;

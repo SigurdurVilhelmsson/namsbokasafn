@@ -139,6 +139,11 @@ the current grant before S; after S, in-kind where it fits a line and otherwise 
   - its June human segments are re-attached by content (10-10 4.2). The re-attach must **fix §C107's
     *kalsíuminnihaldand***, never carry it forward;
   - for ch01–ch02 only, the segment-level notes exist (10-10 2.2).
+  - ✏️ *2026-12-26, for chapter 1: [USER] ruled that its June segments are not re-attached and that its 52 old rows are
+    deleted, not superseded. The notes for ch01–ch02 are the private lists of 2026-12-25. For chapters 3 and 5 the
+    three conditions stand (the register, ⏭ 2026-12-26, about 01:10 UTC).*
+  - ✏️ *2026-12-26, later, for chapters 3 and 5: ruled the same way. Their 99 old rows are deleted and nothing is
+    re-attached, so the gate's first two conditions come down to the deletion (the register, ⏭ 2026-12-26, about 10:30 UTC).*
 
 **Hard set: measurement (B1, funded)**
 
