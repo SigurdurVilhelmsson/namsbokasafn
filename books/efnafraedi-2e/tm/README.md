@@ -21,6 +21,10 @@ Method and script: [`experiments/tm-carryover-2026-10-24/`](../../../experiments
 
 A unit that differs is not proof of human review either: it shows only that the text changed after the MT.
 
+**One known fault, in all three files:** *kalsíuminnihaldand* (`m68699:para:fs-idp44036064`) is a word cut short. The MT
+had *kalsíuminnihaldandi*, and the last letter was lost in the review (register §C107). The files are left as they were
+made.
+
 **Do not cite these files as human-verified.** The fix is step 4.0 of the chemistry finish-preparation plan
 (`docs/plans/2026-10-10-chemistry-finish-preparation-plan.md`): the TM pairs only segments whose review status is
 `edited` or `accepted`. The faithful files these came from were moved aside on 2026-08-23 (`c5f4880e`).
