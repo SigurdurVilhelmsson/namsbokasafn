@@ -114,10 +114,10 @@
 - **Inflections:** 52 of the 68 names have them. 15 are not in BÍN and *lútetíum* has two entries there, so 16 have none, as the 14:40 entry expected. The term check accepts those by their beginning (§C246).
 - **What it changes:** the editor's hints and term warnings use the official names from the `--write` on, before the first unit opens, so they are part of the study's starting conditions. No text and no page is changed. What the 14:40 entry recommends for the report stands.
 - **§C245 is down to ④,** the names drawn inside the three periodic-table figures, which the figure-text track redraws in its next batch.
-- **Not seen yet when this was written:** the released `glossary-unified.json` on `main`. Production's content backup of 20:00 should bring it, with 1,697 terms, and `book-glossary.json` with the new entries. **Nothing is to be merged to `main` before that commit is there:** the backup's push would be refused, and the file would wait for the next deploy.
+- **Not seen yet when this was written:** the released `glossary-unified.json` on `main`. Production's content backup of 20:00 should bring it, with 1,697 terms, and `book-glossary.json` with the new entries. **Nothing is to be merged to `main` before that commit is there:** the backup's push would be refused, and the file would wait for the next deploy. ✏️ *It came at 20:00 as `8f91d46e3`: 1,697 terms with the tested hash, the 59 names added, the 9 changed, and no other term different from the release of 24 December.*
 - **The calibration still counts:** between `91a88c1d2` and `b455c8536` nothing changed in the folders the wide rule names.
 - **Next:**
-  - [USER]: a look at the live pages while signed in, by 6 January, then the stopwatch check; the reply to the lawyer (an answer is needed by about 8 January); the dates to the editors; who takes chapter 1 and who 2; the word to push this branch, after the 20:00 backup. The two chores in the 14:40 entry stand.
+  - [USER]: a look at the live pages while signed in, by 6 January, then the stopwatch check; the reply to the lawyer (an answer is needed by about 8 January); the dates to the editors; who takes chapter 1 and who 2; the word to push this branch, after the 20:00 backup (✅ *given the same evening*). The two chores in the 14:40 entry stand.
   - Claude: after the stopwatch check, the freeze PR; then rulings 6a and 7 to 12.
 - **Dashboard:** rolled to this entry (roll jm).
 
