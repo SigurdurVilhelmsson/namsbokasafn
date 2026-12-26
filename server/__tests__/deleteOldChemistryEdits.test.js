@@ -1,7 +1,8 @@
-// server/__tests__/deleteOldChapter1Edits.test.js
+// server/__tests__/deleteOldChemistryEdits.test.js
 //
-// The script that deletes chapter 1's 52 old chemistry edits on production ([USER], 2026-12-26). It runs there once,
-// so every refusal is pinned, and each refusal must leave the database untouched.
+// The script that deletes chemistry's 151 old edits on production ([USER], 2026-12-26: chapter 1's 52, then the 99 of
+// chapters 3 and 5). It runs there once, so every refusal is pinned, and each refusal must leave the database
+// untouched.
 //
 // The rows planted here are production's own: the harvest of 2026-08-30 holds all 151 chemistry edits, with ids and
 // texts and no name. freshMigratedDb(): every real migration, no hand-copied DDL.
@@ -17,14 +18,14 @@ const freshMigratedDb = require('./helpers/freshMigratedDb');
 const segmentEditor = require('../services/segmentEditorService');
 const { SCOPE } = require('../lib/editorialRetentionScope');
 const {
-  deleteOldChapter1Edits,
+  deleteOldChemistryEdits,
   expectedRows,
   UNITS,
   BOOK,
-} = require('../scripts/delete-old-chapter1-edits');
+} = require('../scripts/delete-old-chemistry-edits');
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const SCRIPT = path.join(HERE, '..', 'scripts', 'delete-old-chapter1-edits.js');
+const SCRIPT = path.join(HERE, '..', 'scripts', 'delete-old-chemistry-edits.js');
 const HARVEST = JSON.parse(
   fs.readFileSync(
     path.join(
@@ -40,6 +41,10 @@ const EDITOR = 'Ritstjóri Prófsson';
 const REVIEWER = 'Yfirlesari Prófsdóttir';
 const TITLE_ROW = 2; // m68664's title, rejected
 const SR_ROW = 3; // m68667's "Sr", approved and never applied
+const CH5_TITLE_ROW = 128; // chapter 5's title, approved and never applied
+/** m68700's rows approved on 2026-10-25 and never applied (the register, 1.6); its other pending rows were superseded. */
+const APPROVED_IN_OCTOBER = new Set([129, 130, 132, 134, 136, 137, 140, 141, 150, 160]);
+const APPLIED_UNITS = new Set(['m68663', 'm68664', 'm68699', 'm68700']);
 
 let db;
 let dbPath;
@@ -74,9 +79,9 @@ function plant(over) {
 /** The status each harvested row has had on production since 2026-10-25 (the register's 1.6 write and G-1e). */
 function statusNow({ id, module_id, status }) {
   if (id === TITLE_ROW) return { status: 'rejected' };
+  if (APPROVED_IN_OCTOBER.has(id)) return { status: 'approved' };
   if (status === 'pending') return { status: 'superseded' };
-  const applied = module_id === 'm68663' || module_id === 'm68664' || module_id === 'm68699';
-  return { status, applied_at: applied ? '2026-06-23 10:00:00' : null };
+  return { status, applied_at: APPLIED_UNITS.has(module_id) ? '2026-06-23 10:00:00' : null };
 }
 
 function plantProduction() {
@@ -91,13 +96,8 @@ function plantProduction() {
 
 const countOf = (book = BOOK) =>
   db.prepare('SELECT COUNT(*) AS n FROM segment_edits WHERE book = ?').get(book).n;
-const countIn = (moduleId) =>
-  db
-    .prepare('SELECT COUNT(*) AS n FROM segment_edits WHERE book = ? AND module_id = ?')
-    .get(BOOK, moduleId).n;
-
 const run = (over = {}) =>
-  deleteOldChapter1Edits(db, {
+  deleteOldChemistryEdits(db, {
     write: true,
     saveRows: (rows) => {
       saved = rows;
@@ -116,66 +116,78 @@ afterEach(() => {
   if (db.open) db.close();
 });
 
-describe('delete-old-chapter1-edits: what it expects', () => {
-  it('is the 52 rows the harvest holds for the four units', () => {
-    expect(expectedRows()).toHaveLength(52);
+describe('delete-old-chemistry-edits: what it expects', () => {
+  it('is every row of the harvest', () => {
+    expect(expectedRows().map((e) => e.id)).toEqual(HARVEST.map((e) => e.id).sort((a, b) => a - b));
   });
 
-  it('is every chapter 1 row of the harvest', () => {
-    const chapter1 = HARVEST.filter((e) => e.chapter === 1).map((e) => e.id);
-    expect(expectedRows().map((e) => e.id)).toEqual(chapter1);
+  it('is 151 rows', () => {
+    expect(expectedRows()).toHaveLength(151);
   });
 
-  it('is counted unit by unit', () => {
-    expect(UNITS).toEqual({ m68663: 2, m68664: 45, m68667: 4, m68674: 1 });
+  it('is counted unit by unit, as the harvest holds them', () => {
+    const inHarvest = ({ chapter, moduleId }) =>
+      HARVEST.filter((e) => e.chapter === chapter && e.module_id === moduleId).length;
+    expect(UNITS.map((u) => u.edits)).toEqual(UNITS.map(inHarvest));
+  });
+
+  it('is in chapters 1, 3 and 5', () => {
+    expect([...new Set(UNITS.map((u) => u.chapter))]).toEqual([1, 3, 5]);
   });
 });
 
-describe('delete-old-chapter1-edits: the dry run', () => {
+describe('delete-old-chemistry-edits: the dry run', () => {
   beforeEach(plantProduction);
 
   it('is the default', () => {
-    expect(deleteOldChapter1Edits(db).mode).toBe('dry-run');
+    expect(deleteOldChemistryEdits(db).mode).toBe('dry-run');
   });
 
   it('refuses nothing on rows as production holds them', () => {
-    expect(deleteOldChapter1Edits(db).refused).toEqual([]);
+    expect(deleteOldChemistryEdits(db).refused).toEqual([]);
   });
 
   it('deletes nothing', () => {
-    deleteOldChapter1Edits(db);
+    deleteOldChemistryEdits(db);
     expect(countOf()).toBe(151);
   });
 
   it('lists every row it would delete', () => {
-    expect(deleteOldChapter1Edits(db).rows).toHaveLength(52);
+    expect(deleteOldChemistryEdits(db).rows).toHaveLength(151);
   });
 
   it('works on a read-only connection', () => {
     const ro = new Database(dbPath, { readonly: true });
     try {
-      expect(deleteOldChapter1Edits(ro).ok).toBe(true);
+      expect(deleteOldChemistryEdits(ro).ok).toBe(true);
     } finally {
       ro.close();
     }
   });
 });
 
-describe('delete-old-chapter1-edits: what a write does', () => {
+describe('delete-old-chemistry-edits: what a write does', () => {
   beforeEach(plantProduction);
 
-  it('deletes the rows of the four units', () => {
+  it('deletes every one of the old rows', () => {
     run();
-    expect(Object.keys(UNITS).map(countIn)).toEqual([0, 0, 0, 0]);
+    expect(countOf()).toBe(0);
   });
 
   it('reports how many it deleted', () => {
-    expect(run().deleted).toBe(52);
+    expect(run().deleted).toBe(151);
   });
 
-  it('keeps the 99 rows of chapters 3 and 5', () => {
+  it.each([
+    ['another unit of chapter 3', { chapter: 3, module_id: 'm68702', segment_id: 'm68702:para:x' }],
+    [
+      "another chapter's title",
+      { chapter: 4, module_id: 'chapter-metadata', segment_id: 'chapter:title:ch04' },
+    ],
+  ])('keeps a newer edit in %s', (_where, over) => {
+    plant(over);
     run();
-    expect([countIn('m68699'), countIn('m68700'), countIn('chapter-metadata')]).toEqual([2, 96, 1]);
+    expect(countOf()).toBe(1);
   });
 
   it("keeps another book's row", () => {
@@ -184,20 +196,30 @@ describe('delete-old-chapter1-edits: what a write does', () => {
     expect(countOf('edlisfraedi-2e')).toBe(1);
   });
 
-  it('leaves no chapter 1 segment counted as handled, by the count the unit cards show', () => {
+  it('leaves no segment counted as handled, by the count the unit cards show', () => {
     segmentEditor._setTestDb(db);
-    const handled = () => segmentEditor.getHandledSegmentsByModule(BOOK)[1];
-    expect(handled()).toEqual(UNITS); // control: today every one of them counts
+    const handled = () => segmentEditor.getHandledSegmentsByModule(BOOK);
+    // control: today every one of them counts, whatever its status
+    expect(handled()).toEqual({
+      1: { m68663: 2, m68664: 45, m68667: 4, m68674: 1 },
+      3: { m68699: 2, m68700: 82 },
+      5: { 'chapter-metadata': 1 },
+    });
     run();
-    expect(handled()).toBeUndefined();
+    expect(handled()).toEqual({});
   });
 
-  it('leaves no chapter 1 segment counted as approved', () => {
+  it('leaves no segment counted as approved', () => {
     segmentEditor._setTestDb(db);
-    const reviewed = () => segmentEditor.getReviewedSegmentsByModule(BOOK)[1];
-    expect(reviewed()).toEqual({ m68663: 2, m68664: 44, m68667: 4 }); // control
+    const reviewed = () => segmentEditor.getReviewedSegmentsByModule(BOOK);
+    // control
+    expect(reviewed()).toEqual({
+      1: { m68663: 2, m68664: 44, m68667: 4 },
+      3: { m68699: 2, m68700: 55 },
+      5: { 'chapter-metadata': 1 },
+    });
     run();
-    expect(reviewed()).toBeUndefined();
+    expect(reviewed()).toEqual({});
   });
 
   it('hands the rows over to be saved before it deletes', () => {
@@ -209,7 +231,7 @@ describe('delete-old-chapter1-edits: what a write does', () => {
         return 'saved.json';
       },
     });
-    expect([saved.length, left]).toEqual([52, 151]);
+    expect([saved.length, left]).toEqual([151, 151]);
   });
 
   it('deletes nothing when the rows cannot be saved', () => {
@@ -247,7 +269,7 @@ describe('delete-old-chapter1-edits: what a write does', () => {
   });
 });
 
-describe('delete-old-chapter1-edits: the copy', () => {
+describe('delete-old-chemistry-edits: the copy', () => {
   beforeEach(() => {
     plantProduction();
     run();
@@ -282,7 +304,7 @@ describe('delete-old-chapter1-edits: the copy', () => {
   });
 });
 
-describe('delete-old-chapter1-edits: what it refuses, deleting nothing', () => {
+describe('delete-old-chemistry-edits: what it refuses, deleting nothing', () => {
   const refusal = () => {
     const before = countOf();
     const report = run();
@@ -292,7 +314,7 @@ describe('delete-old-chapter1-edits: what it refuses, deleting nothing', () => {
 
   it('a database with none of the rows, naming how many edits it holds', () => {
     plant({ book: 'edlisfraedi-2e', module_id: 'm42075', segment_id: 'm42075:para:x' });
-    expect(refusal()).toMatch(/none of the 52.*1 edit/);
+    expect(refusal()).toMatch(/none of the 151.*1 edit/);
   });
 
   it('a missing row, naming it', () => {
@@ -319,6 +341,12 @@ describe('delete-old-chapter1-edits: what it refuses, deleting nothing', () => {
     expect(refusal()).toMatch(/edit 90 .*changed/);
   });
 
+  it('a row that is in another chapter', () => {
+    plantProduction();
+    db.prepare('UPDATE segment_edits SET chapter = 4 WHERE id = ?').run(CH5_TITLE_ROW);
+    expect(refusal()).toMatch(/edit 128 .*changed/);
+  });
+
   it("a changed row, without printing the row's text", () => {
     plantProduction();
     db.prepare("UPDATE segment_edits SET edited_content = 'Nýr texti' WHERE id = 90").run();
@@ -331,11 +359,18 @@ describe('delete-old-chapter1-edits: what it refuses, deleting nothing', () => {
     expect(refusal()).toMatch(new RegExp(`edit 90 .*${status}`));
   });
 
-  it('a newer edit in one of the four units', () => {
-    plantProduction();
-    plant({ module_id: 'm68667', segment_id: 'm68667:para:new', status: 'pending' });
-    expect(refusal()).toMatch(/m68667 holds 1 newer edit/);
-  });
+  it.each([
+    ['m68667', 1, 'm68667:para:new', /m68667 holds 1 newer edit/],
+    ['m68700', 3, 'm68700:para:new', /m68700 holds 1 newer edit/],
+    ['chapter-metadata', 5, 'chapter:title:ch05', /chapter 5's title holds 1 newer edit/],
+  ])(
+    'a newer edit in one of the units (%s, chapter %i)',
+    (module_id, chapter, segment_id, said) => {
+      plantProduction();
+      plant({ module_id, chapter, segment_id, status: 'pending' });
+      expect(refusal()).toMatch(said);
+    }
+  );
 
   it('a row with a discussion', () => {
     plantProduction();
@@ -354,7 +389,7 @@ describe('delete-old-chapter1-edits: what it refuses, deleting nothing', () => {
   });
 });
 
-describe('delete-old-chapter1-edits: the command', () => {
+describe('delete-old-chemistry-edits: the command', () => {
   const cli = (...args) =>
     spawnSync(process.execPath, [SCRIPT, ...args], {
       encoding: 'utf8',
@@ -381,8 +416,26 @@ describe('delete-old-chapter1-edits: the command', () => {
     expect(cli().stdout).toContain(dbPath);
   });
 
+  it('lists the rows unit by unit', () => {
+    expect(cli().stdout.match(/^\S.*: \d+ edit\(s\)$/gm)).toEqual([
+      'm68663: 2 edit(s)',
+      'm68664: 45 edit(s)',
+      'm68667: 4 edit(s)',
+      'm68674: 1 edit(s)',
+      'm68699: 2 edit(s)',
+      'm68700: 96 edit(s)',
+      "chapter 5's title: 1 edit(s)",
+    ]);
+  });
+
+  it('says that nothing else is there when nothing else is', () => {
+    expect(cli().stdout).toMatch(/Not touched: none/);
+  });
+
   it('names what stays, unit by unit', () => {
-    expect(cli().stdout).toMatch(/chapter-metadata 1, m68699 2, m68700 96/);
+    plant({ chapter: 3, module_id: 'm68702', segment_id: 'm68702:para:x' });
+    plant({ chapter: 4, module_id: 'chapter-metadata', segment_id: 'chapter:title:ch04' });
+    expect(cli().stdout).toMatch(/Not touched: m68702 1, chapter 4's title 1/);
   });
 
   it('prints no name', () => {
@@ -391,12 +444,12 @@ describe('delete-old-chapter1-edits: the command', () => {
 
   it('with --write deletes the rows and exits 0', () => {
     const r = cli('--write');
-    expect([r.status, countOf()]).toEqual([0, 99]);
+    expect([r.status, countOf()]).toEqual([0, 0]);
   });
 
-  it('with --write leaves a copy of the 52 rows beside the database', () => {
+  it('with --write leaves a copy of the rows beside the database', () => {
     cli('--write');
-    expect(JSON.parse(fs.readFileSync(copies()[0], 'utf8')).rows).toHaveLength(52);
+    expect(JSON.parse(fs.readFileSync(copies()[0], 'utf8')).rows).toHaveLength(151);
   });
 
   it('writes the copy so that only its owner can read it', () => {

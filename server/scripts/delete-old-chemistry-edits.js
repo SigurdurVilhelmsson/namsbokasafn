@@ -1,21 +1,25 @@
 #!/usr/bin/env node
 /**
- * Delete the 52 old edits of chemistry's chapter 1 ([USER]'s ruling of 2026-12-26).
+ * Delete chemistry's 151 old edits ([USER]'s two rulings of 2026-12-26: chapter 1's 52, then the 99 of chapters 3
+ * and 5).
  *
- * WHAT THEY ARE. Edits saved in the editor between February and August 2026, on a machine translation that has since
- * been replaced. The editor counts a segment with any edit as handled, whatever the edit's status, so today these rows
- * would show 45 of m68664's 76 segments as done and make the "next segment" keys skip them. m68667's four were
- * approved and never written to a file, so the editor would also show their text in place of today's ("-" for "Sr").
- * Marking them superseded would end only the second fault, so they are deleted.
+ * WHAT THEY ARE. Edits saved in the editor between February and August 2026, before editors were given today's text.
+ * The editor counts a segment with any edit as handled, whatever the edit's status, so today these rows would show 45
+ * of m68664's 76 segments and 82 of m68700's 305 as done, and make the "next segment" keys skip them. An edit that was
+ * approved and never written to a file is also shown in place of today's text: m68667's four, chapter 5's title and
+ * ten in m68700. Marking them superseded would end only the second fault, so they are deleted.
  *
- * NOTHING IS LOST. The June wordings are in a private list for the head editors, and every row's text is in git, with
- * no name: HARVEST below.
+ * THE TEN IN m68700 were approved by [USER] on 2026-10-25 (close-pending-edits.js). The second ruling reverses that
+ * approval by name: chapter 3 is a study chapter, and every segment in it is to start from the same text.
  *
- * WHAT IT DELETES. Exactly the harvest's rows for the four units (UNITS), each compared by id, segment and both texts.
- * The 99 old edits of chapters 3 and 5 stay. It refuses, deleting nothing, when:
+ * NOTHING IS LOST. Every row's text is in git, with no name: HARVEST below. Chapter 1's wordings are also in a private
+ * list for the head editors.
+ *
+ * WHAT IT DELETES. Exactly the harvest's rows for the seven units (UNITS), each compared by id, chapter, unit, segment
+ * and both texts. Any other edit stays. It refuses, deleting nothing, when:
  *   - none of the rows is there: they are deleted already, or this is not production's database;
- *   - one is missing, its text or segment differs, or it is open again (pending or in discussion);
- *   - one of the four units holds a newer edit: somebody has started work there;
+ *   - one is missing, its text or place differs, or it is open again (pending or in discussion);
+ *   - one of the seven units holds a newer edit: somebody has started work there;
  *   - one has a discussion, which would go with it;
  *   - a unit of the book has been opened (module_openings): this script logs no research event, so it runs only before
  *     the study. The same guard as close-pending-edits.js.
@@ -27,7 +31,7 @@
  * taken before the run, and scripts/backup-db.sh keeps the newest 30: about a week at one every six hours.
  *
  * Usage (a dry run unless --write):
- *   node server/scripts/delete-old-chapter1-edits.js [--write]
+ *   node server/scripts/delete-old-chemistry-edits.js [--write]
  *
  * Exit codes: 0 deleted (or a clean dry run), 1 refused or failed, 2 usage.
  */
@@ -37,8 +41,21 @@ const { SCOPE } = require('../lib/editorialRetentionScope');
 
 const BOOK = 'efnafraedi-2e';
 
-/** The four units and how many old edits each holds. */
-const UNITS = Object.freeze({ m68663: 2, m68664: 45, m68667: 4, m68674: 1 });
+/** The unit id every chapter's title has, so a unit is always chapter and id together. */
+const TITLE_UNIT = 'chapter-metadata';
+
+/** The seven units and how many old edits each holds. */
+const UNITS = Object.freeze(
+  [
+    { chapter: 1, moduleId: 'm68663', edits: 2 },
+    { chapter: 1, moduleId: 'm68664', edits: 45 },
+    { chapter: 1, moduleId: 'm68667', edits: 4 },
+    { chapter: 1, moduleId: 'm68674', edits: 1 },
+    { chapter: 3, moduleId: 'm68699', edits: 2 },
+    { chapter: 3, moduleId: 'm68700', edits: 96 },
+    { chapter: 5, moduleId: TITLE_UNIT, edits: 1 },
+  ].map(Object.freeze)
+);
 
 /** Every chemistry edit as production held it on 2026-08-30, with ids and texts and no name. */
 const HARVEST = path.join(
@@ -51,10 +68,16 @@ const OPEN = new Set(['pending', 'discuss']);
 const PERSON = new Set(SCOPE.segment_edits.person.map((p) => p.col));
 const TIMES = new Set(SCOPE.segment_edits.times);
 
-/** The harvest's rows for the four units, in id order. */
+const inUnit = (unit) => (row) => row.chapter === unit.chapter && row.module_id === unit.moduleId;
+
+/** A unit as the output names it: "m68700", or "chapter 5's title". */
+const nameOf = ({ chapter, moduleId }) =>
+  moduleId === TITLE_UNIT ? `chapter ${chapter}'s title` : moduleId;
+
+/** The harvest's rows for the seven units, in id order. */
 function expectedRows() {
   return JSON.parse(fs.readFileSync(HARVEST, 'utf8'))
-    .edits.filter((e) => Object.hasOwn(UNITS, e.module_id))
+    .edits.filter((e) => UNITS.some((unit) => inUnit(unit)(e)))
     .sort((a, b) => a.id - b.id);
 }
 
@@ -71,7 +94,7 @@ function withoutPersons(row) {
 function objection(expected, row) {
   const name = `edit ${expected.id} (${expected.segment_id})`;
   if (!row) return `${name} is not there`;
-  const same = ['module_id', 'segment_id', 'original_content', 'edited_content'].every(
+  const same = ['chapter', 'module_id', 'segment_id', 'original_content', 'edited_content'].every(
     (col) => row[col] === expected[col]
   );
   if (!same) return `${name} has changed since the harvest of 2026-08-30`;
@@ -88,8 +111,12 @@ function inspect(db) {
   const total = db.prepare('SELECT COUNT(*) AS n FROM segment_edits').get().n;
   const opened = db.prepare('SELECT COUNT(*) AS n FROM module_openings WHERE book = ?').get(BOOK).n;
 
+  const others = all.filter((r) => !ids.has(r.id));
   const staying = {};
-  for (const r of all) if (!ids.has(r.id)) staying[r.module_id] = (staying[r.module_id] || 0) + 1;
+  for (const r of others) {
+    const name = nameOf({ chapter: r.chapter, moduleId: r.module_id });
+    staying[name] = (staying[name] || 0) + 1;
+  }
 
   const refused = [];
   if (!expected.some((e) => byId.has(e.id))) {
@@ -100,8 +127,9 @@ function inspect(db) {
   } else {
     refused.push(...expected.map((e) => objection(e, byId.get(e.id))).filter(Boolean));
   }
-  for (const moduleId of Object.keys(UNITS)) {
-    if (staying[moduleId]) refused.push(`${moduleId} holds ${staying[moduleId]} newer edit(s)`);
+  for (const unit of UNITS) {
+    const newer = others.filter(inUnit(unit)).length;
+    if (newer > 0) refused.push(`${nameOf(unit)} holds ${newer} newer edit(s)`);
   }
   const discussions = db
     .prepare(
@@ -120,9 +148,10 @@ function inspect(db) {
  * @param {{write?: boolean, saveRows?: (rows: object[]) => string}} [opts] saveRows keeps a copy of the rows and
  *   returns where it is. A write needs it; if it throws, nothing is deleted.
  * @returns {{ok: boolean, mode: 'dry-run'|'write', refused: string[], rows: object[],
- *   staying: Object<string, number>, inBook: number, deleted?: number, savedTo?: string}} rows hold no name
+ *   staying: Object<string, number>, inBook: number, deleted?: number, savedTo?: string}} rows hold no person's name;
+ *   staying counts the book's other edits by unit
  */
-function deleteOldChapter1Edits(db, { write = false, saveRows } = {}) {
+function deleteOldChemistryEdits(db, { write = false, saveRows } = {}) {
   if (!write) return { mode: 'dry-run', ...inspect(db) };
   if (typeof saveRows !== 'function')
     throw new TypeError('a write needs saveRows, to save the rows first');
@@ -160,12 +189,10 @@ function saveBeside(dbPath) {
 const clip = (text, n = 70) => (text.length > n ? `${text.slice(0, n - 1)}…` : text);
 
 function describe(report, dbPath) {
-  const staying = Object.keys(report.staying)
-    .sort()
-    .map((id) => `${id} ${report.staying[id]}`);
+  const staying = Object.entries(report.staying).map(([unit, n]) => `${unit} ${n}`);
   const lines = [
     `Database: ${dbPath}`,
-    `segment_edits holds ${report.inBook} ${BOOK} edit(s), ${report.rows.length} of them chapter 1's old ones.`,
+    `segment_edits holds ${report.inBook} ${BOOK} edit(s), ${report.rows.length} of them the old ones.`,
     `Not touched: ${staying.join(', ') || 'none'}`,
     '',
   ];
@@ -174,9 +201,9 @@ function describe(report, dbPath) {
     return lines.join('\n') + '\n';
   }
   // Only here are the texts printed: every one of them equals the harvest, which is public.
-  for (const moduleId of Object.keys(UNITS)) {
-    const own = report.rows.filter((r) => r.module_id === moduleId);
-    lines.push(`${moduleId}: ${own.length} edit(s)`);
+  for (const unit of UNITS) {
+    const own = report.rows.filter(inUnit(unit));
+    lines.push(`${nameOf(unit)}: ${own.length} edit(s)`);
     for (const r of own) {
       const state = r.applied_at ? `${r.status}, applied` : r.status;
       lines.push(`  ${r.id} ${r.segment_id} (${state}): ${clip(r.edited_content)}`);
@@ -199,7 +226,7 @@ function main() {
   const unknown = args.filter((a) => a !== '--write');
   if (unknown.length > 0) {
     console.error(
-      `unknown argument: ${unknown.join(' ')}\nusage: delete-old-chapter1-edits.js [--write]`
+      `unknown argument: ${unknown.join(' ')}\nusage: delete-old-chemistry-edits.js [--write]`
     );
     process.exitCode = 2;
     return;
@@ -209,7 +236,7 @@ function main() {
   const write = args.includes('--write');
   const db = new Database(dbPath, { readonly: !write, fileMustExist: true });
   try {
-    const report = deleteOldChapter1Edits(db, { write, saveRows: saveBeside(dbPath) });
+    const report = deleteOldChemistryEdits(db, { write, saveRows: saveBeside(dbPath) });
     process.stdout.write(describe(report, dbPath));
     process.exitCode = report.ok ? 0 : 1;
   } finally {
@@ -219,4 +246,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { BOOK, UNITS, expectedRows, deleteOldChapter1Edits };
+module.exports = { BOOK, UNITS, expectedRows, deleteOldChemistryEdits };

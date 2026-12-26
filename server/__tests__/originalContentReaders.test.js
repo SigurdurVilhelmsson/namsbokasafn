@@ -50,7 +50,7 @@ const AUDITED_READERS = [
   'server/scripts/close-pending-edits.js',
   // `SELECT *`, then an exact compare with the committed harvest: a row whose base moved reads as changed, and a
   // pending row is refused in any case. Fail-closed, correct. No change.
-  'server/scripts/delete-old-chapter1-edits.js',
+  'server/scripts/delete-old-chemistry-edits.js',
   // Approved rows' `original_content` for the class `clean`; Task 12 corrects the docstring
   // ("the text the editor started from" becomes the base of the last re-save).
   'server/scripts/read-apply-exposure.js',
@@ -78,7 +78,7 @@ const AUDITED_SELECT_STAR = [
   // Then the frozen fingerprint compare above: fail-closed. No change.
   'server/scripts/close-pending-edits.js',
   // Then the exact compare with the harvest above, and into the copy it saves: fail-closed. No change.
-  'server/scripts/delete-old-chapter1-edits.js',
+  'server/scripts/delete-old-chemistry-edits.js',
   // Pending rows, a read-only probe: shows the latest base. No change.
   'server/scripts/read-pending-edits.js',
   // The in-place propagation target's before-image, read for research (G1.2); the propagate route
