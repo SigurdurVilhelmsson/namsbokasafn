@@ -23,8 +23,8 @@
  * HOW. One IMMEDIATE transaction holds the checks, the copy and the deletion, so no other process can write between
  * them. The rows are saved first, as JSON beside the database, without the columns that name a person and with times
  * cut to the day: a file outside the database is out of the retention script's reach, so it is written as that script
- * would leave the rows (server/lib/editorialRetentionScope.js). The complete rows are in any backup taken before the
- * run (scripts/backup-db.sh).
+ * would leave the rows (server/lib/editorialRetentionScope.js). The complete rows are only in the database backups
+ * taken before the run, and scripts/backup-db.sh keeps the newest 30: about a week at one every six hours.
  *
  * Usage (a dry run unless --write):
  *   node server/scripts/delete-old-chapter1-edits.js [--write]

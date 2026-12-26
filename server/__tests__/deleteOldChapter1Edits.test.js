@@ -409,6 +409,14 @@ describe('delete-old-chapter1-edits: the command', () => {
     expect([cli('--write').status, copies().length]).toEqual([1, 1]);
   });
 
+  it('never prints a changed text on a refusal: it may be new work, and the output is pasted elsewhere', () => {
+    db.prepare("UPDATE segment_edits SET edited_content = 'Nýr texti' WHERE id = 90").run();
+    const dry = cli();
+    const write = cli('--write');
+    expect([dry.status, write.status]).toEqual([1, 1]);
+    expect(dry.stdout + dry.stderr + write.stdout + write.stderr).not.toMatch(/Nýr texti/);
+  });
+
   it('exits 1 on a refusal', () => {
     db.prepare('DELETE FROM segment_edits WHERE id = 90').run();
     expect(cli('--write').status).toBe(1);
